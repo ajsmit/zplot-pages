@@ -313,5 +313,15 @@
     "math-labels",
     "Scientific labels and units",
     "Serif and sans serif labels for a simulated daily cycle of dissolved oxygen concentration"
+  ],
+  [
+    "latex-maths",
+    "LaTeX maths in a tidal graph",
+    "Two simulated tides with the phase difference marked between the falling tides"
+  ],
+  [
+    "texture-fills",
+    "Patterned symbols, bars and boxes",
+    "Simulated kelp blade lengths at three depths with hatching, dots and cross-hatching"
   ]
 ]

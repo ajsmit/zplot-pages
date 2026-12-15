@@ -2,7 +2,7 @@
 
 [Open the website](https://ajsmit.github.io/zplot-pages/) · [Course](https://ajsmit.github.io/zplot-pages/tutorials/) · [Examples](https://ajsmit.github.io/zplot-pages/examples/) · [Atlas](https://ajsmit.github.io/zplot-pages/atlas/)
 
-This repository contains the public documentation for zplot 1.5.0. The [stroke comparison](https://ajsmit.github.io/zplot-pages/gallery/stroke-profiles.html) shows the same time series and map under all three profiles. Read the [design notes](source/design.md) to learn about the plotting approach, how to obtain the package and where the data come from. The source code of the R package is in a separate private repository.
+This repository contains the public documentation for zplot 1.5.0 and two [development examples](https://ajsmit.github.io/zplot-pages/strokes.html#latex-maths) for mathematical labels and patterned fills. The [stroke comparison](https://ajsmit.github.io/zplot-pages/gallery/stroke-profiles.html) shows the same time series and map under all three profiles. Read the [design notes](source/design.md) to learn about the plotting approach, how to obtain the package and where the data come from. The source code of the R package is in a separate private repository.
 
 ## Rebuild the site
 

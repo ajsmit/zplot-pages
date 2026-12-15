@@ -62,7 +62,7 @@ A data line in the standard profile is 0.32 mm wide, twice the width of a coastl
 
 ## Installation
 
-The public examples use zplot 1.5.0. If you have access to the private package repository, the following commands install the revision used to draw the figures on this site. Run the commands in a fresh R session.
+The tutorials, atlas and worked examples use zplot 1.5.0. Two gallery figures use the [development version](#development-version). If you have access to the private package repository, the following commands install the release. Run the commands in a fresh R session.
 
 ```r
 install.packages(c("remotes", "Rcpp"))
@@ -71,6 +71,17 @@ library(zplot)
 stopifnot("zstrokes" %in% getNamespaceExports("zplot"),
           all(c("panels_at", "panels_index") %in% names(formals(zplot))))
 ```
+
+### Development version
+
+The [tidal graph](gallery/latex-maths.html) and [kelp blade lengths](gallery/texture-fills.html) use zplot 1.5.0.9001. To reproduce the figures, install the following revision in a fresh R session. Only the tidal graph requires **latex2exp**.
+
+```r
+install.packages(c("remotes", "Rcpp", "latex2exp"))
+remotes::install_github("ajsmit/zplot", ref = "ec3394f3b617971c1046d1e829d1996603f296cb", upgrade = "never")
+library(zplot)
+```
+
 
 The other packages are optional, and you only need those that your example uses. The following packages are enough for the atlas and most of the exercises.
 

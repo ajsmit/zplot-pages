@@ -132,6 +132,45 @@ zplot(1:5, c(8, 7, 6, 5, 4),
 
 For a Greek letter or a fraction, use an R mathematical expression, e.g. `zlabel(expression(Delta*T), "degC")`. Axis titles and colour scale labels use the dimensions of the expression on the output device. The units in a label affect only the displayed text. Use `units` in `zplot()` for the measurement metadata.
 
+## LaTeX maths and patterned fills
+
+The following examples use the development version of zplot. If you have access to the package repository, run this command in a fresh R session.
+
+```r
+remotes::install_github("ajsmit/zplot", ref = "ec3394f3b617971c1046d1e829d1996603f296cb", upgrade = "never")
+library(zplot)
+```
+
+### Write equations in labels
+
+The [tidal example](gallery/latex-maths.html) shows two simulated tides with a phase difference of one sixth of a cycle. Use `ztex()` to place an equation in the title, give each station a legend label and mark the phase difference on the graph. Each fraction on the horizontal axis has a separate tick position.
+
+![Simulated tidal elevations at the mouth of an estuary and in a lagoon, with phase in radians](img/latex-maths.png)
+
+```r
+install.packages("latex2exp")  # Once, for LaTeX notation
+phase <- seq(0, 2*pi, length.out = 121)
+zplot(phase, sin(phase), title = ztex(r"(Elevation $\eta$ (m))")) |>
+    zaxes(xticks = (0:2)*pi, xlabels = ztex(c("0", r"($\pi$)", r"($2\pi$)"))) |>
+    zmark(pi/2, .6, "text", text = ztex(r"($\theta = \frac{\pi}{2}$)"), size = 10)
+```
+
+Enclose maths in dollar signs. R raw strings preserve each backslash. The optional **latex2exp** package converts common LaTeX commands to R mathematical expressions, which zplot measures on the output device. No TeX installation is required. For a list of supported commands, run `latex2exp::latex2exp_supported()`. You can still supply R expressions directly.
+
+### Distinguish groups in a monochrome figure
+
+The [kelp example](gallery/texture-fills.html) uses one pattern per sampling depth. The legend repeats the texture and shape of each symbol. The same textures distinguish the groups in bars and box plots.
+
+![Simulated kelp blade lengths at three depths, with the range and median, mean and box plot for each depth](img/texture-fills.png)
+
+```r
+patterns <- list("hatch", ztexture("dots", spacing_mm = 1.25, size_mm = .44), "cross")
+zdistribution(iris$Sepal.Length, "box", iris$Species,
+              colour = "#183C46", pattern = patterns)
+```
+
+Give the patterns in factor order for distributions and in colour order for `zgroups()`. For a single point, rectangle or polygon, use `zmark(..., pattern = "hatch")`. Set the angle in degrees and the spacing in millimetres. A larger bar then contains more lines at the same spacing.
+
 ## What changed in 1.5.0
 
 Use `zplot(a, panels_at = list(time = dates))` in place of `zpanels(a, "time", dates)`. Use `panels_index` to select positions. You can combine the resulting panels with a time series in `zfigure()`. On a logarithmic depth axis, zplot now interpolates contour crossings in metres before transforming the coordinates.

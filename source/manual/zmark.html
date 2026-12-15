@@ -62,7 +62,8 @@ A missing coordinate splits a line.
   amplitude_mm = 1,
   pitch_mm = NULL,
   bend = 0,
-  control = NULL
+  control = NULL,
+  pattern = NULL
 )
 </code></pre>
 
@@ -88,7 +89,7 @@ A missing coordinate splits a line.
 </td></tr>
 <tr><td><code id="text">text</code></td>
 <td>
-<p>Labels for text marks.</p>
+<p>Labels for text marks, including expressions from <code>ztex()</code>.</p>
 </td></tr>
 <tr><td><code id="colour">colour</code>, <code id="fill">fill</code></td>
 <td>
@@ -185,6 +186,13 @@ Bezier segment or arrow, in the same units as the endpoints. On maps
 zplot projects the controls before drawing the curve. Use planar paths
 for schematic connections and geodesic paths for geographic distances.</p>
 </td></tr>
+<tr><td><code id="pattern">pattern</code></td>
+<td>
+<p>A <code>ztexture()</code> specification, pattern name or one per
+point or rectangle. Use one pattern for a polygon. A patterned shape
+defaults to a white fill. Use closed point symbols 0 to 2, 5, 6 or
+15 to 25. The default patterned symbol size is 6 mm.</p>
+</td></tr>
 </table>
 
 
@@ -204,7 +212,7 @@ zmark(zplot(volcano), c(10, 25, 40), c(15, 60, 70), "line",
 zmark(zplot(volcano), 10, 40, "segments", 50, 55, decoration = "wave")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.5.0 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.5.0.9001 ]</div></main>
 
 </div>
 </body></html>

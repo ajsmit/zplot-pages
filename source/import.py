@@ -4,6 +4,8 @@ from pathlib import Path
 pkg=Path('../zplot')
 # The site has one script per figure. Link the guide to the gallery pages.
 LINKS=[
+ ('[tidal example](code/latex-maths.R)','[tidal example](gallery/latex-maths.html)'),
+ ('[kelp example](code/texture-fills.R)','[kelp example](gallery/texture-fills.html)'),
  ('[Bézier example](code/bezier-links.R)','[Bézier example](gallery/bezier-links.html)'),
  ('[oxygen example](code/math-labels.R)','[oxygen example](gallery/math-labels.html)'),
  ('[arrowhead comparison](code/arrow-shapes.R)','[arrowhead comparison](gallery/arrow-shapes.html)'),
@@ -44,7 +46,9 @@ text=text.split(' See the [five-current figure]')[0]+('\n\n## Climate classes an
 text=text.replace('tools/review/','code/').replace('man/figures/','img/')
 text=text.replace('https://github.com/ajsmit/rzarr','https://ajsmit.github.io/rzarr-pages/')
 text=text.replace('Install **sf** and **Shiny**, and run `source("code/explorer.R")` from the checkout.', 'Install **sf** and **Shiny**, run `source("code/explorer.R")` in your copy of the website repository, and then run `print(zstudio(example_session))`.')
-revision=json.loads(Path("source/package.json").read_text())["revision"]
+package=json.loads(Path("source/package.json").read_text())
+revision=package["revision"]
+text=text.replace('ref = "stroke-profiles"',f'ref = "{package["development"]}"')
 text=text.replace('remotes::install_github("ajsmit/zplot", upgrade',f'remotes::install_github("ajsmit/zplot", ref = "{revision}", upgrade')
 text=text.replace('[worked example](code/projections.R)','[worked example](gallery/projections.html)')
 for old,new in LINKS:

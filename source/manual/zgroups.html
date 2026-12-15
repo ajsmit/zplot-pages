@@ -33,7 +33,10 @@ function processMathHTML() {
   lines = 1,
   unused = FALSE,
   guide = TRUE,
-  markers = FALSE
+  markers = FALSE,
+  labels = NULL,
+  pattern = NULL,
+  size_mm = NULL
 )
 </code></pre>
 
@@ -67,6 +70,20 @@ function processMathHTML() {
 in its legend sample. Use open symbols such as 5 and 0 for diamonds and
 squares with the line visible through the centre.</p>
 </td></tr>
+<tr><td><code id="labels">labels</code></td>
+<td>
+<p>Display names or <code>ztex()</code> expressions in colour order.</p>
+</td></tr>
+<tr><td><code id="pattern">pattern</code></td>
+<td>
+<p>A <code>ztexture()</code> specification or name, or one per colour.
+Use closed symbols and set markers to TRUE for lines.</p>
+</td></tr>
+<tr><td><code id="size_mm">size_mm</code></td>
+<td>
+<p>Nominal point size in mm for both panel and legend.
+Defaults to 2.6 mm for plain points and 6 mm with patterns.</p>
+</td></tr>
 </table>
 
 
@@ -82,7 +99,7 @@ squares with the line visible through the centre.</p>
 p &lt;- zgroups(p, c(A = "navy", B = "gold"))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.5.0 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.5.0.9001 ]</div></main>
 
 </div>
 </body></html>

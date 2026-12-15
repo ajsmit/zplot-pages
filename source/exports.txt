@@ -118,6 +118,8 @@ zsurface
 zsymbol
 zternary
 zterrain
+ztex
+ztexture
 ztransect
 ztree
 zts

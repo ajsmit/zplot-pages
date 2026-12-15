@@ -132,6 +132,54 @@ zplot(1:5, c(8, 7, 6, 5, 4),
 
 For Greek letters, italic variables or fractions you can supply an R mathematical expression, e.g. `zlabel(expression(Delta*T), "degC")`. The labels are measured on the output device. Installed fonts can differ between computers. A label controls the displayed text only. Use `units` in `zplot()` to record the units of the measurements.
 
+## LaTeX maths
+
+[![Simulated tidal elevation at two stations with a phase difference of one sixth of a cycle](img/latex-maths.png)](gallery/latex-maths.html)
+
+[PDF](print/latex-maths.pdf) · [SVG](print/latex-maths.svg) · [R script](code/latex-maths.R)
+
+For this example and the patterned fills below, install the [development version](design.html#development-version). The optional **latex2exp** package converts LaTeX notation to R mathematical expressions. You can use fractions and Greek letters without installing TeX. Run `latex2exp::latex2exp_supported()` to check which commands are available.
+
+Use [ztex()](reference/ztex.html) to mix ordinary text and maths. Enclose the maths in dollar signs. R raw strings preserve the backslashes in commands such as `\eta` and `\frac`.
+
+```r
+library(zplot)
+phase <- seq(0, 2*pi, length.out = 121)
+zplot(phase, sin(phase),
+      title = ztex(r"(Tidal elevation $\eta$)"),
+      xlab = ztex(r"(Phase $\theta$ (radians))"),
+      ylab = ztex(r"($\eta$ (m))")) |>
+    zaxes(xticks = (0:2)*pi,
+          xlabels = ztex(c("0", r"($\pi$)", r"($2\pi$)"))) |>
+    zmark(pi/2, .6, "text", size = 10,
+          text = ztex(r"($\theta = \frac{\pi}{2}$)"))
+```
+
+Use one label per tick position on either axis. In the [two-station example](gallery/latex-maths.html), the legend gives the phase at each station. Pass the labels to [zgroups()](reference/zgroups.html) in the same order as the colours. The group names in the data stay unchanged.
+
+For a station label with an automatic position, use [znames()](reference/znames.html). The space around the label depends on the dimensions of the expression on the output device.
+
+## Patterned fills
+
+[![Hatched circles, dotted squares and cross-hatched diamonds for simulated kelp blade lengths, with corresponding bars and box plots](img/texture-fills.png)](gallery/texture-fills.html)
+
+[PDF](print/texture-fills.pdf) · [SVG](print/texture-fills.svg) · [R script](code/texture-fills.R)
+
+The [development version](design.html#development-version) includes [ztexture()](reference/ztexture.html). Use the same texture for a group wherever the group appears. In the kelp example, dots identify blades from 5 m depth in all three panels. The symbols in the legend have the same size and pattern as the points in the graph.
+
+```r
+library(zplot)
+patterns <- list(ztexture("hatch", angle = 45),
+                 ztexture("dots", spacing_mm = 1.25, size_mm = .44),
+                 ztexture("cross", spacing_mm = 1.7, size_mm = .13))
+zdistribution(iris$Sepal.Length, "box", iris$Species,
+              colour = "#183C46", pattern = patterns)
+```
+
+Use factor order for [bars, boxes and violins](reference/zdistribution.html). In a histogram you can set a pattern for each bin. For a single symbol, rectangle or polygon, pass the pattern to [zmark()](reference/zmark.html). Try `pattern = ztexture("hatch", angle = 0)` for horizontal lines or `angle = 90` for vertical lines.
+
+Spacing and line width refer to millimetres on the page. For dots, `size_mm` sets the diameter. To retain a plain fill in one group, use `"none"` for that group.
+
 ## Set personal defaults
 
 Use [zplot 1.5.0](design.html#installation) for these examples. After installation, add the following lines to your `.Rprofile` to use serif lettering, lighter ticks on all four sides and curved arrowheads in new panels.

@@ -1,0 +1,71 @@
+<!DOCTYPE html><html><head><title>R: Write labels with LaTeX maths</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>ztex {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Write labels with LaTeX maths</h2>
+
+<h3>Description</h3>
+
+<p>Enclose maths in dollar signs. R raw strings retain the backslashes.
+The optional latex2exp package translates a subset of LaTeX to
+grDevices::plotmath. The graphics device draws the result with the
+figure lettering. No TeX installation is required. Use
+<code>latex2exp::latex2exp_supported()</code> to check the available commands.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>ztex(text)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="text">text</code></td>
+<td>
+<p>Character vector of labels, one per position.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>Supply a single label to a title or <code>zlabel()</code>. A vector supplies tick
+labels in <code>zaxes()</code>, group names in <code>zgroups()</code> or text in <code>zmark()</code>.
+</p>
+
+
+<h3>Value</h3>
+
+<p>An expression vector in input order.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>if (requireNamespace("latex2exp", quietly = TRUE)) {
+    zplot(0:2, c(0, 1, 0), title = ztex(r"(Phase $\phi$)")) |&gt;
+        zaxes(xticks = 0:2, xlabels = ztex(c("0", r"($\pi$)", r"($2\pi$)")))
+}
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.5.0.9001 ]</div></main>
+
+</div>
+</body></html>

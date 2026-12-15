@@ -1,0 +1,86 @@
+<!DOCTYPE html><html><head><title>R: Hatch, cross-hatch or stipple a filled shape</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>ztexture {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Hatch, cross-hatch or stipple a filled shape</h2>
+
+<h3>Description</h3>
+
+<p>Use the same pattern in <code>zmark()</code>, <code>zgroups()</code> and <code>zdistribution()</code>.
+Pass a name such as <code>"hatch"</code> for the defaults, or a list of textures
+for several groups. Use <code>"none"</code> for a plain fill. The ink follows
+the outline colour unless you specify a colour here. Symbols and their
+legend samples share a centred pattern. Larger shapes align across
+the panel. All dimensions refer to the printed figure.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>ztexture(
+  kind = c("hatch", "cross", "dots"),
+  spacing_mm = 1.4,
+  size_mm = if (kind == "dots") 0.38 else 0.15,
+  angle = 45,
+  colour = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="kind">kind</code></td>
+<td>
+<p>Parallel lines, perpendicular sets of lines or dots.</p>
+</td></tr>
+<tr><td><code id="spacing_mm">spacing_mm</code></td>
+<td>
+<p>Distance between adjacent lines or dot centres.</p>
+</td></tr>
+<tr><td><code id="size_mm">size_mm</code></td>
+<td>
+<p>Line width or dot diameter in millimetres.</p>
+</td></tr>
+<tr><td><code id="angle">angle</code></td>
+<td>
+<p>Rotation anticlockwise from horizontal in degrees.</p>
+</td></tr>
+<tr><td><code id="colour">colour</code></td>
+<td>
+<p>Optional ink colour. Set the background with the fill
+argument of <code>zmark()</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A texture specification.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>zdistribution(iris$Sepal.Length, "box", iris$Species,
+              pattern = list("hatch", ztexture("dots", angle = 0), "cross"))
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.5.0.9001 ]</div></main>
+
+</div>
+</body></html>
