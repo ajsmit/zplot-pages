@@ -19,14 +19,24 @@ print(dim(a))
 # Name the dimensions in array order
 xy <- list(y = y, x = x, time = day)
 # A map: fix the day
-p <- zplot(a,
-  coords = xy, index = list(time = 6), title = "Day 6",
-  label = "Signal", xlab = "East (km)", ylab = "North (km)"
+p <- zplot(
+  a,
+  coords = xy,
+  at = list(time = 6),
+  title = "Day 6",
+  label = "Signal",
+  xlab = "East (km)",
+  ylab = "North (km)"
 )
-# A time series: fix the row and the column
-q <- zplot(a,
-  coords = xy, index = list(y = 11, x = 12), type = "line",
-  xlab = "Day", ylab = "Signal", title = "Fixed station"
+# A time series: fix the north and east coordinates (km)
+q <- zplot(
+  a,
+  coords = xy,
+  at = list(y = 10, x = 11),
+  type = "line",
+  xlab = "Day",
+  ylab = "Signal",
+  title = "Fixed station"
 )
 fig <- zfigure(p, q, ncol = 2, font = 9)
 
@@ -35,7 +45,7 @@ zsave(fig, "t03.png", 176, 115, dpi = 180)
 # On which day should the maximum reach a station 2 km farther east? Make your
 # prediction first, then check it (and the shared value in the two panels) with
 # the array.
-# The two panels share one measurement
+# The two panels share one measurement (square brackets use positions)
 stopifnot(p$z[11, 12] == q$y[6], q$y[6] == a[11, 12, 6])
 # The day of the maximum, two columns farther east
 print(which.max(a[11, 14, ]))
