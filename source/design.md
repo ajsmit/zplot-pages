@@ -84,4 +84,4 @@ The course follows the teaching approach of [Tangled Bank](https://tangledbank.n
 
 ### Review status
 
-The 1.0.0 package checks passed on macOS, Linux and Windows with rzarr 3.1.2. Numerical comparisons and on-screen visual checks support this version. The atlas comprises digital designs prepared with AI assistance. Independent review of printed maps by practising cartographers and figure reproduction by scientists in the four disciplines remain scheduled for version 1.0.1.
+The 1.0.0 package checks passed on macOS, Linux and Windows with rzarr 3.1.2. Numerical comparisons and on-screen visual checks support this version. The atlas comprises digital designs prepared with AI assistance. Independent figure reproduction by scientists in the four disciplines remains scheduled for version 1.0.1. We have deferred the review of printed maps by practising cartographers.

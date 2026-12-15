@@ -120,7 +120,7 @@ for section,(title,note) in meta.items():
     items=[(r[0],r[2]) for r in rows]
     summary=intro('zplot   /   '+section,title,note)
     if section=='atlas':
-        summary+='<p class="fine">Digital proofs. Independent print review is scheduled for 1.0.1.</p>'
+        summary+='<p class="fine">Digital proofs. Independent print review is deferred.</p>'
     summary+=download(section+'.zip',{'atlas':'All atlas scripts','gallery':'All gallery scripts','examples':'All 100 scripts'}[section])
     summary+=search([r[1] for r in rows] if section!='gallery' else [],'Find a figure or R function')
     summary+=f'<div class="grid {section}">'
