@@ -283,5 +283,10 @@
     "cape-relief",
     "Table Mountain and Devil’s Peak",
     "Shaded relief in Cape Town with contours every 20 m and curved labels on the 100 m index contours"
+  ],
+  [
+    "boundaries",
+    "Coordinate grids along the Cape coast",
+    "Geographic ticks on two Lambert maps and metric ticks on a regional grid and a 200 km square around the Cape Peninsula"
   ]
 ]

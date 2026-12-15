@@ -177,10 +177,12 @@ for section,(title,note) in meta.items():
             extra='<div class="tools">'+download('print/'+k+'.pdf','Publication PDF')+download('print/'+k+'-A2.pdf','A2 poster PDF')+'</div><p class="fine">The first time that you run the script, it may download public data files. <a href="../design.html#sources">Data and projection notes</a></p>'
         if k == 'projections':
             extra += markdown(Path('source/projections.md').read_text())
-        if k in ('type-ticks','cape-relief'):
+        if k in ('type-ticks','cape-relief','boundaries'):
             extra += '<div class="tools">'+download('print/'+k+'.pdf','Publication PDF')+'</div>'
         if k == 'type-ticks':
             extra += '<p><a href="../guide.html#fonts-and-tick-marks">Set the font and tick direction in your R profile</a> or use <a href="../reference/zstrokes.html">zstrokes()</a> for one figure.</p>'
+        if k == 'boundaries':
+            extra += '<p>Use <a href="../reference/zcartography.html">zcartography()</a> to set the spacing in degrees or metres. The first run downloads and caches the 1:10 million layers from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>'
         if k == 'cape-relief':
             extra += '<p>North is at the top. The <a href="../reference/zrelief.html">contour labels</a> follow the smoothed elevation contours. The script downloads one <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen terrain tile</a> and requires the R packages <strong>png</strong> and <strong>digest</strong>. Global terrain data courtesy of the U.S. Geological Survey.</p>'
         if k == 'stroke-profiles':
@@ -215,6 +217,8 @@ for name in exports:
         if name in functions(Path(f'code/{key}.R').read_text()):
             sub='atlas' if key.startswith('m') else 'examples'
             related+=f'<li><a href="../{sub}/{key}.html">{esc(e["title"])}</a></li>'
+    if name in ('zcartography', 'zmap', 'zrotate', 'zframe'):
+        related += '<li><a href="../gallery/boundaries.html">Draw geographic and metric grids along the Cape coast</a></li>'
     if name in ('zlayout', 'zfigure', 'zinset'):
         related += '<li><a href="../gallery/aligned.html">Align two global maps with a depth section</a></li>'
     if name in ('zstrokes', 'zstyle', 'zmark', 'zfigure', 'zplot', 'zbasemap', 'zvectors'):

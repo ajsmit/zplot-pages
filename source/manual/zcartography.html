@@ -41,7 +41,8 @@ same position. Avoid singularities and choose room for both annotations.
   scale_unit = c("km", "nmi"),
   divisions = 1,
   interval = NULL,
-  sides = c("bottom", "left")
+  sides = c("bottom", "left"),
+  metric_interval = NULL
 )
 </code></pre>
 
@@ -51,7 +52,8 @@ same position. Avoid singularities and choose room for both annotations.
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
 <td>
-<p>Projected panel.</p>
+<p>Projected panel or a figure of projected panels, including
+the lobes of <code>zinterrupt()</code>.</p>
 </td></tr>
 <tr><td><code id="style">style</code></td>
 <td>
@@ -73,7 +75,9 @@ positions in the visible map.</p>
 </td></tr>
 <tr><td><code id="frame">frame</code></td>
 <td>
-<p>Alternating neatline subdivisions along the projected boundary.</p>
+<p>Use <code>"graduated"</code> for inward ticks at coordinate crossings.
+<code>TRUE</code> draws decorative alternating bands at equal distances along the
+outline. For rectangular bands at geographic intervals use <code>zframe()</code>.</p>
 </td></tr>
 <tr><td><code id="labels">labels</code></td>
 <td>
@@ -101,14 +105,23 @@ positions in the visible map.</p>
 </td></tr>
 <tr><td><code id="sides">sides</code></td>
 <td>
-<p>Labelled boundaries. Use bottom, top, left or right.</p>
+<p>Labelled boundaries. Choose bottom or top for meridians and
+left or right for parallels. On a complete polar map, longitudes appear
+around the rim by default. Explicit sides select sectors of the rim.</p>
+</td></tr>
+<tr><td><code id="metric_interval">metric_interval</code></td>
+<td>
+<p>Spacing in metres for <code>labels = "metres"</code>. Supply a
+single value or separate easting and northing intervals. The angular
+graticule uses <code>interval</code>. Set <code>graticule = FALSE</code> in <code>zmap()</code> for a
+metric grid alone.</p>
 </td></tr>
 </table>
 
 
 <h3>Value</h3>
 
-<p>A panel with editable cartographic settings.
+<p>A panel or figure with editable cartographic settings.
 </p>
 
 

@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "f3bbe491bb7b7ad77d5c8ef7b76525ff6088052f", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "99a94c93781590b72507570002b6a1746d761cee", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
@@ -528,7 +528,23 @@ zcartography(regional, labels = "degrees", interval = c(20, 10),
              sides = c("top", "right"))
 ```
 
-On a full polar map, `zcartography()` places longitude labels around the rim. To turn the text along the rim or place latitude labels on a particular meridian, use `labels = "none"` and draw the labels with `zmark()`. Supply positions in longitude and latitude, offsets in millimetres and angles in degrees anticlockwise from horizontal.
+Use `frame = "graduated"` to mark the positions where grid lines cross the map boundary. With `frame = TRUE`, the alternating bands have equal lengths along the outline and serve as decoration. For rectangular maps with bands at geographic intervals, use `zframe()`.
+
+You can label a projected grid in metres. Here we crop the map to a 200 km square around the Cape Peninsula and draw ticks every 50 km. The easting and northing labels retain their coordinates when you rotate the map.
+
+```r
+cape_grid <- zbasemap(
+  projection = 32734, extent = c(17, 23, -36, -31),
+  projected_extent = c(200000, 400000, 6120000, 6320000),
+  graticule = FALSE
+)
+zcartography(cape_grid, labels = "metres", metric_interval = 50000,
+             frame = "graduated")
+```
+
+For different intervals on each axis, supply the easting interval first, e.g. `metric_interval = c(50000, 25000)`. The [Cape coast example](gallery/boundaries.html) compares angular and metric grids. To label an interrupted map, pass the figure from `zinterrupt()` to `zcartography()`.
+
+On a full polar map, `zcartography()` places longitude labels around the rim by default. Use `sides` to select sectors of the rim. To turn the text along the rim or place latitude labels on a particular meridian, use `labels = "none"` and draw the labels with `zmark()`. Supply positions in longitude and latitude, offsets in millimetres and angles in degrees anticlockwise from horizontal.
 
 In the [worked example](gallery/projections.html), set `signed_example <- TRUE` and rerun the script. Compare 30°S with −30°, then look at the tilted longitudes on the Lambert map and the horizontal labels inside the polar circle. To try one change at a time, leave `signed_example` set to `FALSE` and edit the settings at the top of the script.
 
