@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two global maps above a section · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="paper wide"><span class="tag">Gallery   /   55</span><h1>Two global maps above a section</h1><p class="lead">Simulated surface temperatures in January and July with a July depth section along 9°W.</p><figure><a href="../img/aligned.png"><img src="../img/aligned.png" alt="Two global maps above a section. Simulated surface temperatures in January and July with a July depth section along 9°W"></a></figure><div class="tools"><a class="button" href="../code/aligned.R" download>Download R script ↓</a><a class="button" href="../img/aligned.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">library</span>(zplot)</span>
+<span></span>
+<span><span class="co"># Simulated temperature on a two-degree grid. The section follows 9 degrees west.</span></span>
+<span>lon <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">179</span>, <span class="dv">179</span>, <span class="dv">2</span>)</span>
+<span>lat <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">89</span>, <span class="dv">89</span>, <span class="dv">2</span>)</span>
+<span>depth <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">2000</span>, <span class="dv">20</span>)</span>
+<span>temperature <span class="ot">&lt;-</span> <span class="cf">function</span>(shift) {</span>
+<span>    <span class="fu">outer</span>(lat, lon, <span class="cf">function</span>(y, x)</span>
+<span>        <span class="dv">26</span> <span class="sc">-</span> <span class="dv">23</span> <span class="sc">*</span> <span class="fu">sin</span>((y <span class="sc">-</span> shift) <span class="sc">*</span> pi <span class="sc">/</span> <span class="dv">180</span>)<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">cos</span>(x <span class="sc">*</span> pi <span class="sc">/</span> <span class="dv">90</span>) <span class="sc">*</span> <span class="fu">cos</span>(y <span class="sc">*</span> pi <span class="sc">/</span> <span class="dv">180</span>))</span>
+<span>}</span>
+<span>scale <span class="ot">&lt;-</span> <span class="fu">zplot_scales</span>(<span class="at">cmap =</span> <span class="fu">c</span>(<span class="st">&quot;#26468C&quot;</span>, <span class="st">&quot;#18A88D&quot;</span>, <span class="st">&quot;#FFC657&quot;</span>), <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">30</span>))</span>
+<span>surface <span class="ot">&lt;-</span> <span class="cf">function</span>(shift, month) {</span>
+<span>    <span class="fu">zplot</span>(<span class="fu">temperature</span>(shift), <span class="at">coords =</span> <span class="fu">list</span>(<span class="at">lat =</span> lat, <span class="at">lon =</span> lon), <span class="at">title =</span> month,</span>
+<span>          <span class="at">label =</span> <span class="st">&quot;Temperature (\u00b0C)&quot;</span>, <span class="at">units =</span> <span class="st">&quot;degC&quot;</span>, <span class="at">scales =</span> scale)</span>
+<span>}</span>
+<span>jan <span class="ot">&lt;-</span> <span class="fu">surface</span>(<span class="sc">-</span><span class="dv">8</span>, <span class="st">&quot;January&quot;</span>)</span>
+<span>jul <span class="ot">&lt;-</span> <span class="fu">surface</span>(<span class="dv">8</span>, <span class="st">&quot;July&quot;</span>)</span>
+<span>maps <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">list</span>(jan, jul), zmap, <span class="at">graticule =</span> <span class="cn">FALSE</span>)</span>
+<span></span>
+<span><span class="co"># Use the July temperatures along the meridian as the surface of the section.</span></span>
+<span>water <span class="ot">&lt;-</span> <span class="fu">outer</span>(depth, <span class="fu">temperature</span>(<span class="dv">8</span>)[, <span class="fu">match</span>(<span class="sc">-</span><span class="dv">9</span>, lon)], <span class="cf">function</span>(z, t) <span class="dv">2</span> <span class="sc">+</span> (t <span class="sc">-</span> <span class="dv">2</span>) <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>z<span class="sc">/</span><span class="dv">580</span>))</span>
+<span>section <span class="ot">&lt;-</span> <span class="fu">zplot</span>(water, <span class="at">coords =</span> <span class="fu">list</span>(<span class="at">depth =</span> depth, <span class="at">lat =</span> lat), <span class="at">x =</span> <span class="st">&quot;lat&quot;</span>, <span class="at">y =</span> <span class="st">&quot;depth&quot;</span>,</span>
+<span>                 <span class="at">title =</span> <span class="st">&quot;July at 9\u00b0W&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Depth below the surface (m)&quot;</span>,</span>
+<span>                 <span class="at">xlab =</span> <span class="st">&quot;Latitude along the meridian&quot;</span>, <span class="at">label =</span> <span class="st">&quot;Temperature (\u00b0C)&quot;</span>,</span>
+<span>                 <span class="at">scales =</span> scale, <span class="at">contours =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">15</span>, <span class="dv">20</span>), <span class="at">contour_colour =</span> <span class="st">&quot;white&quot;</span>,</span>
+<span>                 <span class="at">contour_labels =</span> <span class="cn">TRUE</span>)</span>
+<span></span>
+<span><span class="co"># Mark the meridian in red on a small inset.</span></span>
+<span>locator <span class="ot">&lt;-</span> <span class="fu">zmark</span>(<span class="fu">zbasemap</span>(<span class="at">graticule =</span> <span class="cn">FALSE</span>), <span class="fu">rep</span>(<span class="sc">-</span><span class="dv">9</span>, <span class="fu">length</span>(lat)), lat, <span class="st">&quot;line&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;#CA382E&quot;</span>)</span>
+<span>locator <span class="ot">&lt;-</span> <span class="fu">zcompose</span>(locator, <span class="cf">function</span>(p, dpi) {</span>
+<span>    grid<span class="sc">::</span><span class="fu">grid.rect</span>(<span class="at">gp =</span> grid<span class="sc">::</span><span class="fu">gpar</span>(<span class="at">fill =</span> <span class="st">&quot;white&quot;</span>, <span class="at">col =</span> <span class="cn">NA</span>))</span>
+<span>    grid<span class="sc">::</span><span class="fu">pushViewport</span>(grid<span class="sc">::</span><span class="fu">viewport</span>(<span class="at">width =</span> <span class="fl">.92</span>, <span class="at">height =</span> <span class="fl">.92</span>))</span>
+<span>    <span class="fu">zdraw</span>(p, dpi, <span class="at">bare =</span> <span class="cn">TRUE</span>)</span>
+<span>    grid<span class="sc">::</span><span class="fu">popViewport</span>()</span>
+<span>})</span>
+<span>section <span class="ot">&lt;-</span> <span class="fu">zinset</span>(section, locator, <span class="at">box =</span> <span class="fu">c</span>(<span class="fl">.035</span>, <span class="fl">.06</span>, <span class="fl">.27</span>, <span class="fl">.24</span>))</span>
+<span></span>
+<span><span class="co"># The maps share a colour bar. Align the section with the outer edges of the pair.</span></span>
+<span>top <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(maps[[<span class="dv">1</span>]], maps[[<span class="dv">2</span>]], <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">share =</span> <span class="cn">TRUE</span>, <span class="at">font =</span> <span class="dv">10</span>,</span>
+<span>               <span class="at">title =</span> <span class="st">&quot;Seasonal surface temperature&quot;</span>)</span>
+<span>lower <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(section, <span class="at">font =</span> <span class="dv">10</span>, <span class="at">caption =</span> <span class="st">&quot;Simulated field on a two-degree grid&quot;</span>)</span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zlayout</span>(<span class="fu">c</span>(<span class="st">&quot;A&quot;</span>, <span class="st">&quot;B&quot;</span>), <span class="at">A =</span> top, <span class="at">B =</span> lower, <span class="at">align =</span> <span class="cn">TRUE</span>, <span class="at">heights =</span> <span class="fu">c</span>(<span class="dv">40</span>, <span class="dv">60</span>))</span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;aligned.png&quot;</span>, <span class="dv">180</span>, <span class="dv">210</span>, <span class="at">dpi =</span> <span class="dv">216</span>)</span></code></pre></div>
+</details>
+<p class="fine">You will also need grid. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zbasemap.html"><code>zbasemap()</code></a> &nbsp; <a href="../reference/zcompose.html"><code>zcompose()</code></a> &nbsp; <a href="../reference/zdraw.html"><code>zdraw()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zinset.html"><code>zinset()</code></a> &nbsp; <a href="../reference/zlayout.html"><code>zlayout()</code></a> &nbsp; <a href="../reference/zmark.html"><code>zmark()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zplot_scales.html"><code>zplot_scales()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="stroke-profiles.html">← Stroke weights for figures and maps</a><span></span></div></div></main>
+<footer><span>zplot 1.0.0.9001 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../guide.html#stroke-weights-for-figures-and-maps">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

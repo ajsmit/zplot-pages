@@ -48,7 +48,11 @@ span and use a full stop for an empty cell.</p>
 </td></tr>
 <tr><td><code id="align">align</code></td>
 <td>
-<p>Measure adjacent panels with equal widths in a row together.
+<p>Measure adjacent panels of equal width together. Across rows,
+align the left and right plotting edges of panels and figures that
+start or end at the same column. Empty cells, mosaics and custom
+compositions retain their allocated space. Alignment uses the device
+font and preserves map aspect ratios. Allow enough width for labels.
 Supply a complete <code>zfigure()</code> for a row with one shared colour bar.</p>
 </td></tr>
 </table>
@@ -64,6 +68,8 @@ Supply a complete <code>zfigure()</code> for a row with one shared colour bar.</
 
 <pre><code class='language-R'>p &lt;- zplot(volcano)
 zlayout(c("AA","BC"), A=p, B=zplot(1:5), C=zplot(5:1))
+pair &lt;- zfigure(p, p, ncol = 2, share = TRUE, assume_same_units = TRUE)
+zlayout(c("A", "B"), A = pair, B = zplot(colMeans(volcano)), align = TRUE)
 </code></pre>
 
 <hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>

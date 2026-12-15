@@ -268,5 +268,10 @@
     "stroke-profiles",
     "Stroke weights for figures and maps",
     "The same lynx series and southern African coastline drawn with light, standard and heavy strokes"
+  ],
+  [
+    "aligned",
+    "Two global maps above a section",
+    "Simulated surface temperatures in January and July with a July depth section along 9°W"
   ]
 ]

@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "a9db583abdcad0d89c6656b2f6f6a13dcc08d955", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "0e379ed0552f762bf03d294d4247c9c333c6d5a8", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
@@ -366,6 +366,8 @@ station <- zplot(sst, at = list(lon = znear(11.025, 0.001),
                  title = "Fixed station")
 zfigure(fig, station, ncol = 2, font = 9)
 ```
+
+To align the left and right edges of the map row with the station plot below, use `zlayout(c("A", "B"), A = fig, B = station, align = TRUE)`. The maps retain their aspect ratios. In the [worked example](https://ajsmit.github.io/zplot-pages/gallery/aligned.html), two global maps share a colour bar above a section with a longer axis title.
 
 Panels with different axes, such as a map and a section, can use the same colour key. When you combine separate fields with `zfigure(..., share = TRUE)`, **zplot** checks that their units agree. You must convert kelvin to degrees Celsius before combining them in one figure. If the units are missing, supply them with `units`, and use `units = "1"` for a variable without dimensions. Set `assume_same_units = TRUE` only after you have checked the units yourself.
 
