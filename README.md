@@ -17,7 +17,7 @@ The second command checks the links between pages, the number of images, that no
 
 ## Regenerate Lesson 3
 
-The [additional comparisons](https://ajsmit.github.io/zplot-pages/tutorials/t03.html#comparisons) use the development version of zplot linked in the lesson. Install **rzarr**, **sf** and **maps** for the coastal examples. After preparing the scripts, run `bash source/run.sh code/t03.R`. Check that R writes the main figure and all 12 additional figures. With version 1.0.0 the script draws the original figure and skips the extra comparisons.
+The [additional comparisons](https://ajsmit.github.io/zplot-pages/tutorials/t03.html#comparisons) use the development version of zplot linked in the lesson. Install **rzarr**, **sf** and **maps** for the coastal examples. After preparing the scripts, run `bash source/run.sh code/t03.R`. Check that R writes the main figure and all 13 additional figures. With version 1.0.0 the script draws the original figure and skips the extra comparisons.
 
 ## Revise the worked examples
 

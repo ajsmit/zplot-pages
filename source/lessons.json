@@ -56,6 +56,17 @@
         "packages": []
       },
       {
+        "key": "grid",
+        "heading": "When does the patch pass the fixed station?",
+        "lead": "The station is 11 km east and 10 km north of the origin. On which of the three days is the centre of the patch closest to the station? Compare the maps with the time series `q` you drew earlier.\n\nYou can pass `maps` and `q` directly to `zfigure()`. The three maps occupy the first three positions in the new grid, in the order you selected. The time series goes in the lower right. The maps still share one colour bar.",
+        "code": "fig <- zfigure(maps, q, ncol = 2, font = 9)\nprint(fig)",
+        "caption": "Simulated signal on days 3, 6 and 9 and the daily record at the fixed station.",
+        "after": "On day 6 the centre of the patch coincides with the station. Compare the signal there three days before and three days after the maximum. Why are the two values equal?\n\nIf you prefer to keep the maps in their original row above the time series, try `zmosaic(maps, q, ncol = 1)`.",
+        "width": 176,
+        "height": 148,
+        "packages": []
+      },
+      {
         "key": "sections",
         "heading": "Follow the patch along a transect",
         "lead": "Keep all 15 days and fix the northing instead. Now the horizontal axis shows time, the vertical axis shows distance east and colour shows the signal. Oceanographers and atmospheric scientists call a diagram of this kind a Hovmöller diagram.\n\nUse `panels_index` to repeat a selection by position. The relationship between `panels_at` and `panels_index` is the same as the relationship between `at` and `index`. Row 11 is 10 km north because the first row represents 0 km. The command `zplot(a, coords = xy, panels_at = list(y = c(10, 14)))` would select the same two rows by coordinate.",

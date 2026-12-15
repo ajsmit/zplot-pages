@@ -64,6 +64,10 @@ if (all(c("panels_at", "panels_index") %in% names(formals(zplot)))) {
   )
   zsave(maps, "lesson03-days.png", 178, 70, dpi = 215)
 
+  # When does the patch pass the fixed station?
+  fig <- zfigure(maps, q, ncol = 2, font = 9)
+  zsave(fig, "lesson03-grid.png", 176, 148, dpi = 215)
+
   # Follow the patch along a transect
   sections <- zplot(
     a,

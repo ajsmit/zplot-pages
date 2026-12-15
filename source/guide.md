@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "95f0ce1b4cb5bcc61913ebf6a647de076be8cddf", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "4532d12b844a7bd7c6ff953b0d9b6d1e7548ed81", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
@@ -357,6 +357,15 @@ fig
 ![Daily OSTIA sea surface temperature at the Angola–Benguela front on three dates in November 2019](img/sequence.png)
 
 Use `panels_at` to draw one panel for each date in the order you specify. With `at = list(time = range(dates))` you select all dates in the interval. Use `index = list(time = 3)` for the third date alone. With `panels_index = list(time = c(3, 1))` you draw the third date and then the first. The panels have the same colour scale. A date without any measurements keeps its place, and its scale comes from the other panels. Set `share = FALSE` if you want a separate scale for each panel, and supply `limits` if one of these panels is empty.
+
+To add a station record to the three maps, pass the figure and the time series to `zfigure()`. The maps occupy the first three positions in a two-by-two grid and share one colour bar. The station record occupies the lower right. To keep all three maps in one row above the time series, use `zmosaic(fig, station, ncol = 1)`.
+
+```r
+station <- zplot(sst, at = list(lon = znear(11.025, 0.001),
+                               lat = znear(-17.025, 0.001)),
+                 title = "Fixed station")
+zfigure(fig, station, ncol = 2, font = 9)
+```
 
 Panels with different axes, such as a map and a section, can use the same colour key. When you combine separate fields with `zfigure(..., share = TRUE)`, **zplot** checks that their units agree. You must convert kelvin to degrees Celsius before combining them in one figure. If the units are missing, supply them with `units`, and use `units = "1"` for a variable without dimensions. Set `assume_same_units = TRUE` only after you have checked the units yourself.
 
