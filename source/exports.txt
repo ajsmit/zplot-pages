@@ -59,6 +59,7 @@ zinspect
 zinterrupt
 zinterval
 zjoint
+zlabel
 zlayer
 zlayout
 zline

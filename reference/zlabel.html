@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zlabel() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zlabel()</h1><p class="lead">Set scientific labels with units, subscripts and powers</p>
+
+<h3>Description</h3>
+
+<p>Use the result as an axis title, colour scale label, heading or text mark.
+Ordinary text and unit symbols use the panel font. In a string, <code style="white-space: pre;">&#8288;_2&#8288;</code> is a
+subscript and <code style="white-space: pre;">&#8288;^-1&#8288;</code> is a superscript. Use grDevices::plotmath expressions
+for Greek letters, fractions or italic variables. zplot measures the full
+expression on the output device. Font availability can vary by device.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zlabel(text, units = NULL)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="text">text</code></td>
+<td>
+<p>One string or mathematical expression.</p>
+</td></tr>
+<tr><td><code id="units">units</code></td>
+<td>
+<p>Optional unit string or expression in parentheses.
+Separate unit symbols with spaces. Use <code>"degC"</code> for degrees Celsius.
+This argument sets the displayed label. Supply measurement metadata
+separately with the <code>units</code> argument of <code>zplot()</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A single R expression for use with plotmath.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>zplot(1:5, c(8, 7, 6, 5, 4),
+      xlab = zlabel("Time", "h"), ylab = zlabel("O_2", "mg L^-1"))
+zlabel(expression(Delta*T), "degC")
+</code></pre>
+
+<h3>Worked examples</h3><ul><li><a href="../gallery/math-labels.html">Set scientific labels and units</a></li></ul></article></main>
+<footer><span>zplot 1.5.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

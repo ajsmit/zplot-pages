@@ -34,13 +34,41 @@ zmark(p, 8, 12, "arrows", 48, 69, head = "open",
 
 Without `size_mm`, the head grows with the width of the shaft. Short arrows have smaller heads to fit the available space.
 
+## Symbol boundaries and Bézier paths
+
+[![Direction marks on straight segments, two return paths and an S-shaped curve connecting transparent symbols](img/bezier-links.png)](gallery/bezier-links.html)
+
+[PDF](print/bezier-links.pdf) · [SVG](print/bezier-links.svg) · [R script](code/bezier-links.R)
+
+A circle and a diamond of the same nominal size have different outlines. With [zmark()](reference/zmark.html), give the points and the arrow the same endpoint coordinates. The arrow now stops at the diamond, even when the fill is transparent. The order in which you add the marks is immaterial for calculating the join.
+
+```r
+library(zplot)
+
+p <- zplot(volcano, cmap = "forest") |>
+    zmark(c(10, 45), c(25, 65), pch = c(21, 23), size_mm = 6,
+          fill = NA, colour = "white")
+zmark(p, 10, 25, "arrows", 45, 65, bend = 35, colour = "white")
+```
+
+The sign of `bend` sets the side of the curve. Looking towards the destination, a positive angle turns left and a negative angle turns right. For an S-shaped path give the two control points as rows of a matrix. The first row controls the departure and the second controls the approach. The arrowhead follows the tangent at the symbol boundary.
+
+```r
+zmark(p, 10, 25, "arrows", 45, 65, colour = "white",
+      control = rbind(c(12, 60), c(43, 30)))
+```
+
+Automatic joins apply to planar segments and arrows where the endpoint coincides with a point mark. Supported R symbols are `pch` 0 to 2, 5, 6 and 15 to 25. When several points share a centre, the last supported point sets the boundary. Use `shorten_mm = 0` to draw to the centre. Ordinary data lines retain their course through each observation.
+
+On a map, zplot projects the control points before drawing the Bézier curve. Use these curves for schematic routes and annotation leaders. For a geodesic route, use `path = "geodesic"` without a bend or control points.
+
 ## Connect symbols, waves and coils
 
 [![A fish track with open circles, an acoustic signal from a tag to a hydrophone, a coiled lead and a radio link to a shore station](img/connections.png)](img/connections.png)
 
 [Telemetry PDF](print/connections.pdf) · [Complete R script](code/connections.R) · [Gallery example](gallery/connections.html)
 
-The circles on the left show successive positions of a tagged fish. Each circle has a radius of 1.45 mm. Setting `shorten_mm = 1.45` stops the line at each outline and leaves the centre transparent. For symbols of different sizes, give the start and end distances separately, e.g. `shorten_mm = c(2, 3)`. Choose the clearances to suit the symbols. Overlapping clearances leave no line to draw.
+The circles on the left show successive positions of a tagged fish. The script draws the circles directly with R’s grid package, so the example specifies the clearances in millimetres. Each circle has a radius of 1.45 mm. Setting `shorten_mm = 1.45` stops the line at each outline and leaves the centre transparent. For symbols of different sizes, give the start and end distances separately, e.g. `shorten_mm = c(2, 3)`. Choose the clearances to suit the symbols. Overlapping clearances leave no line to draw.
 
 The orange wave represents a signal and the blue coil represents a cable. Use plain lines between measurements, since extra oscillations could suggest variation in the observations. The following code saves the three connectors in `links.png` in your working directory.
 
@@ -85,6 +113,24 @@ series
 A flat cap (`"butt"`) stops at the endpoint. Both `"square"` and `"round"` extend half a stroke width beyond the endpoint. At corners, `"mitre"` gives a pointed join, `"bevel"` cuts across the corner and `"round"` rounds the corner. Shortened connectors have flat ends.
 
 [Compare caps and joins in the PDF](print/stroke-details.pdf) · [R script for the series and map](code/stroke-profiles.R)
+
+## Scientific labels and units
+
+[![The minimum and daily range of simulated dissolved oxygen concentration in serif and sans serif type](img/math-labels.png)](gallery/math-labels.html)
+
+[PDF](print/math-labels.pdf) · [SVG](print/math-labels.svg) · [R script](code/math-labels.R)
+
+Use [zlabel()](reference/zlabel.html) for chemical formulae and units. In `"O_2"` the 2 is a subscript. In `"mg L^-1"` the power of −1 applies to the litre. Unit symbols remain upright in the selected font.
+
+```r
+library(zplot)
+
+zplot(1:5, c(8, 7, 6, 5, 4),
+      xlab = zlabel("Time", "h"),
+      ylab = zlabel("Dissolved O_2", "mg L^-1"))
+```
+
+For Greek letters, italic variables or fractions you can supply an R mathematical expression, e.g. `zlabel(expression(Delta*T), "degC")`. The labels are measured on the output device. Installed fonts can differ between computers. A label controls the displayed text only. Use `units` in `zplot()` to record the units of the measurements.
 
 ## Set personal defaults
 

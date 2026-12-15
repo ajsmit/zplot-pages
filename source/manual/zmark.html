@@ -60,7 +60,9 @@ A missing coordinate splits a line.
   shorten_mm = 0,
   decoration = "plain",
   amplitude_mm = 1,
-  pitch_mm = NULL
+  pitch_mm = NULL,
+  bend = 0,
+  control = NULL
 )
 </code></pre>
 
@@ -152,9 +154,12 @@ Use <code>type = "arrows"</code> for a terminal arrowhead.</p>
 </td></tr>
 <tr><td><code id="shorten_mm">shorten_mm</code></td>
 <td>
-<p>Clearance in mm at both ends of planar segments or
-arrows. Supply two distances for the start and end respectively. The
-shortened path has flat ends. Overlapping clearances hide the connector.</p>
+<p>By default, planar segments and arrows end at the outlines
+of point marks at matching coordinates in the same panel. Both drawing
+orders work. Supported point symbols are 0 to 2, 5, 6 and 15 to 25.
+Set a clearance in mm to override both joins, or two distances for the
+start and end. Use zero to connect the centres. Overlapping clearances
+hide the connector.</p>
 </td></tr>
 <tr><td><code id="decoration">decoration</code></td>
 <td>
@@ -167,6 +172,19 @@ schematic. Short segments with too little space for a cycle stay straight.</p>
 successive peaks in mm. Waves default to a pitch of 5 mm and coils to
 3 mm. The pitch adjusts to fit a whole number of cycles.</p>
 </td></tr>
+<tr><td><code id="bend">bend</code></td>
+<td>
+<p>Departure angle in degrees for a cubic Bezier segment or
+arrow. Positive angles bend to the left looking from start to end.
+Supply one angle or one per connector, strictly between -90 and 90.</p>
+</td></tr>
+<tr><td><code id="control">control</code></td>
+<td>
+<p>Two rows of x and y control coordinates for one cubic
+Bezier segment or arrow, in the same units as the endpoints. On maps
+zplot projects the controls before drawing the curve. Use planar paths
+for schematic connections and geodesic paths for geographic distances.</p>
+</td></tr>
 </table>
 
 
@@ -178,7 +196,9 @@ successive peaks in mm. Waves default to a pitch of 5 mm and coils to
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zmark(zplot(volcano), 30, 40, size_mm = 3)
+<pre><code class='language-R'>zplot(volcano) |&gt;
+    zmark(c(10, 45), c(25, 65), pch = c(21, 23), size_mm = 6, fill = NA) |&gt;
+    zmark(10, 25, "arrows", 45, 65, bend = 35)
 zmark(zplot(volcano), c(10, 25, 40), c(15, 60, 70), "line",
       arrow_at = c(.3, .75), head = "curved")
 zmark(zplot(volcano), 10, 40, "segments", 50, 55, decoration = "wave")

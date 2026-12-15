@@ -303,5 +303,15 @@
     "connections",
     "Acoustic telemetry",
     "A schematic fish track, a signal from a tag to a hydrophone and a radio link between a buoy and a shore station"
+  ],
+  [
+    "bezier-links",
+    "Symbol boundaries and Bézier paths",
+    "Straight segments and curved arrows between transparent circles, squares, diamonds and triangles"
+  ],
+  [
+    "math-labels",
+    "Scientific labels and units",
+    "Serif and sans serif labels for a simulated daily cycle of dissolved oxygen concentration"
   ]
 ]
