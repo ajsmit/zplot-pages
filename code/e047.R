@@ -1,5 +1,8 @@
 # Model spread with missing members
-# Remove the first ten readings from two simulated members. Require sufficient coverage for each percentile estimate.
+# Two of the 12 simulated ensemble members have no data for the first ten days.
+# With support = .7, we calculate the percentiles only on days when at least 70%
+# of the members are available. Ten of the 12 members are enough (83%), so the
+# figure has no gap at the beginning.
 library(zplot)
 set.seed(5)
 t <- 1:80

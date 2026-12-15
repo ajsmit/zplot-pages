@@ -1,5 +1,7 @@
 # Monthly sample coverage
-# Separate valid observations from missing days using additive counts. Compare with the calendar length of each month.
+# Before we compare monthly means, we should know how many days they represent.
+# These bars show the observed and missing days in each month from May to
+# September 1973. Together they add up to the number of days in the month.
 library(zplot)
 d <- airquality
 t <- as.Date("1973-05-01") + seq_len(nrow(d)) - 1

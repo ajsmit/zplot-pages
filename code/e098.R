@@ -1,5 +1,8 @@
 # Two measures of spread
-# Place a joint portrait beside marginal cumulative distributions. Use a named two-row span to give the relationship more room.
+# Old Faithful has short and long eruptions. The large panel shows how the
+# waiting time is related to the duration of the eruption, and the two small
+# panels show the distribution of each variable. We use zlayout() to give the
+# main relationship more space.
 library(zplot)
 x <- faithful$eruptions
 y <- faithful$waiting

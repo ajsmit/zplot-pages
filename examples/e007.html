@@ -4,9 +4,12 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="paper wide"><span class="tag">007   /   Fields</span><h1>Regrid to unequal spacing</h1><p class="lead">Sample a regular surface more densely in the middle of the study area. The original survey still determines spatial resolution.</p><figure><a href="../img/e007.png"><img src="../img/e007.png" alt="Regrid to unequal spacing. Sample a regular surface more densely in the middle of the study area. The original survey still determines spatial resolution."></a></figure><div class="tools"><a class="button" href="../code/e007.R" download>Download R script ↓</a><a class="button" href="../img/e007.png" download>PNG ↓</a></div>
+<main><div class="paper wide"><span class="tag">007   /   Fields</span><h1>Regrid to unequal spacing</h1><p class="lead">Sometimes we need a finer grid in only one part of the study area. Here we interpolate to closely spaced columns in the middle of the hill. Remember that the new values are estimates, and that the original 10 m survey still determines how much detail we can resolve.</p><figure><a href="../img/e007.png"><img src="../img/e007.png" alt="Regrid to unequal spacing. Sometimes we need a finer grid in only one part of the study area. Here we interpolate to closely spaced columns in the middle of the hill. Remember that the new values are estimates, and that the original 10 m survey still determines how much detail we can resolve."></a></figure><div class="tools"><a class="button" href="../code/e007.R" download>Download R script ↓</a><a class="button" href="../img/e007.png" download>PNG ↓</a></div>
 <details id="code"><summary>Show R code</summary><pre><code># Regrid to unequal spacing
-# Sample a regular surface more densely in the middle of the study area. The original survey still determines spatial resolution.
+# Sometimes we need a finer grid in only one part of the study area. Here we
+# interpolate to closely spaced columns in the middle of the hill. Remember that
+# the new values are estimates, and that the original 10 m survey still
+# determines how much detail we can resolve.
 library(zplot)
 x &lt;- 10 * seq_len(ncol(volcano))
 y &lt;- 10 * seq_len(nrow(volcano))
@@ -15,7 +18,7 @@ gx &lt;- sort(unique(c(seq(10, 610, 30), seq(200, 400, 5))))
 fig &lt;- zregrid(a, x = gx, y = y, method = &quot;bilinear&quot;)
 
 zsave(fig, &quot;e007.png&quot;, 168, 121, dpi = 165)</code></pre></details>
-<p class="fine">Run the script in a writable directory. It exports the figure there. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zregrid.html"><code>zregrid()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="e006.html">← Two estimates of neighbourhood height</a><a href="e008.html">Coarser survey blocks →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>

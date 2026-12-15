@@ -1,5 +1,7 @@
 # Density of ternary observations
-# Generate positive simulated masses and normalise each sample separately. Compare counts with the total sample size.
+# With 1,000 samples in a ternary diagram, the points overlap and we can no
+# longer judge how many there are. We count them in small areas instead. The
+# masses are simulated and converted to proportions separately for each sample.
 library(zplot)
 set.seed(33)
 parts <- matrix(rgamma(3000, shape = rep(c(4, 3, 2), each = 1000)), ncol = 3)

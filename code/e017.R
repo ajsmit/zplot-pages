@@ -1,5 +1,7 @@
 # Range within survey blocks
-# Subtract the minimum from the maximum inside each occupied bin. Single observations give a range of zero.
+# How variable are the measurements inside each survey block? We subtract the
+# minimum from the maximum in every block. Be careful with blocks that have only
+# one observation, because their range is always zero.
 library(zplot)
 set.seed(207)
 x <- runif(85)

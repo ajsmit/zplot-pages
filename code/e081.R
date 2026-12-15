@@ -1,5 +1,8 @@
 # A winter departure at five metres
-# Compare July potential temperature with the mean of twelve monthly fields. Each month receives equal weight and missing months invalidate a cell.
+# How different is July from the average month in 2020? We calculate the mean of
+# the 12 monthly fields at a depth of 5 m and subtract it from July. The months
+# have equal weights, although they differ in length. A cell with any missing
+# month stays empty.
 library(zplot)
 file <- rzarr::zarr_example_netcdf("profiles")
 slice <- function(i, k = 1) zplot(file, variable = "temperature", index = list(time = i, depth = k))

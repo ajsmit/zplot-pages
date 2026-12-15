@@ -1,5 +1,8 @@
 # Irregular time intervals
-# Plot a simulated rate that changes only when a new reading arrives. Calculate total exposure from durations and rates.
+# Some quantities stay constant until the next reading arrives, and a sloping
+# line would be misleading. A step plot shows these changes correctly. The code
+# multiplies each rate by its duration and adds the results to obtain the total
+# exposure.
 library(zplot)
 edges <- c(0, 2, 5, 11, 12, 18, 24)
 rate <- c(.5, .9, .4, .1, .7, .2)

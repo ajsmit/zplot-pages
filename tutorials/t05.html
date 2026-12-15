@@ -1,28 +1,46 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>When two colours mean the same value · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<title>Colour scales for comparing fields · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="book"><aside><span class="tag">Beginners</span><a href="../tutorials/t01.html">01 &nbsp; Which side of the hill?</a><a href="../tutorials/t02.html">02 &nbsp; A survey is a sequence</a><a href="../tutorials/t03.html">03 &nbsp; One array, two questions</a><a href="../tutorials/t04.html">04 &nbsp; What does grey mean?</a><a href="../tutorials/t05.html" aria-current="page">05 &nbsp; When two colours mean the same value</a><span class="tag">Building analyses</span><a href="../tutorials/t06.html">06 &nbsp; Find the right water column</a><a href="../tutorials/t07.html">07 &nbsp; A Zarr slice through a moving front</a><a href="../tutorials/t08.html">08 &nbsp; Crossing the date line</a><a href="../tutorials/t09.html">09 &nbsp; Where should a contour go?</a><a href="../tutorials/t10.html">10 &nbsp; Agreement among ensemble members</a><span class="tag">Applied analyses</span><a href="../tutorials/t11.html">11 &nbsp; Which way is the wind blowing?</a><a href="../tutorials/t12.html">12 &nbsp; A field survey of plant communities</a><a href="../tutorials/t13.html">13 &nbsp; How long did the warm spell last?</a><a href="../tutorials/t14.html">14 &nbsp; Inside a three-dimensional field</a><a href="../tutorials/t15.html">15 &nbsp; A figure for a paper</a></aside><article>
-<span class="tag">Lesson 05 of 15   /   Beginners</span><h1>When two colours mean the same value</h1><p class="lead">Can we compare two dates by looking at their darkest cells? Only if the same colour represents the same measurement on both dates. We will deliberately add a fixed temperature increment and see how the choice of scale affects the comparison.</p><p class="fine">Load zplot. <a href="../design.html#installation">Setup instructions</a></p>
-<h2>Keep the units with the field</h2><p>Make a simulated temperature field in degrees Celsius. Add two degrees everywhere. Both panels use the same coordinate system and units, which allows a common key.</p><pre><code>library(zplot)
+<main><div class="book"><aside><span class="tag">Beginners</span><a href="../tutorials/t01.html">01 &nbsp; Which way is north in a matrix?</a><a href="../tutorials/t02.html">02 &nbsp; The order of observations along a transect</a><a href="../tutorials/t03.html">03 &nbsp; Maps and time series from one array</a><a href="../tutorials/t04.html">04 &nbsp; Missing values, zeroes and the edge of a survey</a><a href="../tutorials/t05.html" aria-current="page">05 &nbsp; Colour scales for comparing fields</a><span class="tag">Building analyses</span><a href="../tutorials/t06.html">06 &nbsp; Depth sections from a NetCDF file</a><a href="../tutorials/t07.html">07 &nbsp; A moving front on a map and through time</a><a href="../tutorials/t08.html">08 &nbsp; Drawing a route across the date line</a><a href="../tutorials/t09.html">09 &nbsp; How interpolation affects contours</a><a href="../tutorials/t10.html">10 &nbsp; Agreement among ensemble members</a><span class="tag">Applied analyses</span><a href="../tutorials/t11.html">11 &nbsp; Current arrows and wind barbs</a><a href="../tutorials/t12.html">12 &nbsp; Comparing plant communities among sites</a><a href="../tutorials/t13.html">13 &nbsp; Plotting warm events with gaps in the record</a><a href="../tutorials/t14.html">14 &nbsp; Slices and surfaces in three dimensions</a><a href="../tutorials/t15.html">15 &nbsp; Preparing a figure for a paper</a></aside><article>
+<span class="tag">Lesson 05 of 15   /   Beginners</span><h1>Colour scales for comparing fields</h1><p class="lead">Can we compare the temperature on two dates by looking at the colours? Only if the same colour represents the same temperature on both maps.</p><p>This sounds simple, but most plotting functions choose the colour limits separately for each figure. In this lesson we will add exactly 2 °C to a simulated field, so that we know the correct answer, and then see whether the figure shows the increase.</p>
+<p class="fine">For this lesson you need zplot. <a href="../design.html#installation">Setup instructions</a></p>
+<h2>Keep the units with the field</h2><p>We make a simulated temperature field in degrees Celsius with a warm centre. The function <code>panel()</code> draws a field with the same palette, units and colour limits every time.</p>
+<p>Providing <code>units = "degC"</code> has a practical benefit. When we ask <strong>zplot</strong> for a shared colour key later, it compares the units of the two panels first.</p>
+<pre><code>library(zplot)
+# A simulated field with a warm centre
 u &lt;- seq(-2,2,length.out=41)
 v &lt;- outer(u,u,function(y,x) 14+4*exp(-(x^2+y^2)))
+# Use the same palette, units and limits each time
 panel &lt;- function(a,title) zplot(a,units=&quot;degC&quot;,cmap=&quot;thermal&quot;,
   label=&quot;Temperature (°C)&quot;,title=title,limits=c(14,20))</code></pre>
-<h2>Compare on a common scale</h2><p>Use identical limits as well as the same palette. Then inspect the difference at the centre and near an edge. If you choose separate automatic limits, an additive change can disappear from the colour comparison.</p><pre><code>a &lt;- panel(v,&quot;First survey&quot;)
+<h2>Use one scale for both surveys</h2><p>The second survey is the first with two degrees added to every cell. Both panels use the limits 14 to 20 °C, and <code>share = TRUE</code> draws a single colour key for both surveys.</p>
+<p>What do you think would happen if each panel had its own limits? Each would extend from its own minimum to its own maximum, and the two maps would look identical. The increase of 2 °C would be visible only in the numbers on the two keys.</p>
+<pre><code># The second survey is 2 °C warmer
+a &lt;- panel(v,&quot;First survey&quot;)
 b &lt;- panel(v+2,&quot;Second survey&quot;)
+# Draw one colour key for both panels
 fig &lt;- zfigure(a,b,share=TRUE,ncol=2,font=9)
+# Check the smallest and largest difference
 print(range(b$z-a$z))
 print(fig)</code></pre>
-<figure><a href="../img/t05.png"><img src="../img/t05.png" alt="When two colours mean the same value. A shared key makes the comparison explicit. Keep a diverging scale for differences with a meaningful centre such as zero. An absolute temperature field can instead use a sequential scale."></a></figure><p>A shared key makes the comparison explicit. Keep a diverging scale for differences with a meaningful centre such as zero. An absolute temperature field can instead use a sequential scale.</p>
-<div class="callout"><h3>Try this yourself</h3><p>Suppose the second instrument supplied kelvin. Convert the measurements before calculating the difference and verify the increment in every cell.</p>
-<details><summary>Compare your answer</summary><pre><code>kelvin &lt;- v+2+273.15
+<figure><a href="../img/t05.png"><img src="../img/t05.png" alt="Simulated temperature in two surveys with a shared colour scale. The second survey is 2 °C warmer in every cell."></a><figcaption>Figure 1: Simulated temperature in two surveys with a shared colour scale. The second survey is 2 °C warmer in every cell.</figcaption></figure><p>With shared limits, the second survey is warmer everywhere, and we can see the difference at the centre as well as near the edges.</p>
+<p>The choice of palette depends on what you plot. Absolute temperatures are ordered from low to high, so a sequential palette is suitable. A map of differences usually has a meaningful midpoint at zero, and for such a map we use a diverging palette. You have seen the same rule in the Tangled Bank chapter on colour (see the link below).</p>
+
+<div class="callout"><h3>Do this now</h3><p>Suppose that the second instrument reported its temperatures in kelvin. Convert the measurements to degrees Celsius before you calculate the difference, and check that the increase is 2 °C in every cell.</p>
+
+<details><summary>Compare your answer</summary><pre><code># The second survey in kelvin
+kelvin &lt;- v+2+273.15
+# Convert to degrees Celsius, then subtract
 delta &lt;- kelvin-273.15-v
-stopifnot(max(abs(delta-2))&lt;1e-10)</code></pre><p>The minimum and maximum differences are both 2 °C. The conversion subtracts a constant from every temperature supplied in kelvin.</p><p>A new label alone leaves the values unchanged. In the next group of lessons we will inspect dimensions and units supplied with environmental files.</p></details></div>
+# Allow for rounding error
+stopifnot(max(abs(delta-2))&lt;1e-10)</code></pre><p>The difference is 2 °C in every cell. To convert kelvin to degrees Celsius, we subtract 273.15 from each value.</p>
+<p>Remember that changing the label on the colour key does not change the numbers in the field. Convert the values first, and then update the units and the label. In the next group of lessons we will inspect the units in files of environmental data.</p>
+</details></div>
 <a class="button" href="../code/t05.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/08-brewing.html">Tangled Bank · brewing</a></p>
-<div class="row"><a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a></div><div class="pager"><a href="t04.html">← What does grey mean?</a><a href="t06.html">Find the right water column →</a></div></article></div></main>
+<div class="row"><a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a></div><div class="pager"><a href="t04.html">← Missing values, zeroes and the edge of a survey</a><a href="t06.html">Depth sections from a NetCDF file →</a></div></article></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

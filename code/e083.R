@@ -1,5 +1,7 @@
 # A time–depth section
-# Select one geographic position in the four-dimensional array. A common colour scale follows the vertical structure across months.
+# How does the temperature of the water column change during the year? We select
+# one position in the ocean and keep depth and time. Follow the 290 K contour
+# from month to month to see when the warm layer is at its deepest.
 library(zplot)
 file <- rzarr::zarr_example_netcdf("profiles")
 slice <- function(i, k = 1) zplot(file, variable = "temperature", index = list(time = i, depth = k))

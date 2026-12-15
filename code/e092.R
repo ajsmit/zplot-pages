@@ -1,5 +1,8 @@
 # Threshold sensitivity in three dimensions
-# Keep the camera and scale fixed. Compare the surfaces bounding concentrations of 0.2 and 0.6 in the simulated body.
+# The size of an object can depend on our choice of threshold. We draw the same
+# simulated body at concentrations of 0.2 and 0.6, with the same camera
+# position. Which threshold would you choose, and how would you justify the
+# choice?
 library(zplot)
 u <- seq(-2, 2, length.out = 29)
 r <- outer(u, u, function(y, x) (x - .4 * y)^2 + y^2)

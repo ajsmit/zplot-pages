@@ -1,7 +1,9 @@
 # Steep slopes on Maunga Whau
-# Reverse the stored rows to place north at the top. Use metre coordinates before calculating slope angles.
+# To calculate a slope, we need horizontal distances and elevations in the same
+# unit. Both are in metres here. We reverse the columns of volcano to place west
+# on the left of the map, as in Lesson 1.
 library(zplot)
-h <- volcano[nrow(volcano):1, ]
+h <- volcano[, ncol(volcano):1]
 x <- 10 * (seq_len(ncol(h)) - 1)
 y <- 10 * (seq_len(nrow(h)) - 1)
 a <- zplot(h, coords = list(y = y, x = x), units = "m", aspect = "equal", xlab = "Easting (m)", ylab = "Northing (m)")

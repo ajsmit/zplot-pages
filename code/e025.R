@@ -1,5 +1,8 @@
 # Violin and individual records
-# Show the measurements alongside a smoothed distribution. Check which groups have repeated measurements.
+# A violin plot shows the shape of a distribution, but its smooth outline does
+# not show the number of observations. So, we add the individual measurements.
+# Petal lengths were recorded to the nearest millimetre, and many flowers share
+# the same value.
 library(zplot)
 x <- iris$Petal.Length
 y <- iris$Petal.Width

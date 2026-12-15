@@ -4,9 +4,11 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="paper wide"><span class="tag">085   /   Ocean and air</span><h1>A section with a coverage gap</h1><p class="lead">Select one longitude, remove five dates and mark the gap. Hatching distinguishes unavailable observations from cold water.</p><figure><a href="../img/e085.png"><img src="../img/e085.png" alt="A section with a coverage gap. Select one longitude, remove five dates and mark the gap. Hatching distinguishes unavailable observations from cold water."></a></figure><div class="tools"><a class="button" href="../code/e085.R" download>Download R script ↓</a><a class="button" href="../img/e085.png" download>PNG ↓</a></div>
+<main><div class="paper wide"><span class="tag">085   /   Ocean and air</span><h1>A section with a coverage gap</h1><p class="lead">We remove five days from an OSTIA time section to see how a gap should look. The hatching marks the missing days, so they cannot be confused with cold water. The original data are complete.</p><figure><a href="../img/e085.png"><img src="../img/e085.png" alt="A section with a coverage gap. We remove five days from an OSTIA time section to see how a gap should look. The hatching marks the missing days, so they cannot be confused with cold water. The original data are complete."></a></figure><div class="tools"><a class="button" href="../code/e085.R" download>Download R script ↓</a><a class="button" href="../img/e085.png" download>PNG ↓</a></div>
 <details id="code"><summary>Show R code</summary><pre><code># A section with a coverage gap
-# Select one longitude, remove five dates and mark the gap. Hatching distinguishes unavailable observations from cold water.
+# We remove five days from an OSTIA time section to see how a gap should look.
+# The hatching marks the missing days, so they cannot be confused with cold
+# water. The original data are complete.
 library(zplot)
 store &lt;- rzarr::zarr_example(example = &quot;ostia&quot;)
 sst &lt;- rzarr::zarr_lazy(store, &quot;sea_surface_temperature&quot;)
@@ -15,7 +17,7 @@ p$z[, 11:15] &lt;- NA
 fig &lt;- zmissing(p)
 
 zsave(fig, &quot;e085.png&quot;, 168, 121, dpi = 165)</code></pre></details>
-<p class="fine">Explicit imports include rzarr. Run the script in a writable directory. It exports the figure there. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<p class="fine">You will also need rzarr. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zmissing.html"><code>zmissing()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="e084.html">← Two views of a coastal front</a><a href="e086.html">Temperature change over a fortnight →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>

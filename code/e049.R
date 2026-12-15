@@ -1,5 +1,8 @@
 # A cold spell across leap day
-# Preserve the sign of a negative anomaly and supply the lower threshold. Inspect 29 February on the calendar axis.
+# A cold spell is the reverse of a warm event, so the anomaly is negative and
+# the threshold is below the seasonal mean. We set cold = TRUE to shade the area
+# below the threshold. The record includes 29 February 2024, which must appear
+# on the date axis.
 library(zplot)
 t <- as.Date("2024-02-20") + 0:19
 v <- 15 - 4 * exp(-((1:20 - 10) / 4)^2)

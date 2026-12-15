@@ -1,7 +1,9 @@
 # Visibility from a lookout
-# Place the observer two metres above a selected grid cell. The visibility calculation uses only the elevation surface.
+# Which parts of the hill can you see from one position? We place an observer 2
+# m above the ground and test the line of sight to every cell. The calculation
+# uses only the elevations, so it ignores trees and buildings.
 library(zplot)
-h <- volcano[nrow(volcano):1, ]
+h <- volcano[, ncol(volcano):1]
 x <- 10 * (seq_len(ncol(h)) - 1)
 y <- 10 * (seq_len(nrow(h)) - 1)
 a <- zplot(h, coords = list(y = y, x = x), units = "m", aspect = "equal", xlab = "Easting (m)", ylab = "Northing (m)")

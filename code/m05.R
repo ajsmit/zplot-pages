@@ -1,5 +1,8 @@
 # Waterways of the lower Amazon
-# Trace the main channel from the confluence near Manaus to the Atlantic. Equal line widths describe the mapped river network, without implying equal discharge.
+# Trace the main channel from the confluence near Manaus to the Atlantic. All of
+# the rivers are drawn with the same line width, although the amount of water
+# that they transport differs greatly. The map shows where the rivers are and
+# tells us nothing about their discharge.
 library(zplot)
 cache <- Sys.getenv("ZPLOT_CACHE", tools::R_user_dir("zplot", "cache"))
 dir.create(cache, recursive = TRUE, showWarnings = FALSE)

@@ -1,5 +1,7 @@
 # A densely sampled curve
-# Rasterise the point cloud separately so axis lettering and reference lines remain sharp in a PDF.
+# A scatter plot of 40,000 points produces a very large PDF file. We save the
+# points as an image but keep the axes, labels and reference curve as lines and
+# text, which remain sharp when you enlarge the figure.
 library(zplot)
 set.seed(21)
 x <- rnorm(40000)

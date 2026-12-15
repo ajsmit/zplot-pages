@@ -1,5 +1,8 @@
 # Concentration of samples
-# Compare rectangular and hexagonal counts for simulated measurements with the same sample size.
+# When many points overlap, we can count them in bins. Here we compare
+# rectangles with hexagons for the same simulated observations. The number of
+# observations is identical, so any difference in the pattern comes from the
+# shape and position of the bins.
 library(zplot)
 set.seed(207)
 x <- runif(85)

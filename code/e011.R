@@ -1,5 +1,8 @@
 # Nearest station domains
-# Assign the closest simulated observation to each location. Mark the stations to see which estimates represent large areas.
+# The simplest way to fill a map from scattered stations is to give every
+# location the value of its nearest station. The white points show the stations.
+# Look for large areas that depend on a single observation, because the
+# estimates are least certain there.
 library(zplot)
 set.seed(207)
 x <- runif(85)

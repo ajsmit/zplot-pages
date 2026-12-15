@@ -13,7 +13,7 @@ fetch <- function(field) {
   stopifnot(digest::digest(file = f, algo = "sha256") == hash)
   f
 }
-## m01 | Oceanography | The seasonal contrast at sea | Subtract January from July at each ocean cell. The sign distinguishes opposite seasonal cycles across the equator. A two-month difference measures neither a trend nor the full annual range.
+## m01 | Oceanography | The seasonal contrast at sea | How much warmer is the sea in July than in January? We subtract January from July in each ocean cell. The colours change from one hemisphere to the other because the seasons are opposite. Keep in mind that this is a difference between two months. It does not show a long-term trend, and the full annual range may be larger.
 @cache
 @noaa
 f <- fetch("sst")
@@ -30,7 +30,7 @@ p <- zmap(b$z - a$z, coords = list(lat = a$y, lon = a$x),
 fig <- zfigure(p, title = "The seasonal contrast at sea", font = 12,
   subtitle = "01    /    Sea surface temperature     ·     Pacific centre     ·     1991–2020",
   caption = "NOAA ERSST v5, 2° grid. Bilinear display. Grey marks missing values. Natural Earth, 1:50 million. Robinson projection.")
-## m02 | Oceanography | The margins of the Caribbean | Compare the shallow banks around the Bahamas with the deep basins south of Cuba. The polygons generalise depth contours and cannot resolve navigational hazards.
+## m02 | Oceanography | The margins of the Caribbean | Compare the shallow banks around the Bahamas with the deep basins south of Cuba. Each colour represents a range of depths. The depth contours have been simplified for mapping at this scale, so small reefs and other hazards are missing and the map is unsuitable for navigation.
 @cache
 sea <- zearth_data(10, layers = c("land","coast"), depths = c(200,1000,3000,5000,7000),
                    cache = cache, download = TRUE)
@@ -42,7 +42,7 @@ p <- zbasemap(projection = "mercator", extent = c(-90,-59,9,28), coast = FALSE, 
 fig <- zfigure(p, title = "The margins of the Caribbean", font = 12,
   subtitle = "02    /    Continental shelves, banks and trenches",
   caption = "Natural Earth, 1:10 million. Generalised SRTM Plus bathymetry. Mercator projection. Unsuitable for navigation.")
-## m03 | Atmospheric science | Winter air over Antarctica | Follow the labelled isotherms around the pole at 500 hPa. This pressure surface varies in height, so the field represents a level in the atmosphere above the surface.
+## m03 | Atmospheric science | Winter air over Antarctica | Follow the labelled isotherms around the South Pole. They show the air temperature in July where the pressure is 500 hPa, which is several kilometres above sea level. The height of this pressure surface varies from place to place.
 @cache
 @noaa
 a <- zplot(fetch("air"), variable="air", at=list(level=500), index=list(time=7),
@@ -53,7 +53,7 @@ p <- zmap(a,projection="south_polar",extent=c(-180,180,-90,-45),central_longitud
 fig <- zfigure(p, title="Winter air over Antarctica", font=12,
   subtitle="03    /    July at 500 hPa     ·     1991–2020",
   caption="NOAA NCEP/NCAR Reanalysis 1. Bilinear display of a 2.5° grid. Coastlines from maps. South polar stereographic projection.")
-## m04 | Geology | Earthquakes beneath the Fiji region | Compare epicentres by focal depth across the date line. The three panels use the same map extent and point size. Counts describe the supplied sample, so the panels cannot establish annual earthquake rates.
+## m04 | Geology | Earthquakes beneath the Fiji region | Do deep and shallow earthquakes occur in the same places? We divide the events in the quakes dataset into three depth classes and draw them on maps with the same extent, across the 180° meridian. The counts describe only the events in this dataset, so we cannot use them to calculate the number of earthquakes per year.
 @cache
 coast <- zearth_data(10,layers=c("land","coast"),cache=cache,download=TRUE)
 groups <- cut(quakes$depth, c(0,70,300,Inf), right=FALSE)
@@ -71,7 +71,7 @@ one <- function(i) {
 fig <- zfigure(one(1),one(2),one(3),ncol=3,font=10,
   title="Earthquakes beneath the Fiji region", subtitle="04    /    Focal depth and number of events",
   caption="R datasets, quakes. Each point locates one epicentre. Natural Earth, 1:10 million. Mercator projection centred on 180°.")
-## m05 | Geography | Waterways of the lower Amazon | Trace the main channel from the confluence near Manaus to the Atlantic. Equal line widths describe the mapped river network, without implying equal discharge.
+## m05 | Geography | Waterways of the lower Amazon | Trace the main channel from the confluence near Manaus to the Atlantic. All of the rivers are drawn with the same line width, although the amount of water that they transport differs greatly. The map shows where the rivers are and tells us nothing about their discharge.
 @cache
 p <- zbasemap(projection="mercator", extent=c(-66,-46,-9,4), coast=FALSE, graticule=FALSE) |>
   zearth(scale=10,layers=c("land","rivers","lakes","coast"),cache=cache,download=TRUE,key=FALSE,
@@ -84,7 +84,7 @@ p <- zbasemap(projection="mercator", extent=c(-66,-46,-9,4), coast=FALSE, gratic
 fig <- zfigure(p,title="Waterways of the lower Amazon",font=12,
   subtitle="05    /    Channels, lakes and selected cities in northern Brazil",
   caption="Natural Earth, 1:10 million. Red dots indicate approximate city centres. Mercator projection.")
-## m06 | Oceanography | The reach of tropical surface water | Count monthly means of at least 28 °C for each ocean cell. Require all twelve months so incomplete records cannot resemble a short warm season. The threshold describes temperature alone.
+## m06 | Oceanography | The reach of tropical surface water | For how many months of the year is the sea surface at 28 °C or warmer? We count the months in each cell, using the mean conditions for 1991–2020. A cell must have data for all 12 months. Otherwise, missing months would make the warm season look shorter than it is.
 @cache
 @noaa
 f <- fetch("sst")
@@ -99,7 +99,7 @@ p <- zmap(n,coords=list(lat=a$y,lon=a$x),projection="mercator",extent=c(25,158,-
 fig <- zfigure(p,title="The reach of tropical surface water",font=12,
   subtitle="06    /    Indian Ocean and western Pacific     ·     1991–2020",
   caption="NOAA ERSST v5. Counts from twelve monthly climatologies on the native 2° grid. Grey indicates incomplete coverage. Natural Earth, 1:50 million. Mercator projection.")
-## m07 | Atmospheric science | Between two pressure levels | Subtract the July air temperature at 300 hPa from the temperature at 700 hPa. Pressure alone gives no geometric separation, so the difference has units of degrees Celsius per layer.
+## m07 | Atmospheric science | Between two pressure levels | How much colder is the air higher up in the atmosphere? We subtract the July temperature at 300 hPa from the temperature at 700 hPa. The distance between these two pressure levels varies, so the map shows the difference in °C between the levels and not the change per kilometre.
 @cache
 @noaa
 f <- fetch("air")
@@ -113,7 +113,7 @@ p <- zmap(a$z-b$z,coords=list(lat=a$y,lon=a$x),projection="equalearth",
 fig <- zfigure(p,title="Between two pressure levels",font=12,
   subtitle="07    /    July air temperature at 700 hPa minus 300 hPa     ·     1991–2020",
   caption="NOAA NCEP/NCAR Reanalysis 1. Contours every 5 °C. The lower level can intersect high terrain. Bilinear display, 2.5° grid. Coastlines from maps. Equal Earth projection.")
-## m08 | Geography | A thousand kilometres from shore | Compare equal ground distances from six coastal cities. Changing circle shape reflects the projection. Each perimeter follows the WGS84 ellipsoid, including the arcs over land.
+## m08 | Geography | A thousand kilometres from shore | Every circle has a radius of 1,000 km around one of six cities. Why do they have different shapes and sizes on the page? The distances are equal on the Earth, and the differences come from the Robinson projection. The circles ignore the coastline, so parts of them cross the land.
 @cache
 town <- c("Lisbon","Dakar","Recife","Cape Town","New York","Reykjavík")
 lon <- c(-9.14,-17.45,-34.88,18.42,-74.01,-21.94)
@@ -129,7 +129,7 @@ p <- zsymbol(p,lon,lat,"station",2.6,fill="white") |>
 fig <- zfigure(p,title="A thousand kilometres from shore",font=12,
   subtitle="08    /    A common distance from six Atlantic cities",
   caption="Red circles mark 1,000 km from approximate city centres on WGS84. Natural Earth, 1:50 million. Robinson projection centred on 24°W.")
-## m09 | Earth science | The submarine relief of Japan | Follow the 7,000 m and 8,000 m boundaries east of the islands. Generalised depth polygons resolve the trench system at regional scale. The contours omit small seabed features.
+## m09 | Earth science | The submarine relief of Japan | Follow the 7,000 m and 8,000 m contours east of Japan. They show the deep trenches of the western Pacific. The depths have been simplified, which is suitable for a regional map, but small features on the seabed are not shown.
 @cache
 sea <- zearth_data(10,layers=c("land","coast","lakes"),depths=c(200,1000,3000,5000,6000,7000,8000),
                    cache=cache,download=TRUE)
@@ -143,7 +143,7 @@ p <- zbasemap(projection="mercator",extent=c(124,156,25,46),coast=FALSE,graticul
 fig <- zfigure(p,title="The submarine relief of Japan",font=12,
   subtitle="09    /    Shelf seas and the western Pacific trench system",
   caption="Natural Earth, 1:10 million. Generalised SRTM Plus bathymetry. Mercator projection. Unsuitable for navigation.")
-## m10 | Oceanography | The thermal gradient across the Southern Ocean | Estimate the magnitude of the meridional temperature gradient with a centred difference across four degrees of latitude. A high value locates a sharp north–south contrast on the grid. Estimating current speed requires additional information.
+## m10 | Oceanography | The thermal gradient across the Southern Ocean | Where does the sea surface temperature change most rapidly from north to south? For each cell we compare the temperatures 2° to the north and 2° to the south. High values mark the strongest contrasts. Strong fronts are often associated with strong currents, but we need more than temperature to calculate a current speed.
 @cache
 @noaa
 a <- zplot(fetch("sst"),variable="sst",index=list(time=1))

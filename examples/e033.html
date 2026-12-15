@@ -4,9 +4,12 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="paper wide"><span class="tag">033   /   Models</span><h1>Residual dependence on wind</h1><p class="lead">Plot departures from a temperature-only model against a different predictor. Use the horizontal line as a zero reference.</p><figure><a href="../img/e033.png"><img src="../img/e033.png" alt="Residual dependence on wind. Plot departures from a temperature-only model against a different predictor. Use the horizontal line as a zero reference."></a></figure><div class="tools"><a class="button" href="../code/e033.R" download>Download R script ↓</a><a class="button" href="../img/e033.png" download>PNG ↓</a></div>
+<main><div class="paper wide"><span class="tag">033   /   Models</span><h1>Residual dependence on wind</h1><p class="lead">Temperature explains part of the variation in ozone. Is there anything left for wind to explain? We plot the residuals of the temperature model against wind speed. A pattern around the zero line suggests that wind belongs in the model.</p><figure><a href="../img/e033.png"><img src="../img/e033.png" alt="Residual dependence on wind. Temperature explains part of the variation in ozone. Is there anything left for wind to explain? We plot the residuals of the temperature model against wind speed. A pattern around the zero line suggests that wind belongs in the model."></a></figure><div class="tools"><a class="button" href="../code/e033.R" download>Download R script ↓</a><a class="button" href="../img/e033.png" download>PNG ↓</a></div>
 <details id="code"><summary>Show R code</summary><pre><code># Residual dependence on wind
-# Plot departures from a temperature-only model against a different predictor. Use the horizontal line as a zero reference.
+# Temperature explains part of the variation in ozone. Is there anything left
+# for wind to explain? We plot the residuals of the temperature model against
+# wind speed. A pattern around the zero line suggests that wind belongs in the
+# model.
 library(zplot)
 d &lt;- subset(airquality, complete.cases(Ozone, Temp, Wind))
 x &lt;- (d$Temp - 32) * 5 / 9
@@ -15,7 +18,7 @@ m &lt;- lm(y ~ x)
 fig &lt;- zplot(d$Wind, resid(m), type = &quot;scatter&quot;, xlab = &quot;Wind (mph)&quot;, ylab = &quot;Residual ozone (ppb)&quot;) |&gt; zreference()
 
 zsave(fig, &quot;e033.png&quot;, 168, 121, dpi = 165)</code></pre></details>
-<p class="fine">Run the script in a writable directory. It exports the figure there. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zreference.html"><code>zreference()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="e032.html">← A curved temperature response</a><a href="e034.html">Comparing monthly fits →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>

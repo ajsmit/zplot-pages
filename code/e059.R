@@ -1,5 +1,8 @@
 # A gap in the velocity field
-# Remove both components along a vertical strip. Streamlines should stop at the missing cells.
+# What should a streamline do when it reaches an area without data? We remove
+# both velocity components from a vertical strip. The streamlines stop at the
+# gap, because we cannot know the direction of the flow inside it without
+# measurements there.
 library(zplot)
 x <- seq(-3, 3, length.out = 35)
 u <- -outer(x, rep(1, length(x)))

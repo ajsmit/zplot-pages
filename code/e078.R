@@ -1,5 +1,8 @@
 # Mixing two sediment sources
-# Connect mixtures of two end members in a ternary diagram. Check that all compositions sum to one.
+# Suppose that the sediment in an estuary is a mixture from two sources. Each
+# mixture consists of sand, silt and clay, and all the possible mixtures lie on
+# a straight line between the sources. The code confirms that the three
+# fractions add up to one.
 library(zplot)
 f <- seq(0, 1, .1)
 a <- outer(f, c(.7, .2, .1)) + outer(1 - f, c(.1, .3, .6))

@@ -1,5 +1,7 @@
 # Spatial observations at depth
-# Colour simulated samples by their distance from a dipping plane. Depth increases downwards.
+# These simulated samples are spread through a block of sediment. Their colours
+# show the distance from a sloping plane, which could represent a fault or the
+# boundary between two layers. Depth increases downwards.
 library(zplot)
 set.seed(71)
 x <- matrix(runif(1800), ncol = 3)

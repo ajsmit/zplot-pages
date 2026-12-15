@@ -1,5 +1,7 @@
 # A changing seasonal range
-# Generate a deterministic cycle with a widening range. Draw the bounds separately from the seasonal mean.
+# The mean of a seasonal cycle can stay the same while its range increases. We
+# simulate two years of temperature and draw the mean as a line and the range as
+# a ribbon. Follow the width of the ribbon from the beginning to the end.
 library(zplot)
 t <- 1:730
 v <- 16 + 3 * sin(2 * pi * t / 365)

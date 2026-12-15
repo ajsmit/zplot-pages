@@ -1,5 +1,7 @@
 # The seasonal distribution of peaks
-# Assign dates above the empirical upper decile to monthly lanes. Check whether a cluster represents repeated high days.
+# On which days was ozone unusually high? We select the days above the 90th
+# percentile and place them on one row per month. When several marks are close
+# together, they may belong to a single episode lasting for days.
 library(zplot)
 d <- airquality
 t <- as.Date("1973-05-01") + seq_len(nrow(d)) - 1

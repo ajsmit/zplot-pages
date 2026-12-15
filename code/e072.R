@@ -1,5 +1,8 @@
 # Observed richness across sites
-# Count species with positive scores in each quadrat. Overlay the site values on management-specific boxes.
+# Species richness is the number of species present at a site, whatever their
+# abundance. We count the species with a score above zero and group the sites by
+# management type. The points show every site, since some of the groups have
+# only a few.
 library(zplot)
 data("dune", package = "vegan")
 data("dune.env", package = "vegan")

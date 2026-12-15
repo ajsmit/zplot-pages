@@ -4,9 +4,12 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="paper wide"><span class="tag">009   /   Fields</span><h1>Regions separated by a barrier</h1><p class="lead">Compare smoothing across a simulated step with smoothing restricted to either side of a boundary.</p><figure><a href="../img/e009.png"><img src="../img/e009.png" alt="Regions separated by a barrier. Compare smoothing across a simulated step with smoothing restricted to either side of a boundary."></a></figure><div class="tools"><a class="button" href="../code/e009.R" download>Download R script ↓</a><a class="button" href="../img/e009.png" download>PNG ↓</a></div>
+<main><div class="paper wide"><span class="tag">009   /   Fields</span><h1>Regions separated by a barrier</h1><p class="lead">A fault or a narrow peninsula can separate two places that are close together. We simulate a step in elevation and smooth the surface twice. In the second panel each side is smoothed separately, so values from one side do not affect the other.</p><figure><a href="../img/e009.png"><img src="../img/e009.png" alt="Regions separated by a barrier. A fault or a narrow peninsula can separate two places that are close together. We simulate a step in elevation and smooth the surface twice. In the second panel each side is smoothed separately, so values from one side do not affect the other."></a></figure><div class="tools"><a class="button" href="../code/e009.R" download>Download R script ↓</a><a class="button" href="../img/e009.png" download>PNG ↓</a></div>
 <details id="code"><summary>Show R code</summary><pre><code># Regions separated by a barrier
-# Compare smoothing across a simulated step with smoothing restricted to either side of a boundary.
+# A fault or a narrow peninsula can separate two places that are close together.
+# We simulate a step in elevation and smooth the surface twice. In the second
+# panel each side is smoothed separately, so values from one side do not affect
+# the other.
 library(zplot)
 x &lt;- 10 * seq_len(ncol(volcano))
 y &lt;- 10 * seq_len(nrow(volcano))
@@ -16,7 +19,7 @@ a$z &lt;- a$z + 40 * (region - 1)
 fig &lt;- zfigure(zsmooth(a, 4), zsmooth(a, 4, region = region), share = TRUE, assume_same_units = TRUE, ncol = 2, title = &quot;Unrestricted and restricted means&quot;)
 
 zsave(fig, &quot;e009.png&quot;, 168, 121, dpi = 165)</code></pre></details>
-<p class="fine">Run the script in a writable directory. It exports the figure there. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zsmooth.html"><code>zsmooth()</code></a></div><div class="pager"><a href="e008.html">← Coarser survey blocks</a><a href="e010.html">An elevation frequency curve →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>

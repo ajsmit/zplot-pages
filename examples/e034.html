@@ -4,9 +4,12 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="paper wide"><span class="tag">034   /   Models</span><h1>Comparing monthly fits</h1><p class="lead">Fit separate temperature relationships for each calendar month. Check sample sizes before comparing confidence bands.</p><figure><a href="../img/e034.png"><img src="../img/e034.png" alt="Comparing monthly fits. Fit separate temperature relationships for each calendar month. Check sample sizes before comparing confidence bands."></a></figure><div class="tools"><a class="button" href="../code/e034.R" download>Download R script ↓</a><a class="button" href="../img/e034.png" download>PNG ↓</a></div>
+<main><div class="paper wide"><span class="tag">034   /   Models</span><h1>Comparing monthly fits</h1><p class="lead">Does the relationship between temperature and ozone change through the season? We fit a separate line for each month. The number of observations is in the title of each panel, so check it before you compare the widths of the confidence bands.</p><figure><a href="../img/e034.png"><img src="../img/e034.png" alt="Comparing monthly fits. Does the relationship between temperature and ozone change through the season? We fit a separate line for each month. The number of observations is in the title of each panel, so check it before you compare the widths of the confidence bands."></a></figure><div class="tools"><a class="button" href="../code/e034.R" download>Download R script ↓</a><a class="button" href="../img/e034.png" download>PNG ↓</a></div>
 <details id="code"><summary>Show R code</summary><pre><code># Comparing monthly fits
-# Fit separate temperature relationships for each calendar month. Check sample sizes before comparing confidence bands.
+# Does the relationship between temperature and ozone change through the season?
+# We fit a separate line for each month. The number of observations is in the
+# title of each panel, so check it before you compare the widths of the
+# confidence bands.
 library(zplot)
 d &lt;- subset(airquality, complete.cases(Ozone, Temp, Wind))
 x &lt;- (d$Temp - 32) * 5 / 9
@@ -16,7 +19,7 @@ panels &lt;- lapply(split(seq_along(x), d$Month), function(i) zfit(x[i], y[i], t
 fig &lt;- do.call(zfigure, c(panels, list(ncol = 3, font = 8)))
 
 zsave(fig, &quot;e034.png&quot;, 168, 121, dpi = 165)</code></pre></details>
-<p class="fine">Run the script in a writable directory. It exports the figure there. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zfit.html"><code>zfit()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="e033.html">← Residual dependence on wind</a><a href="e035.html">Diagnostics for an additive regression →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>

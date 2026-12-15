@@ -1,5 +1,8 @@
 # An externally supplied warm episode
-# Use a supplied event window with daily observations and seasonal thresholds. Check that the peak date agrees with the maximum.
+# We normally detect warm events with another package and use zplot only to draw
+# the figure. Here the event, daily temperatures, seasonal mean and threshold
+# are all simulated. Check that the peak date in the event table is also the
+# warmest day of the record.
 library(zplot)
 t <- as.Date("2024-02-20") + 0:19
 v <- 15 + 4 * exp(-((1:20 - 10) / 4)^2)

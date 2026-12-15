@@ -1,5 +1,8 @@
 # Bandwidth and apparent modes
-# Draw the same measurements with two explicit kernel widths. Look for peaks that disappear under heavier smoothing.
+# A density curve depends on the bandwidth that we choose. A narrow bandwidth
+# shows many small peaks, which a wide one joins into fewer, broader peaks. If a
+# peak disappears after a small change in the bandwidth, be careful about giving
+# it a biological meaning.
 library(zplot)
 x <- iris$Petal.Length
 y <- iris$Petal.Width

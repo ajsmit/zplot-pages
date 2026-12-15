@@ -4,16 +4,18 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="paper wide"><span class="tag">083   /   Ocean and air</span><h1>A time–depth section</h1><p class="lead">Select one geographic position in the four-dimensional array. A common colour scale follows the vertical structure across months.</p><figure><a href="../img/e083.png"><img src="../img/e083.png" alt="A time–depth section. Select one geographic position in the four-dimensional array. A common colour scale follows the vertical structure across months."></a></figure><div class="tools"><a class="button" href="../code/e083.R" download>Download R script ↓</a><a class="button" href="../img/e083.png" download>PNG ↓</a></div>
+<main><div class="paper wide"><span class="tag">083   /   Ocean and air</span><h1>A time–depth section</h1><p class="lead">How does the temperature of the water column change during the year? We select one position in the ocean and keep depth and time. Follow the 290 K contour from month to month to see when the warm layer is at its deepest.</p><figure><a href="../img/e083.png"><img src="../img/e083.png" alt="A time–depth section. How does the temperature of the water column change during the year? We select one position in the ocean and keep depth and time. Follow the 290 K contour from month to month to see when the warm layer is at its deepest."></a></figure><div class="tools"><a class="button" href="../code/e083.R" download>Download R script ↓</a><a class="button" href="../img/e083.png" download>PNG ↓</a></div>
 <details id="code"><summary>Show R code</summary><pre><code># A time–depth section
-# Select one geographic position in the four-dimensional array. A common colour scale follows the vertical structure across months.
+# How does the temperature of the water column change during the year? We select
+# one position in the ocean and keep depth and time. Follow the 290 K contour
+# from month to month to see when the warm layer is at its deepest.
 library(zplot)
 file &lt;- rzarr::zarr_example_netcdf(&quot;profiles&quot;)
 slice &lt;- function(i, k = 1) zplot(file, variable = &quot;temperature&quot;, index = list(time = i, depth = k))
 fig &lt;- zplot(file, variable = &quot;temperature&quot;, index = list(lon = 2, lat = 3), contours = c(285, 290), contour_labels = TRUE, cmap = &quot;thermal&quot;, label = &quot;Potential temperature (K)&quot;)
 
 zsave(fig, &quot;e083.png&quot;, 168, 121, dpi = 165)</code></pre></details>
-<p class="fine">Explicit imports include rzarr. Run the script in a writable directory. It exports the figure there. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<p class="fine">You will also need rzarr. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="e082.html">← Difference between depths</a><a href="e084.html">Two views of a coastal front →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>

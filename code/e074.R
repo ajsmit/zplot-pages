@@ -1,5 +1,8 @@
 # Species in management order
-# Arrange quadrats by management before plotting abundance scores. The sorting index recovers the original site numbers.
+# It is easier to compare management types when their sites are next to each
+# other. We sort the sites by management and draw the scores of three species.
+# The code prints the sorting index, which you need to trace a column back to
+# its original site.
 library(zplot)
 data("dune", package = "vegan")
 data("dune.env", package = "vegan")

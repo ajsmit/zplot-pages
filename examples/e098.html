@@ -4,16 +4,19 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="paper wide"><span class="tag">098   /   Composition and space</span><h1>Two measures of spread</h1><p class="lead">Place a joint portrait beside marginal cumulative distributions. Use a named two-row span to give the relationship more room.</p><figure><a href="../img/e098.png"><img src="../img/e098.png" alt="Two measures of spread. Place a joint portrait beside marginal cumulative distributions. Use a named two-row span to give the relationship more room."></a></figure><div class="tools"><a class="button" href="../code/e098.R" download>Download R script ↓</a><a class="button" href="../img/e098.png" download>PNG ↓</a></div>
+<main><div class="paper wide"><span class="tag">098   /   Composition and space</span><h1>Two measures of spread</h1><p class="lead">Old Faithful has short and long eruptions. The large panel shows how the waiting time is related to the duration of the eruption, and the two small panels show the distribution of each variable. We use zlayout() to give the main relationship more space.</p><figure><a href="../img/e098.png"><img src="../img/e098.png" alt="Two measures of spread. Old Faithful has short and long eruptions. The large panel shows how the waiting time is related to the duration of the eruption, and the two small panels show the distribution of each variable. We use zlayout() to give the main relationship more space."></a></figure><div class="tools"><a class="button" href="../code/e098.R" download>Download R script ↓</a><a class="button" href="../img/e098.png" download>PNG ↓</a></div>
 <details id="code"><summary>Show R code</summary><pre><code># Two measures of spread
-# Place a joint portrait beside marginal cumulative distributions. Use a named two-row span to give the relationship more room.
+# Old Faithful has short and long eruptions. The large panel shows how the
+# waiting time is related to the duration of the eruption, and the two small
+# panels show the distribution of each variable. We use zlayout() to give the
+# main relationship more space.
 library(zplot)
 x &lt;- faithful$eruptions
 y &lt;- faithful$waiting
 fig &lt;- zlayout(c(&quot;AB&quot;, &quot;AC&quot;), A = zplot(x, y, type = &quot;scatter&quot;, xlab = &quot;Duration&quot;, ylab = &quot;Wait&quot;), B = zempirical(x, xlab = &quot;Duration (min)&quot;), C = zempirical(y, xlab = &quot;Wait (min)&quot;))
 
 zsave(fig, &quot;e098.png&quot;, 168, 121, dpi = 165)</code></pre></details>
-<p class="fine">Run the script in a writable directory. It exports the figure there. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zempirical.html"><code>zempirical()</code></a> &nbsp; <a href="../reference/zlayout.html"><code>zlayout()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="e097.html">← A shared legend with empty groups</a><a href="e099.html">Lightness and contour position →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>

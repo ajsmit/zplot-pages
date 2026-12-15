@@ -1,5 +1,8 @@
 # A thousand kilometres from shore
-# Compare equal ground distances from six coastal cities. Changing circle shape reflects the projection. Each perimeter follows the WGS84 ellipsoid, including the arcs over land.
+# Every circle has a radius of 1,000 km around one of six cities. Why do they
+# have different shapes and sizes on the page? The distances are equal on the
+# Earth, and the differences come from the Robinson projection. The circles
+# ignore the coastline, so parts of them cross the land.
 library(zplot)
 cache <- Sys.getenv("ZPLOT_CACHE", tools::R_user_dir("zplot", "cache"))
 dir.create(cache, recursive = TRUE, showWarnings = FALSE)

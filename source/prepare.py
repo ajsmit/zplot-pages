@@ -1,6 +1,9 @@
 """Expand shared data preparation into self-contained R scripts."""
-import json, re
+import json, re, textwrap
 from pathlib import Path
+
+def comment(text):
+    return textwrap.fill(text, 80, initial_indent='# ', subsequent_indent='# ')
 
 entries = []
 for src in sorted(Path('source').glob('*.Rmd')):
@@ -14,7 +17,7 @@ for src in sorted(Path('source').glob('*.Rmd')):
         body = re.sub(r'^@([\w-]+)$', lambda m: common[m[1]], body, flags=re.M)
         atlas = key.startswith('m')
         width, height, dpi = (252,178,600) if atlas else (168,121,165)
-        code = f'# {title}\n# {note}\nlibrary(zplot)\n{body}\n'
+        code = f'# {title}\n{comment(note)}\nlibrary(zplot)\n{body}\n'
         code += f'\nzsave(fig, "{key}.png", {width}, {height}, dpi = {160 if atlas else dpi})\n'
         if atlas:
             code += f'zsave(fig, "{key}.pdf", {width}, {height}, dpi = {dpi})\n'
@@ -25,5 +28,5 @@ Path('source/index.json').write_text(json.dumps(entries,indent=2,ensure_ascii=Fa
 for i, lesson in enumerate(json.loads(Path("source/lessons.json").read_text()), 1):
     key = f"t{i:02}"
     code = f"# {lesson[0]}\nlibrary(zplot)\n\n# {lesson[2]}\n{lesson[4]}\n\n# {lesson[5]}\n{lesson[7]}\n"
-    code += f'\nzsave(fig, "{key}.png", 176, 115, dpi = 180)\n\n# {lesson[9]}\n{lesson[10]}\n'
+    code += f'\nzsave(fig, "{key}.png", 176, 115, dpi = 180)\n\n{comment(lesson[9])}\n{lesson[10]}\n'
     Path(f"code/{key}.R").write_text(code)

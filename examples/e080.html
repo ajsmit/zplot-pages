@@ -4,16 +4,19 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="paper wide"><span class="tag">080   /   Ecology</span><h1>Seasonal flowering observations</h1><p class="lead">Bin simulated observation days within a year. Wrapping December and January keeps the seasonal boundary continuous.</p><figure><a href="../img/e080.png"><img src="../img/e080.png" alt="Seasonal flowering observations. Bin simulated observation days within a year. Wrapping December and January keeps the seasonal boundary continuous."></a></figure><div class="tools"><a class="button" href="../code/e080.R" download>Download R script ↓</a><a class="button" href="../img/e080.png" download>PNG ↓</a></div>
+<main><div class="paper wide"><span class="tag">080   /   Ecology</span><h1>Seasonal flowering observations</h1><p class="lead">Many simulated plants flower around the end of December, and an ordinary histogram would divide the flowering season between its two ends. On a circular axis, 31 December is next to 1 January and we see one continuous season.</p><figure><a href="../img/e080.png"><img src="../img/e080.png" alt="Seasonal flowering observations. Many simulated plants flower around the end of December, and an ordinary histogram would divide the flowering season between its two ends. On a circular axis, 31 December is next to 1 January and we see one continuous season."></a></figure><div class="tools"><a class="button" href="../code/e080.R" download>Download R script ↓</a><a class="button" href="../img/e080.png" download>PNG ↓</a></div>
 <details id="code"><summary>Show R code</summary><pre><code># Seasonal flowering observations
-# Bin simulated observation days within a year. Wrapping December and January keeps the seasonal boundary continuous.
+# Many simulated plants flower around the end of December, and an ordinary
+# histogram would divide the flowering season between its two ends. On a
+# circular axis, 31 December is next to 1 January and we see one continuous
+# season.
 library(zplot)
 set.seed(108)
 d &lt;- rnorm(300, 360, 46) %% 365
 fig &lt;- zpolar(d, type = &quot;histogram&quot;, period = 365, breaks = seq(0, 365, length.out = 25), title = &quot;Observations by day of year&quot;)
 
 zsave(fig, &quot;e080.png&quot;, 168, 121, dpi = 165)</code></pre></details>
-<p class="fine">Run the script in a writable directory. It exports the figure there. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zpolar.html"><code>zpolar()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="e079.html">← Density of ternary observations</a><a href="e081.html">A winter departure at five metres →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>

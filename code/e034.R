@@ -1,5 +1,8 @@
 # Comparing monthly fits
-# Fit separate temperature relationships for each calendar month. Check sample sizes before comparing confidence bands.
+# Does the relationship between temperature and ozone change through the season?
+# We fit a separate line for each month. The number of observations is in the
+# title of each panel, so check it before you compare the widths of the
+# confidence bands.
 library(zplot)
 d <- subset(airquality, complete.cases(Ozone, Temp, Wind))
 x <- (d$Temp - 32) * 5 / 9

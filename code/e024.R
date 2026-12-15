@@ -1,5 +1,8 @@
 # Quantiles with unequal weights
-# Compare ordinary quartiles with a deliberately length-biased sample. Both panels group plants by species.
+# What happens to a boxplot if longer petals are more likely to be sampled? The
+# left panel gives every flower the same weight. In the right panel, the weight
+# increases with the square of petal length, and we see how the quartiles of
+# each species respond.
 library(zplot)
 x <- iris$Petal.Length
 y <- iris$Petal.Width

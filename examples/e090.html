@@ -4,9 +4,11 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="paper wide"><span class="tag">090   /   Ocean and air</span><h1>A curved satellite swath</h1><p class="lead">Supply all four corner positions for each simulated grid cell. Curvature in the mesh reflects the sampling geometry.</p><figure><a href="../img/e090.png"><img src="../img/e090.png" alt="A curved satellite swath. Supply all four corner positions for each simulated grid cell. Curvature in the mesh reflects the sampling geometry."></a></figure><div class="tools"><a class="button" href="../code/e090.R" download>Download R script ↓</a><a class="button" href="../img/e090.png" download>PNG ↓</a></div>
+<main><div class="paper wide"><span class="tag">090   /   Ocean and air</span><h1>A curved satellite swath</h1><p class="lead">The cells in a satellite image are seldom neat rectangles of longitude and latitude. Here we provide the positions of the four corners of every simulated cell, and zplot uses them to draw each cell with its true shape.</p><figure><a href="../img/e090.png"><img src="../img/e090.png" alt="A curved satellite swath. The cells in a satellite image are seldom neat rectangles of longitude and latitude. Here we provide the positions of the four corners of every simulated cell, and zplot uses them to draw each cell with its true shape."></a></figure><div class="tools"><a class="button" href="../code/e090.R" download>Download R script ↓</a><a class="button" href="../img/e090.png" download>PNG ↓</a></div>
 <details id="code"><summary>Show R code</summary><pre><code># A curved satellite swath
-# Supply all four corner positions for each simulated grid cell. Curvature in the mesh reflects the sampling geometry.
+# The cells in a satellite image are seldom neat rectangles of longitude and
+# latitude. Here we provide the positions of the four corners of every simulated
+# cell, and zplot uses them to draw each cell with its true shape.
 library(zplot)
 i &lt;- 0:16
 j &lt;- 0:20
@@ -16,7 +18,7 @@ centre &lt;- function(x) (x[-1, -1] + x[-1, -ncol(x)] + x[-nrow(x), -1] + x[-nro
 fig &lt;- zmesh(sin(centre(lon)) + cos(centre(lat)), lon, lat, projection = &quot;mercator&quot;, coast = FALSE, label = &quot;Simulated signal&quot;)
 
 zsave(fig, &quot;e090.png&quot;, 168, 121, dpi = 165)</code></pre></details>
-<p class="fine">Run the script in a writable directory. It exports the figure there. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zmesh.html"><code>zmesh()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="e089.html">← A skewed temperature sounding</a><a href="e091.html">Cross-sections through a volume →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>

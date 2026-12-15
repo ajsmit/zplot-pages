@@ -4,9 +4,12 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="paper wide"><span class="tag">044   /   Time series</span><h1>Irregular time intervals</h1><p class="lead">Plot a simulated rate that changes only when a new reading arrives. Calculate total exposure from durations and rates.</p><figure><a href="../img/e044.png"><img src="../img/e044.png" alt="Irregular time intervals. Plot a simulated rate that changes only when a new reading arrives. Calculate total exposure from durations and rates."></a></figure><div class="tools"><a class="button" href="../code/e044.R" download>Download R script ↓</a><a class="button" href="../img/e044.png" download>PNG ↓</a></div>
+<main><div class="paper wide"><span class="tag">044   /   Time series</span><h1>Irregular time intervals</h1><p class="lead">Some quantities stay constant until the next reading arrives, and a sloping line would be misleading. A step plot shows these changes correctly. The code multiplies each rate by its duration and adds the results to obtain the total exposure.</p><figure><a href="../img/e044.png"><img src="../img/e044.png" alt="Irregular time intervals. Some quantities stay constant until the next reading arrives, and a sloping line would be misleading. A step plot shows these changes correctly. The code multiplies each rate by its duration and adds the results to obtain the total exposure."></a></figure><div class="tools"><a class="button" href="../code/e044.R" download>Download R script ↓</a><a class="button" href="../img/e044.png" download>PNG ↓</a></div>
 <details id="code"><summary>Show R code</summary><pre><code># Irregular time intervals
-# Plot a simulated rate that changes only when a new reading arrives. Calculate total exposure from durations and rates.
+# Some quantities stay constant until the next reading arrives, and a sloping
+# line would be misleading. A step plot shows these changes correctly. The code
+# multiplies each rate by its duration and adds the results to obtain the total
+# exposure.
 library(zplot)
 edges &lt;- c(0, 2, 5, 11, 12, 18, 24)
 rate &lt;- c(.5, .9, .4, .1, .7, .2)
@@ -14,7 +17,7 @@ print(sum(diff(edges) * rate))
 fig &lt;- zstairs(edges, rate, xlab = &quot;Hour&quot;, ylab = &quot;Rate per hour&quot;)
 
 zsave(fig, &quot;e044.png&quot;, 168, 121, dpi = 165)</code></pre></details>
-<p class="fine">Run the script in a writable directory. It exports the figure there. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zstairs.html"><code>zstairs()</code></a></div><div class="pager"><a href="e043.html">← Monthly sample coverage</a><a href="e045.html">A harmonic signal with noise →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>

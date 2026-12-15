@@ -1,23 +1,33 @@
-# Which way is the wind blowing?
+# Current arrows and wind barbs
 library(zplot)
 
-# Construct an anticlockwise flow
+# Make a flow with a known direction
 x <- -10:10
+# Eastward and northward components
 u <- outer(x, x, function(y, x) -y + 0 * x)
 v <- outer(x, x, function(y, x) x + 0 * y)
+# Speed, whatever the direction
 speed <- sqrt(u^2 + v^2)
+# Components 5 units east of the centre
 print(c(east = u[11, 16], north = v[11, 16]))
 
-# Compare arrows with barbs
+# Compare the two symbols
+# Draw the speed first
 p <- zplot(speed, coords = list(y = x, x = x), label = "Speed (kn)", units = "kn", cmap = "tide")
+# Add arrows, then barbs, with the same components
 a <- zvectors(p, u, v, units = "kn", reference = 5, spacing_mm = 10, colour = "white")
 b <- zbarbs(p, u, v, spacing_mm = 10, colour = "white", units = "kn")
 fig <- zfigure(a, b, ncol = 2, share = TRUE, title = "Flow arrows and wind barbs", font = 9)
 
 zsave(fig, "t11.png", 176, 115, dpi = 180)
 
-# Derive the compass bearing towards which the flow travels and convert the bearing to the wind source. How should you handle a calm station?
+# Calculate the compass bearing towards which the flow moves, and convert it to
+# the bearing from which a wind would come. What should we do with a calm
+# station?
+# The bearing towards which the flow moves
 to <- (atan2(u, v) * 180 / pi) %% 360
+# Calm stations have no direction
 to[speed == 0] <- NA
+# The opposite bearing, for wind
 from <- (to + 180) %% 360
 stopifnot(to[11, 16] == 0, from[11, 16] == 180, is.na(from[11, 11]))

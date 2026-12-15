@@ -4,9 +4,11 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="paper wide"><span class="tag">060   /   Directions</span><h1>Reporting gusts and calm winds</h1><p class="lead">Encode speed in knots. Compare the calm symbol with a station reporting a gust and the flags for high winds.</p><figure><a href="../img/e060.png"><img src="../img/e060.png" alt="Reporting gusts and calm winds. Encode speed in knots. Compare the calm symbol with a station reporting a gust and the flags for high winds."></a></figure><div class="tools"><a class="button" href="../code/e060.R" download>Download R script ↓</a><a class="button" href="../img/e060.png" download>PNG ↓</a></div>
+<main><div class="paper wide"><span class="tag">060   /   Directions</span><h1>Reporting gusts and calm winds</h1><p class="lead">This figure is a guide to wind barbs. A short feather is 5 knots, a long feather is 10 knots, and a flag is 50 knots. A circle represents calm conditions, and one of the six stations also reports a gust of 25 knots.</p><figure><a href="../img/e060.png"><img src="../img/e060.png" alt="Reporting gusts and calm winds. This figure is a guide to wind barbs. A short feather is 5 knots, a long feather is 10 knots, and a flag is 50 knots. A circle represents calm conditions, and one of the six stations also reports a gust of 25 knots."></a></figure><div class="tools"><a class="button" href="../code/e060.R" download>Download R script ↓</a><a class="button" href="../img/e060.png" download>PNG ↓</a></div>
 <details id="code"><summary>Show R code</summary><pre><code># Reporting gusts and calm winds
-# Encode speed in knots. Compare the calm symbol with a station reporting a gust and the flags for high winds.
+# This figure is a guide to wind barbs. A short feather is 5 knots, a long
+# feather is 10 knots, and a flag is 50 knots. A circle represents calm
+# conditions, and one of the six stations also reports a gust of 25 knots.
 library(zplot)
 x &lt;- seq(-3, 3, length.out = 35)
 u &lt;- -outer(x, rep(1, length(x)))
@@ -15,7 +17,7 @@ p &lt;- zplot(sqrt(u^2 + v^2), coords = list(y = x, x = x), label = &quot;Simula
 fig &lt;- zbarbs(p, x = c(-2, 0, 2, -2, 0, 2), y = rep(c(-1, 1), each = 3), speed = c(0, 5, 15, 25, 50, 65), bearing = c(NA, 45, 90, 135, 180, 240), gust = c(NA, NA, 25, NA, NA, NA), length_mm = 9, colour = &quot;white&quot;)
 
 zsave(fig, &quot;e060.png&quot;, 168, 121, dpi = 165)</code></pre></details>
-<p class="fine">Run the script in a writable directory. It exports the figure there. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zbarbs.html"><code>zbarbs()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="e059.html">← A gap in the velocity field</a><a href="e061.html">Steep slopes on Maunga Whau →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>

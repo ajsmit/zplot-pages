@@ -1,5 +1,8 @@
 # The reach of tropical surface water
-# Count monthly means of at least 28 °C for each ocean cell. Require all twelve months so incomplete records cannot resemble a short warm season. The threshold describes temperature alone.
+# For how many months of the year is the sea surface at 28 °C or warmer? We
+# count the months in each cell, using the mean conditions for 1991–2020. A cell
+# must have data for all 12 months. Otherwise, missing months would make the
+# warm season look shorter than it is.
 library(zplot)
 cache <- Sys.getenv("ZPLOT_CACHE", tools::R_user_dir("zplot", "cache"))
 dir.create(cache, recursive = TRUE, showWarnings = FALSE)

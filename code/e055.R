@@ -1,5 +1,7 @@
 # A circular interval
-# Represent the seasonal range of simulated abundance with radial intervals. Specify the period explicitly in months.
+# The same circular axis works for the months of a year. Each bar shows the
+# range of simulated abundance in one month. We set period = 12, since zplot
+# would otherwise assume that a full circle is 360 units.
 library(zplot)
 month <- 0:11
 a <- 5 + 2 * cos(month * pi / 6)

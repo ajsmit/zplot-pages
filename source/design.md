@@ -1,8 +1,8 @@
 # Why zplot?
 
-A day in the ocean can be a map. Fix a longitude instead of a date and the same observations describe a section through time. Pick a station and you have a time series. At the intersection of all three views, the temperature should agree down to the last stored digit.
+Suppose that we have a year of ocean temperatures on a grid. If we select one day, we have a map. If we select one longitude, we have a section of latitude against time, and if we select one station, we have a time series. All three come from the same observations, and they must show the same temperature wherever they share a place and a date.
 
-That's the design principle behind zplot. Keep the measurements in their original dimensions for as long as possible. Make the selection visible in R, then put the panels together at the width you intend to publish.
+**zplot** is designed around this idea. The measurements remain in an array with their coordinates and units, and we choose which part of the array to draw. The selection is written in the R script, so you (and anybody who reviews your work) can check which values were used.
 
 ![An OSTIA map and the corresponding section along a meridian](img/t07.png)
 
@@ -10,13 +10,13 @@ That's the design principle behind zplot. Keep the measurements in their origina
 
 ## Who uses the same approach?
 
-An oceanographer might check whether a temperature front crosses a survey route. An atmospheric scientist might ask how many ensemble members predict a positive anomaly. The relevant sample size can vary from cell to cell. A geologist needs to know whether interpolation crossed a mapped fault, while an ecologist needs to distinguish an unsurveyed site from a quadrat where a species was absent.
+Scientists in many fields work with measurements on grids. An oceanographer may want to know whether a temperature front crosses a survey route. An atmospheric scientist may count how many ensemble members predict a positive anomaly, and must allow for missing members. Geologists need to know whether an interpolation crossed a fault, and ecologists need to distinguish a site that was never surveyed from a quadrat in which a species was absent.
 
-Each question involves a choice about what to count, where to interpolate or which units belong together. In zplot you can inspect the selected coordinates and the numerical field before exporting. You can still supply a data frame when each row represents a plant, a station or an event.
+In each of these examples we must decide what to count, where to interpolate, or which units belong together. With **zplot** you can inspect the selected coordinates and values before you save the figure. You can also supply an ordinary data frame in which each row represents a plant, a station or an event.
 
 ## Choosing a plotting system
 
-The same map can be drawn in several systems. The practical difference is where you make each decision.
+You can draw the same map in **ggplot2**, Matplotlib or **zplot**. The table shows how the same four tasks are done in each package.
 
 | Task | ggplot2 | Matplotlib | zplot |
 | --- | --- | --- | --- |
@@ -25,11 +25,11 @@ The same map can be drawn in several systems. The practical difference is where 
 | Draw a projected map | Use [coord_sf](https://ggplot2.tidyverse.org/reference/ggsf.html) with spatial layers. | With Cartopy, distinguish the [source transform and target projection](https://cartopy.readthedocs.io/stable/tutorials/understanding_transform.html). | Specify the display projection in zmap and the source coordinate system for each added layer. |
 | Lay out a paper figure | Use facets for repeated groups or a composition package for separate plots. | Arrange [subplots](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html) and colour bars in a figure. | Combine panels with zfigure or name rectangular spans in zlayout. Set the final width and height in millimetres. |
 
-If your analysis already produces a tidy table and relies on an extension geom, ggplot2 can be the most direct route. Matplotlib already accepts arrays, and Python users can combine xarray, Cartopy and Matplotlib to work with labelled data. The reason to choose zplot is the combination of array selection and scientific figure conventions in one R interface.
+Which one should you use? If your data are already in a tidy table, or you need one of the many **ggplot2** extensions, then **ggplot2** is usually the best choice. If you work in Python, Matplotlib accepts arrays directly and works well with xarray and Cartopy. I suggest **zplot** when you work in R and your data are arrays, and especially when you want to draw maps, sections and time series from the same file.
 
 ### A small comparison you can check
 
-The first expression uses the elevation matrix directly. For the ggplot2 version, build the corresponding cell table in column-major order. Both drawings put the first stored row at the bottom. [Lesson 1](tutorials/t01.html) shows the change required for a north-up map of this hill.
+Let us draw `volcano` in both packages. With **zplot** we supply the matrix directly. For **ggplot2** we first make a table with one row for each cell, in the order in which R stores the matrix (column by column). Both figures have the first row of the matrix at the bottom. In [Lesson 1](tutorials/t01.html) you will see how to reverse the columns, because the first column of `volcano` is the eastern edge of the survey.
 
 ```r
 h <- datasets::volcano
@@ -42,21 +42,21 @@ ggplot2::ggplot(cells, ggplot2::aes(column, row, fill = height)) +
   ggplot2::geom_raster() + ggplot2::coord_fixed()
 ```
 
-The cell table adds two coordinate columns. With long time series or many depths, selecting the plane before creating a plot also avoids loading observations you won't display. No performance ranking follows from this small comparison.
+The table needs two additional columns for the coordinates. This is no problem for a small matrix. For a long time series or many depths, it is better to select what we need before drawing, so that R does not have to load observations that we will not use. This small example tells us nothing about which package is faster.
 
 ## From storage to the printed page
 
-**Select a window.** The R code resolves dimension names, coordinates, units and the requested indices. A NetCDF file can be read in blocks. A delayed rzarr object supplies the selected values. The default panel limit is 20 million cells. Smaller reads reduce temporary allocations, but you still need space for the selected matrix and the output image.
+**Select the data.** **zplot** uses the names of the dimensions, their coordinates and your selection to decide which values to read. It can read a NetCDF file in blocks, and a delayed **rzarr** object supplies only the selected values. By default a panel can have up to 20 million cells. The selected matrix and the finished image must both fit in the memory of your computer.
 
-**Decide what a cell means.** Supplied cell bounds determine the footprint. Without bounds, interior edges lie halfway between centres. Bilinear display interpolation estimates a value before assigning a colour. Regridding changes the grid used for later calculations. A mean over an area, a total and a category require different methods. Compare [two neighbourhood estimates](examples/e006.html) and [area means](examples/e008.html).
+**Decide what a cell means.** **zplot** uses the cell boundaries in the file. If there are none, the boundaries are placed halfway between neighbouring centres. Two kinds of interpolation are available, and they have different purposes. Bilinear display interpolation only changes the colours between the centres, whereas regridding makes a new grid for later calculations. The correct method also depends on the variable, because a mean over an area, a total and a category must be treated differently. Compare [two neighbourhood estimates](examples/e006.html) and [area means](examples/e008.html).
 
-**Draw at the intended scale.** Rcpp connects R to the C++ routines that assign raster pixels and resolve the visible surface in three dimensions. Grid provides the page layout and annotations. A PDF can combine a raster field with vector lettering and lines. Check narrow features at the exported resolution, particularly if a contour follows a front only a few cells wide.
+**Draw the figure at its final size.** The calculations that assign a colour to every pixel are written in C++, which R uses through **Rcpp**. The **grid** package draws the axes, labels and legends. In a PDF, the field is an image, while the text and lines remain sharp when enlarged. Always check narrow features at the final resolution, particularly where a contour follows a front that is only a few cells wide.
 
-**Respect the coordinates.** For a local longitude–latitude view, the automatic aspect uses the cosine of the middle latitude. A projected map preserves equal scales in projected coordinates. The length on the ground can still vary across the page. Compare the [Atlantic distance circles](atlas/m08.html) before choosing a projection for a regional study.
+**Keep the shape of the map correct.** A degree of longitude becomes shorter towards the poles. For a regional map in longitude and latitude, **zplot** adjusts the width of the map with the cosine of the middle latitude. A projected map has equal scales along its two axes, but the distance on the ground may still vary across the page. Have a look at the [Atlantic distance circles](atlas/m08.html) before you choose a projection for your own region.
 
 ## Installation
 
-The website and example scripts are public. The zplot package repository remains private. With repository access and a working R development toolchain, install the tagged version as follows.
+This website and the example scripts are public, but the **zplot** package is still in a private repository. If you have access to the repository and can compile R packages on your computer, install version 1.0.0 as follows.
 
 ```r
 install.packages(c("remotes", "Rcpp"))
@@ -65,23 +65,23 @@ library(zplot)
 stopifnot(packageVersion("zplot") == "1.0.0")
 ```
 
-If you have the source archive, run `R CMD INSTALL zplot_1.0.0.tar.gz` in a terminal. Install only the optional packages needed for your examples. The following selection covers the atlas and most exercises.
+If somebody gave you the source archive, run `R CMD INSTALL zplot_1.0.0.tar.gz` in a terminal instead. The other packages are optional, and you only need those that your example uses. The following packages are enough for the atlas and most of the exercises.
 
 ```r
 install.packages(c("ragg", "png", "ncdf4", "sf", "maps", "digest",
                    "geosphere", "isoband", "geometry", "vegan", "ape"))
 ```
 
-Lessons 6, 7 and 15 use the example datasets in [rzarr](https://ajsmit.github.io/rzarr-pages/). The tutorials and worked examples were tested with rzarr 3.1.2. Some older gallery scripts use additional packages, including heatwave3, heatwaveR, terra and rnaturalearthhires. See the [package guide](guide.html) for individual requirements.
+Lessons 6, 7 and 15 use the example datasets in [**rzarr**](https://ajsmit.github.io/rzarr-pages/). The tutorials and worked examples were tested with **rzarr** 3.1.2. Some of the older scripts in the gallery need additional packages, including **heatwave3**, **heatwaveR**, **terra** and **rnaturalearthhires**. See the [package guide](guide.html) for the details.
 
 ## Sources
 
 The [map atlas](atlas/index.html) uses [NOAA ERSST v5](https://psl.noaa.gov/data/gridded/data.noaa.ersst.v5.html) and [NCEP/NCAR Reanalysis 1](https://psl.noaa.gov/data/gridded/data.ncep.reanalysis.derived.pressure.html) from NOAA Physical Sciences Laboratory, Boulder, Colorado, USA. The analyses use monthly climatologies for 1991–2020. The map scripts specify the sampled months and verify the downloaded data files. The earthquake sample comes from the R datasets package, `quakes`. The [Natural Earth](https://www.naturalearthdata.com/) layers include generalised SRTM Plus bathymetry. City coordinates used for orientation are approximate.
 
-The teaching examples use datasets supplied with R, the vegan dune meadow data and simulations identified in the respective scripts. The ocean examples use UK Met Office OSTIA sea surface temperatures and NOAA GODAS potential temperatures distributed with rzarr. Original gallery data sources include the [AVISO+ eddy atlas](https://doi.org/10.24400/527896/a01-2026.001) and the [Köppen–Geiger climate maps](https://doi.org/10.1038/s41597-023-02549-6). The [urban occurrence example](gallery/occurrence.html) describes the aggregation of the IUCN raster.
+The lessons and examples use datasets that come with R, the dune meadow data in **vegan**, and simulated data. Each script states when the data are simulated. The ocean examples use UK Met Office OSTIA sea surface temperatures and NOAA GODAS potential temperatures, which are included with **rzarr**. The original gallery also uses the [AVISO+ eddy atlas](https://doi.org/10.24400/527896/a01-2026.001) and the [Köppen–Geiger climate maps](https://doi.org/10.1038/s41597-023-02549-6). The page on [urban occurrence](gallery/occurrence.html) explains how the IUCN raster was summarised.
 
-The course follows the teaching approach of [Tangled Bank](https://tangledbank.netlify.app/) and the [rzarr tutorials](https://ajsmit.github.io/rzarr-pages/tutorials/). Each chapter begins with a scientific question and includes a calculation you can check independently.
+The course follows the teaching approach of BCB744 on [The Tangled Bank](https://tangledbank.netlify.app/) and of the [**rzarr** tutorials](https://ajsmit.github.io/rzarr-pages/tutorials/). Every lesson starts with a scientific question and includes a calculation with which you can check the result.
 
 ### Review status
 
-The 1.0.0 package checks passed on macOS, Linux and Windows with rzarr 3.1.2. Numerical comparisons and on-screen visual checks support this version. The atlas comprises digital designs prepared with AI assistance. Independent figure reproduction by scientists in the four disciplines remains scheduled for version 1.0.1. We have deferred the review of printed maps by practising cartographers.
+The checks of version 1.0.0 passed on macOS, Linux and Windows with **rzarr** 3.1.2. Numerical comparisons and visual checks on screen support this version. The atlas consists of digital designs that were prepared with AI assistance. Scientists in the four disciplines still have to reproduce the figures independently, and this is planned for version 1.0.1. The review of printed maps by practising cartographers has been deferred.

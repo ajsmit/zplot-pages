@@ -54,7 +54,7 @@ draw(zfigure(a,b,title="Marine heatwaves off Western Australia",
     "thermal-events",180,158)
 
 # Topographic example using the native 10 m spacing of datasets::volcano.
-v <- volcano[nrow(volcano):1,]
+v <- volcano[,ncol(volcano):1]
 elevation <- zplot(v,coords=list(northing=seq(0,by=10,length.out=nrow(v)),
                                  easting=seq(0,by=10,length.out=ncol(v))),
     aspect="equal",x="easting",xlab="Easting (m)",ylab="Northing (m)",units="m",

@@ -1,5 +1,8 @@
 # An elevation frequency curve
-# Weight each complete grid cell by its area. Compare the fraction above a chosen elevation with a direct count.
+# What fraction of the hill is higher than a chosen elevation? This curve gives
+# the answer for every elevation at once. Every cell covers 100 square metres,
+# so the cells have equal weights, and you can check the curve at 150 m with the
+# direct count that the code prints.
 library(zplot)
 x <- 10 * seq_len(ncol(volcano))
 y <- 10 * seq_len(nrow(volcano))

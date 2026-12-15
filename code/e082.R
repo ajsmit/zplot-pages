@@ -1,5 +1,8 @@
 # Difference between depths
-# Check the selected depth coordinates before subtracting the deeper layer from the shallow layer. A positive difference indicates warmer surface water.
+# We subtract the temperature at 95 m from the temperature at 5 m. A positive
+# difference means that the upper water is warmer. The code prints the two
+# depths first, because we selected them by position and need to confirm that
+# they are the ones we want.
 library(zplot)
 file <- rzarr::zarr_example_netcdf("profiles")
 slice <- function(i, k = 1) zplot(file, variable = "temperature", index = list(time = i, depth = k))

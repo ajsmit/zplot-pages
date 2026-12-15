@@ -1,5 +1,8 @@
 # A skewed temperature sounding
-# Compare simulated temperature and dew point at standard pressure levels. Narrow separation identifies layers close to saturation.
+# Meteorologists use a skewed temperature diagram to study a vertical profile of
+# the atmosphere. Compare the simulated temperature with the dew point. Where
+# the two lines are close together, the air is nearly saturated and clouds are
+# more likely.
 library(zplot)
 p <- c(1000, 925, 850, 700, 600, 500, 400, 300, 250, 200)
 a <- c(26, 21, 17, 8, 1, -8, -21, -36, -44, -55)

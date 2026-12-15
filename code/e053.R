@@ -1,5 +1,8 @@
 # Time-weighted directions
-# Give alternate simulated observations three times the duration. Compare sector totals with the sum of observation durations.
+# Observations do not always represent the same length of time. We give every
+# second observation three times the duration of the others and add the
+# durations in each direction. The total of all the sectors must equal the sum
+# of the durations that the code prints.
 library(zplot)
 set.seed(53)
 speed <- rgamma(400, shape = 2, scale = 2)

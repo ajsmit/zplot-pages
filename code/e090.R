@@ -1,5 +1,7 @@
 # A curved satellite swath
-# Supply all four corner positions for each simulated grid cell. Curvature in the mesh reflects the sampling geometry.
+# The cells in a satellite image are seldom neat rectangles of longitude and
+# latitude. Here we provide the positions of the four corners of every simulated
+# cell, and zplot uses them to draw each cell with its true shape.
 library(zplot)
 i <- 0:16
 j <- 0:20

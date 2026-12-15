@@ -1,7 +1,10 @@
 # Strikes and dips
-# Add simulated bedding measurements at three survey positions. The numerical labels give dip angles.
+# Geologists describe a tilted layer of rock with two angles. The strike is the
+# direction of a horizontal line on the layer, and the dip is the angle at which
+# the layer slopes down. The numbers beside these three simulated measurements
+# give the dip.
 library(zplot)
-h <- volcano[nrow(volcano):1, ]
+h <- volcano[, ncol(volcano):1]
 x <- 10 * (seq_len(ncol(h)) - 1)
 y <- 10 * (seq_len(nrow(h)) - 1)
 a <- zplot(h, coords = list(y = y, x = x), units = "m", aspect = "equal", xlab = "Easting (m)", ylab = "Northing (m)")

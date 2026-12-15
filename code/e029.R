@@ -1,5 +1,8 @@
 # A normal quantile comparison
-# Sort one species by length. Compare empirical quantiles with a normal distribution fitted by the sample mean and standard deviation.
+# Are the petal lengths of versicolor approximately normal? We sort the lengths
+# and plot them against the quantiles of a normal distribution. If the data were
+# normal, the points would follow the line closely. Look at the two ends, where
+# departures are easiest to see.
 library(zplot)
 x <- iris$Petal.Length
 y <- iris$Petal.Width

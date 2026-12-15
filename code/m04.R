@@ -1,5 +1,9 @@
 # Earthquakes beneath the Fiji region
-# Compare epicentres by focal depth across the date line. The three panels use the same map extent and point size. Counts describe the supplied sample, so the panels cannot establish annual earthquake rates.
+# Do deep and shallow earthquakes occur in the same places? We divide the events
+# in the quakes dataset into three depth classes and draw them on maps with the
+# same extent, across the 180° meridian. The counts describe only the events in
+# this dataset, so we cannot use them to calculate the number of earthquakes per
+# year.
 library(zplot)
 cache <- Sys.getenv("ZPLOT_CACHE", tools::R_user_dir("zplot", "cache"))
 dir.create(cache, recursive = TRUE, showWarnings = FALSE)

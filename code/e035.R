@@ -1,5 +1,8 @@
 # Diagnostics for an additive regression
-# Compare residual patterns and influential observations after including wind speed in the ozone model.
+# We add wind speed to the ozone model and examine the diagnostic plots. Look
+# for a trend in the residuals, unequal variation, and single observations with
+# a strong influence on the fit. A model should pass these checks before you
+# interpret its coefficients.
 library(zplot)
 d <- subset(airquality, complete.cases(Ozone, Temp, Wind))
 x <- (d$Temp - 32) * 5 / 9

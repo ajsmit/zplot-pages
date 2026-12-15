@@ -1,5 +1,8 @@
 # Two views of a coastal front
-# Compare the first and last days of November on a common scale with a single isotherm. The dates refer to the supplied OSTIA sample.
+# Did the Angola–Benguela front move during November 2019? We draw the first and
+# last days with the same colour scale and the same 20 °C contour. Two dates
+# show a change in position, but they cannot show what happened on the days
+# between.
 library(zplot)
 store <- rzarr::zarr_example(example = "ostia")
 sst <- rzarr::zarr_lazy(store, "sea_surface_temperature")

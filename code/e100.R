@@ -1,5 +1,7 @@
 # A still from a changing field
-# Use one movie specification to reproduce the selected simulated wave phase. Keep colour limits fixed through the sequence.
+# An animation cannot be printed, so we sometimes need a single frame. We define
+# a simulated wave for 12 steps and draw step seven. The colour limits are
+# fixed, so a colour has the same meaning in every frame.
 library(zplot)
 u <- seq(-pi, pi, length.out = 80)
 frame <- function(k) zplot(outer(u, u, function(y, x) sin(x + .3 * k) * cos(y)), limits = c(-1, 1), cmap = "anomaly")

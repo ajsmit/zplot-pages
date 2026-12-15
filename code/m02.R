@@ -1,5 +1,8 @@
 # The margins of the Caribbean
-# Compare the shallow banks around the Bahamas with the deep basins south of Cuba. The polygons generalise depth contours and cannot resolve navigational hazards.
+# Compare the shallow banks around the Bahamas with the deep basins south of
+# Cuba. Each colour represents a range of depths. The depth contours have been
+# simplified for mapping at this scale, so small reefs and other hazards are
+# missing and the map is unsuitable for navigation.
 library(zplot)
 cache <- Sys.getenv("ZPLOT_CACHE", tools::R_user_dir("zplot", "cache"))
 dir.create(cache, recursive = TRUE, showWarnings = FALSE)

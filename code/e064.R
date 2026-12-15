@@ -1,7 +1,10 @@
 # A simulated excavation
-# Lower a circular patch by two metres and compare cell heights with the original surface. Inspect the cut and fill volumes.
+# How much soil would we remove if we lowered a circular area by 2 m? We compare
+# the new surface with the original one, cell by cell, and calculate the volume.
+# The cut is 29,000 cubic metres and the fill is zero, because we added no
+# material.
 library(zplot)
-h <- volcano[nrow(volcano):1, ]
+h <- volcano[, ncol(volcano):1]
 x <- 10 * (seq_len(ncol(h)) - 1)
 y <- 10 * (seq_len(nrow(h)) - 1)
 a <- zplot(h, coords = list(y = y, x = x), units = "m", aspect = "equal", xlab = "Easting (m)", ylab = "Northing (m)")

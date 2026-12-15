@@ -1,6 +1,6 @@
 ## Start with R
 
-From a local checkout, run `R CMD INSTALL .` with Rcpp and an R development toolchain installed. With access to the private repository you can also install from GitHub.
+If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
 remotes::install_github("ajsmit/zplot", ref = "v1.0.0", upgrade = "never")
@@ -10,7 +10,7 @@ zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
       label = "Elevation (m)")
 ```
 
-In an ordinary matrix, columns run along the horizontal axis. Row one appears at the bottom. Supply a named list of coordinate vectors in array order to set the cell centres.
+The columns of a matrix run along the *x* axis and the first row is at the bottom. To show real positions, supply a named list with the coordinates of the cell centres, in the same order as the dimensions of the array.
 
 ```r
 sites <- zplot(iris, "Sepal.Length", "Petal.Length", group = "Species",
@@ -18,13 +18,13 @@ sites <- zplot(iris, "Sepal.Length", "Petal.Length", group = "Species",
 sites
 ```
 
-Data frames give a scatter plot by default. Use `type = "line"` to connect observations in row order. Missing measurements interrupt a line.
+If you supply a data frame, **zplot** draws a scatter plot. Use `type = "line"` to join the observations in the order of the rows. The line is broken wherever a measurement is missing.
 
 ![Iris dimensions by species and a daily ozone series with gaps](img/observations.png)
 
 ## What changed in 1.0.0
 
-See the [design notes](design.html) for the comparison with other plotting libraries.
+This section introduces the main additions in version 1.0.0. If you would like to know how **zplot** compares with other plotting packages, see the [design notes](design.html).
 
 ### Distributions, relationships and grouped records
 
@@ -38,15 +38,15 @@ zsave(zlayout(c("AA", "BC"), A = a, B = b, C = c),
       "iris.pdf", width = 180, height = 155)
 ```
 
-By default, each empirical curve reaches one. Use `pooled = TRUE` when a group's share of the total sample weight is part of the comparison. The fitted line uses ordinary least squares. Choose `"confidence"` for the interval around the estimated mean, or `"prediction"` for an individual observation under the model assumptions.
+Each empirical curve ends at one. If you also want to show how much each group contributes to the total weight, use `pooled = TRUE`. The fitted line is an ordinary least squares regression. Choose `"confidence"` to show the uncertainty in the estimated mean, or `"prediction"` to show where a single new observation may fall if the assumptions of the model are correct.
 
-`zjoint()` uses the same complete pairs for both marginal histograms and the scatter plot. In `zpairs()` each scatter plot uses the complete pairs for the two variables shown. For grouped records `zfacet()` preserves unused factor levels. Use `zreduce()` to retain counts with a gridded mean or sum, and `zcluster()` to keep the source indices of a reordered matrix.
+Missing values affect these figures in different ways. `zjoint()` uses only complete pairs, so the marginal histograms and the scatter plot have the same observations. `zpairs()` selects the complete pairs separately for each scatter plot. `zfacet()` keeps a panel for a group that has no observations. Use `zreduce()` when you want the number of observations as well as the mean or sum in each bin. `zcluster()` reorders a matrix and keeps the original row and column numbers.
 
 ### Compare a sequence of fields
 
 ![Simulated rainfall with a fixed scale. Stippling marks daily totals above 60 mm.](img/rain.png)
 
-A function can select a single date from a NetCDF file or delayed rzarr variable at each call. The first pass checks the grid and determines the common colour range. Keep the source unchanged until export finishes. To show a missing day, supply a field of missing values on the same grid.
+To make an animation, we write a function that returns one frame. The function can read a single date from a NetCDF file or a delayed **rzarr** variable, so the entire dataset does not have to be in memory. **zplot** first goes through all the frames to check the grid and find a common colour range. Do not change the data file until the export is complete. If a day is missing, return a field of missing values on the same grid.
 
 ```r
 file <- rzarr::zarr_example_netcdf("profiles")
@@ -60,7 +60,7 @@ zstill(movie, 3)
 zanimate(movie, "godas.png", fps = 3)
 ```
 
-Animated PNG export uses ragg and digest. A viewer without animation support shows the first frame. For changing limits or a moving grid request `rescale = TRUE` or `moving = TRUE` in `zmovie()`. Both choices appear on the figure. For nonlinear colours, use `znorm()` on each panel before building a movie. Choose positive observations and limits for logarithmic scales. Interpolation uses the original units.
+You need **ragg** and **digest** to save an animated PNG. If a viewer does not support animation, it shows the first frame. The colour limits and the grid are fixed by default. Set `rescale = TRUE` in `zmovie()` if you want the limits to change, or `moving = TRUE` if the grid moves, and the figure will state your choice. For a nonlinear colour scale, apply `znorm()` to each panel before you make the movie. A logarithmic scale needs positive observations and limits. Interpolation always uses the original units.
 
 ### Inspect terrain and subsurface data
 
@@ -73,9 +73,9 @@ terrain <- zcamera(terrain, azimuth = 180, elevation = 90)
 zpick(terrain, .5, .5)
 ```
 
-Use projected coordinates and the same distance unit for all axes. A surface takes a matrix in y, x order. The colour variable can differ from the height. A volume takes an array in y, x, z order with increasing coordinates. By default the third coordinate increases downwards. For elevations use `down = FALSE`. Select a region before constructing triangles. The block view accepts up to 200,000 occupied cells.
+All three axes must use the same unit of distance, so convert longitude and latitude to projected coordinates first. `zsurface()` takes a matrix with the dimensions in *y*, *x* order, and the colours may show a different variable from the height. `zvolume()` takes an array in *y*, *x*, *z* order with increasing coordinates. The third coordinate is assumed to be depth and increases downwards. For elevations, set `down = FALSE`. If your dataset is large, select a region before you draw a surface. The block view accepts up to 200,000 occupied cells.
 
-The renderer compares depths at each pixel. A pick returns the front surface at a position in the square image, measured from the lower left. Optional lighting changes the brightness of a face, so leave lighting off when matching colours to values. The [gallery script](code/gallery09.R) shows how to add surveyed paths to a point cloud.
+When surfaces overlap, **zplot** draws the one that is nearest to the viewer at every pixel. `zpick()` returns the surface that you see at a position in the square image, where the position is measured from the lower left corner. Lighting makes some parts of a surface brighter than others, so leave it off if people need to match the colours to the key. The [gallery script](code/gallery09.R) shows how to add boreholes to a set of sample points.
 
 ### Compare distances on a projected map
 
@@ -87,15 +87,15 @@ zbasemap() |>
     zroute(c(144, -122), c(36, 48), colour = "#BA4820", width = .6)
 ```
 
-With geosphere installed, `zroute()` joins consecutive longitude and latitude pairs by the shortest path on the WGS84 ellipsoid. The equal-distance circles in the [gallery](code/gallery09.R) show how the projection changes local shape.
+`zroute()` needs the **geosphere** package. It joins consecutive positions along the shortest path on the WGS84 ellipsoid. The circles in the [gallery](code/gallery09.R) all have the same radius on the ground, and their different shapes on the page show the effect of the projection.
 
 ## Inspect a cell and follow a transect
 
 ![A simulated temperature field with linked time series, depth profile and transect](img/explorer.png)
 
-A click in `zstudio()` selects a cell. Its time series and depth profile appear beneath the map. Focus the map and use the arrow keys to inspect neighbouring cells. Choose **Add transect vertex** and click along a route to plot the sampled field against distance.
+`zstudio()` opens a map that you can explore. Click on a cell, and its time series and depth profile appear beneath the map. You can also use the arrow keys to move to a neighbouring cell. To see the values along a transect, choose **Add transect vertex** and click along the route.
 
-The [working example](code/explorer.R) uses simulated temperatures. Run `source("code/explorer.R")` from the website checkout, then run `print(zstudio(example_session))` with sf and Shiny installed. You can make the same selections in a script without Shiny.
+The [working example](code/explorer.R) uses simulated temperatures. Install **sf** and **Shiny**, run `source("code/explorer.R")` in your copy of the website repository, and then run `print(zstudio(example_session))`. You can also make the same selections in a script, for which you do not need **Shiny**.
 
 ```r
 library(zplot)
@@ -109,7 +109,7 @@ s$inspection
 zsave(zviews(s), "section.pdf", width = 190, height = 145)
 ```
 
-Choose **Select region** and click two opposite corners. The linked charts show means for cells whose centres fall within the rectangle. Supply an aligned matrix of cell areas as `weights` in `zexplore()` to calculate area-weighted means. Each time or depth uses the available measurements with positive weights.
+To summarise an area, choose **Select region** and click on two opposite corners. The charts then show the mean of all the cells with centres inside the rectangle. If the cells differ in size, supply a matrix of cell areas as `weights` in `zexplore()` to calculate area-weighted means. Each mean is calculated from the measurements that are available at that time or depth.
 
 ```r
 region <- zaction(s, "brush", x = c(2, 4), y = c(1, 3))
@@ -117,11 +117,11 @@ region$region$series  # Mean, contributing cells and total weight by year
 zviews(region)
 ```
 
-Supply the series and profile arrays in increasing y and x order, followed by time or depth. For a large NetCDF or Zarr store, select the region before loading the linked arrays. The inspector reports the value in the selected cell even when the display interpolates between centres. For processed fields supply aligned source values with `raw` and missing data explanations with `reasons`. A sampled field without the original values has an unknown source value.
+The arrays for the time series and the depth profile must have their dimensions in the order *y*, *x*, and then time or depth, with *x* and *y* increasing. For a large NetCDF file or Zarr store, select the region before you load these arrays. The inspector reports the value of the selected cell, even when the colours on the map are interpolated. If you processed the field, you can supply the original values with `raw` and explain missing data with `reasons`. Without the original values, the inspector reports the source value as unknown.
 
-For an ocean temperature field, run `source("code/linked-godas.R")` with rzarr, ncdf4, sf and ragg installed. The [GODAS example](code/linked-godas.R) compares the same selection in NetCDF and delayed Zarr 2 and 3 arrays. The map and transect show January 2020 at 5 m. The time series covers 12 months and the profile uses 25 depths.
+For an example with ocean temperatures, install **rzarr**, **ncdf4**, **sf** and **ragg**, and run `source("code/linked-godas.R")`. This [GODAS example](code/linked-godas.R) makes the same selection from a NetCDF file and from delayed Zarr 2 and Zarr 3 arrays. The map and transect show January 2020 at a depth of 5 m, the time series has 12 months, and the profile has 25 depths.
 
-**R and data** saves the arrays, source references, projection and edited style with an R script. Extract the archive and run `Rscript --vanilla replay.R` inside the extracted directory. Install zplot and any optional packages used by your map before working offline. The archive includes measurements, so check permissions before sharing. **Style** saves only the layer, contour and label changes. Apply a style to a map with matching names and compatible units.
+Two buttons save your work. **R and data** saves the arrays, the sources, the projection and your edits together with an R script. Extract the archive and run `Rscript --vanilla replay.R` in the new directory to draw the figure again. You can do this without an internet connection once **zplot** and the packages used by your map are installed. The archive contains the measurements, so make sure that you are allowed to share them with others. **Style** saves only your changes to the layers, contours and labels, and you can apply them to another map that has the same names and compatible units.
 
 ```r
 s <- readRDS("source.rds")  # Start from the original session in the archive.
@@ -132,7 +132,7 @@ for (cmd in readRDS("style.rds")) {
 
 ## Scripts and figure extensions
 
-Use character column names, including spaces and units. From 0.7.0, duplicate column names cause an error. Give ambiguous columns distinct names before plotting. A loop or function can call `print()` for the current device or pass a specific figure to `zsave()`. Each call to `zedit()` returns a revised object.
+Write the names of columns in quotation marks, including any spaces and units. Two columns with the same name cause an error, so rename one of them first. Inside a loop or a function, use `print()` to draw a figure, or give it to `zsave()`. `zedit()` returns a changed copy and leaves the original figure as it was.
 
 ```r
 measurements <- data.frame(day = 1:4, "Dry mass (g)" = c(3, 5, 4, 7),
@@ -143,13 +143,13 @@ draw_measure <- function(column) {
 for (column in "Dry mass (g)") print(draw_measure(column))
 ```
 
-Use `zcompose(data, draw)` for custom page layouts. The drawing function receives the data and resolution in dots per inch. Place panels in grid viewports with `zdraw()`. For a field, `bare = TRUE` allows a callback before contours (`underlay`) or after the final marks (`overlay`). Use `zproject()` to convert geographic coordinates to native map positions.
+If none of the layouts suits your page, write your own with `zcompose(data, draw)`. Your drawing function receives the data and the resolution in dots per inch, and you place the panels in **grid** viewports with `zdraw()`. For a field, `bare = TRUE` lets you add your own drawing before the contours (`underlay`) or after the last marks (`overlay`). `zproject()` converts longitude and latitude to positions on the map.
 
 ## Climate classes and sites
 
 ![Global climate classes with populated places and ten numbered cities](img/climate.png)
 
-Use `zclasses()` to give each numeric code a fixed colour. The order of the key follows the supplied codes. A regional subset can use the whole key or just the classes present in the region. The original field remains available for masks. A code without a colour produces an error.
+Land cover and climate maps use numbers as codes for categories. `zclasses()` gives each code a fixed colour, and the key has the same order as the codes that you supply. For a regional map, you can show all the classes in the key or only those that are present. The original codes remain in the field, so you can still use them in a mask. If a code has no colour, **zplot** stops with an error.
 
 ```r
 cover <- matrix(c(0, 2, 0, 4, NA, 2), 2)
@@ -158,13 +158,13 @@ zplot(cover, label = "Land cover") |>
              values = c(0, 2, 4))
 ```
 
-The [global and southern African examples](code/land.R) use the 1991–2020 [Köppen–Geiger classification](https://doi.org/10.1038/s41597-023-02549-6) from the [Stanford data portal](https://data.naturalcapitalalliance.stanford.edu/dataset/sts-b04939b0df93eb3f4305a065933c66122a0edc6fa425b157b99aa7b4b4446d20). The world view samples the grid at 0.1°. The regional view uses the original 30 arc second cells. The red dots on the world map represent [Natural Earth populated places](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/). The dots give locations only.
+The [global and southern African examples](code/land.R) use the [Köppen–Geiger classification](https://doi.org/10.1038/s41597-023-02549-6) for 1991–2020, from the [Stanford data portal](https://data.naturalcapitalalliance.stanford.edu/dataset/sts-b04939b0df93eb3f4305a065933c66122a0edc6fa425b157b99aa7b4b4446d20). The world map samples the grid at intervals of 0.1°, and the regional map uses the original cells of 30 arc seconds. The red dots on the world map are [Natural Earth populated places](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/). They show only where the places are, and contain no information about the number of people.
 
 ![Climate classes of southern Africa and selected cities](img/southern-africa.png)
 
 ![IUCN urban and industrial occurrence and climate classes](img/occurrence.png)
 
-The [ecosystem example](code/occurrence.R) uses a separate occurrence raster. Red marks a five-arc-minute block with at least one mapped urban or industrial cell. Elsewhere the map shows the climate class at the block centre. The occurrence source gives no information about absence. The map adapts [Keith et al. (2020), T7.4](https://doi.org/10.5281/zenodo.4018314) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The [ecosystem example](code/occurrence.R) adds a second raster, which maps urban and industrial ecosystems. A block of five arc minutes is red if it has at least one such cell. All other blocks show the climate class at their centres. Remember that the source records only where the ecosystem occurs, so a block without red does not prove that it is absent. The map was adapted from [Keith et al. (2020), T7.4](https://doi.org/10.5281/zenodo.4018314) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Labelled contours
 
@@ -176,15 +176,15 @@ zplot(volcano, contours = seq(100, 190, 5), index_contours = seq(100, 180, 20),
 
 ![Approximate elevations at Mount Eden with labelled index contours every 20 m and intermediate contours every 5 m](img/contours.png)
 
-Choose `index_contours` from the levels in `contours`. The heavier lines receive labels automatically. Set `contour_width` and `index_width` to adjust the two line weights. To label all levels at the same weight, omit `index_contours` and use `contour_labels = TRUE`.
+Index contours are heavier lines at regular intervals that make a map easier to interpret. Choose them from the levels in `contours`, and **zplot** will label them for you. You can change the two line widths with `contour_width` and `index_width`. If you prefer to label every contour and draw all the lines with the same width, omit `index_contours` and use `contour_labels = TRUE`.
 
-For custom text, supply a character vector in level order or a function such as `contour_labels = function(z) sprintf("%.1f m", z)`. Both forms override the automatic label selection. An empty string skips a level. Use `contour_size` for label size in points and `contour_colour` for one colour or a colour per level.
+You can also write your own labels. Supply a character vector in the same order as the levels, or a function such as `contour_labels = function(z) sprintf("%.1f m", z)`. An empty string leaves a level without a label. `contour_size` sets the size of the labels in points. `contour_colour` takes one colour for all the lines or one for each level.
 
-Labels follow the slope on the page after projection and leave a gap in the contour. Each continuous line receives at most one label by default. Use `zrelief(p, repeat_mm = 60)` to allow repeated labels on long contours. zplot skips positions where the line bends too sharply or nearby contours or labels leave too little space. Check the final figure at publication size, particularly near coastlines and graticules.
+Each label follows the direction of its contour, and the line is interrupted to make space for the text. A continuous line receives no more than one label. For long contours, `zrelief(p, repeat_mm = 60)` adds more. **zplot** leaves out a label where the line bends sharply or where other contours and labels are too close. Check the figure at its final size, particularly near coastlines and the lines of the graticule.
 
 ## Filled contours
 
-Add `bands` to draw filled contours directly from a two-dimensional array or a selected NetCDF or Zarr field. Choose cut points in the units of the measurement.
+Filled contours show ranges of values as areas of one colour. Add `bands` to draw them from a two-dimensional array or from a field that you selected in a NetCDF file or Zarr store. The breaks must have the same units as the measurements.
 
 ```r
 zplot(volcano, bands = seq(100, 180, 10), cmap = "forest",
@@ -194,9 +194,9 @@ zplot(volcano, bands = seq(100, 180, 10), cmap = "forest",
 
 ![Two daily temperature maps with a shared interval key and labelled index contours](img/bands.png)
 
-A value equal to a break belongs to the higher interval. With `bands = c(18, 20, 24)`, the first band covers values below 18 and the last covers values of 24 and above. The pointed ends of the key indicate open intervals. Each class occupies the same width on the key, even when the intervals differ in magnitude.
+In which band does a value belong if it is equal to a break? It belongs to the higher one. With `bands = c(18, 20, 24)`, the first band has values below 18 and the last has values of 24 and above. The pointed ends of the key show that these two bands have no outer limit. All the bands have the same width in the key, even if their ranges differ.
 
-Use `zbands()` on an existing field to choose the number of bands, a fixed interval width or a colour for each class. With `share = TRUE`, zplot calculates automatic breaks across the panels and retains empty classes.
+With `zbands()` you can add bands to an existing field. Choose the number of bands, a fixed width, or your own breaks and colours. If you combine panels with `share = TRUE`, **zplot** calculates automatic breaks from all of them together, and keeps the classes that are empty.
 
 ```r
 hill <- zplot(volcano, label = "Elevation (m)", cmap = "forest")
@@ -206,15 +206,15 @@ zbands(hill, breaks = c(120, 150, 180),
        colours = c("#DDE9DC", "#A7CBA5", "#F6D595", "#AE6346"))
 ```
 
-The optional isoband package traces the surface between grid centres. The outer values extend to the cell edges. A rectangle with a missing corner remains unfilled, so gaps can appear wider than on a native cell plot. Recorded breaks in time separate the surfaces. Overlay hatching or stippling to show a condition evaluated on the original cells. A cell boundary can differ from the interpolated contour position.
+These figures need the **isoband** package, which interpolates between the grid centres to find the edges of the bands. There are two consequences that you should know about. If one corner of a rectangle between four centres is missing, the entire rectangle remains empty, so gaps look wider than they do on a map of the original cells. Also, the edge of a band may be in a slightly different position from the edge of a cell. When it is important to show which cells satisfy a condition, add hatching or dots, which are calculated from the original cells. Values at the outside of the grid extend to the cell edges, and recorded breaks in time separate the bands.
 
 ![A latitude–time section and a daily map with cross-hatching below 19 °C and stippling above 24 °C](img/band-masks.png)
 
-PDF and SVG use vector polygons by default. Set `render = "raster"` in `zbands()` to reduce the size of complex vector files. This option uses ragg to draw the same polygons at the export resolution. Lines and text remain separate. Run [the OSTIA example](code/bands.R) to reproduce both figures.
+In PDF and SVG files the bands are polygons. Complicated fields can produce large files, and you can make them smaller by setting `render = "raster"` in `zbands()`. This option needs **ragg** and saves the bands as an image at the resolution of the export, while the lines and text remain sharp. Run [the OSTIA example](code/bands.R) to reproduce the two figures.
 
 ## Two views of a Zarr array
 
-The example uses the November 2019 sea surface temperature (SST) data distributed with rzarr. In the second panel, index 30 selects the grid column centred at 11.475°E. The vertical axis in both panels represents latitude.
+Here we draw a map and a time section from the same array. We use the sea surface temperature (SST) for November 2019 that comes with **rzarr**. In the second panel, `index = list(lon = 30)` selects the column of the grid at 11.475°E. Both panels have latitude on the *y* axis.
 
 ```r
 library(rzarr)
@@ -233,7 +233,7 @@ zsave(fig, "front.pdf", width = 210, height = 130)
 
 ![An OSTIA map and latitude–time section with a shared scale and the 20 degree Celsius isotherm](img/ocean.png)
 
-Use `at` for exact coordinates and `index` for positions counted from one. The two ends of a range are inclusive. A longitude interval runs eastwards, so `c(350, 10)` crosses Greenwich. For a nearest site, use `at = list(lon = znear(11.48, 0.02))` to accept a longitude within 0.02°. A tie requires an explicit choice. You can pass a local Zarr directory and variable name directly, or supply a delayed calculation or a collected rzarr variable.
+There are two ways to select data. Use `at` when you know the coordinate and `index` when you know the position, counting from one. When you supply a range, both ends are included. A range of longitudes runs to the east, so `c(350, 10)` crosses Greenwich. If your site is not exactly on the grid, `at = list(lon = znear(11.48, 0.02))` accepts the nearest longitude within 0.02°. If two longitudes are equally near, you must choose one yourself. The data may be a path to a local Zarr directory with the name of a variable, a delayed calculation, or an **rzarr** variable that is already in memory.
 
 ## Inspect a selection before plotting
 
@@ -244,13 +244,13 @@ plan
 plan$coords$time
 ```
 
-`zinspect()` reads coordinates and metadata without loading the measurement array. For the [OSTIA section](code/time.R), the selection retains 30 days and 80 latitudes at one longitude. The 2,400 single-precision values occupy 9,600 bytes before compression. The estimate counts the rectangular reads, including skipped values within preview blocks. Storage chunks, coordinate arrays and delayed calculations may require additional memory and data transfers.
+Before you draw a large dataset, find out how much data you are about to read. `zinspect()` reads the coordinates and the metadata, but not the measurements. For the [OSTIA section](code/time.R) it shows that the selection has 30 days and 80 latitudes at one longitude. These 2,400 values need 9,600 bytes before compression. The actual use of memory may be higher, because Zarr stores are read in chunks and delayed calculations may need additional values. If you use a preview, the estimate also includes the values that are read and then skipped.
 
-The result includes packing metadata, missing codes and the source and selected dimensions. For a previously selected rzarr view, the source dimensions describe the view. For packed integers with `_Unsigned` set to true, supply the file or store path and variable name directly. zplot removes missing codes and converts the selected integers to unsigned values before applying the scale and offset.
+The result also shows the codes for missing values, the packing of the data, and the dimensions before and after the selection. If you already made a selection in **rzarr**, the original dimensions are those of the selection. Some files store measurements as unsigned integers to save space (the `_Unsigned` attribute is true). For these, supply the path and the name of the variable directly. **zplot** then removes the missing codes and converts the integers before it applies the scale and offset.
 
 ## Time gaps and display interpolation
 
-A day without a record and a day with missing values have different meanings. With recorded time bounds, zplot leaves unsampled intervals blank and breaks lines and contours across gaps. When a series has a known sampling interval but lacks bounds, supply `time_step`. Use days for dates, seconds for date-times or the original offset units for numeric model time. A duration such as `as.difftime(6, units = "hours")` also works with date-times. Use explicit bounds for unequal durations. In the absence of either setting, field cells extend to the midpoint between successive observations.
+A day with no record is different from a day whose record has missing values. If the file includes time bounds, **zplot** leaves the unsampled intervals blank and interrupts lines and contours there. If it has no bounds but you know the sampling interval, set `time_step`. Its unit is days for dates and seconds for date-times. For numeric model time it is the unit of the original time axis. You may also use a duration, such as `as.difftime(6, units = "hours")`, with date-times. If the intervals differ in length, supply the bounds yourself. With neither bounds nor a time step, a cell extends halfway to the next observation, and the gap will not be visible.
 
 ```r
 zplot(sst, index = list(lon = 30), time_step = 1,
@@ -260,13 +260,13 @@ zplot(sst, index = list(lon = 30), time_step = 1,
 
 ![Native and bilinear temperature displays with dates omitted from 11 to 13 November and missing measurements on 22 November](img/time.png)
 
-The [worked example](code/time.R) deliberately removes three dates and sets one day of measurements to missing. The original OSTIA section has complete coverage.
+In the [worked example](code/time.R) we removed three dates and set the measurements of another day to missing, so that you can compare the two. The original OSTIA section is complete.
 
-`interpolate = "native"` is the default. For a continuous field, `"bilinear"` interpolates the measurements at display pixels before assigning colours. The original cell value is retained where a neighbouring measurement is missing. Interpolation stops at unsampled intervals and at the outermost centres. The selected array, colour limits, contours and masks remain unchanged. Keep native cells for class codes and test results.
+The default, `interpolate = "native"`, draws every cell in one colour. For a continuous variable such as temperature, you may prefer `"bilinear"`, which interpolates between the measurements before the colours are assigned. It changes only the display. The data, colour limits, contours and masks stay the same. Interpolation stops at gaps in time and at the outermost centres, and a cell next to a missing measurement keeps its original value. Always use native cells for categories and for the results of statistical tests, because a value halfway between two classes has no meaning.
 
 ## Stippling, hatching and cross-hatching
 
-Use a function of the selected field to mark cells on a map or section. The [OSTIA example](code/patterns.R) uses two temperature thresholds. Each key describes the condition used to select cells.
+Dots and lines can mark the cells that satisfy a condition, without hiding the colours beneath. In the [OSTIA example](code/patterns.R) we use dots for warm water and hatching for cold water. The condition is written as a function of the field, and you provide the text for the key.
 
 ```r
 mark <- function(p) {
@@ -285,9 +285,9 @@ zfigure(mark(day), mark(section), ncol = 2, share = TRUE)
 
 ![Stippling at or above 24 °C and hatching below 19 °C on an OSTIA map and latitude–time section](img/patterns.png)
 
-Use `cross = TRUE` in `zhatch()` for perpendicular lines. Regularly spaced dots can miss a narrow patch. For a dot at the centre of each selected cell, use `placement = "cell"` in `zstipple()`. Marks are clipped to selected cells at the raster resolution. Check fine patterns at the intended print size and export resolution. PDF and SVG files retain the patterns in the field raster and draw contours and labels separately.
+Use `cross = TRUE` in `zhatch()` for lines in two directions. Be careful with regularly spaced dots, because a narrow patch may fall between two dots. If you need a dot in every selected cell, use `placement = "cell"` in `zstipple()`. The marks stop at the edges of the selected cells. In PDF and SVG files they are part of the image of the field, whereas contours and labels are drawn separately. Check fine patterns at the final size and resolution.
 
-For statistical results, supply a logical array from your analysis and describe the test in the key. If `change` and `adjusted_p` have the same coordinates and you have verified a common coordinate reference system, use the following form.
+You can also mark the results of a statistical test. First do the test in R, and then supply a logical array with the result. State the test in the key. In the example below, `change` and `adjusted_p` must have the same coordinates and the same coordinate reference system (CRS).
 
 ```r
 field <- zplot(change, coords = axes, cmap = "anomaly", limits = c(-2, 2))
@@ -295,9 +295,9 @@ zstipple(field, adjusted_p < 0.05, "Adjusted p < 0.05",
          coords = axes, assume_same_crs = TRUE)
 ```
 
-For a NetCDF file or Zarr store, pass the path as `where` and the binary mask name as `variable`. Supply the mask selection with `at` or `index`. zplot checks cell centres and boundaries, axis metadata and shared fixed coordinates. Confirm `assume_same_crs = TRUE` only after checking any missing reference information. For an unlabelled logical matrix, `by_position = TRUE` confirms the order of `field$z`, with the smallest y coordinate in the first row.
+If the mask is in a NetCDF file or Zarr store, give its path as `where` and the name of the binary mask as `variable`, and select the part that you need with `at` or `index`. **zplot** checks that the mask and the field have the same cell centres, boundaries and other coordinates. Sometimes the files do not state the CRS. Set `assume_same_crs = TRUE` only after you have confirmed that they are the same. If your mask is an ordinary matrix without coordinates, `by_position = TRUE` confirms that its rows and columns have the same order as `field$z`, where the first row has the smallest *y* coordinate.
 
-Patterns appear in call order below the contours. Each mask preserves true, false and unknown values. Only true cells receive marks. Missing field values remain unmarked by default. To highlight missing measurements explicitly, use `zhatch(field, is.na, "Missing measurement", include_missing = TRUE)`.
+The patterns are drawn beneath the contours, in the order in which you add them to the figure. A mask can be true, false or unknown, and only the true cells receive marks. Cells with a missing measurement are left unmarked by default. To mark missing data, use `zhatch(field, is.na, "Missing measurement", include_missing = TRUE)`.
 
 ## Compare dates, depths or ensemble members
 
@@ -312,15 +312,15 @@ fig
 
 ![Daily OSTIA sea surface temperature at the Angola–Benguela front on three dates in November 2019](img/sequence.png)
 
-`zpanels()` preserves the requested order. Use `indices = c(3, 1)` in place of the dates to select the third and first positions. Panels share a scale by default. A date with entirely missing measurements keeps its place and uses the limits from the other panels. For separate scales use `share = FALSE`. Specify `limits` for an empty field with its own colour bar.
+`zpanels()` draws one panel for each date in the order that you give. You can also use positions, so `indices = c(3, 1)` draws the third date and then the first. The panels have the same colour scale. A date without any measurements keeps its place, and its scale comes from the other panels. Set `share = FALSE` if you want a separate scale for each panel, and supply `limits` if one of these panels is empty.
 
-A map and a section may share a colour bar even though their axes differ. For separate fields, `zfigure(..., share = TRUE)` checks the measurement units independently of the colour bar title. Convert the values before combining kelvin and degrees Celsius. Use `units` to supply missing metadata, including `units = "1"` for dimensionless measurements. Use `assume_same_units = TRUE` only after checking unknown units.
+Panels with different axes, such as a map and a section, can use the same colour key. When you combine separate fields with `zfigure(..., share = TRUE)`, **zplot** checks that their units agree. You must convert kelvin to degrees Celsius before combining them in one figure. If the units are missing, supply them with `units`, and use `units = "1"` for a variable without dimensions. Set `assume_same_units = TRUE` only after you have checked the units yourself.
 
-For a cell-by-cell comparison, `zalign(reference, field)` checks the displayed grid and returns the second panel in the first panel’s axis order. The checks cover centres, edges, axis metadata, calendars and the source coordinate reference system. Supply the `crs` attribute for R arrays. If either reference system is missing, confirm a common system with `assume_same_crs = TRUE` after checking the sources. Verify the chosen dates, depths and other fixed coordinates separately.
+Before you subtract one field from another, make sure that their cells agree. `zalign(reference, field)` compares the centres, edges, calendars and CRS, and returns the second field with its axes in the same order as the first. R arrays have no CRS unless you add the `crs` attribute. If the CRS of either field is unknown, check the sources, and then confirm that they agree with `assume_same_crs = TRUE`. The function does not compare the dates, depths or other dimensions that you fixed, so check these coordinates separately.
 
 ## Work from a NetCDF file
 
-The following selection leaves latitude and depth free. The vertical spacing follows the depth coordinates in the file. Depth increases downwards.
+In this example we fix the month and the longitude, and keep latitude and depth. The depths come from the file, so the spacing in the figure is correct even when the layers differ in thickness. Depth increases downwards.
 
 ```r
 nc <- rzarr::zarr_example_netcdf("profiles")
@@ -330,13 +330,13 @@ zplot(nc, variable = "temperature", index = list(time = 1, lon = 2),
 
 ![January and July GODAS potential temperature sections at 13.5 degrees east](img/depth.png)
 
-NetCDF access uses ncdf4. The example above uses rzarr to locate the example file. For your data, pass the path to a local NetCDF file.
+You need the **ncdf4** package to read a NetCDF file. Here we use **rzarr** only to find the example file. For your own data, replace `nc` with the path to your file.
 
 ## Pressure, depth and model calendars
 
 ![January and July air temperature on pressure surfaces along 30 degrees west](img/atmosphere.png)
 
-The two sections use the [NOAA monthly air temperature file](https://psl.noaa.gov/thredds/dodsC/Datasets/ncep.reanalysis.derived/pressure/air.mon.ltm.1991-2020.nc.html). The longitude coordinate runs from 0° to 357.5°, so 330 selects 30°W. The file uses millibars, equivalent to hectopascals. The figure shows all pressure levels from the file. The plotted values can extend below the land surface over high terrain.
+These sections use the [NOAA monthly air temperature file](https://psl.noaa.gov/thredds/dodsC/Datasets/ncep.reanalysis.derived/pressure/air.mon.ltm.1991-2020.nc.html). Its longitudes run from 0° to 357.5°, so 30°W is 330. The pressure is in millibars, which are the same as hectopascals. All the pressure levels in the file are shown. Over high mountains, some of these levels are below the surface of the land, so interpret the temperatures there with care.
 
 ```r
 zplot("air.mon.ltm.1991-2020.nc", variable = "air",
@@ -345,7 +345,7 @@ zplot("air.mon.ltm.1991-2020.nc", variable = "air",
       ylab = "Pressure (hPa)", label = "Air temperature (°C)")
 ```
 
-Pressure and depth normally increase downwards. The Climate and Forecast (CF) attribute `positive` sets the direction when supplied. For a local NetCDF file or Zarr store, zplot uses coordinate attributes and the cell boundaries recorded in the file. For an R array, use `zcoord()` to describe each axis.
+Pressure and depth increase downwards unless the file states otherwise in the `positive` attribute of the Climate and Forecast (CF) conventions. For local NetCDF files and Zarr stores, **zplot** uses the attributes and the cell boundaries in the file. An R array has no such information, so describe each of its axes with `zcoord()`.
 
 ```r
 level <- zcoord(c(1000, 850, 700), "hPa", "air_pressure",
@@ -358,21 +358,21 @@ zplot(field, coords = axes)
 zplot(field, coords = axes, at = list(t = "2001-02-30"))
 ```
 
-In this illustrative model calendar, February has 30 days. The field preserves the three-day interval between 30 February and 3 March. The second call selects the profile on 30 February. Pass a store path or an unchanged lazy variable to retain the original Zarr coordinate attributes. Collected variables and derived fields can supply only the metadata retained by rzarr.
+Some climate models use a calendar in which every month has 30 days, so 30 February is a valid date. In this example the interval between 30 February and 3 March is three days, and **zplot** keeps the correct spacing. The second command selects the profile for 30 February. If your data are in a Zarr store, supply the path or an unchanged lazy variable to keep the original attributes of the coordinates. A variable that you have already collected or changed has only the metadata that **rzarr** kept.
 
 ## Maps and exports
 
-The default `aspect = "auto"` in `zplot()` adjusts the width of a degree of longitude by the cosine of the middle latitude of the visible map. This is the spherical [equidistant cylindrical approximation](https://proj.org/en/stable/operations/projections/eqc.html) with the standard parallel at the centre of the selected latitude range. A 4° by 4° window is square at the equator and half as wide as tall at 60° latitude. Selecting a new latitude range recalculates the scale. Resizing the page preserves the map’s proportions.
+A degree of longitude becomes shorter towards the poles. With the default, `aspect = "auto"`, `zplot()` adjusts the width of the map with the cosine of its middle latitude. A window of 4° by 4° is square at the equator, and at 60° latitude it is half as wide as it is tall. This is the spherical [equidistant cylindrical approximation](https://proj.org/en/stable/operations/projections/eqc.html). The scale is calculated again when you select a different range of latitudes, and the proportions stay the same when you resize the page.
 
 ![A 100 km contour at the equator, 17°S and 60°N in windows of four degrees on each axis](img/aspect.png)
 
-The [map and contour examples](code/aspect.R) use a spherical distance calculation and the elevation matrix supplied with R.
+The [map and contour examples](code/aspect.R) calculate distances on a sphere and use the elevation matrix that comes with R.
 
-Use `aspect = "equal"` for equal lengths per degree. For broad regions or high latitudes choose an appropriate projection with `zmap()`. The projected coordinates determine the map’s proportions. Profiles and time sections use the available panel space.
+Use `aspect = "equal"` if you want a degree to have the same length along both axes. For a large region or high latitudes, this simple adjustment is insufficient and you should choose a projection with `zmap()`. Profiles and time sections fill the available space.
 
-Panel titles, axis labels and legends wrap to fit the available space. Use R expressions for mathematical notation, e.g. `ylab = expression(Delta*T~(degree*C))`. Panels in a row share space for headings and legends.
+Long titles, axis labels and legends are divided over several lines when there is too little space. For mathematical notation use an R expression, *e.g.* `ylab = expression(Delta*T~(degree*C))`. Panels in the same row have the same space for titles and legends, so their axes are aligned.
 
-`zmap()` projects a field with longitude and latitude centres in degrees. Supply `source_crs` if a field uses a different geographic datum from WGS84 and lacks coordinate reference system metadata. Use dimensions named `lon` and `lat`, or `longitude` and `latitude`. For other dimension names, supply the CF standard names or units such as `degrees_east` and `degrees_north`. Projected maps use equal lengths per projected coordinate unit on both axes. The map uses the same projection for the field, contours, coastlines and graticule.
+`zmap()` draws a projected map from a field with longitudes and latitudes in degrees. Name the two dimensions `lon` and `lat`, or `longitude` and `latitude`. If they have other names, add the CF standard names or units such as `degrees_east` and `degrees_north`. **zplot** assumes the WGS84 datum if the field has no CRS, so supply `source_crs` if yours is different. The field, contours, coastline and graticule are all projected in the same way, and the two axes have equal scales.
 
 ```r
 lat <- seq(-89.5, 89.5)
@@ -385,11 +385,11 @@ world <- zmap(values,
 zsave(world, "world.png", width = 180, height = 110, dpi = 300)
 ```
 
-Use `"equalearth"`, `"robinson"` or `"mercator"` for a world map. Set `central_longitude = 180` to centre the Pacific. Mercator views stop at 85° north and south. The polar stereographic presets show latitudes poleward of 60° on a global grid, within the limits of the source cells.
+Which projection should you use? For the whole world, choose `"equalearth"`, `"robinson"` or `"mercator"`, and set `central_longitude = 180` to place the Pacific in the centre. Mercator maps end at 85° north and south. For the poles there are two stereographic projections, which show the latitudes beyond 60° where the data are available.
 
 ![Southern Africa and the Southern Ocean in January on Lambert conformal conic and south polar stereographic maps](img/projections.png)
 
-The [NOAA ERSST v5 example](code/projections.R) uses the same January climatology and colour scale in both panels. The white disc at the South Pole lies beyond the last cell edge at 89°S. Grey marks missing temperatures within the grid.
+Both panels of the [NOAA ERSST v5 example](code/projections.R) show the same January climatology with the same colour scale. The white disc at the South Pole is beyond the last edge of the grid at 89°S. Grey cells are within the grid but have no temperature.
 
 ```r
 # Reuse a global field with longitude and latitude centres in degrees.
@@ -398,11 +398,11 @@ polar <- zmap(world, projection = "south_polar", central_longitude = 20)
 zfigure(regional, polar, ncol = 2, share = TRUE, assume_same_units = TRUE)
 ```
 
-For regional maps, choose `"lambert"` for Lambert conformal conic or `"laea"` for Lambert azimuthal equal area. Both centre on the selected region by default. Set `standard_parallels` to choose the two latitudes of true scale for the conic projection. For another projection supply a projected EPSG code or a complete coordinate reference system.
+For a regional map, choose `"lambert"` (Lambert conformal conic) or `"laea"` (Lambert azimuthal equal area). Both are centred on your region. For the conic projection you can also set `standard_parallels`, the two latitudes at which the scale is correct. If you need a different projection, supply a projected EPSG code or a complete CRS.
 
-Specify `extent` in the order west, east, south, north. A Pacific window can run from 150° to 210° with a central meridian of 180°. For a second crop in projected units, supply `projected_extent = c(xmin, xmax, ymin, ymax)`. Use the same projection parameters and projected limits to compare dates. Both crops affect the display. Use `at` or `index` to restrict the source read.
+Give the `extent` in the order west, east, south, north. A window in the Pacific can extend from 150° to 210° if the central meridian is 180°. You can crop the map again in projected units with `projected_extent = c(xmin, xmax, ymin, ymax)`. If you want to compare dates, use the same projection and limits for every map. Both settings affect only the display. To read fewer data, use `at` or `index`.
 
-Use one column per longitude. On a complete 360° grid, contour tracing and bilinear display interpolation use neighbouring values across the join. Use `zcyclic()` before mapping to remove an identical endpoint column. `zinterrupt()` splits a global field into separate projected panels and `zmesh()` accepts two-dimensional corner coordinates.
+A global grid must have only one column for each longitude. Some files repeat the first column at the end, and `zcyclic()` removes the duplicate. On a complete 360° grid, contours and interpolated colours continue across the line where the two ends join. `zinterrupt()` divides a global map into several projected panels, and `zmesh()` draws cells from the positions of their corners.
 
 | Operation | Packages |
 | --- | --- |
@@ -416,11 +416,11 @@ Use one column per longitude. On a complete 360° grid, contour tracing and bili
 | Export PNG or TIFF | ragg |
 | Export SVG | svglite |
 
-Use `install.packages(c("CFtime", "isoband", "jsonlite", "ncdf4", "sf", "maps", "ragg", "svglite"))` for the optional CRAN packages. PDF and SVG preserve vector lines and labels over the raster field. Figure dimensions are in millimetres. Set `dpi` to control raster resolution.
+Install only the packages that you need, or all of the optional CRAN packages with `install.packages(c("CFtime", "isoband", "jsonlite", "ncdf4", "sf", "maps", "ragg", "svglite"))`. The size of a figure is in millimetres, and `dpi` sets the resolution of the image. In PDF and SVG files, the lines and labels remain sharp at any size.
 
 ## Reusable base maps
 
-The package includes [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) land, coastlines, rivers, lakes and international land boundaries at 1:110 million. With sf and digest installed, you can draw a world map offline.
+**zplot** includes land, coastlines, rivers, lakes and international boundaries from [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) at a scale of 1:110 million. If **sf** and **digest** are installed, you can draw a world map without an internet connection.
 
 ```r
 world <- zbasemap(coast = FALSE, graticule = FALSE) |>
@@ -429,11 +429,11 @@ world
 zmap_sources(world)[, c("layer", "scale", "version")]
 ```
 
-For a regional map, choose 1:50 million or 1:10 million. Natural Earth includes more small islands at finer scales. The scientific grid keeps its original cells.
+For a regional map, use 1:50 million or 1:10 million, which include more of the small islands. The scale affects only the outlines, and your data remain on their original grid.
 
 ![Fiji across 180 degrees at three coastline scales](img/fiji.png)
 
-Prepare a set of layers once with `zearth_data()`. Use `download = TRUE` on the first call to obtain missing archives. By default zplot checks the local files and stops if a required file is missing or differs from the recorded SHA-256 digest. Supply `cache` to choose a directory, or use the default from `tools::R_user_dir("zplot", "cache")`. Files remain available until you remove the archives. A saved map object includes the geometry and can be redrawn offline.
+You need to download the layers only once. Set `download = TRUE` the first time that you use `zearth_data()`. After that **zplot** uses the local files, and it stops if a file is missing or has changed (it compares the SHA-256 digest of each file with the recorded value). The files are stored in `tools::R_user_dir("zplot", "cache")` unless you choose another directory with `cache`, and they remain there until you delete them yourself. A saved map contains its outlines, so you can draw it again without the files.
 
 ```r
 land <- zearth_data(scale = 10, layers = c("land", "rivers", "lakes", "borders", "coast"),
@@ -446,7 +446,7 @@ zbasemap(projection = "mercator", extent = c(28, 39, -6, 4),
 
 ![Lake Victoria with surrounding rivers, lakes and international boundaries](img/victoria.png)
 
-On a blank map, select water depths in metres to draw shaded bands. Natural Earth supplies [generalised bathymetry](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-bathymetry/) at 1:10 million. The 200 m contour includes a coastal buffer. Use the original depth measurements for analysis.
+You can also draw the depth of the sea in shaded bands. [Natural Earth bathymetry](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-bathymetry/) is available at 1:10 million, and you select the depths in metres. These contours have been simplified, and the 200 m contour includes a buffer along the coast. They are suitable as a background, but use the original depth measurements for an analysis.
 
 ```r
 zbasemap(projection = "mercator", extent = c(14, 30, -39, -29),
@@ -457,13 +457,13 @@ zbasemap(projection = "mercator", extent = c(14, 30, -39, -29),
 
 ![Generalised depth bands around the Agulhas Bank](img/agulhas-bank.png)
 
-The [base map examples](code/earth.R) include named towns and custom colours. Run `Rscript code/earth.R output --download` once to populate the local cache. Repeat with `Rscript code/earth.R output` for offline rendering.
+The [base map examples](code/earth.R) show how to add towns and choose your own colours. Run `Rscript code/earth.R output --download` once to download the files. After that, `Rscript code/earth.R output` works without an internet connection.
 
 ## Coastlines, stations and map frames
 
 ![Missing observations in a simulated survey of the Gulf of California](img/layers.png)
 
-Use `zmissing()` to cross-hatch missing observations on white. A logical `domain` restricts the pattern to selected cells. Measured zeroes keep their colour. Draw land above the pattern and add a survey track or stations with `zlayer()`. Each layer uses its declared coordinate reference system. The optional `site` column supplies names or numbers for points. The label placement checks other points and labels within the same layer.
+In a survey map, we must distinguish a missing observation from a measured value of zero. `zmissing()` adds cross-hatching to the missing cells, and zeroes keep their colour. If some cells were never part of the survey, supply a logical `domain` to limit the hatching to the survey area. Then use `zlayer()` to add the land, the survey track or the stations. Every layer is drawn with its own CRS. An optional column called `site` provides names or numbers for the stations, and their placement takes account of the other points and labels in the same layer.
 
 ```r
 zmap(z, coords = list(lat = lat, lon = lon), projection = "mercator",
@@ -474,7 +474,7 @@ zmap(z, coords = list(lat = lat, lon = lon), projection = "mercator",
     zframe(interval = .1, label_interval = .5)
 ```
 
-The [survey and Australia script](code/layers.R) defines the inputs. Use `zframe(interval = 2, label_interval = 10, width_mm = 1.65)` for the Australian map. Divisions follow longitude and latitude on rectangular geographic, Mercator and equidistant cylindrical maps. Choose `style = "plain"` for a single outline. Split polygons that enclose a pole before drawing the layer.
+The input data are defined in the [survey and Australia script](code/layers.R). For the map of Australia, use `zframe(interval = 2, label_interval = 10, width_mm = 1.65)`. The divisions of the frame follow longitude and latitude on geographic, Mercator and equidistant cylindrical maps. Use `style = "plain"` for a single line. A polygon that surrounds one of the poles must be split before you add it to the map.
 
 ![January sea surface temperature around Australia with two-degree frame divisions](img/frame.png)
 
@@ -482,7 +482,7 @@ The [survey and Australia script](code/layers.R) defines the inputs. Use `zframe
 
 ![Cyclonic and anticyclonic daily paths longer than 365 days](img/eddies.png)
 
-Start with `zbasemap()` to draw a projected map without a raster. The [eddy example](code/eddies.R) uses the [AVISO+ META4.0 delayed-time atlas](https://doi.org/10.24400/527896/a01-2026.001). Each line follows a continuous daily sequence within a network segment. The two maps together fit a width of 180 mm. The PDF retains the paths and coastline as vectors.
+`zbasemap()` draws a map without any data, to which you can add lines and points. The [eddy example](code/eddies.R) shows tracks from the [AVISO+ META4.0 delayed-time atlas](https://doi.org/10.24400/527896/a01-2026.001). Each line connects the daily positions within one segment of an eddy network. The two maps together are 180 mm wide and fit on an A4 page. The tracks and coastlines remain sharp when you enlarge the PDF.
 
 ```r
 pair <- zfigure(a, b, ncol = 2, font = 8)
@@ -491,25 +491,25 @@ zsave(pair, "paths.pdf", width = 180, height = 73)
 
 ![Six simulated coastal fields with the same coastline and rivers](img/coast.png)
 
-For [matched coastal panels](code/coast.R), use `key = "right"` in `zmap()` to place a continuous scale beside each map. Set `sides` in `zframe()` to label only the outer edges. Each panel uses the same geographic extent.
+If every panel shows a different variable, each one needs its own colour scale. In the [coastal example](code/coast.R) we use `key = "right"` in `zmap()` to place a scale beside each map. All the maps have the same extent, so we label only the outer edges, with `sides` in `zframe()`.
 
 ## How data become pixels
 
-zplot selects the requested window before loading measurements. Each panel can retain up to 20 million cells by default. The `block_cells` argument limits the size of each rectangular read, with a default of one million values. The output, coordinate vectors, storage chunks and any calculations performed by the source also require memory.
+What happens between the data file and the figure? First, **zplot** makes the selection and reads only the values it needs, in blocks of up to one million values. You can change the size of the blocks with `block_cells`. A panel can have up to 20 million cells. Remember that the output image, the coordinates and any calculations on the data also need memory.
 
-For a quick preview, use `sample = c(lon = 800, lat = 400)`. On each named axis zplot groups consecutive cells and samples the middle observation, choosing the lower coordinate when two cells are central. The resulting cells span the original outer edges. The preview uses the sampled values for contours and automatic colour limits. Narrow features and extreme values can disappear. Inspect the field at native resolution before drawing conclusions.
+For a quick look at a large dataset, use `sample = c(lon = 800, lat = 400)`. **zplot** divides each axis into groups of neighbouring cells and reads only the middle one (or the lower of the two in the middle). The contours and automatic colour limits are also calculated from this sample. Narrow features and extreme values can disappear, so always inspect the complete data before you draw a conclusion.
 
-C++ maps each display pixel centre to a source cell. Explicit bounds must enclose each centre. Adjacent spatial cells share an edge. Time intervals may have gaps. When bounds are absent, boundaries fall midway between neighbouring centres. End cells then extend by half the nearest interval. A narrow feature can disappear at low output resolution. Contours use the selected source grid before display sampling.
+Next, **zplot** finds the cell that contains the centre of each pixel. If the file has cell boundaries, they are used. Each centre must be inside its boundaries, and neighbouring cells must share an edge. Only time may have gaps. Without boundaries, the edges are halfway between the centres, and the outer cells extend by half of the nearest interval. If there are fewer pixels than cells, a narrow feature may be missed. The contours are always calculated from the data that you selected, whatever the size of the image.
 
-For common Gregorian time axes, zplot converts days, hours, minutes or seconds since a reference date into dates or times. CFtime provides dates for `360_day`, `365_day` (`noleap`) and `366_day` (`all_leap`) calendars. Use positional indices when the calendar or time units are unfamiliar.
+Most files store time as the number of days, hours, minutes or seconds since a reference date. **zplot** converts these numbers to dates or date-times. With the **CFtime** package it also understands model calendars of 360 days, 365 days (`noleap`) and 366 days (`all_leap`). If your file has another calendar or unit, select the time by its position.
 
-Check units before sharing a colour bar, especially after arithmetic. The gallery uses ranges chosen for each variable. Four built-in palettes are available, namely `thermal`, `tide`, `forest` and `anomaly`. For asymmetric anomaly limits, use `zscale(p, midpoint = 0)` to centre the palette on zero.
+**zplot** has four palettes, namely `thermal`, `tide`, `forest` and `anomaly`. Use `anomaly` for differences around zero. If the limits on either side of zero are unequal, `zscale(p, midpoint = 0)` places the middle colour at zero. Before you use one key for several panels, check their units again, especially if you calculated one of the fields.
 
 ## Working with a field
 
-Display interpolation changes the colours between observations. The native values still determine the contours and pattern masks. Choose `interpolate = "nearest"`, `"bilinear"` or `"cubic"` in `zplot()`. The bounded cubic method uses neighbouring slopes and falls back to linear interpolation across the longitude join. Classes accept native or nearest-centre display.
+You can interpolate the colours without changing the data. Choose `"nearest"`, `"bilinear"` or `"cubic"` for `interpolate` in `zplot()`. The contours and masks still use the original values. The cubic method also uses the slopes between neighbouring cells, and it changes to linear interpolation where the two ends of a global grid join. Maps of categories accept only native or nearest-centre display.
 
-Use `zsmooth()` to change the measurements used for drawing and `zregrid()` to change the grid. Both return a new panel. The original panel remains available for comparison.
+Sometimes we do want to change the data. `zsmooth()` replaces each value with a summary of its neighbourhood, and `zregrid()` calculates values on a different grid. Both return a new panel and keep the original, so you can compare them side by side.
 
 ```r
 library(zplot)
@@ -522,23 +522,23 @@ coarse <- zregrid(field, x = seq(2, 59, 3), y = seq(2, 86, 3),
 zfigure(field, filtered, coarse, ncol = 3, share = TRUE)
 ```
 
-A Gaussian width is a standard deviation. Mean and median filters use the specified radius. The window shrinks at the boundary. Measurements on opposite sides of a fault or narrow peninsula need different integer codes in `region`. Filtering preserves missing centres. A mask alone can leave valid cells on both sides of the gap in the same window.
+How large is the neighbourhood? For the Gaussian method, `width` is the standard deviation, and for the mean and the median it is the radius. The neighbourhood becomes smaller at the edge of the grid. Missing cells stay missing. If there is a fault or a narrow peninsula in your study area, give each side a different integer code in `region`, so that they are smoothed separately. A strip of missing cells alone will not keep the two sides apart, because the neighbourhood can extend across the gap.
 
-For a gridded rate or temperature, use `method = "area"`. Use `"total"` for an amount already integrated over each source cell. For class codes use `"mode"` or `"fraction"` with a specified `code`. The coverage matrix records the fraction of each target cell with valid support. Target axes increase in source units. A spacing request retains complete intervals. Supply edges explicitly for a partial final interval. The result depends on the requested grid and remains unchanged on resize.
+The correct method for a new grid depends on your variable. Use `"area"` for a rate or a temperature, since we want the mean over each new cell. Use `"total"` for an amount that was already added up over the cell, such as a number of animals. For categories, use `"mode"` for the most common class, or `"fraction"` for the share of one `code`. The result includes a coverage matrix, which gives the fraction of each new cell with valid data. The axes of the new grid must increase. If you specify only a spacing, incomplete cells at the edge are left out. Supply the edges yourself if you want to keep a smaller cell at the end.
 
-The rectangular calculations run on the selected slice in memory. For large delayed computations, the [rzarr example](code/regrid.R) filters and regrids before drawing. `zoverlap()` uses polygon intersections for meshes and projected grids. Choose a suitable equal-area CRS and inspect coverage near a map cut. Reuse weights only with matching source geometry, target geometry and source mask.
+These calculations are done in memory on the part of the data that you selected. For a large dataset, the [**rzarr** example](code/regrid.R) filters and regrids the data before drawing. If your grids are projected or irregular, use `zoverlap()`, which calculates the overlap between polygons. Choose an equal-area CRS for this purpose, and check the coverage near the edge where the map is cut. You can use the same weights again only if both grids and the mask are unchanged.
 
 ## Maps and sections
 
 ![California buoy measurements, gridded temperatures and simulated currents](img/coastal07.png)
 
-The [California example](code/coastal07.R) uses daily buoy measurements and NOAA gridded observations from 23 July 2021. Five stations reported water temperature and six reported wind. Panel (e) illustrates projected arrows with simulated currents. Each panel uses the same Mercator extent and Natural Earth coastline.
+The [California example](code/coastal07.R) combines buoy measurements with gridded NOAA observations for 23 July 2021. Five stations reported the water temperature and six reported the wind. The currents in panel (e) are simulated and show how projected arrows are drawn. All the panels have the same extent, Mercator projection and Natural Earth coastline.
 
-The current and survey panels use cached Natural Earth data. To run the map below, first download the two layers with `zearth_data(10, layers = c("land", "coast"), cache = "CACHE", download = TRUE)`. Later draws use the same local files.
+Before you run the code for the map below, download the two Natural Earth layers with `zearth_data(10, layers = c("land", "coast"), cache = "CACHE", download = TRUE)`. Replace `"CACHE"` with a directory on your computer. You need to do this only once.
 
 ![Oblique survey cells and current vectors off southern Africa](img/swath.png)
 
-`zmesh()` takes cell corners or vertex coordinates with a face matrix. A triangular field registered at nodes uses triangle means for the native fill. `zbands()` interpolates each band boundary on the triangular surface. On a projected map, `zrotate()` rotates the geometry and leaves text upright. Use `zcoast_labels()` for numbered coastal sections. `zpolygon_hatch()` preserves holes in supplied polygons.
+Not all data are on a rectangular grid. `zmesh()` draws cells from the positions of their corners, or from a list of vertices and a matrix that defines the faces. If the values of a triangular mesh belong to its vertices, each triangle is coloured by their mean, and `zbands()` can interpolate between the vertices. The other functions for maps have specific uses. `zrotate()` rotates a projected map but keeps the text horizontal, `zcoast_labels()` numbers sections of a coast, and `zpolygon_hatch()` fills polygons with hatching and leaves any holes empty.
 
 ```r
 x <- seq(11, 24, length.out = 30)
@@ -553,25 +553,27 @@ zmap(speed, projection = "mercator", coast = FALSE) |>
     zframe(interval = 1, label_interval = 2)
 ```
 
-Velocity components point towards the destination. For wind origins, supply bearings to `zbarbs()` or set `from = TRUE` in `zvectors()`. Use `angle` when the grid axes differ from east and north. Streamlines trace a single snapshot. The integration step is in coordinate units or degrees of latitude. Check convergence by halving the step and use shorter steps near narrow barriers. The default seeds form a regular lattice and can trace the same streamline more than once.
+Velocity components show where the water or air is going. Winds are usually reported by the direction from which they come. Supply these bearings to `zbarbs()`, or set `from = TRUE` in `zvectors()`. If the axes of your grid do not point east and north, provide the `angle` between the two directions. Streamlines show the flow at a single moment, so they are not the paths of particles in a changing flow. Their accuracy depends on the integration step, which is in coordinate units or degrees of latitude. Halve the step and see whether the lines change, and use short steps near narrow barriers. The default starting points form a regular grid, so the same streamline may be drawn more than once.
 
 ![Wind barbs, streamlines, wind rose and sounding](img/weather.png)
 
-`zrose()` accepts time weights for irregular observations. The default denominator includes calms. `zpolar()` uses a full turn of 360 by default. Set `period = 24` for hour of day or `period = 180` for axial orientation. For vertical profiles use `zskewt()` with pressure in hPa, or `zts()` for temperature and salinity.
+If your wind observations were made at irregular intervals, give `zrose()` the duration of each one as a weight. The percentages include calm conditions by default. `zpolar()` assumes that a full circle is 360 units. Use `period = 24` for the hours of a day, or `period = 180` for an orientation without a direction, such as the strike of a fault. For profiles of the atmosphere use `zskewt()` with the pressure in hPa, and for temperature and salinity in the ocean use `zts()`.
 
 ![Groundwater maps and a geological section with deviated boreholes](img/geology.png)
 
-The [simulated groundwater survey](code/geology05.R) compares interpolation across a fault with interpolation restricted to each fault block. The same wells and search radius apply to both maps. Four inclined boreholes show the difference between measured depth along the hole and vertical depth below the collar. The gap in the second log marks missing core.
+Can we interpolate groundwater levels across a fault? The [simulated groundwater survey](code/geology05.R) compares a map that ignores the fault with one in which each side is interpolated separately. The wells and the search radius are the same. The section shows four inclined boreholes, for which the distance along the hole is longer than the vertical depth below the surface. The gap in the second borehole is missing core.
 
 ![Elevation and slope of Maunga Whau](img/terrain.png)
 
-Use `zgis()` with a terra raster, stars object or GDAL raster path. Transfer the source grid to GeoTIFF with `zwrite_gis()`. GeoPackage export stores polygons or contour lines. Surfer ASCII and binary grids may need a separate CRS declaration. Use `zsave()` for a page with axes and a legend.
+`zgis()` reads a **terra** raster, a **stars** object or the path to a raster file that GDAL supports. To use your grid in other software, save it as a GeoTIFF with `zwrite_gis()`. Polygons and contour lines can be saved as a GeoPackage. Surfer grids often do not include a CRS, so you may have to supply one. When you want a finished page with axes and a legend, use `zsave()` instead.
 
-`zgrid()` accepts planar sample coordinates. Specify a variogram for ordinary kriging. The returned panel includes kriging variance. Separate fault blocks with matching sample and target region codes. A fault drawn with `zline()` affects the map alone. `zborehole()` computes a deviated survey path, and `zsection()` maps downhole intervals onto a section. For terrain analysis, use horizontal and vertical distances in metres. The simple viewshed samples the nearest grid cells along each ray. `zdrainage()` stops at flats and sinks.
+`zgrid()` interpolates from scattered samples, and needs projected coordinates. For ordinary kriging, supply a variogram, and the result will include the kriging variance. To keep the two sides of a fault apart, give the samples and the new grid the same region codes. Drawing a fault with `zline()` adds it to the map but does not affect the interpolation.
+
+`zborehole()` calculates the path of an inclined borehole, and `zsection()` places its intervals on a section. For terrain analysis, the horizontal distances and the elevations must both be in metres. The viewshed is a simple calculation that uses the nearest grid cell along each line of sight. `zdrainage()` stops where it reaches flat ground or a depression.
 
 ![Field symbols, structural measurements and meteorological conventions](img/symbols.png)
 
-The [symbol sheet](code/symbols.R) combines original zplot point and line designs with schematic bedding, foliation and thrust fault symbols informed by the [FGDC 2006 geologic map standard](https://pubs.usgs.gov/tm/2006/11A02/). Wind speed increments follow the [National Weather Service examples](https://www.weather.gov/hfo/windbarbinfo). The symbols use R graphics primitives under the package licence. The sheet illustrates scientific figures. Operational charts require the relevant authority’s symbols, datum and checks.
+The [symbol sheet](code/symbols.R) shows the available points and lines. The symbols for bedding, foliation and thrust faults are simplified versions based on the [FGDC 2006 geologic map standard](https://pubs.usgs.gov/tm/2006/11A02/), and the wind barbs follow the [National Weather Service examples](https://www.weather.gov/hfo/windbarbinfo). The symbols are drawn with R and have the same licence as the package. They are intended for scientific figures. For an operational chart, use the symbols, datum and checks that the responsible authority requires.
 
 ## Thermal events
 
@@ -586,9 +588,9 @@ zfigure(zflame(events, as.Date(c("2010-11-01", "2011-05-01"))),
         zlolli(events, metric = "intensity_max"))
 ```
 
-For heatwave3 supply one location’s event table and daily temperatures to `zevents()`. With daily event identifiers, intensities and categories use `zdaily()`. Dates describe the supplied record. An event crossing the selection boundary needs the complete event table for its original duration. Use `cold = TRUE` for cold spells. Threshold crossings are interpolated between successive valid days. Missing days interrupt both the line and the fill. Both workflows rely on the event membership supplied by the detection package.
+**zplot** draws events that were detected elsewhere. Use **heatwaveR** or **heatwave3** for the detection, and supply the event table and the daily temperatures of one location to `zevents()`. If your daily data already include event numbers, intensities and categories, use `zdaily()`. Set `cold = TRUE` for cold spells. An event may begin before or end after the dates that you selected, and you will need the complete event table to obtain its full duration. The position where the temperature crosses the threshold is interpolated between two valid days. A missing day interrupts the line and the shading.
 
-Use `zevent_view()` with site, depth and event number to link a map, timeline and flame panel. The [Western Australian example](code/gallery07.R) checks the event against both packages. The right column illustrates a date window without observations.
+`zevent_view()` shows the map, the timeline and the daily temperatures of one event in a single figure. You select the event by its site, depth and number. The [Western Australian example](code/gallery07.R) compares the event with the results of both packages. Its right column shows what you will see when there are no observations in the selected dates.
 
 ![Peak date and daily temperature for a selected event off Western Australia](img/linked-scientific.png)
 
@@ -596,15 +598,14 @@ Use `zevent_view()` with site, depth and event number to link a map, timeline an
 
 ![Spectrum, vector phase, correlations and a ternary plot](img/special.png)
 
-`zspectrum()` takes a regularly sampled series. Set the time interval and unit to obtain frequencies in cycles per unit time. `zphase()` measures vector direction clockwise from north and omits calm observations. `zcorrelation()` reports the number of finite observations for each pair in `$pairs`. For a fitted linear model, try `zdiagnostics(lm(dist ~ speed, data = cars))`.
+`zspectrum()` needs observations at regular intervals. Supply the interval and its unit, and the frequencies will be in cycles per unit of time. `zphase()` measures directions clockwise from north and omits calm observations. `zcorrelation()` returns the number of observations for every pair of variables in `$pairs`, which is important when some values are missing. To examine a linear model, try `zdiagnostics(lm(dist ~ speed, data = cars))`.
 
 ![Site scores, abundance scores and plant composition in dune meadows](img/dunes.png)
 
-Use `zordination()` for site scores and `zabundance()` for a taxon-by-site matrix with sampling effort. A zero count at a surveyed site remains zero. A missing effort or zero effort leaves the site unsurveyed. `zternary()` takes fractions or percentages in left, right and top vertex order. Supply `normalise = TRUE` for counts. The panel records omitted rows. `ztree()` accepts a rooted tree with tip names and branch lengths.
+`zordination()` draws the site scores of an ordination, and `zabundance()` draws a matrix with species in rows and sites in columns. Provide the sampling effort as well. A count of zero at a site that was surveyed is an observation, whereas a site with zero or missing effort is shown as unsurveyed. `zternary()` draws three fractions or percentages, in the order left, right and top. If you have counts, set `normalise = TRUE`. Rows that cannot be drawn are recorded in the result. `ztree()` needs a rooted tree with names and branch lengths.
 
-`zdistribution()` returns the summaries behind histograms, bars, density curves, boxes and violins. Use `zribbon()` for supplied intervals or `zensemble()` for weighted empirical quantiles. `zbins()` records tile or hexagon counts. For dense observations `zdense()` can rasterise the points and keep overlaid labels editable.
+`zdistribution()` draws histograms, bars, density curves, boxplots and violins, and it also returns the summary values behind each figure. If you have calculated the intervals yourself, use `zribbon()`. For the members of an ensemble, `zensemble()` calculates weighted quantiles. When there are too many points to distinguish, `zbins()` counts them in tiles or hexagons, and `zdense()` saves them as an image while the labels remain editable.
 
-Use `zmark()` to add observations and intervals, `zaxes()` for display limits, and `zedit()` to address a panel or layer. Choose named group colours with `zgroups()`. Combine matching keys with `zguide()` and link comparable ranges with `zlink()`. `zmosaic()` accepts nested figures, unequal widths and empty positions. `zinset()` places a locator in a panel. For small fields use `zeditable()` before saving an SVG with `description` for accessible text.
+The remaining functions adjust a figure. Add observations and intervals with `zmark()`, change the limits of the axes with `zaxes()`, and edit a panel or layer with `zedit()`. `zgroups()` sets the colour of each group. `zguide()` combines matching keys and `zlink()` gives panels the same range. For a complicated layout, `zmosaic()` accepts figures within figures, unequal widths and empty positions, and `zinset()` adds a small locator map. If you want to edit a small field in an SVG file, use `zeditable()` before saving, and add a `description` for people who use a screen reader.
 
-Run `Rscript code/gallery05.R CACHE`, `Rscript code/geology05.R` and `Rscript code/symbols.R` to reproduce the seven figures. The gallery uses heatwaveR, heatwave3 and vegan alongside zplot's optional spatial and graphics packages. Populate the cache once with `zearth_data(10, layers = c("land", "rivers", "coast"), cache = "CACHE", download = TRUE)`.
-
+To reproduce the seven figures, first download the map layers with `zearth_data(10, layers = c("land", "rivers", "coast"), cache = "CACHE", download = TRUE)`. Then run `Rscript code/gallery05.R CACHE`, `Rscript code/geology05.R` and `Rscript code/symbols.R`. You will need **heatwaveR**, **heatwave3** and **vegan**, as well as the optional packages for maps and graphics.

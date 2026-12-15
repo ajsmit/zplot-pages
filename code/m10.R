@@ -1,5 +1,9 @@
 # The thermal gradient across the Southern Ocean
-# Estimate the magnitude of the meridional temperature gradient with a centred difference across four degrees of latitude. A high value locates a sharp north–south contrast on the grid. Estimating current speed requires additional information.
+# Where does the sea surface temperature change most rapidly from north to
+# south? For each cell we compare the temperatures 2° to the north and 2° to the
+# south. High values mark the strongest contrasts. Strong fronts are often
+# associated with strong currents, but we need more than temperature to
+# calculate a current speed.
 library(zplot)
 cache <- Sys.getenv("ZPLOT_CACHE", tools::R_user_dir("zplot", "cache"))
 dir.create(cache, recursive = TRUE, showWarnings = FALSE)

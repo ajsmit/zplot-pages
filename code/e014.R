@@ -1,5 +1,7 @@
 # Inside the sampling boundary
-# Linear interpolation within triangles leaves unsampled corners outside the convex hull. Compare those corners with nearest station estimates.
+# Linear interpolation within triangles gives estimates only inside the area
+# enclosed by the stations, which is called the convex hull. The nearest station
+# method fills the corners too. Are you willing to trust those corners?
 library(zplot)
 set.seed(207)
 x <- runif(85)

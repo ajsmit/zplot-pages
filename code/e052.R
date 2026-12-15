@@ -1,5 +1,7 @@
 # Changing the denominator
-# Classify speeds below two as calm. Compare frequencies among all observations and among moving observations alone.
+# What percentage of the winds is in each sector? The answer depends on whether
+# we include the calm observations in the total. Here we define speeds below two
+# as calm and compare both versions. Always tell people which one you used.
 library(zplot)
 set.seed(53)
 speed <- rgamma(400, shape = 2, scale = 2)

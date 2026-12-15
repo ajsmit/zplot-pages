@@ -1,5 +1,7 @@
 # Occupancy and sampling effort
-# Empty bins and bins with one measurement have different precision. Place counts beside the means.
+# A mean of one observation and a mean of eight look the same on a map, although
+# they differ greatly in precision. We place the number of observations in each
+# bin beside the means, so that the sampling effort is visible as well.
 library(zplot)
 set.seed(207)
 x <- runif(85)

@@ -1,5 +1,9 @@
 # The seasonal contrast at sea
-# Subtract January from July at each ocean cell. The sign distinguishes opposite seasonal cycles across the equator. A two-month difference measures neither a trend nor the full annual range.
+# How much warmer is the sea in July than in January? We subtract January from
+# July in each ocean cell. The colours change from one hemisphere to the other
+# because the seasons are opposite. Keep in mind that this is a difference
+# between two months. It does not show a long-term trend, and the full annual
+# range may be larger.
 library(zplot)
 cache <- Sys.getenv("ZPLOT_CACHE", tools::R_user_dir("zplot", "cache"))
 dir.create(cache, recursive = TRUE, showWarnings = FALSE)

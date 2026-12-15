@@ -1,5 +1,8 @@
 # Bearings across north
-# Use circular bins centred on north so observations near 359 and 1 degrees fall together. The simulated bearing uses a common north reference.
+# Bearings of 359° and 1° are only 2° apart, although the numbers are far from
+# each other. In this wind rose the first sector is centred on north, so both
+# bearings are counted together. The winds are simulated and come mostly from
+# the north.
 library(zplot)
 set.seed(53)
 speed <- rgamma(400, shape = 2, scale = 2)

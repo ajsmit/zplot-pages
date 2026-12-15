@@ -1,5 +1,8 @@
 # Mean or individual response
-# Compare confidence and prediction intervals for ozone at a given temperature. Both calculations use the same linear fit.
+# These two intervals answer different questions. The confidence interval
+# describes our uncertainty about the mean ozone concentration at a given
+# temperature. The prediction interval describes where a single new observation
+# may fall, and it is always wider.
 library(zplot)
 d <- subset(airquality, complete.cases(Ozone, Temp, Wind))
 x <- (d$Temp - 32) * 5 / 9

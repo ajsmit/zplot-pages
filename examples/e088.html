@@ -4,9 +4,12 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="paper wide"><span class="tag">088   /   Ocean and air</span><h1>Simulated temperature and salinity</h1><p class="lead">Trace a depth sequence through temperature–salinity space. Use depth as a third variable in the display.</p><figure><a href="../img/e088.png"><img src="../img/e088.png" alt="Simulated temperature and salinity. Trace a depth sequence through temperature–salinity space. Use depth as a third variable in the display."></a></figure><div class="tools"><a class="button" href="../code/e088.R" download>Download R script ↓</a><a class="button" href="../img/e088.png" download>PNG ↓</a></div>
+<main><div class="paper wide"><span class="tag">088   /   Ocean and air</span><h1>Simulated temperature and salinity</h1><p class="lead">A temperature–salinity diagram helps oceanographers to recognise water masses. Each point in this simulated profile has a temperature, a salinity and a depth. Follow the points from the surface to 300 m and see how both properties change.</p><figure><a href="../img/e088.png"><img src="../img/e088.png" alt="Simulated temperature and salinity. A temperature–salinity diagram helps oceanographers to recognise water masses. Each point in this simulated profile has a temperature, a salinity and a depth. Follow the points from the surface to 300 m and see how both properties change."></a></figure><div class="tools"><a class="button" href="../code/e088.R" download>Download R script ↓</a><a class="button" href="../img/e088.png" download>PNG ↓</a></div>
 <details id="code"><summary>Show R code</summary><pre><code># Simulated temperature and salinity
-# Trace a depth sequence through temperature–salinity space. Use depth as a third variable in the display.
+# A temperature–salinity diagram helps oceanographers to recognise water masses.
+# Each point in this simulated profile has a temperature, a salinity and a
+# depth. Follow the points from the surface to 300 m and see how both properties
+# change.
 library(zplot)
 depth &lt;- seq(0, 300, 10)
 temp &lt;- 9 + 11 * exp(-depth / 80)
@@ -14,7 +17,7 @@ salt &lt;- 34.5 + .4 * cos(depth / 95)
 fig &lt;- zts(temp, salt, depth)
 
 zsave(fig, &quot;e088.png&quot;, 168, 121, dpi = 165)</code></pre></details>
-<p class="fine">Run the script in a writable directory. It exports the figure there. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zts.html"><code>zts()</code></a></div><div class="pager"><a href="e087.html">← Warm days per observed day</a><a href="e089.html">A skewed temperature sounding →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>

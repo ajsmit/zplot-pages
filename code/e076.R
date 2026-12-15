@@ -1,5 +1,8 @@
 # A similarity tree
-# Convert a complete-linkage classification to a phylo object for display. Branches describe clustering of sites by community composition.
+# A cluster analysis joins the most similar sites first and continues until all
+# of them are connected. The result is a tree. Its branches describe similarity
+# in species composition, and have nothing to do with evolutionary
+# relationships.
 library(zplot)
 data("dune", package = "vegan")
 data("dune.env", package = "vegan")

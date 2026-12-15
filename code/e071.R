@@ -1,5 +1,8 @@
 # Community composition by management
-# Calculate Bray–Curtis dissimilarities from the dune vegetation scores. Use the first two coordinates for a descriptive ordination.
+# Which of the dune meadow sites have similar plant communities? We calculate
+# the Bray–Curtis dissimilarity between all the sites and display them along two
+# axes. Sites that are close together have similar scores. See Lesson 12 for an
+# explanation of the method.
 library(zplot)
 data("dune", package = "vegan")
 data("dune.env", package = "vegan")

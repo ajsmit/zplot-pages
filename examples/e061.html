@@ -4,18 +4,20 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="paper wide"><span class="tag">061   /   Earth science</span><h1>Steep slopes on Maunga Whau</h1><p class="lead">Reverse the stored rows to place north at the top. Use metre coordinates before calculating slope angles.</p><figure><a href="../img/e061.png"><img src="../img/e061.png" alt="Steep slopes on Maunga Whau. Reverse the stored rows to place north at the top. Use metre coordinates before calculating slope angles."></a></figure><div class="tools"><a class="button" href="../code/e061.R" download>Download R script ↓</a><a class="button" href="../img/e061.png" download>PNG ↓</a></div>
+<main><div class="paper wide"><span class="tag">061   /   Earth science</span><h1>Steep slopes on Maunga Whau</h1><p class="lead">To calculate a slope, we need horizontal distances and elevations in the same unit. Both are in metres here. We reverse the columns of volcano to place west on the left of the map, as in Lesson 1.</p><figure><a href="../img/e061.png"><img src="../img/e061.png" alt="Steep slopes on Maunga Whau. To calculate a slope, we need horizontal distances and elevations in the same unit. Both are in metres here. We reverse the columns of volcano to place west on the left of the map, as in Lesson 1."></a></figure><div class="tools"><a class="button" href="../code/e061.R" download>Download R script ↓</a><a class="button" href="../img/e061.png" download>PNG ↓</a></div>
 <details id="code"><summary>Show R code</summary><pre><code># Steep slopes on Maunga Whau
-# Reverse the stored rows to place north at the top. Use metre coordinates before calculating slope angles.
+# To calculate a slope, we need horizontal distances and elevations in the same
+# unit. Both are in metres here. We reverse the columns of volcano to place west
+# on the left of the map, as in Lesson 1.
 library(zplot)
-h &lt;- volcano[nrow(volcano):1, ]
+h &lt;- volcano[, ncol(volcano):1]
 x &lt;- 10 * (seq_len(ncol(h)) - 1)
 y &lt;- 10 * (seq_len(nrow(h)) - 1)
 a &lt;- zplot(h, coords = list(y = y, x = x), units = &quot;m&quot;, aspect = &quot;equal&quot;, xlab = &quot;Easting (m)&quot;, ylab = &quot;Northing (m)&quot;)
 fig &lt;- zterrain(a, &quot;slope&quot;)
 
 zsave(fig, &quot;e061.png&quot;, 168, 121, dpi = 165)</code></pre></details>
-<p class="fine">Run the script in a writable directory. It exports the figure there. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zterrain.html"><code>zterrain()</code></a></div><div class="pager"><a href="e060.html">← Reporting gusts and calm winds</a><a href="e062.html">Direction of descent →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>

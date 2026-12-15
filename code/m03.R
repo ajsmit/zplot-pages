@@ -1,5 +1,8 @@
 # Winter air over Antarctica
-# Follow the labelled isotherms around the pole at 500 hPa. This pressure surface varies in height, so the field represents a level in the atmosphere above the surface.
+# Follow the labelled isotherms around the South Pole. They show the air
+# temperature in July where the pressure is 500 hPa, which is several kilometres
+# above sea level. The height of this pressure surface varies from place to
+# place.
 library(zplot)
 cache <- Sys.getenv("ZPLOT_CACHE", tools::R_user_dir("zplot", "cache"))
 dir.create(cache, recursive = TRUE, showWarnings = FALSE)

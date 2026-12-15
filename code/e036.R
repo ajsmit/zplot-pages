@@ -1,5 +1,8 @@
 # A log response
-# Use a log transform for strictly positive measurements. Exponentiating a fitted log mean yields a geometric mean.
+# Ozone concentrations are positive and their variation increases with the mean,
+# so we fit the model to their logarithms. When we convert the fitted line back
+# with exp(), we obtain the geometric mean, which is lower than the ordinary
+# mean for data of this kind.
 library(zplot)
 d <- subset(airquality, complete.cases(Ozone, Temp, Wind))
 x <- (d$Temp - 32) * 5 / 9

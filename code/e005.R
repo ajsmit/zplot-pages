@@ -1,5 +1,7 @@
 # A missing transect
-# Remove a strip of measurements and distinguish missing cells from low elevations with cross-hatching.
+# Imagine that a strip of the survey was lost. We replace the elevations in the
+# strip with missing values and mark them with cross-hatching, so that nobody
+# can mistake the gap for low ground.
 library(zplot)
 x <- 10 * seq_len(ncol(volcano))
 y <- 10 * seq_len(nrow(volcano))

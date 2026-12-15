@@ -1,5 +1,8 @@
 # Uncertainty on both axes
-# Propagate an assumed thermometer tolerance separately from a relative ozone measurement error for ten records.
+# Both variables in a scatter plot can have measurement errors. For ten records
+# we assume an error of 0.5 °C in temperature and 10% in ozone, and draw a bar
+# in each direction. Notice that the ozone bars are longer at high
+# concentrations.
 library(zplot)
 d <- subset(airquality, complete.cases(Ozone, Temp, Wind))
 x <- (d$Temp - 32) * 5 / 9

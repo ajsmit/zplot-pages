@@ -1,5 +1,8 @@
 # A harmonic signal with noise
-# Recover the prominent periods in a simulated daily record. The spectrum uses equally spaced samples.
+# Can we recover a hidden cycle from a noisy record? We simulate a year of daily
+# data with cycles of 30 and 7 days and then calculate the spectrum. Look for
+# peaks at 1/30 and 1/7 cycles per day. This method needs observations at
+# regular intervals.
 library(zplot)
 set.seed(414)
 t <- 0:364

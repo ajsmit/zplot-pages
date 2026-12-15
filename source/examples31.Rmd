@@ -2,41 +2,41 @@
 x <- 10*seq_len(ncol(volcano))
 y <- 10*seq_len(nrow(volcano))
 a <- zplot(volcano,coords=list(y=y,x=x),label="Elevation (m)",xlab="Column distance (m)",ylab="Row distance (m)")
-## e001 | Fields | Contours on a measured grid | Use ten metre spacing along each axis of the Maunga Whau grid. Emphasise every fourth contour to help trace a slope.
+## e001 | Fields | Contours on a measured grid | How steep is the slope of Maunga Whau? We place contours every 5 m and draw every fourth one as a heavier, labelled line, so that you can follow a level around the hill. Where the contours are close together, the slope is steep.
 @v
 fig <- zplot(volcano,coords=list(y=y,x=x),contours=seq(100,190,5),index_contours=seq(100,180,20),contour_labels=TRUE,label="Elevation (m)",cmap="forest")
-## e002 | Fields | Hypsometric bands | Use explicit class boundaries so the uppermost band always means the same elevation range.
+## e002 | Fields | Hypsometric bands | Here we divide the elevations into bands of 10 m. Because we define the breaks ourselves, a colour always represents the same range of elevations, and you can compare this map with another one that uses the same breaks.
 @v
 fig <- zbands(a,breaks=seq(90,200,10))
-## e003 | Fields | Local departure from a smooth surface | Subtract a Gaussian local mean from the measured field. A positive residual denotes a point higher than its surroundings.
+## e003 | Fields | Local departure from a smooth surface | Which parts of the hill are higher than their surroundings? We calculate a Gaussian local mean and subtract it from the measured elevations. Positive residuals are higher than the local mean and negative residuals are lower.
 @v
 b <- zsmooth(a,width=3)
 fig <- zplot(a$z-b$z,cmap="anomaly",limits=c(-9,9),label="Residual (m)")
-## e004 | Fields | The highest tenth | Locate the upper decile without hiding the values beneath the pattern. Check the treatment of ties at the threshold.
+## e004 | Fields | The highest tenth | We use dots to mark the highest 10% of the elevations, so the colours underneath remain visible. Look at the code and notice that cells equal to the threshold are included. How would the pattern change if we used > instead of >=?
 @v
 q <- quantile(a$z,.9)
 fig <- zstipple(a,function(z) z>=q,"Upper decile",colour="white")
-## e005 | Fields | A missing transect | Remove a strip of measurements and distinguish missing cells from low elevations with cross-hatching.
+## e005 | Fields | A missing transect | Imagine that a strip of the survey was lost. We replace the elevations in the strip with missing values and mark them with cross-hatching, so that nobody can mistake the gap for low ground.
 @v
 a$z[20:48,28:31] <- NA
 fig <- zmissing(a,cross=TRUE)
-## e006 | Fields | Two estimates of neighbourhood height | Add an isolated outlier. Compare the response of the local mean and median on a shared scale.
+## e006 | Fields | Two estimates of neighbourhood height | What does one faulty value do to a smoothed surface? We add a spike of 500 m and compare the local mean with the local median on the same colour scale. The median is affected much less, because it depends on the middle value in each neighbourhood.
 @v
 a$z[18,26] <- 500
 fig <- zfigure(zsmooth(a,2,"mean",support=.2),zsmooth(a,2,"median",support=.2),share=TRUE,assume_same_units=TRUE,ncol=2,title="Mean and median after a simulated spike")
-## e007 | Fields | Regrid to unequal spacing | Sample a regular surface more densely in the middle of the study area. The original survey still determines spatial resolution.
+## e007 | Fields | Regrid to unequal spacing | Sometimes we need a finer grid in only one part of the study area. Here we interpolate to closely spaced columns in the middle of the hill. Remember that the new values are estimates, and that the original 10 m survey still determines how much detail we can resolve.
 @v
 gx <- sort(unique(c(seq(10,610,30),seq(200,400,5))))
 fig <- zregrid(a,x=gx,y=y,method="bilinear")
-## e008 | Fields | Coarser survey blocks | Compute area means over 50 m blocks. Set the minimum valid fraction before summarising cells close to an edge.
+## e008 | Fields | Coarser survey blocks | We can summarise the 10 m cells as area means over blocks of 50 m. With support = .8, a block needs valid data over at least 80% of its area before we accept its mean, which is useful near edges and gaps.
 @v
 fig <- zregrid(a,x=seq(30,580,50),y=seq(30,830,50),method="area",support=.8)
-## e009 | Fields | Regions separated by a barrier | Compare smoothing across a simulated step with smoothing restricted to either side of a boundary.
+## e009 | Fields | Regions separated by a barrier | A fault or a narrow peninsula can separate two places that are close together. We simulate a step in elevation and smooth the surface twice. In the second panel each side is smoothed separately, so values from one side do not affect the other.
 @v
 region <- 1L+(col(a$z)>30)
 a$z <- a$z+40*(region-1)
 fig <- zfigure(zsmooth(a,4),zsmooth(a,4,region=region),share=TRUE,assume_same_units=TRUE,ncol=2,title="Unrestricted and restricted means")
-## e010 | Fields | An elevation frequency curve | Weight each complete grid cell by its area. Compare the fraction above a chosen elevation with a direct count.
+## e010 | Fields | An elevation frequency curve | What fraction of the hill is higher than a chosen elevation? This curve gives the answer for every elevation at once. Every cell covers 100 square metres, so the cells have equal weights, and you can check the curve at 150 m with the direct count that the code prints.
 @v
 h <- as.vector(a$z)
 fig <- zempirical(h,weights=rep(100,length(h)),complement=TRUE,xlab="Elevation (m)")
@@ -47,46 +47,46 @@ x <- runif(85)
 y <- runif(85)
 z <- sin(5*x)+cos(4*y)+rnorm(85,0,.12)
 gx <- seq(0,1,length.out=60)
-## e011 | Sampling | Nearest station domains | Assign the closest simulated observation to each location. Mark the stations to see which estimates represent large areas.
+## e011 | Sampling | Nearest station domains | The simplest way to fill a map from scattered stations is to give every location the value of its nearest station. The white points show the stations. Look for large areas that depend on a single observation, because the estimates are least certain there.
 @obs
 fig <- zgrid(x,y,z,gx,gx,"nearest") |> zmark(x,y,"points",colour="white")
-## e012 | Sampling | Distance weighting | Change the exponent from one to four. The higher power gives the nearest stations more influence.
+## e012 | Sampling | Distance weighting | Inverse distance weighting gives nearby stations more influence than distant ones, and the power controls how quickly the influence decreases. Compare a power of one with a power of four. Which map shows the individual stations more clearly?
 @obs
 fit <- function(k) zgrid(x,y,z,gx,gx,"idw",power=k)
 fig <- zfigure(fit(1),fit(4),ncol=2,share=TRUE,assume_same_units=TRUE,title="Simulated stations, powers 1 and 4")
-## e013 | Sampling | A finite search radius | Avoid distant estimates by restricting the neighbourhood. Cross-hatching identifies cells beyond the chosen radius.
+## e013 | Sampling | A finite search radius | Should we estimate a value where there is no station nearby? In this example we use only stations within a radius of 0.12, and we leave a cell empty if it has none. Cross-hatching marks the empty cells.
 @obs
 fig <- zgrid(x,y,z,gx,gx,"idw",radius=.12) |> zmissing()
-## e014 | Sampling | Inside the sampling boundary | Linear interpolation within triangles leaves unsampled corners outside the convex hull. Compare those corners with nearest station estimates.
+## e014 | Sampling | Inside the sampling boundary | Linear interpolation within triangles gives estimates only inside the area enclosed by the stations, which is called the convex hull. The nearest station method fills the corners too. Are you willing to trust those corners?
 @obs
 fig <- zfigure(zgrid(x,y,z,gx,gx,"triangle"),zgrid(x,y,z,gx,gx,"nearest"),ncol=2,share=TRUE,assume_same_units=TRUE,title="Triangulation and nearest stations")
-## e015 | Sampling | Residuals at withheld stations | Withhold every fifth station. Compare predictions from the closest grid cell with its observed value against the identity line.
+## e015 | Sampling | Residuals at withheld stations | To test an interpolation, we keep some of the observations aside. We withhold every fifth station, predict its value from the remaining stations, and plot the predictions against the observations. Points on the dashed line are perfect predictions.
 @obs
 keep <- seq(5,85,5)
 p <- zgrid(x[-keep],y[-keep],z[-keep],gx,gx,"idw")
 idx <- function(v) sapply(v,function(a) which.min(abs(gx-a)))
 pred <- p$z[cbind(idx(y[keep]),idx(x[keep]))]
 fig <- zplot(z[keep],pred,type="scatter",xlab="Observed",ylab="Predicted") |> zreference(slope=1,lty=2)
-## e016 | Sampling | Occupancy and sampling effort | Empty bins and bins with one measurement have different precision. Place counts beside the means.
+## e016 | Sampling | Occupancy and sampling effort | A mean of one observation and a mean of eight look the same on a map, although they differ greatly in precision. We place the number of observations in each bin beside the means, so that the sampling effort is visible as well.
 @obs
 b <- seq(0,1,.2)
 fig <- zfigure(zreduce(x,y,z,b,b,label="Mean"),zreduce(x,y,z,b,b,"count",label="Count"),ncol=2)
-## e017 | Sampling | Range within survey blocks | Subtract the minimum from the maximum inside each occupied bin. Single observations give a range of zero.
+## e017 | Sampling | Range within survey blocks | How variable are the measurements inside each survey block? We subtract the minimum from the maximum in every block. Be careful with blocks that have only one observation, because their range is always zero.
 @obs
 b <- seq(0,1,.25)
 f <- function(stat) zreduce(x,y,z,b,b,stat)$z
 fig <- zplot(f("max")-f("min"),label="Within-bin range")
-## e018 | Sampling | Concentration of samples | Compare rectangular and hexagonal counts for simulated measurements with the same sample size.
+## e018 | Sampling | Concentration of samples | When many points overlap, we can count them in bins. Here we compare rectangles with hexagons for the same simulated observations. The number of observations is identical, so any difference in the pattern comes from the shape and position of the bins.
 @obs
 u <- x+y
 v <- x-y
 fig <- zfigure(zbins(u,v,bins=12,hex=FALSE),zbins(u,v,bins=12,hex=TRUE),ncol=2,title="Rectangular and hexagonal bins")
-## e019 | Sampling | A densely sampled curve | Rasterise the point cloud separately so axis lettering and reference lines remain sharp in a PDF.
+## e019 | Sampling | A densely sampled curve | A scatter plot of 40,000 points produces a very large PDF file. We save the points as an image but keep the axes, labels and reference curve as lines and text, which remain sharp when you enlarge the figure.
 set.seed(21)
 x <- rnorm(40000)
 y <- x^2+rnorm(length(x),sd=.4)
 fig <- zplot(x,y,type="scatter") |> zdense(alpha=.18,raster=TRUE) |> zcurve(function(x) x^2,colour="#C04729")
-## e020 | Sampling | Survey tracks with gaps | An explicit missing position breaks the survey path. Points preserve the sampling stations on either side of the gap.
+## e020 | Sampling | Survey tracks with gaps | If a station has no measurement, the line should stop there. We set eight consecutive responses to missing, and zplot breaks the line at the gap. The points show you which stations were observed on either side.
 @obs
 i <- order(x)
 z[i[35:42]] <- NA
@@ -95,42 +95,42 @@ fig <- zplot(x[i],z[i],type="line",xlab="Position",ylab="Simulated response") |>
 x <- iris$Petal.Length
 y <- iris$Petal.Width
 g <- iris$Species
-## e021 | Distributions | Weighted samples by species | Give each plant a weight proportional to sepal width. Compare the weighted petal length distributions within species.
+## e021 | Distributions | Weighted samples by species | An empirical cumulative curve shows the fraction of observations at or below each value. We weight each iris flower by its sepal width and draw one curve per species. Every curve ends at one, so we compare the shapes of the distributions and not the number of flowers.
 @iris
 fig <- zempirical(x,weights=iris$Sepal.Width,group=g,rug=TRUE,xlab="Petal length (cm)")
-## e022 | Distributions | Contributions to a pooled sample | Give one species twice the sampling weight and inspect the endpoints of the cumulative curves.
+## e022 | Distributions | Contributions to a pooled sample | With pooled = TRUE, each curve ends at the share that the species contributes to the total weight. We give setosa twice the weight of the other two species. Can you work out where its curve should end before you look at the figure?
 @iris
 w <- ifelse(g=="setosa",2,1)
 fig <- zempirical(x,weights=w,group=g,pooled=TRUE,xlab="Petal length (cm)")
-## e023 | Distributions | Bandwidth and apparent modes | Draw the same measurements with two explicit kernel widths. Look for peaks that disappear under heavier smoothing.
+## e023 | Distributions | Bandwidth and apparent modes | A density curve depends on the bandwidth that we choose. A narrow bandwidth shows many small peaks, which a wide one joins into fewer, broader peaks. If a peak disappears after a small change in the bandwidth, be careful about giving it a biological meaning.
 @iris
 f <- function(h) zdistribution(x,"density",bandwidth=h,title=paste(h,"cm"))
 fig <- zfigure(f(.12),f(.55),ncol=2)
-## e024 | Distributions | Quantiles with unequal weights | Compare ordinary quartiles with a deliberately length-biased sample. Both panels group plants by species.
+## e024 | Distributions | Quantiles with unequal weights | What happens to a boxplot if longer petals are more likely to be sampled? The left panel gives every flower the same weight. In the right panel, the weight increases with the square of petal length, and we see how the quartiles of each species respond.
 @iris
 fig <- zfigure(zdistribution(x,"box",g,title="Equal weights"),zdistribution(x,"box",g,weights=x^2,title="Squared length weights"),ncol=2,font=8)
-## e025 | Distributions | Violin and individual records | Show the measurements alongside a smoothed distribution. Check which groups have repeated measurements.
+## e025 | Distributions | Violin and individual records | A violin plot shows the shape of a distribution, but its smooth outline does not show the number of observations. So, we add the individual measurements. Petal lengths were recorded to the nearest millimetre, and many flowers share the same value.
 @iris
 fig <- zdistribution(x,"violin",g,raw=TRUE,title="Petal length by species (cm)")
-## e026 | Distributions | Intervals after transformation | Compare central intervals for petal length and its natural logarithm. The relative width of a group changes with the scale.
+## e026 | Distributions | Intervals after transformation | Here we show the petal lengths on their original scale and again after taking natural logarithms. The order of the flowers is unchanged, but the spacing between them is different, and so is the width of the central intervals.
 @iris
 fig <- zfigure(zhalfeye(x,xlab="Length (cm)"),zhalfeye(log(x),xlab="Log length in cm"),ncol=2)
-## e027 | Distributions | Joint spread within one species | Remove between-species variation before comparing marginal distributions and the bivariate pattern.
+## e027 | Distributions | Joint spread within one species | Let us look at petal length and width in one species only. If we combined the three species, most of the relationship would come from the differences among species. The marginal histograms show the distribution of each variable separately.
 @iris
 i <- g=="virginica"
 fig <- zjoint(x[i],y[i],"Length (cm)","Width (cm)")
-## e028 | Distributions | Paired differences | Plot differences against pair means for simulated replicate measurements. The dashed limits use the sample standard deviation of differences.
+## e028 | Distributions | Paired differences | Do two methods of measurement agree? We plot the difference between each pair against the mean of the pair. The central line is the mean difference, and the outer lines are 1.96 standard deviations on either side. The second set of measurements is simulated.
 @iris
 set.seed(32)
 b <- x+rnorm(length(x),.1,.18)
 d <- b-x
 fig <- zplot((b+x)/2,d,type="scatter",xlab="Pair mean (cm)",ylab="Difference (cm)")
 for (v in c(-1.96,0,1.96)) fig <- zreference(fig,mean(d)+v*sd(d),lty=2)
-## e029 | Distributions | A normal quantile comparison | Sort one species by length. Compare empirical quantiles with a normal distribution fitted by the sample mean and standard deviation.
+## e029 | Distributions | A normal quantile comparison | Are the petal lengths of versicolor approximately normal? We sort the lengths and plot them against the quantiles of a normal distribution. If the data were normal, the points would follow the line closely. Look at the two ends, where departures are easiest to see.
 @iris
 a <- sort(x[g=="versicolor"])
 fig <- zplot(qnorm(ppoints(a)),a,type="scatter",xlab="Standard normal quantile",ylab="Length (cm)") |> zreference(mean(a),sd(a))
-## e030 | Distributions | Uncertainty in a median | Simulate bootstrap medians within each species using independent draws of plants. The bars show the central 95 percent of the simulated estimates.
+## e030 | Distributions | Uncertainty in a median | How certain are we about a median? We draw 999 bootstrap samples from each species, calculate the median of each sample, and show the middle 95% of the results. An interval can be very narrow when many flowers have the same length.
 @iris
 set.seed(17)
 m <- sapply(split(x,g),function(v) replicate(999,median(sample(v,replace=TRUE))))

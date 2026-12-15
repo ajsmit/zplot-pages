@@ -1,5 +1,8 @@
 # Grouping correlated variables
-# Use complete observations so every pair has the same sample support. Preserve both axes when clustering a correlation matrix.
+# We group the air quality variables by their Pearson correlations. A value of
+# one minus the correlation is small when two variables increase together. Only
+# days with complete records are included, so every correlation is based on the
+# same days.
 library(zplot)
 a <- na.omit(airquality[1:4])
 r <- cor(a)

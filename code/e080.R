@@ -1,5 +1,8 @@
 # Seasonal flowering observations
-# Bin simulated observation days within a year. Wrapping December and January keeps the seasonal boundary continuous.
+# Many simulated plants flower around the end of December, and an ordinary
+# histogram would divide the flowering season between its two ends. On a
+# circular axis, 31 December is next to 1 January and we see one continuous
+# season.
 library(zplot)
 set.seed(108)
 d <- rnorm(300, 360, 46) %% 365

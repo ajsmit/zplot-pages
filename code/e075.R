@@ -1,5 +1,8 @@
 # Co-occurrence in a presence matrix
-# Convert abundance scores to presence. Each matrix cell counts sites where both species occurred.
+# How often do two species occur at the same site? We change the scores to
+# presence or absence, and then count the shared sites for every pair. The
+# diagonal gives the number of sites for each species. Species that occur
+# together do not necessarily interact.
 library(zplot)
 data("dune", package = "vegan")
 data("dune.env", package = "vegan")

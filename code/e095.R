@@ -1,5 +1,8 @@
 # A geodesic over the Pacific
-# Connect two port coordinates by a geodesic. Change the map centre to place the Pacific crossing within one panel.
+# The shortest route between these two ports crosses the Pacific. On a map
+# centred on Greenwich the route is divided between the two edges. When we
+# centre the map on 180°, it appears as one continuous line. Lesson 8 explains
+# why.
 library(zplot)
 line <- function(k) zbasemap(central_longitude = k) |> zroute(c(140, -122), c(35, 38), colour = "#BD4325", width = .65)
 fig <- zfigure(line(0), line(180), ncol = 1, title = "Greenwich and Pacific centres", font = 8)

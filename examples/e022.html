@@ -4,9 +4,11 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="paper wide"><span class="tag">022   /   Distributions</span><h1>Contributions to a pooled sample</h1><p class="lead">Give one species twice the sampling weight and inspect the endpoints of the cumulative curves.</p><figure><a href="../img/e022.png"><img src="../img/e022.png" alt="Contributions to a pooled sample. Give one species twice the sampling weight and inspect the endpoints of the cumulative curves."></a></figure><div class="tools"><a class="button" href="../code/e022.R" download>Download R script ↓</a><a class="button" href="../img/e022.png" download>PNG ↓</a></div>
+<main><div class="paper wide"><span class="tag">022   /   Distributions</span><h1>Contributions to a pooled sample</h1><p class="lead">With pooled = TRUE, each curve ends at the share that the species contributes to the total weight. We give setosa twice the weight of the other two species. Can you work out where its curve should end before you look at the figure?.</p><figure><a href="../img/e022.png"><img src="../img/e022.png" alt="Contributions to a pooled sample. With pooled = TRUE, each curve ends at the share that the species contributes to the total weight. We give setosa twice the weight of the other two species. Can you work out where its curve should end before you look at the figure?"></a></figure><div class="tools"><a class="button" href="../code/e022.R" download>Download R script ↓</a><a class="button" href="../img/e022.png" download>PNG ↓</a></div>
 <details id="code"><summary>Show R code</summary><pre><code># Contributions to a pooled sample
-# Give one species twice the sampling weight and inspect the endpoints of the cumulative curves.
+# With pooled = TRUE, each curve ends at the share that the species contributes
+# to the total weight. We give setosa twice the weight of the other two species.
+# Can you work out where its curve should end before you look at the figure?
 library(zplot)
 x &lt;- iris$Petal.Length
 y &lt;- iris$Petal.Width
@@ -15,7 +17,7 @@ w &lt;- ifelse(g == &quot;setosa&quot;, 2, 1)
 fig &lt;- zempirical(x, weights = w, group = g, pooled = TRUE, xlab = &quot;Petal length (cm)&quot;)
 
 zsave(fig, &quot;e022.png&quot;, 168, 121, dpi = 165)</code></pre></details>
-<p class="fine">Run the script in a writable directory. It exports the figure there. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zempirical.html"><code>zempirical()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="e021.html">← Weighted samples by species</a><a href="e023.html">Bandwidth and apparent modes →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>

@@ -1,5 +1,8 @@
 # Between two pressure levels
-# Subtract the July air temperature at 300 hPa from the temperature at 700 hPa. Pressure alone gives no geometric separation, so the difference has units of degrees Celsius per layer.
+# How much colder is the air higher up in the atmosphere? We subtract the July
+# temperature at 300 hPa from the temperature at 700 hPa. The distance between
+# these two pressure levels varies, so the map shows the difference in °C
+# between the levels and not the change per kilometre.
 library(zplot)
 cache <- Sys.getenv("ZPLOT_CACHE", tools::R_user_dir("zplot", "cache"))
 dir.create(cache, recursive = TRUE, showWarnings = FALSE)

@@ -1,5 +1,8 @@
 # East and north components
-# Keep equal units along the two axes of a tidal ellipse. One cycle uses a phase lag between the two current components.
+# Tidal currents change their direction and speed during each cycle. If we plot
+# the northward against the eastward component, the simulated cycle forms an
+# ellipse. Both axes must have the same scale, or the shape of the ellipse will
+# be wrong.
 library(zplot)
 t <- seq(0, 2 * pi, length.out = 90)
 fig <- zphase(cos(t), .45 * sin(t + pi / 6), title = "Simulated tidal ellipse")

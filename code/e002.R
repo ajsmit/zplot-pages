@@ -1,5 +1,7 @@
 # Hypsometric bands
-# Use explicit class boundaries so the uppermost band always means the same elevation range.
+# Here we divide the elevations into bands of 10 m. Because we define the breaks
+# ourselves, a colour always represents the same range of elevations, and you
+# can compare this map with another one that uses the same breaks.
 library(zplot)
 x <- 10 * seq_len(ncol(volcano))
 y <- 10 * seq_len(nrow(volcano))

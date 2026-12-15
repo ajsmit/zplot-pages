@@ -1,7 +1,10 @@
 # A fault crossing a survey
-# Compare a toothed fault with a plain geological contact. The linework is simulated and bears no geological interpretation for the cone.
+# Geological maps use different lines for different structures. The line with
+# teeth is a fault and the plain line is a contact between two rock units. We
+# made up both lines to show the symbols, so they do not describe the geology of
+# Maunga Whau.
 library(zplot)
-h <- volcano[nrow(volcano):1, ]
+h <- volcano[, ncol(volcano):1]
 x <- 10 * (seq_len(ncol(h)) - 1)
 y <- 10 * (seq_len(nrow(h)) - 1)
 a <- zplot(h, coords = list(y = y, x = x), units = "m", aspect = "equal", xlab = "Easting (m)", ylab = "Northing (m)")

@@ -1,5 +1,7 @@
 # Cross-sections through a volume
-# Cut the same simulated concentration field along three planes. The selected indices place every plane through the central cell.
+# How does a concentration change inside a volume? We cut three planes through
+# the centre of a simulated body. Each plane shows the concentrations along two
+# of the axes. See Lesson 14 for a comparison with an isosurface.
 library(zplot)
 u <- seq(-2, 2, length.out = 29)
 r <- outer(u, u, function(y, x) (x - .4 * y)^2 + y^2)

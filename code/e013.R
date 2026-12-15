@@ -1,5 +1,7 @@
 # A finite search radius
-# Avoid distant estimates by restricting the neighbourhood. Cross-hatching identifies cells beyond the chosen radius.
+# Should we estimate a value where there is no station nearby? In this example
+# we use only stations within a radius of 0.12, and we leave a cell empty if it
+# has none. Cross-hatching marks the empty cells.
 library(zplot)
 set.seed(207)
 x <- runif(85)

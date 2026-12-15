@@ -1,5 +1,7 @@
 # Temperature change over a fortnight
-# Use only cells with observations on both dates. Trace the zero contour to locate the boundary between warming and cooling.
+# Where did the sea warm or cool between 1 and 15 November 2019? We subtract the
+# first date from the second. The contour at zero separates warming from
+# cooling, and cells without a value on both dates are left empty.
 library(zplot)
 store <- rzarr::zarr_example(example = "ostia")
 sst <- rzarr::zarr_lazy(store, "sea_surface_temperature")

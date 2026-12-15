@@ -3,660 +3,660 @@
     "key": "m01",
     "group": "Oceanography",
     "title": "The seasonal contrast at sea",
-    "note": "Subtract January from July at each ocean cell. The sign distinguishes opposite seasonal cycles across the equator. A two-month difference measures neither a trend nor the full annual range."
+    "note": "How much warmer is the sea in July than in January? We subtract January from July in each ocean cell. The colours change from one hemisphere to the other because the seasons are opposite. Keep in mind that this is a difference between two months. It does not show a long-term trend, and the full annual range may be larger."
   },
   {
     "key": "m02",
     "group": "Oceanography",
     "title": "The margins of the Caribbean",
-    "note": "Compare the shallow banks around the Bahamas with the deep basins south of Cuba. The polygons generalise depth contours and cannot resolve navigational hazards."
+    "note": "Compare the shallow banks around the Bahamas with the deep basins south of Cuba. Each colour represents a range of depths. The depth contours have been simplified for mapping at this scale, so small reefs and other hazards are missing and the map is unsuitable for navigation."
   },
   {
     "key": "m03",
     "group": "Atmospheric science",
     "title": "Winter air over Antarctica",
-    "note": "Follow the labelled isotherms around the pole at 500 hPa. This pressure surface varies in height, so the field represents a level in the atmosphere above the surface."
+    "note": "Follow the labelled isotherms around the South Pole. They show the air temperature in July where the pressure is 500 hPa, which is several kilometres above sea level. The height of this pressure surface varies from place to place."
   },
   {
     "key": "m04",
     "group": "Geology",
     "title": "Earthquakes beneath the Fiji region",
-    "note": "Compare epicentres by focal depth across the date line. The three panels use the same map extent and point size. Counts describe the supplied sample, so the panels cannot establish annual earthquake rates."
+    "note": "Do deep and shallow earthquakes occur in the same places? We divide the events in the quakes dataset into three depth classes and draw them on maps with the same extent, across the 180° meridian. The counts describe only the events in this dataset, so we cannot use them to calculate the number of earthquakes per year."
   },
   {
     "key": "m05",
     "group": "Geography",
     "title": "Waterways of the lower Amazon",
-    "note": "Trace the main channel from the confluence near Manaus to the Atlantic. Equal line widths describe the mapped river network, without implying equal discharge."
+    "note": "Trace the main channel from the confluence near Manaus to the Atlantic. All of the rivers are drawn with the same line width, although the amount of water that they transport differs greatly. The map shows where the rivers are and tells us nothing about their discharge."
   },
   {
     "key": "m06",
     "group": "Oceanography",
     "title": "The reach of tropical surface water",
-    "note": "Count monthly means of at least 28 °C for each ocean cell. Require all twelve months so incomplete records cannot resemble a short warm season. The threshold describes temperature alone."
+    "note": "For how many months of the year is the sea surface at 28 °C or warmer? We count the months in each cell, using the mean conditions for 1991–2020. A cell must have data for all 12 months. Otherwise, missing months would make the warm season look shorter than it is."
   },
   {
     "key": "m07",
     "group": "Atmospheric science",
     "title": "Between two pressure levels",
-    "note": "Subtract the July air temperature at 300 hPa from the temperature at 700 hPa. Pressure alone gives no geometric separation, so the difference has units of degrees Celsius per layer."
+    "note": "How much colder is the air higher up in the atmosphere? We subtract the July temperature at 300 hPa from the temperature at 700 hPa. The distance between these two pressure levels varies, so the map shows the difference in °C between the levels and not the change per kilometre."
   },
   {
     "key": "m08",
     "group": "Geography",
     "title": "A thousand kilometres from shore",
-    "note": "Compare equal ground distances from six coastal cities. Changing circle shape reflects the projection. Each perimeter follows the WGS84 ellipsoid, including the arcs over land."
+    "note": "Every circle has a radius of 1,000 km around one of six cities. Why do they have different shapes and sizes on the page? The distances are equal on the Earth, and the differences come from the Robinson projection. The circles ignore the coastline, so parts of them cross the land."
   },
   {
     "key": "m09",
     "group": "Earth science",
     "title": "The submarine relief of Japan",
-    "note": "Follow the 7,000 m and 8,000 m boundaries east of the islands. Generalised depth polygons resolve the trench system at regional scale. The contours omit small seabed features."
+    "note": "Follow the 7,000 m and 8,000 m contours east of Japan. They show the deep trenches of the western Pacific. The depths have been simplified, which is suitable for a regional map, but small features on the seabed are not shown."
   },
   {
     "key": "m10",
     "group": "Oceanography",
     "title": "The thermal gradient across the Southern Ocean",
-    "note": "Estimate the magnitude of the meridional temperature gradient with a centred difference across four degrees of latitude. A high value locates a sharp north–south contrast on the grid. Estimating current speed requires additional information."
+    "note": "Where does the sea surface temperature change most rapidly from north to south? For each cell we compare the temperatures 2° to the north and 2° to the south. High values mark the strongest contrasts. Strong fronts are often associated with strong currents, but we need more than temperature to calculate a current speed."
   },
   {
     "key": "e061",
     "group": "Earth science",
     "title": "Steep slopes on Maunga Whau",
-    "note": "Reverse the stored rows to place north at the top. Use metre coordinates before calculating slope angles."
+    "note": "To calculate a slope, we need horizontal distances and elevations in the same unit. Both are in metres here. We reverse the columns of volcano to place west on the left of the map, as in Lesson 1."
   },
   {
     "key": "e062",
     "group": "Earth science",
     "title": "Direction of descent",
-    "note": "Use a cyclic palette for aspect so adjacent bearings around north have similar colours."
+    "note": "Aspect is the compass direction in which a slope faces. North is both 0° and 360°, so we need a circular palette that has the same colour at its two ends. With an ordinary palette, two slopes facing almost the same way could receive opposite colours."
   },
   {
     "key": "e063",
     "group": "Earth science",
     "title": "Changing the illumination",
-    "note": "Compare shaded relief for opposite azimuths. Apparent depth changes even though the elevations remain fixed."
+    "note": "The same hill can look different when we change the position of the light. One panel is lit from the north-west and the other from the south-east. For many people light from the south-east makes a crater look like a hill. The elevations are identical."
   },
   {
     "key": "e064",
     "group": "Earth science",
     "title": "A simulated excavation",
-    "note": "Lower a circular patch by two metres and compare cell heights with the original surface. Inspect the cut and fill volumes."
+    "note": "How much soil would we remove if we lowered a circular area by 2 m? We compare the new surface with the original one, cell by cell, and calculate the volume. The cut is 29,000 cubic metres and the fill is zero, because we added no material."
   },
   {
     "key": "e065",
     "group": "Earth science",
     "title": "Visibility from a lookout",
-    "note": "Place the observer two metres above a selected grid cell. The visibility calculation uses only the elevation surface."
+    "note": "Which parts of the hill can you see from one position? We place an observer 2 m above the ground and test the line of sight to every cell. The calculation uses only the elevations, so it ignores trees and buildings."
   },
   {
     "key": "e066",
     "group": "Earth science",
     "title": "Index contours and hachures",
-    "note": "Add short downhill ticks along selected contours. Retain the unmodified elevation matrix for later analysis."
+    "note": "Hachures are short lines that show the downhill direction. They are helpful when it is difficult to tell a crater from a hill by looking at the contours. We add them to some of the contours and leave the elevation data unchanged."
   },
   {
     "key": "e067",
     "group": "Earth science",
     "title": "A surface coloured by slope",
-    "note": "Use measured elevations for the geometry and calculated slope for colour. Exaggerate the vertical dimension by a factor of two."
+    "note": "Here the height of the surface shows the elevation, and its colour shows the slope. We double the vertical scale to make the shape easier to see. Remember to mention this in the caption, because the hill looks steeper than it is."
   },
   {
     "key": "e068",
     "group": "Earth science",
     "title": "Two views of one relief model",
-    "note": "Change only the camera azimuth to compare opposite flanks. Keep the same vertical exaggeration for both views."
+    "note": "Part of a three-dimensional surface is always hidden from view. We draw the hill from two opposite directions and keep the vertical scale the same. What can you see in one panel that is hidden in the other?"
   },
   {
     "key": "e069",
     "group": "Earth science",
     "title": "Strikes and dips",
-    "note": "Add simulated bedding measurements at three survey positions. The numerical labels give dip angles."
+    "note": "Geologists describe a tilted layer of rock with two angles. The strike is the direction of a horizontal line on the layer, and the dip is the angle at which the layer slopes down. The numbers beside these three simulated measurements give the dip."
   },
   {
     "key": "e070",
     "group": "Earth science",
     "title": "A fault crossing a survey",
-    "note": "Compare a toothed fault with a plain geological contact. The linework is simulated and bears no geological interpretation for the cone."
+    "note": "Geological maps use different lines for different structures. The line with teeth is a fault and the plain line is a contact between two rock units. We made up both lines to show the symbols, so they do not describe the geology of Maunga Whau."
   },
   {
     "key": "e071",
     "group": "Ecology",
     "title": "Community composition by management",
-    "note": "Calculate Bray–Curtis dissimilarities from the dune vegetation scores. Use the first two coordinates for a descriptive ordination."
+    "note": "Which of the dune meadow sites have similar plant communities? We calculate the Bray–Curtis dissimilarity between all the sites and display them along two axes. Sites that are close together have similar scores. See Lesson 12 for an explanation of the method."
   },
   {
     "key": "e072",
     "group": "Ecology",
     "title": "Observed richness across sites",
-    "note": "Count species with positive scores in each quadrat. Overlay the site values on management-specific boxes."
+    "note": "Species richness is the number of species present at a site, whatever their abundance. We count the species with a score above zero and group the sites by management type. The points show every site, since some of the groups have only a few."
   },
   {
     "key": "e073",
     "group": "Ecology",
     "title": "Three abundant species",
-    "note": "Normalise the selected species within each quadrat. Omit sites where none of the three species occurred."
+    "note": "A ternary diagram shows three proportions that add up to one. We take the three species with the highest total scores and calculate their shares at each site. A site near a corner is dominated by one of the three. Every site has at least one of them, so no site is left out."
   },
   {
     "key": "e074",
     "group": "Ecology",
     "title": "Species in management order",
-    "note": "Arrange quadrats by management before plotting abundance scores. The sorting index recovers the original site numbers."
+    "note": "It is easier to compare management types when their sites are next to each other. We sort the sites by management and draw the scores of three species. The code prints the sorting index, which you need to trace a column back to its original site."
   },
   {
     "key": "e075",
     "group": "Ecology",
     "title": "Co-occurrence in a presence matrix",
-    "note": "Convert abundance scores to presence. Each matrix cell counts sites where both species occurred."
+    "note": "How often do two species occur at the same site? We change the scores to presence or absence, and then count the shared sites for every pair. The diagonal gives the number of sites for each species. Species that occur together do not necessarily interact."
   },
   {
     "key": "e076",
     "group": "Ecology",
     "title": "A similarity tree",
-    "note": "Convert a complete-linkage classification to a phylo object for display. Branches describe clustering of sites by community composition."
+    "note": "A cluster analysis joins the most similar sites first and continues until all of them are connected. The result is a tree. Its branches describe similarity in species composition, and have nothing to do with evolutionary relationships."
   },
   {
     "key": "e077",
     "group": "Ecology",
     "title": "Survey effort and non-detection",
-    "note": "Distinguish zero counts from unsurveyed stations. Mark low positive counts separately from absences."
+    "note": "Did we find no animals, or did we not look? This figure separates the two. A zero at a surveyed station is an observation, whereas a station with zero effort has no information at all. Dots mark counts of one, which we treat here as being below the limit of detection."
   },
   {
     "key": "e078",
     "group": "Ecology",
     "title": "Mixing two sediment sources",
-    "note": "Connect mixtures of two end members in a ternary diagram. Check that all compositions sum to one."
+    "note": "Suppose that the sediment in an estuary is a mixture from two sources. Each mixture consists of sand, silt and clay, and all the possible mixtures lie on a straight line between the sources. The code confirms that the three fractions add up to one."
   },
   {
     "key": "e079",
     "group": "Ecology",
     "title": "Density of ternary observations",
-    "note": "Generate positive simulated masses and normalise each sample separately. Compare counts with the total sample size."
+    "note": "With 1,000 samples in a ternary diagram, the points overlap and we can no longer judge how many there are. We count them in small areas instead. The masses are simulated and converted to proportions separately for each sample."
   },
   {
     "key": "e080",
     "group": "Ecology",
     "title": "Seasonal flowering observations",
-    "note": "Bin simulated observation days within a year. Wrapping December and January keeps the seasonal boundary continuous."
+    "note": "Many simulated plants flower around the end of December, and an ordinary histogram would divide the flowering season between its two ends. On a circular axis, 31 December is next to 1 January and we see one continuous season."
   },
   {
     "key": "e081",
     "group": "Ocean and air",
     "title": "A winter departure at five metres",
-    "note": "Compare July potential temperature with the mean of twelve monthly fields. Each month receives equal weight and missing months invalidate a cell."
+    "note": "How different is July from the average month in 2020? We calculate the mean of the 12 monthly fields at a depth of 5 m and subtract it from July. The months have equal weights, although they differ in length. A cell with any missing month stays empty."
   },
   {
     "key": "e082",
     "group": "Ocean and air",
     "title": "Difference between depths",
-    "note": "Check the selected depth coordinates before subtracting the deeper layer from the shallow layer. A positive difference indicates warmer surface water."
+    "note": "We subtract the temperature at 95 m from the temperature at 5 m. A positive difference means that the upper water is warmer. The code prints the two depths first, because we selected them by position and need to confirm that they are the ones we want."
   },
   {
     "key": "e083",
     "group": "Ocean and air",
     "title": "A time–depth section",
-    "note": "Select one geographic position in the four-dimensional array. A common colour scale follows the vertical structure across months."
+    "note": "How does the temperature of the water column change during the year? We select one position in the ocean and keep depth and time. Follow the 290 K contour from month to month to see when the warm layer is at its deepest."
   },
   {
     "key": "e084",
     "group": "Ocean and air",
     "title": "Two views of a coastal front",
-    "note": "Compare the first and last days of November on a common scale with a single isotherm. The dates refer to the supplied OSTIA sample."
+    "note": "Did the Angola–Benguela front move during November 2019? We draw the first and last days with the same colour scale and the same 20 °C contour. Two dates show a change in position, but they cannot show what happened on the days between."
   },
   {
     "key": "e085",
     "group": "Ocean and air",
     "title": "A section with a coverage gap",
-    "note": "Select one longitude, remove five dates and mark the gap. Hatching distinguishes unavailable observations from cold water."
+    "note": "We remove five days from an OSTIA time section to see how a gap should look. The hatching marks the missing days, so they cannot be confused with cold water. The original data are complete."
   },
   {
     "key": "e086",
     "group": "Ocean and air",
     "title": "Temperature change over a fortnight",
-    "note": "Use only cells with observations on both dates. Trace the zero contour to locate the boundary between warming and cooling."
+    "note": "Where did the sea warm or cool between 1 and 15 November 2019? We subtract the first date from the second. The contour at zero separates warming from cooling, and cells without a value on both dates are left empty."
   },
   {
     "key": "e087",
     "group": "Ocean and air",
     "title": "Warm days per observed day",
-    "note": "Divide the number of days above 20 °C by the number of valid days. Exclude cells with fewer than twenty observations."
+    "note": "What fraction of the days was warmer than 20 °C? For each cell, we divide the number of warm days by the number of days with data. Cells with fewer than 20 days of data are excluded, since a fraction based on a few days is unreliable."
   },
   {
     "key": "e088",
     "group": "Ocean and air",
     "title": "Simulated temperature and salinity",
-    "note": "Trace a depth sequence through temperature–salinity space. Use depth as a third variable in the display."
+    "note": "A temperature–salinity diagram helps oceanographers to recognise water masses. Each point in this simulated profile has a temperature, a salinity and a depth. Follow the points from the surface to 300 m and see how both properties change."
   },
   {
     "key": "e089",
     "group": "Ocean and air",
     "title": "A skewed temperature sounding",
-    "note": "Compare simulated temperature and dew point at standard pressure levels. Narrow separation identifies layers close to saturation."
+    "note": "Meteorologists use a skewed temperature diagram to study a vertical profile of the atmosphere. Compare the simulated temperature with the dew point. Where the two lines are close together, the air is nearly saturated and clouds are more likely."
   },
   {
     "key": "e090",
     "group": "Ocean and air",
     "title": "A curved satellite swath",
-    "note": "Supply all four corner positions for each simulated grid cell. Curvature in the mesh reflects the sampling geometry."
+    "note": "The cells in a satellite image are seldom neat rectangles of longitude and latitude. Here we provide the positions of the four corners of every simulated cell, and zplot uses them to draw each cell with its true shape."
   },
   {
     "key": "e091",
     "group": "Composition and space",
     "title": "Cross-sections through a volume",
-    "note": "Cut the same simulated concentration field along three planes. The selected indices place every plane through the central cell."
+    "note": "How does a concentration change inside a volume? We cut three planes through the centre of a simulated body. Each plane shows the concentrations along two of the axes. See Lesson 14 for a comparison with an isosurface."
   },
   {
     "key": "e092",
     "group": "Composition and space",
     "title": "Threshold sensitivity in three dimensions",
-    "note": "Keep the camera and scale fixed. Compare the surfaces bounding concentrations of 0.2 and 0.6 in the simulated body."
+    "note": "The size of an object can depend on our choice of threshold. We draw the same simulated body at concentrations of 0.2 and 0.6, with the same camera position. Which threshold would you choose, and how would you justify the choice?"
   },
   {
     "key": "e093",
     "group": "Composition and space",
     "title": "Occupied volume",
-    "note": "Count cells above a concentration threshold. Multiply by the cell volume to estimate the occupied volume in cubic grid units."
+    "note": "To estimate a volume, we count the cells above a threshold and multiply by the volume of one cell. The blocks in the figure are the cells that we counted. At a threshold of 0.35, the estimate is 3.2 cubic units."
   },
   {
     "key": "e094",
     "group": "Composition and space",
     "title": "Spatial observations at depth",
-    "note": "Colour simulated samples by their distance from a dipping plane. Depth increases downwards."
+    "note": "These simulated samples are spread through a block of sediment. Their colours show the distance from a sloping plane, which could represent a fault or the boundary between two layers. Depth increases downwards."
   },
   {
     "key": "e095",
     "group": "Composition and space",
     "title": "A geodesic over the Pacific",
-    "note": "Connect two port coordinates by a geodesic. Change the map centre to place the Pacific crossing within one panel."
+    "note": "The shortest route between these two ports crosses the Pacific. On a map centred on Greenwich the route is divided between the two edges. When we centre the map on 180°, it appears as one continuous line. Lesson 8 explains why."
   },
   {
     "key": "e096",
     "group": "Composition and space",
     "title": "Equal radii at different latitudes",
-    "note": "Compare the page shape of equal geodesic circles along a meridian. Projection distortion varies with latitude."
+    "note": "Every circle on this map has a radius of 1,100 km on the ground. Do they look the same size? The Robinson projection changes shapes with latitude, so equal distances on the Earth do not have equal lengths on the page."
   },
   {
     "key": "e097",
     "group": "Composition and space",
     "title": "A shared legend with empty groups",
-    "note": "Retain a species colour when one panel lacks that species. Mark a third, entirely empty facet."
+    "note": "If one panel has no setosa, the colours of the other species should not change. We keep all the species in the key and use the same colours everywhere. One of the three panels is empty, because we have no observations for that site."
   },
   {
     "key": "e098",
     "group": "Composition and space",
     "title": "Two measures of spread",
-    "note": "Place a joint portrait beside marginal cumulative distributions. Use a named two-row span to give the relationship more room."
+    "note": "Old Faithful has short and long eruptions. The large panel shows how the waiting time is related to the duration of the eruption, and the two small panels show the distribution of each variable. We use zlayout() to give the main relationship more space."
   },
   {
     "key": "e099",
     "group": "Composition and space",
     "title": "Lightness and contour position",
-    "note": "Compare the same contour positions on coloured and monochrome backgrounds. Inspect whether the levels remain legible."
+    "note": "Will your figure still work if somebody prints it in black and white? We draw the same contours over a coloured and a monochrome background. Check that you can read the labels on the darkest and lightest parts of both panels."
   },
   {
     "key": "e100",
     "group": "Composition and space",
     "title": "A still from a changing field",
-    "note": "Use one movie specification to reproduce the selected simulated wave phase. Keep colour limits fixed through the sequence."
+    "note": "An animation cannot be printed, so we sometimes need a single frame. We define a simulated wave for 12 steps and draw step seven. The colour limits are fixed, so a colour has the same meaning in every frame."
   },
   {
     "key": "e001",
     "group": "Fields",
     "title": "Contours on a measured grid",
-    "note": "Use ten metre spacing along each axis of the Maunga Whau grid. Emphasise every fourth contour to help trace a slope."
+    "note": "How steep is the slope of Maunga Whau? We place contours every 5 m and draw every fourth one as a heavier, labelled line, so that you can follow a level around the hill. Where the contours are close together, the slope is steep."
   },
   {
     "key": "e002",
     "group": "Fields",
     "title": "Hypsometric bands",
-    "note": "Use explicit class boundaries so the uppermost band always means the same elevation range."
+    "note": "Here we divide the elevations into bands of 10 m. Because we define the breaks ourselves, a colour always represents the same range of elevations, and you can compare this map with another one that uses the same breaks."
   },
   {
     "key": "e003",
     "group": "Fields",
     "title": "Local departure from a smooth surface",
-    "note": "Subtract a Gaussian local mean from the measured field. A positive residual denotes a point higher than its surroundings."
+    "note": "Which parts of the hill are higher than their surroundings? We calculate a Gaussian local mean and subtract it from the measured elevations. Positive residuals are higher than the local mean and negative residuals are lower."
   },
   {
     "key": "e004",
     "group": "Fields",
     "title": "The highest tenth",
-    "note": "Locate the upper decile without hiding the values beneath the pattern. Check the treatment of ties at the threshold."
+    "note": "We use dots to mark the highest 10% of the elevations, so the colours underneath remain visible. Look at the code and notice that cells equal to the threshold are included. How would the pattern change if we used > instead of >=?"
   },
   {
     "key": "e005",
     "group": "Fields",
     "title": "A missing transect",
-    "note": "Remove a strip of measurements and distinguish missing cells from low elevations with cross-hatching."
+    "note": "Imagine that a strip of the survey was lost. We replace the elevations in the strip with missing values and mark them with cross-hatching, so that nobody can mistake the gap for low ground."
   },
   {
     "key": "e006",
     "group": "Fields",
     "title": "Two estimates of neighbourhood height",
-    "note": "Add an isolated outlier. Compare the response of the local mean and median on a shared scale."
+    "note": "What does one faulty value do to a smoothed surface? We add a spike of 500 m and compare the local mean with the local median on the same colour scale. The median is affected much less, because it depends on the middle value in each neighbourhood."
   },
   {
     "key": "e007",
     "group": "Fields",
     "title": "Regrid to unequal spacing",
-    "note": "Sample a regular surface more densely in the middle of the study area. The original survey still determines spatial resolution."
+    "note": "Sometimes we need a finer grid in only one part of the study area. Here we interpolate to closely spaced columns in the middle of the hill. Remember that the new values are estimates, and that the original 10 m survey still determines how much detail we can resolve."
   },
   {
     "key": "e008",
     "group": "Fields",
     "title": "Coarser survey blocks",
-    "note": "Compute area means over 50 m blocks. Set the minimum valid fraction before summarising cells close to an edge."
+    "note": "We can summarise the 10 m cells as area means over blocks of 50 m. With support = .8, a block needs valid data over at least 80% of its area before we accept its mean, which is useful near edges and gaps."
   },
   {
     "key": "e009",
     "group": "Fields",
     "title": "Regions separated by a barrier",
-    "note": "Compare smoothing across a simulated step with smoothing restricted to either side of a boundary."
+    "note": "A fault or a narrow peninsula can separate two places that are close together. We simulate a step in elevation and smooth the surface twice. In the second panel each side is smoothed separately, so values from one side do not affect the other."
   },
   {
     "key": "e010",
     "group": "Fields",
     "title": "An elevation frequency curve",
-    "note": "Weight each complete grid cell by its area. Compare the fraction above a chosen elevation with a direct count."
+    "note": "What fraction of the hill is higher than a chosen elevation? This curve gives the answer for every elevation at once. Every cell covers 100 square metres, so the cells have equal weights, and you can check the curve at 150 m with the direct count that the code prints."
   },
   {
     "key": "e011",
     "group": "Sampling",
     "title": "Nearest station domains",
-    "note": "Assign the closest simulated observation to each location. Mark the stations to see which estimates represent large areas."
+    "note": "The simplest way to fill a map from scattered stations is to give every location the value of its nearest station. The white points show the stations. Look for large areas that depend on a single observation, because the estimates are least certain there."
   },
   {
     "key": "e012",
     "group": "Sampling",
     "title": "Distance weighting",
-    "note": "Change the exponent from one to four. The higher power gives the nearest stations more influence."
+    "note": "Inverse distance weighting gives nearby stations more influence than distant ones, and the power controls how quickly the influence decreases. Compare a power of one with a power of four. Which map shows the individual stations more clearly?"
   },
   {
     "key": "e013",
     "group": "Sampling",
     "title": "A finite search radius",
-    "note": "Avoid distant estimates by restricting the neighbourhood. Cross-hatching identifies cells beyond the chosen radius."
+    "note": "Should we estimate a value where there is no station nearby? In this example we use only stations within a radius of 0.12, and we leave a cell empty if it has none. Cross-hatching marks the empty cells."
   },
   {
     "key": "e014",
     "group": "Sampling",
     "title": "Inside the sampling boundary",
-    "note": "Linear interpolation within triangles leaves unsampled corners outside the convex hull. Compare those corners with nearest station estimates."
+    "note": "Linear interpolation within triangles gives estimates only inside the area enclosed by the stations, which is called the convex hull. The nearest station method fills the corners too. Are you willing to trust those corners?"
   },
   {
     "key": "e015",
     "group": "Sampling",
     "title": "Residuals at withheld stations",
-    "note": "Withhold every fifth station. Compare predictions from the closest grid cell with its observed value against the identity line."
+    "note": "To test an interpolation, we keep some of the observations aside. We withhold every fifth station, predict its value from the remaining stations, and plot the predictions against the observations. Points on the dashed line are perfect predictions."
   },
   {
     "key": "e016",
     "group": "Sampling",
     "title": "Occupancy and sampling effort",
-    "note": "Empty bins and bins with one measurement have different precision. Place counts beside the means."
+    "note": "A mean of one observation and a mean of eight look the same on a map, although they differ greatly in precision. We place the number of observations in each bin beside the means, so that the sampling effort is visible as well."
   },
   {
     "key": "e017",
     "group": "Sampling",
     "title": "Range within survey blocks",
-    "note": "Subtract the minimum from the maximum inside each occupied bin. Single observations give a range of zero."
+    "note": "How variable are the measurements inside each survey block? We subtract the minimum from the maximum in every block. Be careful with blocks that have only one observation, because their range is always zero."
   },
   {
     "key": "e018",
     "group": "Sampling",
     "title": "Concentration of samples",
-    "note": "Compare rectangular and hexagonal counts for simulated measurements with the same sample size."
+    "note": "When many points overlap, we can count them in bins. Here we compare rectangles with hexagons for the same simulated observations. The number of observations is identical, so any difference in the pattern comes from the shape and position of the bins."
   },
   {
     "key": "e019",
     "group": "Sampling",
     "title": "A densely sampled curve",
-    "note": "Rasterise the point cloud separately so axis lettering and reference lines remain sharp in a PDF."
+    "note": "A scatter plot of 40,000 points produces a very large PDF file. We save the points as an image but keep the axes, labels and reference curve as lines and text, which remain sharp when you enlarge the figure."
   },
   {
     "key": "e020",
     "group": "Sampling",
     "title": "Survey tracks with gaps",
-    "note": "An explicit missing position breaks the survey path. Points preserve the sampling stations on either side of the gap."
+    "note": "If a station has no measurement, the line should stop there. We set eight consecutive responses to missing, and zplot breaks the line at the gap. The points show you which stations were observed on either side."
   },
   {
     "key": "e021",
     "group": "Distributions",
     "title": "Weighted samples by species",
-    "note": "Give each plant a weight proportional to sepal width. Compare the weighted petal length distributions within species."
+    "note": "An empirical cumulative curve shows the fraction of observations at or below each value. We weight each iris flower by its sepal width and draw one curve per species. Every curve ends at one, so we compare the shapes of the distributions and not the number of flowers."
   },
   {
     "key": "e022",
     "group": "Distributions",
     "title": "Contributions to a pooled sample",
-    "note": "Give one species twice the sampling weight and inspect the endpoints of the cumulative curves."
+    "note": "With pooled = TRUE, each curve ends at the share that the species contributes to the total weight. We give setosa twice the weight of the other two species. Can you work out where its curve should end before you look at the figure?"
   },
   {
     "key": "e023",
     "group": "Distributions",
     "title": "Bandwidth and apparent modes",
-    "note": "Draw the same measurements with two explicit kernel widths. Look for peaks that disappear under heavier smoothing."
+    "note": "A density curve depends on the bandwidth that we choose. A narrow bandwidth shows many small peaks, which a wide one joins into fewer, broader peaks. If a peak disappears after a small change in the bandwidth, be careful about giving it a biological meaning."
   },
   {
     "key": "e024",
     "group": "Distributions",
     "title": "Quantiles with unequal weights",
-    "note": "Compare ordinary quartiles with a deliberately length-biased sample. Both panels group plants by species."
+    "note": "What happens to a boxplot if longer petals are more likely to be sampled? The left panel gives every flower the same weight. In the right panel, the weight increases with the square of petal length, and we see how the quartiles of each species respond."
   },
   {
     "key": "e025",
     "group": "Distributions",
     "title": "Violin and individual records",
-    "note": "Show the measurements alongside a smoothed distribution. Check which groups have repeated measurements."
+    "note": "A violin plot shows the shape of a distribution, but its smooth outline does not show the number of observations. So, we add the individual measurements. Petal lengths were recorded to the nearest millimetre, and many flowers share the same value."
   },
   {
     "key": "e026",
     "group": "Distributions",
     "title": "Intervals after transformation",
-    "note": "Compare central intervals for petal length and its natural logarithm. The relative width of a group changes with the scale."
+    "note": "Here we show the petal lengths on their original scale and again after taking natural logarithms. The order of the flowers is unchanged, but the spacing between them is different, and so is the width of the central intervals."
   },
   {
     "key": "e027",
     "group": "Distributions",
     "title": "Joint spread within one species",
-    "note": "Remove between-species variation before comparing marginal distributions and the bivariate pattern."
+    "note": "Let us look at petal length and width in one species only. If we combined the three species, most of the relationship would come from the differences among species. The marginal histograms show the distribution of each variable separately."
   },
   {
     "key": "e028",
     "group": "Distributions",
     "title": "Paired differences",
-    "note": "Plot differences against pair means for simulated replicate measurements. The dashed limits use the sample standard deviation of differences."
+    "note": "Do two methods of measurement agree? We plot the difference between each pair against the mean of the pair. The central line is the mean difference, and the outer lines are 1.96 standard deviations on either side. The second set of measurements is simulated."
   },
   {
     "key": "e029",
     "group": "Distributions",
     "title": "A normal quantile comparison",
-    "note": "Sort one species by length. Compare empirical quantiles with a normal distribution fitted by the sample mean and standard deviation."
+    "note": "Are the petal lengths of versicolor approximately normal? We sort the lengths and plot them against the quantiles of a normal distribution. If the data were normal, the points would follow the line closely. Look at the two ends, where departures are easiest to see."
   },
   {
     "key": "e030",
     "group": "Distributions",
     "title": "Uncertainty in a median",
-    "note": "Simulate bootstrap medians within each species using independent draws of plants. The bars show the central 95 percent of the simulated estimates."
+    "note": "How certain are we about a median? We draw 999 bootstrap samples from each species, calculate the median of each sample, and show the middle 95% of the results. An interval can be very narrow when many flowers have the same length."
   },
   {
     "key": "e031",
     "group": "Models",
     "title": "Mean or individual response",
-    "note": "Compare confidence and prediction intervals for ozone at a given temperature. Both calculations use the same linear fit."
+    "note": "These two intervals answer different questions. The confidence interval describes our uncertainty about the mean ozone concentration at a given temperature. The prediction interval describes where a single new observation may fall, and it is always wider."
   },
   {
     "key": "e032",
     "group": "Models",
     "title": "A curved temperature response",
-    "note": "Fit a quadratic mean and plot the confidence bounds at ordered temperatures. Restrict prediction to the observed range."
+    "note": "A straight line does not always describe a response well. Here we fit a quadratic relationship between ozone and temperature, with its confidence interval. We draw the curve only over the observed temperatures, because the data cannot support a prediction outside this range."
   },
   {
     "key": "e033",
     "group": "Models",
     "title": "Residual dependence on wind",
-    "note": "Plot departures from a temperature-only model against a different predictor. Use the horizontal line as a zero reference."
+    "note": "Temperature explains part of the variation in ozone. Is there anything left for wind to explain? We plot the residuals of the temperature model against wind speed. A pattern around the zero line suggests that wind belongs in the model."
   },
   {
     "key": "e034",
     "group": "Models",
     "title": "Comparing monthly fits",
-    "note": "Fit separate temperature relationships for each calendar month. Check sample sizes before comparing confidence bands."
+    "note": "Does the relationship between temperature and ozone change through the season? We fit a separate line for each month. The number of observations is in the title of each panel, so check it before you compare the widths of the confidence bands."
   },
   {
     "key": "e035",
     "group": "Models",
     "title": "Diagnostics for an additive regression",
-    "note": "Compare residual patterns and influential observations after including wind speed in the ozone model."
+    "note": "We add wind speed to the ozone model and examine the diagnostic plots. Look for a trend in the residuals, unequal variation, and single observations with a strong influence on the fit. A model should pass these checks before you interpret its coefficients."
   },
   {
     "key": "e036",
     "group": "Models",
     "title": "A log response",
-    "note": "Use a log transform for strictly positive measurements. Exponentiating a fitted log mean yields a geometric mean."
+    "note": "Ozone concentrations are positive and their variation increases with the mean, so we fit the model to their logarithms. When we convert the fitted line back with exp(), we obtain the geometric mean, which is lower than the ordinary mean for data of this kind."
   },
   {
     "key": "e037",
     "group": "Models",
     "title": "Uncertainty on both axes",
-    "note": "Propagate an assumed thermometer tolerance separately from a relative ozone measurement error for ten records."
+    "note": "Both variables in a scatter plot can have measurement errors. For ten records we assume an error of 0.5 °C in temperature and 10% in ozone, and draw a bar in each direction. Notice that the ozone bars are longer at high concentrations."
   },
   {
     "key": "e038",
     "group": "Models",
     "title": "Ordination with group identity",
-    "note": "Standardise all four iris traits before principal component analysis. Retain the original ordering of the plants and check group labels."
+    "note": "A principal component analysis combines the four iris measurements into new axes. We first standardise the variables, so that a trait with large numbers does not dominate the result. The code also checks that the species labels still match the flowers."
   },
   {
     "key": "e039",
     "group": "Models",
     "title": "Pairwise relationships after centring",
-    "note": "Remove each species mean before comparing three plant traits. Centring separates variation within species from between-species differences."
+    "note": "Are the traits correlated within a species, or do we see a relationship only because the species differ? We subtract the mean of each species from its measurements. The relationships that remain are those among flowers of the same species."
   },
   {
     "key": "e040",
     "group": "Models",
     "title": "Grouping correlated variables",
-    "note": "Use complete observations so every pair has the same sample support. Preserve both axes when clustering a correlation matrix."
+    "note": "We group the air quality variables by their Pearson correlations. A value of one minus the correlation is small when two variables increase together. Only days with complete records are included, so every correlation is based on the same days."
   },
   {
     "key": "e041",
     "group": "Time series",
     "title": "Missing days in a rolling mean",
-    "note": "Require seven valid observations in every centred weekly window. Incomplete windows interrupt the line."
+    "note": "A seven-day running mean shows the changes over weeks more clearly than the daily values do. But what should we do about missing days? Here we require all seven observations, and the line has a gap wherever a window is incomplete."
   },
   {
     "key": "e042",
     "group": "Time series",
     "title": "The seasonal distribution of peaks",
-    "note": "Assign dates above the empirical upper decile to monthly lanes. Check whether a cluster represents repeated high days."
+    "note": "On which days was ozone unusually high? We select the days above the 90th percentile and place them on one row per month. When several marks are close together, they may belong to a single episode lasting for days."
   },
   {
     "key": "e043",
     "group": "Time series",
     "title": "Monthly sample coverage",
-    "note": "Separate valid observations from missing days using additive counts. Compare with the calendar length of each month."
+    "note": "Before we compare monthly means, we should know how many days they represent. These bars show the observed and missing days in each month from May to September 1973. Together they add up to the number of days in the month."
   },
   {
     "key": "e044",
     "group": "Time series",
     "title": "Irregular time intervals",
-    "note": "Plot a simulated rate that changes only when a new reading arrives. Calculate total exposure from durations and rates."
+    "note": "Some quantities stay constant until the next reading arrives, and a sloping line would be misleading. A step plot shows these changes correctly. The code multiplies each rate by its duration and adds the results to obtain the total exposure."
   },
   {
     "key": "e045",
     "group": "Time series",
     "title": "A harmonic signal with noise",
-    "note": "Recover the prominent periods in a simulated daily record. The spectrum uses equally spaced samples."
+    "note": "Can we recover a hidden cycle from a noisy record? We simulate a year of daily data with cycles of 30 and 7 days and then calculate the spectrum. Look for peaks at 1/30 and 1/7 cycles per day. This method needs observations at regular intervals."
   },
   {
     "key": "e046",
     "group": "Time series",
     "title": "A changing seasonal range",
-    "note": "Generate a deterministic cycle with a widening range. Draw the bounds separately from the seasonal mean."
+    "note": "The mean of a seasonal cycle can stay the same while its range increases. We simulate two years of temperature and draw the mean as a line and the range as a ribbon. Follow the width of the ribbon from the beginning to the end."
   },
   {
     "key": "e047",
     "group": "Time series",
     "title": "Model spread with missing members",
-    "note": "Remove the first ten readings from two simulated members. Require sufficient coverage for each percentile estimate."
+    "note": "Two of the 12 simulated ensemble members have no data for the first ten days. With support = .7, we calculate the percentiles only on days when at least 70% of the members are available. Ten of the 12 members are enough (83%), so the figure has no gap at the beginning."
   },
   {
     "key": "e048",
     "group": "Time series",
     "title": "An externally supplied warm episode",
-    "note": "Use a supplied event window with daily observations and seasonal thresholds. Check that the peak date agrees with the maximum."
+    "note": "We normally detect warm events with another package and use zplot only to draw the figure. Here the event, daily temperatures, seasonal mean and threshold are all simulated. Check that the peak date in the event table is also the warmest day of the record."
   },
   {
     "key": "e049",
     "group": "Time series",
     "title": "A cold spell across leap day",
-    "note": "Preserve the sign of a negative anomaly and supply the lower threshold. Inspect 29 February on the calendar axis."
+    "note": "A cold spell is the reverse of a warm event, so the anomaly is negative and the threshold is below the seasonal mean. We set cold = TRUE to shade the area below the threshold. The record includes 29 February 2024, which must appear on the date axis."
   },
   {
     "key": "e050",
     "group": "Time series",
     "title": "Ranking supplied events",
-    "note": "Rank simulated events by maximum intensity. Keep the event dates for comparing the same five records in calendar order."
+    "note": "Which of the five simulated events was the most intense? The left panel sorts them by intensity. The right panel places the same events on a calendar, where you can see when they occurred. Each view answers a different question."
   },
   {
     "key": "e051",
     "group": "Directions",
     "title": "Bearings across north",
-    "note": "Use circular bins centred on north so observations near 359 and 1 degrees fall together. The simulated bearing uses a common north reference."
+    "note": "Bearings of 359° and 1° are only 2° apart, although the numbers are far from each other. In this wind rose the first sector is centred on north, so both bearings are counted together. The winds are simulated and come mostly from the north."
   },
   {
     "key": "e052",
     "group": "Directions",
     "title": "Changing the denominator",
-    "note": "Classify speeds below two as calm. Compare frequencies among all observations and among moving observations alone."
+    "note": "What percentage of the winds is in each sector? The answer depends on whether we include the calm observations in the total. Here we define speeds below two as calm and compare both versions. Always tell people which one you used."
   },
   {
     "key": "e053",
     "group": "Directions",
     "title": "Time-weighted directions",
-    "note": "Give alternate simulated observations three times the duration. Compare sector totals with the sum of observation durations."
+    "note": "Observations do not always represent the same length of time. We give every second observation three times the duration of the others and add the durations in each direction. The total of all the sectors must equal the sum of the durations that the code prints."
   },
   {
     "key": "e054",
     "group": "Directions",
     "title": "A daily activity cycle",
-    "note": "Close a cyclic line at midnight using a repeated endpoint. The radius represents simulated activity."
+    "note": "An activity cycle has no beginning or end, because midnight is both hour 0 and hour 24. By plotting the simulated activity around a circle, we show 23:00 next to 01:00. The distance from the centre represents the level of activity."
   },
   {
     "key": "e055",
     "group": "Directions",
     "title": "A circular interval",
-    "note": "Represent the seasonal range of simulated abundance with radial intervals. Specify the period explicitly in months."
+    "note": "The same circular axis works for the months of a year. Each bar shows the range of simulated abundance in one month. We set period = 12, since zplot would otherwise assume that a full circle is 360 units."
   },
   {
     "key": "e056",
     "group": "Directions",
     "title": "East and north components",
-    "note": "Keep equal units along the two axes of a tidal ellipse. One cycle uses a phase lag between the two current components."
+    "note": "Tidal currents change their direction and speed during each cycle. If we plot the northward against the eastward component, the simulated cycle forms an ellipse. Both axes must have the same scale, or the shape of the ellipse will be wrong."
   },
   {
     "key": "e057",
     "group": "Directions",
     "title": "Rotating currents",
-    "note": "Plot eastward and northward components over their combined speed. Arrows indicate the direction of flow."
+    "note": "We begin with a simple flow that rotates around a centre. The arrows show the direction in which the water moves, and the colours show its speed. Where is the flow fastest, and where does it stop?"
   },
   {
     "key": "e058",
     "group": "Directions",
     "title": "Trajectories in steady flow",
-    "note": "Seed streamlines along the positive horizontal axis. In rigid rotation every path should retain its initial radius."
+    "note": "A streamline shows the path of a particle if the flow does not change through time. We start seven streamlines at increasing distances from the centre. In this rotating flow each one should form a circle, which is a useful test of the calculation."
   },
   {
     "key": "e059",
     "group": "Directions",
     "title": "A gap in the velocity field",
-    "note": "Remove both components along a vertical strip. Streamlines should stop at the missing cells."
+    "note": "What should a streamline do when it reaches an area without data? We remove both velocity components from a vertical strip. The streamlines stop at the gap, because we cannot know the direction of the flow inside it without measurements there."
   },
   {
     "key": "e060",
     "group": "Directions",
     "title": "Reporting gusts and calm winds",
-    "note": "Encode speed in knots. Compare the calm symbol with a station reporting a gust and the flags for high winds."
+    "note": "This figure is a guide to wind barbs. A short feather is 5 knots, a long feather is 10 knots, and a flag is 50 knots. A circle represents calm conditions, and one of the six stations also reports a gust of 25 knots."
   }
 ]

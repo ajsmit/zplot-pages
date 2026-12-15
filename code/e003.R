@@ -1,5 +1,7 @@
 # Local departure from a smooth surface
-# Subtract a Gaussian local mean from the measured field. A positive residual denotes a point higher than its surroundings.
+# Which parts of the hill are higher than their surroundings? We calculate a
+# Gaussian local mean and subtract it from the measured elevations. Positive
+# residuals are higher than the local mean and negative residuals are lower.
 library(zplot)
 x <- 10 * seq_len(ncol(volcano))
 y <- 10 * seq_len(nrow(volcano))

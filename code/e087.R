@@ -1,5 +1,7 @@
 # Warm days per observed day
-# Divide the number of days above 20 °C by the number of valid days. Exclude cells with fewer than twenty observations.
+# What fraction of the days was warmer than 20 °C? For each cell, we divide the
+# number of warm days by the number of days with data. Cells with fewer than 20
+# days of data are excluded, since a fraction based on a few days is unreliable.
 library(zplot)
 store <- rzarr::zarr_example(example = "ostia")
 sst <- rzarr::zarr_lazy(store, "sea_surface_temperature")

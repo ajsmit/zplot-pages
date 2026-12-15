@@ -1,5 +1,7 @@
 # Contributions to a pooled sample
-# Give one species twice the sampling weight and inspect the endpoints of the cumulative curves.
+# With pooled = TRUE, each curve ends at the share that the species contributes
+# to the total weight. We give setosa twice the weight of the other two species.
+# Can you work out where its curve should end before you look at the figure?
 library(zplot)
 x <- iris$Petal.Length
 y <- iris$Petal.Width

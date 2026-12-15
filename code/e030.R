@@ -1,5 +1,8 @@
 # Uncertainty in a median
-# Simulate bootstrap medians within each species using independent draws of plants. The bars show the central 95 percent of the simulated estimates.
+# How certain are we about a median? We draw 999 bootstrap samples from each
+# species, calculate the median of each sample, and show the middle 95% of the
+# results. An interval can be very narrow when many flowers have the same
+# length.
 library(zplot)
 x <- iris$Petal.Length
 y <- iris$Petal.Width

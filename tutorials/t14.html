@@ -1,29 +1,46 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Inside a three-dimensional field · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<title>Slices and surfaces in three dimensions · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="book"><aside><span class="tag">Beginners</span><a href="../tutorials/t01.html">01 &nbsp; Which side of the hill?</a><a href="../tutorials/t02.html">02 &nbsp; A survey is a sequence</a><a href="../tutorials/t03.html">03 &nbsp; One array, two questions</a><a href="../tutorials/t04.html">04 &nbsp; What does grey mean?</a><a href="../tutorials/t05.html">05 &nbsp; When two colours mean the same value</a><span class="tag">Building analyses</span><a href="../tutorials/t06.html">06 &nbsp; Find the right water column</a><a href="../tutorials/t07.html">07 &nbsp; A Zarr slice through a moving front</a><a href="../tutorials/t08.html">08 &nbsp; Crossing the date line</a><a href="../tutorials/t09.html">09 &nbsp; Where should a contour go?</a><a href="../tutorials/t10.html">10 &nbsp; Agreement among ensemble members</a><span class="tag">Applied analyses</span><a href="../tutorials/t11.html">11 &nbsp; Which way is the wind blowing?</a><a href="../tutorials/t12.html">12 &nbsp; A field survey of plant communities</a><a href="../tutorials/t13.html">13 &nbsp; How long did the warm spell last?</a><a href="../tutorials/t14.html" aria-current="page">14 &nbsp; Inside a three-dimensional field</a><a href="../tutorials/t15.html">15 &nbsp; A figure for a paper</a></aside><article>
-<span class="tag">Lesson 14 of 15   /   Applied analyses</span><h1>Inside a three-dimensional field</h1><p class="lead">A high value at one depth tells you little about the shape of the surrounding body. How would you distinguish a thin lens from a compact pocket with the same maximum? Compare a slice and a surface at a specified concentration.</p><p class="fine">Load zplot. <a href="../design.html#installation">Setup instructions</a></p>
-<h2>Construct a tilted lens</h2><p>Create a simulated field with a maximum at the origin. The centre shifts horizontally with depth. Use an odd number of positions so the middle index passes through zero along each axis.</p><pre><code>library(zplot)
+<main><div class="book"><aside><span class="tag">Beginners</span><a href="../tutorials/t01.html">01 &nbsp; Which way is north in a matrix?</a><a href="../tutorials/t02.html">02 &nbsp; The order of observations along a transect</a><a href="../tutorials/t03.html">03 &nbsp; Maps and time series from one array</a><a href="../tutorials/t04.html">04 &nbsp; Missing values, zeroes and the edge of a survey</a><a href="../tutorials/t05.html">05 &nbsp; Colour scales for comparing fields</a><span class="tag">Building analyses</span><a href="../tutorials/t06.html">06 &nbsp; Depth sections from a NetCDF file</a><a href="../tutorials/t07.html">07 &nbsp; A moving front on a map and through time</a><a href="../tutorials/t08.html">08 &nbsp; Drawing a route across the date line</a><a href="../tutorials/t09.html">09 &nbsp; How interpolation affects contours</a><a href="../tutorials/t10.html">10 &nbsp; Agreement among ensemble members</a><span class="tag">Applied analyses</span><a href="../tutorials/t11.html">11 &nbsp; Current arrows and wind barbs</a><a href="../tutorials/t12.html">12 &nbsp; Comparing plant communities among sites</a><a href="../tutorials/t13.html">13 &nbsp; Plotting warm events with gaps in the record</a><a href="../tutorials/t14.html" aria-current="page">14 &nbsp; Slices and surfaces in three dimensions</a><a href="../tutorials/t15.html">15 &nbsp; Preparing a figure for a paper</a></aside><article>
+<span class="tag">Lesson 14 of 15   /   Applied analyses</span><h1>Slices and surfaces in three dimensions</h1><p class="lead">A measurement at one depth tells us little about the shape of a body of water. A thin lens and a compact sphere can have the same maximum concentration, so how would we tell them apart?</p><p>We can cut slices through the field, or we can draw a surface where the concentration reaches one value. Each shows something that the other hides. We will compare the two with a simulated lens whose shape we know.</p>
+<p class="fine">For this lesson you need zplot. <a href="../design.html#installation">Setup instructions</a></p>
+<h2>Make a tilted lens</h2><p>The concentration has a maximum of one at the centre and decreases in all directions. It decreases fastest along the third axis, which makes the lens thin. The term <code>x - .7*y</code> shifts the centre along <em>x</em> as <em>y</em> increases, so that the lens is at an angle to the axes.</p>
+<p>Why do we use 33 positions along each axis? With an odd number, the middle position is exactly at zero, and <code>stopifnot()</code> confirms that the maximum is there.</p>
+<pre><code>library(zplot)
+# Positions along each axis
 x &lt;- seq(-2,2,length.out=33)
+# Squared distance from the centre, with a tilt along y
 r &lt;- outer(x,x,function(y,x) (x-.7*y)^2+2*y^2)
+# Add the third dimension
 v &lt;- outer(r,x,function(r,z) exp(-r-4*z^2))
+# The maximum is at the centre
 stopifnot(v[17,17,17]==1)</code></pre>
-<h2>Choose what to show</h2><p>The left view retains concentrations on three intersecting planes. The right view draws a surface where the field reaches a single level. Keep the camera fixed between panels so the apparent tilt remains comparable.</p><pre><code>a &lt;- zvolume(v,x,x,x,slices=list(x=17,y=17,z=17),
+<h2>Draw the slices and the surface</h2><p>In the first view, <code>slices</code> selects position 17 along each axis, which gives us three planes through the centre. In the second view, <code>type = "iso"</code> draws a surface at all the places where the concentration is 0.3. This is called an isosurface, and it is the three-dimensional equivalent of a contour.</p>
+<p>Both panels have the same camera position, so we can compare the shapes directly.</p>
+<pre><code># Three planes through the centre
+a &lt;- zvolume(v,x,x,x,slices=list(x=17,y=17,z=17),
              limits=c(0,1),title=&quot;Central planes&quot;)
+# The surface at a concentration of 0.3
 b &lt;- zvolume(v,x,x,x,type=&quot;iso&quot;,level=.3,lighting=TRUE,
              limits=c(0,1),title=&quot;Concentration of 0.3&quot;)
 fig &lt;- zmosaic(a,b,ncol=2)
 print(fig)</code></pre>
-<figure><a href="../img/t14.png"><img src="../img/t14.png" alt="Inside a three-dimensional field. An opaque surface hides interior values. Follow a horizontal slice through the centre before interpreting the outer shape. The lighting indicates surface orientation, while colour on the slice represents concentration."></a></figure><p>An opaque surface hides interior values. Follow a horizontal slice through the centre before interpreting the outer shape. The lighting indicates surface orientation, while colour on the slice represents concentration.</p>
-<div class="callout"><h3>Try this yourself</h3><p>Estimate the volume above two thresholds by counting cells. Which threshold gives the larger volume? What approximation have you made at the boundary?</p>
-<details><summary>Compare your answer</summary><pre><code>volume &lt;- function(k) sum(v&gt;=k)*diff(x)[1]^3
+<figure><a href="../img/t14.png"><img src="../img/t14.png" alt="Three central planes through a simulated concentration field (left) and the surface where the concentration is 0.3 (right)."></a><figcaption>Figure 1: Three central planes through a simulated concentration field (left) and the surface where the concentration is 0.3 (right).</figcaption></figure><p>The slices show how the concentration changes inside the lens. The isosurface shows the outer shape more clearly, but it hides everything within.</p>
+<p>Use the colours on the slices to estimate concentration. On the isosurface every point has the same concentration, and the differences in brightness come from the lighting, which helps us to see the orientation of the surface.</p>
+
+<div class="callout"><h3>Do this now</h3><p>Estimate the volume with a concentration above 0.3, and again above 0.6, by counting cells. Which volume is larger? What have we assumed about cells at the edge?</p>
+
+<details><summary>Compare your answer</summary><pre><code># Number of cells multiplied by the volume of a cell
+volume &lt;- function(k) sum(v&gt;=k)*diff(x)[1]^3
 print(c(low=volume(.3),high=volume(.6)))
-stopifnot(volume(.3)&gt;=volume(.6))</code></pre><p>The counts give 1.955 cubic grid units at 0.3 and 0.529 at 0.6. Including only cells whose centres qualify approximates the curved boundary with blocks.</p><p>Each qualifying centre contributes a whole cell. Refine the grid and repeat the calculation to see how strongly that choice affects the estimate.</p></details></div>
+stopifnot(volume(.3)&gt;=volume(.6))</code></pre><p>The estimated volume is 1.955 cubic units at a threshold of 0.3 and 0.529 at 0.6. The lower threshold includes more of the lens, so its volume must be larger.</p>
+<p>We count a whole cell whenever its centre is above the threshold, and leave out the whole cell when it is not. The smooth edge of the lens is therefore approximated by blocks. Repeat the calculation on a finer grid to see how much this assumption affects your estimate.</p>
+</details></div>
 <a class="button" href="../code/t14.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/04-data-in-R.html">Tangled Bank · data in R</a></p>
-<div class="row"><a href="../reference/zmosaic.html"><code>zmosaic()</code></a> &nbsp; <a href="../reference/zvolume.html"><code>zvolume()</code></a></div><div class="pager"><a href="t13.html">← How long did the warm spell last?</a><a href="t15.html">A figure for a paper →</a></div></article></div></main>
+<div class="row"><a href="../reference/zmosaic.html"><code>zmosaic()</code></a> &nbsp; <a href="../reference/zvolume.html"><code>zvolume()</code></a></div><div class="pager"><a href="t13.html">← Plotting warm events with gaps in the record</a><a href="t15.html">Preparing a figure for a paper →</a></div></article></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

@@ -4,9 +4,12 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="paper wide"><span class="tag">027   /   Distributions</span><h1>Joint spread within one species</h1><p class="lead">Remove between-species variation before comparing marginal distributions and the bivariate pattern.</p><figure><a href="../img/e027.png"><img src="../img/e027.png" alt="Joint spread within one species. Remove between-species variation before comparing marginal distributions and the bivariate pattern."></a></figure><div class="tools"><a class="button" href="../code/e027.R" download>Download R script ↓</a><a class="button" href="../img/e027.png" download>PNG ↓</a></div>
+<main><div class="paper wide"><span class="tag">027   /   Distributions</span><h1>Joint spread within one species</h1><p class="lead">Let us look at petal length and width in one species only. If we combined the three species, most of the relationship would come from the differences among species. The marginal histograms show the distribution of each variable separately.</p><figure><a href="../img/e027.png"><img src="../img/e027.png" alt="Joint spread within one species. Let us look at petal length and width in one species only. If we combined the three species, most of the relationship would come from the differences among species. The marginal histograms show the distribution of each variable separately."></a></figure><div class="tools"><a class="button" href="../code/e027.R" download>Download R script ↓</a><a class="button" href="../img/e027.png" download>PNG ↓</a></div>
 <details id="code"><summary>Show R code</summary><pre><code># Joint spread within one species
-# Remove between-species variation before comparing marginal distributions and the bivariate pattern.
+# Let us look at petal length and width in one species only. If we combined the
+# three species, most of the relationship would come from the differences among
+# species. The marginal histograms show the distribution of each variable
+# separately.
 library(zplot)
 x &lt;- iris$Petal.Length
 y &lt;- iris$Petal.Width
@@ -15,7 +18,7 @@ i &lt;- g == &quot;virginica&quot;
 fig &lt;- zjoint(x[i], y[i], &quot;Length (cm)&quot;, &quot;Width (cm)&quot;)
 
 zsave(fig, &quot;e027.png&quot;, 168, 121, dpi = 165)</code></pre></details>
-<p class="fine">Run the script in a writable directory. It exports the figure there. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zjoint.html"><code>zjoint()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="e026.html">← Intervals after transformation</a><a href="e028.html">Paired differences →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>

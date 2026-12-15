@@ -1,7 +1,9 @@
 # Two views of one relief model
-# Change only the camera azimuth to compare opposite flanks. Keep the same vertical exaggeration for both views.
+# Part of a three-dimensional surface is always hidden from view. We draw the
+# hill from two opposite directions and keep the vertical scale the same. What
+# can you see in one panel that is hidden in the other?
 library(zplot)
-h <- volcano[nrow(volcano):1, ]
+h <- volcano[, ncol(volcano):1]
 x <- 10 * (seq_len(ncol(h)) - 1)
 y <- 10 * (seq_len(nrow(h)) - 1)
 a <- zplot(h, coords = list(y = y, x = x), units = "m", aspect = "equal", xlab = "Easting (m)", ylab = "Northing (m)")

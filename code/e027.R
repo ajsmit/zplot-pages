@@ -1,5 +1,8 @@
 # Joint spread within one species
-# Remove between-species variation before comparing marginal distributions and the bivariate pattern.
+# Let us look at petal length and width in one species only. If we combined the
+# three species, most of the relationship would come from the differences among
+# species. The marginal histograms show the distribution of each variable
+# separately.
 library(zplot)
 x <- iris$Petal.Length
 y <- iris$Petal.Width

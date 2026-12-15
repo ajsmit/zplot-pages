@@ -1,5 +1,8 @@
 # Simulated temperature and salinity
-# Trace a depth sequence through temperature–salinity space. Use depth as a third variable in the display.
+# A temperature–salinity diagram helps oceanographers to recognise water masses.
+# Each point in this simulated profile has a temperature, a salinity and a
+# depth. Follow the points from the surface to 300 m and see how both properties
+# change.
 library(zplot)
 depth <- seq(0, 300, 10)
 temp <- 9 + 11 * exp(-depth / 80)

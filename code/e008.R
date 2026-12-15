@@ -1,5 +1,7 @@
 # Coarser survey blocks
-# Compute area means over 50 m blocks. Set the minimum valid fraction before summarising cells close to an edge.
+# We can summarise the 10 m cells as area means over blocks of 50 m. With
+# support = .8, a block needs valid data over at least 80% of its area before we
+# accept its mean, which is useful near edges and gaps.
 library(zplot)
 x <- 10 * seq_len(ncol(volcano))
 y <- 10 * seq_len(nrow(volcano))

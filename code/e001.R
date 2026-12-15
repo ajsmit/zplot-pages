@@ -1,5 +1,7 @@
 # Contours on a measured grid
-# Use ten metre spacing along each axis of the Maunga Whau grid. Emphasise every fourth contour to help trace a slope.
+# How steep is the slope of Maunga Whau? We place contours every 5 m and draw
+# every fourth one as a heavier, labelled line, so that you can follow a level
+# around the hill. Where the contours are close together, the slope is steep.
 library(zplot)
 x <- 10 * seq_len(ncol(volcano))
 y <- 10 * seq_len(nrow(volcano))

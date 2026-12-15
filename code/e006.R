@@ -1,5 +1,8 @@
 # Two estimates of neighbourhood height
-# Add an isolated outlier. Compare the response of the local mean and median on a shared scale.
+# What does one faulty value do to a smoothed surface? We add a spike of 500 m
+# and compare the local mean with the local median on the same colour scale. The
+# median is affected much less, because it depends on the middle value in each
+# neighbourhood.
 library(zplot)
 x <- 10 * seq_len(ncol(volcano))
 y <- 10 * seq_len(nrow(volcano))

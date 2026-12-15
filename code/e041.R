@@ -1,5 +1,7 @@
 # Missing days in a rolling mean
-# Require seven valid observations in every centred weekly window. Incomplete windows interrupt the line.
+# A seven-day running mean shows the changes over weeks more clearly than the
+# daily values do. But what should we do about missing days? Here we require all
+# seven observations, and the line has a gap wherever a window is incomplete.
 library(zplot)
 d <- airquality
 t <- as.Date("1973-05-01") + seq_len(nrow(d)) - 1

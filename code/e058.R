@@ -1,5 +1,8 @@
 # Trajectories in steady flow
-# Seed streamlines along the positive horizontal axis. In rigid rotation every path should retain its initial radius.
+# A streamline shows the path of a particle if the flow does not change through
+# time. We start seven streamlines at increasing distances from the centre. In
+# this rotating flow each one should form a circle, which is a useful test of
+# the calculation.
 library(zplot)
 x <- seq(-3, 3, length.out = 35)
 u <- -outer(x, rep(1, length(x)))

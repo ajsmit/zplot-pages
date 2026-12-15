@@ -4,16 +4,19 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="paper wide"><span class="tag">084   /   Ocean and air</span><h1>Two views of a coastal front</h1><p class="lead">Compare the first and last days of November on a common scale with a single isotherm. The dates refer to the supplied OSTIA sample.</p><figure><a href="../img/e084.png"><img src="../img/e084.png" alt="Two views of a coastal front. Compare the first and last days of November on a common scale with a single isotherm. The dates refer to the supplied OSTIA sample."></a></figure><div class="tools"><a class="button" href="../code/e084.R" download>Download R script ↓</a><a class="button" href="../img/e084.png" download>PNG ↓</a></div>
+<main><div class="paper wide"><span class="tag">084   /   Ocean and air</span><h1>Two views of a coastal front</h1><p class="lead">Did the Angola–Benguela front move during November 2019? We draw the first and last days with the same colour scale and the same 20 °C contour. Two dates show a change in position, but they cannot show what happened on the days between.</p><figure><a href="../img/e084.png"><img src="../img/e084.png" alt="Two views of a coastal front. Did the Angola–Benguela front move during November 2019? We draw the first and last days with the same colour scale and the same 20 °C contour. Two dates show a change in position, but they cannot show what happened on the days between."></a></figure><div class="tools"><a class="button" href="../code/e084.R" download>Download R script ↓</a><a class="button" href="../img/e084.png" download>PNG ↓</a></div>
 <details id="code"><summary>Show R code</summary><pre><code># Two views of a coastal front
-# Compare the first and last days of November on a common scale with a single isotherm. The dates refer to the supplied OSTIA sample.
+# Did the Angola–Benguela front move during November 2019? We draw the first and
+# last days with the same colour scale and the same 20 °C contour. Two dates
+# show a change in position, but they cannot show what happened on the days
+# between.
 library(zplot)
 store &lt;- rzarr::zarr_example(example = &quot;ostia&quot;)
 sst &lt;- rzarr::zarr_lazy(store, &quot;sea_surface_temperature&quot;)
 fig &lt;- zpanels(sst, &quot;time&quot;, as.Date(c(&quot;2019-11-01&quot;, &quot;2019-11-30&quot;)), ncol = 2, contours = 20, cmap = &quot;thermal&quot;, limits = c(16, 28))
 
 zsave(fig, &quot;e084.png&quot;, 168, 121, dpi = 165)</code></pre></details>
-<p class="fine">Explicit imports include rzarr. Run the script in a writable directory. It exports the figure there. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<p class="fine">You will also need rzarr. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zpanels.html"><code>zpanels()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="e083.html">← A time–depth section</a><a href="e085.html">A section with a coverage gap →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>

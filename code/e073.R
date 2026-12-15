@@ -1,5 +1,8 @@
 # Three abundant species
-# Normalise the selected species within each quadrat. Omit sites where none of the three species occurred.
+# A ternary diagram shows three proportions that add up to one. We take the
+# three species with the highest total scores and calculate their shares at each
+# site. A site near a corner is dominated by one of the three. Every site has at
+# least one of them, so no site is left out.
 library(zplot)
 data("dune", package = "vegan")
 data("dune.env", package = "vegan")

@@ -4,9 +4,12 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html" aria-current="page">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="paper wide"><span class="tag">03   /   Atmospheric science</span><h1>Winter air over Antarctica</h1><p class="lead">Follow the labelled isotherms around the pole at 500 hPa. This pressure surface varies in height, so the field represents a level in the atmosphere above the surface.</p><figure><a href="../img/m03.png"><img src="../img/m03.png" alt="Winter air over Antarctica. Follow the labelled isotherms around the pole at 500 hPa. This pressure surface varies in height, so the field represents a level in the atmosphere above the surface."></a></figure><div class="tools"><a class="button" href="../print/m03.pdf" download>Publication PDF ↓</a><a class="button" href="../print/m03-A2.pdf" download>A2 poster PDF ↓</a></div><p class="fine">The data preparation may download public source files on the first run. <a href="../design.html#sources">Data and projection notes</a></p><div class="tools"><a class="button" href="../code/m03.R" download>Download R script ↓</a><a class="button" href="../img/m03.png" download>PNG ↓</a></div>
+<main><div class="paper wide"><span class="tag">03   /   Atmospheric science</span><h1>Winter air over Antarctica</h1><p class="lead">Follow the labelled isotherms around the South Pole. They show the air temperature in July where the pressure is 500 hPa, which is several kilometres above sea level. The height of this pressure surface varies from place to place.</p><figure><a href="../img/m03.png"><img src="../img/m03.png" alt="Winter air over Antarctica. Follow the labelled isotherms around the South Pole. They show the air temperature in July where the pressure is 500 hPa, which is several kilometres above sea level. The height of this pressure surface varies from place to place."></a></figure><div class="tools"><a class="button" href="../print/m03.pdf" download>Publication PDF ↓</a><a class="button" href="../print/m03-A2.pdf" download>A2 poster PDF ↓</a></div><p class="fine">The first time that you run the script, it may download public data files. <a href="../design.html#sources">Data and projection notes</a></p><div class="tools"><a class="button" href="../code/m03.R" download>Download R script ↓</a><a class="button" href="../img/m03.png" download>PNG ↓</a></div>
 <details id="code"><summary>Show R code</summary><pre><code># Winter air over Antarctica
-# Follow the labelled isotherms around the pole at 500 hPa. This pressure surface varies in height, so the field represents a level in the atmosphere above the surface.
+# Follow the labelled isotherms around the South Pole. They show the air
+# temperature in July where the pressure is 500 hPa, which is several kilometres
+# above sea level. The height of this pressure surface varies from place to
+# place.
 library(zplot)
 cache &lt;- Sys.getenv(&quot;ZPLOT_CACHE&quot;, tools::R_user_dir(&quot;zplot&quot;, &quot;cache&quot;))
 dir.create(cache, recursive = TRUE, showWarnings = FALSE)
@@ -32,7 +35,7 @@ fig &lt;- zfigure(p, title=&quot;Winter air over Antarctica&quot;, font=12,
 
 zsave(fig, &quot;m03.png&quot;, 252, 178, dpi = 160)
 zsave(fig, &quot;m03.pdf&quot;, 252, 178, dpi = 600)</code></pre></details>
-<p class="fine">Explicit imports include digest. Run the script in a writable directory. It exports the figure there. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<p class="fine">You will also need digest. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zmap.html"><code>zmap()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="m02.html">← The margins of the Caribbean</a><a href="m04.html">Earthquakes beneath the Fiji region →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>

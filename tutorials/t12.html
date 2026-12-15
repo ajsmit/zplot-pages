@@ -1,34 +1,53 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A field survey of plant communities · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<title>Comparing plant communities among sites · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="book"><aside><span class="tag">Beginners</span><a href="../tutorials/t01.html">01 &nbsp; Which side of the hill?</a><a href="../tutorials/t02.html">02 &nbsp; A survey is a sequence</a><a href="../tutorials/t03.html">03 &nbsp; One array, two questions</a><a href="../tutorials/t04.html">04 &nbsp; What does grey mean?</a><a href="../tutorials/t05.html">05 &nbsp; When two colours mean the same value</a><span class="tag">Building analyses</span><a href="../tutorials/t06.html">06 &nbsp; Find the right water column</a><a href="../tutorials/t07.html">07 &nbsp; A Zarr slice through a moving front</a><a href="../tutorials/t08.html">08 &nbsp; Crossing the date line</a><a href="../tutorials/t09.html">09 &nbsp; Where should a contour go?</a><a href="../tutorials/t10.html">10 &nbsp; Agreement among ensemble members</a><span class="tag">Applied analyses</span><a href="../tutorials/t11.html">11 &nbsp; Which way is the wind blowing?</a><a href="../tutorials/t12.html" aria-current="page">12 &nbsp; A field survey of plant communities</a><a href="../tutorials/t13.html">13 &nbsp; How long did the warm spell last?</a><a href="../tutorials/t14.html">14 &nbsp; Inside a three-dimensional field</a><a href="../tutorials/t15.html">15 &nbsp; A figure for a paper</a></aside><article>
-<span class="tag">Lesson 12 of 15   /   Applied analyses</span><h1>A field survey of plant communities</h1><p class="lead">Do sites with similar total abundance also have similar species composition? The dune meadow data distributed with vegan contain scores for each plant species at each site. You can address both questions while preserving site identity.</p><p class="fine">Load zplot and install vegan. <a href="../design.html#installation">Setup instructions</a></p>
-<h2>Match sites to field records</h2><p>Inspect the row names before combining the species matrix with the management table. The same number of rows alone cannot verify the pairing. Keep management as a grouping variable and calculate the sum of the recorded scores at each site.</p><pre><code>library(zplot)
+<main><div class="book"><aside><span class="tag">Beginners</span><a href="../tutorials/t01.html">01 &nbsp; Which way is north in a matrix?</a><a href="../tutorials/t02.html">02 &nbsp; The order of observations along a transect</a><a href="../tutorials/t03.html">03 &nbsp; Maps and time series from one array</a><a href="../tutorials/t04.html">04 &nbsp; Missing values, zeroes and the edge of a survey</a><a href="../tutorials/t05.html">05 &nbsp; Colour scales for comparing fields</a><span class="tag">Building analyses</span><a href="../tutorials/t06.html">06 &nbsp; Depth sections from a NetCDF file</a><a href="../tutorials/t07.html">07 &nbsp; A moving front on a map and through time</a><a href="../tutorials/t08.html">08 &nbsp; Drawing a route across the date line</a><a href="../tutorials/t09.html">09 &nbsp; How interpolation affects contours</a><a href="../tutorials/t10.html">10 &nbsp; Agreement among ensemble members</a><span class="tag">Applied analyses</span><a href="../tutorials/t11.html">11 &nbsp; Current arrows and wind barbs</a><a href="../tutorials/t12.html" aria-current="page">12 &nbsp; Comparing plant communities among sites</a><a href="../tutorials/t13.html">13 &nbsp; Plotting warm events with gaps in the record</a><a href="../tutorials/t14.html">14 &nbsp; Slices and surfaces in three dimensions</a><a href="../tutorials/t15.html">15 &nbsp; Preparing a figure for a paper</a></aside><article>
+<span class="tag">Lesson 12 of 15   /   Applied analyses</span><h1>Comparing plant communities among sites</h1><p class="lead">Do two sites with the same total abundance also have the same species? They may not share a single one. Total abundance and species composition are different properties of a community, and we need a separate figure for each.</p><p>We will use the dune meadow data in the <strong>vegan</strong> package. They consist of cover class scores for 30 plant species at 20 sites in the Netherlands, together with a table that describes how each site is managed.</p>
+<p class="fine">For this lesson you need zplot and vegan. <a href="../design.html#installation">Setup instructions</a></p>
+<h2>Match the sites in the two tables</h2><p>The species are in <code>dune</code> and the site descriptions are in <code>dune.env</code>. Both have 20 rows, but the same number of rows does not guarantee the same order. We compare the row names before we combine the tables, and <code>stopifnot()</code> will stop the script if they differ.</p>
+<p>The table that the code prints shows the number of sites in each management type, namely biological farming (BF), hobby farming (HF), nature conservation management (NM) and standard farming (SF). Notice how few sites there are in each group.</p>
+<pre><code>library(zplot)
+# Load the species scores and the site descriptions
 data(&quot;dune&quot;,package=&quot;vegan&quot;)
 data(&quot;dune.env&quot;,package=&quot;vegan&quot;)
+# Make sure that the sites are in the same order
 stopifnot(identical(rownames(dune),rownames(dune.env)))
+# Management type, and the sum of scores at each site
 g &lt;- dune.env$Management
 total &lt;- rowSums(dune)
 print(table(g))</code></pre>
-<h2>Compare two summaries</h2><p>Bray–Curtis dissimilarity compares the species scores between pairs of sites. Place the sites on two axes using classical multidimensional scaling. Nearby points approximate similar composition. The companion boxes retain only the sum of scores.</p><pre><code>D &lt;- vegan::vegdist(dune,method=&quot;bray&quot;)
+<h2>Draw composition and abundance</h2><p>Bray–Curtis dissimilarity compares the scores of all the species between two sites. It is zero when the sites have identical scores and one when they have no species in common. With 20 sites there are 190 pairs, which are difficult to interpret as a table of numbers.</p>
+<p>So, we use <code>cmdscale()</code> to place the sites along two axes, in such a way that sites with a similar composition are close together. This method is called classical multidimensional scaling. The boxplot beside it shows the sum of the scores at each site, and contains no information about which species were present.</p>
+<pre><code># Dissimilarity between every pair of sites
+D &lt;- vegan::vegdist(dune,method=&quot;bray&quot;)
+# Place the sites on two axes
 xy &lt;- cmdscale(D,k=2)
 colnames(xy) &lt;- c(&quot;Coordinate 1&quot;,&quot;Coordinate 2&quot;)
+# Composition beside the sum of scores
 a &lt;- zordination(xy,g,title=&quot;Composition&quot;)
 b &lt;- zdistribution(total,&quot;box&quot;,g,raw=TRUE,title=&quot;Sum of scores&quot;)
 fig &lt;- zfigure(a,b,ncol=2,font=9)
 print(fig)</code></pre>
-<figure><a href="../img/t12.png"><img src="../img/t12.png" alt="A field survey of plant communities. Look for overlap among management categories before attributing patterns to management. The ordination is a two-dimensional approximation, and the observations alone cannot separate management effects from differences among sites."></a></figure><p>Look for overlap among management categories before attributing patterns to management. The ordination is a two-dimensional approximation, and the observations alone cannot separate management effects from differences among sites.</p>
-<div class="callout"><h3>Try this yourself</h3><p>Find the closest pair of sites by the original dissimilarities. How far apart are the same sites on the two displayed axes?</p>
-<details><summary>Compare your answer</summary><pre><code>m &lt;- as.matrix(D)
+<figure><a href="../img/t12.png"><img src="../img/t12.png" alt="Dune meadow sites by species composition (left) and the sum of cover class scores by management type (right)."></a><figcaption>Figure 1: Dune meadow sites by species composition (left) and the sum of cover class scores by management type (right).</figcaption></figure><p>Which management types overlap in the left panel? The conservation sites (NM) are spread widely, so they differ in composition among themselves. They also tend to have the lower sums of scores in the right panel.</p>
+<p>Can we conclude that management caused these differences? No. The sites may also differ in moisture, soil or history, and the observations alone cannot separate these effects from management. Remember too that two axes retain only part of the information in the dissimilarities.</p>
+
+<div class="callout"><h3>Do this now</h3><p>Find the two sites with the smallest Bray–Curtis dissimilarity. How far apart are they on the two axes in the figure?</p>
+
+<details><summary>Compare your answer</summary><pre><code># Compare each pair only once
+m &lt;- as.matrix(D)
 m[upper.tri(m,diag=TRUE)] &lt;- Inf
+# Find the most similar pair
 pair &lt;- which(m==min(m),arr.ind=TRUE)[1,]
 print(rownames(dune)[pair])
-print(c(original=min(m),displayed=as.matrix(dist(xy))[pair[1],pair[2]]))</code></pre><p>Sites 6 and 7 have a Bray–Curtis dissimilarity of 0.227. Their separation in the displayed coordinates is about 0.127.</p><p>The projected separation can differ from the original dissimilarity. Keep the original matrix for analyses and use the ordination to examine the pattern.</p></details></div>
+# Compare the original and displayed distances
+print(c(original=min(m),displayed=as.matrix(dist(xy))[pair[1],pair[2]]))</code></pre><p>Sites 6 and 7 are the most similar, with a Bray–Curtis dissimilarity of 0.227. In the figure they are ca. 0.127 apart.</p>
+<p>The two numbers differ because the figure reduces the dissimilarities to two axes. Use the ordination to look for patterns, and use the original dissimilarities for any calculation or test.</p>
+</details></div>
 <a class="button" href="../code/t12.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/06-graphics.html">Tangled Bank · graphics</a></p>
-<div class="row"><a href="../reference/zdistribution.html"><code>zdistribution()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zordination.html"><code>zordination()</code></a></div><div class="pager"><a href="t11.html">← Which way is the wind blowing?</a><a href="t13.html">How long did the warm spell last? →</a></div></article></div></main>
+<div class="row"><a href="../reference/zdistribution.html"><code>zdistribution()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zordination.html"><code>zordination()</code></a></div><div class="pager"><a href="t11.html">← Current arrows and wind barbs</a><a href="t13.html">Plotting warm events with gaps in the record →</a></div></article></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

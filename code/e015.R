@@ -1,5 +1,8 @@
 # Residuals at withheld stations
-# Withhold every fifth station. Compare predictions from the closest grid cell with its observed value against the identity line.
+# To test an interpolation, we keep some of the observations aside. We withhold
+# every fifth station, predict its value from the remaining stations, and plot
+# the predictions against the observations. Points on the dashed line are
+# perfect predictions.
 library(zplot)
 set.seed(207)
 x <- runif(85)

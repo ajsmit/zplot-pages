@@ -4,16 +4,19 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="paper wide"><span class="tag">040   /   Models</span><h1>Grouping correlated variables</h1><p class="lead">Use complete observations so every pair has the same sample support. Preserve both axes when clustering a correlation matrix.</p><figure><a href="../img/e040.png"><img src="../img/e040.png" alt="Grouping correlated variables. Use complete observations so every pair has the same sample support. Preserve both axes when clustering a correlation matrix."></a></figure><div class="tools"><a class="button" href="../code/e040.R" download>Download R script ↓</a><a class="button" href="../img/e040.png" download>PNG ↓</a></div>
+<main><div class="paper wide"><span class="tag">040   /   Models</span><h1>Grouping correlated variables</h1><p class="lead">We group the air quality variables by their Pearson correlations. A value of one minus the correlation is small when two variables increase together. Only days with complete records are included, so every correlation is based on the same days.</p><figure><a href="../img/e040.png"><img src="../img/e040.png" alt="Grouping correlated variables. We group the air quality variables by their Pearson correlations. A value of one minus the correlation is small when two variables increase together. Only days with complete records are included, so every correlation is based on the same days."></a></figure><div class="tools"><a class="button" href="../code/e040.R" download>Download R script ↓</a><a class="button" href="../img/e040.png" download>PNG ↓</a></div>
 <details id="code"><summary>Show R code</summary><pre><code># Grouping correlated variables
-# Use complete observations so every pair has the same sample support. Preserve both axes when clustering a correlation matrix.
+# We group the air quality variables by their Pearson correlations. A value of
+# one minus the correlation is small when two variables increase together. Only
+# days with complete records are included, so every correlation is based on the
+# same days.
 library(zplot)
 a &lt;- na.omit(airquality[1:4])
 r &lt;- cor(a)
 fig &lt;- zcluster(1 - r, symmetric = TRUE, label = &quot;1 minus Pearson correlation&quot;)
 
 zsave(fig, &quot;e040.png&quot;, 168, 121, dpi = 165)</code></pre></details>
-<p class="fine">Run the script in a writable directory. It exports the figure there. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zcluster.html"><code>zcluster()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="e039.html">← Pairwise relationships after centring</a><a href="e041.html">Missing days in a rolling mean →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>

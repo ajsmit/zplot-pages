@@ -1,5 +1,8 @@
 # Residual dependence on wind
-# Plot departures from a temperature-only model against a different predictor. Use the horizontal line as a zero reference.
+# Temperature explains part of the variation in ozone. Is there anything left
+# for wind to explain? We plot the residuals of the temperature model against
+# wind speed. A pattern around the zero line suggests that wind belongs in the
+# model.
 library(zplot)
 d <- subset(airquality, complete.cases(Ozone, Temp, Wind))
 x <- (d$Temp - 32) * 5 / 9

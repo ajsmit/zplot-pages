@@ -1,5 +1,7 @@
 # Reporting gusts and calm winds
-# Encode speed in knots. Compare the calm symbol with a station reporting a gust and the flags for high winds.
+# This figure is a guide to wind barbs. A short feather is 5 knots, a long
+# feather is 10 knots, and a flag is 50 knots. A circle represents calm
+# conditions, and one of the six stations also reports a gust of 25 knots.
 library(zplot)
 x <- seq(-3, 3, length.out = 35)
 u <- -outer(x, rep(1, length(x)))

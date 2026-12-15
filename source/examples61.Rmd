@@ -3,46 +3,46 @@ d <- subset(airquality,complete.cases(Ozone,Temp,Wind))
 x <- (d$Temp-32)*5/9
 y <- d$Ozone
 m <- lm(y ~ x)
-## e031 | Models | Mean or individual response | Compare confidence and prediction intervals for ozone at a given temperature. Both calculations use the same linear fit.
+## e031 | Models | Mean or individual response | These two intervals answer different questions. The confidence interval describes our uncertainty about the mean ozone concentration at a given temperature. The prediction interval describes where a single new observation may fall, and it is always wider.
 @fit
 f <- function(k) zfit(x,y,interval=k,title=k,xlab="Temperature (°C)",ylab="Ozone (ppb)")
 fig <- zfigure(f("confidence"),f("prediction"),ncol=2,font=8)
-## e032 | Models | A curved temperature response | Fit a quadratic mean and plot the confidence bounds at ordered temperatures. Restrict prediction to the observed range.
+## e032 | Models | A curved temperature response | A straight line does not always describe a response well. Here we fit a quadratic relationship between ozone and temperature, with its confidence interval. We draw the curve only over the observed temperatures, because the data cannot support a prediction outside this range.
 @fit
 u <- seq(min(x),max(x),length.out=100)
 fit <- lm(y ~ poly(x,2))
 b <- predict(fit,data.frame(x=u),interval="confidence")
 fig <- zribbon(u,b[,1],b[,2],b[,3],xlab="Temperature (°C)",ylab="Ozone (ppb)") |> zmark(x,y,"points",size=1)
-## e033 | Models | Residual dependence on wind | Plot departures from a temperature-only model against a different predictor. Use the horizontal line as a zero reference.
+## e033 | Models | Residual dependence on wind | Temperature explains part of the variation in ozone. Is there anything left for wind to explain? We plot the residuals of the temperature model against wind speed. A pattern around the zero line suggests that wind belongs in the model.
 @fit
 fig <- zplot(d$Wind,resid(m),type="scatter",xlab="Wind (mph)",ylab="Residual ozone (ppb)") |> zreference()
-## e034 | Models | Comparing monthly fits | Fit separate temperature relationships for each calendar month. Check sample sizes before comparing confidence bands.
+## e034 | Models | Comparing monthly fits | Does the relationship between temperature and ozone change through the season? We fit a separate line for each month. The number of observations is in the title of each panel, so check it before you compare the widths of the confidence bands.
 @fit
 panels <- lapply(split(seq_along(x),d$Month),function(i) zfit(x[i],y[i],title=paste(month.abb[d$Month[i[1]]],length(i))))
 fig <- do.call(zfigure,c(panels,list(ncol=3,font=8)))
-## e035 | Models | Diagnostics for an additive regression | Compare residual patterns and influential observations after including wind speed in the ozone model.
+## e035 | Models | Diagnostics for an additive regression | We add wind speed to the ozone model and examine the diagnostic plots. Look for a trend in the residuals, unequal variation, and single observations with a strong influence on the fit. A model should pass these checks before you interpret its coefficients.
 @fit
 model <- lm(Ozone ~ Temp+Wind,data=d)
 fig <- zdiagnostics(model)
-## e036 | Models | A log response | Use a log transform for strictly positive measurements. Exponentiating a fitted log mean yields a geometric mean.
+## e036 | Models | A log response | Ozone concentrations are positive and their variation increases with the mean, so we fit the model to their logarithms. When we convert the fitted line back with exp(), we obtain the geometric mean, which is lower than the ordinary mean for data of this kind.
 @fit
 u <- seq(min(x),max(x),length.out=80)
 q <- exp(predict(lm(log(y) ~ x),data.frame(x=u),interval="confidence"))
 fig <- zribbon(u,q[,1],q[,2],q[,3],xlab="Temperature (°C)",ylab="Geometric mean ozone (ppb)")
-## e037 | Models | Uncertainty on both axes | Propagate an assumed thermometer tolerance separately from a relative ozone measurement error for ten records.
+## e037 | Models | Uncertainty on both axes | Both variables in a scatter plot can have measurement errors. For ten records we assume an error of 0.5 °C in temperature and 10% in ozone, and draw a bar in each direction. Notice that the ozone bars are longer at high concentrations.
 @fit
 i <- seq_len(10)
 a <- x[i]
 b <- y[i]
 fig <- zinterval(a,b,a-.5,a+.5,b*.9,b*1.1,xlab="Temperature (°C)",ylab="Ozone (ppb)")
-## e038 | Models | Ordination with group identity | Standardise all four iris traits before principal component analysis. Retain the original ordering of the plants and check group labels.
+## e038 | Models | Ordination with group identity | A principal component analysis combines the four iris measurements into new axes. We first standardise the variables, so that a trait with large numbers does not dominate the result. The code also checks that the species labels still match the flowers.
 scores <- prcomp(iris[1:4],scale.=TRUE)$x
 fig <- zordination(scores,iris$Species)
 stopifnot(identical(fig$group,as.character(iris$Species)))
-## e039 | Models | Pairwise relationships after centring | Remove each species mean before comparing three plant traits. Centring separates variation within species from between-species differences.
+## e039 | Models | Pairwise relationships after centring | Are the traits correlated within a species, or do we see a relationship only because the species differ? We subtract the mean of each species from its measurements. The relationships that remain are those among flowers of the same species.
 a <- as.data.frame(lapply(iris[1:3],function(v) v-ave(v,iris$Species)))
 fig <- zpairs(a)
-## e040 | Models | Grouping correlated variables | Use complete observations so every pair has the same sample support. Preserve both axes when clustering a correlation matrix.
+## e040 | Models | Grouping correlated variables | We group the air quality variables by their Pearson correlations. A value of one minus the correlation is small when two variables increase together. Only days with complete records are included, so every correlation is based on the same days.
 a <- na.omit(airquality[1:4])
 r <- cor(a)
 fig <- zcluster(1-r,symmetric=TRUE,label="1 minus Pearson correlation")
@@ -50,53 +50,53 @@ fig <- zcluster(1-r,symmetric=TRUE,label="1 minus Pearson correlation")
 d <- airquality
 t <- as.Date("1973-05-01")+seq_len(nrow(d))-1
 v <- d$Ozone
-## e041 | Time series | Missing days in a rolling mean | Require seven valid observations in every centred weekly window. Incomplete windows interrupt the line.
+## e041 | Time series | Missing days in a rolling mean | A seven-day running mean shows the changes over weeks more clearly than the daily values do. But what should we do about missing days? Here we require all seven observations, and the line has a gap wherever a window is incomplete.
 @series
 w <- as.numeric(stats::filter(v,rep(1/7,7)))
 fig <- zplot(t,w,ylab="Seven-day ozone (ppb)",type="line")
-## e042 | Time series | The seasonal distribution of peaks | Assign dates above the empirical upper decile to monthly lanes. Check whether a cluster represents repeated high days.
+## e042 | Time series | The seasonal distribution of peaks | On which days was ozone unusually high? We select the days above the 90th percentile and place them on one row per month. When several marks are close together, they may belong to a single episode lasting for days.
 @series
 i <- which(v>quantile(v,.9,na.rm=TRUE))
 lanes <- split(as.numeric(t[i]-t[1]),factor(month.abb[d$Month[i]],levels=month.abb[5:9]),drop=TRUE)
 fig <- zeventplot(lanes,xlab="Days since 1 May 1973")
-## e043 | Time series | Monthly sample coverage | Separate valid observations from missing days using additive counts. Compare with the calendar length of each month.
+## e043 | Time series | Monthly sample coverage | Before we compare monthly means, we should know how many days they represent. These bars show the observed and missing days in each month from May to September 1973. Together they add up to the number of days in the month.
 @series
 n <- table(d$Month,factor(is.na(v),levels=c(FALSE,TRUE),labels=c("Observed","Missing")))
 fig <- zstack(5:9,unclass(n),xlab="Month",ylab="Days")
-## e044 | Time series | Irregular time intervals | Plot a simulated rate that changes only when a new reading arrives. Calculate total exposure from durations and rates.
+## e044 | Time series | Irregular time intervals | Some quantities stay constant until the next reading arrives, and a sloping line would be misleading. A step plot shows these changes correctly. The code multiplies each rate by its duration and adds the results to obtain the total exposure.
 edges <- c(0,2,5,11,12,18,24)
 rate <- c(.5,.9,.4,.1,.7,.2)
 print(sum(diff(edges)*rate))
 fig <- zstairs(edges,rate,xlab="Hour",ylab="Rate per hour")
-## e045 | Time series | A harmonic signal with noise | Recover the prominent periods in a simulated daily record. The spectrum uses equally spaced samples.
+## e045 | Time series | A harmonic signal with noise | Can we recover a hidden cycle from a noisy record? We simulate a year of daily data with cycles of 30 and 7 days and then calculate the spectrum. Look for peaks at 1/30 and 1/7 cycles per day. This method needs observations at regular intervals.
 set.seed(414)
 t <- 0:364
 v <- sin(2*pi*t/30)+.6*cos(2*pi*t/7)+rnorm(365,sd=.35)
 fig <- zspectrum(v,interval=1,unit="day")
-## e046 | Time series | A changing seasonal range | Generate a deterministic cycle with a widening range. Draw the bounds separately from the seasonal mean.
+## e046 | Time series | A changing seasonal range | The mean of a seasonal cycle can stay the same while its range increases. We simulate two years of temperature and draw the mean as a line and the range as a ribbon. Follow the width of the ribbon from the beginning to the end.
 t <- 1:730
 v <- 16+3*sin(2*pi*t/365)
 w <- .5+t/730
 fig <- zribbon(t,v,v-w,v+w,xlab="Day",ylab="Simulated temperature (°C)")
-## e047 | Time series | Model spread with missing members | Remove the first ten readings from two simulated members. Require sufficient coverage for each percentile estimate.
+## e047 | Time series | Model spread with missing members | Two of the 12 simulated ensemble members have no data for the first ten days. With support = .7, we calculate the percentiles only on days when at least 70% of the members are available. Ten of the 12 members are enough (83%), so the figure has no gap at the beginning.
 set.seed(5)
 t <- 1:80
 a <- replicate(12,sin(t/10)+rnorm(80,sd=.3))
 a[1:10,1:2] <- NA
 fig <- zensemble(t,a,support=.7,xlab="Day",ylab="Simulated anomaly")
-## e048 | Time series | An externally supplied warm episode | Use a supplied event window with daily observations and seasonal thresholds. Check that the peak date agrees with the maximum.
+## e048 | Time series | An externally supplied warm episode | We normally detect warm events with another package and use zplot only to draw the figure. Here the event, daily temperatures, seasonal mean and threshold are all simulated. Check that the peak date in the event table is also the warmest day of the record.
 t <- as.Date("2024-02-20")+0:19
 v <- 15+4*exp(-((1:20-10)/4)^2)
 e <- data.frame(date_start=t[7],date_end=t[13],date_peak=t[10],intensity_max=4)
 a <- zevents(e,data.frame(t=t,temp=v,seas=15,thresh=17))
 fig <- zflame(a,title="Simulated warm episode")
-## e049 | Time series | A cold spell across leap day | Preserve the sign of a negative anomaly and supply the lower threshold. Inspect 29 February on the calendar axis.
+## e049 | Time series | A cold spell across leap day | A cold spell is the reverse of a warm event, so the anomaly is negative and the threshold is below the seasonal mean. We set cold = TRUE to shade the area below the threshold. The record includes 29 February 2024, which must appear on the date axis.
 t <- as.Date("2024-02-20")+0:19
 v <- 15-4*exp(-((1:20-10)/4)^2)
 e <- data.frame(date_start=t[7],date_end=t[13],date_peak=t[10],intensity_max=-4)
 a <- zevents(e,data.frame(t=t,temp=v,seas=15,thresh=13),cold=TRUE)
 fig <- zflame(a,title="Simulated cold episode")
-## e050 | Time series | Ranking supplied events | Rank simulated events by maximum intensity. Keep the event dates for comparing the same five records in calendar order.
+## e050 | Time series | Ranking supplied events | Which of the five simulated events was the most intense? The left panel sorts them by intensity. The right panel places the same events on a calendar, where you can see when they occurred. Each view answers a different question.
 t <- as.Date("2021-01-01")+c(4,21,52,102,122)
 e <- data.frame(date_start=t,date_end=t+6,date_peak=t+3,intensity_max=c(3.7,2.8,4.2,1.9,3.3))
 a <- zevents(e)
@@ -110,41 +110,41 @@ x <- seq(-3,3,length.out=35)
 u <- -outer(x,rep(1,length(x)))
 v <- -t(u)
 p <- zplot(sqrt(u^2+v^2),coords=list(y=x,x=x),label="Simulated speed")
-## e051 | Directions | Bearings across north | Use circular bins centred on north so observations near 359 and 1 degrees fall together. The simulated bearing uses a common north reference.
+## e051 | Directions | Bearings across north | Bearings of 359° and 1° are only 2° apart, although the numbers are far from each other. In this wind rose the first sector is centred on north, so both bearings are counted together. The winds are simulated and come mostly from the north.
 @wind
 fig <- zrose(speed,bearing,breaks=c(0,2,4,8,Inf),sectors=12)
-## e052 | Directions | Changing the denominator | Classify speeds below two as calm. Compare frequencies among all observations and among moving observations alone.
+## e052 | Directions | Changing the denominator | What percentage of the winds is in each sector? The answer depends on whether we include the calm observations in the total. Here we define speeds below two as calm and compare both versions. Always tell people which one you used.
 @wind
 f <- function(k) zrose(speed,bearing,calm=2,denominator=k,title=k)
 fig <- zfigure(f("all"),f("moving"),ncol=2,font=8)
-## e053 | Directions | Time-weighted directions | Give alternate simulated observations three times the duration. Compare sector totals with the sum of observation durations.
+## e053 | Directions | Time-weighted directions | Observations do not always represent the same length of time. We give every second observation three times the duration of the others and add the durations in each direction. The total of all the sectors must equal the sum of the durations that the code prints.
 @wind
 w <- rep(c(1,3),200)
 fig <- zrose(speed,bearing,weights=w,denominator="count",title="Exposure by direction")
 print(sum(w))
-## e054 | Directions | A daily activity cycle | Close a cyclic line at midnight using a repeated endpoint. The radius represents simulated activity.
+## e054 | Directions | A daily activity cycle | An activity cycle has no beginning or end, because midnight is both hour 0 and hour 24. By plotting the simulated activity around a circle, we show 23:00 next to 01:00. The distance from the centre represents the level of activity.
 hour <- 0:24
 activity <- 5+3*cos((hour-6)*pi/12)
 fig <- zpolar(hour,activity,period=24,type="line",title="Activity by hour")
-## e055 | Directions | A circular interval | Represent the seasonal range of simulated abundance with radial intervals. Specify the period explicitly in months.
+## e055 | Directions | A circular interval | The same circular axis works for the months of a year. Each bar shows the range of simulated abundance in one month. We set period = 12, since zplot would otherwise assume that a full circle is 360 units.
 month <- 0:11
 a <- 5+2*cos(month*pi/6)
 fig <- zpolar(month,a+1,lower=a-1,type="interval",period=12,title="Monthly abundance ranges")
-## e056 | Directions | East and north components | Keep equal units along the two axes of a tidal ellipse. One cycle uses a phase lag between the two current components.
+## e056 | Directions | East and north components | Tidal currents change their direction and speed during each cycle. If we plot the northward against the eastward component, the simulated cycle forms an ellipse. Both axes must have the same scale, or the shape of the ellipse will be wrong.
 t <- seq(0,2*pi,length.out=90)
 fig <- zphase(cos(t),.45*sin(t+pi/6),title="Simulated tidal ellipse")
-## e057 | Directions | Rotating currents | Plot eastward and northward components over their combined speed. Arrows indicate the direction of flow.
+## e057 | Directions | Rotating currents | We begin with a simple flow that rotates around a centre. The arrows show the direction in which the water moves, and the colours show its speed. Where is the flow fastest, and where does it stop?
 @flow
 fig <- zvectors(p,u,v,spacing_mm=9,colour="white")
-## e058 | Directions | Trajectories in steady flow | Seed streamlines along the positive horizontal axis. In rigid rotation every path should retain its initial radius.
+## e058 | Directions | Trajectories in steady flow | A streamline shows the path of a particle if the flow does not change through time. We start seven streamlines at increasing distances from the centre. In this rotating flow each one should form a circle, which is a useful test of the calculation.
 @flow
 seed <- cbind(seq(.4,2.8,.4),0)
 fig <- zstream(p,u,v,seeds=seed,steps=160,colour="white")
-## e059 | Directions | A gap in the velocity field | Remove both components along a vertical strip. Streamlines should stop at the missing cells.
+## e059 | Directions | A gap in the velocity field | What should a streamline do when it reaches an area without data? We remove both velocity components from a vertical strip. The streamlines stop at the gap, because we cannot know the direction of the flow inside it without measurements there.
 @flow
 u[,18:19] <- v[,18:19] <- NA
 p$z[,18:19] <- NA
 fig <- zstream(p,u,v,seeds=cbind(1:2,0),colour="white") |> zmissing()
-## e060 | Directions | Reporting gusts and calm winds | Encode speed in knots. Compare the calm symbol with a station reporting a gust and the flags for high winds.
+## e060 | Directions | Reporting gusts and calm winds | This figure is a guide to wind barbs. A short feather is 5 knots, a long feather is 10 knots, and a flag is 50 knots. A circle represents calm conditions, and one of the six stations also reports a gust of 25 knots.
 @flow
 fig <- zbarbs(p,x=c(-2,0,2,-2,0,2),y=rep(c(-1,1),each=3),speed=c(0,5,15,25,50,65),bearing=c(NA,45,90,135,180,240),gust=c(NA,NA,25,NA,NA,NA),length_mm=9,colour="white")

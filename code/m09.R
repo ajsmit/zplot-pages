@@ -1,5 +1,7 @@
 # The submarine relief of Japan
-# Follow the 7,000 m and 8,000 m boundaries east of the islands. Generalised depth polygons resolve the trench system at regional scale. The contours omit small seabed features.
+# Follow the 7,000 m and 8,000 m contours east of Japan. They show the deep
+# trenches of the western Pacific. The depths have been simplified, which is
+# suitable for a regional map, but small features on the seabed are not shown.
 library(zplot)
 cache <- Sys.getenv("ZPLOT_CACHE", tools::R_user_dir("zplot", "cache"))
 dir.create(cache, recursive = TRUE, showWarnings = FALSE)

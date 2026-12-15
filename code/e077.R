@@ -1,5 +1,8 @@
 # Survey effort and non-detection
-# Distinguish zero counts from unsurveyed stations. Mark low positive counts separately from absences.
+# Did we find no animals, or did we not look? This figure separates the two. A
+# zero at a surveyed station is an observation, whereas a station with zero
+# effort has no information at all. Dots mark counts of one, which we treat here
+# as being below the limit of detection.
 library(zplot)
 set.seed(3)
 a <- matrix(rpois(48, 2), 4, dimnames = list(LETTERS[1:4], NULL))

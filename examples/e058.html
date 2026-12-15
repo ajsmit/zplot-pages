@@ -4,9 +4,12 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="paper wide"><span class="tag">058   /   Directions</span><h1>Trajectories in steady flow</h1><p class="lead">Seed streamlines along the positive horizontal axis. In rigid rotation every path should retain its initial radius.</p><figure><a href="../img/e058.png"><img src="../img/e058.png" alt="Trajectories in steady flow. Seed streamlines along the positive horizontal axis. In rigid rotation every path should retain its initial radius."></a></figure><div class="tools"><a class="button" href="../code/e058.R" download>Download R script ↓</a><a class="button" href="../img/e058.png" download>PNG ↓</a></div>
+<main><div class="paper wide"><span class="tag">058   /   Directions</span><h1>Trajectories in steady flow</h1><p class="lead">A streamline shows the path of a particle if the flow does not change through time. We start seven streamlines at increasing distances from the centre. In this rotating flow each one should form a circle, which is a useful test of the calculation.</p><figure><a href="../img/e058.png"><img src="../img/e058.png" alt="Trajectories in steady flow. A streamline shows the path of a particle if the flow does not change through time. We start seven streamlines at increasing distances from the centre. In this rotating flow each one should form a circle, which is a useful test of the calculation."></a></figure><div class="tools"><a class="button" href="../code/e058.R" download>Download R script ↓</a><a class="button" href="../img/e058.png" download>PNG ↓</a></div>
 <details id="code"><summary>Show R code</summary><pre><code># Trajectories in steady flow
-# Seed streamlines along the positive horizontal axis. In rigid rotation every path should retain its initial radius.
+# A streamline shows the path of a particle if the flow does not change through
+# time. We start seven streamlines at increasing distances from the centre. In
+# this rotating flow each one should form a circle, which is a useful test of
+# the calculation.
 library(zplot)
 x &lt;- seq(-3, 3, length.out = 35)
 u &lt;- -outer(x, rep(1, length(x)))
@@ -16,7 +19,7 @@ seed &lt;- cbind(seq(.4, 2.8, .4), 0)
 fig &lt;- zstream(p, u, v, seeds = seed, steps = 160, colour = &quot;white&quot;)
 
 zsave(fig, &quot;e058.png&quot;, 168, 121, dpi = 165)</code></pre></details>
-<p class="fine">Run the script in a writable directory. It exports the figure there. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zstream.html"><code>zstream()</code></a></div><div class="pager"><a href="e057.html">← Rotating currents</a><a href="e059.html">A gap in the velocity field →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>

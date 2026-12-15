@@ -1,5 +1,7 @@
 # Rotating currents
-# Plot eastward and northward components over their combined speed. Arrows indicate the direction of flow.
+# We begin with a simple flow that rotates around a centre. The arrows show the
+# direction in which the water moves, and the colours show its speed. Where is
+# the flow fastest, and where does it stop?
 library(zplot)
 x <- seq(-3, 3, length.out = 35)
 u <- -outer(x, rep(1, length(x)))

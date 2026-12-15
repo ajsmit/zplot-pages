@@ -1,5 +1,8 @@
 # Regrid to unequal spacing
-# Sample a regular surface more densely in the middle of the study area. The original survey still determines spatial resolution.
+# Sometimes we need a finer grid in only one part of the study area. Here we
+# interpolate to closely spaced columns in the middle of the hill. Remember that
+# the new values are estimates, and that the original 10 m survey still
+# determines how much detail we can resolve.
 library(zplot)
 x <- 10 * seq_len(ncol(volcano))
 y <- 10 * seq_len(nrow(volcano))

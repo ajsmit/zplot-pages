@@ -1,5 +1,8 @@
 # Regions separated by a barrier
-# Compare smoothing across a simulated step with smoothing restricted to either side of a boundary.
+# A fault or a narrow peninsula can separate two places that are close together.
+# We simulate a step in elevation and smooth the surface twice. In the second
+# panel each side is smoothed separately, so values from one side do not affect
+# the other.
 library(zplot)
 x <- 10 * seq_len(ncol(volcano))
 y <- 10 * seq_len(nrow(volcano))

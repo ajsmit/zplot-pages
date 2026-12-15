@@ -1,5 +1,7 @@
 # A section with a coverage gap
-# Select one longitude, remove five dates and mark the gap. Hatching distinguishes unavailable observations from cold water.
+# We remove five days from an OSTIA time section to see how a gap should look.
+# The hatching marks the missing days, so they cannot be confused with cold
+# water. The original data are complete.
 library(zplot)
 store <- rzarr::zarr_example(example = "ostia")
 sst <- rzarr::zarr_lazy(store, "sea_surface_temperature")

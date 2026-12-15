@@ -1,5 +1,7 @@
 # Intervals after transformation
-# Compare central intervals for petal length and its natural logarithm. The relative width of a group changes with the scale.
+# Here we show the petal lengths on their original scale and again after taking
+# natural logarithms. The order of the flowers is unchanged, but the spacing
+# between them is different, and so is the width of the central intervals.
 library(zplot)
 x <- iris$Petal.Length
 y <- iris$Petal.Width

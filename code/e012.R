@@ -1,5 +1,8 @@
 # Distance weighting
-# Change the exponent from one to four. The higher power gives the nearest stations more influence.
+# Inverse distance weighting gives nearby stations more influence than distant
+# ones, and the power controls how quickly the influence decreases. Compare a
+# power of one with a power of four. Which map shows the individual stations
+# more clearly?
 library(zplot)
 set.seed(207)
 x <- runif(85)

@@ -1,5 +1,8 @@
 # Paired differences
-# Plot differences against pair means for simulated replicate measurements. The dashed limits use the sample standard deviation of differences.
+# Do two methods of measurement agree? We plot the difference between each pair
+# against the mean of the pair. The central line is the mean difference, and the
+# outer lines are 1.96 standard deviations on either side. The second set of
+# measurements is simulated.
 library(zplot)
 x <- iris$Petal.Length
 y <- iris$Petal.Width

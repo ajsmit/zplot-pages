@@ -1,5 +1,8 @@
 # A curved temperature response
-# Fit a quadratic mean and plot the confidence bounds at ordered temperatures. Restrict prediction to the observed range.
+# A straight line does not always describe a response well. Here we fit a
+# quadratic relationship between ozone and temperature, with its confidence
+# interval. We draw the curve only over the observed temperatures, because the
+# data cannot support a prediction outside this range.
 library(zplot)
 d <- subset(airquality, complete.cases(Ozone, Temp, Wind))
 x <- (d$Temp - 32) * 5 / 9

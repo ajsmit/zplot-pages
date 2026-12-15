@@ -1,22 +1,32 @@
-# What does grey mean?
+# Missing values, zeroes and the edge of a survey
 library(zplot)
 
-# Separate the domain from the measurements
+# Separate the survey area from the measurements
 x <- 1:50
 y <- 1:36
+# TRUE within the survey area
 inside <- outer(y, x, function(y, x) x < 39 + 5 * sin(y / 6))
+# Simulated counts
 a <- outer(y, x, function(y, x) round(10 + 8 * cos((x + y) / 6)))
+# Outside the survey
 a[!inside] <- NA
+# The instrument failed here
 a[12:22, 14:18] <- NA
+# Counts of zero
 a[5:10, 7:13] <- 0
 
-# Mark the failed strip
+# Mark the instrument failure
+# Draw all missing values in pale grey
 p <- zplot(a, coords = list(y = y, x = x), limits = c(0, 18), label = "Count", missing = "#E2EAED")
+# Hatch only the missing values inside the survey
 fig <- zmissing(p, domain = inside, by_position = TRUE, cross = TRUE, label = "Instrument gap")
 
 zsave(fig, "t04.png", 176, 115, dpi = 180)
 
-# Calculate the fraction of the survey with valid counts. How would including the area outside the survey affect the denominator?
+# Calculate the fraction of the survey area with valid counts. What would happen
+# to this fraction if you divided by all the cells in the matrix instead?
+# Divide the valid cells by the cells in the survey area
 coverage <- sum(is.finite(a) & inside) / sum(inside)
 print(c(coverage = coverage, zeroes = sum(a == 0, na.rm = TRUE)))
+# The failed block has 11 rows and 5 columns
 stopifnot(sum(is.na(a) & inside) == 11 * 5)

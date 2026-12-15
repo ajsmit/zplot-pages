@@ -1,5 +1,8 @@
 # Weighted samples by species
-# Give each plant a weight proportional to sepal width. Compare the weighted petal length distributions within species.
+# An empirical cumulative curve shows the fraction of observations at or below
+# each value. We weight each iris flower by its sepal width and draw one curve
+# per species. Every curve ends at one, so we compare the shapes of the
+# distributions and not the number of flowers.
 library(zplot)
 x <- iris$Petal.Length
 y <- iris$Petal.Width

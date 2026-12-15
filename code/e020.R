@@ -1,5 +1,7 @@
 # Survey tracks with gaps
-# An explicit missing position breaks the survey path. Points preserve the sampling stations on either side of the gap.
+# If a station has no measurement, the line should stop there. We set eight
+# consecutive responses to missing, and zplot breaks the line at the gap. The
+# points show you which stations were observed on either side.
 library(zplot)
 set.seed(207)
 x <- runif(85)
