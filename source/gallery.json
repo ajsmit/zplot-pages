@@ -293,5 +293,15 @@
     "label-placement",
     "A low south-west of Iceland",
     "Simulated sea level pressure and wind barbs with curved isobars, town names and a report on label placement"
+  ],
+  [
+    "arrow-shapes",
+    "Arrowheads on straight lines and curves",
+    "Four arrowhead shapes at light, standard and heavy stroke weights"
+  ],
+  [
+    "connections",
+    "Acoustic telemetry",
+    "A schematic fish track, a signal from a tag to a hydrophone and a radio link between a buoy and a shore station"
   ]
 ]

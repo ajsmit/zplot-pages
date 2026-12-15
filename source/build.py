@@ -177,8 +177,10 @@ for section,(title,note) in meta.items():
             extra='<div class="tools">'+download('print/'+k+'.pdf','Publication PDF')+download('print/'+k+'-A2.pdf','A2 poster PDF')+'</div><p class="fine">The first time that you run the script, it may download public data files. <a href="../design.html#sources">Data and projection notes</a></p>'
         if k == 'projections':
             extra += markdown(Path('source/projections.md').read_text())
-        if k in ('type-ticks','cape-relief','boundaries'):
+        if k in ('type-ticks','cape-relief','boundaries','arrow-shapes','connections'):
             extra += '<div class="tools">'+download('print/'+k+'.pdf','Publication PDF')+'</div>'
+        if k in ('arrow-shapes','connections'):
+            extra += '<p><a href="../guide.html#direction-along-a-path">Place direction marks along paths</a> or choose a default arrowhead with <a href="../reference/zstrokes.html">zstrokes()</a>.</p>'
         if k == 'type-ticks':
             extra += '<p><a href="../guide.html#fonts-and-tick-marks">Set the font and tick direction in your R profile</a> or use <a href="../reference/zstrokes.html">zstrokes()</a> for one figure.</p>'
         if k == 'label-placement':
@@ -220,6 +222,10 @@ for name in exports:
         if name in functions(Path(f'code/{key}.R').read_text()):
             sub='atlas' if key.startswith('m') else 'examples'
             related+=f'<li><a href="../{sub}/{key}.html">{esc(e["title"])}</a></li>'
+    if name in ('zmark', 'zstrokes', 'zroute', 'zstream', 'zvectors'):
+        related += '<li><a href="../gallery/arrow-shapes.html">Compare four arrowhead shapes</a></li>'
+    if name in ('zmark', 'zstrokes', 'zdraw', 'zcompose'):
+        related += '<li><a href="../gallery/connections.html">Draw a fish track, an acoustic signal and a coiled lead</a></li>'
     if name in ('zsave', 'znames', 'zbarbs', 'zrelief', 'zlayer'):
         related += '<li><a href="../gallery/label-placement.html">Inspect label placement on a weather map of Iceland</a></li>'
     if name in ('zcartography', 'zmap', 'zrotate', 'zframe'):

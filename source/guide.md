@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "28871baf27be39754a5a631a936b9393258bb877", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "fb5dcaacf9b7f40c7c2ed2e6d85ce3acb7044ac0", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
@@ -81,6 +81,26 @@ zfigure(p, family = "sans",
 ```
 
 Choose `"light"`, `"standard"` or `"heavy"` for a whole figure or for a particular role. You can also set an exact width in millimetres. For an individual arrow, `zmark(..., width_mm = 0.4, size_mm = 3)` sets the shaft width and head length. The [gallery script](gallery/stroke-profiles.html) reproduces the profile comparison.
+
+### Direction along a path
+
+Use `arrow_at` when both endpoints have a meaning, such as the first and last positions of a tagged fish. The arrowheads follow the line at fractions of its length on the page. Uneven sampling does not change the spacing along a given path. If a gap divides the line, zplot uses the longest connected section.
+
+```r
+p <- zplot(volcano, strokes = zstrokes(head = "curved"))
+zmark(p, c(8, 16, 22, 48), c(12, 42, 56, 69), "line",
+      arrow_at = c(.25, .75), colour = "white")
+```
+
+![Four arrowhead shapes at the ends of straight lines and along curves, with light, standard and heavy strokes](img/arrow-shapes.png)
+
+Choose `"open"` for straight wings or `"curved"` for flared wings. The filled shapes are `"stealth"` and `"triangle"`. Set `head` in `zstrokes()` for the whole panel or in `zmark()` for one path. The [arrowhead comparison](gallery/arrow-shapes.html) uses the same paths at each weight.
+
+To leave room for symbols, use `shorten_mm = c(2, 3)` on a planar segment or arrow. The line starts 2 mm from the first position and stops 3 mm before the second.
+
+![Acoustic telemetry schematic with a wave between the fish tag and hydrophone, a coiled lead and direction marks along the radio link and fish track](img/connections.png)
+
+The [acoustic telemetry script](gallery/connections.html) uses `decoration = "wave"` for the acoustic signal and `decoration = "coil"` for the cable. Both are schematic symbols. Use plain lines for measured values. The options `amplitude_mm` and `pitch_mm` control the height of each oscillation above the centreline and the distance between successive peaks.
 
 ## What changed in 1.0.0
 
