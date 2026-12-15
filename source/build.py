@@ -174,6 +174,8 @@ for section,(title,note) in meta.items():
         extra=''
         if section=='atlas':
             extra='<div class="tools">'+download('print/'+k+'.pdf','Publication PDF')+download('print/'+k+'-A2.pdf','A2 poster PDF')+'</div><p class="fine">The first time that you run the script, it may download public data files. <a href="../design.html#sources">Data and projection notes</a></p>'
+        if k == 'projections':
+            extra += markdown(Path('source/projections.md').read_text())
         if k == 'stroke-profiles':
             extra += '<p>The arrows in this <a href="../print/arrow-comparison.pdf">comparison with PGF/TikZ</a> have shaft widths of 0.15, 0.32 and 0.60 mm from top to bottom. A second <a href="../print/stroke-details.pdf">vector comparison of line caps and joins</a> shows both packages drawing the same corners and arrow tails with a 1 mm stroke.</p>'
         if k=='eddies':

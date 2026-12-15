@@ -475,6 +475,19 @@ Give the `extent` in the order west, east, south, north. A window in the Pacific
 
 A global grid must have only one column for each longitude. Some files repeat the first column at the end, and `zcyclic()` removes the duplicate. On a complete 360° grid, contours and interpolated colours continue across the line where the two ends join. `zinterrupt()` divides a global map into several projected panels, and `zmesh()` draws cells from the positions of their corners.
 
+### Coordinate labels on projected maps
+
+For automatic labels, set the longitude and latitude intervals in degrees and choose the labelled edges. On the Lambert map, try moving the labels from the bottom and left to the top and right. Use `labels = "dms"` for degrees, minutes and seconds.
+
+```r
+zcartography(regional, labels = "degrees", interval = c(20, 10),
+             sides = c("top", "right"))
+```
+
+On a full polar map, `zcartography()` places longitude labels around the rim. To turn the text along the rim or place latitude labels on a particular meridian, use `labels = "none"` and draw the labels with `zmark()`. Supply positions in longitude and latitude, offsets in millimetres and angles in degrees anticlockwise from horizontal.
+
+In the [worked example](gallery/projections.html), set `signed_example <- TRUE` and rerun the script. Compare 30°S with −30°, then look at the tilted longitudes on the Lambert map and the horizontal labels inside the polar circle. To try one change at a time, leave `signed_example` set to `FALSE` and edit the settings at the top of the script.
+
 | Operation | Packages |
 | --- | --- |
 | Draw panels, contour lines and PDF figures | R, grid and Rcpp |

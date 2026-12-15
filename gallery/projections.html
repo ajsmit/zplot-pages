@@ -4,13 +4,107 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="paper wide"><span class="tag">Gallery   /   27</span><h1>Projections</h1><p class="lead">Southern Africa and the Southern Ocean on Lambert conformal conic and south polar stereographic maps.</p><figure><a href="../img/projections.png"><img src="../img/projections.png" alt="Projections. Southern Africa and the Southern Ocean on Lambert conformal conic and south polar stereographic maps"></a></figure><div class="tools"><a class="button" href="../code/projections.R" download>Download R script ↓</a><a class="button" href="../img/projections.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Two projections of the same data</span></span>
-<span><span class="co"># A projection that suits southern Africa does not suit the Southern Ocean. We</span></span>
-<span><span class="co"># draw January temperatures once, and then project the result in two ways.</span></span>
-<span></span>
-<span><span class="co"># Load the package</span></span>
+<main><div class="paper wide"><span class="tag">Gallery   /   27</span><h1>Projections</h1><p class="lead">Southern Africa and the Southern Ocean on Lambert conformal conic and south polar stereographic maps.</p><figure><a href="../img/projections.png"><img src="../img/projections.png" alt="Projections. Southern Africa and the Southern Ocean on Lambert conformal conic and south polar stereographic maps"></a></figure><h2 id="choose-where-to-label-the-map">Choose where to label the map</h2>
+<p>On the Lambert map, the longitudes follow the southern arc and the latitudes appear along the western edge. On the polar map, the longitudes follow the rim. The latitude labels run from 80°S to 40°S along 160°W.</p>
+<p>Run the <a href="../code/projections.R">R script</a> once. To try automatic labels on the same January field, run the following lines in the same R session.</p>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">zmap</span>(january, <span class="at">projection =</span> <span class="st">&quot;lambert&quot;</span>, <span class="at">extent =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">6</span>, <span class="dv">54</span>, <span class="sc">-</span><span class="dv">57</span>, <span class="sc">-</span><span class="dv">15</span>)) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zcartography</span>(<span class="at">labels =</span> <span class="st">&quot;degrees&quot;</span>, <span class="at">interval =</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">10</span>), <span class="at">sides =</span> <span class="fu">c</span>(<span class="st">&quot;top&quot;</span>, <span class="st">&quot;right&quot;</span>))</span></code></pre></div>
+<p>Change <code>"degrees"</code> to <code>"dms"</code> for degrees, minutes and seconds. The first interval sets the spacing of the meridians and the second sets the spacing of the parallels. On a full polar map, longitude labels follow the rim regardless of the choice of sides.</p>
+<h2 id="turn-the-labels-or-change-the-notation">Turn the labels or change the notation</h2>
+<p>Set <code>signed_example &lt;- TRUE</code> near the top of the script and run the script again. Open <code>projections-signed.png</code> alongside the original. The latitude 30°S now appears as −30°. The regional longitude labels tilt by 25° and the polar longitude labels sit horizontally inside the circle.</p>
+<p>To try a single change, set <code>signed_example &lt;- FALSE</code> and edit one of the settings below. These variables belong to the example. The script draws the grid with <code>zcartography(labels = "none")</code> and uses <code>zmark()</code> for the ticks and text.</p>
+<table>
+<thead>
+<tr>
+<th>What you want to change</th>
+<th>What to edit in the script</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Notation and size</td>
+<td>Choose <code>"compass"</code> or <code>"signed"</code> for <code>label_format</code>. Set <code>label_size</code> in points.</td>
+</tr>
+<tr>
+<td>Grid and tick spacing</td>
+<td>Set <code>region_step</code> or <code>polar_step</code> to a pair of intervals in degrees, longitude first.</td>
+</tr>
+<tr>
+<td>Tick marks</td>
+<td>Set <code>tick_length</code> in degrees along the grid line and <code>tick_width</code> in mm. A width of zero hides the marks.</td>
+</tr>
+<tr>
+<td>Regional label positions</td>
+<td>Set <code>lon_y</code> to a latitude. The pairs <code>lon_offset</code> and <code>lat_offset</code> shift the text in mm, first horizontally and then vertically. Positive values move the text right and up.</td>
+</tr>
+<tr>
+<td>Regional label angles</td>
+<td>Set <code>lon_angle</code> and <code>lat_angle</code> in degrees anticlockwise from horizontal.</td>
+</tr>
+<tr>
+<td>Polar longitudes</td>
+<td>Choose <code>"tangent"</code>, <code>"radial"</code> or <code>"horizontal"</code> for <code>rim_style</code>. Adjust <code>rim_gap</code> in mm.</td>
+</tr>
+<tr>
+<td>Polar latitudes</td>
+<td>Set <code>ring_lon</code> to the meridian for the labels. Negative longitudes are west of Greenwich.</td>
+</tr>
+</tbody>
+</table>
+<p>Check the labels at the final page size. A larger font or a closer grid may require more space between labels, and moving the text across a temperature contour can reduce contrast.</p>
+<div class="tools"><a class="button" href="../code/projections.R" download>Download R script ↓</a><a class="button" href="../img/projections.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Coordinate labels on a Lambert conformal conic and a south polar map</span></span>
 <span><span class="fu">library</span>(zplot)</span>
+<span></span>
+<span><span class="co"># Change these settings and rerun the script. Angles are in degrees, text size</span></span>
+<span><span class="co"># in points and offsets in mm (positive to the right and upwards).</span></span>
+<span>label_format <span class="ot">&lt;-</span> <span class="st">&quot;compass&quot;</span>    <span class="co"># &quot;compass&quot; for 30°S or &quot;signed&quot; for -30°</span></span>
+<span>label_size <span class="ot">&lt;-</span> <span class="fl">7.5</span></span>
+<span>tick_length <span class="ot">&lt;-</span> <span class="fl">0.8</span>           <span class="co"># degrees along the meridian or parallel</span></span>
+<span>tick_width <span class="ot">&lt;-</span> <span class="fl">0.16</span>           <span class="co"># mm, or 0 to omit the short marks</span></span>
+<span></span>
+<span><span class="co"># Southern Africa</span></span>
+<span>region_step <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">10</span>)     <span class="co"># longitude and latitude intervals in degrees</span></span>
+<span>lon_y <span class="ot">&lt;-</span> <span class="sc">-</span><span class="dv">55</span>                 <span class="co"># latitude of the longitude labels</span></span>
+<span>lon_angle <span class="ot">&lt;-</span> <span class="dv">0</span>               <span class="co"># counterclockwise from horizontal</span></span>
+<span>lat_angle <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span>lon_offset <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>)</span>
+<span>lat_offset <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">1.6</span>, <span class="sc">-</span><span class="fl">1.6</span>)</span>
+<span></span>
+<span><span class="co"># Southern Ocean</span></span>
+<span>polar_step <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">45</span>, <span class="dv">10</span>)</span>
+<span>rim_style <span class="ot">&lt;-</span> <span class="st">&quot;tangent&quot;</span>       <span class="co"># &quot;tangent&quot;, &quot;horizontal&quot; or &quot;radial&quot;</span></span>
+<span>rim_gap <span class="ot">&lt;-</span> <span class="fl">1.6</span>               <span class="co"># mm outside the rim for tangent labels</span></span>
+<span>ring_lon <span class="ot">&lt;-</span> <span class="sc">-</span><span class="dv">160</span>             <span class="co"># longitude of the latitude labels</span></span>
+<span></span>
+<span><span class="co"># Set signed_example to TRUE to try all five changes together.</span></span>
+<span>signed_example <span class="ot">&lt;-</span> <span class="cn">FALSE</span></span>
+<span><span class="cf">if</span> (signed_example) {</span>
+<span>  label_format <span class="ot">&lt;-</span> <span class="st">&quot;signed&quot;</span></span>
+<span>  region_step <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">10</span>)</span>
+<span>  lon_y <span class="ot">&lt;-</span> <span class="sc">-</span><span class="dv">54</span></span>
+<span>  lon_angle <span class="ot">&lt;-</span> <span class="dv">25</span></span>
+<span>  rim_style <span class="ot">&lt;-</span> <span class="st">&quot;horizontal&quot;</span></span>
+<span>}</span>
+<span></span>
+<span>label_format <span class="ot">&lt;-</span> <span class="fu">match.arg</span>(label_format, <span class="fu">c</span>(<span class="st">&quot;compass&quot;</span>, <span class="st">&quot;signed&quot;</span>))</span>
+<span>rim_style <span class="ot">&lt;-</span> <span class="fu">match.arg</span>(rim_style, <span class="fu">c</span>(<span class="st">&quot;tangent&quot;</span>, <span class="st">&quot;horizontal&quot;</span>, <span class="st">&quot;radial&quot;</span>))</span>
+<span></span>
+<span><span class="co"># Use the same notation on both maps. Omit the suffix at 0° and 180°.</span></span>
+<span>degree_label <span class="ot">&lt;-</span> <span class="cf">function</span>(x, axis) {</span>
+<span>  <span class="cf">if</span> (label_format <span class="sc">==</span> <span class="st">&quot;signed&quot;</span>) <span class="fu">return</span>(<span class="fu">paste0</span>(x, <span class="st">&quot;°&quot;</span>))</span>
+<span>  suffix <span class="ot">&lt;-</span> <span class="cf">if</span> (axis <span class="sc">==</span> <span class="st">&quot;lon&quot;</span>) <span class="fu">c</span>(<span class="st">&quot;W&quot;</span>, <span class="st">&quot;E&quot;</span>) <span class="cf">else</span> <span class="fu">c</span>(<span class="st">&quot;S&quot;</span>, <span class="st">&quot;N&quot;</span>)</span>
+<span>  direction <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(<span class="fu">abs</span>(x) <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">180</span>), <span class="st">&quot;&quot;</span>, suffix[<span class="dv">1</span> <span class="sc">+</span> (x <span class="sc">&gt;</span> <span class="dv">0</span>)])</span>
+<span>  <span class="fu">paste0</span>(<span class="fu">abs</span>(x), <span class="st">&quot;°&quot;</span>, direction)</span>
+<span>}</span>
+<span></span>
+<span><span class="co"># Select multiples of the interval inside each map.</span></span>
+<span>ticks <span class="ot">&lt;-</span> <span class="cf">function</span>(limits, step) {</span>
+<span>  first <span class="ot">&lt;-</span> <span class="fu">floor</span>(limits[<span class="dv">1</span>] <span class="sc">/</span> step) <span class="sc">+</span> <span class="dv">1</span></span>
+<span>  last <span class="ot">&lt;-</span> <span class="fu">ceiling</span>(limits[<span class="dv">2</span>] <span class="sc">/</span> step) <span class="sc">-</span> <span class="dv">1</span></span>
+<span>  <span class="cf">if</span> (first <span class="sc">&gt;</span> last) <span class="fu">return</span>(<span class="fu">numeric</span>())</span>
+<span>  <span class="fu">seq</span>(first, last) <span class="sc">*</span> step</span>
+<span>}</span>
 <span></span>
 <span><span class="co"># Download the monthly means for 1991–2020 (only the first time)</span></span>
 <span><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(<span class="st">&quot;ersst.nc&quot;</span>)) {</span>
@@ -19,6 +113,7 @@
 <span>    <span class="at">destfile =</span> <span class="st">&quot;ersst.nc&quot;</span>, <span class="at">mode =</span> <span class="st">&quot;wb&quot;</span></span>
 <span>  )</span>
 <span>}</span>
+<span><span class="fu">stopifnot</span>(<span class="fu">identical</span>(<span class="fu">rawToChar</span>(<span class="fu">readBin</span>(<span class="st">&quot;ersst.nc&quot;</span>, <span class="st">&quot;raw&quot;</span>, <span class="dv">3</span><span class="dt">L</span>)), <span class="st">&quot;CDF&quot;</span>))</span>
 <span></span>
 <span><span class="co"># Select January and choose the colours and contours</span></span>
 <span>january <span class="ot">&lt;-</span> <span class="fu">zplot</span>(</span>
@@ -35,18 +130,80 @@
 <span>  <span class="at">label =</span> <span class="st">&quot;Sea surface temperature (°C)&quot;</span></span>
 <span>)</span>
 <span></span>
-<span><span class="co"># Southern Africa (the extent gives west, east, south and north)</span></span>
-<span>region <span class="ot">&lt;-</span> <span class="fu">zmap</span>(january, <span class="at">projection =</span> <span class="st">&quot;lambert&quot;</span>, <span class="at">extent =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">6</span>, <span class="dv">54</span>, <span class="sc">-</span><span class="dv">57</span>, <span class="sc">-</span><span class="dv">15</span>))</span>
+<span><span class="co"># Southern Africa. Draw the grid without automatic labels so we can choose</span></span>
+<span><span class="co"># the position, colour and angle of the text beside each tick.</span></span>
+<span>region <span class="ot">&lt;-</span> <span class="fu">zmap</span>(january, <span class="at">projection =</span> <span class="st">&quot;lambert&quot;</span>, <span class="at">extent =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">6</span>, <span class="dv">54</span>, <span class="sc">-</span><span class="dv">57</span>, <span class="sc">-</span><span class="dv">15</span>)) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zcartography</span>(<span class="at">interval =</span> region_step, <span class="at">labels =</span> <span class="st">&quot;none&quot;</span>)</span>
 <span>region<span class="sc">$</span>title <span class="ot">&lt;-</span> <span class="st">&quot;a    Southern Africa&quot;</span></span>
+<span>lon <span class="ot">&lt;-</span> <span class="fu">ticks</span>(region<span class="sc">$</span>lon, region_step[<span class="dv">1</span>])</span>
+<span>lat <span class="ot">&lt;-</span> <span class="fu">ticks</span>(region<span class="sc">$</span>lat, region_step[<span class="dv">2</span>])</span>
+<span>south <span class="ot">&lt;-</span> region<span class="sc">$</span>lat[<span class="dv">1</span>]</span>
+<span>west <span class="ot">&lt;-</span> region<span class="sc">$</span>lon[<span class="dv">1</span>]</span>
+<span><span class="cf">if</span> (<span class="fu">length</span>(lon)) {</span>
+<span>  <span class="cf">if</span> (tick_width <span class="sc">&gt;</span> <span class="dv">0</span>) {</span>
+<span>    region <span class="ot">&lt;-</span> <span class="fu">zmark</span>(region, lon, south, <span class="st">&quot;segments&quot;</span>, <span class="at">yend =</span> south <span class="sc">+</span> tick_length,</span>
+<span>                    <span class="at">colour =</span> <span class="st">&quot;white&quot;</span>, <span class="at">width_mm =</span> tick_width)</span>
+<span>  }</span>
+<span>  region <span class="ot">&lt;-</span> <span class="fu">zmark</span>(region, lon, lon_y, <span class="st">&quot;text&quot;</span>, <span class="at">text =</span> <span class="fu">degree_label</span>(lon, <span class="st">&quot;lon&quot;</span>),</span>
+<span>                  <span class="at">size =</span> label_size, <span class="at">colour =</span> <span class="st">&quot;white&quot;</span>, <span class="at">just =</span> <span class="st">&quot;left&quot;</span>,</span>
+<span>                  <span class="at">angle =</span> lon_angle, <span class="at">offset =</span> lon_offset)</span>
+<span>}</span>
+<span><span class="cf">if</span> (<span class="fu">length</span>(lat)) {</span>
+<span>  <span class="cf">if</span> (tick_width <span class="sc">&gt;</span> <span class="dv">0</span>) {</span>
+<span>    region <span class="ot">&lt;-</span> <span class="fu">zmark</span>(region, west, lat, <span class="st">&quot;segments&quot;</span>, <span class="at">xend =</span> west <span class="sc">+</span> tick_length,</span>
+<span>                    <span class="at">width_mm =</span> tick_width)</span>
+<span>  }</span>
+<span>  region <span class="ot">&lt;-</span> <span class="fu">zmark</span>(region, west, lat, <span class="st">&quot;text&quot;</span>, <span class="at">text =</span> <span class="fu">degree_label</span>(lat, <span class="st">&quot;lat&quot;</span>),</span>
+<span>                  <span class="at">size =</span> label_size, <span class="at">just =</span> <span class="st">&quot;left&quot;</span>, <span class="at">angle =</span> lat_angle,</span>
+<span>                  <span class="at">offset =</span> lat_offset, <span class="at">colour =</span> <span class="fu">ifelse</span>(lat <span class="sc">&lt;=</span> <span class="sc">-</span><span class="dv">50</span>, <span class="st">&quot;white&quot;</span>, <span class="st">&quot;#153448&quot;</span>))</span>
+<span>}</span>
 <span></span>
-<span><span class="co"># The Southern Ocean, seen from above the South Pole</span></span>
-<span>polar <span class="ot">&lt;-</span> <span class="fu">zmap</span>(</span>
-<span>  january,</span>
-<span>  <span class="at">projection =</span> <span class="st">&quot;south_polar&quot;</span>,</span>
-<span>  <span class="at">extent =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">180</span>, <span class="dv">180</span>, <span class="sc">-</span><span class="dv">89</span>, <span class="sc">-</span><span class="dv">39</span>),</span>
-<span>  <span class="at">central_longitude =</span> <span class="dv">20</span></span>
-<span>)</span>
+<span><span class="co"># Southern Ocean. The outer circle is at 39°S. Label the 180° meridian once.</span></span>
+<span>polar <span class="ot">&lt;-</span> <span class="fu">zmap</span>(january, <span class="at">projection =</span> <span class="st">&quot;south_polar&quot;</span>, <span class="at">extent =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">180</span>, <span class="dv">180</span>, <span class="sc">-</span><span class="dv">89</span>, <span class="sc">-</span><span class="dv">39</span>),</span>
+<span>              <span class="at">central_longitude =</span> <span class="dv">20</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zcartography</span>(<span class="at">interval =</span> polar_step, <span class="at">labels =</span> <span class="st">&quot;none&quot;</span>)</span>
 <span>polar<span class="sc">$</span>title <span class="ot">&lt;-</span> <span class="st">&quot;b    Southern Ocean&quot;</span></span>
+<span>rim <span class="ot">&lt;-</span> polar<span class="sc">$</span>lat[<span class="dv">2</span>]</span>
+<span>lon <span class="ot">&lt;-</span> <span class="fu">ticks</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="dv">180</span>, <span class="dv">180</span>), polar_step[<span class="dv">1</span>])</span>
+<span><span class="cf">if</span> (<span class="dv">180</span> <span class="sc">%%</span> polar_step[<span class="dv">1</span>] <span class="sc">==</span> <span class="dv">0</span>) lon <span class="ot">&lt;-</span> <span class="fu">c</span>(lon, <span class="dv">180</span>)</span>
+<span><span class="cf">if</span> (tick_width <span class="sc">&gt;</span> <span class="dv">0</span> <span class="sc">&amp;&amp;</span> <span class="fu">length</span>(lon)) {</span>
+<span>  polar <span class="ot">&lt;-</span> <span class="fu">zmark</span>(polar, lon, rim, <span class="st">&quot;segments&quot;</span>, <span class="at">yend =</span> rim <span class="sc">-</span> tick_length,</span>
+<span>                 <span class="at">width_mm =</span> tick_width)</span>
+<span>}</span>
+<span></span>
+<span><span class="co"># The central meridian points upwards. At this page size, move all labels</span></span>
+<span><span class="co"># inside if any meridian is within 20° of a horizontal or vertical axis.</span></span>
+<span>tilt <span class="ot">&lt;-</span> (lon <span class="sc">-</span> polar<span class="sc">$</span>central <span class="sc">+</span> <span class="dv">45</span>) <span class="sc">%%</span> <span class="dv">90</span> <span class="sc">-</span> <span class="dv">45</span></span>
+<span>outside <span class="ot">&lt;-</span> rim_style <span class="sc">==</span> <span class="st">&quot;tangent&quot;</span> <span class="sc">&amp;&amp;</span> <span class="fu">all</span>(<span class="fu">abs</span>(tilt) <span class="sc">&gt;=</span> <span class="dv">20</span>)</span>
+<span><span class="co"># Turn each rim label with the meridian and keep the text right side up.</span></span>
+<span><span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_along</span>(lon)) {</span>
+<span>  x <span class="ot">&lt;-</span> lon[i]</span>
+<span>  angle <span class="ot">&lt;-</span> x <span class="sc">-</span> polar<span class="sc">$</span>central</span>
+<span>  rotation <span class="ot">&lt;-</span> <span class="cf">switch</span>(rim_style, <span class="at">tangent =</span> <span class="sc">-</span>angle, <span class="at">horizontal =</span> <span class="dv">0</span>, <span class="at">radial =</span> <span class="dv">90</span> <span class="sc">-</span> angle)</span>
+<span>  rotation <span class="ot">&lt;-</span> (rotation <span class="sc">+</span> <span class="dv">90</span>) <span class="sc">%%</span> <span class="dv">180</span> <span class="sc">-</span> <span class="dv">90</span></span>
+<span>  radial <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">sinpi</span>(angle <span class="sc">/</span> <span class="dv">180</span>), <span class="fu">cospi</span>(angle <span class="sc">/</span> <span class="dv">180</span>))</span>
+<span>  <span class="cf">if</span> (outside) {</span>
+<span>    offset <span class="ot">&lt;-</span> rim_gap <span class="sc">*</span> radial</span>
+<span>    <span class="co"># Slide labels near the panel edges along the tangent to avoid clipping.</span></span>
+<span>    <span class="cf">if</span> (<span class="fu">abs</span>(tilt[i]) <span class="sc">&lt;</span> <span class="dv">25</span>) {</span>
+<span>      offset <span class="ot">&lt;-</span> offset <span class="sc">+</span> <span class="fu">sign</span>(tilt[i]) <span class="sc">*</span> <span class="fl">1.8</span> <span class="sc">*</span> <span class="fu">c</span>(radial[<span class="dv">2</span>], <span class="sc">-</span>radial[<span class="dv">1</span>])</span>
+<span>    }</span>
+<span>  } <span class="cf">else</span> {</span>
+<span>    <span class="co"># Leave space for the full label inside the map.</span></span>
+<span>    offset <span class="ot">&lt;-</span> <span class="sc">-</span>(rim_gap <span class="sc">+</span> <span class="dv">4</span>) <span class="sc">*</span> radial</span>
+<span>  }</span>
+<span>  polar <span class="ot">&lt;-</span> <span class="fu">zmark</span>(polar, x, rim, <span class="st">&quot;text&quot;</span>, <span class="at">text =</span> <span class="fu">degree_label</span>(x, <span class="st">&quot;lon&quot;</span>),</span>
+<span>                 <span class="at">size =</span> label_size, <span class="at">angle =</span> rotation, <span class="at">offset =</span> offset,</span>
+<span>                 <span class="at">halo =</span> <span class="cf">if</span> (<span class="sc">!</span>outside) <span class="st">&quot;white&quot;</span>)</span>
+<span>}</span>
+<span></span>
+<span><span class="co"># Place each latitude beside its circle. Use white lettering over cold water.</span></span>
+<span><span class="cf">for</span> (y <span class="cf">in</span> <span class="fu">ticks</span>(polar<span class="sc">$</span>lat, polar_step[<span class="dv">2</span>])) {</span>
+<span>  polar <span class="ot">&lt;-</span> <span class="fu">zmark</span>(polar, ring_lon, y, <span class="st">&quot;text&quot;</span>, <span class="at">text =</span> <span class="fu">degree_label</span>(y, <span class="st">&quot;lat&quot;</span>),</span>
+<span>                 <span class="at">size =</span> label_size, <span class="at">offset =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="cf">if</span> (y <span class="sc">==</span> <span class="sc">-</span><span class="dv">80</span>) <span class="dv">0</span> <span class="cf">else</span> <span class="fl">1.7</span>),</span>
+<span>                 <span class="at">colour =</span> <span class="cf">if</span> (y <span class="sc">&gt;=</span> <span class="sc">-</span><span class="dv">70</span> <span class="sc">&amp;&amp;</span> y <span class="sc">&lt;=</span> <span class="sc">-</span><span class="dv">60</span>) <span class="st">&quot;white&quot;</span> <span class="cf">else</span> <span class="st">&quot;#153448&quot;</span>,</span>
+<span>                 <span class="at">halo =</span> <span class="cf">if</span> (y <span class="sc">==</span> <span class="sc">-</span><span class="dv">80</span>) <span class="st">&quot;#E4E9EC&quot;</span>)</span>
+<span>}</span>
 <span></span>
 <span><span class="co"># Place the panels side by side with one colour scale</span></span>
 <span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(</span>
@@ -59,10 +216,11 @@
 <span>)</span>
 <span></span>
 <span><span class="co"># Save the figure (width and height in mm)</span></span>
-<span><span class="fu">zsave</span>(fig, <span class="st">&quot;projections.png&quot;</span>, <span class="at">width =</span> <span class="dv">210</span>, <span class="at">height =</span> <span class="dv">155</span>, <span class="at">dpi =</span> <span class="dv">180</span>)</span></code></pre></div>
+<span>name <span class="ot">&lt;-</span> <span class="cf">if</span> (signed_example) <span class="st">&quot;projections-signed&quot;</span> <span class="cf">else</span> <span class="st">&quot;projections&quot;</span></span>
+<span><span class="fu">zsave</span>(fig, <span class="fu">paste0</span>(name, <span class="st">&quot;.png&quot;</span>), <span class="at">width =</span> <span class="dv">210</span>, <span class="at">height =</span> <span class="dv">155</span>, <span class="at">dpi =</span> <span class="dv">180</span>)</span></code></pre></div>
 </details>
 <p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
-<div class="row"><a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zmap.html"><code>zmap()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="frame.html">← Frame</a><a href="ocean.html">Ocean →</a></div></div></main>
+<div class="row"><a href="../reference/zcartography.html"><code>zcartography()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zmap.html"><code>zmap()</code></a> &nbsp; <a href="../reference/zmark.html"><code>zmark()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="frame.html">← Frame</a><a href="ocean.html">Ocean →</a></div></div></main>
 <footer><span>zplot 1.0.0.9001 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../guide.html#stroke-weights-for-figures-and-maps">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>
