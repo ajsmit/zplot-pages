@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "28efa67caa272aefcf1dac8a0e0f63eb6b5aa754", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "6c6171625dbf257d3671124058edfc9d89631316", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
@@ -24,7 +24,7 @@ If you supply a data frame, **zplot** draws a scatter plot. Use `type = "line"` 
 
 ## Stroke weights for figures and maps
 
-Data lines, axes, ticks and grid lines have separate widths in millimetres. The standard profile uses 0.32 mm for a data line, 0.20 mm for an axis, 0.15 mm for a tick and 0.10 mm for a grid line. Arrowheads grow with the shaft width and their points end at the supplied coordinates. A dashed arrow has a solid head.
+Data lines, axes, ticks and grid lines have separate widths in millimetres. The standard profile uses 0.32 mm for a data line, 0.20 mm for an axis, 0.15 mm for a tick and 0.10 mm for a grid line. Arrowheads grow with the shaft width and their points end at the supplied coordinates. A dashed arrow has a solid head. Straight arrow tails use the selected line cap. On a curved map route, zplot measures the head length on the page after projection. Streamline direction markers sit halfway along the longest connected part of each drawn path, measured in millimetres.
 
 ![Light, standard and heavy strokes applied to the same lynx series and map of southern Africa](img/stroke-profiles.png)
 
