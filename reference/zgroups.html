@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zgroups()</h1><p class="lead">Set named group colours, symbols and line types</p><p class="callout">LaTeX maths and patterned fills require the <a href="../design.html#development-version">development version</a>.</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zgroups()</h1><p class="lead">Set named group colours, symbols and line types</p><p class="callout">Use the <a href="../design.html#development-version">development version</a> for marker spacing and outline joins.</p>
 
 <h3>Description</h3>
 
@@ -24,7 +24,10 @@
   markers = FALSE,
   labels = NULL,
   pattern = NULL,
-  size_mm = NULL
+  size_mm = NULL,
+  marker_every = 1,
+  marker_gap_mm = NULL,
+  fill = NULL
 )
 </code></pre>
 
@@ -54,9 +57,7 @@
 </td></tr>
 <tr><td><code id="markers">markers</code></td>
 <td>
-<p>Draw each group's symbol at the observations on a line and
-in its legend sample. Use open symbols such as 5 and 0 for diamonds and
-squares with the line visible through the centre.</p>
+<p>Draw observation symbols on each line and in the legend.</p>
 </td></tr>
 <tr><td><code id="labels">labels</code></td>
 <td>
@@ -72,6 +73,28 @@ Use closed symbols and set markers to TRUE for lines.</p>
 <p>Nominal point size in mm for both panel and legend.
 Defaults to 2.6 mm for plain points and 6 mm with patterns.</p>
 </td></tr>
+<tr><td><code id="marker_every">marker_every</code></td>
+<td>
+<p>Show a symbol at every nth observation, counting
+from the first observation after each break. Both ends of each run
+retain their symbols. The line follows all finite observations.</p>
+</td></tr>
+<tr><td><code id="marker_gap_mm">marker_gap_mm</code></td>
+<td>
+<p>Override <code>zstrokes()</code> for this panel. Zero joins
+the line to the centre of the outline stroke. A positive gap leaves
+extra space in mm along the path. Use <code>"through"</code> to connect centres.
+Outline joins apply to symbols 0 to 2, 5, 6 and 15 to 25. A line
+between overlapping clearances disappears. Dashes restart after
+each outline join.</p>
+</td></tr>
+<tr><td><code id="fill">fill</code></td>
+<td>
+<p>Optional background colour for symbols 21 to 25 or
+patterned symbols. Use one colour or one per group in colour order.
+Use <code>NA</code> for transparent centres and for open symbols. The group
+colour outlines the symbol.</p>
+</td></tr>
 </table>
 
 
@@ -85,9 +108,11 @@ Defaults to 2.6 mm for plain points and 6 mm with patterns.</p>
 
 <pre><code class='language-R'>p &lt;- zplot(1:4, group = rep(c("A", "B"), each = 2))
 p &lt;- zgroups(p, c(A = "navy", B = "gold"))
+zgroups(p, c(A = "navy", B = "gold"), markers = TRUE,
+        symbols = c(21, 23), size_mm = 4, fill = NA, marker_gap_mm = 0)
 </code></pre>
 
-<h3>Worked examples</h3><ul><li><a href="../gallery/latex-maths.html">Write LaTeX maths in a tidal graph</a></li><li><a href="../gallery/texture-fills.html">Compare patterned symbols, bars and boxes</a></li></ul></article></main>
+<h3>Worked examples</h3><ul><li><a href="../gallery/marker-joins.html">Join lines to symbol outlines at two print widths</a></li><li><a href="../gallery/latex-maths.html">Write LaTeX maths in a tidal graph</a></li><li><a href="../gallery/texture-fills.html">Compare patterned symbols, bars and boxes</a></li></ul></article></main>
 <footer><span>zplot 1.5.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

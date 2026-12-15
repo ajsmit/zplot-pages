@@ -323,5 +323,10 @@
     "texture-fills",
     "Patterned symbols, bars and boxes",
     "Simulated kelp blade lengths at three depths with hatching, dots and cross-hatching"
+  ],
+  [
+    "marker-joins",
+    "Joining lines to symbols",
+    "Simulated water temperatures at two depths, with a value every 15 minutes and a symbol every three hours"
   ]
 ]

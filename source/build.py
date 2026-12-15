@@ -182,14 +182,19 @@ for section,(title,note) in meta.items():
             extra += markdown(Path('source/projections.md').read_text())
         if k in ('type-ticks','cape-relief','boundaries','arrow-shapes','connections'):
             extra += '<div class="tools">'+download('print/'+k+'.pdf','Publication PDF')+'</div>'
-        if k in ('latex-maths','texture-fills'):
-            anchor = 'latex-maths' if k == 'latex-maths' else 'patterned-fills'
+        if k in ('latex-maths','texture-fills','marker-joins'):
+            anchor = {'latex-maths':'latex-maths', 'texture-fills':'patterned-fills',
+                      'marker-joins':'join-lines-to-symbols'}[k]
             extra += '<p>Use the <a href="../design.html#development-version">development version of zplot</a>. See the <a href="../strokes.html#'+anchor+'">settings and examples</a>.</p>'
             extra += '<div class="tools">'+download('print/'+k+'.pdf','Publication PDF')+download('print/'+k+'.svg','SVG')+'</div>'
         if k in ('bezier-links','math-labels'):
             extra += '<div class="tools">'+download('print/'+k+'.pdf','Publication PDF')+download('print/'+k+'.svg','SVG')+'</div>'
             anchor = 'symbol-boundaries-and-bezier-paths' if k == 'bezier-links' else 'scientific-labels-and-units'
             extra += '<p><a href="../strokes.html#'+anchor+'">Read how to choose the settings for this figure</a>.</p>'
+        if k == 'marker-joins':
+            extra += '<h2>Single column at 85 mm</h2>'
+            extra += picture('marker-joins-85','Open circles and hatched diamonds on the two temperature curves, with a gap of 0.35 mm at each outline')
+            extra += '<div class="tools">'+download('print/marker-joins-85.pdf','85 mm PDF')+download('print/marker-joins-85.svg','85 mm SVG')+download('img/marker-joins-85.png','85 mm PNG')+'</div>'
         if k in ('arrow-shapes','connections'):
             extra += '<p><a href="../strokes.html#mark-direction-along-a-path">Place direction marks along paths</a> or choose a default arrowhead with <a href="../reference/zstrokes.html">zstrokes()</a>.</p>'
         if k in ('type-ticks','stroke-profiles'):
@@ -230,7 +235,7 @@ for path in Path('source/manual').glob('*.html'):
         if name in exports: aliases[name]=(title,content)
 assert set(aliases)==set(exports),set(exports)-set(aliases)
 ref=intro('Reference   /   '+package['version'],'R functions','Use these pages when you know the name of a function and want to check its arguments, default settings or the object that it returns. The package guide explains how the functions work together, with longer examples.')
-ref+='<p>The <a href="../design.html#development-version">development version</a> adds <a href="ztex.html">LaTeX maths</a> and <a href="ztexture.html">patterned fills</a>.</p>'
+ref+='<p>The <a href="../design.html#development-version">development version</a> adds <a href="ztex.html">LaTeX maths</a>, <a href="ztexture.html">patterned fills</a> and <a href="../gallery/marker-joins.html">symbol joins</a>.</p>'
 ref+='<a class="button" href="../guide.html">Open the package guide →</a>'+search([],f'Search all {len(exports)} functions')
 for name in exports:
     title,content=aliases[name]
@@ -242,8 +247,12 @@ for name in exports:
             related+=f'<li><a href="../{sub}/{key}.html">{esc(e["title"])}</a></li>'
     if name in ('zmark', 'zstrokes', 'zdraw'):
         related += '<li><a href="../gallery/bezier-links.html">Join symbols with Bézier paths</a></li>'
-    if name in ('ztex','ztexture','zaxes','zclasses','zdistribution','zgroups','zmark','znames'):
+    if name in ('ztex','ztexture','zaxes','zclasses','zdistribution','zmark','znames'):
         content = '<p class="callout">LaTeX maths and patterned fills require the <a href="../design.html#development-version">development version</a>.</p>' + content
+    if name in ('zstrokes','zgroups','zstyle'):
+        related += '<li><a href="../gallery/marker-joins.html">Join lines to symbol outlines at two print widths</a></li>'
+    if name in ('zstrokes','zgroups'):
+        content = '<p class="callout">Use the <a href="../design.html#development-version">development version</a> for marker spacing and outline joins.</p>' + content
     if name in ('ztex','zlabel','zaxes','zclasses','zfigure','zgroups','zmark','znames'):
         related += '<li><a href="../gallery/latex-maths.html">Write LaTeX maths in a tidal graph</a></li>'
     if name in ('ztexture','zdistribution','zgroups','zmark'):
@@ -300,7 +309,7 @@ widths+='</tbody></table>'
 strokes=markdown(Path('source/strokes.md').read_text()).replace('<img ', '<img loading="lazy" ')
 strokes=strokes.replace('id="symbol-boundaries-and-bézier-paths"', 'id="symbol-boundaries-and-bezier-paths"')
 strokes=strokes.replace('<!-- sample -->',sample).replace('<!-- widths -->',widths)
-sections=['Arrowheads','Direction along a path','Bézier paths','Waves and coils','Stroke weights','Scientific labels','LaTeX maths','Patterned fills','Personal defaults']
+sections=['Arrowheads','Direction along a path','Bézier paths','Waves and coils','Stroke weights','Scientific labels','LaTeX maths','Patterned fills','Symbol joins','Personal defaults']
 targets=re.findall('<h2 id="(.*?)">',strokes)
 assert len(targets)==len(sections)
 jump=''.join(f'<a href="#{target}">{name}</a>' for target,name in zip(targets,sections))

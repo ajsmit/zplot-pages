@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zstrokes()</h1><p class="lead">Set stroke weights and arrow shapes</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zstrokes()</h1><p class="lead">Set stroke weights and arrow shapes</p><p class="callout">Use the <a href="../design.html#development-version">development version</a> for marker spacing and outline joins.</p>
 
 <h3>Description</h3>
 
@@ -31,7 +31,8 @@ Use <code>zstyle()</code> to change an existing figure or one of its panels.
   tick_length = 1.2,
   tick_gap = 1.3,
   tick_direction = "out",
-  mirror_ticks = FALSE
+  mirror_ticks = FALSE,
+  marker_gap = "through"
 )
 </code></pre>
 
@@ -80,6 +81,13 @@ the labels (<code>"out"</code>, the default). Set <code>tick_length = 0</code> t
 <p>Repeat ticks on the opposite sides of the frame.
 A secondary axis draws its own ticks on the right.</p>
 </td></tr>
+<tr><td><code id="marker_gap">marker_gap</code></td>
+<td>
+<p>How a grouped line joins closed symbols. Use
+<code>"through"</code> to draw through the centres, zero to stop at the outline,
+or a positive distance in mm along the line from each outline.
+Override the setting with <code>marker_gap_mm</code> in <code>zgroups()</code>.</p>
+</td></tr>
 </table>
 
 
@@ -98,7 +106,7 @@ zstyle(p, strokes = zstrokes(axis = 0.24, head = "triangle"))
 zfigure(p, family = "serif", strokes = zstrokes(tick_direction = "in", mirror_ticks = TRUE))
 </code></pre>
 
-<h3>Worked examples</h3><ul><li><a href="../gallery/bezier-links.html">Join symbols with Bézier paths</a></li><li><a href="../strokes.html">Try arrowheads, direction marks and stroke weights</a></li><li><a href="../gallery/arrow-shapes.html">Compare four arrowhead shapes</a></li><li><a href="../gallery/connections.html">Draw a fish track, an acoustic signal and a coiled lead</a></li><li><a href="../gallery/stroke-profiles.html">Compare stroke weights on a series and a map</a></li></ul></article></main>
+<h3>Worked examples</h3><ul><li><a href="../gallery/bezier-links.html">Join symbols with Bézier paths</a></li><li><a href="../gallery/marker-joins.html">Join lines to symbol outlines at two print widths</a></li><li><a href="../strokes.html">Try arrowheads, direction marks and stroke weights</a></li><li><a href="../gallery/arrow-shapes.html">Compare four arrowhead shapes</a></li><li><a href="../gallery/connections.html">Draw a fish track, an acoustic signal and a coiled lead</a></li><li><a href="../gallery/stroke-profiles.html">Compare stroke weights on a series and a map</a></li></ul></article></main>
 <footer><span>zplot 1.5.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

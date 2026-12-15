@@ -43,7 +43,8 @@ Use <code>zstyle()</code> to change an existing figure or one of its panels.
   tick_length = 1.2,
   tick_gap = 1.3,
   tick_direction = "out",
-  mirror_ticks = FALSE
+  mirror_ticks = FALSE,
+  marker_gap = "through"
 )
 </code></pre>
 
@@ -91,6 +92,13 @@ the labels (<code>"out"</code>, the default). Set <code>tick_length = 0</code> t
 <td>
 <p>Repeat ticks on the opposite sides of the frame.
 A secondary axis draws its own ticks on the right.</p>
+</td></tr>
+<tr><td><code id="marker_gap">marker_gap</code></td>
+<td>
+<p>How a grouped line joins closed symbols. Use
+<code>"through"</code> to draw through the centres, zero to stop at the outline,
+or a positive distance in mm along the line from each outline.
+Override the setting with <code>marker_gap_mm</code> in <code>zgroups()</code>.</p>
 </td></tr>
 </table>
 

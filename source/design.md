@@ -62,7 +62,7 @@ A data line in the standard profile is 0.32 mm wide, twice the width of a coastl
 
 ## Installation
 
-The tutorials, atlas and worked examples use zplot 1.5.0. Two gallery figures use the [development version](#development-version). If you have access to the private package repository, the following commands install the release. Run the commands in a fresh R session.
+The tutorials, atlas and worked examples use zplot 1.5.0. Three gallery examples use the [development version](#development-version). If you have access to the private package repository, the following commands install the release. Run the commands in a fresh R session.
 
 ```r
 install.packages(c("remotes", "Rcpp"))
@@ -74,11 +74,11 @@ stopifnot("zstrokes" %in% getNamespaceExports("zplot"),
 
 ### Development version
 
-The [tidal graph](gallery/latex-maths.html) and [kelp blade lengths](gallery/texture-fills.html) use zplot 1.5.0.9001. To reproduce the figures, install the following revision in a fresh R session. Only the tidal graph requires **latex2exp**.
+The [tidal graph](gallery/latex-maths.html), [kelp blade lengths](gallery/texture-fills.html) and [temperature curves](gallery/marker-joins.html) use zplot 1.5.0.9001. To reproduce the figures, install the following revision in a fresh R session. Only the tidal graph requires **latex2exp**.
 
 ```r
 install.packages(c("remotes", "Rcpp", "latex2exp"))
-remotes::install_github("ajsmit/zplot", ref = "9deecc302a6910693b240f57cd5fe4c7991878aa", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "13d6bfebd0b17395d999af11c2f084417abc37ae", upgrade = "never")
 library(zplot)
 ```
 

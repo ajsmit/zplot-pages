@@ -180,6 +180,38 @@ Use factor order for [bars, boxes and violins](reference/zdistribution.html). In
 
 Spacing and line width refer to millimetres on the page. For dots, `size_mm` sets the diameter. To retain a plain fill in one group, use `"none"` for that group.
 
+## Join lines to symbols
+
+[![The same simulated temperature curves with the lines crossing the centres on the left and ending at the symbol outlines on the right](img/marker-joins.png)](gallery/marker-joins.html)
+
+[180 mm PDF](print/marker-joins.pdf) · [SVG](print/marker-joins.svg) · [R script for both widths](code/marker-joins.R)
+
+The [development version](design.html#development-version) lets you choose where a line ends at each symbol. Look at the hatched diamonds. On the left, the line crosses the hatching. On the right, the line ends at the diamond outline. The grid remains visible through the transparent centres in both panels.
+
+For a dense record, choose how frequently to draw a symbol with [zgroups()](reference/zgroups.html). In the [temperature example](gallery/marker-joins.html) the line follows simulated measurements at 15-minute intervals. With `marker_every = 12`, the symbols appear three hours apart. After a missing value or a time break, the count starts again. The first and last observations of each continuous run always have a symbol.
+
+```r
+library(zplot)
+hour <- seq(0, 24, by = .25)
+temp <- 18 + 1.5 * cos(2*pi*(hour - 15)/24)
+zplot(hour, temp, group = rep("Surface", length(hour)),
+      xlab = "Hour of day", ylab = zlabel("Temperature", "degC")) |>
+    zgroups(c(Surface = "#006963"), markers = TRUE, marker_every = 12,
+            symbols = 21, fill = NA, size_mm = 4.7, marker_gap_mm = 0)
+```
+
+The default `marker_gap_mm = "through"` connects the centres. Zero joins the line to the middle of each outline stroke. A positive gap leaves extra space along the curve, measured in millimetres on the page. For a dashed line, the dash sequence starts again after each outline join. Crosses and asterisks retain the central connection.
+
+### A single journal column
+
+[![Simulated records at two depths with a 0.35 mm gap between each symbol and the curve](img/marker-joins-85.png)](print/marker-joins-85.pdf)
+
+[85 mm PDF](print/marker-joins-85.pdf) · [SVG](print/marker-joins-85.svg) · [PNG](img/marker-joins-85.png)
+
+At 85 mm, the open circles and hatched diamonds distinguish depths in grey. The nominal symbol size stays at 4.7 mm. The 0.35 mm gap applies to the legend samples as well as the curves.
+
+To use outline joins in new panels, add `marker_gap = 0` to your [zstrokes()](reference/zstrokes.html) settings in `.Rprofile`. A value supplied to `marker_gap_mm` in `zgroups()` takes precedence for that panel.
+
 ## Set personal defaults
 
 Use [zplot 1.5.0](design.html#installation) for these examples. After installation, add the following lines to your `.Rprofile` to use serif lettering, lighter ticks on all four sides and curved arrowheads in new panels.

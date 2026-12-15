@@ -36,7 +36,10 @@ function processMathHTML() {
   markers = FALSE,
   labels = NULL,
   pattern = NULL,
-  size_mm = NULL
+  size_mm = NULL,
+  marker_every = 1,
+  marker_gap_mm = NULL,
+  fill = NULL
 )
 </code></pre>
 
@@ -66,9 +69,7 @@ function processMathHTML() {
 </td></tr>
 <tr><td><code id="markers">markers</code></td>
 <td>
-<p>Draw each group's symbol at the observations on a line and
-in its legend sample. Use open symbols such as 5 and 0 for diamonds and
-squares with the line visible through the centre.</p>
+<p>Draw observation symbols on each line and in the legend.</p>
 </td></tr>
 <tr><td><code id="labels">labels</code></td>
 <td>
@@ -84,6 +85,28 @@ Use closed symbols and set markers to TRUE for lines.</p>
 <p>Nominal point size in mm for both panel and legend.
 Defaults to 2.6 mm for plain points and 6 mm with patterns.</p>
 </td></tr>
+<tr><td><code id="marker_every">marker_every</code></td>
+<td>
+<p>Show a symbol at every nth observation, counting
+from the first observation after each break. Both ends of each run
+retain their symbols. The line follows all finite observations.</p>
+</td></tr>
+<tr><td><code id="marker_gap_mm">marker_gap_mm</code></td>
+<td>
+<p>Override <code>zstrokes()</code> for this panel. Zero joins
+the line to the centre of the outline stroke. A positive gap leaves
+extra space in mm along the path. Use <code>"through"</code> to connect centres.
+Outline joins apply to symbols 0 to 2, 5, 6 and 15 to 25. A line
+between overlapping clearances disappears. Dashes restart after
+each outline join.</p>
+</td></tr>
+<tr><td><code id="fill">fill</code></td>
+<td>
+<p>Optional background colour for symbols 21 to 25 or
+patterned symbols. Use one colour or one per group in colour order.
+Use <code>NA</code> for transparent centres and for open symbols. The group
+colour outlines the symbol.</p>
+</td></tr>
 </table>
 
 
@@ -97,6 +120,8 @@ Defaults to 2.6 mm for plain points and 6 mm with patterns.</p>
 
 <pre><code class='language-R'>p &lt;- zplot(1:4, group = rep(c("A", "B"), each = 2))
 p &lt;- zgroups(p, c(A = "navy", B = "gold"))
+zgroups(p, c(A = "navy", B = "gold"), markers = TRUE,
+        symbols = c(21, 23), size_mm = 4, fill = NA, marker_gap_mm = 0)
 </code></pre>
 
 <hr><div style="text-align: center;">[Package <em>zplot</em> version 1.5.0.9001 ]</div></main>

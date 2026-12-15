@@ -132,12 +132,12 @@ zplot(1:5, c(8, 7, 6, 5, 4),
 
 For a Greek letter or a fraction, use an R mathematical expression, e.g. `zlabel(expression(Delta*T), "degC")`. Axis titles and colour scale labels use the dimensions of the expression on the output device. The units in a label affect only the displayed text. Use `units` in `zplot()` for the measurement metadata.
 
-## LaTeX maths and patterned fills
+## LaTeX maths, patterned fills and symbol outlines
 
 The following examples use the development version of zplot. If you have access to the package repository, run this command in a fresh R session.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "9deecc302a6910693b240f57cd5fe4c7991878aa", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "13d6bfebd0b17395d999af11c2f084417abc37ae", upgrade = "never")
 library(zplot)
 ```
 
@@ -170,6 +170,23 @@ zdistribution(iris$Sepal.Length, "box", iris$Species,
 ```
 
 Give the patterns in factor order for distributions and in colour order for `zgroups()`. For a single point, rectangle or polygon, use `zmark(..., pattern = "hatch")`. Set the angle in degrees and the spacing in millimetres. A larger bar then contains more lines at the same spacing.
+
+### Join lines to symbol outlines
+
+A symbol at every observation can obscure a densely sampled curve. The [temperature example](gallery/marker-joins.html) uses simulated observations at 15-minute intervals. Both curves follow every observation, with a symbol every three hours. The grid remains visible through the transparent centres.
+
+![Two simulated temperature records with the lines drawn through the symbols on the left and up to the outlines on the right](img/marker-joins.png)
+
+```r
+hour <- seq(0, 24, by = .25)
+temp <- 18 + 1.5 * cos(2*pi*(hour - 15)/24)
+zplot(hour, temp, group = rep("Surface", length(hour)),
+      xlab = "Hour of day", ylab = zlabel("Temperature", "degC")) |>
+    zgroups(c(Surface = "#006963"), markers = TRUE, marker_every = 12,
+            symbols = 21, fill = NA, size_mm = 4.7, marker_gap_mm = 0)
+```
+
+Use `marker_gap_mm = 0` to join the line to the outline of a closed symbol. A positive value leaves a gap in millimetres along the curve. The [85 mm version](img/marker-joins-85.png) uses a gap of 0.35 mm. To apply outline joins to new panels, set `options(zplot.strokes = zplot::zstrokes(marker_gap = 0))` in your `.Rprofile`. Use `marker_gap_mm = "through"` for a panel with lines through the centres.
 
 ## What changed in 1.5.0
 
