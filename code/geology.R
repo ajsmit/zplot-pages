@@ -105,7 +105,7 @@ section <- zplot(
   zaxes(x = c(0, 400), y = c(30, 190), fixed = TRUE) |>
   zmark(
     c(x, rev(x)), c(ground(x), rep(30, length(x))), "polygon",
-    colour = NA, fill = "#EEE8DB"
+    colour = NA, fill = "#D9CBA866" # The last two digits make the fill transparent
   ) |>
   zmark(x, ground(x), "line", colour = "#493D31", width = 0.48) |>
   # The fault

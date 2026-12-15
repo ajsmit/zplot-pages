@@ -35,7 +35,7 @@ text=text.split(' See the [five-current figure]')[0]+('\n\n## Climate classes an
 text=text.replace('tools/review/','code/').replace('man/figures/','img/')
 text=text.replace('https://github.com/ajsmit/rzarr','https://ajsmit.github.io/rzarr-pages/')
 text=text.replace('Install **sf** and **Shiny**, and run `source("code/explorer.R")` from the checkout.', 'Install **sf** and **Shiny**, run `source("code/explorer.R")` in your copy of the website repository, and then run `print(zstudio(example_session))`.')
-text=text.replace('remotes::install_github("ajsmit/zplot", upgrade','remotes::install_github("ajsmit/zplot", ref = "v1.0.0", upgrade')
+text=text.replace('remotes::install_github("ajsmit/zplot", upgrade','remotes::install_github("ajsmit/zplot", ref = "major-gridlines", upgrade')
 for old,new in LINKS:
     assert text.count(old)==1,old
     text=text.replace(old,new)

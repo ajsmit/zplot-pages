@@ -35,6 +35,9 @@ a <- zplot(
 ) |>
   zbands(breaks = c(0.03, 0.08, 0.16, 0.32, 0.64))
 
+# Add gridlines on top of the colours
+a$grid <- TRUE
+
 # ---- b. A histogram with a frequency polygon ----
 
 # Count the flowers in bins of 0.25 cm

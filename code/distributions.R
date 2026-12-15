@@ -37,6 +37,9 @@ d <- zreduce(
   ylab = "Petal width (cm)"
 )
 
+# Add gridlines on top of the colours
+d$grid <- TRUE
+
 # Arrange the panels (each letter shows the space that a panel fills)
 fig <- zlayout(
   c(

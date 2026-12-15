@@ -56,11 +56,11 @@ The table needs two additional columns for the coordinates. This is no problem f
 
 ## Installation
 
-This website and the example scripts are public, but the **zplot** package is still in a private repository. If you have access to the repository and can compile R packages on your computer, install version 1.0.0 as follows.
+This website and the example scripts are public, but the **zplot** package is still in a private repository. If you have access to the repository and can compile R packages on your computer, install version 1.0.0 with major gridlines as follows. The release tagged `v1.0.0` draws the same figures without gridlines.
 
 ```r
 install.packages(c("remotes", "Rcpp"))
-remotes::install_github("ajsmit/zplot", ref = "v1.0.0", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "major-gridlines", upgrade = "never")
 library(zplot)
 stopifnot(packageVersion("zplot") == "1.0.0")
 ```
