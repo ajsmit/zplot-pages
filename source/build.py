@@ -35,14 +35,16 @@ def search(items,placeholder):
     selector = f'<select aria-label="Filter by topic"><option value="">All topics</option>{choices}</select>' if choices else ''
     return f'''<div class="row search"><input type="search" placeholder="{placeholder}" aria-label="{placeholder}">{selector}<button>Clear</button><output aria-live="polite"></output></div>'''
 
-def code(text):
-    return '<pre><code>'+esc(text.strip())+'</code></pre>'
+def code(text,language='r'):
+    return markdown(f'```{language}\n{text.strip()}\n```')
 def picture(k,title,caption=''):
     if caption: caption=f'<figcaption>Figure 1: {esc(caption)}</figcaption>'
     return f'<figure><a href="@root/img/{k}.png"><img src="@root/img/{k}.png" alt="{esc(title)}"></a>{caption}</figure>'
 
 def markdown(text):
-    return subprocess.check_output(['pandoc','--from=gfm','--to=html5','--wrap=none','--syntax-highlighting=none'],input=text,text=True)
+    body=subprocess.check_output(['pandoc','--from=gfm','--to=html5','--wrap=none'],input=text,text=True)
+    # Keep the syntax classes and remove the line anchors, which repeat on a page.
+    return re.sub(r'<a href="#cb[^>]*></a>|(?<=<span) id="cb[^"]*"|(?<=<div class="sourceCode") id="cb[^"]*"','',body)
 def download(name,text="Download R script"):
     return f'<a class="button" href="@root/{name}" download>{text} ↓</a>'
 
@@ -73,15 +75,14 @@ def card(key,section,tag,title,note='',words='',group=''):
     return f'''<a class="card" data-search="{data}" data-group="{esc(group)}" href="@root/{section}/{key}.html">
 <img src="@root/{folder}/{key}.png" loading="lazy" alt="{esc(title)}"><span class="tag">{esc(tag)}</span><strong>{esc(title)}</strong>{note}</a>'''
 
-def scriptbox(k,script,alt,extra='',legacy=False):
+def scriptbox(k,script,alt,extra=''):
     path='code/'+script+'.R'
     text=Path(path).read_text()
     deps=depends(text)
     req = 'You will also need '+esc(', '.join(deps))+'. ' if deps else ''
-    tips = 'Some of these scripts produce several figures, so run the script in an empty directory.' if legacy else 'The script saves the figure in your working directory.'
     return picture(k,alt)+extra+f'''<div class="tools">{download(path)}{download('img/'+k+'.png','PNG')}</div>
 <details id="code"><summary>Show R code</summary>{code(text)}</details>
-<p class="fine">{req}{tips} See <a href="@root/design.html#installation">installation and optional packages</a>.</p>
+<p class="fine">{req}The script saves the figure in your working directory. See <a href="@root/design.html#installation">installation and optional packages</a>.</p>
 <div class="row">{see(text)}</div>'''
 
 # The course
@@ -117,10 +118,10 @@ page('tutorials/index.html','Tutorials','<article>'+summary+'</article>','Tutori
 meta={
  'examples':('100 worked examples','These examples are for when you have done the course, or already know some R and want to see how a particular figure is made. Search for a topic or a function, download the script, and then try it with your own data.'),
  'atlas':('An atlas of ten maps','Here we use zplot to make ten finished maps of the atmosphere, oceans and solid Earth. Select a map to see the full figure and the R script. You can also download a PDF for publication and an A2 poster.'),
- 'gallery':('The original gallery','These are the 41 figures made during the development of zplot, together with additional examples and map proofs. You can see the script for every figure. Some scripts need additional packages or data that you have to download first.')}
+ 'gallery':('The original gallery','These are the 41 figures made during the development of zplot, together with additional examples and map proofs. Every figure has its own short R script, with comments that explain each step. Some scripts need additional packages, and some download public data during the first run.')}
 for section,(title,note) in meta.items():
     if section=='gallery':
-        rows=[(k,'Package gallery',t,n,s) for k,t,n,s in library]
+        rows=[(k,'Package gallery',t,n,k) for k,t,n in library]
     else:
         rows=[(e['key'],e['group'],e['title'],e['note'],e['key']) for e in entries if e['key'][0]==('m' if section=='atlas' else 'e')]
     items=[(r[0],r[2]) for r in rows]
@@ -138,14 +139,11 @@ for section,(title,note) in meta.items():
         if section=='atlas':
             extra='<div class="tools">'+download('print/'+k+'.pdf','Publication PDF')+download('print/'+k+'-A2.pdf','A2 poster PDF')+'</div><p class="fine">The first time that you run the script, it may download public data files. <a href="../design.html#sources">Data and projection notes</a></p>'
         if k=='eddies':
-            extra='''<p>You will need the two delayed-time all-satellite files from the <a href="https://doi.org/10.24400/527896/a01-2026.001">AVISO+ META4.0 atlas</a>. Install Python, NumPy and netCDF4, and then download the <a href="../code/eddy_tracks.py">track extraction script</a> and set ATLAS to the directory containing the two files.</p>'''+code('for kind in cyclonic anticyclonic; do\n  python3 eddy_tracks.py "$ATLAS" "$kind" > "$kind.csv.gz"\ndone\nRscript eddies.R .')
-        if s=='proofs09':
-            extra='<p>To reproduce these digital proofs, first download the Natural Earth land and coastline files with <code>zplot::zearth_data(10, layers=c("land","coast"), cache="cache", download=TRUE)</code>. Then install svglite and Ghostscript, and run <code>Rscript proofs09.R cache</code>.</p>'
-        if s=='earth': extra='<p>To download the Natural Earth files, run <code>Rscript earth.R cache --download</code> with an internet connection.</p>'
+            extra='''<p>You will need the two delayed-time all-satellite files from the <a href="https://doi.org/10.24400/527896/a01-2026.001">AVISO+ META4.0 atlas</a>. Install Python, NumPy and netCDF4, and then download the <a href="../code/eddy_tracks.py">track extraction script</a> set ATLAS to the directory containing the two files, and run these commands in the directory with the R script.</p>'''+code('for kind in cyclonic anticyclonic; do\n  python3 eddy_tracks.py "$ATLAS" "$kind" > "$kind.csv.gz"\ndone\nRscript eddies.R','bash')
         if s=='regrid': extra='<p>This example uses delayed processing in rzarr 3.1.2.9008. For a simpler example with a matrix, see <a href="../examples/e007.html">grid interpolation</a>.</p>'
         if s=='occurrence': extra='<p>Adapted from <a href="https://doi.org/10.5281/zenodo.4018314">Keith et al. (2020)</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. A block is marked when any input cell has mapped T7.4 occurrence. The other cells show climate classes.</p>'
-        if s in ('land','occurrence'): extra+='<p>Climate classes from <a href="https://doi.org/10.1038/s41597-023-02549-6">Beck et al. (2023)</a>. Allow space for the global rasters.</p>'
-        content='<div class="paper wide">'+intro(tag,t,n.rstrip('.')+'.')+scriptbox(k,s,t+'. '+n,extra,section=='gallery')+pager(items,i)+'</div>'
+        if s in ('climate','southern-africa','occurrence'): extra+='<p>Climate classes from <a href="https://doi.org/10.1038/s41597-023-02549-6">Beck et al. (2023)</a>. Allow space for the global rasters.</p>'
+        content='<div class="paper wide">'+intro(tag,t,n.rstrip('.')+'.')+scriptbox(k,s,t+'. '+n,extra)+pager(items,i)+'</div>'
         page(section+'/'+k+'.html',t,content,section.title())
     page(section+'/index.html',title,summary+'</div>',section.title())
 
@@ -199,7 +197,7 @@ page('index.html','Scientific figures from arrays',home)
 for name,files in [('course',[k+'.R' for k,t in lesson_list]),
                    ('examples',[e['key']+'.R' for e in entries[:100]]),
                    ('atlas',[e['key']+'.R' for e in entries[100:]]+['posters.sh']),
-                   ('gallery',sorted(set(e[3]+'.R' for e in library)|{'eddy_tracks.py','linked-godas.R','recipes09.R','proofs09.R'}))]:
+                   ('gallery',[e[0]+'.R' for e in library]+['eddy_tracks.py'])]:
     with zipfile.ZipFile(name+'.zip','w',zipfile.ZIP_DEFLATED) as bundle:
         for f in files:
             bundle.write(Path('code' if f!='posters.sh' else 'source', f),f)

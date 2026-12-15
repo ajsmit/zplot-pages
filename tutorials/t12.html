@@ -9,45 +9,48 @@
 <p class="fine">For this lesson you need zplot and the optional packages tidyverse, vegan. <a href="../design.html#installation">Setup instructions</a></p>
 <h2>Match the sites in the two tables</h2><p>The species are in <code>dune</code> and the site descriptions are in <code>dune.env</code>. Both have 20 rows, but the same number of rows does not guarantee the same order. We compare the row names first, and <code>stopifnot()</code> will stop the script if they differ. Then we use <code>mutate()</code> to add the sum of the scores at each site to the site descriptions.</p>
 <p>The table that the code prints shows the number of sites in each management type, namely biological farming (BF), hobby farming (HF), nature conservation management (NM) and standard farming (SF). Notice how few sites there are in each group.</p>
-<pre><code>library(zplot)
-library(tidyverse)
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">library</span>(zplot)</span>
+<span><span class="fu">library</span>(tidyverse)</span>
+<span></span>
+<span><span class="co"># Load the species scores and the site descriptions</span></span>
+<span><span class="fu">data</span>(<span class="st">&quot;dune&quot;</span>, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span><span class="fu">data</span>(<span class="st">&quot;dune.env&quot;</span>, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span><span class="co"># Make sure that the sites are in the same order</span></span>
+<span><span class="fu">stopifnot</span>(<span class="fu">identical</span>(<span class="fu">rownames</span>(dune), <span class="fu">rownames</span>(dune.env)))</span>
+<span><span class="co"># Add the sum of scores at each site to the site descriptions</span></span>
+<span>sites <span class="ot">&lt;-</span> dune.env <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">mutate</span>(<span class="at">total =</span> <span class="fu">rowSums</span>(dune))</span>
+<span><span class="co"># Number of sites in each management type</span></span>
+<span><span class="fu">count</span>(sites, Management)</span></code></pre></div>
 
-# Load the species scores and the site descriptions
-data(&quot;dune&quot;, package = &quot;vegan&quot;)
-data(&quot;dune.env&quot;, package = &quot;vegan&quot;)
-# Make sure that the sites are in the same order
-stopifnot(identical(rownames(dune), rownames(dune.env)))
-# Add the sum of scores at each site to the site descriptions
-sites &lt;- dune.env |&gt;
-  mutate(total = rowSums(dune))
-# Number of sites in each management type
-count(sites, Management)</code></pre>
 <h2>Draw composition and abundance</h2><p>Bray–Curtis dissimilarity compares the scores of all the species between two sites. It is zero when the sites have identical scores and one when they have no species in common. With 20 sites there are 190 pairs, which are difficult to interpret as a table of numbers.</p>
 <p>So, we use <code>cmdscale()</code> to place the sites along two axes, in such a way that sites with a similar composition are close together. This method is called classical multidimensional scaling. The boxplot beside it shows the sum of the scores at each site, and contains no information about which species were present.</p>
-<pre><code># Dissimilarity between every pair of sites
-D &lt;- vegan::vegdist(dune, method = &quot;bray&quot;)
-# Place the sites on two axes
-xy &lt;- cmdscale(D, k = 2)
-colnames(xy) &lt;- c(&quot;Coordinate 1&quot;, &quot;Coordinate 2&quot;)
-# Composition beside the sum of scores
-a &lt;- zordination(xy, sites$Management, title = &quot;Composition&quot;)
-b &lt;- zdistribution(sites$total, &quot;box&quot;, sites$Management, raw = TRUE, title = &quot;Sum of scores&quot;)
-fig &lt;- zfigure(a, b, ncol = 2, font = 9)
-print(fig)</code></pre>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Dissimilarity between every pair of sites</span></span>
+<span>D <span class="ot">&lt;-</span> vegan<span class="sc">::</span><span class="fu">vegdist</span>(dune, <span class="at">method =</span> <span class="st">&quot;bray&quot;</span>)</span>
+<span><span class="co"># Place the sites on two axes</span></span>
+<span>xy <span class="ot">&lt;-</span> <span class="fu">cmdscale</span>(D, <span class="at">k =</span> <span class="dv">2</span>)</span>
+<span><span class="fu">colnames</span>(xy) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;Coordinate 1&quot;</span>, <span class="st">&quot;Coordinate 2&quot;</span>)</span>
+<span><span class="co"># Composition beside the sum of scores</span></span>
+<span>a <span class="ot">&lt;-</span> <span class="fu">zordination</span>(xy, sites<span class="sc">$</span>Management, <span class="at">title =</span> <span class="st">&quot;Composition&quot;</span>)</span>
+<span>b <span class="ot">&lt;-</span> <span class="fu">zdistribution</span>(sites<span class="sc">$</span>total, <span class="st">&quot;box&quot;</span>, sites<span class="sc">$</span>Management, <span class="at">raw =</span> <span class="cn">TRUE</span>, <span class="at">title =</span> <span class="st">&quot;Sum of scores&quot;</span>)</span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(a, b, <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">font =</span> <span class="dv">9</span>)</span>
+<span><span class="fu">print</span>(fig)</span></code></pre></div>
+
 <figure><a href="../img/t12.png"><img src="../img/t12.png" alt="Dune meadow sites by species composition (left) and the sum of cover class scores by management type (right)."></a><figcaption>Figure 1: Dune meadow sites by species composition (left) and the sum of cover class scores by management type (right).</figcaption></figure><p>Which management types overlap in the left panel? The conservation sites (NM) are spread widely, so they differ in composition among themselves. They also tend to have the lower sums of scores in the right panel.</p>
 <p>Can we conclude that management caused these differences? No. The sites may also differ in moisture, soil or history, and the observations alone cannot separate these effects from management. Remember too that two axes retain only part of the information in the dissimilarities.</p>
 
 <div class="callout"><h3>Do this now</h3><p>Find the two sites with the smallest Bray–Curtis dissimilarity. How far apart are they on the two axes in the figure?</p>
 
-<details><summary>Compare your answer</summary><pre><code># One row for each pair of sites
-pairs &lt;- as.matrix(D) |&gt;
-  as_tibble(rownames = &quot;site_1&quot;) |&gt;
-  pivot_longer(-site_1, names_to = &quot;site_2&quot;, values_to = &quot;dissimilarity&quot;) |&gt;
-  filter(site_1 &lt; site_2)
-# Find the most similar pair
-slice_min(pairs, dissimilarity)
-# Distance between the same two sites in the figure
-as.matrix(dist(xy))[&quot;6&quot;, &quot;7&quot;]</code></pre><p>We use <code>pivot_longer()</code> to change the square matrix into a table with one row per pair. Every pair occurs twice in the matrix, so <code>filter()</code> keeps only one copy. Then <code>slice_min()</code> finds the row with the smallest dissimilarity.</p>
+<details><summary>Compare your answer</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># One row for each pair of sites</span></span>
+<span>pairs <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(D) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">as_tibble</span>(<span class="at">rownames =</span> <span class="st">&quot;site_1&quot;</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">pivot_longer</span>(<span class="sc">-</span>site_1, <span class="at">names_to =</span> <span class="st">&quot;site_2&quot;</span>, <span class="at">values_to =</span> <span class="st">&quot;dissimilarity&quot;</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">filter</span>(site_1 <span class="sc">&lt;</span> site_2)</span>
+<span><span class="co"># Find the most similar pair</span></span>
+<span><span class="fu">slice_min</span>(pairs, dissimilarity)</span>
+<span><span class="co"># Distance between the same two sites in the figure</span></span>
+<span><span class="fu">as.matrix</span>(<span class="fu">dist</span>(xy))[<span class="st">&quot;6&quot;</span>, <span class="st">&quot;7&quot;</span>]</span></code></pre></div>
+<p>We use <code>pivot_longer()</code> to change the square matrix into a table with one row per pair. Every pair occurs twice in the matrix, so <code>filter()</code> keeps only one copy. Then <code>slice_min()</code> finds the row with the smallest dissimilarity.</p>
 <p>Sites 6 and 7 are the most similar, with a Bray–Curtis dissimilarity of 0.227. In the figure they are ca. 0.127 apart.</p>
 <p>The two numbers differ because the figure reduces the dissimilarities to two axes. Use the ordination to look for patterns, and use the original dissimilarities for any calculation or test.</p>
 </details></div>

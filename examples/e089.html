@@ -5,17 +5,18 @@
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
 <main><div class="paper wide"><span class="tag">089   /   Ocean and air</span><h1>A skewed temperature sounding</h1><p class="lead">Meteorologists use a skewed temperature diagram to study a vertical profile of the atmosphere. Compare the simulated temperature with the dew point. Where the two lines are close together, the air is nearly saturated and clouds are more likely.</p><figure><a href="../img/e089.png"><img src="../img/e089.png" alt="A skewed temperature sounding. Meteorologists use a skewed temperature diagram to study a vertical profile of the atmosphere. Compare the simulated temperature with the dew point. Where the two lines are close together, the air is nearly saturated and clouds are more likely."></a></figure><div class="tools"><a class="button" href="../code/e089.R" download>Download R script ↓</a><a class="button" href="../img/e089.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><pre><code># A skewed temperature sounding
-# Meteorologists use a skewed temperature diagram to study a vertical profile of
-# the atmosphere. Compare the simulated temperature with the dew point. Where
-# the two lines are close together, the air is nearly saturated and clouds are
-# more likely.
-library(zplot)
-p &lt;- c(1000, 925, 850, 700, 600, 500, 400, 300, 250, 200)
-a &lt;- c(26, 21, 17, 8, 1, -8, -21, -36, -44, -55)
-fig &lt;- zskewt(p, a, a - c(3, 1, 2, 9, 12, 8, 6, 4, 7, 9))
-
-zsave(fig, &quot;e089.png&quot;, 118, 113, dpi = 240)</code></pre></details>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># A skewed temperature sounding</span></span>
+<span><span class="co"># Meteorologists use a skewed temperature diagram to study a vertical profile of</span></span>
+<span><span class="co"># the atmosphere. Compare the simulated temperature with the dew point. Where</span></span>
+<span><span class="co"># the two lines are close together, the air is nearly saturated and clouds are</span></span>
+<span><span class="co"># more likely.</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span>p <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1000</span>, <span class="dv">925</span>, <span class="dv">850</span>, <span class="dv">700</span>, <span class="dv">600</span>, <span class="dv">500</span>, <span class="dv">400</span>, <span class="dv">300</span>, <span class="dv">250</span>, <span class="dv">200</span>)</span>
+<span>a <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">26</span>, <span class="dv">21</span>, <span class="dv">17</span>, <span class="dv">8</span>, <span class="dv">1</span>, <span class="sc">-</span><span class="dv">8</span>, <span class="sc">-</span><span class="dv">21</span>, <span class="sc">-</span><span class="dv">36</span>, <span class="sc">-</span><span class="dv">44</span>, <span class="sc">-</span><span class="dv">55</span>)</span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zskewt</span>(p, a, a <span class="sc">-</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">9</span>, <span class="dv">12</span>, <span class="dv">8</span>, <span class="dv">6</span>, <span class="dv">4</span>, <span class="dv">7</span>, <span class="dv">9</span>))</span>
+<span></span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;e089.png&quot;</span>, <span class="dv">118</span>, <span class="dv">113</span>, <span class="at">dpi =</span> <span class="dv">240</span>)</span></code></pre></div>
+</details>
 <p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zskewt.html"><code>zskewt()</code></a></div><div class="pager"><a href="e088.html">← Simulated temperature and salinity</a><a href="e090.html">A curved satellite swath →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>

@@ -9,38 +9,41 @@
 <p class="fine">For this lesson you need zplot. <a href="../design.html#installation">Setup instructions</a></p>
 <h2>Make a tilted lens</h2><p>The concentration has a maximum of one at the centre and decreases in all directions. It decreases fastest along the third axis, which makes the lens thin. The term <code>x - .7*y</code> shifts the centre along <em>x</em> as <em>y</em> increases, so that the lens is at an angle to the axes.</p>
 <p>Why do we use 33 positions along each axis? With an odd number, the middle position is exactly at zero, and <code>stopifnot()</code> confirms that the maximum is there.</p>
-<pre><code>library(zplot)
-# Positions along each axis
-x &lt;- seq(-2, 2, length.out = 33)
-# Squared distance from the centre, with a tilt along y
-r &lt;- outer(x, x, function(y, x) (x - .7 * y)^2 + 2 * y^2)
-# Add the third dimension
-v &lt;- outer(r, x, function(r, z) exp(-r - 4 * z^2))
-# The maximum is at the centre
-stopifnot(v[17, 17, 17] == 1)</code></pre>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">library</span>(zplot)</span>
+<span><span class="co"># Positions along each axis</span></span>
+<span>x <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">2</span>, <span class="at">length.out =</span> <span class="dv">33</span>)</span>
+<span><span class="co"># Squared distance from the centre, with a tilt along y</span></span>
+<span>r <span class="ot">&lt;-</span> <span class="fu">outer</span>(x, x, <span class="cf">function</span>(y, x) (x <span class="sc">-</span> <span class="fl">.7</span> <span class="sc">*</span> y)<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> y<span class="sc">^</span><span class="dv">2</span>)</span>
+<span><span class="co"># Add the third dimension</span></span>
+<span>v <span class="ot">&lt;-</span> <span class="fu">outer</span>(r, x, <span class="cf">function</span>(r, z) <span class="fu">exp</span>(<span class="sc">-</span>r <span class="sc">-</span> <span class="dv">4</span> <span class="sc">*</span> z<span class="sc">^</span><span class="dv">2</span>))</span>
+<span><span class="co"># The maximum is at the centre</span></span>
+<span><span class="fu">stopifnot</span>(v[<span class="dv">17</span>, <span class="dv">17</span>, <span class="dv">17</span>] <span class="sc">==</span> <span class="dv">1</span>)</span></code></pre></div>
+
 <h2>Draw the slices and the surface</h2><p>In the first view, <code>slices</code> selects position 17 along each axis, which gives us three planes through the centre. In the second view, <code>type = "iso"</code> draws a surface at all the places where the concentration is 0.3. This is called an isosurface, and it is the three-dimensional equivalent of a contour.</p>
 <p>Both panels have the same camera position, so we can compare the shapes directly.</p>
-<pre><code># Three planes through the centre
-a &lt;- zvolume(v, x, x, x,
-  slices = list(x = 17, y = 17, z = 17),
-  limits = c(0, 1), title = &quot;Central planes&quot;
-)
-# The surface at a concentration of 0.3
-b &lt;- zvolume(v, x, x, x,
-  type = &quot;iso&quot;, level = .3, lighting = TRUE,
-  limits = c(0, 1), title = &quot;Concentration of 0.3&quot;
-)
-fig &lt;- zmosaic(a, b, ncol = 2)
-print(fig)</code></pre>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Three planes through the centre</span></span>
+<span>a <span class="ot">&lt;-</span> <span class="fu">zvolume</span>(v, x, x, x,</span>
+<span>  <span class="at">slices =</span> <span class="fu">list</span>(<span class="at">x =</span> <span class="dv">17</span>, <span class="at">y =</span> <span class="dv">17</span>, <span class="at">z =</span> <span class="dv">17</span>),</span>
+<span>  <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">title =</span> <span class="st">&quot;Central planes&quot;</span></span>
+<span>)</span>
+<span><span class="co"># The surface at a concentration of 0.3</span></span>
+<span>b <span class="ot">&lt;-</span> <span class="fu">zvolume</span>(v, x, x, x,</span>
+<span>  <span class="at">type =</span> <span class="st">&quot;iso&quot;</span>, <span class="at">level =</span> <span class="fl">.3</span>, <span class="at">lighting =</span> <span class="cn">TRUE</span>,</span>
+<span>  <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">title =</span> <span class="st">&quot;Concentration of 0.3&quot;</span></span>
+<span>)</span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zmosaic</span>(a, b, <span class="at">ncol =</span> <span class="dv">2</span>)</span>
+<span><span class="fu">print</span>(fig)</span></code></pre></div>
+
 <figure><a href="../img/t14.png"><img src="../img/t14.png" alt="Three central planes through a simulated concentration field (left) and the surface where the concentration is 0.3 (right)."></a><figcaption>Figure 1: Three central planes through a simulated concentration field (left) and the surface where the concentration is 0.3 (right).</figcaption></figure><p>The slices show how the concentration changes inside the lens. The isosurface shows the outer shape more clearly, but it hides everything within.</p>
 <p>Use the colours on the slices to estimate concentration. On the isosurface every point has the same concentration, and the differences in brightness come from the lighting, which helps us to see the orientation of the surface.</p>
 
 <div class="callout"><h3>Do this now</h3><p>Estimate the volume with a concentration above 0.3, and again above 0.6, by counting cells. Which volume is larger? What have we assumed about cells at the edge?</p>
 
-<details><summary>Compare your answer</summary><pre><code># Number of cells multiplied by the volume of a cell
-volume &lt;- function(k) sum(v &gt;= k) * diff(x)[1]^3
-print(c(low = volume(.3), high = volume(.6)))
-stopifnot(volume(.3) &gt;= volume(.6))</code></pre><p>The estimated volume is 1.955 cubic units at a threshold of 0.3 and 0.529 at 0.6. The lower threshold includes more of the lens, so its volume must be larger.</p>
+<details><summary>Compare your answer</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Number of cells multiplied by the volume of a cell</span></span>
+<span>volume <span class="ot">&lt;-</span> <span class="cf">function</span>(k) <span class="fu">sum</span>(v <span class="sc">&gt;=</span> k) <span class="sc">*</span> <span class="fu">diff</span>(x)[<span class="dv">1</span>]<span class="sc">^</span><span class="dv">3</span></span>
+<span><span class="fu">print</span>(<span class="fu">c</span>(<span class="at">low =</span> <span class="fu">volume</span>(<span class="fl">.3</span>), <span class="at">high =</span> <span class="fu">volume</span>(<span class="fl">.6</span>)))</span>
+<span><span class="fu">stopifnot</span>(<span class="fu">volume</span>(<span class="fl">.3</span>) <span class="sc">&gt;=</span> <span class="fu">volume</span>(<span class="fl">.6</span>))</span></code></pre></div>
+<p>The estimated volume is 1.955 cubic units at a threshold of 0.3 and 0.529 at 0.6. The lower threshold includes more of the lens, so its volume must be larger.</p>
 <p>We count a whole cell whenever its centre is above the threshold, and leave out the whole cell when it is not. The smooth edge of the lens is therefore approximated by blocks. Repeat the calculation on a finer grid to see how much this assumption affects your estimate.</p>
 </details></div>
 <a class="button" href="../code/t14.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/04-data-in-R.html">Tangled Bank · data in R</a></p>

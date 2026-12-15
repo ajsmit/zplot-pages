@@ -1,0 +1,43 @@
+# Points and lines from data frames
+# zplot() also draws tables. Here we use two datasets that come with R.
+
+# Load the packages
+library(tidyverse)
+library(zplot)
+
+# A scatterplot with one colour for each species
+flowers <- zplot(
+  iris,
+  x = "Sepal.Length",
+  y = "Petal.Length",
+  group = "Species",
+  title = "a    Iris morphology",
+  xlab = "Sepal length (cm)",
+  ylab = "Petal length (cm)"
+)
+
+# Combine the month and the day into a date
+ozone <- airquality |>
+  mutate(date = make_date(1973, Month, Day))
+
+# A time series (the line is interrupted where measurements are missing)
+air <- zplot(
+  ozone,
+  x = "date",
+  y = "Ozone",
+  type = "line",
+  colour = "#116D76",
+  title = "b    New York, 1973",
+  xlab = "Sampling date",
+  ylab = "Ozone (ppb)"
+)
+
+# Place the panels side by side
+fig <- zfigure(
+  flowers, air,
+  ncol = 2,
+  caption = "R datasets     /     Anderson's iris measurements and New York air quality records"
+)
+
+# Save the figure (width and height in mm)
+zsave(fig, "observations.png", width = 210, height = 100, dpi = 180)

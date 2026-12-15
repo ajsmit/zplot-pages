@@ -5,39 +5,40 @@
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html" aria-current="page">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
 <main><div class="paper wide"><span class="tag">07   /   Atmospheric science</span><h1>Between two pressure levels</h1><p class="lead">How much colder is the air higher up in the atmosphere? We subtract the July temperature at 300 hPa from the temperature at 700 hPa. The distance between these two pressure levels varies, so the map shows the difference in °C between the levels and not the change per kilometre.</p><figure><a href="../img/m07.png"><img src="../img/m07.png" alt="Between two pressure levels. How much colder is the air higher up in the atmosphere? We subtract the July temperature at 300 hPa from the temperature at 700 hPa. The distance between these two pressure levels varies, so the map shows the difference in °C between the levels and not the change per kilometre."></a></figure><div class="tools"><a class="button" href="../print/m07.pdf" download>Publication PDF ↓</a><a class="button" href="../print/m07-A2.pdf" download>A2 poster PDF ↓</a></div><p class="fine">The first time that you run the script, it may download public data files. <a href="../design.html#sources">Data and projection notes</a></p><div class="tools"><a class="button" href="../code/m07.R" download>Download R script ↓</a><a class="button" href="../img/m07.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><pre><code># Between two pressure levels
-# How much colder is the air higher up in the atmosphere? We subtract the July
-# temperature at 300 hPa from the temperature at 700 hPa. The distance between
-# these two pressure levels varies, so the map shows the difference in °C
-# between the levels and not the change per kilometre.
-library(zplot)
-cache &lt;- Sys.getenv(&quot;ZPLOT_CACHE&quot;, tools::R_user_dir(&quot;zplot&quot;, &quot;cache&quot;))
-dir.create(cache, recursive = TRUE, showWarnings = FALSE)
-fetch &lt;- function(field) {
-  ocean &lt;- field == &quot;sst&quot;
-  dataset &lt;- if (ocean) &quot;noaa.ersst.v5&quot; else &quot;ncep.reanalysis.derived/pressure&quot;
-  url &lt;- sprintf(&quot;https://psl.noaa.gov/thredds/fileServer/Datasets/%s/%s.mon.ltm.1991-2020.nc&quot;, dataset, field)
-  f &lt;- file.path(cache, paste0(field, &quot;.nc&quot;))
-  if (!file.exists(f)) download.file(url, f, mode = &quot;wb&quot;)
-  hash &lt;- if (ocean) &quot;b4f20ecfbf5e4c9276ff9e72adbf6205663e9efd64a3b1e74a0fcd2b3c72e99f&quot; else
-    &quot;8fe6765d70e72bd99ff97dfb62c78cec69b274d3b0431f2dd8792b6bedd8496d&quot;
-  stopifnot(digest::digest(file = f, algo = &quot;sha256&quot;) == hash)
-  f
-}
-f &lt;- fetch(&quot;air&quot;)
-at_level &lt;- function(h) zplot(f,variable=&quot;air&quot;,index=list(time=7),at=list(level=h))
-a &lt;- at_level(700)
-b &lt;- at_level(300)
-stopifnot(identical(a$x,b$x),identical(a$y,b$y))
-p &lt;- zmap(a$z-b$z,coords=list(lat=a$y,lon=a$x),projection=&quot;equalearth&quot;,
-  cmap=&quot;thermal&quot;,label=&quot;Temperature difference (°C)&quot;,border=FALSE,
-  interpolate=&quot;bilinear&quot;,graticule=FALSE,contours=seq(25,55,5),contour_colour=&quot;white&quot;)
-fig &lt;- zfigure(p,title=&quot;Between two pressure levels&quot;,font=12,
-  subtitle=&quot;07    /    July air temperature at 700 hPa minus 300 hPa     ·     1991–2020&quot;,
-  caption=&quot;NOAA NCEP/NCAR Reanalysis 1. Contours every 5 °C. The lower level can intersect high terrain. Bilinear display, 2.5° grid. Coastlines from maps. Equal Earth projection.&quot;)
-
-zsave(fig, &quot;m07.png&quot;, 168, 133, dpi = 242)
-zsave(fig, &quot;m07.pdf&quot;, 168, 133, dpi = 600)</code></pre></details>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Between two pressure levels</span></span>
+<span><span class="co"># How much colder is the air higher up in the atmosphere? We subtract the July</span></span>
+<span><span class="co"># temperature at 300 hPa from the temperature at 700 hPa. The distance between</span></span>
+<span><span class="co"># these two pressure levels varies, so the map shows the difference in °C</span></span>
+<span><span class="co"># between the levels and not the change per kilometre.</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span>cache <span class="ot">&lt;-</span> <span class="fu">Sys.getenv</span>(<span class="st">&quot;ZPLOT_CACHE&quot;</span>, tools<span class="sc">::</span><span class="fu">R_user_dir</span>(<span class="st">&quot;zplot&quot;</span>, <span class="st">&quot;cache&quot;</span>))</span>
+<span><span class="fu">dir.create</span>(cache, <span class="at">recursive =</span> <span class="cn">TRUE</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span>fetch <span class="ot">&lt;-</span> <span class="cf">function</span>(field) {</span>
+<span>  ocean <span class="ot">&lt;-</span> field <span class="sc">==</span> <span class="st">&quot;sst&quot;</span></span>
+<span>  dataset <span class="ot">&lt;-</span> <span class="cf">if</span> (ocean) <span class="st">&quot;noaa.ersst.v5&quot;</span> <span class="cf">else</span> <span class="st">&quot;ncep.reanalysis.derived/pressure&quot;</span></span>
+<span>  url <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(<span class="st">&quot;https://psl.noaa.gov/thredds/fileServer/Datasets/%s/%s.mon.ltm.1991-2020.nc&quot;</span>, dataset, field)</span>
+<span>  f <span class="ot">&lt;-</span> <span class="fu">file.path</span>(cache, <span class="fu">paste0</span>(field, <span class="st">&quot;.nc&quot;</span>))</span>
+<span>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(f)) <span class="fu">download.file</span>(url, f, <span class="at">mode =</span> <span class="st">&quot;wb&quot;</span>)</span>
+<span>  hash <span class="ot">&lt;-</span> <span class="cf">if</span> (ocean) <span class="st">&quot;b4f20ecfbf5e4c9276ff9e72adbf6205663e9efd64a3b1e74a0fcd2b3c72e99f&quot;</span> <span class="cf">else</span></span>
+<span>    <span class="st">&quot;8fe6765d70e72bd99ff97dfb62c78cec69b274d3b0431f2dd8792b6bedd8496d&quot;</span></span>
+<span>  <span class="fu">stopifnot</span>(digest<span class="sc">::</span><span class="fu">digest</span>(<span class="at">file =</span> f, <span class="at">algo =</span> <span class="st">&quot;sha256&quot;</span>) <span class="sc">==</span> hash)</span>
+<span>  f</span>
+<span>}</span>
+<span>f <span class="ot">&lt;-</span> <span class="fu">fetch</span>(<span class="st">&quot;air&quot;</span>)</span>
+<span>at_level <span class="ot">&lt;-</span> <span class="cf">function</span>(h) <span class="fu">zplot</span>(f,<span class="at">variable=</span><span class="st">&quot;air&quot;</span>,<span class="at">index=</span><span class="fu">list</span>(<span class="at">time=</span><span class="dv">7</span>),<span class="at">at=</span><span class="fu">list</span>(<span class="at">level=</span>h))</span>
+<span>a <span class="ot">&lt;-</span> <span class="fu">at_level</span>(<span class="dv">700</span>)</span>
+<span>b <span class="ot">&lt;-</span> <span class="fu">at_level</span>(<span class="dv">300</span>)</span>
+<span><span class="fu">stopifnot</span>(<span class="fu">identical</span>(a<span class="sc">$</span>x,b<span class="sc">$</span>x),<span class="fu">identical</span>(a<span class="sc">$</span>y,b<span class="sc">$</span>y))</span>
+<span>p <span class="ot">&lt;-</span> <span class="fu">zmap</span>(a<span class="sc">$</span>z<span class="sc">-</span>b<span class="sc">$</span>z,<span class="at">coords=</span><span class="fu">list</span>(<span class="at">lat=</span>a<span class="sc">$</span>y,<span class="at">lon=</span>a<span class="sc">$</span>x),<span class="at">projection=</span><span class="st">&quot;equalearth&quot;</span>,</span>
+<span>  <span class="at">cmap=</span><span class="st">&quot;thermal&quot;</span>,<span class="at">label=</span><span class="st">&quot;Temperature difference (°C)&quot;</span>,<span class="at">border=</span><span class="cn">FALSE</span>,</span>
+<span>  <span class="at">interpolate=</span><span class="st">&quot;bilinear&quot;</span>,<span class="at">graticule=</span><span class="cn">FALSE</span>,<span class="at">contours=</span><span class="fu">seq</span>(<span class="dv">25</span>,<span class="dv">55</span>,<span class="dv">5</span>),<span class="at">contour_colour=</span><span class="st">&quot;white&quot;</span>)</span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(p,<span class="at">title=</span><span class="st">&quot;Between two pressure levels&quot;</span>,<span class="at">font=</span><span class="dv">12</span>,</span>
+<span>  <span class="at">subtitle=</span><span class="st">&quot;07    /    July air temperature at 700 hPa minus 300 hPa     ·     1991–2020&quot;</span>,</span>
+<span>  <span class="at">caption=</span><span class="st">&quot;NOAA NCEP/NCAR Reanalysis 1. Contours every 5 °C. The lower level can intersect high terrain. Bilinear display, 2.5° grid. Coastlines from maps. Equal Earth projection.&quot;</span>)</span>
+<span></span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;m07.png&quot;</span>, <span class="dv">168</span>, <span class="dv">133</span>, <span class="at">dpi =</span> <span class="dv">242</span>)</span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;m07.pdf&quot;</span>, <span class="dv">168</span>, <span class="dv">133</span>, <span class="at">dpi =</span> <span class="dv">600</span>)</span></code></pre></div>
+</details>
 <p class="fine">You will also need digest. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zmap.html"><code>zmap()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="m06.html">← The reach of tropical surface water</a><a href="m08.html">A thousand kilometres from shore →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>

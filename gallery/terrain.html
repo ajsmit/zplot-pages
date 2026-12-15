@@ -4,148 +4,64 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="paper wide"><span class="tag">Gallery   /   11</span><h1>Terrain</h1><p class="lead">Elevation and slope at Maunga Whau with labelled index contours.</p><figure><a href="../img/terrain.png"><img src="../img/terrain.png" alt="Terrain. Elevation and slope at Maunga Whau with labelled index contours"></a></figure><div class="tools"><a class="button" href="../code/gallery05.R" download>Download R script ↓</a><a class="button" href="../img/terrain.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><pre><code>dir.create(&quot;man/figures&quot;, recursive=TRUE, showWarnings=FALSE)
-# Run from the checkout. The first argument is a Natural Earth cache.
-# Install heatwaveR, heatwave3 and vegan to regenerate all examples.
-library(zplot)
-# Optional local cache supplied as the first script argument.
-args &lt;- commandArgs(TRUE)
-cache &lt;- if (length(args)) args[1] else tempdir()
-dir.create(cache, showWarnings = FALSE, recursive = TRUE)
-dir.create(&quot;output&quot;, showWarnings = FALSE)
-fetch &lt;- function(file, url, sha, magic) {
-    path &lt;- file.path(cache, file)
-    if (!file.exists(path)) download.file(url, path, mode = &quot;wb&quot;, quiet = TRUE)
-    stopifnot(identical(readBin(path, &quot;raw&quot;, length(magic)), as.raw(magic)),
-              digest::digest(file = path, algo = &quot;sha256&quot;) == sha)
-    path
-}
-natural &lt;- function(name, sha, file = paste0(name, &quot;.zip&quot;)) {
-    kind &lt;- if (grepl(&quot;places&quot;, name)) &quot;cultural&quot; else &quot;physical&quot;
-    url &lt;- paste0(&quot;https://naturalearth.s3.amazonaws.com/&quot;, substr(name, 1, 3),
-                  &quot;_&quot;, kind, &quot;/ne_&quot;, name, &quot;.zip&quot;)
-    path &lt;- fetch(file, url, sha, c(80, 75, 3, 4))
-    folder &lt;- tempfile()
-    unzip(path, exdir = folder)
-    sf::st_read(file.path(folder, paste0(&quot;ne_&quot;, name, &quot;.shp&quot;)), quiet = TRUE)
-}
-proof &lt;- function(fig, name, width, height, dpi = 210) {
-    zsave(fig, paste0(&quot;man/figures/&quot;, name, &quot;.png&quot;), width, height, dpi)
-    zsave(fig, paste0(&quot;output/&quot;, name, &quot;.pdf&quot;), width, height, 450)
-}
-
-draw &lt;- function(fig,name,w,h) {
-    if (inherits(fig,&quot;zfigure&quot;)) fig$font &lt;- 9
-    proof(fig,name,w,h,190)
-}
-
-# Both detectors run outside zplot on identical input and thresholds.
-data(&quot;sst_WA&quot;,package=&quot;heatwaveR&quot;)
-daily &lt;- heatwaveR::ts2clm(sst_WA,climatologyPeriod=c(&quot;1982-01-01&quot;,&quot;2011-12-31&quot;))
-record &lt;- heatwaveR::detect_event(daily)
-d &lt;- record$climatology
-flags &lt;- heatwave3::detect_event_array3(d$temp,d$seas,d$thresh,
-    outputs=c(&quot;event_no&quot;,&quot;category&quot;,&quot;intensity&quot;))
-hw &lt;- zdaily(data.frame(d[c(&quot;t&quot;,&quot;temp&quot;,&quot;seas&quot;,&quot;thresh&quot;)],flags))
-stopifnot(identical(hw$events$date_start,record$event$date_start),
-          identical(hw$events$date_end,record$event$date_end),
-          max(abs(hw$events$intensity_max-record$event$intensity_max))&lt;.001)
-message(nrow(hw$events),&quot; matching intervals&quot;)
-a &lt;- zflame(hw,as.Date(c(&quot;2010-11-01&quot;,&quot;2011-05-01&quot;)),title=&quot;a    Daily sea surface temperature&quot;)
-b &lt;- zlolli(zevents(record),title=&quot;b    Events by peak date&quot;,label=&quot;Peak intensity (\u00b0C)&quot;)
-draw(zfigure(a,b,title=&quot;Marine heatwaves off Western Australia&quot;,
-    subtitle=&quot;Daily observations in black, seasonal mean in blue and threshold in dashes&quot;,
-    caption=paste(&quot;Red shading marks event exceedances. Pale shading marks other excursions.&quot;,
-                  &quot;The three largest peaks appear in red. Source: heatwaveR sst_WA, 1982 to 2011 baseline.&quot;)),
-    &quot;thermal-events&quot;,180,158)
-
-# Topographic example using the native 10 m spacing of datasets::volcano.
-v &lt;- volcano[,ncol(volcano):1]
-elevation &lt;- zplot(v,coords=list(northing=seq(0,by=10,length.out=nrow(v)),
-                                 easting=seq(0,by=10,length.out=ncol(v))),
-    aspect=&quot;equal&quot;,x=&quot;easting&quot;,xlab=&quot;Easting (m)&quot;,ylab=&quot;Northing (m)&quot;,units=&quot;m&quot;,
-    cmap=c(&quot;#264E4A&quot;,&quot;#619079&quot;,&quot;#AFBF90&quot;,&quot;#ECD6A3&quot;,&quot;#BE835B&quot;,&quot;#844B3C&quot;),
-    label=&quot;Elevation (m)&quot;,contours=seq(100,190,5),index_contours=seq(100,180,20),
-    contour_colour=&quot;#122D34B5&quot;,contour_size=7,contour_width=.42,index_width=.9,
-    interpolate=&quot;cubic&quot;,title=&quot;a    Elevation&quot;)
-elevation &lt;- zrelief(elevation,repeat_mm=52)
-slope &lt;- zterrain(elevation,&quot;slope&quot;)
-slope$title &lt;- &quot;b    Slope&quot;
-slope$palette &lt;- hcl.colors(256,&quot;YlOrRd&quot;,rev=TRUE)
-draw(zfigure(elevation,slope,ncol=2,title=&quot;Topography of Maunga Whau&quot;,
-    subtitle=&quot;Auckland, New Zealand    /    Local grid coordinates&quot;,
-    caption=&quot;Source: R volcano data on a 10 m grid. Contours every 5 m with 20 m index contours.&quot;),
-    &quot;terrain&quot;,180,158)
-
-# Curved survey strips cross the coast. Land covers the water-only marks.
-iy &lt;- 0:12
-ix &lt;- 0:11
-lon &lt;- outer(iy,ix,function(i,j) 13+j*.72+i*.28+.18*sin(i/3))
-lat &lt;- outer(iy,ix,function(i,j) -37.9+i*.52+.16*sin(j*.6))
-obs &lt;- outer(1:12,1:11,function(i,j) sin((i-j)/4)+.3*cos(j))
-obs[1:12,4:5] &lt;- NA
-obs[1:6,10] &lt;- NA
-coast &lt;- zearth_data(10,layers=c(&quot;land&quot;,&quot;rivers&quot;,&quot;coast&quot;),cache=cache)
-extent &lt;- c(14,25,-37.5,-31.5)
-p &lt;- zmesh(obs,lon,lat,projection=&quot;mercator&quot;,extent=extent,cmap=&quot;anomaly&quot;,label=&quot;Simulated anomaly&quot;,
-           limits=c(-1.3,1.3),title=&quot;a    Oblique survey grid&quot;,missing=&quot;white&quot;) |&gt;
-    zmissing(spacing_mm=2.1,width_mm=.11) |&gt; zearth(coast) |&gt;
-    zcartography(frame=TRUE,labels=&quot;none&quot;,north=&quot;true&quot;,scale_km=100,at=c(15,-36.1))
-x &lt;- seq(13,26,length.out=47)
-y &lt;- seq(-38,-31,length.out=33)
-u &lt;- outer(y,x,function(y,x) -.7+.6*cos((y+35.7)*2)+.25*sin(x))
-v &lt;- outer(y,x,function(y,x) .28*sin(x*2)+.25*cos(y))
-flow &lt;- zplot(sqrt(u^2+v^2),coords=list(lat=y,lon=x),cmap=&quot;tide&quot;,label=&quot;Simulated speed (m/s)&quot;,
-              interpolate=&quot;bilinear&quot;,title=&quot;b    Current speed and direction&quot;)
-q &lt;- zmap(flow,projection=&quot;mercator&quot;,extent=extent,coast=FALSE,graticule=FALSE) |&gt;
-    zvectors(u,v,spacing_mm=5.5,length_mm=3.5,colour=&quot;#FFFFFFE8&quot;) |&gt;
-    zearth(coast) |&gt; zframe(interval=1,label_interval=2,width_mm=.8)
-draw(zfigure(p,q,ncol=2,title=&quot;South African shelf waters&quot;,
-    subtitle=&quot;Simulated survey coverage and velocity    /    Mercator projection&quot;,
-    caption=&quot;Natural Earth coastline, rivers and land at 1:10 million. Cross-hatching marks unsampled cells.&quot;),
-    &quot;swath&quot;,185,119)
-
-# The vectors, streamlines and rose use the same simulated velocities.
-grid &lt;- list(y=y,x=x)
-wind &lt;- zplot(8*sqrt(u^2+v^2),coords=grid,cmap=rev(hcl.colors(256,&quot;BluYl&quot;)),
-              xlab=&quot;x (km)&quot;,ylab=&quot;y (km)&quot;,label=&quot;Speed (m/s)&quot;,interpolate=&quot;bilinear&quot;)
-wind$x &lt;- seq(0,130,length.out=ncol(u))
-wind$y &lt;- seq(0,70,length.out=nrow(u))
-a &lt;- zbarbs(wind,8*u,8*v,units=&quot;m/s&quot;,length_mm=5,spacing_mm=9,hemisphere=&quot;south&quot;)
-a$title &lt;- &quot;a    Wind barbs&quot;
-b &lt;- zstream(wind,u,v,seeds=as.matrix(expand.grid(x=c(8,64,113),y=seq(5,65,10))),
-             steps=240,colour=&quot;#1B3648B0&quot;)
-b$title &lt;- &quot;b    Streamlines&quot;
-r &lt;- zrose(c(8*sqrt(u^2+v^2)),c(atan2(-u,-v)*180/pi),breaks=c(0,4,8,12,Inf),
-           title=&quot;c    Wind origins&quot;)
-s &lt;- zskewt(c(1000,925,850,700,600,500,400,300,250,200),
-            c(23,18,15,7,0,-9,-20,-34,-42,-54),c(19,16,8,3,-10,-20,-27,-44,-52,-60),
-            title=&quot;d    Temperature and dew point&quot;)
-draw(zfigure(a,b,r,s,ncol=2,title=&quot;Wind and atmospheric structure&quot;,
-    subtitle=&quot;Simulated Southern Hemisphere wind field and vertical sounding&quot;,
-    caption=&quot;Barb values in knots. The red and teal profiles show air temperature and dew point, respectively.&quot;),
-    &quot;weather&quot;,185,201)
-
-# Community observations and compositional data.
-data(&quot;dune&quot;,package=&quot;vegan&quot;)
-data(&quot;dune.env&quot;,package=&quot;vegan&quot;)
-dist &lt;- vegan::vegdist(dune)
-scores &lt;- stats::cmdscale(dist,k=2)
-colnames(scores) &lt;- c(&quot;Coordinate 1&quot;,&quot;Coordinate 2&quot;)
-a &lt;- zordination(scores,dune.env$Management,title=&quot;a    Bray-Curtis distances&quot;)
-b &lt;- zdistribution(rowSums(dune),&quot;box&quot;,dune.env$Management,raw=TRUE,title=&quot;b    Total abundance score&quot;)
-most &lt;- order(colSums(dune),decreasing=TRUE)[1:3]
-cplot &lt;- zternary(dune[,most],normalise=TRUE,title=&quot;c    Relative abundance&quot;)
-dplot &lt;- zabundance(t(as.matrix(dune[1:9,most])),title=&quot;d    Selected sites&quot;)
-dplot$xlab &lt;- &quot;Site&quot;
-dplot$ylab &lt;- &quot;&quot;
-draw(zfigure(a,b,cplot,dplot,ncol=2,title=&quot;Plant communities in Dutch dune meadows&quot;,
-    subtitle=&quot;Management groups and three common taxa&quot;,
-    caption=&quot;Source: vegan dune and dune.env. Site scores use principal coordinates. The ternary plot uses within-site proportions.&quot;),
-    &quot;dunes&quot;,185,182)</code></pre></details>
-<p class="fine">You will also need digest, heatwave3, heatwaveR, sf, vegan. Some of these scripts produce several figures, so run the script in an empty directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
-<div class="row"><a href="../reference/zabundance.html"><code>zabundance()</code></a> &nbsp; <a href="../reference/zbarbs.html"><code>zbarbs()</code></a> &nbsp; <a href="../reference/zcartography.html"><code>zcartography()</code></a> &nbsp; <a href="../reference/zdaily.html"><code>zdaily()</code></a> &nbsp; <a href="../reference/zdistribution.html"><code>zdistribution()</code></a> &nbsp; <a href="../reference/zearth.html"><code>zearth()</code></a> &nbsp; <a href="../reference/zearth_data.html"><code>zearth_data()</code></a> &nbsp; <a href="../reference/zevents.html"><code>zevents()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zflame.html"><code>zflame()</code></a> &nbsp; <a href="../reference/zframe.html"><code>zframe()</code></a> &nbsp; <a href="../reference/zlolli.html"><code>zlolli()</code></a> &nbsp; <a href="../reference/zmap.html"><code>zmap()</code></a> &nbsp; <a href="../reference/zmesh.html"><code>zmesh()</code></a> &nbsp; <a href="../reference/zmissing.html"><code>zmissing()</code></a> &nbsp; <a href="../reference/zordination.html"><code>zordination()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zrelief.html"><code>zrelief()</code></a> &nbsp; <a href="../reference/zrose.html"><code>zrose()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zskewt.html"><code>zskewt()</code></a> &nbsp; <a href="../reference/zstream.html"><code>zstream()</code></a> &nbsp; <a href="../reference/zternary.html"><code>zternary()</code></a> &nbsp; <a href="../reference/zterrain.html"><code>zterrain()</code></a> &nbsp; <a href="../reference/zvectors.html"><code>zvectors()</code></a></div><div class="pager"><a href="thermal-events.html">← Heatwaves</a><a href="geology.html">Groundwater →</a></div></div></main>
+<main><div class="paper wide"><span class="tag">Gallery   /   11</span><h1>Terrain</h1><p class="lead">Elevation and slope at Maunga Whau with labelled index contours.</p><figure><a href="../img/terrain.png"><img src="../img/terrain.png" alt="Terrain. Elevation and slope at Maunga Whau with labelled index contours"></a></figure><div class="tools"><a class="button" href="../code/terrain.R" download>Download R script ↓</a><a class="button" href="../img/terrain.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># The elevation and slope of a volcano</span></span>
+<span><span class="co"># Where is Maunga Whau in Auckland steepest? We draw the elevation, and then</span></span>
+<span><span class="co"># calculate the slope from the same grid.</span></span>
+<span></span>
+<span><span class="co"># Load the package</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span></span>
+<span><span class="co"># Turn the matrix so that north is at the top and east is on the right</span></span>
+<span>elevation <span class="ot">&lt;-</span> volcano[, <span class="fu">ncol</span>(volcano)<span class="sc">:</span><span class="dv">1</span>]</span>
+<span></span>
+<span><span class="co"># The rows and columns are 10 m apart</span></span>
+<span>northing <span class="ot">&lt;-</span> <span class="dv">10</span> <span class="sc">*</span> (<span class="fu">seq_len</span>(<span class="fu">nrow</span>(elevation)) <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span>easting <span class="ot">&lt;-</span> <span class="dv">10</span> <span class="sc">*</span> (<span class="fu">seq_len</span>(<span class="fu">ncol</span>(elevation)) <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span></span>
+<span><span class="co"># Draw the elevation</span></span>
+<span>height <span class="ot">&lt;-</span> <span class="fu">zplot</span>(</span>
+<span>  elevation,</span>
+<span>  <span class="at">coords =</span> <span class="fu">list</span>(<span class="at">northing =</span> northing, <span class="at">easting =</span> easting),</span>
+<span>  <span class="at">x =</span> <span class="st">&quot;easting&quot;</span>,</span>
+<span>  <span class="at">units =</span> <span class="st">&quot;m&quot;</span>,</span>
+<span>  <span class="at">aspect =</span> <span class="st">&quot;equal&quot;</span>,</span>
+<span>  <span class="at">interpolate =</span> <span class="st">&quot;cubic&quot;</span>,</span>
+<span>  <span class="at">cmap =</span> <span class="fu">c</span>(<span class="st">&quot;#264E4A&quot;</span>, <span class="st">&quot;#619079&quot;</span>, <span class="st">&quot;#AFBF90&quot;</span>, <span class="st">&quot;#ECD6A3&quot;</span>, <span class="st">&quot;#BE835B&quot;</span>, <span class="st">&quot;#844B3C&quot;</span>),</span>
+<span>  <span class="at">contours =</span> <span class="fu">seq</span>(<span class="dv">100</span>, <span class="dv">190</span>, <span class="at">by =</span> <span class="dv">5</span>),</span>
+<span>  <span class="at">index_contours =</span> <span class="fu">seq</span>(<span class="dv">100</span>, <span class="dv">180</span>, <span class="at">by =</span> <span class="dv">20</span>), <span class="co"># Thicker lines every 20 m</span></span>
+<span>  <span class="at">contour_colour =</span> <span class="st">&quot;#122D34B5&quot;</span>,</span>
+<span>  <span class="at">contour_size =</span> <span class="dv">7</span>,</span>
+<span>  <span class="at">contour_width =</span> <span class="fl">0.42</span>,</span>
+<span>  <span class="at">index_width =</span> <span class="fl">0.9</span>,</span>
+<span>  <span class="at">label =</span> <span class="st">&quot;Elevation (m)&quot;</span>,</span>
+<span>  <span class="at">xlab =</span> <span class="st">&quot;Easting (m)&quot;</span>,</span>
+<span>  <span class="at">ylab =</span> <span class="st">&quot;Northing (m)&quot;</span>,</span>
+<span>  <span class="at">title =</span> <span class="st">&quot;a    Elevation&quot;</span></span>
+<span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="co"># Repeat the labels along the contours</span></span>
+<span>  <span class="fu">zrelief</span>(<span class="at">repeat_mm =</span> <span class="dv">52</span>)</span>
+<span></span>
+<span><span class="co"># Calculate the slope</span></span>
+<span>slope <span class="ot">&lt;-</span> <span class="fu">zterrain</span>(height, <span class="st">&quot;slope&quot;</span>)</span>
+<span>slope<span class="sc">$</span>title <span class="ot">&lt;-</span> <span class="st">&quot;b    Slope&quot;</span></span>
+<span>slope<span class="sc">$</span>palette <span class="ot">&lt;-</span> <span class="fu">hcl.colors</span>(<span class="dv">256</span>, <span class="st">&quot;YlOrRd&quot;</span>, <span class="at">rev =</span> <span class="cn">TRUE</span>)</span>
+<span></span>
+<span><span class="co"># Place the panels side by side</span></span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(</span>
+<span>  height, slope,</span>
+<span>  <span class="at">ncol =</span> <span class="dv">2</span>,</span>
+<span>  <span class="at">font =</span> <span class="dv">9</span>,</span>
+<span>  <span class="at">title =</span> <span class="st">&quot;Topography of Maunga Whau&quot;</span>,</span>
+<span>  <span class="at">subtitle =</span> <span class="st">&quot;Auckland, New Zealand    /    Local grid coordinates&quot;</span>,</span>
+<span>  <span class="at">caption =</span> <span class="st">&quot;Source: R volcano data on a 10 m grid. Contours every 5 m with 20 m index contours.&quot;</span></span>
+<span>)</span>
+<span></span>
+<span><span class="co"># Save the figure (width and height in mm)</span></span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;terrain.png&quot;</span>, <span class="at">width =</span> <span class="dv">180</span>, <span class="at">height =</span> <span class="dv">158</span>, <span class="at">dpi =</span> <span class="dv">190</span>)</span></code></pre></div>
+</details>
+<p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zrelief.html"><code>zrelief()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zterrain.html"><code>zterrain()</code></a></div><div class="pager"><a href="thermal-events.html">← Heatwaves</a><a href="geology.html">Groundwater →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

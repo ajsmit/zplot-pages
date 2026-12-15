@@ -5,40 +5,41 @@
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html" aria-current="page">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
 <main><div class="paper wide"><span class="tag">06   /   Oceanography</span><h1>The reach of tropical surface water</h1><p class="lead">For how many months of the year is the sea surface at 28 °C or warmer? We count the months in each cell, using the mean conditions for 1991–2020. A cell must have data for all 12 months. Otherwise, missing months would make the warm season look shorter than it is.</p><figure><a href="../img/m06.png"><img src="../img/m06.png" alt="The reach of tropical surface water. For how many months of the year is the sea surface at 28 °C or warmer? We count the months in each cell, using the mean conditions for 1991–2020. A cell must have data for all 12 months. Otherwise, missing months would make the warm season look shorter than it is."></a></figure><div class="tools"><a class="button" href="../print/m06.pdf" download>Publication PDF ↓</a><a class="button" href="../print/m06-A2.pdf" download>A2 poster PDF ↓</a></div><p class="fine">The first time that you run the script, it may download public data files. <a href="../design.html#sources">Data and projection notes</a></p><div class="tools"><a class="button" href="../code/m06.R" download>Download R script ↓</a><a class="button" href="../img/m06.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><pre><code># The reach of tropical surface water
-# For how many months of the year is the sea surface at 28 °C or warmer? We
-# count the months in each cell, using the mean conditions for 1991–2020. A cell
-# must have data for all 12 months. Otherwise, missing months would make the
-# warm season look shorter than it is.
-library(zplot)
-cache &lt;- Sys.getenv(&quot;ZPLOT_CACHE&quot;, tools::R_user_dir(&quot;zplot&quot;, &quot;cache&quot;))
-dir.create(cache, recursive = TRUE, showWarnings = FALSE)
-fetch &lt;- function(field) {
-  ocean &lt;- field == &quot;sst&quot;
-  dataset &lt;- if (ocean) &quot;noaa.ersst.v5&quot; else &quot;ncep.reanalysis.derived/pressure&quot;
-  url &lt;- sprintf(&quot;https://psl.noaa.gov/thredds/fileServer/Datasets/%s/%s.mon.ltm.1991-2020.nc&quot;, dataset, field)
-  f &lt;- file.path(cache, paste0(field, &quot;.nc&quot;))
-  if (!file.exists(f)) download.file(url, f, mode = &quot;wb&quot;)
-  hash &lt;- if (ocean) &quot;b4f20ecfbf5e4c9276ff9e72adbf6205663e9efd64a3b1e74a0fcd2b3c72e99f&quot; else
-    &quot;8fe6765d70e72bd99ff97dfb62c78cec69b274d3b0431f2dd8792b6bedd8496d&quot;
-  stopifnot(digest::digest(file = f, algo = &quot;sha256&quot;) == hash)
-  f
-}
-f &lt;- fetch(&quot;sst&quot;)
-months &lt;- lapply(1:12, function(i) zplot(f,variable=&quot;sst&quot;,index=list(time=i)))
-a &lt;- months[[1]]
-n &lt;- Reduce(&quot;+&quot;,lapply(months,function(x) x$z &gt;= 28))
-p &lt;- zmap(n,coords=list(lat=a$y,lon=a$x),projection=&quot;mercator&quot;,extent=c(25,158,-26,30),
-  central_longitude=90,coast=FALSE,graticule=FALSE,cmap=&quot;Viridis&quot;,limits=c(0,12),
-  label=&quot;Months at or above 28 °C&quot;) |&gt;
-  zearth(scale=50,layers=c(&quot;land&quot;,&quot;coast&quot;),cache=cache,download=TRUE,key=FALSE) |&gt;
-  zframe(interval=5,label_interval=20,width_mm=1)
-fig &lt;- zfigure(p,title=&quot;The reach of tropical surface water&quot;,font=12,
-  subtitle=&quot;06    /    Indian Ocean and western Pacific     ·     1991–2020&quot;,
-  caption=&quot;NOAA ERSST v5. Counts from twelve monthly climatologies on the native 2° grid. Grey indicates incomplete coverage. Natural Earth, 1:50 million. Mercator projection.&quot;)
-
-zsave(fig, &quot;m06.png&quot;, 168, 133, dpi = 242)
-zsave(fig, &quot;m06.pdf&quot;, 168, 133, dpi = 600)</code></pre></details>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># The reach of tropical surface water</span></span>
+<span><span class="co"># For how many months of the year is the sea surface at 28 °C or warmer? We</span></span>
+<span><span class="co"># count the months in each cell, using the mean conditions for 1991–2020. A cell</span></span>
+<span><span class="co"># must have data for all 12 months. Otherwise, missing months would make the</span></span>
+<span><span class="co"># warm season look shorter than it is.</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span>cache <span class="ot">&lt;-</span> <span class="fu">Sys.getenv</span>(<span class="st">&quot;ZPLOT_CACHE&quot;</span>, tools<span class="sc">::</span><span class="fu">R_user_dir</span>(<span class="st">&quot;zplot&quot;</span>, <span class="st">&quot;cache&quot;</span>))</span>
+<span><span class="fu">dir.create</span>(cache, <span class="at">recursive =</span> <span class="cn">TRUE</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span>fetch <span class="ot">&lt;-</span> <span class="cf">function</span>(field) {</span>
+<span>  ocean <span class="ot">&lt;-</span> field <span class="sc">==</span> <span class="st">&quot;sst&quot;</span></span>
+<span>  dataset <span class="ot">&lt;-</span> <span class="cf">if</span> (ocean) <span class="st">&quot;noaa.ersst.v5&quot;</span> <span class="cf">else</span> <span class="st">&quot;ncep.reanalysis.derived/pressure&quot;</span></span>
+<span>  url <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(<span class="st">&quot;https://psl.noaa.gov/thredds/fileServer/Datasets/%s/%s.mon.ltm.1991-2020.nc&quot;</span>, dataset, field)</span>
+<span>  f <span class="ot">&lt;-</span> <span class="fu">file.path</span>(cache, <span class="fu">paste0</span>(field, <span class="st">&quot;.nc&quot;</span>))</span>
+<span>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(f)) <span class="fu">download.file</span>(url, f, <span class="at">mode =</span> <span class="st">&quot;wb&quot;</span>)</span>
+<span>  hash <span class="ot">&lt;-</span> <span class="cf">if</span> (ocean) <span class="st">&quot;b4f20ecfbf5e4c9276ff9e72adbf6205663e9efd64a3b1e74a0fcd2b3c72e99f&quot;</span> <span class="cf">else</span></span>
+<span>    <span class="st">&quot;8fe6765d70e72bd99ff97dfb62c78cec69b274d3b0431f2dd8792b6bedd8496d&quot;</span></span>
+<span>  <span class="fu">stopifnot</span>(digest<span class="sc">::</span><span class="fu">digest</span>(<span class="at">file =</span> f, <span class="at">algo =</span> <span class="st">&quot;sha256&quot;</span>) <span class="sc">==</span> hash)</span>
+<span>  f</span>
+<span>}</span>
+<span>f <span class="ot">&lt;-</span> <span class="fu">fetch</span>(<span class="st">&quot;sst&quot;</span>)</span>
+<span>months <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">12</span>, <span class="cf">function</span>(i) <span class="fu">zplot</span>(f,<span class="at">variable=</span><span class="st">&quot;sst&quot;</span>,<span class="at">index=</span><span class="fu">list</span>(<span class="at">time=</span>i)))</span>
+<span>a <span class="ot">&lt;-</span> months[[<span class="dv">1</span>]]</span>
+<span>n <span class="ot">&lt;-</span> <span class="fu">Reduce</span>(<span class="st">&quot;+&quot;</span>,<span class="fu">lapply</span>(months,<span class="cf">function</span>(x) x<span class="sc">$</span>z <span class="sc">&gt;=</span> <span class="dv">28</span>))</span>
+<span>p <span class="ot">&lt;-</span> <span class="fu">zmap</span>(n,<span class="at">coords=</span><span class="fu">list</span>(<span class="at">lat=</span>a<span class="sc">$</span>y,<span class="at">lon=</span>a<span class="sc">$</span>x),<span class="at">projection=</span><span class="st">&quot;mercator&quot;</span>,<span class="at">extent=</span><span class="fu">c</span>(<span class="dv">25</span>,<span class="dv">158</span>,<span class="sc">-</span><span class="dv">26</span>,<span class="dv">30</span>),</span>
+<span>  <span class="at">central_longitude=</span><span class="dv">90</span>,<span class="at">coast=</span><span class="cn">FALSE</span>,<span class="at">graticule=</span><span class="cn">FALSE</span>,<span class="at">cmap=</span><span class="st">&quot;Viridis&quot;</span>,<span class="at">limits=</span><span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">12</span>),</span>
+<span>  <span class="at">label=</span><span class="st">&quot;Months at or above 28 °C&quot;</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zearth</span>(<span class="at">scale=</span><span class="dv">50</span>,<span class="at">layers=</span><span class="fu">c</span>(<span class="st">&quot;land&quot;</span>,<span class="st">&quot;coast&quot;</span>),<span class="at">cache=</span>cache,<span class="at">download=</span><span class="cn">TRUE</span>,<span class="at">key=</span><span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zframe</span>(<span class="at">interval=</span><span class="dv">5</span>,<span class="at">label_interval=</span><span class="dv">20</span>,<span class="at">width_mm=</span><span class="dv">1</span>)</span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(p,<span class="at">title=</span><span class="st">&quot;The reach of tropical surface water&quot;</span>,<span class="at">font=</span><span class="dv">12</span>,</span>
+<span>  <span class="at">subtitle=</span><span class="st">&quot;06    /    Indian Ocean and western Pacific     ·     1991–2020&quot;</span>,</span>
+<span>  <span class="at">caption=</span><span class="st">&quot;NOAA ERSST v5. Counts from twelve monthly climatologies on the native 2° grid. Grey indicates incomplete coverage. Natural Earth, 1:50 million. Mercator projection.&quot;</span>)</span>
+<span></span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;m06.png&quot;</span>, <span class="dv">168</span>, <span class="dv">133</span>, <span class="at">dpi =</span> <span class="dv">242</span>)</span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;m06.pdf&quot;</span>, <span class="dv">168</span>, <span class="dv">133</span>, <span class="at">dpi =</span> <span class="dv">600</span>)</span></code></pre></div>
+</details>
 <p class="fine">You will also need digest. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zearth.html"><code>zearth()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zframe.html"><code>zframe()</code></a> &nbsp; <a href="../reference/zmap.html"><code>zmap()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="m05.html">← Waterways of the lower Amazon</a><a href="m07.html">Between two pressure levels →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>

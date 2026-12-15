@@ -9,19 +9,20 @@
 <p class="fine">For this lesson you need zplot. <a href="../design.html#installation">Setup instructions</a></p>
 <h2>Simulate a moving patch</h2><p>We will simulate a patch of high signal that moves east by one kilometre per day. Rows hold the northing, columns hold the easting, and the third dimension holds the day. Distances are in kilometres.</p>
 <p>The function <code>patch()</code> returns the matrix for one day. Inside it, <code>outer()</code> calculates the signal for every combination of northing and easting. We then use <code>sapply()</code> to run <code>patch()</code> for each day and combine the 15 matrices into an array. Check that <code>dim(a)</code> returns the number of rows, columns and days that you expect.</p>
-<pre><code>library(zplot)
-# Coordinates in km and days
-y &lt;- 0:20
-x &lt;- 0:30
-day &lt;- 1:15
-# The patch on one day, as a matrix
-patch &lt;- function(d) {
-  outer(y, x, function(y, x) exp(-((x - d - 5)^2 + (y - 10)^2) / 18))
-}
-# Repeat for every day and combine the matrices in an array
-a &lt;- sapply(day, patch, simplify = &quot;array&quot;)
-# Rows, columns and days
-print(dim(a))</code></pre>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">library</span>(zplot)</span>
+<span><span class="co"># Coordinates in km and days</span></span>
+<span>y <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">20</span></span>
+<span>x <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">30</span></span>
+<span>day <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">15</span></span>
+<span><span class="co"># The patch on one day, as a matrix</span></span>
+<span>patch <span class="ot">&lt;-</span> <span class="cf">function</span>(d) {</span>
+<span>  <span class="fu">outer</span>(y, x, <span class="cf">function</span>(y, x) <span class="fu">exp</span>(<span class="sc">-</span>((x <span class="sc">-</span> d <span class="sc">-</span> <span class="dv">5</span>)<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> (y <span class="sc">-</span> <span class="dv">10</span>)<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> <span class="dv">18</span>))</span>
+<span>}</span>
+<span><span class="co"># Repeat for every day and combine the matrices in an array</span></span>
+<span>a <span class="ot">&lt;-</span> <span class="fu">sapply</span>(day, patch, <span class="at">simplify =</span> <span class="st">&quot;array&quot;</span>)</span>
+<span><span class="co"># Rows, columns and days</span></span>
+<span><span class="fu">print</span>(<span class="fu">dim</span>(a))</span></code></pre></div>
+
 <h2>Take two slices</h2><p>For the map, we fix the time and keep both spatial dimensions. For the time series, we fix the northing and the easting, and keep all the days. We can tell <code>zplot()</code> which values to fix in two ways:</p>
 <ul>
 <li><code>at</code> selects by <strong>coordinate</strong>. Its values are in the units of the axis, so <code>at = list(y = 10, x = 11)</code> is the station at 10 km north and 11 km east.</li>
@@ -29,39 +30,41 @@ print(dim(a))</code></pre>
 </ul>
 <p>Both select the same station. Why do the numbers differ? Our distances start at 0 km, so 0 km is at position 1, and 10 km is at position 11. The days start at one, so day 6 is also at position 6, and <code>at = list(time = 6)</code> and <code>index = list(time = 6)</code> give the same map. This agreement is a coincidence of how we numbered the days.</p>
 <p>I recommend <code>at</code> whenever you know the coordinate, because the code then states the place or the day that you want. The value must match a coordinate exactly. For example, <code>at = list(y = 10.4)</code> gives an error, because there is no row at 10.4 km. Use <code>index</code> when you want a position regardless of its coordinate, such as the first time step in a file.</p>
-<pre><code># Name the dimensions in array order
-xy &lt;- list(y = y, x = x, time = day)
-# A map: fix the day
-p &lt;- zplot(
-  a,
-  coords = xy,
-  at = list(time = 6),
-  title = &quot;Day 6&quot;,
-  label = &quot;Signal&quot;,
-  xlab = &quot;East (km)&quot;,
-  ylab = &quot;North (km)&quot;
-)
-# A time series: fix the north and east coordinates (km)
-q &lt;- zplot(
-  a,
-  coords = xy,
-  at = list(y = 10, x = 11),
-  type = &quot;line&quot;,
-  xlab = &quot;Day&quot;,
-  ylab = &quot;Signal&quot;,
-  title = &quot;Fixed station&quot;
-)
-fig &lt;- zfigure(p, q, ncol = 2, font = 9)
-print(fig)</code></pre>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Name the dimensions in array order</span></span>
+<span>xy <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">y =</span> y, <span class="at">x =</span> x, <span class="at">time =</span> day)</span>
+<span><span class="co"># A map: fix the day</span></span>
+<span>p <span class="ot">&lt;-</span> <span class="fu">zplot</span>(</span>
+<span>  a,</span>
+<span>  <span class="at">coords =</span> xy,</span>
+<span>  <span class="at">at =</span> <span class="fu">list</span>(<span class="at">time =</span> <span class="dv">6</span>),</span>
+<span>  <span class="at">title =</span> <span class="st">&quot;Day 6&quot;</span>,</span>
+<span>  <span class="at">label =</span> <span class="st">&quot;Signal&quot;</span>,</span>
+<span>  <span class="at">xlab =</span> <span class="st">&quot;East (km)&quot;</span>,</span>
+<span>  <span class="at">ylab =</span> <span class="st">&quot;North (km)&quot;</span></span>
+<span>)</span>
+<span><span class="co"># A time series: fix the north and east coordinates (km)</span></span>
+<span>q <span class="ot">&lt;-</span> <span class="fu">zplot</span>(</span>
+<span>  a,</span>
+<span>  <span class="at">coords =</span> xy,</span>
+<span>  <span class="at">at =</span> <span class="fu">list</span>(<span class="at">y =</span> <span class="dv">10</span>, <span class="at">x =</span> <span class="dv">11</span>),</span>
+<span>  <span class="at">type =</span> <span class="st">&quot;line&quot;</span>,</span>
+<span>  <span class="at">xlab =</span> <span class="st">&quot;Day&quot;</span>,</span>
+<span>  <span class="at">ylab =</span> <span class="st">&quot;Signal&quot;</span>,</span>
+<span>  <span class="at">title =</span> <span class="st">&quot;Fixed station&quot;</span></span>
+<span>)</span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(p, q, <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">font =</span> <span class="dv">9</span>)</span>
+<span><span class="fu">print</span>(fig)</span></code></pre></div>
+
 <figure><a href="../img/t03.png"><img src="../img/t03.png" alt="Simulated signal on day 6 (left) and through time at a station 11 km east and 10 km north (right)."></a><figcaption>Figure 1: Simulated signal on day 6 (left) and through time at a station 11 km east and 10 km north (right).</figcaption></figure><p>Both panels include the measurement made at the station on day six. If the two values differ, we have selected the wrong row, column or day. I recommend this check whenever you rearrange the dimensions of an array or plot a subset of the values.</p>
 <p>On the map we can see the extent of the patch on one day. The time series shows how the signal increased and decreased as the patch passed the station.</p>
 
 <div class="callout"><h3>Do this now</h3><p>On which day should the maximum reach a station 2 km farther east? Make your prediction first, then check it (and the shared value in the two panels) with the array.</p>
 
-<details><summary>Compare your answer</summary><pre><code># The two panels share one measurement (square brackets use positions)
-stopifnot(p$z[11, 12] == q$y[6], q$y[6] == a[11, 12, 6])
-# The day of the maximum, two columns farther east
-print(which.max(a[11, 14, ]))</code></pre><p>The second station has its maximum on day 8, which is two days after the maximum at the first station. This is what we expect from a patch that moves one kilometre per day.</p>
+<details><summary>Compare your answer</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># The two panels share one measurement (square brackets use positions)</span></span>
+<span><span class="fu">stopifnot</span>(p<span class="sc">$</span>z[<span class="dv">11</span>, <span class="dv">12</span>] <span class="sc">==</span> q<span class="sc">$</span>y[<span class="dv">6</span>], q<span class="sc">$</span>y[<span class="dv">6</span>] <span class="sc">==</span> a[<span class="dv">11</span>, <span class="dv">12</span>, <span class="dv">6</span>])</span>
+<span><span class="co"># The day of the maximum, two columns farther east</span></span>
+<span><span class="fu">print</span>(<span class="fu">which.max</span>(a[<span class="dv">11</span>, <span class="dv">14</span>, ]))</span></code></pre></div>
+<p>The second station has its maximum on day 8, which is two days after the maximum at the first station. This is what we expect from a patch that moves one kilometre per day.</p>
 <p>We know the speed because we wrote the simulation. At real stations the patch may also strengthen or weaken as it moves, so a delay between two stations is insufficient evidence for the speed of transport.</p>
 </details></div>
 <a class="button" href="../code/t03.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/04-data-in-R.html">Tangled Bank · data in R</a></p>

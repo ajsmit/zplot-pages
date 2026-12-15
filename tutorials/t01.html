@@ -11,44 +11,47 @@
 <h2>Find the highest point</h2><p>It helps to have one cell whose position and value we know before we interpret the map. The highest point is a good choice.</p>
 <p>First, we reverse the columns with <code>h[, ncol(h):1]</code> and call the result <code>z</code>. The western edge is now the first column, so <strong>zplot</strong> will draw it on the left. We also give each cell a position. The grid spacing is 10 m, so both axes start at zero and each following cell centre is 10 m farther along.</p>
 <p><code>which.max()</code> returns the position of the highest value as a single number, and <code>arrayInd()</code> converts this number to a row and a column. Why do we search in <code>z</code> and not in <code>h</code>? The columns of <code>z</code> have the same order as <code>east</code>, so we can use the column number directly to find the easting.</p>
-<pre><code>library(zplot)
-h &lt;- datasets::volcano
-class(h) # a matrix, which is an array with two dimensions
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">library</span>(zplot)</span>
+<span>h <span class="ot">&lt;-</span> datasets<span class="sc">::</span>volcano</span>
+<span><span class="fu">class</span>(h) <span class="co"># a matrix, which is an array with two dimensions</span></span>
+<span></span>
+<span><span class="co"># Position of each cell centre, 10 m apart</span></span>
+<span>east <span class="ot">&lt;-</span> <span class="dv">10</span> <span class="sc">*</span> (<span class="fu">seq_len</span>(<span class="fu">ncol</span>(h)) <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span>north <span class="ot">&lt;-</span> <span class="dv">10</span> <span class="sc">*</span> (<span class="fu">seq_len</span>(<span class="fu">nrow</span>(h)) <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span></span>
+<span><span class="co"># Establish the highest point in the volcano data and its coordinates</span></span>
+<span>z <span class="ot">&lt;-</span> h[, <span class="fu">ncol</span>(h)<span class="sc">:</span><span class="dv">1</span>] <span class="co"># western edge on the left, as plotted</span></span>
+<span>ij <span class="ot">&lt;-</span> <span class="fu">arrayInd</span>(<span class="fu">which.max</span>(z), <span class="fu">dim</span>(z)) <span class="co"># row and column of the maximum</span></span>
+<span>x <span class="ot">&lt;-</span> east[ij[<span class="dv">2</span>]]</span>
+<span>y <span class="ot">&lt;-</span> north[ij[<span class="dv">1</span>]]</span></code></pre></div>
 
-# Position of each cell centre, 10 m apart
-east &lt;- 10 * (seq_len(ncol(h)) - 1)
-north &lt;- 10 * (seq_len(nrow(h)) - 1)
-
-# Establish the highest point in the volcano data and its coordinates
-z &lt;- h[, ncol(h):1] # western edge on the left, as plotted
-ij &lt;- arrayInd(which.max(z), dim(z)) # row and column of the maximum
-x &lt;- east[ij[2]]
-y &lt;- north[ij[1]]</code></pre>
 <h2>Plot the elevations and mark the highest point</h2><p>We supply <code>z</code>, the matrix with its columns reversed, and the coordinates of its rows (<code>y</code>) and columns (<code>x</code>). Contours are drawn every 10 m. With <code>index_contours = 140</code>, the 140 m contour is heavier than the others, which makes it easy to follow around the hill. <code>contour_labels = TRUE</code> adds the elevation, but only to the index contour. If you would like a label on every contour, remove the <code>index_contours</code> line.</p>
 <p><code>zplot()</code> returns the figure as an object, here called <code>p</code>. We then use <code>zmark()</code> to add a white point at the position that we calculated.</p>
-<pre><code># Create a plot of the volcano data with contours and mark the highest point
-p &lt;- zplot(
-  z, # an array with the western edge on the left
-  coords = list(y = north, x = east),
-  xlab = &quot;Easting (m)&quot;,
-  ylab = &quot;Northing (m)&quot;,
-  aspect = &quot;equal&quot;,
-  label = &quot;Elevation (m)&quot;,
-  cmap = &quot;forest&quot;,
-  contours = seq(100, 190, 10),
-  contour_labels = TRUE,
-  index_contours = 140
-)
-fig &lt;- zmark(p, x, y, &quot;points&quot;, fill = &quot;white&quot;, size = 3)
-print(fig)</code></pre>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Create a plot of the volcano data with contours and mark the highest point</span></span>
+<span>p <span class="ot">&lt;-</span> <span class="fu">zplot</span>(</span>
+<span>  z, <span class="co"># an array with the western edge on the left</span></span>
+<span>  <span class="at">coords =</span> <span class="fu">list</span>(<span class="at">y =</span> north, <span class="at">x =</span> east),</span>
+<span>  <span class="at">xlab =</span> <span class="st">&quot;Easting (m)&quot;</span>,</span>
+<span>  <span class="at">ylab =</span> <span class="st">&quot;Northing (m)&quot;</span>,</span>
+<span>  <span class="at">aspect =</span> <span class="st">&quot;equal&quot;</span>,</span>
+<span>  <span class="at">label =</span> <span class="st">&quot;Elevation (m)&quot;</span>,</span>
+<span>  <span class="at">cmap =</span> <span class="st">&quot;forest&quot;</span>,</span>
+<span>  <span class="at">contours =</span> <span class="fu">seq</span>(<span class="dv">100</span>, <span class="dv">190</span>, <span class="dv">10</span>),</span>
+<span>  <span class="at">contour_labels =</span> <span class="cn">TRUE</span>,</span>
+<span>  <span class="at">index_contours =</span> <span class="dv">140</span></span>
+<span>)</span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zmark</span>(p, x, y, <span class="st">&quot;points&quot;</span>, <span class="at">fill =</span> <span class="st">&quot;white&quot;</span>, <span class="at">size =</span> <span class="dv">3</span>)</span>
+<span><span class="fu">print</span>(fig)</span></code></pre></div>
+
 <figure><a href="../img/t01.png"><img src="../img/t01.png" alt="Elevation of Maunga Whau with contours every 10 m. The heavier, labelled contour marks 140 m. The white point marks the highest cell."></a><figcaption>Figure 1: Elevation of Maunga Whau with contours every 10 m. The heavier, labelled contour marks 140 m. The white point marks the highest cell.</figcaption></figure><p>The white point should be on the highest cell. Type <code>z[ij]</code> to see its elevation, and compare the value with the colours and contours on the map. This check is useful because shading alone makes it difficult to tell the highest cell from its neighbours.</p>
 <p>We set <code>aspect = "equal"</code> so that 100 m has the same length along both axes. Without this setting, the hill could appear wider or narrower than it is.</p>
 
 <div class="callout"><h3>Do this now</h3><p>Find the elevation in the north-west corner of the plotted matrix. Which entry in the original matrix has the same value?</p>
 
-<details><summary>Compare your answer</summary><pre><code># North is the last row and west is the last column of the original
-stopifnot(p$z[nrow(h), 1] == h[nrow(h), ncol(h)])
-print(h[nrow(h), ncol(h)])</code></pre><p>The elevation in the north-west corner is 94 m, and the same value is in row 87, column 61 of the original matrix. The highest cell is 195 m, in row 20 and column 31. Its column number is the same in both matrices, because column 31 is in the middle of the 61 columns.</p>
+<details><summary>Compare your answer</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># North is the last row and west is the last column of the original</span></span>
+<span><span class="fu">stopifnot</span>(p<span class="sc">$</span>z[<span class="fu">nrow</span>(h), <span class="dv">1</span>] <span class="sc">==</span> h[<span class="fu">nrow</span>(h), <span class="fu">ncol</span>(h)])</span>
+<span><span class="fu">print</span>(h[<span class="fu">nrow</span>(h), <span class="fu">ncol</span>(h)])</span></code></pre></div>
+<p>The elevation in the north-west corner is 94 m, and the same value is in row 87, column 61 of the original matrix. The highest cell is 195 m, in row 20 and column 31. Its column number is the same in both matrices, because column 31 is in the middle of the 61 columns.</p>
 <p>Now change the grid spacing and try a different corner. The elevation should stay the same while the distances change.</p>
 <p>Always confirm the orientation of a grid with its source before you interpret the direction of a slope. In the next lesson, the order of the rows has a different meaning.</p>
 </details></div>

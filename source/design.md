@@ -73,7 +73,7 @@ install.packages(c("ragg", "png", "ncdf4", "sf", "maps", "digest",
                    "tidyverse"))
 ```
 
-Lessons 6, 7 and 15 use the example datasets in [**rzarr**](https://ajsmit.github.io/rzarr-pages/). The tutorials and worked examples were tested with **rzarr** 3.1.2. Some of the older scripts in the gallery need additional packages, including **heatwave3**, **heatwaveR**, **terra** and **rnaturalearthhires**. See the [package guide](guide.html) for the details.
+Lessons 6, 7 and 15 use the example datasets in [**rzarr**](https://ajsmit.github.io/rzarr-pages/). The tutorials and worked examples were tested with **rzarr** 3.1.2. Some of the scripts in the gallery need additional packages, including **heatwaveR**, **terra**, **rnaturalearth** and **rnaturalearthhires**. The page of each figure lists the packages that the script loads.
 
 ## Sources
 

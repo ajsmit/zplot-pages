@@ -5,126 +5,215 @@
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
 <main><div class="paper wide"><span class="tag">Gallery   /   06</span><h1>California</h1><p class="lead">Buoy temperatures and winds, gridded fields and simulated currents on the California coast.</p><figure><a href="../img/coastal07.png"><img src="../img/coastal07.png" alt="California. Buoy temperatures and winds, gridded fields and simulated currents on the California coast"></a></figure><div class="tools"><a class="button" href="../code/coastal07.R" download>Download R script ↓</a><a class="button" href="../img/coastal07.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><pre><code>dir.create(&quot;man/figures&quot;, recursive=TRUE, showWarnings=FALSE)
-library(zplot)
-library(sf)
-# Optional local cache supplied as the first script argument.
-args &lt;- commandArgs(TRUE)
-cache &lt;- if (length(args)) args[1] else tempdir()
-dir.create(cache, showWarnings = FALSE, recursive = TRUE)
-dir.create(&quot;output&quot;, showWarnings = FALSE)
-fetch &lt;- function(file, url, sha, magic) {
-    path &lt;- file.path(cache, file)
-    if (!file.exists(path)) download.file(url, path, mode = &quot;wb&quot;, quiet = TRUE)
-    stopifnot(identical(readBin(path, &quot;raw&quot;, length(magic)), as.raw(magic)),
-              digest::digest(file = path, algo = &quot;sha256&quot;) == sha)
-    path
-}
-natural &lt;- function(name, sha, file = paste0(name, &quot;.zip&quot;)) {
-    kind &lt;- if (grepl(&quot;places&quot;, name)) &quot;cultural&quot; else &quot;physical&quot;
-    url &lt;- paste0(&quot;https://naturalearth.s3.amazonaws.com/&quot;, substr(name, 1, 3),
-                  &quot;_&quot;, kind, &quot;/ne_&quot;, name, &quot;.zip&quot;)
-    path &lt;- fetch(file, url, sha, c(80, 75, 3, 4))
-    folder &lt;- tempfile()
-    unzip(path, exdir = folder)
-    sf::st_read(file.path(folder, paste0(&quot;ne_&quot;, name, &quot;.shp&quot;)), quiet = TRUE)
-}
-proof &lt;- function(fig, name, width, height, dpi = 210) {
-    zsave(fig, paste0(&quot;man/figures/&quot;, name, &quot;.png&quot;), width, height, dpi)
-    zsave(fig, paste0(&quot;output/&quot;, name, &quot;.pdf&quot;), width, height, 450)
-}
-
-window &lt;- c(-128, -120, 35, 42)
-# Clip well outside the displayed extent so no artificial edge is visible.
-clip &lt;- function(x) {
-    g &lt;- st_geometry(x)
-    g &lt;- st_crop(st_set_crs(g, NA), xmin = -129, xmax = -119, ymin = 34, ymax = 43)
-    st_set_crs(g, 4326)
-}
-land &lt;- clip(natural(&quot;10m_land&quot;,
-    &quot;e547d749445eaa0964aba76738090ec88f5e63c4585122170f98c67a7ea922dc&quot;))
-rivers &lt;- clip(natural(&quot;10m_rivers_lake_centerlines&quot;,
-    &quot;ded71b01870855ccfe19b51f2ec14c9bb48fae23c0e9f3c11974d426433b5c38&quot;))
-sha &lt;- c(&quot;3518068d1e8019cea99be06b5de6a7c5cb960cd4f9b4ff9937141062da5cdf92&quot;,
-&quot;42bfea8a29cba6b5e6b50d27b77797bc0f7b233c1726611c247f80300b91f35b&quot;,
-&quot;01cd0996a41722a042c54b065228527b7e2de24528a9270ed4bbc3649ad6609b&quot;,
-&quot;eb85d4b9a14afa0eb7cf4e4f0cfe4ff6fad626814691f7732f4b2d440140733a&quot;,
-&quot;fd3b849181a0f721ffbb72b15eeee1a5f2b14d63451ff246c77fe9e72aecf6de&quot;,
-&quot;747dec458c971f197d12c6eaede3788876ce14e1c56c70fe48cb2b482d33b5f1&quot;,
-&quot;4f5163c3df6949f18ef5880f6800922172865031c8500c170546d081af6d7021&quot;)
-# NDBC station coordinates from station_page.php?station=&lt;id&gt;.
-site &lt;- data.frame(id=c(46012,46013,46014,46022,46026,46028,46042),
-    lat=c(37.356,38.235,39.225,40.716,37.750,35.763,36.787),
-    lon=-c(122.881,123.317,123.980,124.540,122.838,121.900,122.408))
-daily &lt;- function(i) {
-    f &lt;- fetch(paste0(site$id[i],&quot;.gz&quot;),paste0(&quot;https://www.ndbc.noaa.gov/data/historical/stdmet/&quot;,
-        site$id[i],&quot;h2021.txt.gz&quot;),sha[i],c(31,139))
-    conn &lt;- gzfile(f,&quot;rt&quot;)
-    on.exit(close(conn))
-    a &lt;- read.table(conn,skip=2)
-    a &lt;- subset(a,V1==2021 &amp; V2==7 &amp; V3==23)
-    w &lt;- subset(a,V6&lt;=360 &amp; V7&lt;99)
-    c(temp=mean(a$V15[a$V15&lt;999]),u=mean(-w$V7*sin(w$V6*pi/180)),v=mean(-w$V7*cos(w$V6*pi/180)))
-}
-site &lt;- cbind(site,t(vapply(1:7,daily,numeric(3))))
-print(site)
-f &lt;- fetch(&quot;sea.nc&quot;,paste0(&quot;https://www.ncei.noaa.gov/data/sea-surface-temperature-optimum-interpolation/&quot;,
-    &quot;v2.1/access/avhrr/202107/oisst-avhrr-v02r01.20210723.nc&quot;),
-    &quot;e934ddd2b352c6ce9bdc95c0f85cec84199867001f2cbb4ce4d07746b8d2172a&quot;,c(137,72,68,70))
-nc &lt;- ncdf4::nc_open(f)
-stopifnot(as.Date(nc$dim$time$vals,origin=&quot;1978-01-01&quot;)==as.Date(&quot;2021-07-23&quot;))
-ix &lt;- which(nc$dim$lon$vals&gt;232 &amp; nc$dim$lon$vals&lt;240)
-iy &lt;- which(nc$dim$lat$vals&gt;35 &amp; nc$dim$lat$vals&lt;42)
-lon &lt;- nc$dim$lon$vals[ix]-360
-lat &lt;- nc$dim$lat$vals[iy]
-slice &lt;- function(k) t(ncdf4::ncvar_get(nc,k,c(ix[1],iy[1],1,1),c(length(ix),length(iy),1,1)))
-sst &lt;- slice(&quot;sst&quot;)
-anomaly &lt;- slice(&quot;anom&quot;)
-err &lt;- slice(&quot;err&quot;)
-ncdf4::nc_close(nc)
-pts &lt;- st_as_sf(expand.grid(lat=lat,lon=lon),coords=c(&quot;lon&quot;,&quot;lat&quot;),crs=4326)
-band &lt;- sst
-band[lengths(st_is_within_distance(pts,land,dist=100000))==0] &lt;- NA
-blank &lt;- sst*NA_real_
-u &lt;- outer(lat,lon,function(y,x) .18*sin(y*2)*cos(x*2))
-v &lt;- outer(lat,lon,function(y,x) -.22-.18*cos(y*2)*sin(x*2))
-u[!is.finite(sst)] &lt;- v[!is.finite(sst)] &lt;- NA
-fields &lt;- list(blank,band,blank,anomaly,sqrt(u^2+v^2),err)
-labels &lt;- c(&quot;Water (\u00b0C)&quot;,&quot;SST (\u00b0C)&quot;,&quot;Wind (m/s)&quot;,&quot;Anomaly (\u00b0C)&quot;,&quot;Speed (m/s)&quot;,&quot;Error (\u00b0C)&quot;)
-titles &lt;- c(&quot;Buoys&quot;,&quot;Within 100 km&quot;,&quot;Buoy wind&quot;,&quot;SST anomaly&quot;,&quot;Simulated flow&quot;,&quot;SST error&quot;)
-pal &lt;- c(&quot;thermal&quot;,&quot;thermal&quot;,&quot;Viridis&quot;,&quot;anomaly&quot;,&quot;tide&quot;,&quot;Viridis&quot;)
-panels &lt;- lapply(1:6,function(i) {
-    edges &lt;- c(if (i&gt;3) &quot;bottom&quot;,if (i%%3==1) &quot;left&quot;)
-    p &lt;- zmap(fields[[i]],coords=list(lat=lat,lon=lon),projection=&quot;mercator&quot;,extent=window,
-        coast=FALSE,graticule=FALSE,key=&quot;right&quot;,missing=&quot;white&quot;,label=labels[i],cmap=pal[i],
-        limits=list(c(10,19),c(10,19),c(0,12),c(-4,4),c(0,.45),NULL)[[i]],
-        title=paste0(&quot;(&quot;,letters[i],&quot;) &quot;,titles[i])) |&gt;
-        zlayer(land,fill=&quot;#F2EFDA&quot;,colour=&quot;#283739&quot;,width_mm=.14) |&gt;
-        zlayer(rivers,colour=&quot;#77ACC6&quot;,width_mm=.105) |&gt;
-        zframe(style=&quot;plain&quot;,interval=1,label_interval=c(2,1),grid=TRUE,sides=as.character(edges))
-    if (i%in%c(1,3)) {
-        value &lt;- if (i==1) site$temp else sqrt(site$u^2+site$v^2)
-        k &lt;- is.finite(value)
-        stopifnot(all(value[k]&gt;=p$limits[1] &amp; value[k]&lt;=p$limits[2]))
-        ink &lt;- p$palette[1+round(255*(value[k]-p$limits[1])/diff(p$limits))]
-        p &lt;- zmark(p,site$lon[k],site$lat[k],size=2.5,width=.18,fill=ink)
-        if (i==3) p &lt;- zvectors(p,site$u[k],site$v[k],site$lon[k],site$lat[k],
-            reference=10,length_mm=5,spacing_mm=0)
-    }
-    if (i==5) p &lt;- zvectors(p,u,v,reference=.4,length_mm=3.1,spacing_mm=3.4,colour=&quot;white&quot;)
-    p
-})
-stopifnot(sum(is.finite(site$temp))==5,sum(is.finite(site$u+site$v))==6,
-    all(vapply(panels,function(p) {
-        identical(c(p$lon,p$lat),window) &amp;&amp; identical(p$outline,panels[[1]]$outline) &amp;&amp;
-            identical(p$layers,panels[[1]]$layers)
-    },logical(1))))
-fig &lt;- do.call(zfigure,c(panels,list(ncol=3,font=7.4,title=&quot;California coast    /    23 July 2021&quot;,
-    subtitle=&quot;Daily mean buoy observations and NOAA sea surface temperature (SST). Panel (e) shows simulated currents.&quot;,
-    caption=&quot;NOAA NDBC and OISST v2.1    /    Natural Earth land and rivers    /    Mercator projection&quot;)))
-proof(fig,&quot;coastal07&quot;,187,143,260)</code></pre></details>
-<p class="fine">You will also need digest, ncdf4, sf. Some of these scripts produce several figures, so run the script in an empty directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
-<div class="row"><a href="../reference/zframe.html"><code>zframe()</code></a> &nbsp; <a href="../reference/zlayer.html"><code>zlayer()</code></a> &nbsp; <a href="../reference/zmap.html"><code>zmap()</code></a> &nbsp; <a href="../reference/zmark.html"><code>zmark()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zvectors.html"><code>zvectors()</code></a></div><div class="pager"><a href="explorer.html">← Field explorer</a><a href="occurrence.html">Urban ecosystems →</a></div></div></main>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># The California coast on one day</span></span>
+<span><span class="co"># How do measurements from buoys compare with a satellite product? We combine</span></span>
+<span><span class="co"># both sources for 23 July 2021. The currents in panel (e) are simulated.</span></span>
+<span></span>
+<span><span class="co"># Load the packages</span></span>
+<span><span class="fu">library</span>(tidyverse)</span>
+<span><span class="fu">library</span>(ncdf4)</span>
+<span><span class="fu">library</span>(sf)</span>
+<span><span class="fu">library</span>(rnaturalearth)</span>
+<span><span class="fu">library</span>(zplot)</span>
+<span></span>
+<span><span class="co"># ---- The buoys ----</span></span>
+<span></span>
+<span><span class="co"># The positions of seven NDBC buoys</span></span>
+<span>buoys <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span>  <span class="at">id =</span> <span class="fu">c</span>(<span class="dv">46012</span>, <span class="dv">46013</span>, <span class="dv">46014</span>, <span class="dv">46022</span>, <span class="dv">46026</span>, <span class="dv">46028</span>, <span class="dv">46042</span>),</span>
+<span>  <span class="at">lat =</span> <span class="fu">c</span>(<span class="fl">37.356</span>, <span class="fl">38.235</span>, <span class="fl">39.225</span>, <span class="fl">40.716</span>, <span class="fl">37.750</span>, <span class="fl">35.763</span>, <span class="fl">36.787</span>),</span>
+<span>  <span class="at">lon =</span> <span class="sc">-</span><span class="fu">c</span>(<span class="fl">122.881</span>, <span class="fl">123.317</span>, <span class="fl">123.980</span>, <span class="fl">124.540</span>, <span class="fl">122.838</span>, <span class="fl">121.900</span>, <span class="fl">122.408</span>)</span>
+<span>)</span>
+<span></span>
+<span><span class="co"># A function that downloads the measurements of one buoy for 2021</span></span>
+<span>read_buoy <span class="ot">&lt;-</span> <span class="cf">function</span>(id) {</span>
+<span>  url <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">&quot;https://www.ndbc.noaa.gov/data/historical/stdmet/&quot;</span>, id, <span class="st">&quot;h2021.txt.gz&quot;</span>)</span>
+<span>  <span class="co"># Skip the two header lines and name the columns that we need</span></span>
+<span>  <span class="fu">read_table</span>(url, <span class="at">skip =</span> <span class="dv">2</span>, <span class="at">col_names =</span> <span class="cn">FALSE</span>, <span class="at">col_types =</span> <span class="fu">cols</span>(<span class="at">.default =</span> <span class="st">&quot;d&quot;</span>)) <span class="sc">|&gt;</span></span>
+<span>    <span class="fu">select</span>(</span>
+<span>      <span class="at">month =</span> X2, <span class="at">day =</span> X3,</span>
+<span>      <span class="at">wind_from =</span> X6, <span class="at">wind_speed =</span> X7, <span class="at">temperature =</span> X15</span>
+<span>    ) <span class="sc">|&gt;</span></span>
+<span>    <span class="fu">mutate</span>(<span class="at">id =</span> id)</span>
+<span>}</span>
+<span></span>
+<span><span class="co"># Calculate the daily means</span></span>
+<span>daily <span class="ot">&lt;-</span> <span class="fu">map</span>(buoys<span class="sc">$</span>id, read_buoy) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">list_rbind</span>() <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">filter</span>(month <span class="sc">==</span> <span class="dv">7</span>, day <span class="sc">==</span> <span class="dv">23</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">mutate</span>(</span>
+<span>    <span class="co"># The files use 99 and 999 for missing measurements</span></span>
+<span>    <span class="at">wind_from =</span> <span class="fu">na_if</span>(wind_from, <span class="dv">999</span>),</span>
+<span>    <span class="at">wind_speed =</span> <span class="fu">na_if</span>(wind_speed, <span class="dv">99</span>),</span>
+<span>    <span class="at">temperature =</span> <span class="fu">na_if</span>(temperature, <span class="dv">999</span>),</span>
+<span>    <span class="co"># Separate the wind into eastward (u) and northward (v) components</span></span>
+<span>    <span class="at">u =</span> <span class="sc">-</span>wind_speed <span class="sc">*</span> <span class="fu">sin</span>(wind_from <span class="sc">*</span> pi <span class="sc">/</span> <span class="dv">180</span>),</span>
+<span>    <span class="at">v =</span> <span class="sc">-</span>wind_speed <span class="sc">*</span> <span class="fu">cos</span>(wind_from <span class="sc">*</span> pi <span class="sc">/</span> <span class="dv">180</span>)</span>
+<span>  ) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">summarise</span>(<span class="fu">across</span>(<span class="fu">c</span>(temperature, u, v), \(x) <span class="fu">mean</span>(x, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)), <span class="at">.by =</span> id)</span>
+<span></span>
+<span><span class="co"># Add the daily means to the positions</span></span>
+<span>buoys <span class="ot">&lt;-</span> buoys <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">left_join</span>(daily, <span class="at">by =</span> <span class="st">&quot;id&quot;</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">mutate</span>(<span class="at">speed =</span> <span class="fu">sqrt</span>(u<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> v<span class="sc">^</span><span class="dv">2</span>))</span>
+<span></span>
+<span><span class="co"># ---- The satellite product ----</span></span>
+<span></span>
+<span><span class="co"># Download the NOAA sea surface temperature (only the first time)</span></span>
+<span><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(<span class="st">&quot;oisst.nc&quot;</span>)) {</span>
+<span>  <span class="fu">download.file</span>(</span>
+<span>    <span class="st">&quot;https://www.ncei.noaa.gov/data/sea-surface-temperature-optimum-interpolation/v2.1/access/avhrr/202107/oisst-avhrr-v02r01.20210723.nc&quot;</span>,</span>
+<span>    <span class="at">destfile =</span> <span class="st">&quot;oisst.nc&quot;</span>, <span class="at">mode =</span> <span class="st">&quot;wb&quot;</span></span>
+<span>  )</span>
+<span>}</span>
+<span>nc <span class="ot">&lt;-</span> <span class="fu">nc_open</span>(<span class="st">&quot;oisst.nc&quot;</span>)</span>
+<span></span>
+<span><span class="co"># Find the rows and columns on our map (the file has longitudes from 0 to 360)</span></span>
+<span>lon <span class="ot">&lt;-</span> nc<span class="sc">$</span>dim<span class="sc">$</span>lon<span class="sc">$</span>vals <span class="sc">-</span> <span class="dv">360</span></span>
+<span>lat <span class="ot">&lt;-</span> nc<span class="sc">$</span>dim<span class="sc">$</span>lat<span class="sc">$</span>vals</span>
+<span>column <span class="ot">&lt;-</span> <span class="fu">which</span>(lon <span class="sc">&gt;</span> <span class="sc">-</span><span class="dv">128</span> <span class="sc">&amp;</span> lon <span class="sc">&lt;</span> <span class="sc">-</span><span class="dv">120</span>)</span>
+<span>row <span class="ot">&lt;-</span> <span class="fu">which</span>(lat <span class="sc">&gt;</span> <span class="dv">35</span> <span class="sc">&amp;</span> lat <span class="sc">&lt;</span> <span class="dv">42</span>)</span>
+<span></span>
+<span><span class="co"># A function that reads one variable, with the latitude in the rows</span></span>
+<span>read_field <span class="ot">&lt;-</span> <span class="cf">function</span>(name) {</span>
+<span>  <span class="fu">t</span>(<span class="fu">ncvar_get</span>(nc, name)[column, row])</span>
+<span>}</span>
+<span>sst <span class="ot">&lt;-</span> <span class="fu">read_field</span>(<span class="st">&quot;sst&quot;</span>)</span>
+<span>anomaly <span class="ot">&lt;-</span> <span class="fu">read_field</span>(<span class="st">&quot;anom&quot;</span>)</span>
+<span>error <span class="ot">&lt;-</span> <span class="fu">read_field</span>(<span class="st">&quot;err&quot;</span>)</span>
+<span><span class="fu">nc_close</span>(nc)</span>
+<span></span>
+<span><span class="co"># The coordinates of the cells that we selected</span></span>
+<span>lon <span class="ot">&lt;-</span> lon[column]</span>
+<span>lat <span class="ot">&lt;-</span> lat[row]</span>
+<span></span>
+<span><span class="co"># ---- The sea within 100 km of the coast ----</span></span>
+<span></span>
+<span><span class="co"># Download the coastline and keep the part around our map</span></span>
+<span>coastline <span class="ot">&lt;-</span> <span class="fu">ne_download</span>(<span class="at">scale =</span> <span class="dv">10</span>, <span class="at">type =</span> <span class="st">&quot;coastline&quot;</span>, <span class="at">category =</span> <span class="st">&quot;physical&quot;</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">st_crop</span>(<span class="at">xmin =</span> <span class="sc">-</span><span class="dv">130</span>, <span class="at">xmax =</span> <span class="sc">-</span><span class="dv">118</span>, <span class="at">ymin =</span> <span class="dv">33</span>, <span class="at">ymax =</span> <span class="dv">44</span>)</span>
+<span></span>
+<span><span class="co"># Find the cells that are near the coastline</span></span>
+<span>cells <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">lat =</span> lat, <span class="at">lon =</span> lon) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">st_as_sf</span>(<span class="at">coords =</span> <span class="fu">c</span>(<span class="st">&quot;lon&quot;</span>, <span class="st">&quot;lat&quot;</span>), <span class="at">crs =</span> <span class="dv">4326</span>)</span>
+<span>near <span class="ot">&lt;-</span> <span class="fu">st_is_within_distance</span>(cells, <span class="fu">st_union</span>(coastline), <span class="at">dist =</span> <span class="dv">100000</span>, <span class="at">sparse =</span> <span class="cn">FALSE</span>)</span>
+<span></span>
+<span><span class="co"># Remove the temperatures of the other cells</span></span>
+<span>coastal_sst <span class="ot">&lt;-</span> sst</span>
+<span>coastal_sst[<span class="sc">!</span>near] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span></span>
+<span><span class="co"># ---- Simulated currents ----</span></span>
+<span></span>
+<span><span class="co"># The eastward (u) and northward (v) components in m/s</span></span>
+<span>u <span class="ot">&lt;-</span> <span class="fu">outer</span>(lat, lon, <span class="cf">function</span>(y, x) <span class="fl">0.18</span> <span class="sc">*</span> <span class="fu">sin</span>(<span class="dv">2</span> <span class="sc">*</span> y) <span class="sc">*</span> <span class="fu">cos</span>(<span class="dv">2</span> <span class="sc">*</span> x))</span>
+<span>v <span class="ot">&lt;-</span> <span class="fu">outer</span>(lat, lon, <span class="cf">function</span>(y, x) <span class="sc">-</span><span class="fl">0.22</span> <span class="sc">-</span> <span class="fl">0.18</span> <span class="sc">*</span> <span class="fu">cos</span>(<span class="dv">2</span> <span class="sc">*</span> y) <span class="sc">*</span> <span class="fu">sin</span>(<span class="dv">2</span> <span class="sc">*</span> x))</span>
+<span></span>
+<span><span class="co"># Remove the currents on land</span></span>
+<span>u[<span class="fu">is.na</span>(sst)] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span>v[<span class="fu">is.na</span>(sst)] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span></span>
+<span><span class="co"># ---- The maps ----</span></span>
+<span></span>
+<span><span class="co"># Download the land, the coastline and the rivers (only the first time)</span></span>
+<span>natural_earth <span class="ot">&lt;-</span> <span class="fu">zearth_data</span>(</span>
+<span>  <span class="at">scale =</span> <span class="dv">10</span>,</span>
+<span>  <span class="at">layers =</span> <span class="fu">c</span>(<span class="st">&quot;land&quot;</span>, <span class="st">&quot;coast&quot;</span>, <span class="st">&quot;rivers&quot;</span>),</span>
+<span>  <span class="at">download =</span> <span class="cn">TRUE</span></span>
+<span>)</span>
+<span></span>
+<span><span class="co"># A function that draws one field</span></span>
+<span>draw_map <span class="ot">&lt;-</span> <span class="cf">function</span>(values, title, label, palette, <span class="at">limits =</span> <span class="cn">NULL</span>, <span class="at">sides =</span> <span class="fu">character</span>()) {</span>
+<span>  <span class="fu">zmap</span>(</span>
+<span>    values,</span>
+<span>    <span class="at">coords =</span> <span class="fu">list</span>(<span class="at">lat =</span> lat, <span class="at">lon =</span> lon),</span>
+<span>    <span class="at">projection =</span> <span class="st">&quot;mercator&quot;</span>,</span>
+<span>    <span class="at">extent =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">128</span>, <span class="sc">-</span><span class="dv">120</span>, <span class="dv">35</span>, <span class="dv">42</span>), <span class="co"># West, east, south and north</span></span>
+<span>    <span class="at">coast =</span> <span class="cn">FALSE</span>,</span>
+<span>    <span class="at">graticule =</span> <span class="cn">FALSE</span>,</span>
+<span>    <span class="at">key =</span> <span class="st">&quot;right&quot;</span>,</span>
+<span>    <span class="at">missing =</span> <span class="st">&quot;white&quot;</span>,</span>
+<span>    <span class="at">cmap =</span> palette,</span>
+<span>    <span class="at">limits =</span> limits,</span>
+<span>    <span class="at">label =</span> label,</span>
+<span>    <span class="at">title =</span> title</span>
+<span>  ) <span class="sc">|&gt;</span></span>
+<span>    <span class="fu">zearth</span>(</span>
+<span>      natural_earth,</span>
+<span>      <span class="at">colours =</span> <span class="fu">c</span>(<span class="at">land =</span> <span class="st">&quot;#F2EFDA&quot;</span>, <span class="at">coast =</span> <span class="st">&quot;#283739&quot;</span>, <span class="at">rivers =</span> <span class="st">&quot;#77ACC6&quot;</span>),</span>
+<span>      <span class="at">width_mm =</span> <span class="fu">c</span>(<span class="at">coast =</span> <span class="fl">0.14</span>, <span class="at">rivers =</span> <span class="fl">0.105</span>),</span>
+<span>      <span class="at">key =</span> <span class="cn">FALSE</span></span>
+<span>    ) <span class="sc">|&gt;</span></span>
+<span>    <span class="fu">zframe</span>(</span>
+<span>      <span class="at">style =</span> <span class="st">&quot;plain&quot;</span>,</span>
+<span>      <span class="at">interval =</span> <span class="dv">1</span>,</span>
+<span>      <span class="at">label_interval =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">1</span>), <span class="co"># Longitude and latitude</span></span>
+<span>      <span class="at">grid =</span> <span class="cn">TRUE</span>,</span>
+<span>      <span class="at">sides =</span> sides <span class="co"># The sides that have labels</span></span>
+<span>    )</span>
+<span>}</span>
+<span></span>
+<span><span class="co"># A function that adds the buoys, coloured with the scale of the map</span></span>
+<span>add_buoys <span class="ot">&lt;-</span> <span class="cf">function</span>(map, value) {</span>
+<span>  measured <span class="ot">&lt;-</span> <span class="sc">!</span><span class="fu">is.na</span>(value)</span>
+<span>  <span class="co"># Find the position of each value in the 256 colours of the palette</span></span>
+<span>  position <span class="ot">&lt;-</span> (value[measured] <span class="sc">-</span> map<span class="sc">$</span>limits[<span class="dv">1</span>]) <span class="sc">/</span> <span class="fu">diff</span>(map<span class="sc">$</span>limits)</span>
+<span>  <span class="fu">zmark</span>(</span>
+<span>    map, buoys<span class="sc">$</span>lon[measured], buoys<span class="sc">$</span>lat[measured],</span>
+<span>    <span class="at">fill =</span> map<span class="sc">$</span>palette[<span class="dv">1</span> <span class="sc">+</span> <span class="fu">round</span>(<span class="dv">255</span> <span class="sc">*</span> position)],</span>
+<span>    <span class="at">size =</span> <span class="fl">2.5</span>, <span class="at">width =</span> <span class="fl">0.18</span></span>
+<span>  )</span>
+<span>}</span>
+<span></span>
+<span><span class="co"># The first and the third map have no field, only buoys</span></span>
+<span>empty <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="cn">NA_real_</span>, <span class="fu">length</span>(lat), <span class="fu">length</span>(lon))</span>
+<span></span>
+<span><span class="co"># Water temperature at the buoys</span></span>
+<span>a <span class="ot">&lt;-</span> <span class="fu">draw_map</span>(empty, <span class="st">&quot;(a) Buoys&quot;</span>, <span class="st">&quot;Water (°C)&quot;</span>, <span class="st">&quot;thermal&quot;</span>, <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">19</span>), <span class="st">&quot;left&quot;</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">add_buoys</span>(buoys<span class="sc">$</span>temperature)</span>
+<span></span>
+<span><span class="co"># Satellite temperature near the coast</span></span>
+<span>b <span class="ot">&lt;-</span> <span class="fu">draw_map</span>(coastal_sst, <span class="st">&quot;(b) Within 100 km&quot;</span>, <span class="st">&quot;SST (°C)&quot;</span>, <span class="st">&quot;thermal&quot;</span>, <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">19</span>))</span>
+<span></span>
+<span><span class="co"># Wind speed and direction at the buoys</span></span>
+<span>c <span class="ot">&lt;-</span> <span class="fu">draw_map</span>(empty, <span class="st">&quot;(c) Buoy wind&quot;</span>, <span class="st">&quot;Wind (m/s)&quot;</span>, <span class="st">&quot;Viridis&quot;</span>, <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">12</span>)) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">add_buoys</span>(buoys<span class="sc">$</span>speed) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zvectors</span>(</span>
+<span>    buoys<span class="sc">$</span>u, buoys<span class="sc">$</span>v, buoys<span class="sc">$</span>lon, buoys<span class="sc">$</span>lat,</span>
+<span>    <span class="at">reference =</span> <span class="dv">10</span>, <span class="at">length_mm =</span> <span class="dv">5</span>, <span class="at">spacing_mm =</span> <span class="dv">0</span></span>
+<span>  )</span>
+<span></span>
+<span><span class="co"># The difference from the long-term mean</span></span>
+<span>d <span class="ot">&lt;-</span> <span class="fu">draw_map</span>(</span>
+<span>  anomaly, <span class="st">&quot;(d) SST anomaly&quot;</span>, <span class="st">&quot;Anomaly (°C)&quot;</span>, <span class="st">&quot;anomaly&quot;</span>, <span class="fu">c</span>(<span class="sc">-</span><span class="dv">4</span>, <span class="dv">4</span>),</span>
+<span>  <span class="at">sides =</span> <span class="fu">c</span>(<span class="st">&quot;bottom&quot;</span>, <span class="st">&quot;left&quot;</span>)</span>
+<span>)</span>
+<span></span>
+<span><span class="co"># Speed and direction of the simulated currents</span></span>
+<span>e <span class="ot">&lt;-</span> <span class="fu">draw_map</span>(</span>
+<span>  <span class="fu">sqrt</span>(u<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> v<span class="sc">^</span><span class="dv">2</span>), <span class="st">&quot;(e) Simulated flow&quot;</span>, <span class="st">&quot;Speed (m/s)&quot;</span>, <span class="st">&quot;tide&quot;</span>, <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.45</span>),</span>
+<span>  <span class="at">sides =</span> <span class="st">&quot;bottom&quot;</span></span>
+<span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zvectors</span>(u, v, <span class="at">reference =</span> <span class="fl">0.4</span>, <span class="at">length_mm =</span> <span class="fl">3.1</span>, <span class="at">spacing_mm =</span> <span class="fl">3.4</span>, <span class="at">colour =</span> <span class="st">&quot;white&quot;</span>)</span>
+<span></span>
+<span><span class="co"># The estimated error of the satellite product</span></span>
+<span>f <span class="ot">&lt;-</span> <span class="fu">draw_map</span>(error, <span class="st">&quot;(f) SST error&quot;</span>, <span class="st">&quot;Error (°C)&quot;</span>, <span class="st">&quot;Viridis&quot;</span>, <span class="at">sides =</span> <span class="st">&quot;bottom&quot;</span>)</span>
+<span></span>
+<span><span class="co"># ---- Combine the panels ----</span></span>
+<span></span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(</span>
+<span>  a, b, c, d, e, f,</span>
+<span>  <span class="at">ncol =</span> <span class="dv">3</span>,</span>
+<span>  <span class="at">font =</span> <span class="fl">7.4</span>,</span>
+<span>  <span class="at">title =</span> <span class="st">&quot;California coast    /    23 July 2021&quot;</span>,</span>
+<span>  <span class="at">subtitle =</span> <span class="st">&quot;Daily mean buoy observations and NOAA sea surface temperature (SST). Panel (e) shows simulated currents.&quot;</span>,</span>
+<span>  <span class="at">caption =</span> <span class="st">&quot;NOAA NDBC and OISST v2.1    /    Natural Earth land and rivers    /    Mercator projection&quot;</span></span>
+<span>)</span>
+<span></span>
+<span><span class="co"># Save the figure (width and height in mm)</span></span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;coastal07.png&quot;</span>, <span class="at">width =</span> <span class="dv">187</span>, <span class="at">height =</span> <span class="dv">143</span>, <span class="at">dpi =</span> <span class="dv">260</span>)</span></code></pre></div>
+</details>
+<p class="fine">You will also need ncdf4, rnaturalearth, sf, tidyverse. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zearth.html"><code>zearth()</code></a> &nbsp; <a href="../reference/zearth_data.html"><code>zearth_data()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zframe.html"><code>zframe()</code></a> &nbsp; <a href="../reference/zmap.html"><code>zmap()</code></a> &nbsp; <a href="../reference/zmark.html"><code>zmark()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zvectors.html"><code>zvectors()</code></a></div><div class="pager"><a href="explorer.html">← Field explorer</a><a href="occurrence.html">Urban ecosystems →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

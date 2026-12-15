@@ -4,103 +4,76 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="paper wide"><span class="tag">Gallery   /   19</span><h1>Lake Victoria</h1><p class="lead">Lakes, rivers, international boundaries and towns in East Africa.</p><figure><a href="../img/victoria.png"><img src="../img/victoria.png" alt="Lake Victoria. Lakes, rivers, international boundaries and towns in East Africa"></a></figure><p>To download the Natural Earth files, run <code>Rscript earth.R cache --download</code> with an internet connection.</p><div class="tools"><a class="button" href="../code/earth.R" download>Download R script ↓</a><a class="button" href="../img/victoria.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><pre><code>dir.create(&quot;man/figures&quot;, recursive=TRUE, showWarnings=FALSE)
-# Run from the checkout with a cache directory. Add --download to fetch
-# missing Natural Earth archives on the first run. Subsequent runs are local.
-library(zplot)
-library(sf)
-# Optional local cache supplied as the first script argument.
-args &lt;- commandArgs(TRUE)
-cache &lt;- if (length(args)) args[1] else tempdir()
-dir.create(cache, showWarnings = FALSE, recursive = TRUE)
-dir.create(&quot;output&quot;, showWarnings = FALSE)
-fetch &lt;- function(file, url, sha, magic) {
-    path &lt;- file.path(cache, file)
-    if (!file.exists(path)) download.file(url, path, mode = &quot;wb&quot;, quiet = TRUE)
-    stopifnot(identical(readBin(path, &quot;raw&quot;, length(magic)), as.raw(magic)),
-              digest::digest(file = path, algo = &quot;sha256&quot;) == sha)
-    path
-}
-natural &lt;- function(name, sha, file = paste0(name, &quot;.zip&quot;)) {
-    kind &lt;- if (grepl(&quot;places&quot;, name)) &quot;cultural&quot; else &quot;physical&quot;
-    url &lt;- paste0(&quot;https://naturalearth.s3.amazonaws.com/&quot;, substr(name, 1, 3),
-                  &quot;_&quot;, kind, &quot;/ne_&quot;, name, &quot;.zip&quot;)
-    path &lt;- fetch(file, url, sha, c(80, 75, 3, 4))
-    folder &lt;- tempfile()
-    unzip(path, exdir = folder)
-    sf::st_read(file.path(folder, paste0(&quot;ne_&quot;, name, &quot;.shp&quot;)), quiet = TRUE)
-}
-proof &lt;- function(fig, name, width, height, dpi = 210) {
-    zsave(fig, paste0(&quot;man/figures/&quot;, name, &quot;.png&quot;), width, height, dpi)
-    zsave(fig, paste0(&quot;output/&quot;, name, &quot;.pdf&quot;), width, height, 450)
-}
-
-download &lt;- &quot;--download&quot; %in% args
-if (!download &amp;&amp; !file.exists(file.path(cache, &quot;cities.zip&quot;)))
-    stop(&quot;Supply the Natural Earth places archive or rerun with --download.&quot;)
-places &lt;- natural(&quot;10m_populated_places_simple&quot;,
-    &quot;2963ee08f7743f13f37d5243acd77a2f7a510e26a36c7e04b920f1b381f2b251&quot;, &quot;cities.zip&quot;)
-sites &lt;- function(names, bounds) {
-    sub &lt;- places[places$nameascii %in% names &amp; places$longitude &gt;= bounds[1] &amp;
-                  places$longitude &lt;= bounds[2] &amp; places$latitude &gt;= bounds[3] &amp;
-                  places$latitude &lt;= bounds[4], ]
-    stopifnot(setequal(names, sub$nameascii), !anyDuplicated(sub$nameascii))
-    sub
-}
-
-# The Agulhas Bank. The isobaths have been generalised for cartography.
-box &lt;- c(14, 30, -39, -29)
-coast &lt;- zearth_data(scale = 10, depths = c(200, 1000, 3000, 5000),
-                     cache = cache, download = download)
-towns &lt;- sites(c(&quot;Cape Town&quot;, &quot;East London&quot;, &quot;Port Elizabeth&quot;, &quot;Mossel Bay&quot;, &quot;Saldanha&quot;), box)
-towns$nameascii[towns$nameascii == &quot;Port Elizabeth&quot;] &lt;- &quot;Gqeberha&quot;
-p &lt;- zbasemap(projection = &quot;mercator&quot;, extent = box, graticule = FALSE, coast = FALSE) |&gt;
-    zearth(coast, colours = c(land = &quot;#FBF7E9&quot;, ocean = &quot;#DBF2EE&quot;, depth200 = &quot;#A4D9D8&quot;,
-        depth1000 = &quot;#62B4BF&quot;, depth3000 = &quot;#2A7094&quot;, depth5000 = &quot;#19395C&quot;)) |&gt;
-    zlayer(towns, site = &quot;nameascii&quot;, size_mm = 1.9, colour = &quot;white&quot;, fill = &quot;#803619&quot;) |&gt;
-    zframe(interval = 1, label_interval = 2, width_mm = 1)
-stopifnot(identical(zmap_sources(p)$sha256, coast$sources$sha256))
-fig &lt;- zfigure(p, title = &quot;The Agulhas Bank and adjacent basins&quot;,
-               subtitle = &quot;Southern Africa    /    Mercator projection&quot;,
-               caption = &quot;Natural Earth, 1:10 million     /     Generalised depth contours from SRTM Plus&quot;)
-proof(fig, &quot;agulhas-bank&quot;, 180, 163, 230)
-
-# East African Great Lakes. A single set of layers can serve multiple views.
-land &lt;- zearth_data(scale = 10, layers = c(&quot;land&quot;, &quot;coast&quot;, &quot;lakes&quot;, &quot;rivers&quot;, &quot;borders&quot;),
-                    cache = cache, download = download)
-box &lt;- c(28, 39, -6, 4)
-towns &lt;- sites(c(&quot;Mwanza&quot;, &quot;Kampala&quot;, &quot;Kisumu&quot;, &quot;Kigali&quot;, &quot;Nairobi&quot;, &quot;Arusha&quot;,
-                 &quot;Kigoma&quot;, &quot;Bujumbura&quot;, &quot;Bukoba&quot;), box)
-p &lt;- zbasemap(projection = &quot;mercator&quot;, extent = box, graticule = FALSE, coast = FALSE) |&gt;
-    zearth(land, colours = c(land = &quot;#F7F4E9&quot;, lakes = &quot;#93CAD7&quot;,
-                             rivers = &quot;#6DA7BE&quot;, borders = &quot;#A19186&quot;),
-           width_mm = c(borders = .19, rivers = .16)) |&gt;
-    zlayer(towns, site = &quot;nameascii&quot;, size_mm = 2, colour = &quot;white&quot;, fill = &quot;#862C19&quot;) |&gt;
-    zframe(interval = 1, label_interval = 2, style = &quot;plain&quot;, grid = TRUE)
-fig &lt;- zfigure(p, title = &quot;Lakes and rivers of East Africa&quot;,
-               subtitle = &quot;Lake Victoria and the surrounding region    /    Mercator projection&quot;,
-               caption = &quot;Natural Earth, 1:10 million     /     Brown lines mark international boundaries.&quot;)
-proof(fig, &quot;victoria&quot;, 158, 171, 210)
-
-# All panels use the same extent on either side of 180 degrees.
-views &lt;- lapply(c(110, 50, 10), function(scale) {
-    p &lt;- zbasemap(projection = &quot;mercator&quot;, central_longitude = 180,
-                  extent = c(176, 182, -20, -15), coast = FALSE, graticule = FALSE,
-                  title = sprintf(&quot;1:%d million&quot;, scale)) |&gt;
-        zearth(scale = scale, layers = c(&quot;land&quot;, &quot;coast&quot;), cache = cache, download = download,
-               colours = c(ocean = &quot;#E1F0F0&quot;, land = &quot;#E1D1A4&quot;), width_mm = c(coast = .15)) |&gt;
-        zframe(interval = 1, label_interval = 2, style = &quot;plain&quot;, grid = TRUE,
-               sides = if (scale == 110) c(&quot;bottom&quot;, &quot;left&quot;) else &quot;bottom&quot;)
-    stopifnot(all(zmap_sources(p)$scale == scale))
-    p
-})
-fig &lt;- do.call(zfigure, c(views, list(ncol = 3, font = 8, title = &quot;Fiji across the antimeridian&quot;,
-    subtitle = &quot;Three Natural Earth coastline scales    /    Mercator projection centred on 180\u00b0&quot;,
-    caption = &quot;All panels cover the same area. The labels above each panel give the scale of the source data.&quot;)))
-proof(fig, &quot;fiji&quot;, 184, 83, 240)</code></pre></details>
-<p class="fine">You will also need digest, sf. Some of these scripts produce several figures, so run the script in an empty directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
-<div class="row"><a href="../reference/zbasemap.html"><code>zbasemap()</code></a> &nbsp; <a href="../reference/zearth.html"><code>zearth()</code></a> &nbsp; <a href="../reference/zearth_data.html"><code>zearth_data()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zframe.html"><code>zframe()</code></a> &nbsp; <a href="../reference/zlayer.html"><code>zlayer()</code></a> &nbsp; <a href="../reference/zmap_sources.html"><code>zmap_sources()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="agulhas-bank.html">← Agulhas Bank</a><a href="fiji.html">Fiji →</a></div></div></main>
+<main><div class="paper wide"><span class="tag">Gallery   /   19</span><h1>Lake Victoria</h1><p class="lead">Lakes, rivers, international boundaries and towns in East Africa.</p><figure><a href="../img/victoria.png"><img src="../img/victoria.png" alt="Lake Victoria. Lakes, rivers, international boundaries and towns in East Africa"></a></figure><div class="tools"><a class="button" href="../code/victoria.R" download>Download R script ↓</a><a class="button" href="../img/victoria.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Lakes and rivers of East Africa</span></span>
+<span><span class="co"># A reference map of Lake Victoria and the region around the lake, made entirely</span></span>
+<span><span class="co"># from Natural Earth data.</span></span>
+<span></span>
+<span><span class="co"># Load the packages</span></span>
+<span><span class="fu">library</span>(tidyverse)</span>
+<span><span class="fu">library</span>(rnaturalearth)</span>
+<span><span class="fu">library</span>(zplot)</span>
+<span></span>
+<span><span class="co"># Download the map layers (only the first time)</span></span>
+<span>natural_earth <span class="ot">&lt;-</span> <span class="fu">zearth_data</span>(</span>
+<span>  <span class="at">scale =</span> <span class="dv">10</span>,</span>
+<span>  <span class="at">layers =</span> <span class="fu">c</span>(<span class="st">&quot;land&quot;</span>, <span class="st">&quot;coast&quot;</span>, <span class="st">&quot;lakes&quot;</span>, <span class="st">&quot;rivers&quot;</span>, <span class="st">&quot;borders&quot;</span>),</span>
+<span>  <span class="at">download =</span> <span class="cn">TRUE</span></span>
+<span>)</span>
+<span></span>
+<span><span class="co"># Download the populated places and select nine towns on this map</span></span>
+<span>towns <span class="ot">&lt;-</span> <span class="fu">ne_download</span>(</span>
+<span>  <span class="at">scale =</span> <span class="dv">10</span>,</span>
+<span>  <span class="at">type =</span> <span class="st">&quot;populated_places_simple&quot;</span>,</span>
+<span>  <span class="at">category =</span> <span class="st">&quot;cultural&quot;</span></span>
+<span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">filter</span>(</span>
+<span>    nameascii <span class="sc">%in%</span> <span class="fu">c</span>(</span>
+<span>      <span class="st">&quot;Mwanza&quot;</span>, <span class="st">&quot;Kampala&quot;</span>, <span class="st">&quot;Kisumu&quot;</span>, <span class="st">&quot;Kigali&quot;</span>, <span class="st">&quot;Nairobi&quot;</span>,</span>
+<span>      <span class="st">&quot;Arusha&quot;</span>, <span class="st">&quot;Kigoma&quot;</span>, <span class="st">&quot;Bujumbura&quot;</span>, <span class="st">&quot;Bukoba&quot;</span></span>
+<span>    ),</span>
+<span>    <span class="fu">between</span>(longitude, <span class="dv">28</span>, <span class="dv">39</span>),</span>
+<span>    <span class="fu">between</span>(latitude, <span class="sc">-</span><span class="dv">6</span>, <span class="dv">4</span>)</span>
+<span>  )</span>
+<span></span>
+<span><span class="co"># Start with an empty map, and then add the layers, the towns and a frame</span></span>
+<span>map <span class="ot">&lt;-</span> <span class="fu">zbasemap</span>(</span>
+<span>  <span class="at">projection =</span> <span class="st">&quot;mercator&quot;</span>,</span>
+<span>  <span class="at">extent =</span> <span class="fu">c</span>(<span class="dv">28</span>, <span class="dv">39</span>, <span class="sc">-</span><span class="dv">6</span>, <span class="dv">4</span>), <span class="co"># West, east, south and north</span></span>
+<span>  <span class="at">coast =</span> <span class="cn">FALSE</span>,</span>
+<span>  <span class="at">graticule =</span> <span class="cn">FALSE</span></span>
+<span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zearth</span>(</span>
+<span>    natural_earth,</span>
+<span>    <span class="at">colours =</span> <span class="fu">c</span>(</span>
+<span>      <span class="at">land =</span> <span class="st">&quot;#F7F4E9&quot;</span>,</span>
+<span>      <span class="at">lakes =</span> <span class="st">&quot;#93CAD7&quot;</span>,</span>
+<span>      <span class="at">rivers =</span> <span class="st">&quot;#6DA7BE&quot;</span>,</span>
+<span>      <span class="at">borders =</span> <span class="st">&quot;#A19186&quot;</span></span>
+<span>    ),</span>
+<span>    <span class="at">width_mm =</span> <span class="fu">c</span>(<span class="at">borders =</span> <span class="fl">0.19</span>, <span class="at">rivers =</span> <span class="fl">0.16</span>)</span>
+<span>  ) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zlayer</span>(</span>
+<span>    towns,</span>
+<span>    <span class="at">site =</span> <span class="st">&quot;nameascii&quot;</span>,</span>
+<span>    <span class="at">fill =</span> <span class="st">&quot;#862C19&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;white&quot;</span>,</span>
+<span>    <span class="at">size_mm =</span> <span class="dv">2</span></span>
+<span>  ) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zframe</span>(<span class="at">interval =</span> <span class="dv">1</span>, <span class="at">label_interval =</span> <span class="dv">2</span>, <span class="at">style =</span> <span class="st">&quot;plain&quot;</span>, <span class="at">grid =</span> <span class="cn">TRUE</span>)</span>
+<span></span>
+<span><span class="co"># Add the titles</span></span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(</span>
+<span>  map,</span>
+<span>  <span class="at">title =</span> <span class="st">&quot;Lakes and rivers of East Africa&quot;</span>,</span>
+<span>  <span class="at">subtitle =</span> <span class="st">&quot;Lake Victoria and the surrounding region    /    Mercator projection&quot;</span>,</span>
+<span>  <span class="at">caption =</span> <span class="st">&quot;Natural Earth, 1:10 million     /     Brown lines mark international boundaries.&quot;</span></span>
+<span>)</span>
+<span></span>
+<span><span class="co"># Save the figure (width and height in mm)</span></span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;victoria.png&quot;</span>, <span class="at">width =</span> <span class="dv">158</span>, <span class="at">height =</span> <span class="dv">171</span>, <span class="at">dpi =</span> <span class="dv">210</span>)</span></code></pre></div>
+</details>
+<p class="fine">You will also need rnaturalearth, tidyverse. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zbasemap.html"><code>zbasemap()</code></a> &nbsp; <a href="../reference/zearth.html"><code>zearth()</code></a> &nbsp; <a href="../reference/zearth_data.html"><code>zearth_data()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zframe.html"><code>zframe()</code></a> &nbsp; <a href="../reference/zlayer.html"><code>zlayer()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="agulhas-bank.html">← Agulhas Bank</a><a href="fiji.html">Fiji →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

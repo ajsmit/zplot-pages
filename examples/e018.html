@@ -5,22 +5,23 @@
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
 <main><div class="paper wide"><span class="tag">018   /   Sampling</span><h1>Concentration of samples</h1><p class="lead">When many points overlap, we can count them in bins. Here we compare rectangles with hexagons for the same simulated observations. The number of observations is identical, so any difference in the pattern comes from the shape and position of the bins.</p><figure><a href="../img/e018.png"><img src="../img/e018.png" alt="Concentration of samples. When many points overlap, we can count them in bins. Here we compare rectangles with hexagons for the same simulated observations. The number of observations is identical, so any difference in the pattern comes from the shape and position of the bins."></a></figure><div class="tools"><a class="button" href="../code/e018.R" download>Download R script ↓</a><a class="button" href="../img/e018.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><pre><code># Concentration of samples
-# When many points overlap, we can count them in bins. Here we compare
-# rectangles with hexagons for the same simulated observations. The number of
-# observations is identical, so any difference in the pattern comes from the
-# shape and position of the bins.
-library(zplot)
-set.seed(207)
-x &lt;- runif(85)
-y &lt;- runif(85)
-z &lt;- sin(5 * x) + cos(4 * y) + rnorm(85, 0, .12)
-gx &lt;- seq(0, 1, length.out = 60)
-u &lt;- x + y
-v &lt;- x - y
-fig &lt;- zfigure(zbins(u, v, bins = 12, hex = FALSE), zbins(u, v, bins = 12, hex = TRUE), ncol = 2, title = &quot;Rectangular and hexagonal bins&quot;)
-
-zsave(fig, &quot;e018.png&quot;, 124, 96, dpi = 225)</code></pre></details>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Concentration of samples</span></span>
+<span><span class="co"># When many points overlap, we can count them in bins. Here we compare</span></span>
+<span><span class="co"># rectangles with hexagons for the same simulated observations. The number of</span></span>
+<span><span class="co"># observations is identical, so any difference in the pattern comes from the</span></span>
+<span><span class="co"># shape and position of the bins.</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span><span class="fu">set.seed</span>(<span class="dv">207</span>)</span>
+<span>x <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">85</span>)</span>
+<span>y <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">85</span>)</span>
+<span>z <span class="ot">&lt;-</span> <span class="fu">sin</span>(<span class="dv">5</span> <span class="sc">*</span> x) <span class="sc">+</span> <span class="fu">cos</span>(<span class="dv">4</span> <span class="sc">*</span> y) <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">85</span>, <span class="dv">0</span>, <span class="fl">.12</span>)</span>
+<span>gx <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">length.out =</span> <span class="dv">60</span>)</span>
+<span>u <span class="ot">&lt;-</span> x <span class="sc">+</span> y</span>
+<span>v <span class="ot">&lt;-</span> x <span class="sc">-</span> y</span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(<span class="fu">zbins</span>(u, v, <span class="at">bins =</span> <span class="dv">12</span>, <span class="at">hex =</span> <span class="cn">FALSE</span>), <span class="fu">zbins</span>(u, v, <span class="at">bins =</span> <span class="dv">12</span>, <span class="at">hex =</span> <span class="cn">TRUE</span>), <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">title =</span> <span class="st">&quot;Rectangular and hexagonal bins&quot;</span>)</span>
+<span></span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;e018.png&quot;</span>, <span class="dv">124</span>, <span class="dv">96</span>, <span class="at">dpi =</span> <span class="dv">225</span>)</span></code></pre></div>
+</details>
 <p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zbins.html"><code>zbins()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="e017.html">← Range within survey blocks</a><a href="e019.html">A densely sampled curve →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>

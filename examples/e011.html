@@ -5,20 +5,21 @@
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
 <main><div class="paper wide"><span class="tag">011   /   Sampling</span><h1>Nearest station domains</h1><p class="lead">The simplest way to fill a map from scattered stations is to give every location the value of its nearest station. The white points show the stations. Look for large areas that depend on a single observation, because the estimates are least certain there.</p><figure><a href="../img/e011.png"><img src="../img/e011.png" alt="Nearest station domains. The simplest way to fill a map from scattered stations is to give every location the value of its nearest station. The white points show the stations. Look for large areas that depend on a single observation, because the estimates are least certain there."></a></figure><div class="tools"><a class="button" href="../code/e011.R" download>Download R script ↓</a><a class="button" href="../img/e011.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><pre><code># Nearest station domains
-# The simplest way to fill a map from scattered stations is to give every
-# location the value of its nearest station. The white points show the stations.
-# Look for large areas that depend on a single observation, because the
-# estimates are least certain there.
-library(zplot)
-set.seed(207)
-x &lt;- runif(85)
-y &lt;- runif(85)
-z &lt;- sin(5 * x) + cos(4 * y) + rnorm(85, 0, .12)
-gx &lt;- seq(0, 1, length.out = 60)
-fig &lt;- zgrid(x, y, z, gx, gx, &quot;nearest&quot;) |&gt; zmark(x, y, &quot;points&quot;, colour = &quot;white&quot;)
-
-zsave(fig, &quot;e011.png&quot;, 124, 96, dpi = 225)</code></pre></details>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Nearest station domains</span></span>
+<span><span class="co"># The simplest way to fill a map from scattered stations is to give every</span></span>
+<span><span class="co"># location the value of its nearest station. The white points show the stations.</span></span>
+<span><span class="co"># Look for large areas that depend on a single observation, because the</span></span>
+<span><span class="co"># estimates are least certain there.</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span><span class="fu">set.seed</span>(<span class="dv">207</span>)</span>
+<span>x <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">85</span>)</span>
+<span>y <span class="ot">&lt;-</span> <span class="fu">runif</span>(<span class="dv">85</span>)</span>
+<span>z <span class="ot">&lt;-</span> <span class="fu">sin</span>(<span class="dv">5</span> <span class="sc">*</span> x) <span class="sc">+</span> <span class="fu">cos</span>(<span class="dv">4</span> <span class="sc">*</span> y) <span class="sc">+</span> <span class="fu">rnorm</span>(<span class="dv">85</span>, <span class="dv">0</span>, <span class="fl">.12</span>)</span>
+<span>gx <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="at">length.out =</span> <span class="dv">60</span>)</span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zgrid</span>(x, y, z, gx, gx, <span class="st">&quot;nearest&quot;</span>) <span class="sc">|&gt;</span> <span class="fu">zmark</span>(x, y, <span class="st">&quot;points&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;white&quot;</span>)</span>
+<span></span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;e011.png&quot;</span>, <span class="dv">124</span>, <span class="dv">96</span>, <span class="at">dpi =</span> <span class="dv">225</span>)</span></code></pre></div>
+</details>
 <p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zgrid.html"><code>zgrid()</code></a> &nbsp; <a href="../reference/zmark.html"><code>zmark()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="e010.html">← An elevation frequency curve</a><a href="e012.html">Distance weighting →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>

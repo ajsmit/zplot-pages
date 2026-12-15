@@ -9,43 +9,46 @@
 <p class="fine">For this lesson you need zplot. <a href="../design.html#installation">Setup instructions</a></p>
 <h2>Count the available runs</h2><p>We simulate 12 runs by adding random variation to one spatial pattern. Then we remove ten of the runs from a corner of the map, which leaves only two.</p>
 <p>The code calculates two matrices. In <code>n</code> we have the number of available runs in each cell, and in <code>f</code> the fraction of those runs with a value above zero. In both cases, <code>apply()</code> with <code>1:2</code> repeats the calculation for every row and column, i.e. for every cell of the map. The same steps apply to a real ensemble, provided that all the runs have the same units.</p>
-<pre><code>library(zplot)
-# Make the random numbers reproducible
-set.seed(95)
-u &lt;- seq(-2, 2, length.out = 40)
-# One spatial pattern with 12 noisy runs
-mu &lt;- outer(u, u, function(y, x) sin(2 * x) * cos(y))
-a &lt;- replicate(12, mu + matrix(rnorm(length(mu), sd = .6), 40))
-# Remove ten runs from one corner
-a[1:12, 1:10, 1:10] &lt;- NA
-# Number of available runs in each cell
-n &lt;- apply(!is.na(a), 1:2, sum)
-# Fraction of the available runs above zero
-f &lt;- apply(a &gt; 0, 1:2, mean, na.rm = TRUE)</code></pre>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">library</span>(zplot)</span>
+<span><span class="co"># Make the random numbers reproducible</span></span>
+<span><span class="fu">set.seed</span>(<span class="dv">95</span>)</span>
+<span>u <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">2</span>, <span class="dv">2</span>, <span class="at">length.out =</span> <span class="dv">40</span>)</span>
+<span><span class="co"># One spatial pattern with 12 noisy runs</span></span>
+<span>mu <span class="ot">&lt;-</span> <span class="fu">outer</span>(u, u, <span class="cf">function</span>(y, x) <span class="fu">sin</span>(<span class="dv">2</span> <span class="sc">*</span> x) <span class="sc">*</span> <span class="fu">cos</span>(y))</span>
+<span>a <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">12</span>, mu <span class="sc">+</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(<span class="fu">length</span>(mu), <span class="at">sd =</span> <span class="fl">.6</span>), <span class="dv">40</span>))</span>
+<span><span class="co"># Remove ten runs from one corner</span></span>
+<span>a[<span class="dv">1</span><span class="sc">:</span><span class="dv">12</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span><span class="co"># Number of available runs in each cell</span></span>
+<span>n <span class="ot">&lt;-</span> <span class="fu">apply</span>(<span class="sc">!</span><span class="fu">is.na</span>(a), <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, sum)</span>
+<span><span class="co"># Fraction of the available runs above zero</span></span>
+<span>f <span class="ot">&lt;-</span> <span class="fu">apply</span>(a <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, mean, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+
 <h2>Draw the rule on the map</h2><p>The colours show the mean of the available runs. We add dots with <code>zstipple()</code> where two conditions are both true, namely that at least nine runs are available and that at least 75% of these are positive.</p>
 <p>Cells with fewer than nine runs receive white hatching from <code>zhatch()</code>. Without the hatching, a cell with no dots could mean poor agreement or too few runs, and we would not know which.</p>
-<pre><code># The mean of the available runs
-m &lt;- apply(a, 1:2, mean, na.rm = TRUE)
-p &lt;- zplot(m, cmap = &quot;anomaly&quot;, limits = c(-1.5, 1.5), label = &quot;Mean simulated change&quot;)
-# Enough runs, and enough agreement
-keep &lt;- n &gt;= 9 &amp; f &gt;= .75
-# Dots for agreement, hatching for too few runs
-fig &lt;- zstipple(p, keep, &quot;At least 75% positive&quot;, by_position = TRUE) |&gt;
-  zhatch(n &lt; 9, &quot;Fewer than 9 runs&quot;, by_position = TRUE, colour = &quot;white&quot;)
-print(fig)</code></pre>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># The mean of the available runs</span></span>
+<span>m <span class="ot">&lt;-</span> <span class="fu">apply</span>(a, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, mean, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span>p <span class="ot">&lt;-</span> <span class="fu">zplot</span>(m, <span class="at">cmap =</span> <span class="st">&quot;anomaly&quot;</span>, <span class="at">limits =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">1.5</span>, <span class="fl">1.5</span>), <span class="at">label =</span> <span class="st">&quot;Mean simulated change&quot;</span>)</span>
+<span><span class="co"># Enough runs, and enough agreement</span></span>
+<span>keep <span class="ot">&lt;-</span> n <span class="sc">&gt;=</span> <span class="dv">9</span> <span class="sc">&amp;</span> f <span class="sc">&gt;=</span> <span class="fl">.75</span></span>
+<span><span class="co"># Dots for agreement, hatching for too few runs</span></span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zstipple</span>(p, keep, <span class="st">&quot;At least 75% positive&quot;</span>, <span class="at">by_position =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zhatch</span>(n <span class="sc">&lt;</span> <span class="dv">9</span>, <span class="st">&quot;Fewer than 9 runs&quot;</span>, <span class="at">by_position =</span> <span class="cn">TRUE</span>, <span class="at">colour =</span> <span class="st">&quot;white&quot;</span>)</span>
+<span><span class="fu">print</span>(fig)</span></code></pre></div>
+
 <figure><a href="../img/t10.png"><img src="../img/t10.png" alt="Mean of 12 simulated runs. Dots mark cells with at least nine runs of which at least 75% are positive. White hatching marks cells with fewer than nine runs."></a><figcaption>Figure 1: Mean of 12 simulated runs. Dots mark cells with at least nine runs of which at least 75% are positive. White hatching marks cells with fewer than nine runs.</figcaption></figure><p>Dots cover much of the area with a positive mean, and the hatched corner identifies the cells where we have too few runs to judge.</p>
 <p>Agreement is a description of the runs that we have. It is different from a test of statistical significance, for which we need a null hypothesis and a model of how the runs were sampled. State your rule in the key or the caption, as we did here, so that nobody mistakes the dots for a <em>p</em>-value.</p>
 
 <div class="callout"><h3>Do this now</h3><p>Divide by all 12 runs instead of the available runs. In how many cells does the fraction change? How many cells have dots under the original rule?</p>
 
-<details><summary>Compare your answer</summary><pre><code># Divide by all 12 runs
-fixed &lt;- apply(a &gt; 0, 1:2, sum, na.rm = TRUE) / 12
-# Cells in which the fraction changes (allow for rounding error)
-sum(abs(fixed - f) &gt; 1e-9)
-# Cells with dots under the original rule
-sum(keep)
-# No dots where there are too few runs
-stopifnot(!any(keep[n &lt; 9]))</code></pre><p>The fraction changes in 80 cells, all of them in the corner with missing runs. The original rule places dots in 353 cells.</p>
+<details><summary>Compare your answer</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Divide by all 12 runs</span></span>
+<span>fixed <span class="ot">&lt;-</span> <span class="fu">apply</span>(a <span class="sc">&gt;</span> <span class="dv">0</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, sum, <span class="at">na.rm =</span> <span class="cn">TRUE</span>) <span class="sc">/</span> <span class="dv">12</span></span>
+<span><span class="co"># Cells in which the fraction changes (allow for rounding error)</span></span>
+<span><span class="fu">sum</span>(<span class="fu">abs</span>(fixed <span class="sc">-</span> f) <span class="sc">&gt;</span> <span class="dv">1</span>e<span class="sc">-</span><span class="dv">9</span>)</span>
+<span><span class="co"># Cells with dots under the original rule</span></span>
+<span><span class="fu">sum</span>(keep)</span>
+<span><span class="co"># No dots where there are too few runs</span></span>
+<span><span class="fu">stopifnot</span>(<span class="sc">!</span><span class="fu">any</span>(keep[n <span class="sc">&lt;</span> <span class="dv">9</span>]))</span></code></pre></div>
+<p>The fraction changes in 80 cells, all of them in the corner with missing runs. The original rule places dots in 353 cells.</p>
 <p>Which of the two fractions is correct? The answer depends on why the runs are missing. Find out what happened to them, and then explain your choice in terms of the question that you want to answer.</p>
 </details></div>
 <a class="button" href="../code/t10.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/08-brewing.html">Tangled Bank · brewing</a></p>

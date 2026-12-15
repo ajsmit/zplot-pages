@@ -9,37 +9,40 @@
 <p class="fine">For this lesson you need zplot. <a href="../design.html#installation">Setup instructions</a></p>
 <h2>Separate the survey area from the measurements</h2><p>We start by simulating a survey with a curved boundary. The logical matrix <code>inside</code> is <code>TRUE</code> for every cell within the survey area and <code>FALSE</code> beyond the boundary.</p>
 <p>Next we simulate the counts in <code>a</code> and make three changes. Cells outside the survey become <code>NA</code>. A block of cells inside the survey also becomes <code>NA</code>, as if the instrument had failed there. A smaller block receives counts of zero.</p>
-<pre><code>library(zplot)
-x &lt;- 1:50
-y &lt;- 1:36
-# TRUE within the survey area
-inside &lt;- outer(y, x, function(y, x) x &lt; 39 + 5 * sin(y / 6))
-# Simulated counts
-a &lt;- outer(y, x, function(y, x) round(10 + 8 * cos((x + y) / 6)))
-# Outside the survey
-a[!inside] &lt;- NA
-# The instrument failed here
-a[12:22, 14:18] &lt;- NA
-# Counts of zero
-a[5:10, 7:13] &lt;- 0</code></pre>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">library</span>(zplot)</span>
+<span>x <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">50</span></span>
+<span>y <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">36</span></span>
+<span><span class="co"># TRUE within the survey area</span></span>
+<span>inside <span class="ot">&lt;-</span> <span class="fu">outer</span>(y, x, <span class="cf">function</span>(y, x) x <span class="sc">&lt;</span> <span class="dv">39</span> <span class="sc">+</span> <span class="dv">5</span> <span class="sc">*</span> <span class="fu">sin</span>(y <span class="sc">/</span> <span class="dv">6</span>))</span>
+<span><span class="co"># Simulated counts</span></span>
+<span>a <span class="ot">&lt;-</span> <span class="fu">outer</span>(y, x, <span class="cf">function</span>(y, x) <span class="fu">round</span>(<span class="dv">10</span> <span class="sc">+</span> <span class="dv">8</span> <span class="sc">*</span> <span class="fu">cos</span>((x <span class="sc">+</span> y) <span class="sc">/</span> <span class="dv">6</span>)))</span>
+<span><span class="co"># Outside the survey</span></span>
+<span>a[<span class="sc">!</span>inside] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span><span class="co"># The instrument failed here</span></span>
+<span>a[<span class="dv">12</span><span class="sc">:</span><span class="dv">22</span>, <span class="dv">14</span><span class="sc">:</span><span class="dv">18</span>] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span><span class="co"># Counts of zero</span></span>
+<span>a[<span class="dv">5</span><span class="sc">:</span><span class="dv">10</span>, <span class="dv">7</span><span class="sc">:</span><span class="dv">13</span>] <span class="ot">&lt;-</span> <span class="dv">0</span></span></code></pre></div>
+
 <h2>Mark the instrument failure</h2><p>All of the missing values are first drawn in pale grey. Then <code>zmissing()</code> adds cross-hatching, but only where <code>domain</code> is <code>TRUE</code>. Because we supply <code>inside</code> as the domain, the hatching appears over the failed block and leaves the area beyond the boundary plain.</p>
 <p>Notice that the colour scale starts at zero with <code>limits = c(0, 18)</code>. The zero counts are measurements, so they need a colour of their own.</p>
-<pre><code># Draw all missing values in pale grey
-p &lt;- zplot(a, coords = list(y = y, x = x), limits = c(0, 18), label = &quot;Count&quot;, missing = &quot;#E2EAED&quot;)
-# Hatch only the missing values inside the survey
-fig &lt;- zmissing(p, domain = inside, by_position = TRUE, cross = TRUE, label = &quot;Instrument gap&quot;)
-print(fig)</code></pre>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Draw all missing values in pale grey</span></span>
+<span>p <span class="ot">&lt;-</span> <span class="fu">zplot</span>(a, <span class="at">coords =</span> <span class="fu">list</span>(<span class="at">y =</span> y, <span class="at">x =</span> x), <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">18</span>), <span class="at">label =</span> <span class="st">&quot;Count&quot;</span>, <span class="at">missing =</span> <span class="st">&quot;#E2EAED&quot;</span>)</span>
+<span><span class="co"># Hatch only the missing values inside the survey</span></span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zmissing</span>(p, <span class="at">domain =</span> inside, <span class="at">by_position =</span> <span class="cn">TRUE</span>, <span class="at">cross =</span> <span class="cn">TRUE</span>, <span class="at">label =</span> <span class="st">&quot;Instrument gap&quot;</span>)</span>
+<span><span class="fu">print</span>(fig)</span></code></pre></div>
+
 <figure><a href="../img/t04.png"><img src="../img/t04.png" alt="Simulated counts within a survey area. Cross-hatching marks the instrument failure and pale grey marks cells outside the survey."></a><figcaption>Figure 1: Simulated counts within a survey area. Cross-hatching marks the instrument failure and pale grey marks cells outside the survey.</figcaption></figure><p>We can now recognise three conditions, namely a zero count, a failed measurement and a cell outside the survey. Can you find each of them in the figure?</p>
 <p>The distinction also affects our calculations. A zero contributes to the mean. A missing value does not, unless you have estimated a replacement. The cross-hatched cells do still belong to the survey area, and we must include them when we report the coverage.</p>
 
 <div class="callout"><h3>Do this now</h3><p>Calculate the fraction of the survey area with valid counts. What would happen to this fraction if you divided by all the cells in the matrix instead?</p>
 
-<details><summary>Compare your answer</summary><pre><code># Fraction of the survey area with valid counts
-mean(!is.na(a[inside]))
-# Number of cells with a count of zero
-sum(a == 0, na.rm = TRUE)
-# The failed block has 11 rows and 5 columns
-stopifnot(sum(is.na(a[inside])) == 11 * 5)</code></pre><p>The mean of a logical vector is the fraction of values that are <code>TRUE</code>, so <code>mean(!is.na(a[inside]))</code> gives us the coverage directly. Valid counts cover 96.03% of the survey area, and 42 cells have a count of zero. If we divided by every cell in the matrix, we would include places that were never part of the survey, and the coverage would appear too low.</p>
+<details><summary>Compare your answer</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Fraction of the survey area with valid counts</span></span>
+<span><span class="fu">mean</span>(<span class="sc">!</span><span class="fu">is.na</span>(a[inside]))</span>
+<span><span class="co"># Number of cells with a count of zero</span></span>
+<span><span class="fu">sum</span>(a <span class="sc">==</span> <span class="dv">0</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span><span class="co"># The failed block has 11 rows and 5 columns</span></span>
+<span><span class="fu">stopifnot</span>(<span class="fu">sum</span>(<span class="fu">is.na</span>(a[inside])) <span class="sc">==</span> <span class="dv">11</span> <span class="sc">*</span> <span class="dv">5</span>)</span></code></pre></div>
+<p>The mean of a logical vector is the fraction of values that are <code>TRUE</code>, so <code>mean(!is.na(a[inside]))</code> gives us the coverage directly. Valid counts cover 96.03% of the survey area, and 42 cells have a count of zero. If we divided by every cell in the matrix, we would include places that were never part of the survey, and the coverage would appear too low.</p>
 <p>Save the survey area together with your data. Once both kinds of missing cells are stored as <code>NA</code> and the survey area is lost, the data alone cannot show you which cells had a failed instrument.</p>
 </details></div>
 <a class="button" href="../code/t04.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/14-tidier.html">Tangled Bank · tidier</a></p>

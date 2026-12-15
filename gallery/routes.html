@@ -4,85 +4,44 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="paper wide"><span class="tag">Gallery   /   03</span><h1>Geodesics</h1><p class="lead">Equal-radius circles and a route across the Pacific.</p><figure><a href="../img/routes.png"><img src="../img/routes.png" alt="Geodesics. Equal-radius circles and a route across the Pacific"></a></figure><div class="tools"><a class="button" href="../code/gallery09.R" download>Download R script ↓</a><a class="button" href="../img/routes.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><pre><code>dir.create(&quot;man/figures&quot;, recursive=TRUE, showWarnings=FALSE)
-# Reproduce the candidate figures with the installed package.
-library(zplot)
-out &lt;- &quot;output/candidate&quot;
-dir.create(out,recursive=TRUE,showWarnings=FALSE)
-save &lt;- function(p,name,w=186,h=128) {
-    zsave(p,file.path(out,paste0(name,&quot;.pdf&quot;)),w,h,300)
-    zsave(p,file.path(out,paste0(name,&quot;.png&quot;)),w,h,180)
-}
-x &lt;- 10*seq_len(ncol(volcano))
-y &lt;- 10*seq_len(nrow(volcano))
-a &lt;- zsurface(volcano,x,y,values=outer(y,x,function(y,x) cos(y/260)*x/100),
-              title=&quot;a    Simulated field&quot;,label=&quot;Anomaly&quot;,cmap=&quot;anomaly&quot;,limits=c(-6,6))
-b &lt;- zsurface(volcano,x,y,wire=TRUE,title=&quot;b    Elevation grid&quot;,label=&quot;Elevation (m)&quot;)
-v &lt;- seq(-2.4,2.4,length.out=29)
-u &lt;- outer(outer(v,v,function(y,x) (x+.6*sin(2*y))^2+.7*y^2),v,
-           function(r,z) exp(-r-z^2))
-vol &lt;- function(title,...) zvolume(u,v,v,v,...,title=title,label=&quot;Simulated grade&quot;,limits=c(0,1))
-c &lt;- vol(&quot;c    Orthogonal slices&quot;,slices=list(y=15,x=15,z=15))
-d &lt;- vol(&quot;d    Grade above 0.2&quot;,type=&quot;blocks&quot;,level=.2)
-e &lt;- vol(&quot;e    Isosurface at 0.2&quot;,type=&quot;iso&quot;,level=.2,lighting=TRUE)
-set.seed(312)
-xyz &lt;- matrix(runif(7200,-2,2),ncol=3)
-grade &lt;- exp(-(xyz[,1]+.6*sin(2*xyz[,2]))^2-.7*xyz[,2]^2-xyz[,3]^2)
-f &lt;- zobjects(points=xyz,values=grade,limits=c(0,1),size=.52,
-              title=&quot;f    Samples and boreholes&quot;,label=&quot;Simulated grade&quot;,down=TRUE)
-for (x0 in c(-1,1)) {
-    survey &lt;- zborehole(c(x0,0,2.4),0:4,90,10,rbind(c(-2,0),c(2,0)))
-    f &lt;- zobjects(f,as.matrix(survey[c(&quot;x&quot;,&quot;y&quot;,&quot;tvd&quot;)])-cbind(0,0,rep(2.4,5)),
-                  cbind(1:4,2:5),size=.7,colour=&quot;#C54527&quot;)
-}
-save(zmosaic(zcamera(a,exaggeration=3),zcamera(b,exaggeration=3),c,d,e,f,ncol=3),&quot;scenes&quot;,210,165)
-
-# Petal length and width in the iris data supplied with R.
-a &lt;- zempirical(iris$Petal.Length,group=iris$Species,rug=TRUE,xlab=&quot;Petal length (cm)&quot;)
-b &lt;- zfit(iris$Petal.Length,iris$Petal.Width,xlab=&quot;Petal length (cm)&quot;,ylab=&quot;Petal width (cm)&quot;,
-          title=&quot;Fitted mean and 95% confidence band&quot;)
-c &lt;- zhalfeye(iris$Petal.Length,xlab=&quot;Petal length (cm)&quot;,title=&quot;Median and central intervals&quot;)
-d &lt;- zreduce(iris$Petal.Length,iris$Petal.Width,iris$Sepal.Width,
-             seq(0,7,.5),seq(0,2.6,.2),label=&quot;Mean sepal width (cm)&quot;,
-             xlab=&quot;Petal length (cm)&quot;,ylab=&quot;Petal width (cm)&quot;,missing=&quot;white&quot;)
-save(zlayout(c(&quot;AAB&quot;,&quot;CCD&quot;),A=a,B=b,C=c,D=d,widths=c(1,1,2)),&quot;distributions&quot;,198,142)
-save(zjoint(iris$Petal.Length,iris$Petal.Width,&quot;Length (cm)&quot;,&quot;Width (cm)&quot;),&quot;joint&quot;,145,145)
-save(zpairs(iris[1:3]),&quot;pairs&quot;,180,180)
-save(zcluster(as.matrix(scale(iris[seq(1,150,20),1:4])),cmap=&quot;anomaly&quot;,
-              label=&quot;Standard deviations from the mean&quot;,limits=c(-2.5,2.5)),&quot;cluster&quot;,125,108)
-a &lt;- zinterval(1:5,1:5,c(.7,1,2,3.7,4),1:5+.25,1:5-.4,1:5+.8,title=&quot;Asymmetric intervals&quot;) |&gt;
-    zcurve(function(x) x+.2*sin(3*x),colour=&quot;#BC4337&quot;) |&gt; zreference(vertical=3,lty=3)
-b &lt;- zstairs(c(0,1,2,3,5,7,8),c(2,3,NA,2,1,5),title=&quot;Irregular sampling&quot;)
-c &lt;- zstack(1:7,cbind(A=1:7,B=c(3,4,2,NA,3,4,5)),title=&quot;Cumulative totals&quot;)
-d &lt;- zeventplot(list(East=c(1,3,6),West=c(3,4,7)),title=&quot;Sampling dates&quot;)
-save(zfigure(a,b,c,d,ncol=2,font=8),&quot;intervals&quot;)
-p &lt;- zbasemap()
-for (y in seq(-60,60,30)) for (x in seq(-150,150,30))
-    p &lt;- zcircle(p,x,y,850,colour=&quot;#388188&quot;,width=.22)
-p &lt;- zroute(p,c(144,-122),c(36,48),colour=&quot;#CC4A27&quot;,width=.65)
-save(zfigure(p,title=&quot;Equal distances on the Equal Earth projection&quot;,
-             caption=&quot;Circles of radius 850 km and a geodesic across the date line. Coastlines from maps.&quot;),&quot;routes&quot;,180,115)
-
-lat &lt;- seq(-32,-22,length.out=84)
-lon &lt;- seq(16,27,length.out=96)
-frame &lt;- function(i) {
-    z &lt;- outer(lat,lon,function(y,x) 95*exp(-((y+27+sin(x*.7))^2+(x-18-.6*i)^2)/6))
-    zstipple(zmap(z,coords=list(lat=lat,lon=lon),projection=&quot;mercator&quot;,coast=FALSE,
-                  graticule=FALSE,label=&quot;Rainfall (mm)&quot;,limits=c(0,100),cmap=&quot;Viridis&quot;),
-             function(z) z&gt;60,&quot;Above 60 mm&quot;,colour=&quot;white&quot;)
-}
-m &lt;- zmovie(frame,as.Date(&quot;2020-02-23&quot;)+0:11,title=&quot;Simulated rainfall&quot;)
-zanimate(m,file.path(out,&quot;rain.png&quot;),fps=3,width=110,height=122,dpi=135)
-for (i in 1:12) zsave(zstill(m,i),file.path(out,sprintf(&quot;day%02d.png&quot;,i)),110,122,135)
-a &lt;- frame(3)
-a$limits &lt;- c(2,70)
-a &lt;- znorm(zscale(a,under=&quot;#333333&quot;,over=&quot;#B63F23&quot;),&quot;power&quot;,.4)
-b &lt;- a
-b$key &lt;- &quot;right&quot;
-save(zlayout(&quot;AB&quot;,A=zfigure(a,font=8),B=zfigure(b,font=8)),&quot;keys&quot;,190,115)</code></pre></details>
-<p class="fine">Some of these scripts produce several figures, so run the script in an empty directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
-<div class="row"><a href="../reference/zanimate.html"><code>zanimate()</code></a> &nbsp; <a href="../reference/zbasemap.html"><code>zbasemap()</code></a> &nbsp; <a href="../reference/zborehole.html"><code>zborehole()</code></a> &nbsp; <a href="../reference/zcamera.html"><code>zcamera()</code></a> &nbsp; <a href="../reference/zcircle.html"><code>zcircle()</code></a> &nbsp; <a href="../reference/zcluster.html"><code>zcluster()</code></a> &nbsp; <a href="../reference/zcurve.html"><code>zcurve()</code></a> &nbsp; <a href="../reference/zempirical.html"><code>zempirical()</code></a> &nbsp; <a href="../reference/zeventplot.html"><code>zeventplot()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zfit.html"><code>zfit()</code></a> &nbsp; <a href="../reference/zhalfeye.html"><code>zhalfeye()</code></a> &nbsp; <a href="../reference/zinterval.html"><code>zinterval()</code></a> &nbsp; <a href="../reference/zjoint.html"><code>zjoint()</code></a> &nbsp; <a href="../reference/zlayout.html"><code>zlayout()</code></a> &nbsp; <a href="../reference/zmap.html"><code>zmap()</code></a> &nbsp; <a href="../reference/zmosaic.html"><code>zmosaic()</code></a> &nbsp; <a href="../reference/zmovie.html"><code>zmovie()</code></a> &nbsp; <a href="../reference/znorm.html"><code>znorm()</code></a> &nbsp; <a href="../reference/zobjects.html"><code>zobjects()</code></a> &nbsp; <a href="../reference/zpairs.html"><code>zpairs()</code></a> &nbsp; <a href="../reference/zreduce.html"><code>zreduce()</code></a> &nbsp; <a href="../reference/zreference.html"><code>zreference()</code></a> &nbsp; <a href="../reference/zroute.html"><code>zroute()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zscale.html"><code>zscale()</code></a> &nbsp; <a href="../reference/zstack.html"><code>zstack()</code></a> &nbsp; <a href="../reference/zstairs.html"><code>zstairs()</code></a> &nbsp; <a href="../reference/zstill.html"><code>zstill()</code></a> &nbsp; <a href="../reference/zstipple.html"><code>zstipple()</code></a> &nbsp; <a href="../reference/zsurface.html"><code>zsurface()</code></a> &nbsp; <a href="../reference/zvolume.html"><code>zvolume()</code></a></div><div class="pager"><a href="distributions.html">← Distributions</a><a href="rain.html">Animation →</a></div></div></main>
+<main><div class="paper wide"><span class="tag">Gallery   /   03</span><h1>Geodesics</h1><p class="lead">Equal-radius circles and a route across the Pacific.</p><figure><a href="../img/routes.png"><img src="../img/routes.png" alt="Geodesics. Equal-radius circles and a route across the Pacific"></a></figure><div class="tools"><a class="button" href="../code/routes.R" download>Download R script ↓</a><a class="button" href="../img/routes.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Distances on a world map</span></span>
+<span><span class="co"># All the circles have a radius of 850 km on the ground. Their shapes on the page</span></span>
+<span><span class="co"># differ because the projection stretches some regions more than others.</span></span>
+<span></span>
+<span><span class="co"># Load the package</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span></span>
+<span><span class="co"># Start with a map of the coastlines</span></span>
+<span>map <span class="ot">&lt;-</span> <span class="fu">zbasemap</span>()</span>
+<span></span>
+<span><span class="co"># Add a circle at every 30° of longitude and latitude</span></span>
+<span><span class="cf">for</span> (lat <span class="cf">in</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">60</span>, <span class="dv">60</span>, <span class="at">by =</span> <span class="dv">30</span>)) {</span>
+<span>  <span class="cf">for</span> (lon <span class="cf">in</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">150</span>, <span class="dv">150</span>, <span class="at">by =</span> <span class="dv">30</span>)) {</span>
+<span>    map <span class="ot">&lt;-</span> <span class="fu">zcircle</span>(map, lon, lat, <span class="at">radius =</span> <span class="dv">850</span>, <span class="at">colour =</span> <span class="st">&quot;#388188&quot;</span>, <span class="at">width =</span> <span class="fl">0.22</span>)</span>
+<span>  }</span>
+<span>}</span>
+<span></span>
+<span><span class="co"># Add the shortest route between two positions across the Pacific Ocean</span></span>
+<span>map <span class="ot">&lt;-</span> <span class="fu">zroute</span>(</span>
+<span>  map,</span>
+<span>  <span class="at">lon =</span> <span class="fu">c</span>(<span class="dv">144</span>, <span class="sc">-</span><span class="dv">122</span>),</span>
+<span>  <span class="at">lat =</span> <span class="fu">c</span>(<span class="dv">36</span>, <span class="dv">48</span>),</span>
+<span>  <span class="at">colour =</span> <span class="st">&quot;#CC4A27&quot;</span>, <span class="at">width =</span> <span class="fl">0.65</span></span>
+<span>)</span>
+<span></span>
+<span><span class="co"># Add the titles</span></span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(</span>
+<span>  map,</span>
+<span>  <span class="at">title =</span> <span class="st">&quot;Equal distances on the Equal Earth projection&quot;</span>,</span>
+<span>  <span class="at">caption =</span> <span class="st">&quot;Circles of radius 850 km and a geodesic across the date line. Coastlines from maps.&quot;</span></span>
+<span>)</span>
+<span></span>
+<span><span class="co"># Save the figure (width and height in mm)</span></span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;routes.png&quot;</span>, <span class="at">width =</span> <span class="dv">180</span>, <span class="at">height =</span> <span class="dv">115</span>, <span class="at">dpi =</span> <span class="dv">180</span>)</span></code></pre></div>
+</details>
+<p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zbasemap.html"><code>zbasemap()</code></a> &nbsp; <a href="../reference/zcircle.html"><code>zcircle()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zroute.html"><code>zroute()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="distributions.html">← Distributions</a><a href="rain.html">Animation →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

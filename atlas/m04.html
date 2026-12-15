@@ -5,40 +5,41 @@
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html" aria-current="page">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
 <main><div class="paper wide"><span class="tag">04   /   Geology</span><h1>Earthquakes beneath the Fiji region</h1><p class="lead">Do deep and shallow earthquakes occur in the same places? We divide the events in the quakes dataset into three depth classes and draw them on maps with the same extent, across the 180° meridian. The counts describe only the events in this dataset, so we cannot use them to calculate the number of earthquakes per year.</p><figure><a href="../img/m04.png"><img src="../img/m04.png" alt="Earthquakes beneath the Fiji region. Do deep and shallow earthquakes occur in the same places? We divide the events in the quakes dataset into three depth classes and draw them on maps with the same extent, across the 180° meridian. The counts describe only the events in this dataset, so we cannot use them to calculate the number of earthquakes per year."></a></figure><div class="tools"><a class="button" href="../print/m04.pdf" download>Publication PDF ↓</a><a class="button" href="../print/m04-A2.pdf" download>A2 poster PDF ↓</a></div><p class="fine">The first time that you run the script, it may download public data files. <a href="../design.html#sources">Data and projection notes</a></p><div class="tools"><a class="button" href="../code/m04.R" download>Download R script ↓</a><a class="button" href="../img/m04.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><pre><code># Earthquakes beneath the Fiji region
-# Do deep and shallow earthquakes occur in the same places? We divide the events
-# in the quakes dataset into three depth classes and draw them on maps with the
-# same extent, across the 180° meridian. The counts describe only the events in
-# this dataset, so we cannot use them to calculate the number of earthquakes per
-# year.
-library(zplot)
-cache &lt;- Sys.getenv(&quot;ZPLOT_CACHE&quot;, tools::R_user_dir(&quot;zplot&quot;, &quot;cache&quot;))
-dir.create(cache, recursive = TRUE, showWarnings = FALSE)
-coast &lt;- zearth_data(10, layers = c(&quot;land&quot;, &quot;coast&quot;), cache = cache, download = TRUE)
-groups &lt;- cut(quakes$depth, c(0, 70, 300, Inf), right = FALSE)
-stopifnot(!anyNA(groups))
-one &lt;- function(i) {
-  q &lt;- quakes[as.integer(groups) == i, ]
-  title &lt;- paste(c(&quot;Less than 70 km&quot;, &quot;70 to &lt;300 km&quot;, &quot;300 km or deeper&quot;)[i], &quot; / &quot;, nrow(q))
-  zbasemap(
-    projection = &quot;mercator&quot;, extent = c(164, 190, -40, -9), central_longitude = 180,
-    coast = FALSE, graticule = FALSE, title = title
-  ) |&gt;
-    zearth(coast, colours = c(land = &quot;#CDD9CE&quot;, ocean = &quot;#F3F7F7&quot;, coast = &quot;#68807C&quot;), key = FALSE) |&gt;
-    zlayer(q,
-      source_crs = 4326, x = &quot;long&quot;, y = &quot;lat&quot;, colour = &quot;white&quot;, fill = c(&quot;#B64729&quot;, &quot;#007873&quot;, &quot;#453674&quot;)[i],
-      size_mm = 2.25, width_mm = .1, alpha = .82
-    ) |&gt;
-    zframe(interval = 5, label_interval = 10, style = &quot;plain&quot;, grid = TRUE)
-}
-fig &lt;- zfigure(one(1), one(2), one(3),
-  ncol = 3, font = 10,
-  title = &quot;Earthquakes beneath the Fiji region&quot;, subtitle = &quot;04    /    Focal depth and number of events&quot;,
-  caption = &quot;R datasets, quakes. Each point locates one epicentre. Natural Earth, 1:10 million. Mercator projection centred on 180°.&quot;
-)
-
-zsave(fig, &quot;m04.png&quot;, 180, 124, dpi = 225)
-zsave(fig, &quot;m04.pdf&quot;, 180, 124, dpi = 600)</code></pre></details>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Earthquakes beneath the Fiji region</span></span>
+<span><span class="co"># Do deep and shallow earthquakes occur in the same places? We divide the events</span></span>
+<span><span class="co"># in the quakes dataset into three depth classes and draw them on maps with the</span></span>
+<span><span class="co"># same extent, across the 180° meridian. The counts describe only the events in</span></span>
+<span><span class="co"># this dataset, so we cannot use them to calculate the number of earthquakes per</span></span>
+<span><span class="co"># year.</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span>cache <span class="ot">&lt;-</span> <span class="fu">Sys.getenv</span>(<span class="st">&quot;ZPLOT_CACHE&quot;</span>, tools<span class="sc">::</span><span class="fu">R_user_dir</span>(<span class="st">&quot;zplot&quot;</span>, <span class="st">&quot;cache&quot;</span>))</span>
+<span><span class="fu">dir.create</span>(cache, <span class="at">recursive =</span> <span class="cn">TRUE</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span>coast <span class="ot">&lt;-</span> <span class="fu">zearth_data</span>(<span class="dv">10</span>, <span class="at">layers =</span> <span class="fu">c</span>(<span class="st">&quot;land&quot;</span>, <span class="st">&quot;coast&quot;</span>), <span class="at">cache =</span> cache, <span class="at">download =</span> <span class="cn">TRUE</span>)</span>
+<span>groups <span class="ot">&lt;-</span> <span class="fu">cut</span>(quakes<span class="sc">$</span>depth, <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">70</span>, <span class="dv">300</span>, <span class="cn">Inf</span>), <span class="at">right =</span> <span class="cn">FALSE</span>)</span>
+<span><span class="fu">stopifnot</span>(<span class="sc">!</span><span class="fu">anyNA</span>(groups))</span>
+<span>one <span class="ot">&lt;-</span> <span class="cf">function</span>(i) {</span>
+<span>  q <span class="ot">&lt;-</span> quakes[<span class="fu">as.integer</span>(groups) <span class="sc">==</span> i, ]</span>
+<span>  title <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="fu">c</span>(<span class="st">&quot;Less than 70 km&quot;</span>, <span class="st">&quot;70 to &lt;300 km&quot;</span>, <span class="st">&quot;300 km or deeper&quot;</span>)[i], <span class="st">&quot; / &quot;</span>, <span class="fu">nrow</span>(q))</span>
+<span>  <span class="fu">zbasemap</span>(</span>
+<span>    <span class="at">projection =</span> <span class="st">&quot;mercator&quot;</span>, <span class="at">extent =</span> <span class="fu">c</span>(<span class="dv">164</span>, <span class="dv">190</span>, <span class="sc">-</span><span class="dv">40</span>, <span class="sc">-</span><span class="dv">9</span>), <span class="at">central_longitude =</span> <span class="dv">180</span>,</span>
+<span>    <span class="at">coast =</span> <span class="cn">FALSE</span>, <span class="at">graticule =</span> <span class="cn">FALSE</span>, <span class="at">title =</span> title</span>
+<span>  ) <span class="sc">|&gt;</span></span>
+<span>    <span class="fu">zearth</span>(coast, <span class="at">colours =</span> <span class="fu">c</span>(<span class="at">land =</span> <span class="st">&quot;#CDD9CE&quot;</span>, <span class="at">ocean =</span> <span class="st">&quot;#F3F7F7&quot;</span>, <span class="at">coast =</span> <span class="st">&quot;#68807C&quot;</span>), <span class="at">key =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span>    <span class="fu">zlayer</span>(q,</span>
+<span>      <span class="at">source_crs =</span> <span class="dv">4326</span>, <span class="at">x =</span> <span class="st">&quot;long&quot;</span>, <span class="at">y =</span> <span class="st">&quot;lat&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;white&quot;</span>, <span class="at">fill =</span> <span class="fu">c</span>(<span class="st">&quot;#B64729&quot;</span>, <span class="st">&quot;#007873&quot;</span>, <span class="st">&quot;#453674&quot;</span>)[i],</span>
+<span>      <span class="at">size_mm =</span> <span class="fl">2.25</span>, <span class="at">width_mm =</span> <span class="fl">.1</span>, <span class="at">alpha =</span> <span class="fl">.82</span></span>
+<span>    ) <span class="sc">|&gt;</span></span>
+<span>    <span class="fu">zframe</span>(<span class="at">interval =</span> <span class="dv">5</span>, <span class="at">label_interval =</span> <span class="dv">10</span>, <span class="at">style =</span> <span class="st">&quot;plain&quot;</span>, <span class="at">grid =</span> <span class="cn">TRUE</span>)</span>
+<span>}</span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(<span class="fu">one</span>(<span class="dv">1</span>), <span class="fu">one</span>(<span class="dv">2</span>), <span class="fu">one</span>(<span class="dv">3</span>),</span>
+<span>  <span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">font =</span> <span class="dv">10</span>,</span>
+<span>  <span class="at">title =</span> <span class="st">&quot;Earthquakes beneath the Fiji region&quot;</span>, <span class="at">subtitle =</span> <span class="st">&quot;04    /    Focal depth and number of events&quot;</span>,</span>
+<span>  <span class="at">caption =</span> <span class="st">&quot;R datasets, quakes. Each point locates one epicentre. Natural Earth, 1:10 million. Mercator projection centred on 180°.&quot;</span></span>
+<span>)</span>
+<span></span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;m04.png&quot;</span>, <span class="dv">180</span>, <span class="dv">124</span>, <span class="at">dpi =</span> <span class="dv">225</span>)</span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;m04.pdf&quot;</span>, <span class="dv">180</span>, <span class="dv">124</span>, <span class="at">dpi =</span> <span class="dv">600</span>)</span></code></pre></div>
+</details>
 <p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zbasemap.html"><code>zbasemap()</code></a> &nbsp; <a href="../reference/zearth.html"><code>zearth()</code></a> &nbsp; <a href="../reference/zearth_data.html"><code>zearth_data()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zframe.html"><code>zframe()</code></a> &nbsp; <a href="../reference/zlayer.html"><code>zlayer()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="m03.html">← Winter air over Antarctica</a><a href="m05.html">Waterways of the lower Amazon →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>

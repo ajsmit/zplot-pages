@@ -5,22 +5,23 @@
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
 <main><div class="paper wide"><span class="tag">037   /   Models</span><h1>Uncertainty on both axes</h1><p class="lead">Both variables in a scatter plot can have measurement errors. For ten records we assume an error of 0.5 °C in temperature and 10% in ozone, and draw a bar in each direction. Notice that the ozone bars are longer at high concentrations.</p><figure><a href="../img/e037.png"><img src="../img/e037.png" alt="Uncertainty on both axes. Both variables in a scatter plot can have measurement errors. For ten records we assume an error of 0.5 °C in temperature and 10% in ozone, and draw a bar in each direction. Notice that the ozone bars are longer at high concentrations."></a></figure><div class="tools"><a class="button" href="../code/e037.R" download>Download R script ↓</a><a class="button" href="../img/e037.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><pre><code># Uncertainty on both axes
-# Both variables in a scatter plot can have measurement errors. For ten records
-# we assume an error of 0.5 °C in temperature and 10% in ozone, and draw a bar
-# in each direction. Notice that the ozone bars are longer at high
-# concentrations.
-library(zplot)
-d &lt;- subset(airquality, complete.cases(Ozone, Temp, Wind))
-x &lt;- (d$Temp - 32) * 5 / 9
-y &lt;- d$Ozone
-m &lt;- lm(y ~ x)
-i &lt;- seq_len(10)
-a &lt;- x[i]
-b &lt;- y[i]
-fig &lt;- zinterval(a, b, a - .5, a + .5, b * .9, b * 1.1, xlab = &quot;Temperature (°C)&quot;, ylab = &quot;Ozone (ppb)&quot;)
-
-zsave(fig, &quot;e037.png&quot;, 124, 96, dpi = 225)</code></pre></details>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Uncertainty on both axes</span></span>
+<span><span class="co"># Both variables in a scatter plot can have measurement errors. For ten records</span></span>
+<span><span class="co"># we assume an error of 0.5 °C in temperature and 10% in ozone, and draw a bar</span></span>
+<span><span class="co"># in each direction. Notice that the ozone bars are longer at high</span></span>
+<span><span class="co"># concentrations.</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span>d <span class="ot">&lt;-</span> <span class="fu">subset</span>(airquality, <span class="fu">complete.cases</span>(Ozone, Temp, Wind))</span>
+<span>x <span class="ot">&lt;-</span> (d<span class="sc">$</span>Temp <span class="sc">-</span> <span class="dv">32</span>) <span class="sc">*</span> <span class="dv">5</span> <span class="sc">/</span> <span class="dv">9</span></span>
+<span>y <span class="ot">&lt;-</span> d<span class="sc">$</span>Ozone</span>
+<span>m <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> x)</span>
+<span>i <span class="ot">&lt;-</span> <span class="fu">seq_len</span>(<span class="dv">10</span>)</span>
+<span>a <span class="ot">&lt;-</span> x[i]</span>
+<span>b <span class="ot">&lt;-</span> y[i]</span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zinterval</span>(a, b, a <span class="sc">-</span> <span class="fl">.5</span>, a <span class="sc">+</span> <span class="fl">.5</span>, b <span class="sc">*</span> <span class="fl">.9</span>, b <span class="sc">*</span> <span class="fl">1.1</span>, <span class="at">xlab =</span> <span class="st">&quot;Temperature (°C)&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Ozone (ppb)&quot;</span>)</span>
+<span></span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;e037.png&quot;</span>, <span class="dv">124</span>, <span class="dv">96</span>, <span class="at">dpi =</span> <span class="dv">225</span>)</span></code></pre></div>
+</details>
 <p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zinterval.html"><code>zinterval()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="e036.html">← A log response</a><a href="e038.html">Ordination with group identity →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>

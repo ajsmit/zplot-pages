@@ -5,18 +5,19 @@
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
 <main><div class="paper wide"><span class="tag">057   /   Directions</span><h1>Rotating currents</h1><p class="lead">We begin with a simple flow that rotates around a centre. The arrows show the direction in which the water moves, and the colours show its speed. Where is the flow fastest, and where does it stop?.</p><figure><a href="../img/e057.png"><img src="../img/e057.png" alt="Rotating currents. We begin with a simple flow that rotates around a centre. The arrows show the direction in which the water moves, and the colours show its speed. Where is the flow fastest, and where does it stop?"></a></figure><div class="tools"><a class="button" href="../code/e057.R" download>Download R script ↓</a><a class="button" href="../img/e057.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><pre><code># Rotating currents
-# We begin with a simple flow that rotates around a centre. The arrows show the
-# direction in which the water moves, and the colours show its speed. Where is
-# the flow fastest, and where does it stop?
-library(zplot)
-x &lt;- seq(-3, 3, length.out = 35)
-u &lt;- -outer(x, rep(1, length(x)))
-v &lt;- -t(u)
-p &lt;- zplot(sqrt(u^2 + v^2), coords = list(y = x, x = x), label = &quot;Simulated speed&quot;)
-fig &lt;- zvectors(p, u, v, spacing_mm = 9, colour = &quot;white&quot;)
-
-zsave(fig, &quot;e057.png&quot;, 124, 96, dpi = 225)</code></pre></details>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Rotating currents</span></span>
+<span><span class="co"># We begin with a simple flow that rotates around a centre. The arrows show the</span></span>
+<span><span class="co"># direction in which the water moves, and the colours show its speed. Where is</span></span>
+<span><span class="co"># the flow fastest, and where does it stop?</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span>x <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">3</span>, <span class="dv">3</span>, <span class="at">length.out =</span> <span class="dv">35</span>)</span>
+<span>u <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">outer</span>(x, <span class="fu">rep</span>(<span class="dv">1</span>, <span class="fu">length</span>(x)))</span>
+<span>v <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fu">t</span>(u)</span>
+<span>p <span class="ot">&lt;-</span> <span class="fu">zplot</span>(<span class="fu">sqrt</span>(u<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> v<span class="sc">^</span><span class="dv">2</span>), <span class="at">coords =</span> <span class="fu">list</span>(<span class="at">y =</span> x, <span class="at">x =</span> x), <span class="at">label =</span> <span class="st">&quot;Simulated speed&quot;</span>)</span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zvectors</span>(p, u, v, <span class="at">spacing_mm =</span> <span class="dv">9</span>, <span class="at">colour =</span> <span class="st">&quot;white&quot;</span>)</span>
+<span></span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;e057.png&quot;</span>, <span class="dv">124</span>, <span class="dv">96</span>, <span class="at">dpi =</span> <span class="dv">225</span>)</span></code></pre></div>
+</details>
 <p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zvectors.html"><code>zvectors()</code></a></div><div class="pager"><a href="e056.html">← East and north components</a><a href="e058.html">Trajectories in steady flow →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>

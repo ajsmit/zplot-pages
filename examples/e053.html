@@ -5,20 +5,21 @@
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
 <main><div class="paper wide"><span class="tag">053   /   Directions</span><h1>Time-weighted directions</h1><p class="lead">Observations do not always represent the same length of time. We give every second observation three times the duration of the others and add the durations in each direction. The total of all the sectors must equal the sum of the durations that the code prints.</p><figure><a href="../img/e053.png"><img src="../img/e053.png" alt="Time-weighted directions. Observations do not always represent the same length of time. We give every second observation three times the duration of the others and add the durations in each direction. The total of all the sectors must equal the sum of the durations that the code prints."></a></figure><div class="tools"><a class="button" href="../code/e053.R" download>Download R script ↓</a><a class="button" href="../img/e053.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><pre><code># Time-weighted directions
-# Observations do not always represent the same length of time. We give every
-# second observation three times the duration of the others and add the
-# durations in each direction. The total of all the sectors must equal the sum
-# of the durations that the code prints.
-library(zplot)
-set.seed(53)
-speed &lt;- rgamma(400, shape = 2, scale = 2)
-bearing &lt;- (rnorm(400, 355, 32)) %% 360
-w &lt;- rep(c(1, 3), 200)
-fig &lt;- zrose(speed, bearing, weights = w, denominator = &quot;count&quot;, title = &quot;Exposure by direction&quot;)
-print(sum(w))
-
-zsave(fig, &quot;e053.png&quot;, 124, 96, dpi = 225)</code></pre></details>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Time-weighted directions</span></span>
+<span><span class="co"># Observations do not always represent the same length of time. We give every</span></span>
+<span><span class="co"># second observation three times the duration of the others and add the</span></span>
+<span><span class="co"># durations in each direction. The total of all the sectors must equal the sum</span></span>
+<span><span class="co"># of the durations that the code prints.</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span><span class="fu">set.seed</span>(<span class="dv">53</span>)</span>
+<span>speed <span class="ot">&lt;-</span> <span class="fu">rgamma</span>(<span class="dv">400</span>, <span class="at">shape =</span> <span class="dv">2</span>, <span class="at">scale =</span> <span class="dv">2</span>)</span>
+<span>bearing <span class="ot">&lt;-</span> (<span class="fu">rnorm</span>(<span class="dv">400</span>, <span class="dv">355</span>, <span class="dv">32</span>)) <span class="sc">%%</span> <span class="dv">360</span></span>
+<span>w <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>), <span class="dv">200</span>)</span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zrose</span>(speed, bearing, <span class="at">weights =</span> w, <span class="at">denominator =</span> <span class="st">&quot;count&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Exposure by direction&quot;</span>)</span>
+<span><span class="fu">print</span>(<span class="fu">sum</span>(w))</span>
+<span></span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;e053.png&quot;</span>, <span class="dv">124</span>, <span class="dv">96</span>, <span class="at">dpi =</span> <span class="dv">225</span>)</span></code></pre></div>
+</details>
 <p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zrose.html"><code>zrose()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="e052.html">← Changing the denominator</a><a href="e054.html">A daily activity cycle →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>

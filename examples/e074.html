@@ -5,24 +5,25 @@
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
 <main><div class="paper wide"><span class="tag">074   /   Ecology</span><h1>Species in management order</h1><p class="lead">It is easier to compare management types when their sites are next to each other. We sort the sites by management and draw the scores of three species. The code prints the sorting index, which you need to trace a column back to its original site.</p><figure><a href="../img/e074.png"><img src="../img/e074.png" alt="Species in management order. It is easier to compare management types when their sites are next to each other. We sort the sites by management and draw the scores of three species. The code prints the sorting index, which you need to trace a column back to its original site."></a></figure><div class="tools"><a class="button" href="../code/e074.R" download>Download R script ↓</a><a class="button" href="../img/e074.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><pre><code># Species in management order
-# It is easier to compare management types when their sites are next to each
-# other. We sort the sites by management and draw the scores of three species.
-# The code prints the sorting index, which you need to trace a column back to
-# its original site.
-library(zplot)
-data(&quot;dune&quot;, package = &quot;vegan&quot;)
-data(&quot;dune.env&quot;, package = &quot;vegan&quot;)
-g &lt;- dune.env$Management
-ab &lt;- as.matrix(dune)
-i &lt;- order(colSums(ab), decreasing = TRUE)[1:3]
-j &lt;- order(g)
-mat &lt;- t(ab[j, i])
-colnames(mat) &lt;- NULL
-fig &lt;- zabundance(mat)
-print(j)
-
-zsave(fig, &quot;e074.png&quot;, 124, 96, dpi = 225)</code></pre></details>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Species in management order</span></span>
+<span><span class="co"># It is easier to compare management types when their sites are next to each</span></span>
+<span><span class="co"># other. We sort the sites by management and draw the scores of three species.</span></span>
+<span><span class="co"># The code prints the sorting index, which you need to trace a column back to</span></span>
+<span><span class="co"># its original site.</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span><span class="fu">data</span>(<span class="st">&quot;dune&quot;</span>, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span><span class="fu">data</span>(<span class="st">&quot;dune.env&quot;</span>, <span class="at">package =</span> <span class="st">&quot;vegan&quot;</span>)</span>
+<span>g <span class="ot">&lt;-</span> dune.env<span class="sc">$</span>Management</span>
+<span>ab <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(dune)</span>
+<span>i <span class="ot">&lt;-</span> <span class="fu">order</span>(<span class="fu">colSums</span>(ab), <span class="at">decreasing =</span> <span class="cn">TRUE</span>)[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>]</span>
+<span>j <span class="ot">&lt;-</span> <span class="fu">order</span>(g)</span>
+<span>mat <span class="ot">&lt;-</span> <span class="fu">t</span>(ab[j, i])</span>
+<span><span class="fu">colnames</span>(mat) <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zabundance</span>(mat)</span>
+<span><span class="fu">print</span>(j)</span>
+<span></span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;e074.png&quot;</span>, <span class="dv">124</span>, <span class="dv">96</span>, <span class="at">dpi =</span> <span class="dv">225</span>)</span></code></pre></div>
+</details>
 <p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zabundance.html"><code>zabundance()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="e073.html">← Three abundant species</a><a href="e075.html">Co-occurrence in a presence matrix →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>

@@ -1,42 +1,43 @@
-"""Collect the illustrated package examples from the adjacent release checkout."""
-import json,re,shutil,subprocess
+"""Collect the package guide and function reference from the adjacent release checkout."""
+import re,subprocess
 from pathlib import Path
 pkg=Path('../zplot')
-src=pkg/'tools/review'
-template=(pkg/'tools/tracker.template.html').read_text()
-figures=json.loads(template.split('const figures = ')[1].split('];')[0]+']')
-figures += [['linked-monochrome','Monochrome events','Linked thermal events in greyscale'],
-            ['diagnostics','Linear models','Residuals, fitted values and leverage for the cars data']]
-mapping={}
-for script,keys in {
- 'gallery09':'scenes distributions routes rain',
- 'gallery':'earth ocean sequence atmosphere depth observations',
- 'gallery05':'thermal-events terrain swath weather dunes',
- 'gallery07':'linked-monochrome linked-scientific special diagnostics',
- 'earth':'agulhas-bank victoria fiji',
- 'aspect':'contours aspect','bands':'bands band-masks','land':'climate southern-africa',
- 'layers':'layers frame','geology05':'geology'}.items():
-    for k in keys.split(): mapping[k]=script
-assert {f[0] for f in figures}=={p.stem for p in (pkg/'man/figures').glob('*.png')}
-for key,title,alt in figures:
-    name=mapping.get(key,key)
-    code=(pkg/'tools/gallery.R' if name=='gallery' else src/(name+'.R')).read_text()
-    code=code.replace('source("tools/review/map-data.R")',(src/'map-data.R').read_text())
-    if key=='explorer':
-        code=code.split('if (interactive())')[0]+(Path('source/explorer-actions.R')).read_text()
-    code='dir.create("man/figures", recursive=TRUE, showWarnings=FALSE)\n'+code
-    Path('code',name+'.R').write_text(code)
-    shutil.copy(pkg/'man/figures'/f'{key}.png','img')
-for name in ['eddy_tracks.py','linked-godas.R','recipes09.R','proofs09.R']:
-    shutil.copy(src/name,'code')
-Path('source/gallery.json').write_text(json.dumps([r+[mapping.get(r[0],r[0])] for r in figures],ensure_ascii=False,indent=2))
+# The site has one script per figure. Link the guide to the gallery pages.
+LINKS=[
+ ('[gallery script](code/gallery09.R)','[gallery script](gallery/scenes.html)'),
+ ('[gallery](code/gallery09.R)','[gallery](gallery/routes.html)'),
+ ('[working example](code/explorer.R)','[working example](gallery/explorer.html)'),
+ ('print(zstudio(example_session))','print(zstudio(session))'),
+ ('install **rzarr**, **ncdf4**, **sf** and **ragg**, and run `source("code/linked-godas.R")`. This [GODAS example](code/linked-godas.R) makes the same selection from a NetCDF file and from delayed Zarr 2 and Zarr 3 arrays.','install **rzarr**, **ncdf4**, **sf** and **ragg**, and run `source("code/linked-godas.R")`. This [GODAS example](gallery/linked-godas.html) reads the temperatures from a NetCDF file.'),
+ ('[global and southern African examples](code/land.R)','[global](gallery/climate.html) and [southern African](gallery/southern-africa.html) examples'),
+ ('[ecosystem example](code/occurrence.R)','[ecosystem example](gallery/occurrence.html)'),
+ ('Run [the OSTIA example](code/bands.R) to reproduce the two figures.','The scripts for the [bands](gallery/bands.html) and the [band masks](gallery/band-masks.html) reproduce the two figures.'),
+ ('[OSTIA section](code/time.R)','[OSTIA section](gallery/time.html)'),
+ ('[worked example](code/time.R)','[worked example](gallery/time.html)'),
+ ('[OSTIA example](code/patterns.R)','[OSTIA example](gallery/patterns.html)'),
+ ('The [map and contour examples](code/aspect.R) calculate','The [map](gallery/aspect.html) and [contour](gallery/contours.html) examples calculate'),
+ ('[NOAA ERSST v5 example](code/projections.R)','[NOAA ERSST v5 example](gallery/projections.html)'),
+ ('The [base map examples](code/earth.R) show how to add towns and choose your own colours. Run `Rscript code/earth.R output --download` once to download the files. After that, `Rscript code/earth.R output` works without an internet connection.','The examples for the [Agulhas Bank](gallery/agulhas-bank.html), [Lake Victoria](gallery/victoria.html) and [Fiji](gallery/fiji.html) show how to add towns and choose your own colours. The scripts download the Natural Earth files that they need.'),
+ ('[survey and Australia script](code/layers.R)','scripts for the [survey](gallery/layers.html) and [Australia](gallery/frame.html)'),
+ ('[eddy example](code/eddies.R)','[eddy example](gallery/eddies.html)'),
+ ('[coastal example](code/coast.R)','[coastal example](gallery/coast.html)'),
+ ('[**rzarr** example](code/regrid.R)','[**rzarr** example](gallery/regrid.html)'),
+ ('[California example](code/coastal07.R)','[California example](gallery/coastal07.html)'),
+ ('[simulated groundwater survey](code/geology05.R)','[simulated groundwater survey](gallery/geology.html)'),
+ ('[symbol sheet](code/symbols.R)','[symbol sheet](gallery/symbols.html)'),
+ ('The [Western Australian example](code/gallery07.R) compares the event with the results of both packages. Its right column shows','The right column of the [Western Australian example](gallery/linked-scientific.html) shows'),
+ ('To reproduce the seven figures, first download the map layers with `zearth_data(10, layers = c("land", "rivers", "coast"), cache = "CACHE", download = TRUE)`. Then run `Rscript code/gallery05.R CACHE`, `Rscript code/geology05.R` and `Rscript code/symbols.R`. You will need **heatwaveR**, **heatwave3** and **vegan**, as well as the optional packages for maps and graphics.','Every figure in the [gallery](gallery/index.html) has its own R script. You will need **heatwaveR** for the heatwaves and **vegan** for the dune meadows, as well as the optional packages for maps and graphics.'),
+]
 text=(pkg/'README.md').read_text()
 text=text[text.index('## Start with R'):text.index('## Reproduce the gallery')]
 text=re.sub(r'The \[comparison with other plotting libraries\].+','This section introduces the main additions in version 1.0.0. If you would like to know how **zplot** compares with other plotting packages, see the [design notes](design.html).',text)
 text=text.split(' See the [five-current figure]')[0]+('\n\n## Climate classes and sites'+text.split('## Climate classes and sites')[1])
-text=text.replace('tools/review/','code/').replace('tools/gallery.R','code/gallery.R').replace('man/figures/','img/')
+text=text.replace('tools/review/','code/').replace('man/figures/','img/')
 text=text.replace('https://github.com/ajsmit/rzarr','https://ajsmit.github.io/rzarr-pages/')
 text=text.replace('Install **sf** and **Shiny**, and run `source("code/explorer.R")` from the checkout.', 'Install **sf** and **Shiny**, run `source("code/explorer.R")` in your copy of the website repository, and then run `print(zstudio(example_session))`.')
 text=text.replace('remotes::install_github("ajsmit/zplot", upgrade','remotes::install_github("ajsmit/zplot", ref = "v1.0.0", upgrade')
+for old,new in LINKS:
+    assert text.count(old)==1,old
+    text=text.replace(old,new)
 Path('source/guide.md').write_text(text)
 subprocess.run(['Rscript','--vanilla','source/import.R'],check=True)

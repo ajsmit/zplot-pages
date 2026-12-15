@@ -4,90 +4,63 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="paper wide"><span class="tag">Gallery   /   08</span><h1>Linked events</h1><p class="lead">Western Australian heatwave, selected peak and an empty observation window.</p><figure><a href="../img/linked-scientific.png"><img src="../img/linked-scientific.png" alt="Linked events. Western Australian heatwave, selected peak and an empty observation window"></a></figure><div class="tools"><a class="button" href="../code/gallery07.R" download>Download R script ↓</a><a class="button" href="../img/linked-scientific.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><pre><code>dir.create(&quot;man/figures&quot;, recursive=TRUE, showWarnings=FALSE)
-# Install heatwaveR and heatwave3 to regenerate the event comparisons.
-library(zplot)
-# Both detectors run outside zplot on identical input and thresholds.
-data(&quot;sst_WA&quot;,package=&quot;heatwaveR&quot;)
-daily &lt;- heatwaveR::ts2clm(sst_WA,climatologyPeriod=c(&quot;1982-01-01&quot;,&quot;2011-12-31&quot;))
-record &lt;- heatwaveR::detect_event(daily)
-d &lt;- record$climatology
-flags &lt;- heatwave3::detect_event_array3(d$temp,d$seas,d$thresh,
-    outputs=c(&quot;event_no&quot;,&quot;category&quot;,&quot;intensity&quot;))
-hw &lt;- zdaily(data.frame(d[c(&quot;t&quot;,&quot;temp&quot;,&quot;seas&quot;,&quot;thresh&quot;)],flags))
-stopifnot(identical(hw$events$date_start,record$event$date_start),
-          identical(hw$events$date_end,record$event$date_end),
-          identical(hw$events$date_peak,record$event$date_peak),
-          all(sign(hw$events$intensity_max)==sign(record$event$intensity_max)),
-          max(abs(hw$events$intensity_max-record$event$intensity_max))&lt;.001)
-message(nrow(hw$events),&quot; matching intervals&quot;)
-# Optional local cache supplied as the first script argument.
-args &lt;- commandArgs(TRUE)
-cache &lt;- if (length(args)) args[1] else tempdir()
-dir.create(cache, showWarnings = FALSE, recursive = TRUE)
-dir.create(&quot;output&quot;, showWarnings = FALSE)
-fetch &lt;- function(file, url, sha, magic) {
-    path &lt;- file.path(cache, file)
-    if (!file.exists(path)) download.file(url, path, mode = &quot;wb&quot;, quiet = TRUE)
-    stopifnot(identical(readBin(path, &quot;raw&quot;, length(magic)), as.raw(magic)),
-              digest::digest(file = path, algo = &quot;sha256&quot;) == sha)
-    path
-}
-natural &lt;- function(name, sha, file = paste0(name, &quot;.zip&quot;)) {
-    kind &lt;- if (grepl(&quot;places&quot;, name)) &quot;cultural&quot; else &quot;physical&quot;
-    url &lt;- paste0(&quot;https://naturalearth.s3.amazonaws.com/&quot;, substr(name, 1, 3),
-                  &quot;_&quot;, kind, &quot;/ne_&quot;, name, &quot;.zip&quot;)
-    path &lt;- fetch(file, url, sha, c(80, 75, 3, 4))
-    folder &lt;- tempfile()
-    unzip(path, exdir = folder)
-    sf::st_read(file.path(folder, paste0(&quot;ne_&quot;, name, &quot;.shp&quot;)), quiet = TRUE)
-}
-proof &lt;- function(fig, name, width, height, dpi = 210) {
-    zsave(fig, paste0(&quot;man/figures/&quot;, name, &quot;.png&quot;), width, height, dpi)
-    zsave(fig, paste0(&quot;output/&quot;, name, &quot;.pdf&quot;), width, height, 450)
-}
-
-map &lt;- zbasemap(projection=&quot;mercator&quot;,extent=c(107,119,-33,-26),graticule=FALSE)
-locate &lt;- function(x,window=NULL) {
-    e &lt;- transform(x$events,site=&quot;Western Australia&quot;,depth=0,lon=112.625,lat=-29.375)
-    d &lt;- transform(x$daily,site=&quot;Western Australia&quot;,depth=0)
-    j &lt;- which.max(e$intensity_max)
-    f &lt;- zevent_view(map,e,d,&quot;Western Australia&quot;,0,e$event_no[j],window=window)
-    stopifnot(identical(e[j,],f$selected))
-    f
-}
-a &lt;- locate(hw)
-b &lt;- locate(zevents(record))
-stopifnot(a$selected$date_peak==b$selected$date_peak,
-    a$selected$intensity_max&gt;0,abs(a$selected$intensity_max-b$selected$intensity_max)&lt;.001)
-print(a$selected)
-# Find an intensity peak on a day other than the warmest day of the event.
-peaks &lt;- vapply(seq_len(nrow(hw$events)),function(i) {
-    e &lt;- hw$events[i,]
-    k &lt;- which(d$t&gt;=e$date_start &amp; d$t&lt;=e$date_end)
-    as.numeric(d$t[k[which.max(d$temp[k])]])
-},numeric(1))
-j &lt;- which(peaks!=as.numeric(hw$events$date_peak))[1]
-stopifnot(is.finite(j))
-f &lt;- zflame(zevents(hw$events[j,],hw$daily),range(hw$events$date_start[j]-7,hw$events$date_end[j]+7))
-stopifnot(tail(f$marks,1)[[1]]$x==as.numeric(record$event$date_peak[j]))
-no_events &lt;- zlolli(zevents(data.frame()))
-stopifnot(tail(no_events$marks,1)[[1]]$text==&quot;No events&quot;)
-empty &lt;- locate(hw,as.Date(c(&quot;1979-01-01&quot;,&quot;1979-02-28&quot;)))
-for (k in c(&quot;scientific&quot;,&quot;monochrome&quot;)) {
-    fig &lt;- zmosaic(zstyle(a,k),zstyle(empty,k),ncol=2)
-    proof(fig,paste0(&quot;linked-&quot;,k),170,183)
-}
-t &lt;- 1:192
-a &lt;- zspectrum(sin(t*pi/12)+.3*sin(t*pi/4),unit=&quot;hour&quot;,title=&quot;Hourly observations&quot;)
-b &lt;- zphase(sin(t*pi/24),cos(t*pi/24)*.65,title=&quot;Velocity components&quot;)
-c &lt;- zcorrelation(setNames(iris[1:4],c(&quot;SL&quot;,&quot;SW&quot;,&quot;PL&quot;,&quot;PW&quot;)),title=&quot;Iris measurements&quot;)
-d &lt;- zternary(as.matrix(iris[1:3]),normalise=TRUE,title=&quot;Relative dimensions&quot;,labels=c(&quot;SL&quot;,&quot;SW&quot;,&quot;PL&quot;))
-proof(zfigure(a,b,c,d,ncol=2,font=8),&quot;special&quot;,174,145)
-proof(zdiagnostics(lm(dist~speed,cars)),&quot;diagnostics&quot;,170,130)</code></pre></details>
-<p class="fine">You will also need digest, heatwave3, heatwaveR, sf. Some of these scripts produce several figures, so run the script in an empty directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
-<div class="row"><a href="../reference/zbasemap.html"><code>zbasemap()</code></a> &nbsp; <a href="../reference/zcorrelation.html"><code>zcorrelation()</code></a> &nbsp; <a href="../reference/zdaily.html"><code>zdaily()</code></a> &nbsp; <a href="../reference/zdiagnostics.html"><code>zdiagnostics()</code></a> &nbsp; <a href="../reference/zevent_view.html"><code>zevent_view()</code></a> &nbsp; <a href="../reference/zevents.html"><code>zevents()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zflame.html"><code>zflame()</code></a> &nbsp; <a href="../reference/zlolli.html"><code>zlolli()</code></a> &nbsp; <a href="../reference/zmosaic.html"><code>zmosaic()</code></a> &nbsp; <a href="../reference/zphase.html"><code>zphase()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zspectrum.html"><code>zspectrum()</code></a> &nbsp; <a href="../reference/zstyle.html"><code>zstyle()</code></a> &nbsp; <a href="../reference/zternary.html"><code>zternary()</code></a></div><div class="pager"><a href="occurrence.html">← Urban ecosystems</a><a href="special.html">Scientific plots →</a></div></div></main>
+<main><div class="paper wide"><span class="tag">Gallery   /   08</span><h1>Linked events</h1><p class="lead">Western Australian heatwave, selected peak and an empty observation window.</p><figure><a href="../img/linked-scientific.png"><img src="../img/linked-scientific.png" alt="Linked events. Western Australian heatwave, selected peak and an empty observation window"></a></figure><div class="tools"><a class="button" href="../code/linked-scientific.R" download>Download R script ↓</a><a class="button" href="../img/linked-scientific.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># One heatwave on a map and through time</span></span>
+<span><span class="co"># Where and when did the strongest heatwave occur? The left column shows the</span></span>
+<span><span class="co"># event. The right column shows a period without any observations.</span></span>
+<span></span>
+<span><span class="co"># Load the packages</span></span>
+<span><span class="fu">library</span>(tidyverse)</span>
+<span><span class="fu">library</span>(heatwaveR)</span>
+<span><span class="fu">library</span>(zplot)</span>
+<span></span>
+<span><span class="co"># Find the marine heatwaves off Western Australia</span></span>
+<span>climatology <span class="ot">&lt;-</span> <span class="fu">ts2clm</span>(sst_WA, <span class="at">climatologyPeriod =</span> <span class="fu">c</span>(<span class="st">&quot;1982-01-01&quot;</span>, <span class="st">&quot;2011-12-31&quot;</span>))</span>
+<span>heatwaves <span class="ot">&lt;-</span> <span class="fu">detect_event</span>(climatology)</span>
+<span></span>
+<span><span class="co"># Add the site to the table of events and to the daily temperatures</span></span>
+<span>events <span class="ot">&lt;-</span> heatwaves<span class="sc">$</span>event <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">mutate</span>(<span class="at">site =</span> <span class="st">&quot;Western Australia&quot;</span>, <span class="at">depth =</span> <span class="dv">0</span>, <span class="at">lon =</span> <span class="fl">112.625</span>, <span class="at">lat =</span> <span class="sc">-</span><span class="fl">29.375</span>)</span>
+<span>daily <span class="ot">&lt;-</span> heatwaves<span class="sc">$</span>climatology <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">mutate</span>(<span class="at">site =</span> <span class="st">&quot;Western Australia&quot;</span>, <span class="at">depth =</span> <span class="dv">0</span>)</span>
+<span></span>
+<span><span class="co"># Find the event with the highest peak intensity</span></span>
+<span>strongest <span class="ot">&lt;-</span> <span class="fu">slice_max</span>(events, intensity_max)</span>
+<span></span>
+<span><span class="co"># An empty map of the region (west, east, south and north)</span></span>
+<span>map <span class="ot">&lt;-</span> <span class="fu">zbasemap</span>(</span>
+<span>  <span class="at">projection =</span> <span class="st">&quot;mercator&quot;</span>,</span>
+<span>  <span class="at">extent =</span> <span class="fu">c</span>(<span class="dv">107</span>, <span class="dv">119</span>, <span class="sc">-</span><span class="dv">33</span>, <span class="sc">-</span><span class="dv">26</span>),</span>
+<span>  <span class="at">graticule =</span> <span class="cn">FALSE</span></span>
+<span>)</span>
+<span></span>
+<span><span class="co"># A function that draws the event within a range of dates</span></span>
+<span>draw_event <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">window =</span> <span class="cn">NULL</span>) {</span>
+<span>  <span class="fu">zevent_view</span>(</span>
+<span>    map, events, daily,</span>
+<span>    <span class="at">site =</span> <span class="st">&quot;Western Australia&quot;</span>,</span>
+<span>    <span class="at">depth =</span> <span class="dv">0</span>,</span>
+<span>    <span class="at">event_no =</span> strongest<span class="sc">$</span>event_no,</span>
+<span>    <span class="at">window =</span> window</span>
+<span>  )</span>
+<span>}</span>
+<span></span>
+<span><span class="co"># The whole record, and two months before the measurements began</span></span>
+<span>event <span class="ot">&lt;-</span> <span class="fu">draw_event</span>()</span>
+<span>no_data <span class="ot">&lt;-</span> <span class="fu">draw_event</span>(<span class="fu">as.Date</span>(<span class="fu">c</span>(<span class="st">&quot;1979-01-01&quot;</span>, <span class="st">&quot;1979-02-28&quot;</span>)))</span>
+<span></span>
+<span><span class="co"># Use the scientific style and place the two views side by side</span></span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zmosaic</span>(</span>
+<span>  <span class="fu">zstyle</span>(event, <span class="st">&quot;scientific&quot;</span>),</span>
+<span>  <span class="fu">zstyle</span>(no_data, <span class="st">&quot;scientific&quot;</span>),</span>
+<span>  <span class="at">ncol =</span> <span class="dv">2</span></span>
+<span>)</span>
+<span></span>
+<span><span class="co"># Save the figure (width and height in mm)</span></span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;linked-scientific.png&quot;</span>, <span class="at">width =</span> <span class="dv">170</span>, <span class="at">height =</span> <span class="dv">183</span>, <span class="at">dpi =</span> <span class="dv">210</span>)</span></code></pre></div>
+</details>
+<p class="fine">You will also need heatwaveR, tidyverse. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zbasemap.html"><code>zbasemap()</code></a> &nbsp; <a href="../reference/zevent_view.html"><code>zevent_view()</code></a> &nbsp; <a href="../reference/zmosaic.html"><code>zmosaic()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zstyle.html"><code>zstyle()</code></a></div><div class="pager"><a href="occurrence.html">← Urban ecosystems</a><a href="special.html">Scientific plots →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

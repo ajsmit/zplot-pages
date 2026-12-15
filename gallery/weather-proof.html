@@ -4,65 +4,73 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="paper wide"><span class="tag">Gallery   /   53</span><h1>Weather chart</h1><p class="lead">Simulated wind barbs and fronts over southern Africa.</p><figure><a href="../img/weather-proof.png"><img src="../img/weather-proof.png" alt="Weather chart. Simulated wind barbs and fronts over southern Africa"></a></figure><p>To reproduce these digital proofs, first download the Natural Earth land and coastline files with <code>zplot::zearth_data(10, layers=c("land","coast"), cache="cache", download=TRUE)</code>. Then install svglite and Ghostscript, and run <code>Rscript proofs09.R cache</code>.</p><div class="tools"><a class="button" href="../code/proofs09.R" download>Download R script ↓</a><a class="button" href="../img/weather-proof.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><pre><code># Supply a Natural Earth cache containing the 10m land and coastline archives.
-# Run at actual size on paper with scaling disabled. The observations are simulated.
-library(zplot)
-out &lt;- &quot;output/proofs&quot;
-dir.create(out,recursive=TRUE,showWarnings=FALSE)
-coast &lt;- zearth_data(10,layers=c(&quot;land&quot;,&quot;coast&quot;),cache=commandArgs(TRUE)[1])
-base &lt;- function(extent,style,km,at) {
-    zbasemap(projection=&quot;mercator&quot;,extent=extent,coast=FALSE,graticule=FALSE) |&gt;
-        zearth(coast,key=FALSE) |&gt;
-        zcartography(style,north=&quot;true&quot;,scale_km=km,at=at) |&gt;
-        zframe(interval=if (km&lt;50) .25 else 1,label_interval=if (km&lt;50) .5 else 2,
-               width_mm=.8)
-}
-survey &lt;- base(c(14,24,-37,-31),&quot;marine&quot;,100,c(15,-36)) |&gt;
-    zroute(c(16,18,21,23),c(-33,-35,-35.7,-34.9),colour=&quot;#AA4727&quot;,width=.4) |&gt;
-    zsymbol(c(16,18,21,23),c(-33,-35,-35.7,-34.9),&quot;station&quot;,2.6,fill=&quot;#F9B351&quot;) |&gt;
-    zmark(c(16,18,21,23),c(-33,-35,-35.7,-34.9),&quot;text&quot;,text=LETTERS[1:4],size=7,offset=c(0,3.1)) |&gt;
-    zsymbol(17.4,-32.4,&quot;buoy&quot;,3,fill=&quot;white&quot;) |&gt;
-    znames(c(18.43,22.46),c(-33.92,-34.18),c(&quot;Cape Town&quot;,&quot;Mossel Bay&quot;),size=7)
-geology &lt;- base(c(18.5,21.5,-34,-32),&quot;topographic&quot;,25,c(18.77,-33.78)) |&gt;
-    zline(c(19.2,19.85,20.6,21.3),c(-33.88,-33.4,-33.2,-32.3),&quot;fault&quot;,
-          colour=&quot;#943730&quot;,width=.35,spacing=4) |&gt;
-    zline(c(18.94,19.35,20.05,20.8),c(-33.25,-32.85,-32.8,-32.1),&quot;contact&quot;,
-          colour=&quot;#345765&quot;,width=.38) |&gt;
-    zsymbol(c(19,19.7,20.4),c(-32.5,-33,-32.65),&quot;bedding&quot;,4,strike=c(30,70,10),dip=c(20,45,65)) |&gt;
-    zsymbol(c(20,20.9),c(-33.7,-33.27),&quot;foliation&quot;,4,strike=c(55,135),dip=c(35,80))
-weather &lt;- base(c(12,32,-40,-26),&quot;thematic&quot;,250,c(14,-38)) |&gt;
-    zline(c(14,17,20,21),c(-34,-33,-34,-36),&quot;cold&quot;,colour=&quot;#306998&quot;,spacing=5) |&gt;
-    zline(c(21,25,28,31),c(-36,-36,-35,-33),&quot;warm&quot;,colour=&quot;#C74B32&quot;,spacing=5) |&gt;
-    zbarbs(x=c(15,20,23,27,30,25),y=c(-30,-29,-32,-30,-28,-38),
-           speed=c(10,15,25,35,5,50),bearing=c(270,300,320,30,180,90),
-           spacing_mm=0,length_mm=6,hemisphere=&quot;south&quot;)
-titles &lt;- c(&quot;Agulhas Bank survey&quot;,&quot;Cape Fold Belt structures&quot;,&quot;Southern Africa winds&quot;)
-keys &lt;- c(&quot;Circles A to D mark stations along the survey route. The diamond marks a buoy.&quot;,
-          &quot;Ticks show dip direction and numbers give dip in degrees. Open triangles mark foliation. Teeth mark a thrust fault. The plain line marks a contact.&quot;,
-          &quot;Barbs point upwind. A half barb represents 5 kn, a full barb 10 kn and a flag 50 kn. Triangles mark the cold front and semicircles the warm front.&quot;)
-for (i in 1:3) for (width in c(85,180)) {
-    fig &lt;- zfigure(list(survey,geology,weather)[[i]],title=titles[i],
-        subtitle=&quot;Simulated observations   /   Mercator&quot;,
-        caption=paste0(keys[i],&quot;\nNatural Earth, 1:10 million.&quot;),font=if (width==85) 8 else 10)
-    stem &lt;- file.path(out,paste0(c(&quot;survey&quot;,&quot;geology&quot;,&quot;weather&quot;)[i],&quot;-&quot;,width))
-    for (ext in c(&quot;.pdf&quot;,&quot;.svg&quot;))
-        zsave(fig,paste0(stem,ext),width,if (width==85) 108 else 177)
-    # Retain vector geometry and text. The sheets contain no embedded rasters.
-    s &lt;- readLines(paste0(stem,&quot;.svg&quot;),warn=FALSE)
-    stopifnot(!any(grepl(&quot;&lt;image&quot;,s)))
-    pattern &lt;- gregexpr(&quot;#[0-9a-fA-F]{6}(?![0-9a-fA-F])&quot;,s,perl=TRUE)
-    regmatches(s,pattern) &lt;- lapply(regmatches(s,pattern),function(x) {
-        if (!length(x)) return(character())
-        grey(drop(c(.2126,.7152,.0722)%*%col2rgb(x))/255)
-    })
-    writeLines(s,paste0(stem,&quot;-grey.svg&quot;))
-    stopifnot(system2(&quot;gs&quot;,c(&quot;-q&quot;,&quot;-dBATCH&quot;,&quot;-dNOPAUSE&quot;,&quot;-sDEVICE=pdfwrite&quot;,
-        &quot;-sColorConversionStrategy=Gray&quot;,paste0(&quot;-sOutputFile=&quot;,stem,&quot;-grey.pdf&quot;),
-        paste0(stem,&quot;.pdf&quot;)))==0)
-}</code></pre></details>
-<p class="fine">Some of these scripts produce several figures, so run the script in an empty directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
-<div class="row"><a href="../reference/zbarbs.html"><code>zbarbs()</code></a> &nbsp; <a href="../reference/zbasemap.html"><code>zbasemap()</code></a> &nbsp; <a href="../reference/zcartography.html"><code>zcartography()</code></a> &nbsp; <a href="../reference/zearth.html"><code>zearth()</code></a> &nbsp; <a href="../reference/zearth_data.html"><code>zearth_data()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zframe.html"><code>zframe()</code></a> &nbsp; <a href="../reference/zline.html"><code>zline()</code></a> &nbsp; <a href="../reference/zmark.html"><code>zmark()</code></a> &nbsp; <a href="../reference/znames.html"><code>znames()</code></a> &nbsp; <a href="../reference/zroute.html"><code>zroute()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zsymbol.html"><code>zsymbol()</code></a></div><div class="pager"><a href="structure-proof.html">← Structural geology</a><span></span></div></div></main>
+<main><div class="paper wide"><span class="tag">Gallery   /   53</span><h1>Weather chart</h1><p class="lead">Simulated wind barbs and fronts over southern Africa.</p><figure><a href="../img/weather-proof.png"><img src="../img/weather-proof.png" alt="Weather chart. Simulated wind barbs and fronts over southern Africa"></a></figure><div class="tools"><a class="button" href="../code/weather-proof.R" download>Download R script ↓</a><a class="button" href="../img/weather-proof.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># A weather chart</span></span>
+<span><span class="co"># A cold front, a warm front and the wind at six stations in southern Africa. The</span></span>
+<span><span class="co"># observations are simulated.</span></span>
+<span></span>
+<span><span class="co"># Load the package</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span></span>
+<span><span class="co"># Download the land and the coastline (only the first time)</span></span>
+<span>natural_earth <span class="ot">&lt;-</span> <span class="fu">zearth_data</span>(</span>
+<span>  <span class="at">scale =</span> <span class="dv">10</span>,</span>
+<span>  <span class="at">layers =</span> <span class="fu">c</span>(<span class="st">&quot;land&quot;</span>, <span class="st">&quot;coast&quot;</span>),</span>
+<span>  <span class="at">download =</span> <span class="cn">TRUE</span></span>
+<span>)</span>
+<span></span>
+<span><span class="co"># The wind at each station: the speed in knots and the direction from which the</span></span>
+<span><span class="co"># wind blows in degrees</span></span>
+<span>wind <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span>  <span class="at">lon =</span> <span class="fu">c</span>(<span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">23</span>, <span class="dv">27</span>, <span class="dv">30</span>, <span class="dv">25</span>),</span>
+<span>  <span class="at">lat =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">30</span>, <span class="sc">-</span><span class="dv">29</span>, <span class="sc">-</span><span class="dv">32</span>, <span class="sc">-</span><span class="dv">30</span>, <span class="sc">-</span><span class="dv">28</span>, <span class="sc">-</span><span class="dv">38</span>),</span>
+<span>  <span class="at">speed =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">15</span>, <span class="dv">25</span>, <span class="dv">35</span>, <span class="dv">5</span>, <span class="dv">50</span>),</span>
+<span>  <span class="at">from =</span> <span class="fu">c</span>(<span class="dv">270</span>, <span class="dv">300</span>, <span class="dv">320</span>, <span class="dv">30</span>, <span class="dv">180</span>, <span class="dv">90</span>)</span>
+<span>)</span>
+<span></span>
+<span><span class="co"># Start with an empty map</span></span>
+<span>map <span class="ot">&lt;-</span> <span class="fu">zbasemap</span>(</span>
+<span>  <span class="at">projection =</span> <span class="st">&quot;mercator&quot;</span>,</span>
+<span>  <span class="at">extent =</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">32</span>, <span class="sc">-</span><span class="dv">40</span>, <span class="sc">-</span><span class="dv">26</span>), <span class="co"># West, east, south and north</span></span>
+<span>  <span class="at">coast =</span> <span class="cn">FALSE</span>,</span>
+<span>  <span class="at">graticule =</span> <span class="cn">FALSE</span></span>
+<span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zearth</span>(natural_earth, <span class="at">key =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="co"># The colours, the north arrow and the scale bar</span></span>
+<span>  <span class="fu">zcartography</span>(<span class="st">&quot;thematic&quot;</span>, <span class="at">north =</span> <span class="st">&quot;true&quot;</span>, <span class="at">scale_km =</span> <span class="dv">250</span>, <span class="at">at =</span> <span class="fu">c</span>(<span class="dv">14</span>, <span class="sc">-</span><span class="dv">38</span>)) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zframe</span>(<span class="at">interval =</span> <span class="dv">1</span>, <span class="at">label_interval =</span> <span class="dv">2</span>, <span class="at">width_mm =</span> <span class="fl">0.8</span>)</span>
+<span></span>
+<span><span class="co"># Add the fronts and the wind</span></span>
+<span>map <span class="ot">&lt;-</span> map <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zline</span>(</span>
+<span>    <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">14</span>, <span class="dv">17</span>, <span class="dv">20</span>, <span class="dv">21</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">34</span>, <span class="sc">-</span><span class="dv">33</span>, <span class="sc">-</span><span class="dv">34</span>, <span class="sc">-</span><span class="dv">36</span>),</span>
+<span>    <span class="at">type =</span> <span class="st">&quot;cold&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;#306998&quot;</span>, <span class="at">spacing =</span> <span class="dv">5</span></span>
+<span>  ) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zline</span>(</span>
+<span>    <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">21</span>, <span class="dv">25</span>, <span class="dv">28</span>, <span class="dv">31</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">36</span>, <span class="sc">-</span><span class="dv">36</span>, <span class="sc">-</span><span class="dv">35</span>, <span class="sc">-</span><span class="dv">33</span>),</span>
+<span>    <span class="at">type =</span> <span class="st">&quot;warm&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;#C74B32&quot;</span>, <span class="at">spacing =</span> <span class="dv">5</span></span>
+<span>  ) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zbarbs</span>(</span>
+<span>    <span class="at">x =</span> wind<span class="sc">$</span>lon, <span class="at">y =</span> wind<span class="sc">$</span>lat,</span>
+<span>    <span class="at">speed =</span> wind<span class="sc">$</span>speed, <span class="at">bearing =</span> wind<span class="sc">$</span>from,</span>
+<span>    <span class="at">length_mm =</span> <span class="dv">6</span>,</span>
+<span>    <span class="at">spacing_mm =</span> <span class="dv">0</span>, <span class="co"># Draw all the stations</span></span>
+<span>    <span class="at">hemisphere =</span> <span class="st">&quot;south&quot;</span></span>
+<span>  )</span>
+<span></span>
+<span><span class="co"># Add the titles</span></span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(</span>
+<span>  map,</span>
+<span>  <span class="at">title =</span> <span class="st">&quot;Southern Africa winds&quot;</span>,</span>
+<span>  <span class="at">subtitle =</span> <span class="st">&quot;Simulated observations   /   Mercator&quot;</span>,</span>
+<span>  <span class="at">caption =</span> <span class="st">&quot;Barbs point upwind. A half barb represents 5 kn, a full barb 10 kn and a flag 50 kn. Triangles mark the cold front and semicircles the warm front.</span><span class="sc">\n</span><span class="st">Natural Earth, 1:10 million.&quot;</span></span>
+<span>)</span>
+<span></span>
+<span><span class="co"># Save the figure (width and height in mm)</span></span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;weather-proof.png&quot;</span>, <span class="at">width =</span> <span class="dv">180</span>, <span class="at">height =</span> <span class="dv">177</span>, <span class="at">dpi =</span> <span class="dv">190</span>)</span></code></pre></div>
+</details>
+<p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zbarbs.html"><code>zbarbs()</code></a> &nbsp; <a href="../reference/zbasemap.html"><code>zbasemap()</code></a> &nbsp; <a href="../reference/zcartography.html"><code>zcartography()</code></a> &nbsp; <a href="../reference/zearth.html"><code>zearth()</code></a> &nbsp; <a href="../reference/zearth_data.html"><code>zearth_data()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zframe.html"><code>zframe()</code></a> &nbsp; <a href="../reference/zline.html"><code>zline()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="structure-proof.html">← Structural geology</a><span></span></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

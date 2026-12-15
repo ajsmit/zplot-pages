@@ -5,42 +5,43 @@
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html" aria-current="page">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
 <main><div class="paper wide"><span class="tag">10   /   Oceanography</span><h1>The thermal gradient across the Southern Ocean</h1><p class="lead">Where does the sea surface temperature change most rapidly from north to south? For each cell we compare the temperatures 2° to the north and 2° to the south. High values mark the strongest contrasts. Strong fronts are often associated with strong currents, but we need more than temperature to calculate a current speed.</p><figure><a href="../img/m10.png"><img src="../img/m10.png" alt="The thermal gradient across the Southern Ocean. Where does the sea surface temperature change most rapidly from north to south? For each cell we compare the temperatures 2° to the north and 2° to the south. High values mark the strongest contrasts. Strong fronts are often associated with strong currents, but we need more than temperature to calculate a current speed."></a></figure><div class="tools"><a class="button" href="../print/m10.pdf" download>Publication PDF ↓</a><a class="button" href="../print/m10-A2.pdf" download>A2 poster PDF ↓</a></div><p class="fine">The first time that you run the script, it may download public data files. <a href="../design.html#sources">Data and projection notes</a></p><div class="tools"><a class="button" href="../code/m10.R" download>Download R script ↓</a><a class="button" href="../img/m10.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><pre><code># The thermal gradient across the Southern Ocean
-# Where does the sea surface temperature change most rapidly from north to
-# south? For each cell we compare the temperatures 2° to the north and 2° to the
-# south. High values mark the strongest contrasts. Strong fronts are often
-# associated with strong currents, but we need more than temperature to
-# calculate a current speed.
-library(zplot)
-cache &lt;- Sys.getenv(&quot;ZPLOT_CACHE&quot;, tools::R_user_dir(&quot;zplot&quot;, &quot;cache&quot;))
-dir.create(cache, recursive = TRUE, showWarnings = FALSE)
-fetch &lt;- function(field) {
-  ocean &lt;- field == &quot;sst&quot;
-  dataset &lt;- if (ocean) &quot;noaa.ersst.v5&quot; else &quot;ncep.reanalysis.derived/pressure&quot;
-  url &lt;- sprintf(&quot;https://psl.noaa.gov/thredds/fileServer/Datasets/%s/%s.mon.ltm.1991-2020.nc&quot;, dataset, field)
-  f &lt;- file.path(cache, paste0(field, &quot;.nc&quot;))
-  if (!file.exists(f)) download.file(url, f, mode = &quot;wb&quot;)
-  hash &lt;- if (ocean) &quot;b4f20ecfbf5e4c9276ff9e72adbf6205663e9efd64a3b1e74a0fcd2b3c72e99f&quot; else
-    &quot;8fe6765d70e72bd99ff97dfb62c78cec69b274d3b0431f2dd8792b6bedd8496d&quot;
-  stopifnot(digest::digest(file = f, algo = &quot;sha256&quot;) == hash)
-  f
-}
-a &lt;- zplot(fetch(&quot;sst&quot;),variable=&quot;sst&quot;,index=list(time=1))
-i &lt;- 2:(nrow(a$z)-1)
-dy &lt;- abs(a$y[i+1]-a$y[i-1])*111.2
-gradient &lt;- 100*abs(a$z[i+1,]-a$z[i-1,])/dy
-gradient[is.na(a$z[i,])] &lt;- NA
-p &lt;- zmap(gradient,coords=list(lat=a$y[i],lon=a$x),projection=&quot;lambert&quot;,
-  extent=c(-75,45,-65,-26),central_longitude=-15,standard_parallels=c(-35,-55),
-  interpolate=&quot;bilinear&quot;,graticule=FALSE,cmap=&quot;Inferno&quot;,label=&quot;Temperature contrast (°C per 100 km)&quot;,
-  missing=&quot;#CDD6DF&quot;,coast=FALSE) |&gt;
-  zearth(scale=50,layers=c(&quot;land&quot;,&quot;coast&quot;),cache=cache,download=TRUE,key=FALSE)
-fig &lt;- zfigure(p,title=&quot;The thermal gradient across the Southern Ocean&quot;,font=12,
-  subtitle=&quot;10    /    South Atlantic sector     ·     January     ·     1991–2020&quot;,
-  caption=&quot;NOAA ERSST v5. Absolute difference across 4° of latitude, using 111.2 km per degree. Grey marks missing cells. Bilinear display. Natural Earth, 1:50 million. Lambert conformal conic projection.&quot;)
-
-zsave(fig, &quot;m10.png&quot;, 188, 142, dpi = 216)
-zsave(fig, &quot;m10.pdf&quot;, 188, 142, dpi = 600)</code></pre></details>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># The thermal gradient across the Southern Ocean</span></span>
+<span><span class="co"># Where does the sea surface temperature change most rapidly from north to</span></span>
+<span><span class="co"># south? For each cell we compare the temperatures 2° to the north and 2° to the</span></span>
+<span><span class="co"># south. High values mark the strongest contrasts. Strong fronts are often</span></span>
+<span><span class="co"># associated with strong currents, but we need more than temperature to</span></span>
+<span><span class="co"># calculate a current speed.</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span>cache <span class="ot">&lt;-</span> <span class="fu">Sys.getenv</span>(<span class="st">&quot;ZPLOT_CACHE&quot;</span>, tools<span class="sc">::</span><span class="fu">R_user_dir</span>(<span class="st">&quot;zplot&quot;</span>, <span class="st">&quot;cache&quot;</span>))</span>
+<span><span class="fu">dir.create</span>(cache, <span class="at">recursive =</span> <span class="cn">TRUE</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span>fetch <span class="ot">&lt;-</span> <span class="cf">function</span>(field) {</span>
+<span>  ocean <span class="ot">&lt;-</span> field <span class="sc">==</span> <span class="st">&quot;sst&quot;</span></span>
+<span>  dataset <span class="ot">&lt;-</span> <span class="cf">if</span> (ocean) <span class="st">&quot;noaa.ersst.v5&quot;</span> <span class="cf">else</span> <span class="st">&quot;ncep.reanalysis.derived/pressure&quot;</span></span>
+<span>  url <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(<span class="st">&quot;https://psl.noaa.gov/thredds/fileServer/Datasets/%s/%s.mon.ltm.1991-2020.nc&quot;</span>, dataset, field)</span>
+<span>  f <span class="ot">&lt;-</span> <span class="fu">file.path</span>(cache, <span class="fu">paste0</span>(field, <span class="st">&quot;.nc&quot;</span>))</span>
+<span>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(f)) <span class="fu">download.file</span>(url, f, <span class="at">mode =</span> <span class="st">&quot;wb&quot;</span>)</span>
+<span>  hash <span class="ot">&lt;-</span> <span class="cf">if</span> (ocean) <span class="st">&quot;b4f20ecfbf5e4c9276ff9e72adbf6205663e9efd64a3b1e74a0fcd2b3c72e99f&quot;</span> <span class="cf">else</span></span>
+<span>    <span class="st">&quot;8fe6765d70e72bd99ff97dfb62c78cec69b274d3b0431f2dd8792b6bedd8496d&quot;</span></span>
+<span>  <span class="fu">stopifnot</span>(digest<span class="sc">::</span><span class="fu">digest</span>(<span class="at">file =</span> f, <span class="at">algo =</span> <span class="st">&quot;sha256&quot;</span>) <span class="sc">==</span> hash)</span>
+<span>  f</span>
+<span>}</span>
+<span>a <span class="ot">&lt;-</span> <span class="fu">zplot</span>(<span class="fu">fetch</span>(<span class="st">&quot;sst&quot;</span>),<span class="at">variable=</span><span class="st">&quot;sst&quot;</span>,<span class="at">index=</span><span class="fu">list</span>(<span class="at">time=</span><span class="dv">1</span>))</span>
+<span>i <span class="ot">&lt;-</span> <span class="dv">2</span><span class="sc">:</span>(<span class="fu">nrow</span>(a<span class="sc">$</span>z)<span class="sc">-</span><span class="dv">1</span>)</span>
+<span>dy <span class="ot">&lt;-</span> <span class="fu">abs</span>(a<span class="sc">$</span>y[i<span class="sc">+</span><span class="dv">1</span>]<span class="sc">-</span>a<span class="sc">$</span>y[i<span class="sc">-</span><span class="dv">1</span>])<span class="sc">*</span><span class="fl">111.2</span></span>
+<span>gradient <span class="ot">&lt;-</span> <span class="dv">100</span><span class="sc">*</span><span class="fu">abs</span>(a<span class="sc">$</span>z[i<span class="sc">+</span><span class="dv">1</span>,]<span class="sc">-</span>a<span class="sc">$</span>z[i<span class="sc">-</span><span class="dv">1</span>,])<span class="sc">/</span>dy</span>
+<span>gradient[<span class="fu">is.na</span>(a<span class="sc">$</span>z[i,])] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span>p <span class="ot">&lt;-</span> <span class="fu">zmap</span>(gradient,<span class="at">coords=</span><span class="fu">list</span>(<span class="at">lat=</span>a<span class="sc">$</span>y[i],<span class="at">lon=</span>a<span class="sc">$</span>x),<span class="at">projection=</span><span class="st">&quot;lambert&quot;</span>,</span>
+<span>  <span class="at">extent=</span><span class="fu">c</span>(<span class="sc">-</span><span class="dv">75</span>,<span class="dv">45</span>,<span class="sc">-</span><span class="dv">65</span>,<span class="sc">-</span><span class="dv">26</span>),<span class="at">central_longitude=</span><span class="sc">-</span><span class="dv">15</span>,<span class="at">standard_parallels=</span><span class="fu">c</span>(<span class="sc">-</span><span class="dv">35</span>,<span class="sc">-</span><span class="dv">55</span>),</span>
+<span>  <span class="at">interpolate=</span><span class="st">&quot;bilinear&quot;</span>,<span class="at">graticule=</span><span class="cn">FALSE</span>,<span class="at">cmap=</span><span class="st">&quot;Inferno&quot;</span>,<span class="at">label=</span><span class="st">&quot;Temperature contrast (°C per 100 km)&quot;</span>,</span>
+<span>  <span class="at">missing=</span><span class="st">&quot;#CDD6DF&quot;</span>,<span class="at">coast=</span><span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zearth</span>(<span class="at">scale=</span><span class="dv">50</span>,<span class="at">layers=</span><span class="fu">c</span>(<span class="st">&quot;land&quot;</span>,<span class="st">&quot;coast&quot;</span>),<span class="at">cache=</span>cache,<span class="at">download=</span><span class="cn">TRUE</span>,<span class="at">key=</span><span class="cn">FALSE</span>)</span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(p,<span class="at">title=</span><span class="st">&quot;The thermal gradient across the Southern Ocean&quot;</span>,<span class="at">font=</span><span class="dv">12</span>,</span>
+<span>  <span class="at">subtitle=</span><span class="st">&quot;10    /    South Atlantic sector     ·     January     ·     1991–2020&quot;</span>,</span>
+<span>  <span class="at">caption=</span><span class="st">&quot;NOAA ERSST v5. Absolute difference across 4° of latitude, using 111.2 km per degree. Grey marks missing cells. Bilinear display. Natural Earth, 1:50 million. Lambert conformal conic projection.&quot;</span>)</span>
+<span></span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;m10.png&quot;</span>, <span class="dv">188</span>, <span class="dv">142</span>, <span class="at">dpi =</span> <span class="dv">216</span>)</span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;m10.pdf&quot;</span>, <span class="dv">188</span>, <span class="dv">142</span>, <span class="at">dpi =</span> <span class="dv">600</span>)</span></code></pre></div>
+</details>
 <p class="fine">You will also need digest. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zearth.html"><code>zearth()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zmap.html"><code>zmap()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="m09.html">← The submarine relief of Japan</a><span></span></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>

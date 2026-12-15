@@ -9,51 +9,54 @@
 <p class="fine">For this lesson you need zplot and the optional packages rzarr, tidyverse. <a href="../design.html#installation">Setup instructions</a></p>
 <h2>Define the comparison</h2><p>We compare sea surface temperature (SST) on 5 and 25 November 2019. Before drawing anything, we write the dates and the area at the start of the script. Both panels then use the same definitions, and a colleague can see immediately what we selected.</p>
 <p>The figure will show whether the temperatures differ between the two dates. It will not show why. To explain a change we would need further evidence, such as winds or currents.</p>
-<pre><code>library(zplot)
-library(tidyverse)
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">library</span>(zplot)</span>
+<span><span class="fu">library</span>(tidyverse)</span>
+<span></span>
+<span><span class="co"># Open the example store</span></span>
+<span>a <span class="ot">&lt;-</span> rzarr<span class="sc">::</span><span class="fu">zarr_example</span>(<span class="at">example =</span> <span class="st">&quot;ostia&quot;</span>)</span>
+<span>v <span class="ot">&lt;-</span> rzarr<span class="sc">::</span><span class="fu">zarr_lazy</span>(a, <span class="st">&quot;sea_surface_temperature&quot;</span>)</span>
+<span><span class="co"># Define the dates and the area once</span></span>
+<span>dates <span class="ot">&lt;-</span> <span class="fu">as.Date</span>(<span class="fu">c</span>(<span class="st">&quot;2019-11-05&quot;</span>, <span class="st">&quot;2019-11-25&quot;</span>))</span>
+<span>area <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">lon =</span> <span class="fu">c</span>(<span class="fl">10.5</span>, <span class="fl">13.5</span>), <span class="at">lat =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">18.5</span>, <span class="sc">-</span><span class="fl">15.5</span>))</span></code></pre></div>
 
-# Open the example store
-a &lt;- rzarr::zarr_example(example = &quot;ostia&quot;)
-v &lt;- rzarr::zarr_lazy(a, &quot;sea_surface_temperature&quot;)
-# Define the dates and the area once
-dates &lt;- as.Date(c(&quot;2019-11-05&quot;, &quot;2019-11-25&quot;))
-area &lt;- list(lon = c(10.5, 13.5), lat = c(-18.5, -15.5))</code></pre>
 <h2>Draw the figure at its final width</h2><p>The function <code>panel()</code> draws one date. Dots mark the cells at 24 °C or warmer, and a contour marks 20 °C. Both are explained in the key or the caption, because people often see a figure without the surrounding text.</p>
 <p><code>zsave()</code> takes the width and height in millimetres. At 180 mm the figure fits the full width of many journal pages, but check the requirements of your own journal. We save a PDF, in which the lines and text remain sharp at any size.</p>
-<pre><code># Draw one date
-panel &lt;- function(i) {
-  p &lt;- zplot(v,
-    at = c(area, list(time = dates[i])), title = format(dates[i], &quot;%d %B&quot;),
-    cmap = &quot;thermal&quot;, limits = c(16, 28), contours = 20, label = &quot;Sea surface temperature (°C)&quot;
-  )
-  zstipple(p, function(z) z &gt;= 24, &quot;At least 24 °C&quot;, spacing_mm = 2)
-}
-# The same function for both dates
-a1 &lt;- panel(1)
-a2 &lt;- panel(2)
-fig &lt;- zfigure(a1, a2,
-  ncol = 2, share = TRUE, title = &quot;The Angola–Benguela front&quot;,
-  caption = &quot;UK Met Office OSTIA, November 2019. White contours mark 20 °C. Grey indicates missing cells.&quot;, font = 9
-)
-# Save at the final size, in millimetres
-zsave(fig, &quot;front.pdf&quot;, 180, 120, dpi = 350)
-print(fig)</code></pre>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Draw one date</span></span>
+<span>panel <span class="ot">&lt;-</span> <span class="cf">function</span>(i) {</span>
+<span>  p <span class="ot">&lt;-</span> <span class="fu">zplot</span>(v,</span>
+<span>    <span class="at">at =</span> <span class="fu">c</span>(area, <span class="fu">list</span>(<span class="at">time =</span> dates[i])), <span class="at">title =</span> <span class="fu">format</span>(dates[i], <span class="st">&quot;%d %B&quot;</span>),</span>
+<span>    <span class="at">cmap =</span> <span class="st">&quot;thermal&quot;</span>, <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">16</span>, <span class="dv">28</span>), <span class="at">contours =</span> <span class="dv">20</span>, <span class="at">label =</span> <span class="st">&quot;Sea surface temperature (°C)&quot;</span></span>
+<span>  )</span>
+<span>  <span class="fu">zstipple</span>(p, <span class="cf">function</span>(z) z <span class="sc">&gt;=</span> <span class="dv">24</span>, <span class="st">&quot;At least 24 °C&quot;</span>, <span class="at">spacing_mm =</span> <span class="dv">2</span>)</span>
+<span>}</span>
+<span><span class="co"># The same function for both dates</span></span>
+<span>a1 <span class="ot">&lt;-</span> <span class="fu">panel</span>(<span class="dv">1</span>)</span>
+<span>a2 <span class="ot">&lt;-</span> <span class="fu">panel</span>(<span class="dv">2</span>)</span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(a1, a2,</span>
+<span>  <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">share =</span> <span class="cn">TRUE</span>, <span class="at">title =</span> <span class="st">&quot;The Angola–Benguela front&quot;</span>,</span>
+<span>  <span class="at">caption =</span> <span class="st">&quot;UK Met Office OSTIA, November 2019. White contours mark 20 °C. Grey indicates missing cells.&quot;</span>, <span class="at">font =</span> <span class="dv">9</span></span>
+<span>)</span>
+<span><span class="co"># Save at the final size, in millimetres</span></span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;front.pdf&quot;</span>, <span class="dv">180</span>, <span class="dv">120</span>, <span class="at">dpi =</span> <span class="dv">350</span>)</span>
+<span><span class="fu">print</span>(fig)</span></code></pre></div>
+
 <figure><a href="../img/t15.png"><img src="../img/t15.png" alt="OSTIA sea surface temperature on 5 and 25 November 2019. Dots mark cells at 24 °C or warmer and white contours mark 20 °C."></a><figcaption>Figure 1: OSTIA sea surface temperature on 5 and 25 November 2019. Dots mark cells at 24 °C or warmer and white contours mark 20 °C.</figcaption></figure><p>Open <code>front.pdf</code> and view it at 100%. Can you read all of the labels? Are the degree symbols, dates and units correct?</p>
 <p>Do not count the dots to estimate the warm area. Their number depends on the spacing that we chose (2 mm), so it would change if we changed the size of the figure. Use the array for calculations.</p>
 
 <div class="callout"><h3>Do this now</h3><p>Calculate the percentage of valid cells at 24 °C or warmer on each day. Does the answer change if you include only the cells with observations on both days?</p>
 
-<details><summary>Compare your answer</summary><pre><code># The two panels have the same grid
-stopifnot(identical(a1$x, a2$x), identical(a1$y, a2$y))
-# One row per cell, for the cells with observations on both days
-common &lt;- tibble(first = as.vector(a1$z), last = as.vector(a2$z)) |&gt;
-  drop_na()
-# Percentage of all the valid cells on each day
-100 * mean(a1$z &gt;= 24, na.rm = TRUE)
-100 * mean(a2$z &gt;= 24, na.rm = TRUE)
-# Percentage of the cells in common
-common |&gt;
-  summarise(across(everything(), \(x) 100 * mean(x &gt;= 24)))</code></pre><p>On 5 November, 24.74% of the valid cells were at 24 °C or warmer, and on 25 November it was 30.54%. The percentages are the same when we include only the cells that are valid on both days.</p>
+<details><summary>Compare your answer</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># The two panels have the same grid</span></span>
+<span><span class="fu">stopifnot</span>(<span class="fu">identical</span>(a1<span class="sc">$</span>x, a2<span class="sc">$</span>x), <span class="fu">identical</span>(a1<span class="sc">$</span>y, a2<span class="sc">$</span>y))</span>
+<span><span class="co"># One row per cell, for the cells with observations on both days</span></span>
+<span>common <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">first =</span> <span class="fu">as.vector</span>(a1<span class="sc">$</span>z), <span class="at">last =</span> <span class="fu">as.vector</span>(a2<span class="sc">$</span>z)) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">drop_na</span>()</span>
+<span><span class="co"># Percentage of all the valid cells on each day</span></span>
+<span><span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(a1<span class="sc">$</span>z <span class="sc">&gt;=</span> <span class="dv">24</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span><span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(a2<span class="sc">$</span>z <span class="sc">&gt;=</span> <span class="dv">24</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span><span class="co"># Percentage of the cells in common</span></span>
+<span>common <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">summarise</span>(<span class="fu">across</span>(<span class="fu">everything</span>(), \(x) <span class="dv">100</span> <span class="sc">*</span> <span class="fu">mean</span>(x <span class="sc">&gt;=</span> <span class="dv">24</span>)))</span></code></pre></div>
+<p>On 5 November, 24.74% of the valid cells were at 24 °C or warmer, and on 25 November it was 30.54%. The percentages are the same when we include only the cells that are valid on both days.</p>
 <p>Keep in mind that we counted cells, and each cell had an equal weight. Cells become narrower towards the poles, so a percentage of the ocean's area would need the area of each cell.</p>
 <p>You have now worked from a single matrix to a figure that is ready for a paper. Archive the script and the data source with the final figure. A year from now, you may be the person who has to reproduce the result.</p>
 </details></div>

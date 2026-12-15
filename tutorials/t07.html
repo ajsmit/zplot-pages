@@ -9,39 +9,42 @@
 <p class="fine">For this lesson you need zplot and rzarr. <a href="../design.html#installation">Setup instructions</a></p>
 <h2>Open the Zarr store</h2><p>The sea surface temperatures (SST) come from the UK Met Office OSTIA product. The sample in <strong>rzarr</strong> covers part of the south-east Atlantic in November 2019, and it is stored in the Zarr format, which divides a large array into many small blocks.</p>
 <p>The function <code>zarr_lazy()</code> creates a reference to the temperature variable without reading the measurements. <strong>zplot</strong> reads the values only when we select something to draw, so we can work with an array that is larger than the memory of the computer.</p>
-<pre><code>library(zplot)
-# Open the example store
-store &lt;- rzarr::zarr_example(example = &quot;ostia&quot;)
-# Refer to the variable without reading the measurements
-a &lt;- rzarr::zarr_lazy(store, &quot;sea_surface_temperature&quot;)
-# Select one day for the map
-p &lt;- zplot(a,
-  at = list(time = &quot;2019-11-15&quot;), limits = c(16, 28),
-  contours = 21, cmap = &quot;thermal&quot;, title = &quot;15 November&quot;
-)
-# The longitude of column 30
-print(p$x[30])</code></pre>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">library</span>(zplot)</span>
+<span><span class="co"># Open the example store</span></span>
+<span>store <span class="ot">&lt;-</span> rzarr<span class="sc">::</span><span class="fu">zarr_example</span>(<span class="at">example =</span> <span class="st">&quot;ostia&quot;</span>)</span>
+<span><span class="co"># Refer to the variable without reading the measurements</span></span>
+<span>a <span class="ot">&lt;-</span> rzarr<span class="sc">::</span><span class="fu">zarr_lazy</span>(store, <span class="st">&quot;sea_surface_temperature&quot;</span>)</span>
+<span><span class="co"># Select one day for the map</span></span>
+<span>p <span class="ot">&lt;-</span> <span class="fu">zplot</span>(a,</span>
+<span>  <span class="at">at =</span> <span class="fu">list</span>(<span class="at">time =</span> <span class="st">&quot;2019-11-15&quot;</span>), <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">16</span>, <span class="dv">28</span>),</span>
+<span>  <span class="at">contours =</span> <span class="dv">21</span>, <span class="at">cmap =</span> <span class="st">&quot;thermal&quot;</span>, <span class="at">title =</span> <span class="st">&quot;15 November&quot;</span></span>
+<span>)</span>
+<span><span class="co"># The longitude of column 30</span></span>
+<span><span class="fu">print</span>(p<span class="sc">$</span>x[<span class="dv">30</span>])</span></code></pre></div>
+
 <h2>Follow one meridian</h2><p>We fix the longitude with <code>index = list(lon = 30)</code> and keep latitude and time. Column 30 is at 11.475°E, and we mark its position on the map with a dashed line.</p>
 <p>Both panels use the same colour limits and the same 21 °C contour. They also have the same latitudes on the <em>y</em> axis, so you can follow a latitude directly from one panel to the other.</p>
-<pre><code># Fix the longitude and keep all the days
-q &lt;- zplot(a,
-  index = list(lon = 30), limits = c(16, 28), contours = 21,
-  title = &quot;Along 11.475°E&quot;, cmap = &quot;thermal&quot;, xlab = &quot;November 2019&quot;
-)
-# Mark the same longitude on the map
-line &lt;- zmark(p, rep(p$x[30], 2), range(p$y), &quot;line&quot;, colour = &quot;#182B43&quot;, lty = 2)
-fig &lt;- zfigure(line, q, ncol = 2, share = TRUE, font = 9)
-print(fig)</code></pre>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Fix the longitude and keep all the days</span></span>
+<span>q <span class="ot">&lt;-</span> <span class="fu">zplot</span>(a,</span>
+<span>  <span class="at">index =</span> <span class="fu">list</span>(<span class="at">lon =</span> <span class="dv">30</span>), <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">16</span>, <span class="dv">28</span>), <span class="at">contours =</span> <span class="dv">21</span>,</span>
+<span>  <span class="at">title =</span> <span class="st">&quot;Along 11.475°E&quot;</span>, <span class="at">cmap =</span> <span class="st">&quot;thermal&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;November 2019&quot;</span></span>
+<span>)</span>
+<span><span class="co"># Mark the same longitude on the map</span></span>
+<span>line <span class="ot">&lt;-</span> <span class="fu">zmark</span>(p, <span class="fu">rep</span>(p<span class="sc">$</span>x[<span class="dv">30</span>], <span class="dv">2</span>), <span class="fu">range</span>(p<span class="sc">$</span>y), <span class="st">&quot;line&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;#182B43&quot;</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(line, q, <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">share =</span> <span class="cn">TRUE</span>, <span class="at">font =</span> <span class="dv">9</span>)</span>
+<span><span class="fu">print</span>(fig)</span></code></pre></div>
+
 <figure><a href="../img/t07.png"><img src="../img/t07.png" alt="OSTIA sea surface temperature on 15 November 2019 (left) and along 11.475°E during November 2019 (right). White contours mark 21 °C and the dashed line marks the meridian."></a><figcaption>Figure 1: OSTIA sea surface temperature on 15 November 2019 (left) and along 11.475°E during November 2019 (right). White contours mark 21 °C and the dashed line marks the meridian.</figcaption></figure><p>Find the latitude at which the dashed line crosses the 21 °C contour on the map. Now find 15 November in the right panel. The contour should be at the same latitude.</p>
 <p>Where the contour slopes in the time section, the 21 °C water has moved north or south along the meridian. Why did it move? Currents can carry warm water along the coast, and heating or mixing can change the temperature without any movement of the water. These processes can produce similar slopes, and we would need more evidence than this figure to identify the cause.</p>
 
 <div class="callout"><h3>Do this now</h3><p>Compare all the latitudes along the meridian on 15 November in the two panels. Then repeat the comparison for 30 November.</p>
 
-<details><summary>Compare your answer</summary><pre><code># Compare the two panels on 15 November
-stopifnot(identical(p$z[, 30], q$z[, 15]))
-# Repeat for 30 November
-last &lt;- zplot(a, index = list(time = 30))
-stopifnot(identical(last$z[, 30], q$z[, 30]))</code></pre><p>If R returns no message, both comparisons were successful. The temperatures along 11.475°E are identical in the map and in the time section on both dates.</p>
+<details><summary>Compare your answer</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Compare the two panels on 15 November</span></span>
+<span><span class="fu">stopifnot</span>(<span class="fu">identical</span>(p<span class="sc">$</span>z[, <span class="dv">30</span>], q<span class="sc">$</span>z[, <span class="dv">15</span>]))</span>
+<span><span class="co"># Repeat for 30 November</span></span>
+<span>last <span class="ot">&lt;-</span> <span class="fu">zplot</span>(a, <span class="at">index =</span> <span class="fu">list</span>(<span class="at">time =</span> <span class="dv">30</span>))</span>
+<span><span class="fu">stopifnot</span>(<span class="fu">identical</span>(last<span class="sc">$</span>z[, <span class="dv">30</span>], q<span class="sc">$</span>z[, <span class="dv">30</span>]))</span></code></pre></div>
+<p>If R returns no message, both comparisons were successful. The temperatures along 11.475°E are identical in the map and in the time section on both dates.</p>
 <p>This test is stricter than comparing colours by eye. It includes the missing cells, and it would also detect latitudes in reverse order, which is easy to miss when the field is smooth.</p>
 </details></div>
 <a class="button" href="../code/t07.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/07-faceting.html">Tangled Bank · faceting</a></p>

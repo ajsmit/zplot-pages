@@ -4,102 +4,196 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="paper wide"><span class="tag">Gallery   /   12</span><h1>Groundwater</h1><p class="lead">Simulated groundwater surfaces across a fault and four deviated boreholes in section.</p><figure><a href="../img/geology.png"><img src="../img/geology.png" alt="Groundwater. Simulated groundwater surfaces across a fault and four deviated boreholes in section"></a></figure><div class="tools"><a class="button" href="../code/geology05.R" download>Download R script ↓</a><a class="button" href="../img/geology.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><pre><code>dir.create(&quot;man/figures&quot;, recursive=TRUE, showWarnings=FALSE)
-# Simulated survey with separate hydraulic heads on each side of a fault.
-library(zplot)
-# Optional local cache supplied as the first script argument.
-args &lt;- commandArgs(TRUE)
-cache &lt;- if (length(args)) args[1] else tempdir()
-dir.create(cache, showWarnings = FALSE, recursive = TRUE)
-dir.create(&quot;output&quot;, showWarnings = FALSE)
-fetch &lt;- function(file, url, sha, magic) {
-    path &lt;- file.path(cache, file)
-    if (!file.exists(path)) download.file(url, path, mode = &quot;wb&quot;, quiet = TRUE)
-    stopifnot(identical(readBin(path, &quot;raw&quot;, length(magic)), as.raw(magic)),
-              digest::digest(file = path, algo = &quot;sha256&quot;) == sha)
-    path
-}
-natural &lt;- function(name, sha, file = paste0(name, &quot;.zip&quot;)) {
-    kind &lt;- if (grepl(&quot;places&quot;, name)) &quot;cultural&quot; else &quot;physical&quot;
-    url &lt;- paste0(&quot;https://naturalearth.s3.amazonaws.com/&quot;, substr(name, 1, 3),
-                  &quot;_&quot;, kind, &quot;/ne_&quot;, name, &quot;.zip&quot;)
-    path &lt;- fetch(file, url, sha, c(80, 75, 3, 4))
-    folder &lt;- tempfile()
-    unzip(path, exdir = folder)
-    sf::st_read(file.path(folder, paste0(&quot;ne_&quot;, name, &quot;.shp&quot;)), quiet = TRUE)
-}
-proof &lt;- function(fig, name, width, height, dpi = 210) {
-    zsave(fig, paste0(&quot;man/figures/&quot;, name, &quot;.png&quot;), width, height, dpi)
-    zsave(fig, paste0(&quot;output/&quot;, name, &quot;.pdf&quot;), width, height, 450)
-}
-
-set.seed(503)
-x &lt;- seq(1,399,2)
-y &lt;- seq(1,239,2)
-wells &lt;- expand.grid(x=seq(20,380,40),y=seq(20,220,40))
-wells$x &lt;- wells$x+runif(nrow(wells),-10,10)
-wells$y &lt;- wells$y+runif(nrow(wells),-10,10)
-fault &lt;- function(y) 173+.23*y
-block &lt;- function(x,y) 1+(x&gt;fault(y))
-head_m &lt;- function(x,y) 86+.044*x+8*sin(y/60)+24*(block(x,y)-1)
-observed &lt;- with(wells,head_m(x,y))
-region &lt;- with(wells,block(x,y))
-target &lt;- outer(y,x,function(y,x) block(x,y))
-surface &lt;- function(separate,title) {
-    p &lt;- zgrid(wells$x,wells$y,observed,x,y,&quot;idw&quot;,radius=95,
-               region=if (separate) region else rep(1,length(region)),
-               target=if (separate) target else target*0+1,
-               cmap=rev(hcl.colors(256,&quot;YlGnBu&quot;)),limits=c(80,140),
-               units=&quot;m&quot;,label=&quot;Hydraulic head (m)&quot;,aspect=&quot;equal&quot;,title=title,
-               xlab=&quot;Easting (m)&quot;,ylab=&quot;Northing (m)&quot;)
-    zmark(p,wells$x,wells$y,fill=&quot;white&quot;,size=1.3,width=.15) |&gt;
-        zline(fault(y),y,&quot;boundary&quot;,width=.45,colour=&quot;#90284C&quot;) |&gt;
-        zmark(c(0,400),120,&quot;line&quot;,width=.32,colour=&quot;#132D40&quot;) |&gt;
-        zmark(c(12,388),127,&quot;text&quot;,text=c(&quot;A&quot;,&quot;B&quot;),size=7.5,face=2,halo=&quot;white&quot;)
-}
-a &lt;- surface(FALSE,&quot;a    All nearby wells&quot;)
-b &lt;- surface(TRUE,&quot;b    Wells in the same fault block&quot;)
-stopifnot(max(b$z[target==1])&lt;=max(observed[region==1])+1e-8,
-          min(b$z[target==2])&gt;=min(observed[region==2])-1e-8)
-upper &lt;- zfigure(a,b,ncol=2,share=TRUE,font=9,title=&quot;Groundwater across a fault&quot;,
-    subtitle=&quot;Simulated well observations    /    Inverse distance weighting within 95 m&quot;)
-at &lt;- x
-ground &lt;- function(x) 149+.025*x+7*cos(x/53)
-line &lt;- cbind(c(0,400),120)
-location &lt;- c(55,142,267,348)
-rocks &lt;- c(Sand=&quot;#EDB658&quot;,Clay=&quot;#994969&quot;,Gravel=&quot;#357C79&quot;)
-profile &lt;- function(i) {
-    x0 &lt;- location[i]
-    h &lt;- zborehole(c(x0,120,ground(x0)),seq(0,100,10),
-                   if (i%%2) 90 else 270,seq(4,24,2),line,2)
-    stopifnot(all(h$inside),tail(h$tvd,1)&lt;100)
-    zsection(h,c(0,28,if (i==2) 74 else 62),c(28,62,100),
-             names(rocks),rocks,exaggeration=1,datum=&quot;m&quot;)
-}
-section &lt;- zplot(at,ground(at),xlab=&quot;Distance from A (m)&quot;,ylab=&quot;Elevation (m)&quot;,
-                 title=&quot;c    Section A to B&quot;,colour=&quot;#493D31&quot;) |&gt;
-    zaxes(x=c(0,400),y=c(30,190),fixed=TRUE)
-section &lt;- zmark(section,c(at,rev(at)),c(ground(at),rep(30,length(at))),
-                 &quot;polygon&quot;,colour=NA,fill=&quot;#EEE8DB&quot;) |&gt;
-    zmark(at,ground(at),&quot;line&quot;,colour=&quot;#493D31&quot;,width=.48) |&gt;
-    zline(rep(fault(120),2),c(30,ground(fault(120))),&quot;boundary&quot;,colour=&quot;#90284C&quot;)
-for (i in seq_along(location)) {
-    bore &lt;- profile(i)
-    section$marks &lt;- c(section$marks,bore$marks)
-}
-for (k in 1:2) {
-    j &lt;- which(block(x,120)==k)
-    section &lt;- zmark(section,x[j],b$z[60,j],&quot;line&quot;,colour=&quot;#13639B&quot;,width=.6)
-}
-section &lt;- zmark(section,c(16,94,160),179,&quot;segments&quot;,c(26,104,170),179,colour=rocks,width=2.3) |&gt;
-    zmark(c(31,109,175),179,&quot;text&quot;,text=names(rocks),size=8,just=&quot;left&quot;) |&gt;
-    zmark(c(245,267),179,&quot;line&quot;,colour=&quot;#13639B&quot;,width=.6) |&gt;
-    zmark(273,179,&quot;text&quot;,text=&quot;Hydraulic head&quot;,size=8,just=&quot;left&quot;)
-lower &lt;- zfigure(section,font=9,caption=paste(&quot;Dashed lines mark the fault. The section uses the nearest grid row in b.&quot;,
-    &quot;Four deviated boreholes show logged intervals. The gap marks missing core. All elevations use a local datum.&quot;))
-proof(zmosaic(upper,lower,ncol=1,heights=c(1.1,1)),&quot;geology&quot;,180,181,190)</code></pre></details>
-<p class="fine">You will also need digest, sf. Some of these scripts produce several figures, so run the script in an empty directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<main><div class="paper wide"><span class="tag">Gallery   /   12</span><h1>Groundwater</h1><p class="lead">Simulated groundwater surfaces across a fault and four deviated boreholes in section.</p><figure><a href="../img/geology.png"><img src="../img/geology.png" alt="Groundwater. Simulated groundwater surfaces across a fault and four deviated boreholes in section"></a></figure><div class="tools"><a class="button" href="../code/geology.R" download>Download R script ↓</a><a class="button" href="../img/geology.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Groundwater on two sides of a fault</span></span>
+<span><span class="co"># Can we interpolate water levels across a fault? We simulate a survey in which</span></span>
+<span><span class="co"># the water level changes abruptly at the fault. One map ignores the fault, and</span></span>
+<span><span class="co"># the other treats each side separately.</span></span>
+<span></span>
+<span><span class="co"># Load the package</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span></span>
+<span><span class="co"># ---- Simulate the survey ----</span></span>
+<span></span>
+<span><span class="co"># The grid of the maps (m)</span></span>
+<span>x <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">399</span>, <span class="at">by =</span> <span class="dv">2</span>)</span>
+<span>y <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">239</span>, <span class="at">by =</span> <span class="dv">2</span>)</span>
+<span></span>
+<span><span class="co"># The easting of the fault at each northing</span></span>
+<span>fault <span class="ot">&lt;-</span> <span class="cf">function</span>(y) <span class="dv">173</span> <span class="sc">+</span> <span class="fl">0.23</span> <span class="sc">*</span> y</span>
+<span></span>
+<span><span class="co"># The side of the fault: 1 is west and 2 is east</span></span>
+<span>side_of <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y) <span class="fu">ifelse</span>(x <span class="sc">&gt;</span> <span class="fu">fault</span>(y), <span class="dv">2</span>, <span class="dv">1</span>)</span>
+<span></span>
+<span><span class="co"># The water level (hydraulic head), which is 24 m higher on the eastern side</span></span>
+<span>water_level <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y) {</span>
+<span>  <span class="dv">86</span> <span class="sc">+</span> <span class="fl">0.044</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="dv">8</span> <span class="sc">*</span> <span class="fu">sin</span>(y <span class="sc">/</span> <span class="dv">60</span>) <span class="sc">+</span> <span class="dv">24</span> <span class="sc">*</span> (<span class="fu">side_of</span>(x, y) <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span>}</span>
+<span></span>
+<span><span class="co"># Place the wells near the points of a regular grid</span></span>
+<span><span class="fu">set.seed</span>(<span class="dv">503</span>)</span>
+<span>wells <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">x =</span> <span class="fu">seq</span>(<span class="dv">20</span>, <span class="dv">380</span>, <span class="at">by =</span> <span class="dv">40</span>), <span class="at">y =</span> <span class="fu">seq</span>(<span class="dv">20</span>, <span class="dv">220</span>, <span class="at">by =</span> <span class="dv">40</span>))</span>
+<span>wells<span class="sc">$</span>x <span class="ot">&lt;-</span> wells<span class="sc">$</span>x <span class="sc">+</span> <span class="fu">runif</span>(<span class="fu">nrow</span>(wells), <span class="sc">-</span><span class="dv">10</span>, <span class="dv">10</span>)</span>
+<span>wells<span class="sc">$</span>y <span class="ot">&lt;-</span> wells<span class="sc">$</span>y <span class="sc">+</span> <span class="fu">runif</span>(<span class="fu">nrow</span>(wells), <span class="sc">-</span><span class="dv">10</span>, <span class="dv">10</span>)</span>
+<span></span>
+<span><span class="co"># Measure the water level and note the side of the fault</span></span>
+<span>wells<span class="sc">$</span>level <span class="ot">&lt;-</span> <span class="fu">water_level</span>(wells<span class="sc">$</span>x, wells<span class="sc">$</span>y)</span>
+<span>wells<span class="sc">$</span>side <span class="ot">&lt;-</span> <span class="fu">side_of</span>(wells<span class="sc">$</span>x, wells<span class="sc">$</span>y)</span>
+<span></span>
+<span><span class="co"># The side of the fault for every cell of the map</span></span>
+<span>cell_side <span class="ot">&lt;-</span> <span class="fu">outer</span>(y, x, <span class="cf">function</span>(y, x) <span class="fu">side_of</span>(x, y))</span>
+<span></span>
+<span><span class="co"># ---- Draw the two maps ----</span></span>
+<span></span>
+<span><span class="co"># A function that interpolates the water level from wells with the same number</span></span>
+<span>draw_map <span class="ot">&lt;-</span> <span class="cf">function</span>(well_side, map_side, title) {</span>
+<span>  <span class="fu">zgrid</span>(</span>
+<span>    wells<span class="sc">$</span>x, wells<span class="sc">$</span>y, wells<span class="sc">$</span>level,</span>
+<span>    x, y,</span>
+<span>    <span class="at">method =</span> <span class="st">&quot;idw&quot;</span>, <span class="co"># Nearby wells have more weight</span></span>
+<span>    <span class="at">radius =</span> <span class="dv">95</span>, <span class="co"># Use wells within 95 m</span></span>
+<span>    <span class="at">region =</span> well_side,</span>
+<span>    <span class="at">target =</span> map_side,</span>
+<span>    <span class="at">cmap =</span> <span class="fu">rev</span>(<span class="fu">hcl.colors</span>(<span class="dv">256</span>, <span class="st">&quot;YlGnBu&quot;</span>)),</span>
+<span>    <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">80</span>, <span class="dv">140</span>),</span>
+<span>    <span class="at">units =</span> <span class="st">&quot;m&quot;</span>,</span>
+<span>    <span class="at">aspect =</span> <span class="st">&quot;equal&quot;</span>,</span>
+<span>    <span class="at">label =</span> <span class="st">&quot;Hydraulic head (m)&quot;</span>,</span>
+<span>    <span class="at">xlab =</span> <span class="st">&quot;Easting (m)&quot;</span>,</span>
+<span>    <span class="at">ylab =</span> <span class="st">&quot;Northing (m)&quot;</span>,</span>
+<span>    <span class="at">title =</span> title</span>
+<span>  ) <span class="sc">|&gt;</span></span>
+<span>    <span class="co"># The wells</span></span>
+<span>    <span class="fu">zmark</span>(wells<span class="sc">$</span>x, wells<span class="sc">$</span>y, <span class="at">fill =</span> <span class="st">&quot;white&quot;</span>, <span class="at">size =</span> <span class="fl">1.3</span>, <span class="at">width =</span> <span class="fl">0.15</span>) <span class="sc">|&gt;</span></span>
+<span>    <span class="co"># The fault</span></span>
+<span>    <span class="fu">zline</span>(<span class="fu">fault</span>(y), y, <span class="st">&quot;boundary&quot;</span>, <span class="at">width =</span> <span class="fl">0.45</span>, <span class="at">colour =</span> <span class="st">&quot;#90284C&quot;</span>) <span class="sc">|&gt;</span></span>
+<span>    <span class="co"># The line of the section, from A to B</span></span>
+<span>    <span class="fu">zmark</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">400</span>), <span class="fu">c</span>(<span class="dv">120</span>, <span class="dv">120</span>), <span class="st">&quot;line&quot;</span>, <span class="at">width =</span> <span class="fl">0.32</span>, <span class="at">colour =</span> <span class="st">&quot;#132D40&quot;</span>) <span class="sc">|&gt;</span></span>
+<span>    <span class="fu">zmark</span>(</span>
+<span>      <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">388</span>), <span class="fu">c</span>(<span class="dv">127</span>, <span class="dv">127</span>), <span class="st">&quot;text&quot;</span>,</span>
+<span>      <span class="at">text =</span> <span class="fu">c</span>(<span class="st">&quot;A&quot;</span>, <span class="st">&quot;B&quot;</span>), <span class="at">size =</span> <span class="fl">7.5</span>, <span class="at">face =</span> <span class="dv">2</span>, <span class="at">halo =</span> <span class="st">&quot;white&quot;</span></span>
+<span>    )</span>
+<span>}</span>
+<span></span>
+<span><span class="co"># Ignore the fault by giving all the wells and cells the same number</span></span>
+<span>a <span class="ot">&lt;-</span> <span class="fu">draw_map</span>(</span>
+<span>  <span class="fu">rep</span>(<span class="dv">1</span>, <span class="fu">nrow</span>(wells)), <span class="fu">matrix</span>(<span class="dv">1</span>, <span class="fu">length</span>(y), <span class="fu">length</span>(x)),</span>
+<span>  <span class="at">title =</span> <span class="st">&quot;a    All nearby wells&quot;</span></span>
+<span>)</span>
+<span></span>
+<span><span class="co"># Interpolate each side separately</span></span>
+<span>b <span class="ot">&lt;-</span> <span class="fu">draw_map</span>(</span>
+<span>  wells<span class="sc">$</span>side, cell_side,</span>
+<span>  <span class="at">title =</span> <span class="st">&quot;b    Wells in the same fault block&quot;</span></span>
+<span>)</span>
+<span></span>
+<span>maps <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(</span>
+<span>  a, b,</span>
+<span>  <span class="at">ncol =</span> <span class="dv">2</span>,</span>
+<span>  <span class="at">share =</span> <span class="cn">TRUE</span>,</span>
+<span>  <span class="at">font =</span> <span class="dv">9</span>,</span>
+<span>  <span class="at">title =</span> <span class="st">&quot;Groundwater across a fault&quot;</span>,</span>
+<span>  <span class="at">subtitle =</span> <span class="st">&quot;Simulated well observations    /    Inverse distance weighting within 95 m&quot;</span></span>
+<span>)</span>
+<span></span>
+<span><span class="co"># ---- Draw the section from A to B ----</span></span>
+<span></span>
+<span><span class="co"># The elevation of the ground (m)</span></span>
+<span>ground <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="dv">149</span> <span class="sc">+</span> <span class="fl">0.025</span> <span class="sc">*</span> x <span class="sc">+</span> <span class="dv">7</span> <span class="sc">*</span> <span class="fu">cos</span>(x <span class="sc">/</span> <span class="dv">53</span>)</span>
+<span></span>
+<span><span class="co"># Draw the ground, and fill the area below with a light colour</span></span>
+<span>section <span class="ot">&lt;-</span> <span class="fu">zplot</span>(</span>
+<span>  x, <span class="fu">ground</span>(x),</span>
+<span>  <span class="at">colour =</span> <span class="st">&quot;#493D31&quot;</span>,</span>
+<span>  <span class="at">xlab =</span> <span class="st">&quot;Distance from A (m)&quot;</span>,</span>
+<span>  <span class="at">ylab =</span> <span class="st">&quot;Elevation (m)&quot;</span>,</span>
+<span>  <span class="at">title =</span> <span class="st">&quot;c    Section A to B&quot;</span></span>
+<span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zaxes</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">400</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">190</span>), <span class="at">fixed =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zmark</span>(</span>
+<span>    <span class="fu">c</span>(x, <span class="fu">rev</span>(x)), <span class="fu">c</span>(<span class="fu">ground</span>(x), <span class="fu">rep</span>(<span class="dv">30</span>, <span class="fu">length</span>(x))), <span class="st">&quot;polygon&quot;</span>,</span>
+<span>    <span class="at">colour =</span> <span class="cn">NA</span>, <span class="at">fill =</span> <span class="st">&quot;#EEE8DB&quot;</span></span>
+<span>  ) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zmark</span>(x, <span class="fu">ground</span>(x), <span class="st">&quot;line&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;#493D31&quot;</span>, <span class="at">width =</span> <span class="fl">0.48</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="co"># The fault</span></span>
+<span>  <span class="fu">zline</span>(</span>
+<span>    <span class="fu">rep</span>(<span class="fu">fault</span>(<span class="dv">120</span>), <span class="dv">2</span>), <span class="fu">c</span>(<span class="dv">30</span>, <span class="fu">ground</span>(<span class="fu">fault</span>(<span class="dv">120</span>))), <span class="st">&quot;boundary&quot;</span>,</span>
+<span>    <span class="at">colour =</span> <span class="st">&quot;#90284C&quot;</span></span>
+<span>  )</span>
+<span></span>
+<span><span class="co"># Three types of rock</span></span>
+<span>rocks <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Sand =</span> <span class="st">&quot;#EDB658&quot;</span>, <span class="at">Clay =</span> <span class="st">&quot;#994969&quot;</span>, <span class="at">Gravel =</span> <span class="st">&quot;#357C79&quot;</span>)</span>
+<span></span>
+<span><span class="co"># Four boreholes: the position, the direction (degrees), and the depth at which</span></span>
+<span><span class="co"># the gravel was first found (there is missing core in the second borehole)</span></span>
+<span>boreholes <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span>  <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">55</span>, <span class="dv">142</span>, <span class="dv">267</span>, <span class="dv">348</span>),</span>
+<span>  <span class="at">azimuth =</span> <span class="fu">c</span>(<span class="dv">90</span>, <span class="dv">270</span>, <span class="dv">90</span>, <span class="dv">270</span>),</span>
+<span>  <span class="at">gravel_from =</span> <span class="fu">c</span>(<span class="dv">62</span>, <span class="dv">74</span>, <span class="dv">62</span>, <span class="dv">62</span>)</span>
+<span>)</span>
+<span></span>
+<span><span class="co"># Add one borehole at a time</span></span>
+<span><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>) {</span>
+<span>  hole <span class="ot">&lt;-</span> boreholes[i, ]</span>
+<span>  path <span class="ot">&lt;-</span> <span class="fu">zborehole</span>(</span>
+<span>    <span class="at">collar =</span> <span class="fu">c</span>(hole<span class="sc">$</span>x, <span class="dv">120</span>, <span class="fu">ground</span>(hole<span class="sc">$</span>x)), <span class="co"># The top of the hole</span></span>
+<span>    <span class="at">depth =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">100</span>, <span class="at">by =</span> <span class="dv">10</span>),</span>
+<span>    <span class="at">azimuth =</span> hole<span class="sc">$</span>azimuth,</span>
+<span>    <span class="at">inclination =</span> <span class="fu">seq</span>(<span class="dv">4</span>, <span class="dv">24</span>, <span class="at">by =</span> <span class="dv">2</span>), <span class="co"># The angle from the vertical increases</span></span>
+<span>    <span class="at">section =</span> <span class="fu">cbind</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">400</span>), <span class="dv">120</span>),</span>
+<span>    <span class="at">corridor =</span> <span class="dv">2</span></span>
+<span>  )</span>
+<span>  <span class="co"># The rocks between two depths along the hole</span></span>
+<span>  log <span class="ot">&lt;-</span> <span class="fu">zsection</span>(</span>
+<span>    path,</span>
+<span>    <span class="at">from =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">28</span>, hole<span class="sc">$</span>gravel_from),</span>
+<span>    <span class="at">to =</span> <span class="fu">c</span>(<span class="dv">28</span>, <span class="dv">62</span>, <span class="dv">100</span>),</span>
+<span>    <span class="at">value =</span> <span class="fu">names</span>(rocks),</span>
+<span>    <span class="at">colours =</span> rocks</span>
+<span>  )</span>
+<span>  <span class="co"># Copy the borehole to the section</span></span>
+<span>  section<span class="sc">$</span>marks <span class="ot">&lt;-</span> <span class="fu">c</span>(section<span class="sc">$</span>marks, log<span class="sc">$</span>marks)</span>
+<span>}</span>
+<span></span>
+<span><span class="co"># Add the water level on each side of the fault (row 60 of the map is at 119 m)</span></span>
+<span><span class="cf">for</span> (side <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>) {</span>
+<span>  cells <span class="ot">&lt;-</span> <span class="fu">which</span>(<span class="fu">side_of</span>(x, <span class="dv">120</span>) <span class="sc">==</span> side)</span>
+<span>  section <span class="ot">&lt;-</span> <span class="fu">zmark</span>(</span>
+<span>    section, x[cells], b<span class="sc">$</span>z[<span class="dv">60</span>, cells], <span class="st">&quot;line&quot;</span>,</span>
+<span>    <span class="at">colour =</span> <span class="st">&quot;#13639B&quot;</span>, <span class="at">width =</span> <span class="fl">0.6</span></span>
+<span>  )</span>
+<span>}</span>
+<span></span>
+<span><span class="co"># Add a key at the top of the section</span></span>
+<span>section <span class="ot">&lt;-</span> section <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zmark</span>(</span>
+<span>    <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">16</span>, <span class="dv">94</span>, <span class="dv">160</span>), <span class="at">xend =</span> <span class="fu">c</span>(<span class="dv">26</span>, <span class="dv">104</span>, <span class="dv">170</span>), <span class="at">y =</span> <span class="fu">rep</span>(<span class="dv">179</span>, <span class="dv">3</span>),</span>
+<span>    <span class="at">type =</span> <span class="st">&quot;segments&quot;</span>, <span class="at">colour =</span> rocks, <span class="at">width =</span> <span class="fl">2.3</span></span>
+<span>  ) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zmark</span>(</span>
+<span>    <span class="fu">c</span>(<span class="dv">31</span>, <span class="dv">109</span>, <span class="dv">175</span>), <span class="fu">rep</span>(<span class="dv">179</span>, <span class="dv">3</span>), <span class="st">&quot;text&quot;</span>,</span>
+<span>    <span class="at">text =</span> <span class="fu">names</span>(rocks), <span class="at">size =</span> <span class="dv">8</span>, <span class="at">just =</span> <span class="st">&quot;left&quot;</span></span>
+<span>  ) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zmark</span>(<span class="fu">c</span>(<span class="dv">245</span>, <span class="dv">267</span>), <span class="fu">c</span>(<span class="dv">179</span>, <span class="dv">179</span>), <span class="st">&quot;line&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;#13639B&quot;</span>, <span class="at">width =</span> <span class="fl">0.6</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zmark</span>(<span class="dv">273</span>, <span class="dv">179</span>, <span class="st">&quot;text&quot;</span>, <span class="at">text =</span> <span class="st">&quot;Hydraulic head&quot;</span>, <span class="at">size =</span> <span class="dv">8</span>, <span class="at">just =</span> <span class="st">&quot;left&quot;</span>)</span>
+<span></span>
+<span>section <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(</span>
+<span>  section,</span>
+<span>  <span class="at">font =</span> <span class="dv">9</span>,</span>
+<span>  <span class="at">caption =</span> <span class="fu">paste</span>(</span>
+<span>    <span class="st">&quot;Dashed lines mark the fault. The section uses the nearest grid row in b.&quot;</span>,</span>
+<span>    <span class="st">&quot;Four deviated boreholes show logged intervals. The gap marks missing core. All elevations use a local datum.&quot;</span></span>
+<span>  )</span>
+<span>)</span>
+<span></span>
+<span><span class="co"># ---- Combine the maps and the section ----</span></span>
+<span></span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zmosaic</span>(maps, section, <span class="at">ncol =</span> <span class="dv">1</span>, <span class="at">heights =</span> <span class="fu">c</span>(<span class="fl">1.1</span>, <span class="dv">1</span>))</span>
+<span></span>
+<span><span class="co"># Save the figure (width and height in mm)</span></span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;geology.png&quot;</span>, <span class="at">width =</span> <span class="dv">180</span>, <span class="at">height =</span> <span class="dv">181</span>, <span class="at">dpi =</span> <span class="dv">190</span>)</span></code></pre></div>
+</details>
+<p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zaxes.html"><code>zaxes()</code></a> &nbsp; <a href="../reference/zborehole.html"><code>zborehole()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zgrid.html"><code>zgrid()</code></a> &nbsp; <a href="../reference/zline.html"><code>zline()</code></a> &nbsp; <a href="../reference/zmark.html"><code>zmark()</code></a> &nbsp; <a href="../reference/zmosaic.html"><code>zmosaic()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zsection.html"><code>zsection()</code></a></div><div class="pager"><a href="terrain.html">← Terrain</a><a href="swath.html">Swath →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>

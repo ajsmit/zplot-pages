@@ -5,20 +5,21 @@
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
 <main><div class="paper wide"><span class="tag">034   /   Models</span><h1>Comparing monthly fits</h1><p class="lead">Does the relationship between temperature and ozone change through the season? We fit a separate line for each month. The number of observations is in the title of each panel, so check it before you compare the widths of the confidence bands.</p><figure><a href="../img/e034.png"><img src="../img/e034.png" alt="Comparing monthly fits. Does the relationship between temperature and ozone change through the season? We fit a separate line for each month. The number of observations is in the title of each panel, so check it before you compare the widths of the confidence bands."></a></figure><div class="tools"><a class="button" href="../code/e034.R" download>Download R script ↓</a><a class="button" href="../img/e034.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><pre><code># Comparing monthly fits
-# Does the relationship between temperature and ozone change through the season?
-# We fit a separate line for each month. The number of observations is in the
-# title of each panel, so check it before you compare the widths of the
-# confidence bands.
-library(zplot)
-d &lt;- subset(airquality, complete.cases(Ozone, Temp, Wind))
-x &lt;- (d$Temp - 32) * 5 / 9
-y &lt;- d$Ozone
-m &lt;- lm(y ~ x)
-panels &lt;- lapply(split(seq_along(x), d$Month), function(i) zfit(x[i], y[i], title = paste(month.abb[d$Month[i[1]]], length(i))))
-fig &lt;- do.call(zfigure, c(panels, list(ncol = 3, font = 8)))
-
-zsave(fig, &quot;e034.png&quot;, 146, 108, dpi = 195)</code></pre></details>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Comparing monthly fits</span></span>
+<span><span class="co"># Does the relationship between temperature and ozone change through the season?</span></span>
+<span><span class="co"># We fit a separate line for each month. The number of observations is in the</span></span>
+<span><span class="co"># title of each panel, so check it before you compare the widths of the</span></span>
+<span><span class="co"># confidence bands.</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span>d <span class="ot">&lt;-</span> <span class="fu">subset</span>(airquality, <span class="fu">complete.cases</span>(Ozone, Temp, Wind))</span>
+<span>x <span class="ot">&lt;-</span> (d<span class="sc">$</span>Temp <span class="sc">-</span> <span class="dv">32</span>) <span class="sc">*</span> <span class="dv">5</span> <span class="sc">/</span> <span class="dv">9</span></span>
+<span>y <span class="ot">&lt;-</span> d<span class="sc">$</span>Ozone</span>
+<span>m <span class="ot">&lt;-</span> <span class="fu">lm</span>(y <span class="sc">~</span> x)</span>
+<span>panels <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">split</span>(<span class="fu">seq_along</span>(x), d<span class="sc">$</span>Month), <span class="cf">function</span>(i) <span class="fu">zfit</span>(x[i], y[i], <span class="at">title =</span> <span class="fu">paste</span>(month.abb[d<span class="sc">$</span>Month[i[<span class="dv">1</span>]]], <span class="fu">length</span>(i))))</span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">do.call</span>(zfigure, <span class="fu">c</span>(panels, <span class="fu">list</span>(<span class="at">ncol =</span> <span class="dv">3</span>, <span class="at">font =</span> <span class="dv">8</span>)))</span>
+<span></span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;e034.png&quot;</span>, <span class="dv">146</span>, <span class="dv">108</span>, <span class="at">dpi =</span> <span class="dv">195</span>)</span></code></pre></div>
+</details>
 <p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zfit.html"><code>zfit()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="e033.html">← Residual dependence on wind</a><a href="e035.html">Diagnostics for an additive regression →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>

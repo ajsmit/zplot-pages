@@ -5,80 +5,129 @@
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
 <main><div class="paper wide"><span class="tag">Gallery   /   16</span><h1>Symbols</h1><p class="lead">Point symbols, decorated lines, geological orientation and wind speed.</p><figure><a href="../img/symbols.png"><img src="../img/symbols.png" alt="Symbols. Point symbols, decorated lines, geological orientation and wind speed"></a></figure><div class="tools"><a class="button" href="../code/symbols.R" download>Download R script ↓</a><a class="button" href="../img/symbols.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><pre><code>dir.create(&quot;man/figures&quot;, recursive=TRUE, showWarnings=FALSE)
-library(zplot)
-# Optional local cache supplied as the first script argument.
-args &lt;- commandArgs(TRUE)
-cache &lt;- if (length(args)) args[1] else tempdir()
-dir.create(cache, showWarnings = FALSE, recursive = TRUE)
-dir.create(&quot;output&quot;, showWarnings = FALSE)
-fetch &lt;- function(file, url, sha, magic) {
-    path &lt;- file.path(cache, file)
-    if (!file.exists(path)) download.file(url, path, mode = &quot;wb&quot;, quiet = TRUE)
-    stopifnot(identical(readBin(path, &quot;raw&quot;, length(magic)), as.raw(magic)),
-              digest::digest(file = path, algo = &quot;sha256&quot;) == sha)
-    path
-}
-natural &lt;- function(name, sha, file = paste0(name, &quot;.zip&quot;)) {
-    kind &lt;- if (grepl(&quot;places&quot;, name)) &quot;cultural&quot; else &quot;physical&quot;
-    url &lt;- paste0(&quot;https://naturalearth.s3.amazonaws.com/&quot;, substr(name, 1, 3),
-                  &quot;_&quot;, kind, &quot;/ne_&quot;, name, &quot;.zip&quot;)
-    path &lt;- fetch(file, url, sha, c(80, 75, 3, 4))
-    folder &lt;- tempfile()
-    unzip(path, exdir = folder)
-    sf::st_read(file.path(folder, paste0(&quot;ne_&quot;, name, &quot;.shp&quot;)), quiet = TRUE)
-}
-proof &lt;- function(fig, name, width, height, dpi = 210) {
-    zsave(fig, paste0(&quot;man/figures/&quot;, name, &quot;.png&quot;), width, height, dpi)
-    zsave(fig, paste0(&quot;output/&quot;, name, &quot;.pdf&quot;), width, height, 450)
-}
-
-sheet &lt;- function(title) {
-    p &lt;- zplot(c(0,100),c(0,110),title=title,aspect=&quot;equal&quot;)
-    p$empty &lt;- p$blank &lt;- TRUE
-    p
-}
-p &lt;- sheet(&quot;a    Survey and settlement&quot;)
-symbols &lt;- c(&quot;station&quot;,&quot;survey&quot;,&quot;settlement&quot;,&quot;spot&quot;,&quot;buoy&quot;,&quot;mooring&quot;,&quot;gauge&quot;,&quot;weather&quot;,
-             &quot;quadrat&quot;,&quot;woodland&quot;,&quot;wetland&quot;,&quot;sounding&quot;)
-names &lt;- c(&quot;Station&quot;,&quot;Survey mark&quot;,&quot;Settlement&quot;,&quot;Spot height&quot;,&quot;Buoy&quot;,&quot;Mooring&quot;,
-           &quot;Tide gauge&quot;,&quot;Weather station&quot;,&quot;Quadrat&quot;,&quot;Woodland&quot;,&quot;Wetland&quot;,&quot;Sounding (m)&quot;)
-for (i in seq_along(symbols)) {
-    y &lt;- 110-(i-1)*10
-    p &lt;- zsymbol(p,10,y,symbols[i],3.2,fill=&quot;#EAC074&quot;) |&gt;
-        zmark(24,y,&quot;text&quot;,text=names[i],just=&quot;left&quot;,size=8)
-}
-q &lt;- sheet(&quot;b    Lines and boundaries&quot;)
-kinds &lt;- c(&quot;road&quot;,&quot;rail&quot;,&quot;stream&quot;,&quot;seasonal&quot;,&quot;boundary&quot;,&quot;fault&quot;,&quot;contact&quot;,&quot;cold&quot;,&quot;warm&quot;,
-           &quot;transect&quot;,&quot;habitat&quot;,&quot;coast&quot;)
-labels &lt;- c(&quot;Road&quot;,&quot;Railway&quot;,&quot;Stream&quot;,&quot;Seasonal stream&quot;,&quot;Boundary&quot;,&quot;Thrust fault&quot;,&quot;Contact&quot;,
-            &quot;Cold front&quot;,&quot;Warm front&quot;,&quot;Transect&quot;,&quot;Habitat limit&quot;,&quot;Coastal segment&quot;)
-for (i in seq_along(kinds)) {
-    y &lt;- 110-(i-1)*10
-    ink &lt;- switch(kinds[i],stream=,seasonal=,cold=&quot;#186DA7&quot;,warm=&quot;#C04832&quot;,
-                  habitat=&quot;#37815B&quot;,coast=&quot;#DA8B26&quot;,&quot;#283B43&quot;)
-    q &lt;- zline(q,c(2,28),c(y,y),kinds[i],width=if (i%in%c(1,12)) .9 else .32,
-               colour=ink,spacing=3.2) |&gt;
-        zmark(35,y,&quot;text&quot;,text=labels[i],just=&quot;left&quot;,size=8)
-}
-r &lt;- sheet(&quot;c    Orientation and flow&quot;)
-r &lt;- zsymbol(r,14,110,&quot;bedding&quot;,4.4,strike=0,dip=35) |&gt;
-    zsymbol(14,100,&quot;foliation&quot;,4.4,dip_direction=90,dip=60) |&gt;
-    zmark(34,c(110,100),&quot;text&quot;,text=c(&quot;Bedding&quot;,&quot;Foliation&quot;),just=&quot;left&quot;,size=8)
-speeds &lt;- c(0,5,10,50,65,105)
-y &lt;- seq(80,30,by=-10)
-r &lt;- zbarbs(r,x=rep(7,6),y=y,speed=speeds,bearing=rep(90,6),spacing_mm=0,
-            length_mm=7,hemisphere=&quot;north&quot;) |&gt;
-    zmark(34,y,&quot;text&quot;,text=paste(speeds,&quot;kn&quot;),just=&quot;left&quot;,size=8) |&gt;
-    zbarbs(x=7,y=20,speed=10,bearing=90,hemisphere=&quot;south&quot;) |&gt;
-    zmark(34,20,&quot;text&quot;,text=&quot;10 kn south&quot;,just=&quot;left&quot;,size=8) |&gt;
-    zvectors(u=1,v=0,x=7,y=0,key=FALSE) |&gt;
-    zmark(34,0,&quot;text&quot;,text=&quot;Current to east&quot;,just=&quot;left&quot;,size=8)
-fig &lt;- zfigure(p,q,r,ncol=3,title=&quot;Symbols for field observations and maps&quot;,font=9,
-    subtitle=&quot;Project symbols and schematic line styles    /    Wind barbs in knots&quot;,
-    caption=&quot;Wind from the east, northern convention unless marked south. Sounding depths require a stated vertical datum on the map.&quot;)
-proof(fig,&quot;symbols&quot;,185,105)</code></pre></details>
-<p class="fine">You will also need digest, sf. Some of these scripts produce several figures, so run the script in an empty directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Symbols for maps and field observations</span></span>
+<span><span class="co"># Use this sheet to find the name of a symbol or a line. The names are the values</span></span>
+<span><span class="co"># that you give to zsymbol() and zline().</span></span>
+<span></span>
+<span><span class="co"># Load the package</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span></span>
+<span><span class="co"># A function that makes an empty sheet without axes</span></span>
+<span>empty_sheet <span class="ot">&lt;-</span> <span class="cf">function</span>(title) {</span>
+<span>  sheet <span class="ot">&lt;-</span> <span class="fu">zplot</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">100</span>), <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">110</span>), <span class="at">title =</span> title, <span class="at">aspect =</span> <span class="st">&quot;equal&quot;</span>)</span>
+<span>  sheet<span class="sc">$</span>empty <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span>
+<span>  sheet<span class="sc">$</span>blank <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span>
+<span>  sheet</span>
+<span>}</span>
+<span></span>
+<span><span class="co"># The height of each row on the sheet</span></span>
+<span>row <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">110</span>, <span class="dv">0</span>, <span class="at">by =</span> <span class="sc">-</span><span class="dv">10</span>)</span>
+<span></span>
+<span><span class="co"># ---- a. Points ----</span></span>
+<span></span>
+<span><span class="co"># The name of each symbol in zplot, and the text beside the symbol</span></span>
+<span>points <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span>  <span class="at">station =</span> <span class="st">&quot;Station&quot;</span>,</span>
+<span>  <span class="at">survey =</span> <span class="st">&quot;Survey mark&quot;</span>,</span>
+<span>  <span class="at">settlement =</span> <span class="st">&quot;Settlement&quot;</span>,</span>
+<span>  <span class="at">spot =</span> <span class="st">&quot;Spot height&quot;</span>,</span>
+<span>  <span class="at">buoy =</span> <span class="st">&quot;Buoy&quot;</span>,</span>
+<span>  <span class="at">mooring =</span> <span class="st">&quot;Mooring&quot;</span>,</span>
+<span>  <span class="at">gauge =</span> <span class="st">&quot;Tide gauge&quot;</span>,</span>
+<span>  <span class="at">weather =</span> <span class="st">&quot;Weather station&quot;</span>,</span>
+<span>  <span class="at">quadrat =</span> <span class="st">&quot;Quadrat&quot;</span>,</span>
+<span>  <span class="at">woodland =</span> <span class="st">&quot;Woodland&quot;</span>,</span>
+<span>  <span class="at">wetland =</span> <span class="st">&quot;Wetland&quot;</span>,</span>
+<span>  <span class="at">sounding =</span> <span class="st">&quot;Sounding (m)&quot;</span></span>
+<span>)</span>
+<span></span>
+<span><span class="co"># Draw one symbol in each row</span></span>
+<span>a <span class="ot">&lt;-</span> <span class="fu">empty_sheet</span>(<span class="st">&quot;a    Survey and settlement&quot;</span>)</span>
+<span><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">12</span>) {</span>
+<span>  a <span class="ot">&lt;-</span> <span class="fu">zsymbol</span>(a, <span class="dv">10</span>, row[i], <span class="fu">names</span>(points)[i], <span class="at">size =</span> <span class="fl">3.2</span>, <span class="at">fill =</span> <span class="st">&quot;#EAC074&quot;</span>)</span>
+<span>}</span>
+<span>a <span class="ot">&lt;-</span> <span class="fu">zmark</span>(a, <span class="fu">rep</span>(<span class="dv">24</span>, <span class="dv">12</span>), row, <span class="st">&quot;text&quot;</span>, <span class="at">text =</span> points, <span class="at">just =</span> <span class="st">&quot;left&quot;</span>, <span class="at">size =</span> <span class="dv">8</span>)</span>
+<span></span>
+<span><span class="co"># ---- b. Lines ----</span></span>
+<span></span>
+<span><span class="co"># The name, text, colour and width of each line</span></span>
+<span>lines <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="at">strip.white =</span> <span class="cn">TRUE</span>, <span class="at">text =</span> <span class="st">&quot;</span></span>
+<span><span class="st">  name,     text,            colour,  width</span></span>
+<span><span class="st">  road,     Road,            #283B43, 0.9</span></span>
+<span><span class="st">  rail,     Railway,         #283B43, 0.32</span></span>
+<span><span class="st">  stream,   Stream,          #186DA7, 0.32</span></span>
+<span><span class="st">  seasonal, Seasonal stream, #186DA7, 0.32</span></span>
+<span><span class="st">  boundary, Boundary,        #283B43, 0.32</span></span>
+<span><span class="st">  fault,    Thrust fault,    #283B43, 0.32</span></span>
+<span><span class="st">  contact,  Contact,         #283B43, 0.32</span></span>
+<span><span class="st">  cold,     Cold front,      #186DA7, 0.32</span></span>
+<span><span class="st">  warm,     Warm front,      #C04832, 0.32</span></span>
+<span><span class="st">  transect, Transect,        #283B43, 0.32</span></span>
+<span><span class="st">  habitat,  Habitat limit,   #37815B, 0.32</span></span>
+<span><span class="st">  coast,    Coastal segment, #DA8B26, 0.9</span></span>
+<span><span class="st">&quot;</span>)</span>
+<span></span>
+<span><span class="co"># Draw one line in each row</span></span>
+<span>b <span class="ot">&lt;-</span> <span class="fu">empty_sheet</span>(<span class="st">&quot;b    Lines and boundaries&quot;</span>)</span>
+<span><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">12</span>) {</span>
+<span>  b <span class="ot">&lt;-</span> <span class="fu">zline</span>(</span>
+<span>    b,</span>
+<span>    <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">28</span>), <span class="at">y =</span> <span class="fu">c</span>(row[i], row[i]),</span>
+<span>    <span class="at">type =</span> lines<span class="sc">$</span>name[i],</span>
+<span>    <span class="at">colour =</span> lines<span class="sc">$</span>colour[i],</span>
+<span>    <span class="at">width =</span> lines<span class="sc">$</span>width[i],</span>
+<span>    <span class="at">spacing =</span> <span class="fl">3.2</span></span>
+<span>  )</span>
+<span>}</span>
+<span>b <span class="ot">&lt;-</span> <span class="fu">zmark</span>(b, <span class="fu">rep</span>(<span class="dv">35</span>, <span class="dv">12</span>), row, <span class="st">&quot;text&quot;</span>, <span class="at">text =</span> lines<span class="sc">$</span>text, <span class="at">just =</span> <span class="st">&quot;left&quot;</span>, <span class="at">size =</span> <span class="dv">8</span>)</span>
+<span></span>
+<span><span class="co"># ---- c. Directions ----</span></span>
+<span></span>
+<span><span class="co"># The text in each row</span></span>
+<span>speeds <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">50</span>, <span class="dv">65</span>, <span class="dv">105</span>)</span>
+<span>directions <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span>  <span class="st">&quot;Bedding&quot;</span>, <span class="st">&quot;Foliation&quot;</span>,</span>
+<span>  <span class="fu">paste</span>(speeds, <span class="st">&quot;kn&quot;</span>),</span>
+<span>  <span class="st">&quot;10 kn south&quot;</span>, <span class="st">&quot;Current to east&quot;</span></span>
+<span>)</span>
+<span></span>
+<span>c <span class="ot">&lt;-</span> <span class="fu">empty_sheet</span>(<span class="st">&quot;c    Orientation and flow&quot;</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="co"># The direction and the dip of rock layers (in degrees)</span></span>
+<span>  <span class="fu">zsymbol</span>(<span class="dv">14</span>, <span class="dv">110</span>, <span class="st">&quot;bedding&quot;</span>, <span class="at">size =</span> <span class="fl">4.4</span>, <span class="at">strike =</span> <span class="dv">0</span>, <span class="at">dip =</span> <span class="dv">35</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zsymbol</span>(<span class="dv">14</span>, <span class="dv">100</span>, <span class="st">&quot;foliation&quot;</span>, <span class="at">size =</span> <span class="fl">4.4</span>, <span class="at">dip_direction =</span> <span class="dv">90</span>, <span class="at">dip =</span> <span class="dv">60</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="co"># Wind from the east at six speeds (in knots)</span></span>
+<span>  <span class="fu">zbarbs</span>(</span>
+<span>    <span class="at">x =</span> <span class="fu">rep</span>(<span class="dv">7</span>, <span class="dv">6</span>), <span class="at">y =</span> <span class="fu">seq</span>(<span class="dv">80</span>, <span class="dv">30</span>, <span class="at">by =</span> <span class="sc">-</span><span class="dv">10</span>),</span>
+<span>    <span class="at">speed =</span> speeds, <span class="at">bearing =</span> <span class="fu">rep</span>(<span class="dv">90</span>, <span class="dv">6</span>),</span>
+<span>    <span class="at">length_mm =</span> <span class="dv">7</span>, <span class="at">spacing_mm =</span> <span class="dv">0</span>,</span>
+<span>    <span class="at">hemisphere =</span> <span class="st">&quot;north&quot;</span></span>
+<span>  ) <span class="sc">|&gt;</span></span>
+<span>  <span class="co"># The barbs are on the other side in the Southern Hemisphere</span></span>
+<span>  <span class="fu">zbarbs</span>(<span class="at">x =</span> <span class="dv">7</span>, <span class="at">y =</span> <span class="dv">20</span>, <span class="at">speed =</span> <span class="dv">10</span>, <span class="at">bearing =</span> <span class="dv">90</span>, <span class="at">hemisphere =</span> <span class="st">&quot;south&quot;</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="co"># A current that flows to the east</span></span>
+<span>  <span class="fu">zvectors</span>(<span class="at">x =</span> <span class="dv">7</span>, <span class="at">y =</span> <span class="dv">0</span>, <span class="at">u =</span> <span class="dv">1</span>, <span class="at">v =</span> <span class="dv">0</span>, <span class="at">key =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="co"># The text beside the symbols (the third row is empty)</span></span>
+<span>  <span class="fu">zmark</span>(</span>
+<span>    <span class="fu">rep</span>(<span class="dv">34</span>, <span class="dv">10</span>), <span class="fu">c</span>(<span class="dv">110</span>, <span class="dv">100</span>, <span class="fu">seq</span>(<span class="dv">80</span>, <span class="dv">20</span>, <span class="at">by =</span> <span class="sc">-</span><span class="dv">10</span>), <span class="dv">0</span>),</span>
+<span>    <span class="st">&quot;text&quot;</span>,</span>
+<span>    <span class="at">text =</span> directions, <span class="at">just =</span> <span class="st">&quot;left&quot;</span>, <span class="at">size =</span> <span class="dv">8</span></span>
+<span>  )</span>
+<span></span>
+<span><span class="co"># ---- Combine the panels ----</span></span>
+<span></span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(</span>
+<span>  a, b, c,</span>
+<span>  <span class="at">ncol =</span> <span class="dv">3</span>,</span>
+<span>  <span class="at">font =</span> <span class="dv">9</span>,</span>
+<span>  <span class="at">title =</span> <span class="st">&quot;Symbols for field observations and maps&quot;</span>,</span>
+<span>  <span class="at">subtitle =</span> <span class="st">&quot;Project symbols and schematic line styles    /    Wind barbs in knots&quot;</span>,</span>
+<span>  <span class="at">caption =</span> <span class="st">&quot;Wind from the east, northern convention unless marked south. Sounding depths require a stated vertical datum on the map.&quot;</span></span>
+<span>)</span>
+<span></span>
+<span><span class="co"># Save the figure (width and height in mm)</span></span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;symbols.png&quot;</span>, <span class="at">width =</span> <span class="dv">185</span>, <span class="at">height =</span> <span class="dv">105</span>, <span class="at">dpi =</span> <span class="dv">210</span>)</span></code></pre></div>
+</details>
+<p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zbarbs.html"><code>zbarbs()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zline.html"><code>zline()</code></a> &nbsp; <a href="../reference/zmark.html"><code>zmark()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zsymbol.html"><code>zsymbol()</code></a> &nbsp; <a href="../reference/zvectors.html"><code>zvectors()</code></a></div><div class="pager"><a href="dunes.html">← Dune meadows</a><a href="earth.html">Earth →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>

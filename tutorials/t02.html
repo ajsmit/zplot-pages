@@ -9,39 +9,42 @@
 <p class="fine">For this lesson you need zplot and tidyverse. <a href="../design.html#installation">Setup instructions</a></p>
 <h2>Keep the return journey in the table</h2><p>Let us make a small simulated table with two columns, namely the distance from shore (<code>km</code>) and a fluorescence measurement (<code>signal</code>). The rows are in sampling order.</p>
 <p>The instrument passed the 4 km mark twice. Look at the two rows that the code prints. Do you see that the instrument recorded a different value on each leg?</p>
-<pre><code>library(zplot)
-library(tidyverse)
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">library</span>(zplot)</span>
+<span><span class="fu">library</span>(tidyverse)</span>
+<span></span>
+<span><span class="co"># Simulated observations in sampling order</span></span>
+<span>d <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span>  <span class="at">km =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">8</span>, <span class="dv">6</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">0</span>),</span>
+<span>  <span class="at">signal =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">8</span>, <span class="dv">5</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">5</span>, <span class="dv">3</span>)</span>
+<span>)</span>
+<span><span class="co"># Show the two records at 4 km</span></span>
+<span><span class="fu">filter</span>(d, km <span class="sc">==</span> <span class="dv">4</span>)</span></code></pre></div>
 
-# Simulated observations in sampling order
-d &lt;- tibble(
-  km = c(0, 2, 4, 6, 8, 6, 4, 2, 0),
-  signal = c(4, 6, 8, 5, 3, 4, 6, 5, 3)
-)
-# Show the two records at 4 km
-filter(d, km == 4)</code></pre>
 <h2>Compare the two orderings</h2><p><strong>zplot</strong> accepts a data frame followed by the names of the columns for the <em>x</em> and <em>y</em> axes. With <code>type = "line"</code>, the line joins neighbouring rows of the table.</p>
 <p>We draw two panels, so it makes sense to write a small function called <code>panel()</code> and use it twice. The first panel has the original table. The second has a copy that <code>arrange()</code> has sorted by distance. Every point is the same in both panels, so any difference that you see comes from the order of the rows.</p>
-<pre><code># A function that draws one panel
-panel &lt;- function(a, title) {
-  zplot(a, &quot;km&quot;, &quot;signal&quot;,
-    type = &quot;line&quot;, title = title, xlab = &quot;Distance (km)&quot;,
-    ylab = &quot;Fluorescence (relative units)&quot;
-  ) |&gt;
-    zmark(a$km, a$signal, &quot;points&quot;, fill = &quot;#B84D2F&quot;)
-}
-# Draw the original table beside the sorted copy
-fig &lt;- zfigure(panel(d, &quot;Sampling order&quot;), panel(arrange(d, km), &quot;Sorted by distance&quot;), ncol = 2, font = 9)
-print(fig)</code></pre>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># A function that draws one panel</span></span>
+<span>panel <span class="ot">&lt;-</span> <span class="cf">function</span>(a, title) {</span>
+<span>  <span class="fu">zplot</span>(a, <span class="st">&quot;km&quot;</span>, <span class="st">&quot;signal&quot;</span>,</span>
+<span>    <span class="at">type =</span> <span class="st">&quot;line&quot;</span>, <span class="at">title =</span> title, <span class="at">xlab =</span> <span class="st">&quot;Distance (km)&quot;</span>,</span>
+<span>    <span class="at">ylab =</span> <span class="st">&quot;Fluorescence (relative units)&quot;</span></span>
+<span>  ) <span class="sc">|&gt;</span></span>
+<span>    <span class="fu">zmark</span>(a<span class="sc">$</span>km, a<span class="sc">$</span>signal, <span class="st">&quot;points&quot;</span>, <span class="at">fill =</span> <span class="st">&quot;#B84D2F&quot;</span>)</span>
+<span>}</span>
+<span><span class="co"># Draw the original table beside the sorted copy</span></span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(<span class="fu">panel</span>(d, <span class="st">&quot;Sampling order&quot;</span>), <span class="fu">panel</span>(<span class="fu">arrange</span>(d, km), <span class="st">&quot;Sorted by distance&quot;</span>), <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">font =</span> <span class="dv">9</span>)</span>
+<span><span class="fu">print</span>(fig)</span></code></pre></div>
+
 <figure><a href="../img/t02.png"><img src="../img/t02.png" alt="Simulated fluorescence along a transect. Lines join the observations in sampling order (left) and after sorting by distance (right)."></a><figcaption>Figure 1: Simulated fluorescence along a transect. Lines join the observations in sampling order (left) and after sorting by distance (right).</figcaption></figure><p>The outward and return legs are both visible in the left panel. In the right panel, the vertical segments join two records that were made at the same place but at different times. The zigzag shape is a result of the sorting, and it tells us nothing about the ocean.</p>
 <p>For a distance profile, keep the two directions separate. If you are interested in change over time, place the observation time on the <em>x</em> axis instead.</p>
 
 <div class="callout"><h3>Do this now</h3><p>How far did the instrument travel along the transect? Compare the total distance travelled with the displacement between the first and last samples.</p>
 
-<details><summary>Compare your answer</summary><pre><code>d |&gt;
-  summarise(
-    travelled = sum(abs(diff(km))),
-    displacement = last(km) - first(km)
-  )</code></pre><p>The instrument travelled 16 km, but it ended where it started, so the displacement is 0 km.</p>
+<details><summary>Compare your answer</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>d <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">summarise</span>(</span>
+<span>    <span class="at">travelled =</span> <span class="fu">sum</span>(<span class="fu">abs</span>(<span class="fu">diff</span>(km))),</span>
+<span>    <span class="at">displacement =</span> <span class="fu">last</span>(km) <span class="sc">-</span> <span class="fu">first</span>(km)</span>
+<span>  )</span></code></pre></div>
+<p>The instrument travelled 16 km, but it ended where it started, so the displacement is 0 km.</p>
 <p>We take the absolute value of each step with <code>abs(diff(km))</code> before adding the steps together. Why is this necessary? The steps on the return leg are negative, and without <code>abs()</code> they would cancel the outward leg.</p>
 </details></div>
 <a class="button" href="../code/t02.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/06-graphics.html">Tangled Bank · graphics</a></p>

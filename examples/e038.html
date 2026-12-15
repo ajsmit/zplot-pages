@@ -5,17 +5,18 @@
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
 <main><div class="paper wide"><span class="tag">038   /   Models</span><h1>Ordination with group identity</h1><p class="lead">A principal component analysis combines the four iris measurements into new axes. We first standardise the variables, so that a trait with large numbers does not dominate the result. The code also checks that the species labels still match the flowers.</p><figure><a href="../img/e038.png"><img src="../img/e038.png" alt="Ordination with group identity. A principal component analysis combines the four iris measurements into new axes. We first standardise the variables, so that a trait with large numbers does not dominate the result. The code also checks that the species labels still match the flowers."></a></figure><div class="tools"><a class="button" href="../code/e038.R" download>Download R script ↓</a><a class="button" href="../img/e038.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><pre><code># Ordination with group identity
-# A principal component analysis combines the four iris measurements into new
-# axes. We first standardise the variables, so that a trait with large numbers
-# does not dominate the result. The code also checks that the species labels
-# still match the flowers.
-library(zplot)
-scores &lt;- prcomp(iris[1:4], scale. = TRUE)$x
-fig &lt;- zordination(scores, iris$Species)
-stopifnot(identical(fig$group, as.character(iris$Species)))
-
-zsave(fig, &quot;e038.png&quot;, 124, 96, dpi = 225)</code></pre></details>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Ordination with group identity</span></span>
+<span><span class="co"># A principal component analysis combines the four iris measurements into new</span></span>
+<span><span class="co"># axes. We first standardise the variables, so that a trait with large numbers</span></span>
+<span><span class="co"># does not dominate the result. The code also checks that the species labels</span></span>
+<span><span class="co"># still match the flowers.</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span>scores <span class="ot">&lt;-</span> <span class="fu">prcomp</span>(iris[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>], <span class="at">scale. =</span> <span class="cn">TRUE</span>)<span class="sc">$</span>x</span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zordination</span>(scores, iris<span class="sc">$</span>Species)</span>
+<span><span class="fu">stopifnot</span>(<span class="fu">identical</span>(fig<span class="sc">$</span>group, <span class="fu">as.character</span>(iris<span class="sc">$</span>Species)))</span>
+<span></span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;e038.png&quot;</span>, <span class="dv">124</span>, <span class="dv">96</span>, <span class="at">dpi =</span> <span class="dv">225</span>)</span></code></pre></div>
+</details>
 <p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zordination.html"><code>zordination()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="e037.html">← Uncertainty on both axes</a><a href="e039.html">Pairwise relationships after centring →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>

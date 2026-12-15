@@ -4,65 +4,67 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="paper wide"><span class="tag">Gallery   /   23</span><h1>Eddies</h1><p class="lead">Cyclonic and anticyclonic daily paths from the AVISO+ META4.0 atlas.</p><figure><a href="../img/eddies.png"><img src="../img/eddies.png" alt="Eddies. Cyclonic and anticyclonic daily paths from the AVISO+ META4.0 atlas"></a></figure><p>You will need the two delayed-time all-satellite files from the <a href="https://doi.org/10.24400/527896/a01-2026.001">AVISO+ META4.0 atlas</a>. Install Python, NumPy and netCDF4, and then download the <a href="../code/eddy_tracks.py">track extraction script</a> and set ATLAS to the directory containing the two files.</p><pre><code>for kind in cyclonic anticyclonic; do
-  python3 eddy_tracks.py &quot;$ATLAS&quot; &quot;$kind&quot; &gt; &quot;$kind.csv.gz&quot;
-done
-Rscript eddies.R .</code></pre><div class="tools"><a class="button" href="../code/eddies.R" download>Download R script ↓</a><a class="button" href="../img/eddies.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><pre><code>dir.create(&quot;man/figures&quot;, recursive=TRUE, showWarnings=FALSE)
-# Run after eddy_tracks.py. Supply the folder containing both gzip CSV files.
-library(zplot)
-library(sf)
-# Optional local cache supplied as the first script argument.
-args &lt;- commandArgs(TRUE)
-cache &lt;- if (length(args)) args[1] else tempdir()
-dir.create(cache, showWarnings = FALSE, recursive = TRUE)
-dir.create(&quot;output&quot;, showWarnings = FALSE)
-fetch &lt;- function(file, url, sha, magic) {
-    path &lt;- file.path(cache, file)
-    if (!file.exists(path)) download.file(url, path, mode = &quot;wb&quot;, quiet = TRUE)
-    stopifnot(identical(readBin(path, &quot;raw&quot;, length(magic)), as.raw(magic)),
-              digest::digest(file = path, algo = &quot;sha256&quot;) == sha)
-    path
-}
-natural &lt;- function(name, sha, file = paste0(name, &quot;.zip&quot;)) {
-    kind &lt;- if (grepl(&quot;places&quot;, name)) &quot;cultural&quot; else &quot;physical&quot;
-    url &lt;- paste0(&quot;https://naturalearth.s3.amazonaws.com/&quot;, substr(name, 1, 3),
-                  &quot;_&quot;, kind, &quot;/ne_&quot;, name, &quot;.zip&quot;)
-    path &lt;- fetch(file, url, sha, c(80, 75, 3, 4))
-    folder &lt;- tempfile()
-    unzip(path, exdir = folder)
-    sf::st_read(file.path(folder, paste0(&quot;ne_&quot;, name, &quot;.shp&quot;)), quiet = TRUE)
-}
-proof &lt;- function(fig, name, width, height, dpi = 210) {
-    zsave(fig, paste0(&quot;man/figures/&quot;, name, &quot;.png&quot;), width, height, dpi)
-    zsave(fig, paste0(&quot;output/&quot;, name, &quot;.pdf&quot;), width, height, 450)
-}
-
-shore &lt;- natural(&quot;50m_coastline&quot;,
-    &quot;640f805509b822f57f4840a2e18d9ff2412cf1cf6976124701c2789436166fde&quot;)
-panel &lt;- function(kind, colour, letter) {
-    d &lt;- read.csv(gzfile(file.path(cache, paste0(kind, &quot;.csv.gz&quot;))))
-    n &lt;- table(d$path)
-    stopifnot(all(n &gt; 366L), all(diff(d$path) %in% c(0, 1)),
-              all(diff(d$day)[diff(d$path) == 0] == 1),
-              all(d$lat &gt;= -90 &amp; d$lat &lt;= 90), all(d$lon &gt;= 0 &amp; d$lon &lt;= 360))
-    heading &lt;- sprintf(&quot;(%s)   %s paths   /   n = %s&quot;, letter,
-                       if (kind == &quot;cyclonic&quot;) &quot;Cyclonic&quot; else &quot;Anticyclonic&quot;, length(n))
-    zbasemap(projection = &quot;+proj=eqc +lon_0=180 +datum=WGS84 +units=m +type=crs&quot;,
-             extent = c(0, 360, -80, 85), coast = FALSE, title = heading) |&gt;
-        zlayer(d, type = &quot;lines&quot;, group = &quot;path&quot;, source_crs = 4326,
-               colour = colour, alpha = .58, width_mm = .096) |&gt;
-        zlayer(shore, colour = &quot;#263844&quot;, width_mm = .079) |&gt;
-        zframe(interval = c(60, 30), label_interval = c(60, 30), style = &quot;plain&quot;, grid = TRUE)
-}
-a &lt;- panel(&quot;cyclonic&quot;, &quot;#C12B25&quot;, &quot;a&quot;)
-b &lt;- panel(&quot;anticyclonic&quot;, &quot;#1046AE&quot;, &quot;b&quot;)
-fig &lt;- zfigure(a, b, ncol = 2, font = 8,
-    title = &quot;Long-lived mesoscale eddies&quot;,
-    subtitle = &quot;Uninterrupted daily paths longer than 365 days    /    1 January 1993 to 8 September 2023&quot;,
-    caption = &quot;AVISO+ META4.0 DT all satellites     /     Pacific-centred equidistant cylindrical projection     /     Natural Earth, 1:50 million&quot;)
-proof(fig, &quot;eddies&quot;, 180, 73, 360)</code></pre></details>
-<p class="fine">You will also need digest, sf. Some of these scripts produce several figures, so run the script in an empty directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<main><div class="paper wide"><span class="tag">Gallery   /   23</span><h1>Eddies</h1><p class="lead">Cyclonic and anticyclonic daily paths from the AVISO+ META4.0 atlas.</p><figure><a href="../img/eddies.png"><img src="../img/eddies.png" alt="Eddies. Cyclonic and anticyclonic daily paths from the AVISO+ META4.0 atlas"></a></figure><p>You will need the two delayed-time all-satellite files from the <a href="https://doi.org/10.24400/527896/a01-2026.001">AVISO+ META4.0 atlas</a>. Install Python, NumPy and netCDF4, and then download the <a href="../code/eddy_tracks.py">track extraction script</a> set ATLAS to the directory containing the two files, and run these commands in the directory with the R script.</p><div class="sourceCode"><pre class="sourceCode bash"><code class="sourceCode bash"><span><span class="cf">for</span> kind <span class="kw">in</span> cyclonic anticyclonic<span class="kw">;</span> <span class="cf">do</span></span>
+<span>  <span class="ex">python3</span> eddy_tracks.py <span class="st">&quot;</span><span class="va">$ATLAS</span><span class="st">&quot;</span> <span class="st">&quot;</span><span class="va">$kind</span><span class="st">&quot;</span> <span class="op">&gt;</span> <span class="st">&quot;</span><span class="va">$kind</span><span class="st">.csv.gz&quot;</span></span>
+<span><span class="cf">done</span></span>
+<span><span class="ex">Rscript</span> eddies.R</span></code></pre></div>
+<div class="tools"><a class="button" href="../code/eddies.R" download>Download R script ↓</a><a class="button" href="../img/eddies.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># The paths of long-lived eddies</span></span>
+<span><span class="co"># Where do eddies that last longer than a year travel? Each line is the path of</span></span>
+<span><span class="co"># one eddy between 1993 and 2023. Run eddy_tracks.py first to make the two CSV</span></span>
+<span><span class="co"># files, and place them in your working directory.</span></span>
+<span></span>
+<span><span class="co"># Load the packages</span></span>
+<span><span class="fu">library</span>(tidyverse)</span>
+<span><span class="fu">library</span>(rnaturalearth)</span>
+<span><span class="fu">library</span>(zplot)</span>
+<span></span>
+<span><span class="co"># Download the coastline</span></span>
+<span>coastline <span class="ot">&lt;-</span> <span class="fu">ne_download</span>(<span class="at">scale =</span> <span class="dv">50</span>, <span class="at">type =</span> <span class="st">&quot;coastline&quot;</span>, <span class="at">category =</span> <span class="st">&quot;physical&quot;</span>)</span>
+<span></span>
+<span><span class="co"># A function that draws the paths of one type of eddy</span></span>
+<span>draw_paths <span class="ot">&lt;-</span> <span class="cf">function</span>(file, title, colour) {</span>
+<span>  <span class="co"># One row for each day, with the number of the path</span></span>
+<span>  paths <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(file, <span class="at">show_col_types =</span> <span class="cn">FALSE</span>)</span>
+<span></span>
+<span>  <span class="fu">zbasemap</span>(</span>
+<span>    <span class="co"># An equidistant map with the Pacific Ocean in the centre</span></span>
+<span>    <span class="at">projection =</span> <span class="st">&quot;+proj=eqc +lon_0=180 +datum=WGS84 +units=m +type=crs&quot;</span>,</span>
+<span>    <span class="at">extent =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">360</span>, <span class="sc">-</span><span class="dv">80</span>, <span class="dv">85</span>), <span class="co"># West, east, south and north</span></span>
+<span>    <span class="at">coast =</span> <span class="cn">FALSE</span>,</span>
+<span>    <span class="at">title =</span> <span class="fu">paste0</span>(title, <span class="st">&quot; paths   /   n = &quot;</span>, <span class="fu">n_distinct</span>(paths<span class="sc">$</span>path))</span>
+<span>  ) <span class="sc">|&gt;</span></span>
+<span>    <span class="fu">zlayer</span>(</span>
+<span>      paths,</span>
+<span>      <span class="at">type =</span> <span class="st">&quot;lines&quot;</span>,</span>
+<span>      <span class="at">group =</span> <span class="st">&quot;path&quot;</span>,</span>
+<span>      <span class="at">source_crs =</span> <span class="dv">4326</span>, <span class="co"># The code for longitude and latitude</span></span>
+<span>      <span class="at">colour =</span> colour, <span class="at">alpha =</span> <span class="fl">0.58</span>, <span class="at">width_mm =</span> <span class="fl">0.096</span></span>
+<span>    ) <span class="sc">|&gt;</span></span>
+<span>    <span class="fu">zlayer</span>(coastline, <span class="at">colour =</span> <span class="st">&quot;#263844&quot;</span>, <span class="at">width_mm =</span> <span class="fl">0.079</span>) <span class="sc">|&gt;</span></span>
+<span>    <span class="fu">zframe</span>(</span>
+<span>      <span class="at">interval =</span> <span class="fu">c</span>(<span class="dv">60</span>, <span class="dv">30</span>), <span class="co"># Longitude and latitude</span></span>
+<span>      <span class="at">label_interval =</span> <span class="fu">c</span>(<span class="dv">60</span>, <span class="dv">30</span>),</span>
+<span>      <span class="at">style =</span> <span class="st">&quot;plain&quot;</span>,</span>
+<span>      <span class="at">grid =</span> <span class="cn">TRUE</span></span>
+<span>    )</span>
+<span>}</span>
+<span></span>
+<span><span class="co"># Draw the two types of eddy side by side</span></span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(</span>
+<span>  <span class="fu">draw_paths</span>(<span class="st">&quot;cyclonic.csv.gz&quot;</span>, <span class="st">&quot;(a)   Cyclonic&quot;</span>, <span class="st">&quot;#C12B25&quot;</span>),</span>
+<span>  <span class="fu">draw_paths</span>(<span class="st">&quot;anticyclonic.csv.gz&quot;</span>, <span class="st">&quot;(b)   Anticyclonic&quot;</span>, <span class="st">&quot;#1046AE&quot;</span>),</span>
+<span>  <span class="at">ncol =</span> <span class="dv">2</span>,</span>
+<span>  <span class="at">font =</span> <span class="dv">8</span>,</span>
+<span>  <span class="at">title =</span> <span class="st">&quot;Long-lived mesoscale eddies&quot;</span>,</span>
+<span>  <span class="at">subtitle =</span> <span class="st">&quot;Uninterrupted daily paths longer than 365 days    /    1 January 1993 to 8 September 2023&quot;</span>,</span>
+<span>  <span class="at">caption =</span> <span class="st">&quot;AVISO+ META4.0 DT all satellites     /     Pacific-centred equidistant cylindrical projection     /     Natural Earth, 1:50 million&quot;</span></span>
+<span>)</span>
+<span></span>
+<span><span class="co"># Save the figure (width and height in mm)</span></span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;eddies.png&quot;</span>, <span class="at">width =</span> <span class="dv">180</span>, <span class="at">height =</span> <span class="dv">73</span>, <span class="at">dpi =</span> <span class="dv">360</span>)</span></code></pre></div>
+</details>
+<p class="fine">You will also need rnaturalearth, tidyverse. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zbasemap.html"><code>zbasemap()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zframe.html"><code>zframe()</code></a> &nbsp; <a href="../reference/zlayer.html"><code>zlayer()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="southern-africa.html">← Southern Africa</a><a href="coast.html">Coast →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>

@@ -5,79 +5,89 @@
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
 <main><div class="paper wide"><span class="tag">Gallery   /   24</span><h1>Coast</h1><p class="lead">Six simulated fields off California with common land and river outlines.</p><figure><a href="../img/coast.png"><img src="../img/coast.png" alt="Coast. Six simulated fields off California with common land and river outlines"></a></figure><div class="tools"><a class="button" href="../code/coast.R" download>Download R script ↓</a><a class="button" href="../img/coast.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><pre><code>dir.create(&quot;man/figures&quot;, recursive=TRUE, showWarnings=FALSE)
-# Six illustrative fields on a common grid off California.
-library(zplot)
-library(sf)
-# Optional local cache supplied as the first script argument.
-args &lt;- commandArgs(TRUE)
-cache &lt;- if (length(args)) args[1] else tempdir()
-dir.create(cache, showWarnings = FALSE, recursive = TRUE)
-dir.create(&quot;output&quot;, showWarnings = FALSE)
-fetch &lt;- function(file, url, sha, magic) {
-    path &lt;- file.path(cache, file)
-    if (!file.exists(path)) download.file(url, path, mode = &quot;wb&quot;, quiet = TRUE)
-    stopifnot(identical(readBin(path, &quot;raw&quot;, length(magic)), as.raw(magic)),
-              digest::digest(file = path, algo = &quot;sha256&quot;) == sha)
-    path
-}
-natural &lt;- function(name, sha, file = paste0(name, &quot;.zip&quot;)) {
-    kind &lt;- if (grepl(&quot;places&quot;, name)) &quot;cultural&quot; else &quot;physical&quot;
-    url &lt;- paste0(&quot;https://naturalearth.s3.amazonaws.com/&quot;, substr(name, 1, 3),
-                  &quot;_&quot;, kind, &quot;/ne_&quot;, name, &quot;.zip&quot;)
-    path &lt;- fetch(file, url, sha, c(80, 75, 3, 4))
-    folder &lt;- tempfile()
-    unzip(path, exdir = folder)
-    sf::st_read(file.path(folder, paste0(&quot;ne_&quot;, name, &quot;.shp&quot;)), quiet = TRUE)
-}
-proof &lt;- function(fig, name, width, height, dpi = 210) {
-    zsave(fig, paste0(&quot;man/figures/&quot;, name, &quot;.png&quot;), width, height, dpi)
-    zsave(fig, paste0(&quot;output/&quot;, name, &quot;.pdf&quot;), width, height, 450)
-}
-
-window &lt;- c(-128, -120, 35, 42)
-# Clip well outside the displayed extent so no artificial edge is visible.
-clip &lt;- function(x) {
-    g &lt;- st_geometry(x)
-    g &lt;- st_crop(st_set_crs(g, NA), xmin = -129, xmax = -119, ymin = 34, ymax = 43)
-    st_set_crs(g, 4326)
-}
-land &lt;- clip(natural(&quot;10m_land&quot;,
-    &quot;e547d749445eaa0964aba76738090ec88f5e63c4585122170f98c67a7ea922dc&quot;))
-rivers &lt;- clip(natural(&quot;10m_rivers_lake_centerlines&quot;,
-    &quot;ded71b01870855ccfe19b51f2ec14c9bb48fae23c0e9f3c11974d426433b5c38&quot;))
-lat &lt;- seq(35.025, 41.975, .05)
-lon &lt;- seq(-127.975, -120.025, .05)
-x &lt;- outer(lat, lon, function(y, x) x + 123 + .48 * (y - 38))
-y &lt;- outer(lat, lon, function(y, x) y + x * 0)
-plume &lt;- exp(-((x + .4 - .38 * sin(3 * y)) / 1.3)^2)
-wave &lt;- cos(1.1 * x + y) * sin(y * 1.8 - x)
-fields &lt;- list(16 - .7 * (y - 38) - 4 * plume + wave,
-               2.1 + 2 * wave + 4 * plume,
-               9 + 2.5 * cos(x + .5 * y) + 3 * plume,
-               .16 + .11 * wave + .28 * plume,
-               23 + 9 * sin(x / 2 + y) + 4 * wave,
-               33 + .55 * plume - .15 * wave + .12 * (y - 38))
-labels &lt;- c(&quot;Temperature (\u00b0C)&quot;, &quot;Chlorophyll (mg/m\u00b3)&quot;, &quot;Wind speed (m/s)&quot;,
-            &quot;Current speed (m/s)&quot;, &quot;Mixed layer (m)&quot;, &quot;Salinity&quot;)
-palettes &lt;- c(&quot;thermal&quot;, &quot;forest&quot;, &quot;Viridis&quot;, &quot;Plasma&quot;, &quot;tide&quot;, &quot;ag_GrnYl&quot;)
-panels &lt;- lapply(seq_along(fields), function(i) {
-    edges &lt;- c(if (i &gt; 3) &quot;bottom&quot;, if (i %% 3 == 1) &quot;left&quot;)
-    zmap(fields[[i]], coords = list(lat = lat, lon = lon), projection = &quot;mercator&quot;,
-         extent = window, coast = FALSE, graticule = FALSE, key = &quot;right&quot;,
-         label = labels[i], cmap = palettes[i], title = paste0(&quot;(&quot;, letters[i], &quot;)&quot;)) |&gt;
-        zlayer(land, fill = &quot;#F2EFDA&quot;, colour = &quot;#283739&quot;, width_mm = .14) |&gt;
-        zlayer(rivers, colour = &quot;#77ACC6&quot;, width_mm = .105) |&gt;
-        zframe(style = &quot;plain&quot;, interval = 1, label_interval = c(2, 1),
-               grid = TRUE, sides = as.character(edges))
-})
-fig &lt;- do.call(zfigure, c(panels, list(ncol = 3, font = 7.5,
-    title = &quot;Coastal fields off California&quot;,
-    subtitle = &quot;Simulated values on a common 0.05\u00b0 grid    /    Mercator projection&quot;,
-    caption = &quot;Natural Earth land and rivers, 1:10 million     /     Each panel has an independent colour scale.&quot;)))
-proof(fig, &quot;coast&quot;, 187, 139, 240)</code></pre></details>
-<p class="fine">You will also need digest, sf. Some of these scripts produce several figures, so run the script in an empty directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
-<div class="row"><a href="../reference/zframe.html"><code>zframe()</code></a> &nbsp; <a href="../reference/zlayer.html"><code>zlayer()</code></a> &nbsp; <a href="../reference/zmap.html"><code>zmap()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="eddies.html">← Eddies</a><a href="layers.html">Layers →</a></div></div></main>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Six variables on the same coast</span></span>
+<span><span class="co"># Each panel has its own colour scale because the variables have different units.</span></span>
+<span><span class="co"># All the values are simulated.</span></span>
+<span></span>
+<span><span class="co"># Load the package</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span></span>
+<span><span class="co"># Download the land, the coastline and the rivers (only the first time)</span></span>
+<span>natural_earth <span class="ot">&lt;-</span> <span class="fu">zearth_data</span>(</span>
+<span>  <span class="at">scale =</span> <span class="dv">10</span>,</span>
+<span>  <span class="at">layers =</span> <span class="fu">c</span>(<span class="st">&quot;land&quot;</span>, <span class="st">&quot;coast&quot;</span>, <span class="st">&quot;rivers&quot;</span>),</span>
+<span>  <span class="at">download =</span> <span class="cn">TRUE</span></span>
+<span>)</span>
+<span></span>
+<span><span class="co"># The grid off California</span></span>
+<span>lat <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">35.025</span>, <span class="fl">41.975</span>, <span class="at">by =</span> <span class="fl">0.05</span>)</span>
+<span>lon <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="fl">127.975</span>, <span class="sc">-</span><span class="fl">120.025</span>, <span class="at">by =</span> <span class="fl">0.05</span>)</span>
+<span></span>
+<span><span class="co"># The latitude of every cell, and its distance from the coast in degrees</span></span>
+<span>y <span class="ot">&lt;-</span> <span class="fu">outer</span>(lat, lon, <span class="cf">function</span>(lat, lon) lat)</span>
+<span>x <span class="ot">&lt;-</span> <span class="fu">outer</span>(lat, lon, <span class="cf">function</span>(lat, lon) lon <span class="sc">+</span> <span class="dv">123</span> <span class="sc">+</span> <span class="fl">0.48</span> <span class="sc">*</span> (lat <span class="sc">-</span> <span class="dv">38</span>))</span>
+<span></span>
+<span><span class="co"># Simulate a plume of upwelled water along the coast, and some eddies</span></span>
+<span>plume <span class="ot">&lt;-</span> <span class="fu">exp</span>(<span class="sc">-</span>((x <span class="sc">+</span> <span class="fl">0.4</span> <span class="sc">-</span> <span class="fl">0.38</span> <span class="sc">*</span> <span class="fu">sin</span>(<span class="dv">3</span> <span class="sc">*</span> y)) <span class="sc">/</span> <span class="fl">1.3</span>)<span class="sc">^</span><span class="dv">2</span>)</span>
+<span>eddies <span class="ot">&lt;-</span> <span class="fu">cos</span>(<span class="fl">1.1</span> <span class="sc">*</span> x <span class="sc">+</span> y) <span class="sc">*</span> <span class="fu">sin</span>(<span class="fl">1.8</span> <span class="sc">*</span> y <span class="sc">-</span> x)</span>
+<span></span>
+<span><span class="co"># Calculate six variables</span></span>
+<span>temperature <span class="ot">&lt;-</span> <span class="dv">16</span> <span class="sc">-</span> <span class="fl">0.7</span> <span class="sc">*</span> (y <span class="sc">-</span> <span class="dv">38</span>) <span class="sc">-</span> <span class="dv">4</span> <span class="sc">*</span> plume <span class="sc">+</span> eddies</span>
+<span>chlorophyll <span class="ot">&lt;-</span> <span class="fl">2.1</span> <span class="sc">+</span> <span class="dv">2</span> <span class="sc">*</span> eddies <span class="sc">+</span> <span class="dv">4</span> <span class="sc">*</span> plume</span>
+<span>wind <span class="ot">&lt;-</span> <span class="dv">9</span> <span class="sc">+</span> <span class="fl">2.5</span> <span class="sc">*</span> <span class="fu">cos</span>(x <span class="sc">+</span> <span class="fl">0.5</span> <span class="sc">*</span> y) <span class="sc">+</span> <span class="dv">3</span> <span class="sc">*</span> plume</span>
+<span>current <span class="ot">&lt;-</span> <span class="fl">0.16</span> <span class="sc">+</span> <span class="fl">0.11</span> <span class="sc">*</span> eddies <span class="sc">+</span> <span class="fl">0.28</span> <span class="sc">*</span> plume</span>
+<span>mixed_layer <span class="ot">&lt;-</span> <span class="dv">23</span> <span class="sc">+</span> <span class="dv">9</span> <span class="sc">*</span> <span class="fu">sin</span>(x <span class="sc">/</span> <span class="dv">2</span> <span class="sc">+</span> y) <span class="sc">+</span> <span class="dv">4</span> <span class="sc">*</span> eddies</span>
+<span>salinity <span class="ot">&lt;-</span> <span class="dv">33</span> <span class="sc">+</span> <span class="fl">0.55</span> <span class="sc">*</span> plume <span class="sc">-</span> <span class="fl">0.15</span> <span class="sc">*</span> eddies <span class="sc">+</span> <span class="fl">0.12</span> <span class="sc">*</span> (y <span class="sc">-</span> <span class="dv">38</span>)</span>
+<span></span>
+<span><span class="co"># A function that draws one variable</span></span>
+<span>draw_map <span class="ot">&lt;-</span> <span class="cf">function</span>(values, title, label, palette, <span class="at">sides =</span> <span class="fu">character</span>()) {</span>
+<span>  <span class="fu">zmap</span>(</span>
+<span>    values,</span>
+<span>    <span class="at">coords =</span> <span class="fu">list</span>(<span class="at">lat =</span> lat, <span class="at">lon =</span> lon),</span>
+<span>    <span class="at">projection =</span> <span class="st">&quot;mercator&quot;</span>,</span>
+<span>    <span class="at">extent =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">128</span>, <span class="sc">-</span><span class="dv">120</span>, <span class="dv">35</span>, <span class="dv">42</span>), <span class="co"># West, east, south and north</span></span>
+<span>    <span class="at">coast =</span> <span class="cn">FALSE</span>,</span>
+<span>    <span class="at">graticule =</span> <span class="cn">FALSE</span>,</span>
+<span>    <span class="at">key =</span> <span class="st">&quot;right&quot;</span>,</span>
+<span>    <span class="at">cmap =</span> palette,</span>
+<span>    <span class="at">label =</span> label,</span>
+<span>    <span class="at">title =</span> title</span>
+<span>  ) <span class="sc">|&gt;</span></span>
+<span>    <span class="fu">zearth</span>(</span>
+<span>      natural_earth,</span>
+<span>      <span class="at">colours =</span> <span class="fu">c</span>(<span class="at">land =</span> <span class="st">&quot;#F2EFDA&quot;</span>, <span class="at">coast =</span> <span class="st">&quot;#283739&quot;</span>, <span class="at">rivers =</span> <span class="st">&quot;#77ACC6&quot;</span>),</span>
+<span>      <span class="at">width_mm =</span> <span class="fu">c</span>(<span class="at">coast =</span> <span class="fl">0.14</span>, <span class="at">rivers =</span> <span class="fl">0.105</span>),</span>
+<span>      <span class="at">key =</span> <span class="cn">FALSE</span></span>
+<span>    ) <span class="sc">|&gt;</span></span>
+<span>    <span class="fu">zframe</span>(</span>
+<span>      <span class="at">style =</span> <span class="st">&quot;plain&quot;</span>,</span>
+<span>      <span class="at">interval =</span> <span class="dv">1</span>,</span>
+<span>      <span class="at">label_interval =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">1</span>), <span class="co"># Longitude and latitude</span></span>
+<span>      <span class="at">grid =</span> <span class="cn">TRUE</span>,</span>
+<span>      <span class="at">sides =</span> sides <span class="co"># The sides that have labels</span></span>
+<span>    )</span>
+<span>}</span>
+<span></span>
+<span><span class="co"># Draw the six maps, with labels on the outer edges only</span></span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(</span>
+<span>  <span class="fu">draw_map</span>(temperature, <span class="st">&quot;(a)&quot;</span>, <span class="st">&quot;Temperature (°C)&quot;</span>, <span class="st">&quot;thermal&quot;</span>, <span class="st">&quot;left&quot;</span>),</span>
+<span>  <span class="fu">draw_map</span>(chlorophyll, <span class="st">&quot;(b)&quot;</span>, <span class="st">&quot;Chlorophyll (mg/m³)&quot;</span>, <span class="st">&quot;forest&quot;</span>),</span>
+<span>  <span class="fu">draw_map</span>(wind, <span class="st">&quot;(c)&quot;</span>, <span class="st">&quot;Wind speed (m/s)&quot;</span>, <span class="st">&quot;Viridis&quot;</span>),</span>
+<span>  <span class="fu">draw_map</span>(current, <span class="st">&quot;(d)&quot;</span>, <span class="st">&quot;Current speed (m/s)&quot;</span>, <span class="st">&quot;Plasma&quot;</span>, <span class="fu">c</span>(<span class="st">&quot;bottom&quot;</span>, <span class="st">&quot;left&quot;</span>)),</span>
+<span>  <span class="fu">draw_map</span>(mixed_layer, <span class="st">&quot;(e)&quot;</span>, <span class="st">&quot;Mixed layer (m)&quot;</span>, <span class="st">&quot;tide&quot;</span>, <span class="st">&quot;bottom&quot;</span>),</span>
+<span>  <span class="fu">draw_map</span>(salinity, <span class="st">&quot;(f)&quot;</span>, <span class="st">&quot;Salinity&quot;</span>, <span class="st">&quot;ag_GrnYl&quot;</span>, <span class="st">&quot;bottom&quot;</span>),</span>
+<span>  <span class="at">ncol =</span> <span class="dv">3</span>,</span>
+<span>  <span class="at">font =</span> <span class="fl">7.5</span>,</span>
+<span>  <span class="at">title =</span> <span class="st">&quot;Coastal fields off California&quot;</span>,</span>
+<span>  <span class="at">subtitle =</span> <span class="st">&quot;Simulated values on a common 0.05° grid    /    Mercator projection&quot;</span>,</span>
+<span>  <span class="at">caption =</span> <span class="st">&quot;Natural Earth land and rivers, 1:10 million     /     Each panel has an independent colour scale.&quot;</span></span>
+<span>)</span>
+<span></span>
+<span><span class="co"># Save the figure (width and height in mm)</span></span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;coast.png&quot;</span>, <span class="at">width =</span> <span class="dv">187</span>, <span class="at">height =</span> <span class="dv">139</span>, <span class="at">dpi =</span> <span class="dv">240</span>)</span></code></pre></div>
+</details>
+<p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zearth.html"><code>zearth()</code></a> &nbsp; <a href="../reference/zearth_data.html"><code>zearth_data()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zframe.html"><code>zframe()</code></a> &nbsp; <a href="../reference/zmap.html"><code>zmap()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="eddies.html">← Eddies</a><a href="layers.html">Layers →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

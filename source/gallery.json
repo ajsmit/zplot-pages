@@ -2,319 +2,266 @@
   [
     "scenes",
     "Terrain and volumes",
-    "Draped surfaces, volume slices, blocks, an isosurface and boreholes",
-    "gallery09"
+    "Draped surfaces, volume slices, blocks, an isosurface and boreholes"
   ],
   [
     "distributions",
     "Distributions",
-    "Iris measurements, fitted mean, central intervals and binned averages",
-    "gallery09"
+    "Iris measurements, fitted mean, central intervals and binned averages"
   ],
   [
     "routes",
     "Geodesics",
-    "Equal-radius circles and a route across the Pacific",
-    "gallery09"
+    "Equal-radius circles and a route across the Pacific"
   ],
   [
     "rain",
     "Animation",
-    "Simulated daily rainfall with stippling above 60 mm",
-    "gallery09"
+    "Simulated daily rainfall with stippling above 60 mm"
   ],
   [
     "explorer",
     "Field explorer",
-    "Simulated temperature at a selected site, through time, with depth and along a transect",
-    "explorer"
+    "Simulated temperature at a selected site, through time, with depth and along a transect"
   ],
   [
     "coastal07",
     "California",
-    "Buoy temperatures and winds, gridded fields and simulated currents on the California coast",
-    "coastal07"
+    "Buoy temperatures and winds, gridded fields and simulated currents on the California coast"
   ],
   [
     "occurrence",
     "Urban ecosystems",
-    "Mapped T7.4 occurrence and Köppen–Geiger climate classes on a Robinson projection",
-    "occurrence"
+    "Mapped T7.4 occurrence and Köppen–Geiger climate classes on a Robinson projection"
   ],
   [
     "linked-scientific",
     "Linked events",
-    "Western Australian heatwave, selected peak and an empty observation window",
-    "gallery07"
+    "Western Australian heatwave, selected peak and an empty observation window"
   ],
   [
     "special",
     "Scientific plots",
-    "Periodogram, vector phase, correlations and ternary composition",
-    "gallery07"
+    "Periodogram, vector phase, correlations and ternary composition"
   ],
   [
     "thermal-events",
     "Heatwaves",
-    "Temperature above the seasonal threshold and signed peak intensities off Western Australia",
-    "gallery05"
+    "Temperature above the seasonal threshold and signed peak intensities off Western Australia"
   ],
   [
     "terrain",
     "Terrain",
-    "Elevation and slope at Maunga Whau with labelled index contours",
-    "gallery05"
+    "Elevation and slope at Maunga Whau with labelled index contours"
   ],
   [
     "geology",
     "Groundwater",
-    "Simulated groundwater surfaces across a fault and four deviated boreholes in section",
-    "geology05"
+    "Simulated groundwater surfaces across a fault and four deviated boreholes in section"
   ],
   [
     "swath",
     "Swath",
-    "A curved survey grid with missing strips beside current vectors on a coastal map",
-    "gallery05"
+    "A curved survey grid with missing strips beside current vectors on a coastal map"
   ],
   [
     "weather",
     "Weather",
-    "Barbs, streamlines, a wind rose and a skewed temperature profile",
-    "gallery05"
+    "Barbs, streamlines, a wind rose and a skewed temperature profile"
   ],
   [
     "dunes",
     "Dune meadows",
-    "Site scores, distributions and species composition in Dutch meadows",
-    "gallery05"
+    "Site scores, distributions and species composition in Dutch meadows"
   ],
   [
     "symbols",
     "Symbols",
-    "Point symbols, decorated lines, geological orientation and wind speed",
-    "symbols"
+    "Point symbols, decorated lines, geological orientation and wind speed"
   ],
   [
     "earth",
     "Earth",
-    "January sea surface temperature on an Equal Earth map",
-    "gallery"
+    "January sea surface temperature on an Equal Earth map"
   ],
   [
     "agulhas-bank",
     "Agulhas Bank",
-    "Depth intervals around the Agulhas Bank with selected coastal towns",
-    "earth"
+    "Depth intervals around the Agulhas Bank with selected coastal towns"
   ],
   [
     "victoria",
     "Lake Victoria",
-    "Lakes, rivers, international boundaries and towns in East Africa",
-    "earth"
+    "Lakes, rivers, international boundaries and towns in East Africa"
   ],
   [
     "fiji",
     "Fiji",
-    "Fiji across the antimeridian at three Natural Earth coastline scales",
-    "earth"
+    "Fiji across the antimeridian at three Natural Earth coastline scales"
   ],
   [
     "climate",
     "Climate",
-    "Thirty climate classes, populated places and numbered cities on a Robinson projection",
-    "land"
+    "Thirty climate classes, populated places and numbered cities on a Robinson projection"
   ],
   [
     "southern-africa",
     "Southern Africa",
-    "Regional climate classes and selected cities with an alternating frame",
-    "land"
+    "Regional climate classes and selected cities with an alternating frame"
   ],
   [
     "eddies",
     "Eddies",
-    "Cyclonic and anticyclonic daily paths from the AVISO+ META4.0 atlas",
-    "eddies"
+    "Cyclonic and anticyclonic daily paths from the AVISO+ META4.0 atlas"
   ],
   [
     "coast",
     "Coast",
-    "Six simulated fields off California with common land and river outlines",
-    "coast"
+    "Six simulated fields off California with common land and river outlines"
   ],
   [
     "layers",
     "Layers",
-    "Simulated survey in the Gulf of California with cross-hatched missing cells and grey land",
-    "layers"
+    "Simulated survey in the Gulf of California with cross-hatched missing cells and grey land"
   ],
   [
     "frame",
     "Frame",
-    "January sea surface temperature around Australia with an alternating map frame",
-    "layers"
+    "January sea surface temperature around Australia with an alternating map frame"
   ],
   [
     "projections",
     "Projections",
-    "Southern Africa and the Southern Ocean on Lambert conformal conic and south polar stereographic maps",
-    "projections"
+    "Southern Africa and the Southern Ocean on Lambert conformal conic and south polar stereographic maps"
   ],
   [
     "ocean",
     "Ocean",
-    "A daily temperature map and a latitude–time section",
-    "gallery"
+    "A daily temperature map and a latitude–time section"
   ],
   [
     "time",
     "Time",
-    "Native and bilinear displays of daily temperature with deliberately introduced sampling gaps",
-    "time"
+    "Native and bilinear displays of daily temperature with deliberately introduced sampling gaps"
   ],
   [
     "patterns",
     "Patterns",
-    "Stippling and hatching on a sea surface temperature map and a latitude–time section",
-    "patterns"
+    "Stippling and hatching on a sea surface temperature map and a latitude–time section"
   ],
   [
     "sequence",
     "Dates",
-    "Three OSTIA maps from November 2019 with a shared scale",
-    "gallery"
+    "Three OSTIA maps from November 2019 with a shared scale"
   ],
   [
     "bands",
     "Bands",
-    "Daily sea surface temperatures with labelled index contours and a shared interval key",
-    "bands"
+    "Daily sea surface temperatures with labelled index contours and a shared interval key"
   ],
   [
     "band-masks",
     "Band masks",
-    "Cross-hatching and stippling on a temperature section and map",
-    "bands"
+    "Cross-hatching and stippling on a temperature section and map"
   ],
   [
     "contours",
     "Contours",
-    "Mount Eden with labelled index contours and fine intermediate lines",
-    "aspect"
+    "Mount Eden with labelled index contours and fine intermediate lines"
   ],
   [
     "aspect",
     "Scale",
-    "A 100 km contour at three latitudes",
-    "aspect"
+    "A 100 km contour at three latitudes"
   ],
   [
     "depth",
     "Depth",
-    "Two vertical temperature sections off southern Africa",
-    "gallery"
+    "Two vertical temperature sections off southern Africa"
   ],
   [
     "atmosphere",
     "Atmosphere",
-    "Air temperature along 30°W in January and July",
-    "gallery"
+    "Air temperature along 30°W in January and July"
   ],
   [
     "regrid",
     "Grids",
-    "Original field, bilinear interpolation, Gaussian smoothing and area means",
-    "regrid"
+    "Original field, bilinear interpolation, Gaussian smoothing and area means"
   ],
   [
     "observations",
     "Observations",
-    "Iris measurements and daily ozone concentrations",
-    "gallery"
+    "Iris measurements and daily ozone concentrations"
   ],
   [
     "linked-monochrome",
     "Monochrome events",
-    "Linked thermal events in greyscale",
-    "gallery07"
+    "Linked thermal events in greyscale"
   ],
   [
     "diagnostics",
     "Linear models",
-    "Residuals, fitted values and leverage for the cars data",
-    "gallery07"
+    "Residuals, fitted values and leverage for the cars data"
   ],
   [
     "cluster",
     "Clustered traits",
-    "Standardised iris traits in hierarchical order",
-    "gallery09"
+    "Standardised iris traits in hierarchical order"
   ],
   [
     "intervals",
     "Irregular observations",
-    "Asymmetric intervals, steps, incomplete totals and event dates",
-    "gallery09"
+    "Asymmetric intervals, steps, incomplete totals and event dates"
   ],
   [
     "joint",
     "Joint distributions",
-    "Iris petal length and width with marginal histograms",
-    "gallery09"
+    "Iris petal length and width with marginal histograms"
   ],
   [
     "keys",
     "Colour limits",
-    "Nonlinear colour keys with upper and lower extensions",
-    "gallery09"
+    "Nonlinear colour keys with upper and lower extensions"
   ],
   [
     "pairs",
     "Pairs of measurements",
-    "Three iris measurements compared in pairs",
-    "gallery09"
+    "Three iris measurements compared in pairs"
   ],
   [
     "recipes",
     "Sample summaries",
-    "Bivariate density, frequency polygon, quantile intervals and binned observations",
-    "recipes09"
+    "Bivariate density, frequency polygon, quantile intervals and binned observations"
   ],
   [
     "section",
     "Model agreement",
-    "Simulated map and Hovmöller section with stippling",
-    "recipes09"
+    "Simulated map and Hovmöller section with stippling"
   ],
   [
     "facets",
     "Unused groups",
-    "Stable colours and an empty panel across three facets",
-    "recipes09"
+    "Stable colours and an empty panel across three facets"
   ],
   [
     "linked-godas",
     "A GODAS transect",
-    "NOAA GODAS temperature, station series, vertical profile and transect",
-    "linked-godas"
+    "NOAA GODAS temperature, station series, vertical profile and transect"
   ],
   [
     "survey-proof",
     "Coastal survey",
-    "Simulated stations and a buoy on the Agulhas Bank",
-    "proofs09"
+    "Simulated stations and a buoy on the Agulhas Bank"
   ],
   [
     "structure-proof",
     "Structural geology",
-    "Simulated faults, contacts and dip measurements",
-    "proofs09"
+    "Simulated faults, contacts and dip measurements"
   ],
   [
     "weather-proof",
     "Weather chart",
-    "Simulated wind barbs and fronts over southern Africa",
-    "proofs09"
+    "Simulated wind barbs and fronts over southern Africa"
   ]
 ]

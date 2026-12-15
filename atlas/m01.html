@@ -5,43 +5,44 @@
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html" aria-current="page">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
 <main><div class="paper wide"><span class="tag">01   /   Oceanography</span><h1>The seasonal contrast at sea</h1><p class="lead">How much warmer is the sea in July than in January? We subtract January from July in each ocean cell. The colours change from one hemisphere to the other because the seasons are opposite. Keep in mind that this is a difference between two months. It does not show a long-term trend, and the full annual range may be larger.</p><figure><a href="../img/m01.png"><img src="../img/m01.png" alt="The seasonal contrast at sea. How much warmer is the sea in July than in January? We subtract January from July in each ocean cell. The colours change from one hemisphere to the other because the seasons are opposite. Keep in mind that this is a difference between two months. It does not show a long-term trend, and the full annual range may be larger."></a></figure><div class="tools"><a class="button" href="../print/m01.pdf" download>Publication PDF ↓</a><a class="button" href="../print/m01-A2.pdf" download>A2 poster PDF ↓</a></div><p class="fine">The first time that you run the script, it may download public data files. <a href="../design.html#sources">Data and projection notes</a></p><div class="tools"><a class="button" href="../code/m01.R" download>Download R script ↓</a><a class="button" href="../img/m01.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><pre><code># The seasonal contrast at sea
-# How much warmer is the sea in July than in January? We subtract January from
-# July in each ocean cell. The colours change from one hemisphere to the other
-# because the seasons are opposite. Keep in mind that this is a difference
-# between two months. It does not show a long-term trend, and the full annual
-# range may be larger.
-library(zplot)
-cache &lt;- Sys.getenv(&quot;ZPLOT_CACHE&quot;, tools::R_user_dir(&quot;zplot&quot;, &quot;cache&quot;))
-dir.create(cache, recursive = TRUE, showWarnings = FALSE)
-fetch &lt;- function(field) {
-  ocean &lt;- field == &quot;sst&quot;
-  dataset &lt;- if (ocean) &quot;noaa.ersst.v5&quot; else &quot;ncep.reanalysis.derived/pressure&quot;
-  url &lt;- sprintf(&quot;https://psl.noaa.gov/thredds/fileServer/Datasets/%s/%s.mon.ltm.1991-2020.nc&quot;, dataset, field)
-  f &lt;- file.path(cache, paste0(field, &quot;.nc&quot;))
-  if (!file.exists(f)) download.file(url, f, mode = &quot;wb&quot;)
-  hash &lt;- if (ocean) &quot;b4f20ecfbf5e4c9276ff9e72adbf6205663e9efd64a3b1e74a0fcd2b3c72e99f&quot; else
-    &quot;8fe6765d70e72bd99ff97dfb62c78cec69b274d3b0431f2dd8792b6bedd8496d&quot;
-  stopifnot(digest::digest(file = f, algo = &quot;sha256&quot;) == hash)
-  f
-}
-f &lt;- fetch(&quot;sst&quot;)
-month &lt;- function(i) zplot(f, variable = &quot;sst&quot;, index = list(time = i))
-a &lt;- month(1)
-b &lt;- month(7)
-stopifnot(identical(a$x, b$x), identical(a$y, b$y))
-p &lt;- zmap(b$z - a$z, coords = list(lat = a$y, lon = a$x),
-  label = &quot;July minus January (°C)&quot;, limits = c(-20, 20), cmap = &quot;anomaly&quot;,
-  projection = &quot;robinson&quot;, central_longitude = 160, coast = FALSE,
-  interpolate = &quot;bilinear&quot;, graticule = FALSE, border = FALSE) |&gt;
-  zearth(scale = 50, layers = c(&quot;land&quot;,&quot;coast&quot;), cache = cache, download = TRUE,
-         colours = c(land = &quot;#F4F0E8&quot;, coast = &quot;#827C70&quot;), key = FALSE)
-fig &lt;- zfigure(p, title = &quot;The seasonal contrast at sea&quot;, font = 12,
-  subtitle = &quot;01    /    Sea surface temperature     ·     Pacific centre     ·     1991–2020&quot;,
-  caption = &quot;NOAA ERSST v5, 2° grid. Bilinear display. Grey marks missing values. Natural Earth, 1:50 million. Robinson projection.&quot;)
-
-zsave(fig, &quot;m01.png&quot;, 168, 133, dpi = 242)
-zsave(fig, &quot;m01.pdf&quot;, 168, 133, dpi = 600)</code></pre></details>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># The seasonal contrast at sea</span></span>
+<span><span class="co"># How much warmer is the sea in July than in January? We subtract January from</span></span>
+<span><span class="co"># July in each ocean cell. The colours change from one hemisphere to the other</span></span>
+<span><span class="co"># because the seasons are opposite. Keep in mind that this is a difference</span></span>
+<span><span class="co"># between two months. It does not show a long-term trend, and the full annual</span></span>
+<span><span class="co"># range may be larger.</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span>cache <span class="ot">&lt;-</span> <span class="fu">Sys.getenv</span>(<span class="st">&quot;ZPLOT_CACHE&quot;</span>, tools<span class="sc">::</span><span class="fu">R_user_dir</span>(<span class="st">&quot;zplot&quot;</span>, <span class="st">&quot;cache&quot;</span>))</span>
+<span><span class="fu">dir.create</span>(cache, <span class="at">recursive =</span> <span class="cn">TRUE</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span>fetch <span class="ot">&lt;-</span> <span class="cf">function</span>(field) {</span>
+<span>  ocean <span class="ot">&lt;-</span> field <span class="sc">==</span> <span class="st">&quot;sst&quot;</span></span>
+<span>  dataset <span class="ot">&lt;-</span> <span class="cf">if</span> (ocean) <span class="st">&quot;noaa.ersst.v5&quot;</span> <span class="cf">else</span> <span class="st">&quot;ncep.reanalysis.derived/pressure&quot;</span></span>
+<span>  url <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(<span class="st">&quot;https://psl.noaa.gov/thredds/fileServer/Datasets/%s/%s.mon.ltm.1991-2020.nc&quot;</span>, dataset, field)</span>
+<span>  f <span class="ot">&lt;-</span> <span class="fu">file.path</span>(cache, <span class="fu">paste0</span>(field, <span class="st">&quot;.nc&quot;</span>))</span>
+<span>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(f)) <span class="fu">download.file</span>(url, f, <span class="at">mode =</span> <span class="st">&quot;wb&quot;</span>)</span>
+<span>  hash <span class="ot">&lt;-</span> <span class="cf">if</span> (ocean) <span class="st">&quot;b4f20ecfbf5e4c9276ff9e72adbf6205663e9efd64a3b1e74a0fcd2b3c72e99f&quot;</span> <span class="cf">else</span></span>
+<span>    <span class="st">&quot;8fe6765d70e72bd99ff97dfb62c78cec69b274d3b0431f2dd8792b6bedd8496d&quot;</span></span>
+<span>  <span class="fu">stopifnot</span>(digest<span class="sc">::</span><span class="fu">digest</span>(<span class="at">file =</span> f, <span class="at">algo =</span> <span class="st">&quot;sha256&quot;</span>) <span class="sc">==</span> hash)</span>
+<span>  f</span>
+<span>}</span>
+<span>f <span class="ot">&lt;-</span> <span class="fu">fetch</span>(<span class="st">&quot;sst&quot;</span>)</span>
+<span>month <span class="ot">&lt;-</span> <span class="cf">function</span>(i) <span class="fu">zplot</span>(f, <span class="at">variable =</span> <span class="st">&quot;sst&quot;</span>, <span class="at">index =</span> <span class="fu">list</span>(<span class="at">time =</span> i))</span>
+<span>a <span class="ot">&lt;-</span> <span class="fu">month</span>(<span class="dv">1</span>)</span>
+<span>b <span class="ot">&lt;-</span> <span class="fu">month</span>(<span class="dv">7</span>)</span>
+<span><span class="fu">stopifnot</span>(<span class="fu">identical</span>(a<span class="sc">$</span>x, b<span class="sc">$</span>x), <span class="fu">identical</span>(a<span class="sc">$</span>y, b<span class="sc">$</span>y))</span>
+<span>p <span class="ot">&lt;-</span> <span class="fu">zmap</span>(b<span class="sc">$</span>z <span class="sc">-</span> a<span class="sc">$</span>z, <span class="at">coords =</span> <span class="fu">list</span>(<span class="at">lat =</span> a<span class="sc">$</span>y, <span class="at">lon =</span> a<span class="sc">$</span>x),</span>
+<span>  <span class="at">label =</span> <span class="st">&quot;July minus January (°C)&quot;</span>, <span class="at">limits =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">20</span>, <span class="dv">20</span>), <span class="at">cmap =</span> <span class="st">&quot;anomaly&quot;</span>,</span>
+<span>  <span class="at">projection =</span> <span class="st">&quot;robinson&quot;</span>, <span class="at">central_longitude =</span> <span class="dv">160</span>, <span class="at">coast =</span> <span class="cn">FALSE</span>,</span>
+<span>  <span class="at">interpolate =</span> <span class="st">&quot;bilinear&quot;</span>, <span class="at">graticule =</span> <span class="cn">FALSE</span>, <span class="at">border =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zearth</span>(<span class="at">scale =</span> <span class="dv">50</span>, <span class="at">layers =</span> <span class="fu">c</span>(<span class="st">&quot;land&quot;</span>,<span class="st">&quot;coast&quot;</span>), <span class="at">cache =</span> cache, <span class="at">download =</span> <span class="cn">TRUE</span>,</span>
+<span>         <span class="at">colours =</span> <span class="fu">c</span>(<span class="at">land =</span> <span class="st">&quot;#F4F0E8&quot;</span>, <span class="at">coast =</span> <span class="st">&quot;#827C70&quot;</span>), <span class="at">key =</span> <span class="cn">FALSE</span>)</span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(p, <span class="at">title =</span> <span class="st">&quot;The seasonal contrast at sea&quot;</span>, <span class="at">font =</span> <span class="dv">12</span>,</span>
+<span>  <span class="at">subtitle =</span> <span class="st">&quot;01    /    Sea surface temperature     ·     Pacific centre     ·     1991–2020&quot;</span>,</span>
+<span>  <span class="at">caption =</span> <span class="st">&quot;NOAA ERSST v5, 2° grid. Bilinear display. Grey marks missing values. Natural Earth, 1:50 million. Robinson projection.&quot;</span>)</span>
+<span></span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;m01.png&quot;</span>, <span class="dv">168</span>, <span class="dv">133</span>, <span class="at">dpi =</span> <span class="dv">242</span>)</span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;m01.pdf&quot;</span>, <span class="dv">168</span>, <span class="dv">133</span>, <span class="at">dpi =</span> <span class="dv">600</span>)</span></code></pre></div>
+</details>
 <p class="fine">You will also need digest. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zearth.html"><code>zearth()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zmap.html"><code>zmap()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><span></span><a href="m02.html">The margins of the Caribbean →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>

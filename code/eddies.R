@@ -1,54 +1,54 @@
-dir.create("man/figures", recursive=TRUE, showWarnings=FALSE)
-# Run after eddy_tracks.py. Supply the folder containing both gzip CSV files.
+# The paths of long-lived eddies
+# Where do eddies that last longer than a year travel? Each line is the path of
+# one eddy between 1993 and 2023. Run eddy_tracks.py first to make the two CSV
+# files, and place them in your working directory.
+
+# Load the packages
+library(tidyverse)
+library(rnaturalearth)
 library(zplot)
-library(sf)
-# Optional local cache supplied as the first script argument.
-args <- commandArgs(TRUE)
-cache <- if (length(args)) args[1] else tempdir()
-dir.create(cache, showWarnings = FALSE, recursive = TRUE)
-dir.create("output", showWarnings = FALSE)
-fetch <- function(file, url, sha, magic) {
-    path <- file.path(cache, file)
-    if (!file.exists(path)) download.file(url, path, mode = "wb", quiet = TRUE)
-    stopifnot(identical(readBin(path, "raw", length(magic)), as.raw(magic)),
-              digest::digest(file = path, algo = "sha256") == sha)
-    path
-}
-natural <- function(name, sha, file = paste0(name, ".zip")) {
-    kind <- if (grepl("places", name)) "cultural" else "physical"
-    url <- paste0("https://naturalearth.s3.amazonaws.com/", substr(name, 1, 3),
-                  "_", kind, "/ne_", name, ".zip")
-    path <- fetch(file, url, sha, c(80, 75, 3, 4))
-    folder <- tempfile()
-    unzip(path, exdir = folder)
-    sf::st_read(file.path(folder, paste0("ne_", name, ".shp")), quiet = TRUE)
-}
-proof <- function(fig, name, width, height, dpi = 210) {
-    zsave(fig, paste0("man/figures/", name, ".png"), width, height, dpi)
-    zsave(fig, paste0("output/", name, ".pdf"), width, height, 450)
+
+# Download the coastline
+coastline <- ne_download(scale = 50, type = "coastline", category = "physical")
+
+# A function that draws the paths of one type of eddy
+draw_paths <- function(file, title, colour) {
+  # One row for each day, with the number of the path
+  paths <- read_csv(file, show_col_types = FALSE)
+
+  zbasemap(
+    # An equidistant map with the Pacific Ocean in the centre
+    projection = "+proj=eqc +lon_0=180 +datum=WGS84 +units=m +type=crs",
+    extent = c(0, 360, -80, 85), # West, east, south and north
+    coast = FALSE,
+    title = paste0(title, " paths   /   n = ", n_distinct(paths$path))
+  ) |>
+    zlayer(
+      paths,
+      type = "lines",
+      group = "path",
+      source_crs = 4326, # The code for longitude and latitude
+      colour = colour, alpha = 0.58, width_mm = 0.096
+    ) |>
+    zlayer(coastline, colour = "#263844", width_mm = 0.079) |>
+    zframe(
+      interval = c(60, 30), # Longitude and latitude
+      label_interval = c(60, 30),
+      style = "plain",
+      grid = TRUE
+    )
 }
 
-shore <- natural("50m_coastline",
-    "640f805509b822f57f4840a2e18d9ff2412cf1cf6976124701c2789436166fde")
-panel <- function(kind, colour, letter) {
-    d <- read.csv(gzfile(file.path(cache, paste0(kind, ".csv.gz"))))
-    n <- table(d$path)
-    stopifnot(all(n > 366L), all(diff(d$path) %in% c(0, 1)),
-              all(diff(d$day)[diff(d$path) == 0] == 1),
-              all(d$lat >= -90 & d$lat <= 90), all(d$lon >= 0 & d$lon <= 360))
-    heading <- sprintf("(%s)   %s paths   /   n = %s", letter,
-                       if (kind == "cyclonic") "Cyclonic" else "Anticyclonic", length(n))
-    zbasemap(projection = "+proj=eqc +lon_0=180 +datum=WGS84 +units=m +type=crs",
-             extent = c(0, 360, -80, 85), coast = FALSE, title = heading) |>
-        zlayer(d, type = "lines", group = "path", source_crs = 4326,
-               colour = colour, alpha = .58, width_mm = .096) |>
-        zlayer(shore, colour = "#263844", width_mm = .079) |>
-        zframe(interval = c(60, 30), label_interval = c(60, 30), style = "plain", grid = TRUE)
-}
-a <- panel("cyclonic", "#C12B25", "a")
-b <- panel("anticyclonic", "#1046AE", "b")
-fig <- zfigure(a, b, ncol = 2, font = 8,
-    title = "Long-lived mesoscale eddies",
-    subtitle = "Uninterrupted daily paths longer than 365 days    /    1 January 1993 to 8 September 2023",
-    caption = "AVISO+ META4.0 DT all satellites     /     Pacific-centred equidistant cylindrical projection     /     Natural Earth, 1:50 million")
-proof(fig, "eddies", 180, 73, 360)
+# Draw the two types of eddy side by side
+fig <- zfigure(
+  draw_paths("cyclonic.csv.gz", "(a)   Cyclonic", "#C12B25"),
+  draw_paths("anticyclonic.csv.gz", "(b)   Anticyclonic", "#1046AE"),
+  ncol = 2,
+  font = 8,
+  title = "Long-lived mesoscale eddies",
+  subtitle = "Uninterrupted daily paths longer than 365 days    /    1 January 1993 to 8 September 2023",
+  caption = "AVISO+ META4.0 DT all satellites     /     Pacific-centred equidistant cylindrical projection     /     Natural Earth, 1:50 million"
+)
+
+# Save the figure (width and height in mm)
+zsave(fig, "eddies.png", width = 180, height = 73, dpi = 360)

@@ -9,36 +9,39 @@
 <p class="fine">For this lesson you need zplot and geosphere. <a href="../design.html#installation">Setup instructions</a></p>
 <h2>Keep the original positions</h2><p>Positions east of Greenwich have positive longitudes, and positions to the west have negative longitudes. Our route starts at 141°E and ends at 125°W, which we write as <code>-125</code>.</p>
 <p>Look at the two values that the code prints. The first is the ordinary difference between the longitudes, and it suggests that the vessel travelled west for 266°. The second uses the remainder operator <code>%%</code> to find the shorter way round, which is 94° to the east.</p>
-<pre><code>library(zplot)
-# Start and end positions
-lon &lt;- c(141, -125)
-lat &lt;- c(37, 45)
-# The ordinary difference in longitude
-print(diff(lon))
-# The shorter way round
-print((diff(lon) + 180) %% 360 - 180)</code></pre>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">library</span>(zplot)</span>
+<span><span class="co"># Start and end positions</span></span>
+<span>lon <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">141</span>, <span class="sc">-</span><span class="dv">125</span>)</span>
+<span>lat <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">37</span>, <span class="dv">45</span>)</span>
+<span><span class="co"># The ordinary difference in longitude</span></span>
+<span><span class="fu">print</span>(<span class="fu">diff</span>(lon))</span>
+<span><span class="co"># The shorter way round</span></span>
+<span><span class="fu">print</span>((<span class="fu">diff</span>(lon) <span class="sc">+</span> <span class="dv">180</span>) <span class="sc">%%</span> <span class="dv">360</span> <span class="sc">-</span> <span class="dv">180</span>)</span></code></pre></div>
+
 <h2>Change the central meridian</h2><p><code>zbasemap()</code> draws an empty world map, and <code>zroute()</code> adds the route. The route is a geodesic, i.e. the shortest path between two positions on the ellipsoid that represents the shape of the Earth.</p>
 <p>The function <code>route()</code> lets us draw the map twice. The only difference is the central meridian, which is 180° in the upper panel and 0° in the lower panel.</p>
-<pre><code># Draw the same route around any central meridian
-route &lt;- function(mid, title) {
-  zbasemap(central_longitude = mid, title = title) |&gt;
-    zroute(lon, lat, colour = &quot;#C84927&quot;, width = .65)
-}
-fig &lt;- zfigure(route(180, &quot;Pacific centre&quot;), route(0, &quot;Greenwich centre&quot;), ncol = 1, font = 8)
-print(fig)</code></pre>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Draw the same route around any central meridian</span></span>
+<span>route <span class="ot">&lt;-</span> <span class="cf">function</span>(mid, title) {</span>
+<span>  <span class="fu">zbasemap</span>(<span class="at">central_longitude =</span> mid, <span class="at">title =</span> title) <span class="sc">|&gt;</span></span>
+<span>    <span class="fu">zroute</span>(lon, lat, <span class="at">colour =</span> <span class="st">&quot;#C84927&quot;</span>, <span class="at">width =</span> <span class="fl">.65</span>)</span>
+<span>}</span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(<span class="fu">route</span>(<span class="dv">180</span>, <span class="st">&quot;Pacific centre&quot;</span>), <span class="fu">route</span>(<span class="dv">0</span>, <span class="st">&quot;Greenwich centre&quot;</span>), <span class="at">ncol =</span> <span class="dv">1</span>, <span class="at">font =</span> <span class="dv">8</span>)</span>
+<span><span class="fu">print</span>(fig)</span></code></pre></div>
+
 <figure><a href="../img/t08.png"><img src="../img/t08.png" alt="The shortest path between 141°E, 37°N and 125°W, 45°N on maps centred on 180° (top) and Greenwich (bottom)."></a><figcaption>Figure 1: The shortest path between 141°E, 37°N and 125°W, 45°N on maps centred on 180° (top) and Greenwich (bottom).</figcaption></figure><p>The route is continuous on the map that is centred on the Pacific. On the map centred on Greenwich, <strong>zplot</strong> splits the line at the edge. If it did not, a false line would cross the entire map.</p>
 <p>You will also see that the route curves to the north. The shortest path on the Earth is usually curved on a flat map, and its shape depends on the projection.</p>
 
 <div class="callout"><h3>Do this now</h3><p>Use the <strong>geosphere</strong> package to calculate the length of the route in kilometres. Does the distance change if you exchange the start and the end?</p>
 
-<details><summary>Compare your answer</summary><pre><code># distGeo() takes longitude first, then latitude
-a &lt;- c(lon[1], lat[1])
-b &lt;- c(lon[2], lat[2])
-# Convert metres to kilometres
-km &lt;- geosphere::distGeo(a, b) / 1000
-print(km)
-# The reverse route has the same length
-stopifnot(abs(km - geosphere::distGeo(b, a) / 1000) &lt; 1e-6)</code></pre><p>The distance is ca. 7,500 km in both directions. We cannot calculate it from the difference in longitude alone, because the length of a degree of longitude decreases towards the poles. <code>distGeo()</code> uses both the longitudes and the latitudes.</p>
+<details><summary>Compare your answer</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># distGeo() takes longitude first, then latitude</span></span>
+<span>a <span class="ot">&lt;-</span> <span class="fu">c</span>(lon[<span class="dv">1</span>], lat[<span class="dv">1</span>])</span>
+<span>b <span class="ot">&lt;-</span> <span class="fu">c</span>(lon[<span class="dv">2</span>], lat[<span class="dv">2</span>])</span>
+<span><span class="co"># Convert metres to kilometres</span></span>
+<span>km <span class="ot">&lt;-</span> geosphere<span class="sc">::</span><span class="fu">distGeo</span>(a, b) <span class="sc">/</span> <span class="dv">1000</span></span>
+<span><span class="fu">print</span>(km)</span>
+<span><span class="co"># The reverse route has the same length</span></span>
+<span><span class="fu">stopifnot</span>(<span class="fu">abs</span>(km <span class="sc">-</span> geosphere<span class="sc">::</span><span class="fu">distGeo</span>(b, a) <span class="sc">/</span> <span class="dv">1000</span>) <span class="sc">&lt;</span> <span class="dv">1</span>e<span class="sc">-</span><span class="dv">6</span>)</span></code></pre></div>
+<p>The distance is ca. 7,500 km in both directions. We cannot calculate it from the difference in longitude alone, because the length of a degree of longitude decreases towards the poles. <code>distGeo()</code> uses both the longitudes and the latitudes.</p>
 <p>When you report a distance, also report the two positions and the ellipsoid. <code>distGeo()</code> uses WGS84 unless you specify another.</p>
 </details></div>
 <a class="button" href="../code/t08.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/09-mapping.html">Tangled Bank · mapping</a></p>

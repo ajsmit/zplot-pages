@@ -5,15 +5,16 @@
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
 <main><div class="paper wide"><span class="tag">096   /   Composition and space</span><h1>Equal radii at different latitudes</h1><p class="lead">Every circle on this map has a radius of 1,100 km on the ground. Do they look the same size? The Robinson projection changes shapes with latitude, so equal distances on the Earth do not have equal lengths on the page.</p><figure><a href="../img/e096.png"><img src="../img/e096.png" alt="Equal radii at different latitudes. Every circle on this map has a radius of 1,100 km on the ground. Do they look the same size? The Robinson projection changes shapes with latitude, so equal distances on the Earth do not have equal lengths on the page."></a></figure><div class="tools"><a class="button" href="../code/e096.R" download>Download R script ↓</a><a class="button" href="../img/e096.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><pre><code># Equal radii at different latitudes
-# Every circle on this map has a radius of 1,100 km on the ground. Do they look
-# the same size? The Robinson projection changes shapes with latitude, so equal
-# distances on the Earth do not have equal lengths on the page.
-library(zplot)
-fig &lt;- zbasemap(projection = &quot;robinson&quot;)
-for (y in seq(-60, 60, 30)) fig &lt;- zcircle(fig, -25, y, 1100, colour = &quot;#BC3E24&quot;, width = .55)
-
-zsave(fig, &quot;e096.png&quot;, 124, 96, dpi = 225)</code></pre></details>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Equal radii at different latitudes</span></span>
+<span><span class="co"># Every circle on this map has a radius of 1,100 km on the ground. Do they look</span></span>
+<span><span class="co"># the same size? The Robinson projection changes shapes with latitude, so equal</span></span>
+<span><span class="co"># distances on the Earth do not have equal lengths on the page.</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zbasemap</span>(<span class="at">projection =</span> <span class="st">&quot;robinson&quot;</span>)</span>
+<span><span class="cf">for</span> (y <span class="cf">in</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">60</span>, <span class="dv">60</span>, <span class="dv">30</span>)) fig <span class="ot">&lt;-</span> <span class="fu">zcircle</span>(fig, <span class="sc">-</span><span class="dv">25</span>, y, <span class="dv">1100</span>, <span class="at">colour =</span> <span class="st">&quot;#BC3E24&quot;</span>, <span class="at">width =</span> <span class="fl">.55</span>)</span>
+<span></span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;e096.png&quot;</span>, <span class="dv">124</span>, <span class="dv">96</span>, <span class="at">dpi =</span> <span class="dv">225</span>)</span></code></pre></div>
+</details>
 <p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zbasemap.html"><code>zbasemap()</code></a> &nbsp; <a href="../reference/zcircle.html"><code>zcircle()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="e095.html">← A geodesic over the Pacific</a><a href="e097.html">A shared legend with empty groups →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>

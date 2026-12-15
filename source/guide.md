@@ -75,7 +75,7 @@ zpick(terrain, .5, .5)
 
 All three axes must use the same unit of distance, so convert longitude and latitude to projected coordinates first. `zsurface()` takes a matrix with the dimensions in *y*, *x* order, and the colours may show a different variable from the height. `zvolume()` takes an array in *y*, *x*, *z* order with increasing coordinates. The third coordinate is assumed to be depth and increases downwards. For elevations, set `down = FALSE`. If your dataset is large, select a region before you draw a surface. The block view accepts up to 200,000 occupied cells.
 
-When surfaces overlap, **zplot** draws the one that is nearest to the viewer at every pixel. `zpick()` returns the surface that you see at a position in the square image, where the position is measured from the lower left corner. Lighting makes some parts of a surface brighter than others, so leave it off if people need to match the colours to the key. The [gallery script](code/gallery09.R) shows how to add boreholes to a set of sample points.
+When surfaces overlap, **zplot** draws the one that is nearest to the viewer at every pixel. `zpick()` returns the surface that you see at a position in the square image, where the position is measured from the lower left corner. Lighting makes some parts of a surface brighter than others, so leave it off if people need to match the colours to the key. The [gallery script](gallery/scenes.html) shows how to add boreholes to a set of sample points.
 
 ### Compare distances on a projected map
 
@@ -87,7 +87,7 @@ zbasemap() |>
     zroute(c(144, -122), c(36, 48), colour = "#BA4820", width = .6)
 ```
 
-`zroute()` needs the **geosphere** package. It joins consecutive positions along the shortest path on the WGS84 ellipsoid. The circles in the [gallery](code/gallery09.R) all have the same radius on the ground, and their different shapes on the page show the effect of the projection.
+`zroute()` needs the **geosphere** package. It joins consecutive positions along the shortest path on the WGS84 ellipsoid. The circles in the [gallery](gallery/routes.html) all have the same radius on the ground, and their different shapes on the page show the effect of the projection.
 
 ## Inspect a cell and follow a transect
 
@@ -95,7 +95,7 @@ zbasemap() |>
 
 `zstudio()` opens a map that you can explore. Click on a cell, and its time series and depth profile appear beneath the map. You can also use the arrow keys to move to a neighbouring cell. To see the values along a transect, choose **Add transect vertex** and click along the route.
 
-The [working example](code/explorer.R) uses simulated temperatures. Install **sf** and **Shiny**, run `source("code/explorer.R")` in your copy of the website repository, and then run `print(zstudio(example_session))`. You can also make the same selections in a script, for which you do not need **Shiny**.
+The [working example](gallery/explorer.html) uses simulated temperatures. Install **sf** and **Shiny**, run `source("code/explorer.R")` in your copy of the website repository, and then run `print(zstudio(session))`. You can also make the same selections in a script, for which you do not need **Shiny**.
 
 ```r
 library(zplot)
@@ -119,7 +119,7 @@ zviews(region)
 
 The arrays for the time series and the depth profile must have their dimensions in the order *y*, *x*, and then time or depth, with *x* and *y* increasing. For a large NetCDF file or Zarr store, select the region before you load these arrays. The inspector reports the value of the selected cell, even when the colours on the map are interpolated. If you processed the field, you can supply the original values with `raw` and explain missing data with `reasons`. Without the original values, the inspector reports the source value as unknown.
 
-For an example with ocean temperatures, install **rzarr**, **ncdf4**, **sf** and **ragg**, and run `source("code/linked-godas.R")`. This [GODAS example](code/linked-godas.R) makes the same selection from a NetCDF file and from delayed Zarr 2 and Zarr 3 arrays. The map and transect show January 2020 at a depth of 5 m, the time series has 12 months, and the profile has 25 depths.
+For an example with ocean temperatures, install **rzarr**, **ncdf4**, **sf** and **ragg**, and run `source("code/linked-godas.R")`. This [GODAS example](gallery/linked-godas.html) reads the temperatures from a NetCDF file. The map and transect show January 2020 at a depth of 5 m, the time series has 12 months, and the profile has 25 depths.
 
 Two buttons save your work. **R and data** saves the arrays, the sources, the projection and your edits together with an R script. Extract the archive and run `Rscript --vanilla replay.R` in the new directory to draw the figure again. You can do this without an internet connection once **zplot** and the packages used by your map are installed. The archive contains the measurements, so make sure that you are allowed to share them with others. **Style** saves only your changes to the layers, contours and labels, and you can apply them to another map that has the same names and compatible units.
 
@@ -158,13 +158,13 @@ zplot(cover, label = "Land cover") |>
              values = c(0, 2, 4))
 ```
 
-The [global and southern African examples](code/land.R) use the [Köppen–Geiger classification](https://doi.org/10.1038/s41597-023-02549-6) for 1991–2020, from the [Stanford data portal](https://data.naturalcapitalalliance.stanford.edu/dataset/sts-b04939b0df93eb3f4305a065933c66122a0edc6fa425b157b99aa7b4b4446d20). The world map samples the grid at intervals of 0.1°, and the regional map uses the original cells of 30 arc seconds. The red dots on the world map are [Natural Earth populated places](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/). They show only where the places are, and contain no information about the number of people.
+The [global](gallery/climate.html) and [southern African](gallery/southern-africa.html) examples use the [Köppen–Geiger classification](https://doi.org/10.1038/s41597-023-02549-6) for 1991–2020, from the [Stanford data portal](https://data.naturalcapitalalliance.stanford.edu/dataset/sts-b04939b0df93eb3f4305a065933c66122a0edc6fa425b157b99aa7b4b4446d20). The world map samples the grid at intervals of 0.1°, and the regional map uses the original cells of 30 arc seconds. The red dots on the world map are [Natural Earth populated places](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/). They show only where the places are, and contain no information about the number of people.
 
 ![Climate classes of southern Africa and selected cities](img/southern-africa.png)
 
 ![IUCN urban and industrial occurrence and climate classes](img/occurrence.png)
 
-The [ecosystem example](code/occurrence.R) adds a second raster, which maps urban and industrial ecosystems. A block of five arc minutes is red if it has at least one such cell. All other blocks show the climate class at their centres. Remember that the source records only where the ecosystem occurs, so a block without red does not prove that it is absent. The map was adapted from [Keith et al. (2020), T7.4](https://doi.org/10.5281/zenodo.4018314) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The [ecosystem example](gallery/occurrence.html) adds a second raster, which maps urban and industrial ecosystems. A block of five arc minutes is red if it has at least one such cell. All other blocks show the climate class at their centres. Remember that the source records only where the ecosystem occurs, so a block without red does not prove that it is absent. The map was adapted from [Keith et al. (2020), T7.4](https://doi.org/10.5281/zenodo.4018314) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## Labelled contours
 
@@ -210,7 +210,7 @@ These figures need the **isoband** package, which interpolates between the grid 
 
 ![A latitude–time section and a daily map with cross-hatching below 19 °C and stippling above 24 °C](img/band-masks.png)
 
-In PDF and SVG files the bands are polygons. Complicated fields can produce large files, and you can make them smaller by setting `render = "raster"` in `zbands()`. This option needs **ragg** and saves the bands as an image at the resolution of the export, while the lines and text remain sharp. Run [the OSTIA example](code/bands.R) to reproduce the two figures.
+In PDF and SVG files the bands are polygons. Complicated fields can produce large files, and you can make them smaller by setting `render = "raster"` in `zbands()`. This option needs **ragg** and saves the bands as an image at the resolution of the export, while the lines and text remain sharp. The scripts for the [bands](gallery/bands.html) and the [band masks](gallery/band-masks.html) reproduce the two figures.
 
 ## Two views of a Zarr array
 
@@ -244,7 +244,7 @@ plan
 plan$coords$time
 ```
 
-Before you draw a large dataset, find out how much data you are about to read. `zinspect()` reads the coordinates and the metadata, but not the measurements. For the [OSTIA section](code/time.R) it shows that the selection has 30 days and 80 latitudes at one longitude. These 2,400 values need 9,600 bytes before compression. The actual use of memory may be higher, because Zarr stores are read in chunks and delayed calculations may need additional values. If you use a preview, the estimate also includes the values that are read and then skipped.
+Before you draw a large dataset, find out how much data you are about to read. `zinspect()` reads the coordinates and the metadata, but not the measurements. For the [OSTIA section](gallery/time.html) it shows that the selection has 30 days and 80 latitudes at one longitude. These 2,400 values need 9,600 bytes before compression. The actual use of memory may be higher, because Zarr stores are read in chunks and delayed calculations may need additional values. If you use a preview, the estimate also includes the values that are read and then skipped.
 
 The result also shows the codes for missing values, the packing of the data, and the dimensions before and after the selection. If you already made a selection in **rzarr**, the original dimensions are those of the selection. Some files store measurements as unsigned integers to save space (the `_Unsigned` attribute is true). For these, supply the path and the name of the variable directly. **zplot** then removes the missing codes and converts the integers before it applies the scale and offset.
 
@@ -260,13 +260,13 @@ zplot(sst, index = list(lon = 30), time_step = 1,
 
 ![Native and bilinear temperature displays with dates omitted from 11 to 13 November and missing measurements on 22 November](img/time.png)
 
-In the [worked example](code/time.R) we removed three dates and set the measurements of another day to missing, so that you can compare the two. The original OSTIA section is complete.
+In the [worked example](gallery/time.html) we removed three dates and set the measurements of another day to missing, so that you can compare the two. The original OSTIA section is complete.
 
 The default, `interpolate = "native"`, draws every cell in one colour. For a continuous variable such as temperature, you may prefer `"bilinear"`, which interpolates between the measurements before the colours are assigned. It changes only the display. The data, colour limits, contours and masks stay the same. Interpolation stops at gaps in time and at the outermost centres, and a cell next to a missing measurement keeps its original value. Always use native cells for categories and for the results of statistical tests, because a value halfway between two classes has no meaning.
 
 ## Stippling, hatching and cross-hatching
 
-Dots and lines can mark the cells that satisfy a condition, without hiding the colours beneath. In the [OSTIA example](code/patterns.R) we use dots for warm water and hatching for cold water. The condition is written as a function of the field, and you provide the text for the key.
+Dots and lines can mark the cells that satisfy a condition, without hiding the colours beneath. In the [OSTIA example](gallery/patterns.html) we use dots for warm water and hatching for cold water. The condition is written as a function of the field, and you provide the text for the key.
 
 ```r
 mark <- function(p) {
@@ -366,7 +366,7 @@ A degree of longitude becomes shorter towards the poles. With the default, `aspe
 
 ![A 100 km contour at the equator, 17°S and 60°N in windows of four degrees on each axis](img/aspect.png)
 
-The [map and contour examples](code/aspect.R) calculate distances on a sphere and use the elevation matrix that comes with R.
+The [map](gallery/aspect.html) and [contour](gallery/contours.html) examples calculate distances on a sphere and use the elevation matrix that comes with R.
 
 Use `aspect = "equal"` if you want a degree to have the same length along both axes. For a large region or high latitudes, this simple adjustment is insufficient and you should choose a projection with `zmap()`. Profiles and time sections fill the available space.
 
@@ -389,7 +389,7 @@ Which projection should you use? For the whole world, choose `"equalearth"`, `"r
 
 ![Southern Africa and the Southern Ocean in January on Lambert conformal conic and south polar stereographic maps](img/projections.png)
 
-Both panels of the [NOAA ERSST v5 example](code/projections.R) show the same January climatology with the same colour scale. The white disc at the South Pole is beyond the last edge of the grid at 89°S. Grey cells are within the grid but have no temperature.
+Both panels of the [NOAA ERSST v5 example](gallery/projections.html) show the same January climatology with the same colour scale. The white disc at the South Pole is beyond the last edge of the grid at 89°S. Grey cells are within the grid but have no temperature.
 
 ```r
 # Reuse a global field with longitude and latitude centres in degrees.
@@ -457,7 +457,7 @@ zbasemap(projection = "mercator", extent = c(14, 30, -39, -29),
 
 ![Generalised depth bands around the Agulhas Bank](img/agulhas-bank.png)
 
-The [base map examples](code/earth.R) show how to add towns and choose your own colours. Run `Rscript code/earth.R output --download` once to download the files. After that, `Rscript code/earth.R output` works without an internet connection.
+The examples for the [Agulhas Bank](gallery/agulhas-bank.html), [Lake Victoria](gallery/victoria.html) and [Fiji](gallery/fiji.html) show how to add towns and choose your own colours. The scripts download the Natural Earth files that they need.
 
 ## Coastlines, stations and map frames
 
@@ -474,7 +474,7 @@ zmap(z, coords = list(lat = lat, lon = lon), projection = "mercator",
     zframe(interval = .1, label_interval = .5)
 ```
 
-The input data are defined in the [survey and Australia script](code/layers.R). For the map of Australia, use `zframe(interval = 2, label_interval = 10, width_mm = 1.65)`. The divisions of the frame follow longitude and latitude on geographic, Mercator and equidistant cylindrical maps. Use `style = "plain"` for a single line. A polygon that surrounds one of the poles must be split before you add it to the map.
+The input data are defined in the scripts for the [survey](gallery/layers.html) and [Australia](gallery/frame.html). For the map of Australia, use `zframe(interval = 2, label_interval = 10, width_mm = 1.65)`. The divisions of the frame follow longitude and latitude on geographic, Mercator and equidistant cylindrical maps. Use `style = "plain"` for a single line. A polygon that surrounds one of the poles must be split before you add it to the map.
 
 ![January sea surface temperature around Australia with two-degree frame divisions](img/frame.png)
 
@@ -482,7 +482,7 @@ The input data are defined in the [survey and Australia script](code/layers.R). 
 
 ![Cyclonic and anticyclonic daily paths longer than 365 days](img/eddies.png)
 
-`zbasemap()` draws a map without any data, to which you can add lines and points. The [eddy example](code/eddies.R) shows tracks from the [AVISO+ META4.0 delayed-time atlas](https://doi.org/10.24400/527896/a01-2026.001). Each line connects the daily positions within one segment of an eddy network. The two maps together are 180 mm wide and fit on an A4 page. The tracks and coastlines remain sharp when you enlarge the PDF.
+`zbasemap()` draws a map without any data, to which you can add lines and points. The [eddy example](gallery/eddies.html) shows tracks from the [AVISO+ META4.0 delayed-time atlas](https://doi.org/10.24400/527896/a01-2026.001). Each line connects the daily positions within one segment of an eddy network. The two maps together are 180 mm wide and fit on an A4 page. The tracks and coastlines remain sharp when you enlarge the PDF.
 
 ```r
 pair <- zfigure(a, b, ncol = 2, font = 8)
@@ -491,7 +491,7 @@ zsave(pair, "paths.pdf", width = 180, height = 73)
 
 ![Six simulated coastal fields with the same coastline and rivers](img/coast.png)
 
-If every panel shows a different variable, each one needs its own colour scale. In the [coastal example](code/coast.R) we use `key = "right"` in `zmap()` to place a scale beside each map. All the maps have the same extent, so we label only the outer edges, with `sides` in `zframe()`.
+If every panel shows a different variable, each one needs its own colour scale. In the [coastal example](gallery/coast.html) we use `key = "right"` in `zmap()` to place a scale beside each map. All the maps have the same extent, so we label only the outer edges, with `sides` in `zframe()`.
 
 ## How data become pixels
 
@@ -526,13 +526,13 @@ How large is the neighbourhood? For the Gaussian method, `width` is the standard
 
 The correct method for a new grid depends on your variable. Use `"area"` for a rate or a temperature, since we want the mean over each new cell. Use `"total"` for an amount that was already added up over the cell, such as a number of animals. For categories, use `"mode"` for the most common class, or `"fraction"` for the share of one `code`. The result includes a coverage matrix, which gives the fraction of each new cell with valid data. The axes of the new grid must increase. If you specify only a spacing, incomplete cells at the edge are left out. Supply the edges yourself if you want to keep a smaller cell at the end.
 
-These calculations are done in memory on the part of the data that you selected. For a large dataset, the [**rzarr** example](code/regrid.R) filters and regrids the data before drawing. If your grids are projected or irregular, use `zoverlap()`, which calculates the overlap between polygons. Choose an equal-area CRS for this purpose, and check the coverage near the edge where the map is cut. You can use the same weights again only if both grids and the mask are unchanged.
+These calculations are done in memory on the part of the data that you selected. For a large dataset, the [**rzarr** example](gallery/regrid.html) filters and regrids the data before drawing. If your grids are projected or irregular, use `zoverlap()`, which calculates the overlap between polygons. Choose an equal-area CRS for this purpose, and check the coverage near the edge where the map is cut. You can use the same weights again only if both grids and the mask are unchanged.
 
 ## Maps and sections
 
 ![California buoy measurements, gridded temperatures and simulated currents](img/coastal07.png)
 
-The [California example](code/coastal07.R) combines buoy measurements with gridded NOAA observations for 23 July 2021. Five stations reported the water temperature and six reported the wind. The currents in panel (e) are simulated and show how projected arrows are drawn. All the panels have the same extent, Mercator projection and Natural Earth coastline.
+The [California example](gallery/coastal07.html) combines buoy measurements with gridded NOAA observations for 23 July 2021. Five stations reported the water temperature and six reported the wind. The currents in panel (e) are simulated and show how projected arrows are drawn. All the panels have the same extent, Mercator projection and Natural Earth coastline.
 
 Before you run the code for the map below, download the two Natural Earth layers with `zearth_data(10, layers = c("land", "coast"), cache = "CACHE", download = TRUE)`. Replace `"CACHE"` with a directory on your computer. You need to do this only once.
 
@@ -561,7 +561,7 @@ If your wind observations were made at irregular intervals, give `zrose()` the d
 
 ![Groundwater maps and a geological section with deviated boreholes](img/geology.png)
 
-Can we interpolate groundwater levels across a fault? The [simulated groundwater survey](code/geology05.R) compares a map that ignores the fault with one in which each side is interpolated separately. The wells and the search radius are the same. The section shows four inclined boreholes, for which the distance along the hole is longer than the vertical depth below the surface. The gap in the second borehole is missing core.
+Can we interpolate groundwater levels across a fault? The [simulated groundwater survey](gallery/geology.html) compares a map that ignores the fault with one in which each side is interpolated separately. The wells and the search radius are the same. The section shows four inclined boreholes, for which the distance along the hole is longer than the vertical depth below the surface. The gap in the second borehole is missing core.
 
 ![Elevation and slope of Maunga Whau](img/terrain.png)
 
@@ -573,7 +573,7 @@ Can we interpolate groundwater levels across a fault? The [simulated groundwater
 
 ![Field symbols, structural measurements and meteorological conventions](img/symbols.png)
 
-The [symbol sheet](code/symbols.R) shows the available points and lines. The symbols for bedding, foliation and thrust faults are simplified versions based on the [FGDC 2006 geologic map standard](https://pubs.usgs.gov/tm/2006/11A02/), and the wind barbs follow the [National Weather Service examples](https://www.weather.gov/hfo/windbarbinfo). The symbols are drawn with R and have the same licence as the package. They are intended for scientific figures. For an operational chart, use the symbols, datum and checks that the responsible authority requires.
+The [symbol sheet](gallery/symbols.html) shows the available points and lines. The symbols for bedding, foliation and thrust faults are simplified versions based on the [FGDC 2006 geologic map standard](https://pubs.usgs.gov/tm/2006/11A02/), and the wind barbs follow the [National Weather Service examples](https://www.weather.gov/hfo/windbarbinfo). The symbols are drawn with R and have the same licence as the package. They are intended for scientific figures. For an operational chart, use the symbols, datum and checks that the responsible authority requires.
 
 ## Thermal events
 
@@ -590,7 +590,7 @@ zfigure(zflame(events, as.Date(c("2010-11-01", "2011-05-01"))),
 
 **zplot** draws events that were detected elsewhere. Use **heatwaveR** or **heatwave3** for the detection, and supply the event table and the daily temperatures of one location to `zevents()`. If your daily data already include event numbers, intensities and categories, use `zdaily()`. Set `cold = TRUE` for cold spells. An event may begin before or end after the dates that you selected, and you will need the complete event table to obtain its full duration. The position where the temperature crosses the threshold is interpolated between two valid days. A missing day interrupts the line and the shading.
 
-`zevent_view()` shows the map, the timeline and the daily temperatures of one event in a single figure. You select the event by its site, depth and number. The [Western Australian example](code/gallery07.R) compares the event with the results of both packages. Its right column shows what you will see when there are no observations in the selected dates.
+`zevent_view()` shows the map, the timeline and the daily temperatures of one event in a single figure. You select the event by its site, depth and number. The right column of the [Western Australian example](gallery/linked-scientific.html) shows what you will see when there are no observations in the selected dates.
 
 ![Peak date and daily temperature for a selected event off Western Australia](img/linked-scientific.png)
 
@@ -608,4 +608,4 @@ zfigure(zflame(events, as.Date(c("2010-11-01", "2011-05-01"))),
 
 The remaining functions adjust a figure. Add observations and intervals with `zmark()`, change the limits of the axes with `zaxes()`, and edit a panel or layer with `zedit()`. `zgroups()` sets the colour of each group. `zguide()` combines matching keys and `zlink()` gives panels the same range. For a complicated layout, `zmosaic()` accepts figures within figures, unequal widths and empty positions, and `zinset()` adds a small locator map. If you want to edit a small field in an SVG file, use `zeditable()` before saving, and add a `description` for people who use a screen reader.
 
-To reproduce the seven figures, first download the map layers with `zearth_data(10, layers = c("land", "rivers", "coast"), cache = "CACHE", download = TRUE)`. Then run `Rscript code/gallery05.R CACHE`, `Rscript code/geology05.R` and `Rscript code/symbols.R`. You will need **heatwaveR**, **heatwave3** and **vegan**, as well as the optional packages for maps and graphics.
+Every figure in the [gallery](gallery/index.html) has its own R script. You will need **heatwaveR** for the heatwaves and **vegan** for the dune meadows, as well as the optional packages for maps and graphics.

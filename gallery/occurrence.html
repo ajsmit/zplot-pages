@@ -5,121 +5,97 @@
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
 <main><div class="paper wide"><span class="tag">Gallery   /   07</span><h1>Urban ecosystems</h1><p class="lead">Mapped T7.4 occurrence and Köppen–Geiger climate classes on a Robinson projection.</p><figure><a href="../img/occurrence.png"><img src="../img/occurrence.png" alt="Urban ecosystems. Mapped T7.4 occurrence and Köppen–Geiger climate classes on a Robinson projection"></a></figure><p>Adapted from <a href="https://doi.org/10.5281/zenodo.4018314">Keith et al. (2020)</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. A block is marked when any input cell has mapped T7.4 occurrence. The other cells show climate classes.</p><p>Climate classes from <a href="https://doi.org/10.1038/s41597-023-02549-6">Beck et al. (2023)</a>. Allow space for the global rasters.</p><div class="tools"><a class="button" href="../code/occurrence.R" download>Download R script ↓</a><a class="button" href="../img/occurrence.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><pre><code>dir.create(&quot;man/figures&quot;, recursive=TRUE, showWarnings=FALSE)
-# Beck et al. (2023), https://doi.org/10.1038/s41597-023-02549-6
-library(zplot)
-library(sf)
-library(terra)
-# Optional local cache supplied as the first script argument.
-args &lt;- commandArgs(TRUE)
-cache &lt;- if (length(args)) args[1] else tempdir()
-dir.create(cache, showWarnings = FALSE, recursive = TRUE)
-dir.create(&quot;output&quot;, showWarnings = FALSE)
-fetch &lt;- function(file, url, sha, magic) {
-    path &lt;- file.path(cache, file)
-    if (!file.exists(path)) download.file(url, path, mode = &quot;wb&quot;, quiet = TRUE)
-    stopifnot(identical(readBin(path, &quot;raw&quot;, length(magic)), as.raw(magic)),
-              digest::digest(file = path, algo = &quot;sha256&quot;) == sha)
-    path
-}
-natural &lt;- function(name, sha, file = paste0(name, &quot;.zip&quot;)) {
-    kind &lt;- if (grepl(&quot;places&quot;, name)) &quot;cultural&quot; else &quot;physical&quot;
-    url &lt;- paste0(&quot;https://naturalearth.s3.amazonaws.com/&quot;, substr(name, 1, 3),
-                  &quot;_&quot;, kind, &quot;/ne_&quot;, name, &quot;.zip&quot;)
-    path &lt;- fetch(file, url, sha, c(80, 75, 3, 4))
-    folder &lt;- tempfile()
-    unzip(path, exdir = folder)
-    sf::st_read(file.path(folder, paste0(&quot;ne_&quot;, name, &quot;.shp&quot;)), quiet = TRUE)
-}
-proof &lt;- function(fig, name, width, height, dpi = 210) {
-    zsave(fig, paste0(&quot;man/figures/&quot;, name, &quot;.png&quot;), width, height, dpi)
-    zsave(fig, paste0(&quot;output/&quot;, name, &quot;.pdf&quot;), width, height, 450)
-}
-
-path &lt;- fetch(&quot;kg.tif&quot;, paste0(&quot;https://data.naturalcapitalalliance.stanford.edu/&quot;,
-              &quot;download/global/koppen_geiger_climatezones/koppen_geiger_climatezones_1991_2020_1km.tif&quot;),
-              &quot;3b5a7ddda98e501d7045a7dc35951d22b486630aee4ac015dde04e0d1216a9d0&quot;,
-              c(73, 73, 43, 0))
-climate &lt;- rast(path)
-stopifnot(all(dim(climate) == c(21600, 43200, 1)), is.lonlat(climate))
-codes &lt;- c(Af = &quot;#8276D1&quot;, Am = &quot;#869FEC&quot;, Aw = &quot;#AACFED&quot;,
-           BWh = &quot;#F8A6A0&quot;, BWk = &quot;#F9D4C6&quot;, BSh = &quot;#F7C67E&quot;, BSk = &quot;#FDE7AD&quot;,
-           Csa = &quot;#FFEA72&quot;, Csb = &quot;#DBCA70&quot;, Csc = &quot;#BFA66F&quot;,
-           Cwa = &quot;#AEE3B8&quot;, Cwb = &quot;#75B990&quot;, Cwc = &quot;#45947D&quot;,
-           Cfa = &quot;#D6E592&quot;, Cfb = &quot;#97D178&quot;, Cfc = &quot;#66AA5B&quot;,
-           Dsa = &quot;#E895D2&quot;, Dsb = &quot;#CA7BAD&quot;, Dsc = &quot;#DEB1C9&quot;, Dsd = &quot;#A9849F&quot;,
-           Dwa = &quot;#DDD7F9&quot;, Dwb = &quot;#BDBDE4&quot;, Dwc = &quot;#9A93BE&quot;, Dwd = &quot;#76608C&quot;,
-           Dfa = &quot;#77D9E8&quot;, Dfb = &quot;#A9DFEB&quot;, Dfc = &quot;#8EBCC3&quot;, Dfd = &quot;#6592AB&quot;,
-           ET = &quot;#E4E1DA&quot;, EF = &quot;#BABDC0&quot;)
-groups &lt;- rep(letters[1:9], c(3, 4, 3, 3, 3, 4, 4, 4, 2))
-
-# Keith et al., IUCN Global Ecosystem Typology v2.0, CC BY 4.0.
-archive &lt;- fetch(&quot;urban.tar.bz2&quot;,paste0(&quot;https://zenodo.org/records/4018314/files/&quot;,
-    &quot;T7_4_Urban_and_industrial.tar.bz2?download=1&quot;),
-    &quot;82cd307bf40ead779a8efdb27e0ad5d024696981ed8128b793a37eca110c0668&quot;,c(66,90,104))
-name &lt;- &quot;T7.4.IM.orig_v1.0.tif&quot;
-untar(archive,files=name,exdir=tempdir())
-urban &lt;- rast(file.path(tempdir(),name))
-stopifnot(compareGeom(climate,urban))
-# Pool mapped presences by block. NoData is unknown. Only explicit zero means absence.
-pool &lt;- function(v,n,k) {
-    id &lt;- function(j) ((j-1)%/%n%/%k)*(n/k)+((j-1)%%n)%/%k+1
-    m &lt;- length(v)/k^2
-    hits &lt;- tabulate(id(which(v==1)),m)
-    state &lt;- rep(NA_integer_,m)
-    state[tabulate(id(which(v==0)),m)==k^2] &lt;- 0L
-    state[hits&gt;0] &lt;- 1L
-    list(state=state,hits=hits)
-}
-stopifnot(identical(pool(c(1,NA,0,0,NA,NA,NA,NA,0,0,NA,NA),6,2)$state,c(1L,0L,NA_integer_)))
-blocks &lt;- function(r) {
-    readStart(r)
-    on.exit(readStop(r))
-    lapply(seq(1,nrow(r),120),function(i) pool(readValues(r,row=i,nrows=120),ncol(r),10))
-}
-b &lt;- blocks(urban)
-hits &lt;- unlist(lapply(b,&quot;[[&quot;,&quot;hits&quot;))
-occ &lt;- unlist(lapply(b,&quot;[[&quot;,&quot;state&quot;))
-stopifnot(sum(hits)==13779580,!any(occ==0,na.rm=TRUE))
-world &lt;- rast(nrow=2160,ncol=4320,crs=&quot;EPSG:4326&quot;)
-v &lt;- climate[cellFromXY(climate,xyFromCell(world,1:ncell(world)))][,1]
-v[which(occ==1)] &lt;- 31
-stopifnot(all(v[which(hits&gt;0)]==31))
-rare &lt;- min(hits[hits&gt;0])
-stopifnot(length(v)==ncell(world),all(v[hits==rare]==31))
-message(sum(hits==rare),&quot; blocks with &quot;,rare,&quot; mapped cells&quot;)
-p &lt;- zmap(matrix(v,2160,byrow=TRUE),coords=list(lat=yFromRow(world,1:2160),lon=xFromCol(world,1:4320)),
-    coast=FALSE,graticule=FALSE,border=FALSE,missing=&quot;white&quot;,projection=&quot;robinson&quot;,
-    extent=c(-180,180,-57,85),label=&quot;K\u00f6ppen\u2013Geiger climate classes and urban occurrence&quot;) |&gt;
-    zclasses(c(codes,T7.4=&quot;#971F24&quot;),groups=c(groups,&quot;urban&quot;))
-fig &lt;- zfigure(p,font=8,title=&quot;Urban and industrial ecosystems&quot;,
-    subtitle=&quot;Red indicates at least one mapped T7.4 cell per 5 arc minutes. Other colours show climate at the cell centre.&quot;,
-    caption=paste(&quot;Climate 1991 to 2020, Beck et al. (2023). T7.4 major occurrence, Keith et al. (2020),&quot;,
-                  &quot;doi:10.5281/zenodo.4018314, CC BY 4.0. Unmarked locations have unknown occurrence.&quot;))
-proof(fig,&quot;occurrence&quot;,187,138,720)
-
-# Check single presences at print size, including isolated sites.
-# This small synthetic test uses an otherwise empty field at the same resolution.
-marks &lt;- cbind(c(920,1100,1300),c(1000,2160,3200))
-at &lt;- matrix(NA_real_,2160,4320)
-at[marks] &lt;- pool(c(1,rep(NA,99)),10,10)$state
-test &lt;- zmap(at,coords=list(lat=yFromRow(world,1:2160),lon=xFromCol(world,1:4320)),
-    projection=&quot;robinson&quot;,extent=c(-180,180,-57,85),coast=FALSE,graticule=FALSE,
-    border=FALSE,missing=&quot;white&quot;,limits=c(0,1),cmap=c(&quot;white&quot;,&quot;#971F24&quot;))
-file &lt;- file.path(&quot;output&quot;,&quot;isolated.png&quot;)
-zsave(zcompose(test,function(data,dpi) zdraw(data,dpi,TRUE)),file,187,100,720)
-im &lt;- png::readPNG(file,native=TRUE)
-# Native rasters store rows consecutively.
-pixels &lt;- which(matrix(as.integer(im),nrow(im),byrow=TRUE)==as.integer(0xff241f97-2^32),arr.ind=TRUE)
-centres &lt;- zproject(test,xFromCol(world,marks[,2]),yFromRow(world,marks[,1]))
-scale &lt;- min(dim(im)[2:1]/apply(test$outline,2,function(x) diff(range(x))))
-expected &lt;- sweep(centres,2,apply(test$outline,2,function(x) mean(range(x))))*scale
-expected[,2] &lt;- -expected[,2]
-expected &lt;- sweep(expected,2,dim(im)[2:1]/2+.5,&quot;+&quot;)
-for (i in 1:3) stopifnot(any(abs(pixels[,2]-expected[i,1])&lt;1.5 &amp; abs(pixels[,1]-expected[i,2])&lt;1.5))
-print(pixels)</code></pre></details>
-<p class="fine">You will also need digest, png, sf, terra. Some of these scripts produce several figures, so run the script in an empty directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
-<div class="row"><a href="../reference/zclasses.html"><code>zclasses()</code></a> &nbsp; <a href="../reference/zcompose.html"><code>zcompose()</code></a> &nbsp; <a href="../reference/zdraw.html"><code>zdraw()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zmap.html"><code>zmap()</code></a> &nbsp; <a href="../reference/zproject.html"><code>zproject()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="coastal07.html">← California</a><a href="linked-scientific.html">Linked events →</a></div></div></main>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Urban and industrial ecosystems</span></span>
+<span><span class="co"># Where has this ecosystem been mapped? Red marks every block of 5 arc minutes</span></span>
+<span><span class="co"># with at least one urban cell. The source does not record absences, so a block</span></span>
+<span><span class="co"># without red may still have urban areas.</span></span>
+<span></span>
+<span><span class="co"># Load the packages</span></span>
+<span><span class="fu">library</span>(terra)</span>
+<span><span class="fu">library</span>(zplot)</span>
+<span></span>
+<span><span class="co"># Download the climate classes of Beck et al. (2023) (only the first time)</span></span>
+<span><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(<span class="st">&quot;climate.tif&quot;</span>)) {</span>
+<span>  <span class="fu">download.file</span>(</span>
+<span>    <span class="st">&quot;https://data.naturalcapitalalliance.stanford.edu/download/global/koppen_geiger_climatezones/koppen_geiger_climatezones_1991_2020_1km.tif&quot;</span>,</span>
+<span>    <span class="at">destfile =</span> <span class="st">&quot;climate.tif&quot;</span>, <span class="at">mode =</span> <span class="st">&quot;wb&quot;</span></span>
+<span>  )</span>
+<span>}</span>
+<span>climate <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="st">&quot;climate.tif&quot;</span>)</span>
+<span></span>
+<span><span class="co"># Download the ecosystem map of Keith et al. (2020) (only the first time)</span></span>
+<span><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(<span class="st">&quot;urban.tar.bz2&quot;</span>)) {</span>
+<span>  <span class="fu">download.file</span>(</span>
+<span>    <span class="st">&quot;https://zenodo.org/records/4018314/files/T7_4_Urban_and_industrial.tar.bz2?download=1&quot;</span>,</span>
+<span>    <span class="at">destfile =</span> <span class="st">&quot;urban.tar.bz2&quot;</span>, <span class="at">mode =</span> <span class="st">&quot;wb&quot;</span></span>
+<span>  )</span>
+<span>}</span>
+<span><span class="fu">untar</span>(<span class="st">&quot;urban.tar.bz2&quot;</span>, <span class="at">files =</span> <span class="st">&quot;T7.4.IM.orig_v1.0.tif&quot;</span>)</span>
+<span>urban <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="st">&quot;T7.4.IM.orig_v1.0.tif&quot;</span>)</span>
+<span></span>
+<span><span class="co"># The 30 climate classes and their colours</span></span>
+<span>classes <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span>  <span class="co"># Tropical</span></span>
+<span>  <span class="at">Af =</span> <span class="st">&quot;#8276D1&quot;</span>, <span class="at">Am =</span> <span class="st">&quot;#869FEC&quot;</span>, <span class="at">Aw =</span> <span class="st">&quot;#AACFED&quot;</span>,</span>
+<span>  <span class="co"># Arid</span></span>
+<span>  <span class="at">BWh =</span> <span class="st">&quot;#F8A6A0&quot;</span>, <span class="at">BWk =</span> <span class="st">&quot;#F9D4C6&quot;</span>, <span class="at">BSh =</span> <span class="st">&quot;#F7C67E&quot;</span>, <span class="at">BSk =</span> <span class="st">&quot;#FDE7AD&quot;</span>,</span>
+<span>  <span class="co"># Temperate</span></span>
+<span>  <span class="at">Csa =</span> <span class="st">&quot;#FFEA72&quot;</span>, <span class="at">Csb =</span> <span class="st">&quot;#DBCA70&quot;</span>, <span class="at">Csc =</span> <span class="st">&quot;#BFA66F&quot;</span>,</span>
+<span>  <span class="at">Cwa =</span> <span class="st">&quot;#AEE3B8&quot;</span>, <span class="at">Cwb =</span> <span class="st">&quot;#75B990&quot;</span>, <span class="at">Cwc =</span> <span class="st">&quot;#45947D&quot;</span>,</span>
+<span>  <span class="at">Cfa =</span> <span class="st">&quot;#D6E592&quot;</span>, <span class="at">Cfb =</span> <span class="st">&quot;#97D178&quot;</span>, <span class="at">Cfc =</span> <span class="st">&quot;#66AA5B&quot;</span>,</span>
+<span>  <span class="co"># Cold</span></span>
+<span>  <span class="at">Dsa =</span> <span class="st">&quot;#E895D2&quot;</span>, <span class="at">Dsb =</span> <span class="st">&quot;#CA7BAD&quot;</span>, <span class="at">Dsc =</span> <span class="st">&quot;#DEB1C9&quot;</span>, <span class="at">Dsd =</span> <span class="st">&quot;#A9849F&quot;</span>,</span>
+<span>  <span class="at">Dwa =</span> <span class="st">&quot;#DDD7F9&quot;</span>, <span class="at">Dwb =</span> <span class="st">&quot;#BDBDE4&quot;</span>, <span class="at">Dwc =</span> <span class="st">&quot;#9A93BE&quot;</span>, <span class="at">Dwd =</span> <span class="st">&quot;#76608C&quot;</span>,</span>
+<span>  <span class="at">Dfa =</span> <span class="st">&quot;#77D9E8&quot;</span>, <span class="at">Dfb =</span> <span class="st">&quot;#A9DFEB&quot;</span>, <span class="at">Dfc =</span> <span class="st">&quot;#8EBCC3&quot;</span>, <span class="at">Dfd =</span> <span class="st">&quot;#6592AB&quot;</span>,</span>
+<span>  <span class="co"># Polar</span></span>
+<span>  <span class="at">ET =</span> <span class="st">&quot;#E4E1DA&quot;</span>, <span class="at">EF =</span> <span class="st">&quot;#BABDC0&quot;</span></span>
+<span>)</span>
+<span></span>
+<span><span class="co"># The classes with the same letter are in the same row of the key</span></span>
+<span>key_rows <span class="ot">&lt;-</span> <span class="fu">rep</span>(letters[<span class="dv">1</span><span class="sc">:</span><span class="dv">9</span>], <span class="at">times =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">2</span>))</span>
+<span></span>
+<span><span class="co"># Combine blocks of 10 by 10 cells (a block is urban if any of its cells has a</span></span>
+<span><span class="co"># value of 1). This step takes a minute or two.</span></span>
+<span>blocks <span class="ot">&lt;-</span> <span class="fu">aggregate</span>(urban <span class="sc">==</span> <span class="dv">1</span>, <span class="at">fact =</span> <span class="dv">10</span>, <span class="at">fun =</span> <span class="st">&quot;max&quot;</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span></span>
+<span><span class="co"># Find the climate class at the centre of each block</span></span>
+<span>centres <span class="ot">&lt;-</span> <span class="fu">xyFromCell</span>(blocks, <span class="dv">1</span><span class="sc">:</span><span class="fu">ncell</span>(blocks))</span>
+<span>class <span class="ot">&lt;-</span> <span class="fu">extract</span>(climate, centres)[, <span class="dv">1</span>]</span>
+<span></span>
+<span><span class="co"># Replace the climate with class 31 where the block is urban</span></span>
+<span>class[<span class="fu">which</span>(<span class="fu">values</span>(blocks) <span class="sc">==</span> <span class="dv">1</span>)] <span class="ot">&lt;-</span> <span class="dv">31</span></span>
+<span></span>
+<span><span class="co"># Draw the classes</span></span>
+<span>map <span class="ot">&lt;-</span> <span class="fu">zmap</span>(</span>
+<span>  <span class="fu">matrix</span>(class, <span class="at">nrow =</span> <span class="fu">nrow</span>(blocks), <span class="at">byrow =</span> <span class="cn">TRUE</span>),</span>
+<span>  <span class="at">coords =</span> <span class="fu">list</span>(<span class="at">lat =</span> <span class="fu">yFromRow</span>(blocks), <span class="at">lon =</span> <span class="fu">xFromCol</span>(blocks)),</span>
+<span>  <span class="at">projection =</span> <span class="st">&quot;robinson&quot;</span>,</span>
+<span>  <span class="at">extent =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">180</span>, <span class="dv">180</span>, <span class="sc">-</span><span class="dv">57</span>, <span class="dv">85</span>), <span class="co"># West, east, south and north</span></span>
+<span>  <span class="at">coast =</span> <span class="cn">FALSE</span>,</span>
+<span>  <span class="at">graticule =</span> <span class="cn">FALSE</span>,</span>
+<span>  <span class="at">border =</span> <span class="cn">FALSE</span>,</span>
+<span>  <span class="at">missing =</span> <span class="st">&quot;white&quot;</span>,</span>
+<span>  <span class="at">label =</span> <span class="st">&quot;Köppen–Geiger climate classes and urban occurrence&quot;</span></span>
+<span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zclasses</span>(<span class="fu">c</span>(classes, <span class="at">T7.4 =</span> <span class="st">&quot;#971F24&quot;</span>), <span class="at">groups =</span> <span class="fu">c</span>(key_rows, <span class="st">&quot;j&quot;</span>))</span>
+<span></span>
+<span><span class="co"># Add the titles</span></span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(</span>
+<span>  map,</span>
+<span>  <span class="at">font =</span> <span class="dv">8</span>,</span>
+<span>  <span class="at">title =</span> <span class="st">&quot;Urban and industrial ecosystems&quot;</span>,</span>
+<span>  <span class="at">subtitle =</span> <span class="st">&quot;Red indicates at least one mapped T7.4 cell per 5 arc minutes. Other colours show climate at the cell centre.&quot;</span>,</span>
+<span>  <span class="at">caption =</span> <span class="fu">paste</span>(</span>
+<span>    <span class="st">&quot;Climate 1991 to 2020, Beck et al. (2023). T7.4 major occurrence, Keith et al. (2020),&quot;</span>,</span>
+<span>    <span class="st">&quot;doi:10.5281/zenodo.4018314, CC BY 4.0. Unmarked locations have unknown occurrence.&quot;</span></span>
+<span>  )</span>
+<span>)</span>
+<span></span>
+<span><span class="co"># Save the figure at a high resolution to keep the small red blocks (mm)</span></span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;occurrence.png&quot;</span>, <span class="at">width =</span> <span class="dv">187</span>, <span class="at">height =</span> <span class="dv">138</span>, <span class="at">dpi =</span> <span class="dv">720</span>)</span></code></pre></div>
+</details>
+<p class="fine">You will also need terra. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zclasses.html"><code>zclasses()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zmap.html"><code>zmap()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="coastal07.html">← California</a><a href="linked-scientific.html">Linked events →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

@@ -5,70 +5,72 @@
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
 <main><div class="paper wide"><span class="tag">Gallery   /   25</span><h1>Layers</h1><p class="lead">Simulated survey in the Gulf of California with cross-hatched missing cells and grey land.</p><figure><a href="../img/layers.png"><img src="../img/layers.png" alt="Layers. Simulated survey in the Gulf of California with cross-hatched missing cells and grey land"></a></figure><div class="tools"><a class="button" href="../code/layers.R" download>Download R script ↓</a><a class="button" href="../img/layers.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><pre><code>dir.create(&quot;man/figures&quot;, recursive=TRUE, showWarnings=FALSE)
-# Run from the package root. Both maps use local Natural Earth polygons.
-library(zplot)
-library(sf)
-library(rnaturalearth)
-
-# A simulated field separates known zeroes, unavailable measurements and land.
-lon &lt;- seq(-114.45, -111.55, .1)
-lat &lt;- seq(28.05, 29.95, .1)
-z &lt;- outer(lat, lon, function(y, x) {
-    .5 + .35 * sin(4 * (y - 28) - 2 * (x + 113)) + .15 * cos(6 * (x + 113))
-})
-z[4:7, 15:19] &lt;- NA
-z[13:16, 8:11] &lt;- NA
-z[18:20, 17:22] &lt;- NA
-z[9, 20] &lt;- 0
-land &lt;- ne_countries(scale = 10, country = &quot;Mexico&quot;, returnclass = &quot;sf&quot;)
-stations &lt;- data.frame(lon = c(-113.95, -113.41, -113.03, -112.77, -112.14),
-                       lat = c(29.80, 29.71, 29.40, 28.95, 28.43))
-track &lt;- st_as_sf(stations, coords = c(&quot;lon&quot;, &quot;lat&quot;), crs = 4326)
-route &lt;- st_sfc(st_linestring(as.matrix(stations)), crs = 4326)
-stopifnot(!any(st_intersects(route, land, sparse = FALSE)))
-track &lt;- st_transform(track, 32612)
-p &lt;- zmap(z, coords = list(lat = lat, lon = lon), projection = &quot;mercator&quot;,
-          coast = FALSE, graticule = FALSE, limits = c(0, 1),
-          label = &quot;Simulated index&quot;, cmap = &quot;Viridis&quot;)
-p &lt;- p |&gt;
-    zmissing(label = &quot;Missing observation&quot;, spacing_mm = 1.65) |&gt;
-    zlayer(land, label = &quot;Land&quot;, fill = &quot;#D4D2D0&quot;, colour = &quot;#53565A&quot;, width_mm = .14) |&gt;
-    zlayer(stations, type = &quot;lines&quot;, source_crs = 4326, colour = &quot;#182A36&quot;, width_mm = .36) |&gt;
-    zlayer(track, label = &quot;Station&quot;, size_mm = 2.5, width_mm = .34) |&gt;
-    zframe(interval = .1, label_interval = .5)
-stopifnot(identical(p$patterns[[1]]$mask, is.na(z)), !p$patterns[[1]]$mask[9, 20])
-fig &lt;- zfigure(p, title = &quot;Survey coverage in the Gulf of California&quot;,
-               subtitle = &quot;Simulated stations and measurements on a 0.1\u00b0 grid&quot;,
-               caption = &quot;Land polygons from Natural Earth, 1:10 million     /     Cross-hatching marks missing measurements at sea&quot;)
-dir.create(&quot;output&quot;, showWarnings = FALSE)
-zsave(fig, &quot;man/figures/layers.png&quot;, 177, 157, dpi = 180)
-zsave(fig, &quot;output/layers.pdf&quot;, 177, 157, dpi = 300)
-
-# An optional file argument selects a local copy of the NOAA monthly climatology.
-args &lt;- commandArgs(trailingOnly = TRUE)
-if (length(args)) {
-    path &lt;- args[1]
-} else {
-    path &lt;- tempfile(fileext = &quot;.nc&quot;)
-    download.file(paste0(&quot;https://psl.noaa.gov/thredds/fileServer/Datasets/&quot;,
-                         &quot;noaa.ersst.v5/sst.mon.ltm.1991-2020.nc&quot;), path, mode = &quot;wb&quot;)
-}
-stopifnot(identical(rawToChar(readBin(path, &quot;raw&quot;, 3L)), &quot;CDF&quot;))
-aus &lt;- ne_countries(scale = 10, country = c(&quot;Australia&quot;, &quot;Papua New Guinea&quot;), returnclass = &quot;sf&quot;)
-p &lt;- zmap(path, variable = &quot;sst&quot;, index = list(time = 1), projection = &quot;mercator&quot;,
-          extent = c(110, 160, -46, -10), coast = FALSE, graticule = FALSE,
-          label = &quot;Sea surface temperature (\u00b0C)&quot;, limits = c(12, 32), cmap = &quot;thermal&quot;,
-          interpolate = &quot;bilinear&quot;, contours = c(16, 21, 26, 29), contour_labels = TRUE,
-          contour_colour = c(&quot;white&quot;, &quot;#102E3D&quot;, &quot;#102E3D&quot;, &quot;white&quot;)) |&gt;
-    zlayer(aus, fill = &quot;#FFF3D3&quot;, colour = &quot;#36352E&quot;, width_mm = .15) |&gt;
-    zframe(interval = 2, label_interval = 10, width_mm = 1.65)
-fig &lt;- zfigure(p, title = &quot;January sea surface temperature around Australia&quot;,
-               subtitle = &quot;1991\u20132020 climatology    /    Mercator projection&quot;,
-               caption = &quot;NOAA ERSST v5, bilinear display     /     Grey marks missing values     /     Natural Earth, 1:10 million&quot;)
-zsave(fig, &quot;man/figures/frame.png&quot;, 179, 181, dpi = 180)
-zsave(fig, &quot;output/frame.pdf&quot;, 179, 181, dpi = 300)</code></pre></details>
-<p class="fine">You will also need rnaturalearth, sf. Some of these scripts produce several figures, so run the script in an empty directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># A survey map built in layers</span></span>
+<span><span class="co"># Where did we sample, and where are measurements missing? The measurements and</span></span>
+<span><span class="co"># stations in the Gulf of California are simulated.</span></span>
+<span></span>
+<span><span class="co"># Load the packages</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span><span class="fu">library</span>(rnaturalearth)</span>
+<span></span>
+<span><span class="co"># The grid</span></span>
+<span>lon <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="fl">114.45</span>, <span class="sc">-</span><span class="fl">111.55</span>, <span class="at">by =</span> <span class="fl">0.1</span>)</span>
+<span>lat <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">28.05</span>, <span class="fl">29.95</span>, <span class="at">by =</span> <span class="fl">0.1</span>)</span>
+<span></span>
+<span><span class="co"># Simulate an index between 0 and 1</span></span>
+<span>index <span class="ot">&lt;-</span> <span class="fu">outer</span>(lat, lon, <span class="cf">function</span>(y, x) {</span>
+<span>  <span class="fl">0.5</span> <span class="sc">+</span> <span class="fl">0.35</span> <span class="sc">*</span> <span class="fu">sin</span>(<span class="dv">4</span> <span class="sc">*</span> (y <span class="sc">-</span> <span class="dv">28</span>) <span class="sc">-</span> <span class="dv">2</span> <span class="sc">*</span> (x <span class="sc">+</span> <span class="dv">113</span>)) <span class="sc">+</span> <span class="fl">0.15</span> <span class="sc">*</span> <span class="fu">cos</span>(<span class="dv">6</span> <span class="sc">*</span> (x <span class="sc">+</span> <span class="dv">113</span>))</span>
+<span>})</span>
+<span></span>
+<span><span class="co"># Set three patches to missing</span></span>
+<span>index[<span class="dv">4</span><span class="sc">:</span><span class="dv">7</span>, <span class="dv">15</span><span class="sc">:</span><span class="dv">19</span>] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span>index[<span class="dv">13</span><span class="sc">:</span><span class="dv">16</span>, <span class="dv">8</span><span class="sc">:</span><span class="dv">11</span>] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span>index[<span class="dv">18</span><span class="sc">:</span><span class="dv">20</span>, <span class="dv">17</span><span class="sc">:</span><span class="dv">22</span>] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span><span class="co"># A measurement of zero is not the same as a missing measurement</span></span>
+<span>index[<span class="dv">9</span>, <span class="dv">20</span>] <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span></span>
+<span><span class="co"># The positions of the five stations</span></span>
+<span>stations <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span>  <span class="at">lon =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">113.95</span>, <span class="sc">-</span><span class="fl">113.41</span>, <span class="sc">-</span><span class="fl">113.03</span>, <span class="sc">-</span><span class="fl">112.77</span>, <span class="sc">-</span><span class="fl">112.14</span>),</span>
+<span>  <span class="at">lat =</span> <span class="fu">c</span>(<span class="fl">29.80</span>, <span class="fl">29.71</span>, <span class="fl">29.40</span>, <span class="fl">28.95</span>, <span class="fl">28.43</span>)</span>
+<span>)</span>
+<span></span>
+<span><span class="co"># The land (a scale of 10 is the most detailed and needs rnaturalearthhires)</span></span>
+<span>land <span class="ot">&lt;-</span> <span class="fu">ne_countries</span>(<span class="at">scale =</span> <span class="dv">10</span>, <span class="at">country =</span> <span class="st">&quot;Mexico&quot;</span>, <span class="at">returnclass =</span> <span class="st">&quot;sf&quot;</span>)</span>
+<span></span>
+<span><span class="co"># Draw the index, and then add one layer at a time</span></span>
+<span>map <span class="ot">&lt;-</span> <span class="fu">zmap</span>(</span>
+<span>  index,</span>
+<span>  <span class="at">coords =</span> <span class="fu">list</span>(<span class="at">lat =</span> lat, <span class="at">lon =</span> lon),</span>
+<span>  <span class="at">projection =</span> <span class="st">&quot;mercator&quot;</span>,</span>
+<span>  <span class="at">coast =</span> <span class="cn">FALSE</span>,</span>
+<span>  <span class="at">graticule =</span> <span class="cn">FALSE</span>,</span>
+<span>  <span class="at">cmap =</span> <span class="st">&quot;Viridis&quot;</span>,</span>
+<span>  <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span>  <span class="at">label =</span> <span class="st">&quot;Simulated index&quot;</span></span>
+<span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="co"># Cross-hatching on the missing cells</span></span>
+<span>  <span class="fu">zmissing</span>(<span class="at">label =</span> <span class="st">&quot;Missing observation&quot;</span>, <span class="at">spacing_mm =</span> <span class="fl">1.65</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="co"># The land</span></span>
+<span>  <span class="fu">zlayer</span>(land, <span class="at">label =</span> <span class="st">&quot;Land&quot;</span>, <span class="at">fill =</span> <span class="st">&quot;#D4D2D0&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;#53565A&quot;</span>, <span class="at">width_mm =</span> <span class="fl">0.14</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="co"># The route between the stations (4326 is the code for longitude and latitude)</span></span>
+<span>  <span class="fu">zlayer</span>(stations, <span class="at">type =</span> <span class="st">&quot;lines&quot;</span>, <span class="at">source_crs =</span> <span class="dv">4326</span>, <span class="at">colour =</span> <span class="st">&quot;#182A36&quot;</span>, <span class="at">width_mm =</span> <span class="fl">0.36</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="co"># The stations</span></span>
+<span>  <span class="fu">zlayer</span>(stations, <span class="at">source_crs =</span> <span class="dv">4326</span>, <span class="at">label =</span> <span class="st">&quot;Station&quot;</span>, <span class="at">size_mm =</span> <span class="fl">2.5</span>, <span class="at">width_mm =</span> <span class="fl">0.34</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zframe</span>(<span class="at">interval =</span> <span class="fl">0.1</span>, <span class="at">label_interval =</span> <span class="fl">0.5</span>)</span>
+<span></span>
+<span><span class="co"># Add the titles</span></span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(</span>
+<span>  map,</span>
+<span>  <span class="at">title =</span> <span class="st">&quot;Survey coverage in the Gulf of California&quot;</span>,</span>
+<span>  <span class="at">subtitle =</span> <span class="st">&quot;Simulated stations and measurements on a 0.1° grid&quot;</span>,</span>
+<span>  <span class="at">caption =</span> <span class="st">&quot;Land polygons from Natural Earth, 1:10 million     /     Cross-hatching marks missing measurements at sea&quot;</span></span>
+<span>)</span>
+<span></span>
+<span><span class="co"># Save the figure (width and height in mm)</span></span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;layers.png&quot;</span>, <span class="at">width =</span> <span class="dv">177</span>, <span class="at">height =</span> <span class="dv">157</span>, <span class="at">dpi =</span> <span class="dv">180</span>)</span></code></pre></div>
+</details>
+<p class="fine">You will also need rnaturalearth. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zframe.html"><code>zframe()</code></a> &nbsp; <a href="../reference/zlayer.html"><code>zlayer()</code></a> &nbsp; <a href="../reference/zmap.html"><code>zmap()</code></a> &nbsp; <a href="../reference/zmissing.html"><code>zmissing()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="coast.html">← Coast</a><a href="frame.html">Frame →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
