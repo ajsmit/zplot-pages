@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zrose() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zrose()</h1><p class="lead">Tabulate and draw wind or current roses</p>
+
+<h3>Description</h3>
+
+<p>North is centred at zero. Sectors and speed classes include their lower
+edge. A valid calm needs no direction. Missing speeds and moving records
+without a direction contribute no weight. Bearings describe origins for
+wind and destinations for currents.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zrose(
+  speed,
+  bearing,
+  breaks = c(0, 2, 5, 10, Inf),
+  sectors = 16,
+  calm = 0.5,
+  weights = rep(1, length(speed)),
+  denominator = c("all", "moving", "count"),
+  units = "m/s",
+  title = NULL,
+  limit = NULL,
+  colours = hcl.colors(length(breaks) - 1, "Viridis", rev = TRUE)
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="speed">speed</code>, <code id="bearing">bearing</code></td>
+<td>
+<p>Observations in the stated units and degrees.</p>
+</td></tr>
+<tr><td><code id="breaks">breaks</code></td>
+<td>
+<p>Increasing speed boundaries ending at infinity.</p>
+</td></tr>
+<tr><td><code id="sectors">sectors</code></td>
+<td>
+<p>Number of equal directional sectors.</p>
+</td></tr>
+<tr><td><code id="calm">calm</code></td>
+<td>
+<p>Speeds below this value count as calm. Zero is always calm.</p>
+</td></tr>
+<tr><td><code id="weights">weights</code></td>
+<td>
+<p>Non-negative record weights, e.g. sampling duration.</p>
+</td></tr>
+<tr><td><code id="denominator">denominator</code></td>
+<td>
+<p>Percent of all valid weight, moving weight or raw counts.</p>
+</td></tr>
+<tr><td><code id="units">units</code>, <code id="title">title</code></td>
+<td>
+<p>Speed units and panel title.</p>
+</td></tr>
+<tr><td><code id="limit">limit</code></td>
+<td>
+<p>Optional common maximum radial value.</p>
+</td></tr>
+<tr><td><code id="colours">colours</code></td>
+<td>
+<p>Colours in increasing speed order.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A panel containing sector weights, frequencies, calm and total weights.
+</p>
+
+<h3>Worked examples</h3><ul><li><a href="../examples/e051.html">Bearings across north</a></li><li><a href="../examples/e052.html">Changing the denominator</a></li><li><a href="../examples/e053.html">Time-weighted directions</a></li></ul></article></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

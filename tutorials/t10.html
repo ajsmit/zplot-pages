@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agreement among ensemble members · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="book"><aside><span class="tag">Beginners</span><a href="../tutorials/t01.html">01 &nbsp; Which side of the hill?</a><a href="../tutorials/t02.html">02 &nbsp; A survey is a sequence</a><a href="../tutorials/t03.html">03 &nbsp; One array, two questions</a><a href="../tutorials/t04.html">04 &nbsp; What does grey mean?</a><a href="../tutorials/t05.html">05 &nbsp; When two colours mean the same value</a><span class="tag">Building analyses</span><a href="../tutorials/t06.html">06 &nbsp; Find the right water column</a><a href="../tutorials/t07.html">07 &nbsp; A Zarr slice through a moving front</a><a href="../tutorials/t08.html">08 &nbsp; Crossing the date line</a><a href="../tutorials/t09.html">09 &nbsp; Where should a contour go?</a><a href="../tutorials/t10.html" aria-current="page">10 &nbsp; Agreement among ensemble members</a><span class="tag">Applied analyses</span><a href="../tutorials/t11.html">11 &nbsp; Which way is the wind blowing?</a><a href="../tutorials/t12.html">12 &nbsp; A field survey of plant communities</a><a href="../tutorials/t13.html">13 &nbsp; How long did the warm spell last?</a><a href="../tutorials/t14.html">14 &nbsp; Inside a three-dimensional field</a><a href="../tutorials/t15.html">15 &nbsp; A figure for a paper</a></aside><article>
+<span class="tag">Lesson 10 of 15   /   Building analyses</span><h1>Agreement among ensemble members</h1><p class="lead">How many model runs indicate a positive anomaly? Missing runs complicate the answer. A fraction of one could describe agreement between two available runs or agreement across a complete ensemble.</p><p class="fine">Load zplot. <a href="../design.html#installation">Setup instructions</a></p>
+<h2>Count the available estimates</h2><p>Simulate twelve runs of a spatial field. Remove most runs in one corner. The spatial pattern is illustrative. The same procedure applies to an ensemble of changes supplied in common units.</p><pre><code>library(zplot)
+set.seed(95)
+u &lt;- seq(-2,2,length.out=40)
+mu &lt;- outer(u,u,function(y,x) sin(2*x)*cos(y))
+a &lt;- replicate(12,mu+matrix(rnorm(length(mu),sd=.6),40))
+a[1:12,1:10,1:10] &lt;- NA
+n &lt;- apply(is.finite(a),1:2,sum)
+f &lt;- apply(a&gt;0,1:2,sum,na.rm=TRUE)/n</code></pre>
+<h2>Make the rule visible</h2><p>Require at least nine valid estimates and at least three quarters of the available estimates above zero. Stipple the corresponding cells over the mean. Hatching identifies cells that fail the coverage rule.</p><pre><code>m &lt;- apply(a,1:2,mean,na.rm=TRUE)
+p &lt;- zplot(m,cmap=&quot;anomaly&quot;,limits=c(-1.5,1.5),label=&quot;Mean simulated change&quot;)
+keep &lt;- n&gt;=9 &amp; f&gt;=.75
+fig &lt;- zstipple(p,keep,&quot;At least 75% positive&quot;,by_position=TRUE) |&gt;
+  zhatch(n&lt;9,&quot;Fewer than 9 runs&quot;,by_position=TRUE,colour=&quot;white&quot;)
+print(fig)</code></pre>
+<figure><a href="../img/t10.png"><img src="../img/t10.png" alt="Agreement among ensemble members. Agreement is a descriptive fraction. A test of statistical significance requires a sampling model and an explicit null hypothesis. State the criterion beside the pattern so the distinction survives reproduction."></a></figure><p>Agreement is a descriptive fraction. A test of statistical significance requires a sampling model and an explicit null hypothesis. State the criterion beside the pattern so the distinction survives reproduction.</p>
+<div class="callout"><h3>Try this yourself</h3><p>Change the denominator to all twelve runs. Count cells whose fraction changes and find the number retained under the original rule.</p>
+<details><summary>Compare your answer</summary><pre><code>fixed &lt;- apply(a&gt;0,1:2,sum,na.rm=TRUE)/12
+print(c(changed=sum(fixed!=f),retained=sum(keep)))
+stopifnot(!any(keep[n&lt;9]))</code></pre><p>Neither denominator is universally appropriate. Describe how missing runs arise, and explain the choice in terms of the scientific comparison.</p></details></div>
+<a class="button" href="../code/t10.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/08-brewing.html">Tangled Bank · brewing</a></p>
+<div class="row"><a href="../reference/zhatch.html"><code>zhatch()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zstipple.html"><code>zstipple()</code></a></div><div class="pager"><a href="t09.html">← Where should a contour go?</a><a href="t11.html">Which way is the wind blowing? →</a></div></article></div></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

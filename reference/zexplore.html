@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zexplore() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zexplore()</h1><p class="lead">Inspect a field and link a series, profile or transect</p>
+
+<h3>Description</h3>
+
+<p>Supply arrays in panel order, i.e. increasing y, increasing x and then
+time or depth. Numeric spatial dimnames, when supplied, must match the
+panel centres. With unnamed dimensions the match is positional.
+A selection reports the cell containing the position, even on a
+display with interpolation. Longitude wraps at the grid boundary.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zexplore(
+  plot,
+  series = NULL,
+  profiles = NULL,
+  time = NULL,
+  depth = NULL,
+  source = "Unspecified field",
+  attribution = "",
+  raw = NULL,
+  reasons = NULL,
+  layers = NULL,
+  weights = NULL
+)
+
+zaction(
+  session,
+  action,
+  x = NULL,
+  y = NULL,
+  projected = FALSE,
+  name = NULL,
+  position = NULL,
+  visible = NULL,
+  levels = NULL,
+  colour = "white",
+  width = 0.8,
+  revision = session$revision
+)
+
+zviews(session)
+
+zrecipe(session)
+
+zexport(session, directory)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>Rectangular field or map from <code>zplot()</code> or <code>zmap()</code>.</p>
+</td></tr>
+<tr><td><code id="series">series</code>, <code id="profiles">profiles</code></td>
+<td>
+<p>Optional numeric arrays of measurements in panel units.</p>
+</td></tr>
+<tr><td><code id="time">time</code>, <code id="depth">depth</code></td>
+<td>
+<p>Increasing coordinates for the third dimensions.
+Defaults to sample numbers. Depth increases downwards.</p>
+</td></tr>
+<tr><td><code id="source">source</code>, <code id="attribution">attribution</code></td>
+<td>
+<p>Source reference and credit for the offline copy.</p>
+</td></tr>
+<tr><td><code id="raw">raw</code></td>
+<td>
+<p>Optional matrix of source values aligned with a processed field.</p>
+</td></tr>
+<tr><td><code id="reasons">reasons</code></td>
+<td>
+<p>Optional character matrix of missing data explanations.</p>
+</td></tr>
+<tr><td><code id="layers">layers</code></td>
+<td>
+<p>Distinct names for spatial layers in drawing order.</p>
+</td></tr>
+<tr><td><code id="weights">weights</code></td>
+<td>
+<p>Optional finite non-negative matrix in panel order. A brush
+includes cell centres within both limits. Each mean uses finite observations
+with positive weight. The session region records counts and weight sums.</p>
+</td></tr>
+<tr><td><code id="session">session</code></td>
+<td>
+<p>A session from zexplore.</p>
+</td></tr>
+<tr><td><code id="action">action</code></td>
+<td>
+<p>One of select, brush, vertex, clear, zoom, reset, layer, contours,
+label or undo. Reset restores the original extent. Undo reverses the
+last edit. Selection changes replace the current selection.</p>
+</td></tr>
+<tr><td><code id="x">x</code>, <code id="y">y</code></td>
+<td>
+<p>Position for selection or a transect vertex. For brush supply
+two increasing limits per axis in source or projected units. For zoom supply
+two limits per axis in display coordinates. Label positions are
+displacements in millimetres from the original anchor.</p>
+</td></tr>
+<tr><td><code id="projected">projected</code></td>
+<td>
+<p>Whether the selected position or vertex uses projected units.</p>
+</td></tr>
+<tr><td><code id="name">name</code></td>
+<td>
+<p>Layer name or unique place name from <code>znames()</code>.</p>
+</td></tr>
+<tr><td><code id="position">position</code>, <code id="visible">visible</code></td>
+<td>
+<p>New drawing order (one draws first) and visibility.</p>
+</td></tr>
+<tr><td><code id="levels">levels</code>, <code id="colour">colour</code>, <code id="width">width</code></td>
+<td>
+<p>Contour levels, stroke colour and line width.
+An empty vector of levels removes contours.</p>
+</td></tr>
+<tr><td><code id="revision">revision</code></td>
+<td>
+<p>Expected session revision. A stale action fails without an edit.</p>
+</td></tr>
+<tr><td><code id="directory">directory</code></td>
+<td>
+<p>Empty or new directory for the offline session.
+Run Rscript replay.R inside the directory. The style file contains a
+list of commands. Apply each with do.call(zaction, c(list(s), command)).</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A session with the current panel, inspection and edit history.
+<code>zviews()</code> returns a printable mosaic. <code>zrecipe()</code> returns reusable
+edits and <code>zexport()</code> writes an offline copy of the supplied arrays
+with an R script. Share the directory only when redistribution is permitted.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>a &lt;- array(1:60,c(3,4,5))
+s &lt;- zexplore(zplot(a[,,1]),series=a,source="Five sample grids")
+s &lt;- zaction(s,"select",x=2,y=1)
+s$inspection
+zviews(s)
+</code></pre>
+
+</article></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

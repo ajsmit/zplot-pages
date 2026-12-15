@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zstack() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zstack()</h1><p class="lead">Plot asymmetric intervals, steps and events</p>
+
+<h3>Description</h3>
+
+<p>Plot asymmetric intervals, steps and events
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zinterval(
+  x,
+  y,
+  xmin = x,
+  xmax = x,
+  ymin = y,
+  ymax = y,
+  title = NULL,
+  xlab = "",
+  ylab = "",
+  colour = "#155779"
+)
+
+zstairs(breaks, y, title = NULL, xlab = "", ylab = "", colour = "#155779")
+
+zeventplot(x, title = NULL, xlab = "", colour = "#155779")
+
+zstack(x, values, colours = NULL, title = NULL, xlab = "", ylab = "")
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="x">x</code>, <code id="y">y</code></td>
+<td>
+<p>Coordinates of estimates. For stairs use one y per bin.
+Event trains take a named list of numeric positions as x.</p>
+</td></tr>
+<tr><td><code id="xmin">xmin</code>, <code id="xmax">xmax</code>, <code id="ymin">ymin</code>, <code id="ymax">ymax</code></td>
+<td>
+<p>Lower and upper endpoints. Missing endpoints
+suppress the interval on the affected axis.</p>
+</td></tr>
+<tr><td><code id="title">title</code>, <code id="xlab">xlab</code>, <code id="ylab">ylab</code></td>
+<td>
+<p>Panel title and axis labels.</p>
+</td></tr>
+<tr><td><code id="colour">colour</code></td>
+<td>
+<p>Line colour.</p>
+</td></tr>
+<tr><td><code id="breaks">breaks</code></td>
+<td>
+<p>Increasing bin boundaries.</p>
+</td></tr>
+<tr><td><code id="values">values</code></td>
+<td>
+<p>Non-negative matrix of contributions, one row per x.
+A missing contribution interrupts every area at that position.</p>
+</td></tr>
+<tr><td><code id="colours">colours</code></td>
+<td>
+<p>Fill colours in column order.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A panel. Stacked areas include the cumulative values in cumulative.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>zinterval(1:3,c(3,7,5),ymin=c(1,4,4),ymax=c(4,8,6))
+zstairs(c(1,2,4,5),c(2,4,1))
+zeventplot(list(North=c(1,4,5),South=c(2,3)))
+</code></pre>
+
+<h3>Worked examples</h3><ul><li><a href="../examples/e043.html">Monthly sample coverage</a></li></ul></article></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

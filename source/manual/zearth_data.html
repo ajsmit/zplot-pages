@@ -1,0 +1,87 @@
+<!DOCTYPE html><html><head><title>R: Prepare reusable Natural Earth map data</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zearth_data {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Prepare reusable Natural Earth map data</h2>
+
+<h3>Description</h3>
+
+<p>The package includes the 1:110 million layers. Other scales and bathymetry
+require local ZIP archives or explicit permission to download missing files.
+Each file must match the SHA-256 digest in the package source list. Files
+persist until removed by the user. Existing files are never refreshed.
+A prepared object includes the geometry, so redrawing works offline.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zearth_data(
+  scale = 110,
+  layers = c("land", "rivers", "lakes", "coast"),
+  depths = NULL,
+  cache = tools::R_user_dir("zplot", "cache"),
+  download = FALSE
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="scale">scale</code></td>
+<td>
+<p>Map scale denominator in millions. Choose 110, 50 or 10.</p>
+</td></tr>
+<tr><td><code id="layers">layers</code></td>
+<td>
+<p>A selection of <code>"land"</code>, <code>"coast"</code>, <code>"lakes"</code>, <code>"rivers"</code> and
+<code>"borders"</code> (international land boundaries). Islands belong to land.</p>
+</td></tr>
+<tr><td><code id="depths">depths</code></td>
+<td>
+<p>Optional depths in metres, positive down. Choose 200 and/or
+multiples of 1000 up to 10000. Natural Earth supplies generalised polygons
+at 1:10 million only. These are for cartographic context.</p>
+</td></tr>
+<tr><td><code id="cache">cache</code></td>
+<td>
+<p>Local directory for the optional Natural Earth ZIP files.</p>
+</td></tr>
+<tr><td><code id="download">download</code></td>
+<td>
+<p>Allow downloading missing files from Natural Earth.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A collection of map layers and source records for <code>zearth()</code>.
+</p>
+
+
+<h3>References</h3>
+
+<p><a href="https://www.naturalearthdata.com/">https://www.naturalearthdata.com/</a> and
+<a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-bathymetry/">https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-bathymetry/</a>.
+</p>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

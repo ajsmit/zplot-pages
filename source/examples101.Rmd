@@ -1,0 +1,197 @@
+## +hill
+h <- volcano[nrow(volcano):1,]
+x <- 10*(seq_len(ncol(h))-1)
+y <- 10*(seq_len(nrow(h))-1)
+a <- zplot(h,coords=list(y=y,x=x),units="m",aspect="equal",xlab="Easting (m)",ylab="Northing (m)")
+## e061 | Earth science | Steep slopes on Maunga Whau | Reverse the stored rows to place north at the top. Use metre coordinates before calculating slope angles.
+@hill
+fig <- zterrain(a,"slope")
+## e062 | Earth science | Direction of descent | Use a cyclic palette for aspect so adjacent bearings around north have similar colours.
+@hill
+fig <- zterrain(a,"aspect")
+fig$palette <- hcl(h=seq(0,360,length.out=256),c=55,l=65)
+## e063 | Earth science | Changing the illumination | Compare shaded relief for opposite azimuths. Apparent depth changes even though the elevations remain fixed.
+@hill
+f <- function(az) zterrain(a,"relief",azimuth=az,altitude=35)
+fig <- zfigure(f(315),f(135),ncol=2,title="North-west and south-east illumination")
+## e064 | Earth science | A simulated excavation | Lower a circular patch by two metres and compare cell heights with the original surface. Inspect the cut and fill volumes.
+@hill
+b <- a
+patch <- outer(y,x,function(y,x) (x-250)^2+(y-430)^2<70^2)
+b$z[patch] <- b$z[patch]-2
+fig <- zterrain(b,"difference",reference=a)
+print(fig$volume)
+## e065 | Earth science | Visibility from a lookout | Place the observer two metres above a selected grid cell. The visibility calculation uses only the elevation surface.
+@hill
+fig <- zterrain(a,"viewshed",observer=c(300,400,2))
+## e066 | Earth science | Index contours and hachures | Add short downhill ticks along selected contours. Retain the unmodified elevation matrix for later analysis.
+@hill
+p <- zplot(h,coords=list(y=y,x=x),contours=seq(100,190,5),index_contours=seq(100,180,20),contour_labels=TRUE,cmap="forest",aspect="equal")
+fig <- zrelief(p,hachures="down",every=3,repeat_mm=35)
+## e067 | Earth science | A surface coloured by slope | Use measured elevations for the geometry and calculated slope for colour. Exaggerate the vertical dimension by a factor of two.
+@hill
+s <- zterrain(a,"slope")
+fig <- zcamera(zsurface(h,x,y,values=s$z,label="Slope (degrees)"),exaggeration=2)
+## e068 | Earth science | Two views of one relief model | Change only the camera azimuth to compare opposite flanks. Keep the same vertical exaggeration for both views.
+@hill
+scene <- zsurface(h,x,y,wire=TRUE,label="Elevation (m)")
+fig <- zmosaic(zcamera(scene,azimuth=45,exaggeration=2),zcamera(scene,azimuth=225,exaggeration=2),ncol=2)
+## e069 | Earth science | Strikes and dips | Add simulated bedding measurements at three survey positions. The numerical labels give dip angles.
+@hill
+fig <- zsymbol(a,c(120,310,480),c(230,500,620),"bedding",size=6,strike=c(30,75,120),dip=c(15,30,55),colour="white")
+## e070 | Earth science | A fault crossing a survey | Compare a toothed fault with a plain geological contact. The linework is simulated and bears no geological interpretation for the cone.
+@hill
+fig <- zline(a,c(40,260,580),c(120,430,670),"fault",colour="white") |> zline(c(40,270,550),c(330,640,770),"contact",colour="white")
+## +eco
+data("dune",package="vegan")
+data("dune.env",package="vegan")
+g <- dune.env$Management
+ab <- as.matrix(dune)
+i <- order(colSums(ab),decreasing=TRUE)[1:3]
+## e071 | Ecology | Community composition by management | Calculate Bray–Curtis dissimilarities from the dune vegetation scores. Use the first two coordinates for a descriptive ordination.
+@eco
+xy <- cmdscale(vegan::vegdist(ab),k=2)
+colnames(xy) <- c("Axis 1","Axis 2")
+fig <- zordination(xy,g,labels=rownames(dune))
+## e072 | Ecology | Observed richness across sites | Count species with positive scores in each quadrat. Overlay the site values on management-specific boxes.
+@eco
+rich <- rowSums(ab>0)
+fig <- zdistribution(rich,"box",g,raw=TRUE,title="Species per site")
+## e073 | Ecology | Three abundant species | Normalise the selected species within each quadrat. Omit sites where none of the three species occurred.
+@eco
+part <- ab[,i]
+fig <- zternary(part[rowSums(part)>0,],normalise=TRUE)
+## e074 | Ecology | Species in management order | Arrange quadrats by management before plotting abundance scores. The sorting index recovers the original site numbers.
+@eco
+j <- order(g)
+mat <- t(ab[j,i])
+colnames(mat) <- NULL
+fig <- zabundance(mat)
+print(j)
+## e075 | Ecology | Co-occurrence in a presence matrix | Convert abundance scores to presence. Each matrix cell counts sites where both species occurred.
+@eco
+p <- 1*(ab[,i]>0)
+fig <- zplot(crossprod(p),label="Shared sites",xlab="Species index",ylab="Species index")
+print(colnames(p))
+## e076 | Ecology | A similarity tree | Convert a complete-linkage classification to a phylo object for display. Branches describe clustering of sites by community composition.
+@eco
+hc <- hclust(vegan::vegdist(ab))
+fig <- ztree(ape::as.phylo(hc),title="Dune vegetation sites")
+## e077 | Ecology | Survey effort and non-detection | Distinguish zero counts from unsurveyed stations. Mark low positive counts separately from absences.
+set.seed(3)
+a <- matrix(rpois(48,2),4,dimnames=list(LETTERS[1:4],NULL))
+effort <- c(0,2,1,2,1,2,0,1,1,1,2,1)
+fig <- zabundance(a,effort,below=a==1)
+## e078 | Ecology | Mixing two sediment sources | Connect mixtures of two end members in a ternary diagram. Check that all compositions sum to one.
+f <- seq(0,1,.1)
+a <- outer(f,c(.7,.2,.1))+outer(1-f,c(.1,.3,.6))
+stopifnot(all(abs(rowSums(a)-1)<1e-9))
+fig <- zternary(a,labels=c("Sand","Silt","Clay"),type="line")
+## e079 | Ecology | Density of ternary observations | Generate positive simulated masses and normalise each sample separately. Compare counts with the total sample size.
+set.seed(33)
+parts <- matrix(rgamma(3000,shape=rep(c(4,3,2),each=1000)),ncol=3)
+fig <- zternary(parts,normalise=TRUE,type="density",labels=c("Sand","Silt","Clay"))
+stopifnot(sum(fig$counts)==1000)
+## e080 | Ecology | Seasonal flowering observations | Bin simulated observation days within a year. Wrapping December and January keeps the seasonal boundary continuous.
+set.seed(108)
+d <- rnorm(300,360,46)%%365
+fig <- zpolar(d,type="histogram",period=365,breaks=seq(0,365,length.out=25),title="Observations by day of year")
+## +sea
+file <- rzarr::zarr_example_netcdf("profiles")
+slice <- function(i,k=1) zplot(file,variable="temperature",index=list(time=i,depth=k))
+## +ostia
+store <- rzarr::zarr_example(example="ostia")
+sst <- rzarr::zarr_lazy(store,"sea_surface_temperature")
+## e081 | Ocean and air | A winter departure at five metres | Compare July potential temperature with the mean of twelve monthly fields. Each month receives equal weight and missing months invalidate a cell.
+@sea
+a <- lapply(1:12,function(i) slice(i)$z)
+p <- slice(7)
+fig <- zplot(a[[7]]-Reduce("+",a)/12,coords=list(lat=p$y,lon=p$x),cmap="anomaly",limits=c(-5,5),label="July departure (K)")
+## e082 | Ocean and air | Difference between depths | Check the selected depth coordinates before subtracting the deeper layer from the shallow layer. A positive difference indicates warmer surface water.
+@sea
+p <- slice(1,1)
+q <- slice(1,10)
+print(c(p$selection$depth,q$selection$depth))
+fig <- zplot(p$z-q$z,coords=list(lat=p$y,lon=p$x),label="Difference (K)")
+## e083 | Ocean and air | A time–depth section | Select one geographic position in the four-dimensional array. A common colour scale follows the vertical structure across months.
+@sea
+fig <- zplot(file,variable="temperature",index=list(lon=2,lat=3),contours=c(285,290),contour_labels=TRUE,cmap="thermal",label="Potential temperature (K)")
+## e084 | Ocean and air | Two views of a coastal front | Compare the first and last days of November on a common scale with a single isotherm. The dates refer to the supplied OSTIA sample.
+@ostia
+fig <- zpanels(sst,"time",as.Date(c("2019-11-01","2019-11-30")),ncol=2,contours=20,cmap="thermal",limits=c(16,28))
+## e085 | Ocean and air | A section with a coverage gap | Select one longitude, remove five dates and mark the gap. Hatching distinguishes unavailable observations from cold water.
+@ostia
+p <- zplot(sst,index=list(lon=30),cmap="thermal")
+p$z[,11:15] <- NA
+fig <- zmissing(p)
+## e086 | Ocean and air | Temperature change over a fortnight | Use only cells with observations on both dates. Trace the zero contour to locate the boundary between warming and cooling.
+@ostia
+p <- zplot(sst,index=list(time=1))
+q <- zplot(sst,index=list(time=15))
+fig <- zplot(q$z-p$z,coords=list(lat=p$y,lon=p$x),cmap="anomaly",limits=c(-5,5),contours=0,label="Change (°C)")
+## e087 | Ocean and air | Warm days per observed day | Divide the number of days above 20 °C by the number of valid days. Exclude cells with fewer than twenty observations.
+@ostia
+cube <- simplify2array(lapply(1:30,function(i) zplot(sst,index=list(time=i))$z))
+n <- apply(is.finite(cube),1:2,sum)
+p <- apply(cube>20,1:2,sum,na.rm=TRUE)/n
+p[n<20] <- NA
+a <- zplot(sst,index=list(time=1))
+fig <- zplot(p,coords=list(lat=a$y,lon=a$x),limits=c(0,1),label="Fraction above 20 °C")
+## e088 | Ocean and air | Simulated temperature and salinity | Trace a depth sequence through temperature–salinity space. Use depth as a third variable in the display.
+depth <- seq(0,300,10)
+temp <- 9+11*exp(-depth/80)
+salt <- 34.5+.4*cos(depth/95)
+fig <- zts(temp,salt,depth)
+## e089 | Ocean and air | A skewed temperature sounding | Compare simulated temperature and dew point at standard pressure levels. Narrow separation identifies layers close to saturation.
+p <- c(1000,925,850,700,600,500,400,300,250,200)
+a <- c(26,21,17,8,1,-8,-21,-36,-44,-55)
+fig <- zskewt(p,a,a-c(3,1,2,9,12,8,6,4,7,9))
+## e090 | Ocean and air | A curved satellite swath | Supply all four corner positions for each simulated grid cell. Curvature in the mesh reflects the sampling geometry.
+i <- 0:16
+j <- 0:20
+lon <- outer(i,j,function(i,j) 12+.3*j+.1*i)
+lat <- outer(i,j,function(i,j) -37+.3*i+.15*sin(j/4))
+centre <- function(x) (x[-1,-1]+x[-1,-ncol(x)]+x[-nrow(x),-1]+x[-nrow(x),-ncol(x)])/4
+fig <- zmesh(sin(centre(lon))+cos(centre(lat)),lon,lat,projection="mercator",coast=FALSE,label="Simulated signal")
+## +body
+u <- seq(-2,2,length.out=29)
+r <- outer(u,u,function(y,x) (x-.4*y)^2+y^2)
+v <- outer(r,u,function(r,z) exp(-r-2*z^2))
+## e091 | Composition and space | Cross-sections through a volume | Cut the same simulated concentration field along three planes. The selected indices place every plane through the central cell.
+@body
+fig <- zvolume(v,u,u,u,slices=list(x=15,y=15,z=15),limits=c(0,1),label="Concentration")
+## e092 | Composition and space | Threshold sensitivity in three dimensions | Keep the camera and scale fixed. Compare the surfaces bounding concentrations of 0.2 and 0.6 in the simulated body.
+@body
+f <- function(k) zvolume(v,u,u,u,type="iso",level=k,lighting=TRUE,limits=c(0,1),title=paste("Level",k))
+fig <- zmosaic(f(.2),f(.6),ncol=2)
+## e093 | Composition and space | Occupied volume | Count cells above a concentration threshold. Multiply by the cell volume to estimate the occupied volume in cubic grid units.
+@body
+print(sum(v>.35)*diff(u)[1]^3)
+fig <- zvolume(v,u,u,u,type="blocks",level=.35,limits=c(0,1))
+## e094 | Composition and space | Spatial observations at depth | Colour simulated samples by their distance from a dipping plane. Depth increases downwards.
+set.seed(71)
+x <- matrix(runif(1800),ncol=3)
+d <- abs(x[,3]-.5*x[,1]-.2)/sqrt(1.25)
+fig <- zobjects(points=x,values=d,down=TRUE,label="Distance")
+## e095 | Composition and space | A geodesic over the Pacific | Connect two port coordinates by a geodesic. Change the map centre to place the Pacific crossing within one panel.
+line <- function(k) zbasemap(central_longitude=k) |> zroute(c(140,-122),c(35,38),colour="#BD4325",width=.65)
+fig <- zfigure(line(0),line(180),ncol=1,title="Greenwich and Pacific centres",font=8)
+## e096 | Composition and space | Equal radii at different latitudes | Compare the page shape of equal geodesic circles along a meridian. Projection distortion varies with latitude.
+fig <- zbasemap(projection="robinson")
+for(y in seq(-60,60,30)) fig <- zcircle(fig,-25,y,1100,colour="#BC3E24",width=.55)
+## e097 | Composition and space | A shared legend with empty groups | Retain a species colour when one panel lacks that species. Mark a third, entirely empty facet.
+d <- iris
+d$site <- factor(ifelse(d$Species=="setosa","Upper","Lower"),levels=c("Upper","Lower","Absent"))
+fig <- zfacet(d,"Sepal.Length","Petal.Length","site",group="Species",ncol=2)
+## e098 | Composition and space | Two measures of spread | Place a joint portrait beside marginal cumulative distributions. Use a named two-row span to give the relationship more room.
+x <- faithful$eruptions
+y <- faithful$waiting
+fig <- zlayout(c("AB","AC"),A=zplot(x,y,type="scatter",xlab="Duration",ylab="Wait"),B=zempirical(x,xlab="Duration (min)"),C=zempirical(y,xlab="Wait (min)"))
+## e099 | Composition and space | Lightness and contour position | Compare the same contour positions on coloured and monochrome backgrounds. Inspect whether the levels remain legible.
+p <- zplot(volcano,contours=seq(110,180,10),contour_labels=TRUE,label="Elevation (m)")
+fig <- zmosaic(zstyle(p,"scientific"),zstyle(p,"monochrome"),ncol=2)
+## e100 | Composition and space | A still from a changing field | Use one movie specification to reproduce the selected simulated wave phase. Keep colour limits fixed through the sequence.
+u <- seq(-pi,pi,length.out=80)
+frame <- function(k) zplot(outer(u,u,function(y,x) sin(x+.3*k)*cos(y)),limits=c(-1,1),cmap="anomaly")
+movie <- zmovie(frame,1:12,title="Simulated wave phase")
+fig <- zstill(movie,7)

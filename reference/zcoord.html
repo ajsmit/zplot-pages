@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zcoord() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zcoord()</h1><p class="lead">Describe the coordinates of an R array</p>
+
+<h3>Description</h3>
+
+<p>Use in the named <code>coords</code> list of <code>zplot()</code>. NetCDF files and local Zarr
+stores can supply the same information through CF coordinate attributes.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zcoord(
+  values,
+  units = NULL,
+  standard_name = NULL,
+  positive = NULL,
+  bounds = NULL,
+  calendar = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="values">values</code></td>
+<td>
+<p>Numeric centres, dates or date-times in array order.</p>
+</td></tr>
+<tr><td><code id="units">units</code></td>
+<td>
+<p>Axis units. For time offsets include the reference date.</p>
+</td></tr>
+<tr><td><code id="standard_name">standard_name</code></td>
+<td>
+<p>CF coordinate name, e.g. <code>"air_pressure"</code>.</p>
+</td></tr>
+<tr><td><code id="positive">positive</code></td>
+<td>
+<p>Direction of increasing vertical coordinates, <code>"up"</code> or
+<code>"down"</code>. Pressure and depth increase downwards by default.</p>
+</td></tr>
+<tr><td><code id="bounds">bounds</code></td>
+<td>
+<p>A vector of consecutive cell edges in coordinate order, or
+a matrix with two columns and one row per cell. Use the same units as
+the centres. Time intervals may have gaps. Other cells share edges.</p>
+</td></tr>
+<tr><td><code id="calendar">calendar</code></td>
+<td>
+<p>Calendar for numeric time offsets. Model calendars require
+CFtime. Supported names include <code style="white-space: pre;">&#8288;360_day&#8288;</code>, <code>noleap</code> and <code>all_leap</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>The coordinate vector with metadata for zplot.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>level &lt;- zcoord(c(5, 20, 60), "m", "depth", bounds = c(0, 10, 30, 90))
+zplot(matrix(1:12, 3), coords = list(level = level, lon = 10:13))
+</code></pre>
+
+</article></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

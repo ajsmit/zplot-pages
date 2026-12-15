@@ -1,0 +1,97 @@
+<!DOCTYPE html><html><head><title>R: Plot a periodogram, vector phase, correlations or model...</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zspectrum {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Plot a periodogram, vector phase, correlations or model diagnostics</h2>
+
+<h3>Description</h3>
+
+<p>The periodogram uses the positive frequencies and density convention of
+<code>stats::spec.pgram()</code> with no padding or taper. The sampling interval
+determines the frequency scale. Phase is measured clockwise from north.
+Calm vectors have no direction. The correlation matrix uses finite pairs
+separately for each coefficient. Constant columns have undefined correlation.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zspectrum(x, interval = 1, unit = "day", detrend = TRUE, title = NULL)
+
+zphase(east, north, title = NULL)
+
+zcorrelation(x, title = NULL)
+
+zdiagnostics(fit)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="x">x</code></td>
+<td>
+<p>Numeric series at regular intervals, or a numeric matrix or data
+frame with observations in rows for correlations.</p>
+</td></tr>
+<tr><td><code id="interval">interval</code></td>
+<td>
+<p>Positive time between observations in the stated unit.</p>
+</td></tr>
+<tr><td><code id="unit">unit</code></td>
+<td>
+<p>Time unit for the frequency axis.</p>
+</td></tr>
+<tr><td><code id="detrend">detrend</code></td>
+<td>
+<p>Remove a fitted linear trend before computing the spectrum.</p>
+</td></tr>
+<tr><td><code id="title">title</code></td>
+<td>
+<p>Optional heading.</p>
+</td></tr>
+<tr><td><code id="east">east</code>, <code id="north">north</code></td>
+<td>
+<p>Paired vector components in the same units.</p>
+</td></tr>
+<tr><td><code id="fit">fit</code></td>
+<td>
+<p>An unweighted linear model with a single response.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A panel with the spectrum, phase in degrees or pair counts
+in the spectrum, phase or pairs component. Diagnostics return a
+four-panel figure with internally standardised residuals.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>zspectrum(sin(2*pi*(1:96)/12), unit="hour")
+zphase(c(1,0,-1), c(0,2,1))
+zcorrelation(iris[1:4])
+zdiagnostics(stats::lm(dist ~ speed, data=cars))
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

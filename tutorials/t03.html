@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One array, two questions · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="book"><aside><span class="tag">Beginners</span><a href="../tutorials/t01.html">01 &nbsp; Which side of the hill?</a><a href="../tutorials/t02.html">02 &nbsp; A survey is a sequence</a><a href="../tutorials/t03.html" aria-current="page">03 &nbsp; One array, two questions</a><a href="../tutorials/t04.html">04 &nbsp; What does grey mean?</a><a href="../tutorials/t05.html">05 &nbsp; When two colours mean the same value</a><span class="tag">Building analyses</span><a href="../tutorials/t06.html">06 &nbsp; Find the right water column</a><a href="../tutorials/t07.html">07 &nbsp; A Zarr slice through a moving front</a><a href="../tutorials/t08.html">08 &nbsp; Crossing the date line</a><a href="../tutorials/t09.html">09 &nbsp; Where should a contour go?</a><a href="../tutorials/t10.html">10 &nbsp; Agreement among ensemble members</a><span class="tag">Applied analyses</span><a href="../tutorials/t11.html">11 &nbsp; Which way is the wind blowing?</a><a href="../tutorials/t12.html">12 &nbsp; A field survey of plant communities</a><a href="../tutorials/t13.html">13 &nbsp; How long did the warm spell last?</a><a href="../tutorials/t14.html">14 &nbsp; Inside a three-dimensional field</a><a href="../tutorials/t15.html">15 &nbsp; A figure for a paper</a></aside><article>
+<span class="tag">Lesson 03 of 15   /   Beginners</span><h1>One array, two questions</h1><p class="lead">Where is the strongest simulated signal on day six, and how long does the signal persist at one station? We can answer both questions from a single array. Choose which dimensions to keep before you draw the figure.</p><p class="fine">Load zplot. <a href="../design.html#installation">Setup instructions</a></p>
+<h2>Build a moving patch</h2><p>Let the patch move one grid interval per day along the horizontal axis. Use row positions for northing, columns for easting and the final dimension for time. The distances below are in kilometres.</p><pre><code>library(zplot)
+y &lt;- 0:20
+x &lt;- 0:30
+day &lt;- 1:15
+a &lt;- simplify2array(lapply(day,function(d) {
+  outer(y,x,function(y,x) exp(-((x-d-5)^2+(y-10)^2)/18))
+}))
+print(dim(a))</code></pre>
+<h2>Take two slices</h2><p>Select the sixth day for a map in local coordinates. The second panel follows row eleven and column twelve through time. In R those indices refer to distances of ten and eleven kilometres because the coordinate sequences begin at zero.</p><pre><code>xy &lt;- list(y=y,x=x,time=day)
+p &lt;- zplot(a,coords=xy,index=list(time=6),title=&quot;Day 6&quot;,
+           label=&quot;Signal&quot;,xlab=&quot;East (km)&quot;,ylab=&quot;North (km)&quot;)
+q &lt;- zplot(a,coords=xy,index=list(y=11,x=12),type=&quot;line&quot;,
+           xlab=&quot;Day&quot;,ylab=&quot;Signal&quot;,title=&quot;Fixed station&quot;)
+fig &lt;- zfigure(p,q,ncol=2,font=9)
+print(fig)</code></pre>
+<figure><a href="../img/t03.png"><img src="../img/t03.png" alt="One array, two questions. The two panels intersect at a single measurement. Checking the shared value is a useful habit when you rearrange dimensions or select a subset before a plot."></a></figure><p>The two panels intersect at a single measurement. Checking the shared value is a useful habit when you rearrange dimensions or select a subset before a plot.</p>
+<div class="callout"><h3>Try this yourself</h3><p>At what time should the maximum reach a station two kilometres farther east? Verify the original intersection and your prediction directly from the array.</p>
+<details><summary>Compare your answer</summary><pre><code>stopifnot(p$z[11,12]==q$y[6],q$y[6]==a[11,12,6])
+print(which.max(a[11,14,]))</code></pre><p>The model prescribes a speed of one kilometre per day. Real station records also depend on changing patch intensity, so a lag alone cannot establish transport speed.</p></details></div>
+<a class="button" href="../code/t03.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/04-data-in-R.html">Tangled Bank · data in R</a></p>
+<div class="row"><a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a></div><div class="pager"><a href="t02.html">← A survey is a sequence</a><a href="t04.html">What does grey mean? →</a></div></article></div></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

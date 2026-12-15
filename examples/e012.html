@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Distance weighting · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="paper wide"><span class="tag">012   /   Sampling</span><h1>Distance weighting</h1><p class="lead">Change the exponent from one to four. The higher power gives the nearest stations more influence.</p><figure><a href="../img/e012.png"><img src="../img/e012.png" alt="Distance weighting. Change the exponent from one to four. The higher power gives the nearest stations more influence."></a></figure><div class="tools"><a class="button" href="../code/e012.R" download>Download R script ↓</a><a class="button" href="../img/e012.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><pre><code># Distance weighting
+# Change the exponent from one to four. The higher power gives the nearest stations more influence.
+library(zplot)
+set.seed(207)
+x &lt;- runif(85)
+y &lt;- runif(85)
+z &lt;- sin(5 * x) + cos(4 * y) + rnorm(85, 0, .12)
+gx &lt;- seq(0, 1, length.out = 60)
+fit &lt;- function(k) zgrid(x, y, z, gx, gx, &quot;idw&quot;, power = k)
+fig &lt;- zfigure(fit(1), fit(4), ncol = 2, share = TRUE, assume_same_units = TRUE, title = &quot;Simulated stations, powers 1 and 4&quot;)
+
+zsave(fig, &quot;e012.png&quot;, 168, 121, dpi = 165)</code></pre></details>
+<p class="fine">Run the script in a writable directory. It exports the figure there. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zgrid.html"><code>zgrid()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="e011.html">← Nearest station domains</a><a href="e013.html">A finite search radius →</a></div></div></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

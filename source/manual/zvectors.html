@@ -1,0 +1,151 @@
+<!DOCTYPE html><html><head><title>R: Draw currents, winds and meteorological wind barbs</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zvectors {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Draw currents, winds and meteorological wind barbs</h2>
+
+<h3>Description</h3>
+
+<p>Components always describe motion towards the destination. Bearings are
+clockwise from north and describe the origin when from is TRUE. Barbs
+point into the wind. One pennant represents 50 knots, a full barb 10 and
+a short barb 5. Rounding uses the nearest five knots with ties upwards.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zvectors(
+  plot,
+  u = NULL,
+  v = NULL,
+  x = NULL,
+  y = NULL,
+  speed = NULL,
+  bearing = NULL,
+  from = FALSE,
+  angle = 0,
+  stagger = c("centres", "faces"),
+  reference = 1,
+  length_mm = 7,
+  spacing_mm = 5,
+  colour = "#183D50",
+  units = "m/s",
+  constant = FALSE,
+  key = TRUE
+)
+
+zbarbs(
+  plot,
+  u = NULL,
+  v = NULL,
+  x = NULL,
+  y = NULL,
+  speed = NULL,
+  bearing = NULL,
+  units = c("knots", "m/s"),
+  angle = 0,
+  stagger = c("centres", "faces"),
+  length_mm = 7,
+  spacing_mm = 9,
+  colour = "#153448",
+  hemisphere = NULL,
+  variable = FALSE,
+  gust = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>Panel to annotate.</p>
+</td></tr>
+<tr><td><code id="u">u</code>, <code id="v">v</code></td>
+<td>
+<p>East and north components as vectors, matrices or field panels.</p>
+</td></tr>
+<tr><td><code id="x">x</code>, <code id="y">y</code></td>
+<td>
+<p>Station vectors or grid centres, defaulting to the panel axes.</p>
+</td></tr>
+<tr><td><code id="speed">speed</code>, <code id="bearing">bearing</code></td>
+<td>
+<p>Alternative speeds and directions in degrees.</p>
+</td></tr>
+<tr><td><code id="from">from</code></td>
+<td>
+<p>Interpret supplied bearings as origins and draw towards origins.</p>
+</td></tr>
+<tr><td><code id="angle">angle</code></td>
+<td>
+<p>Counterclockwise rotation of grid east from true east in degrees.</p>
+</td></tr>
+<tr><td><code id="stagger">stagger</code></td>
+<td>
+<p>Use faces for an explicit average of adjacent face velocities.</p>
+</td></tr>
+<tr><td><code id="reference">reference</code></td>
+<td>
+<p>Speed represented by length_mm.</p>
+</td></tr>
+<tr><td><code id="length_mm">length_mm</code>, <code id="spacing_mm">spacing_mm</code></td>
+<td>
+<p>Reference length and minimum spacing on the page.</p>
+</td></tr>
+<tr><td><code id="colour">colour</code></td>
+<td>
+<p>Stroke colour.</p>
+</td></tr>
+<tr><td><code id="units">units</code></td>
+<td>
+<p>Speed units. Barbs accept knots or m/s.</p>
+</td></tr>
+<tr><td><code id="constant">constant</code></td>
+<td>
+<p>Use uniform lengths and colour arrows by speed.</p>
+</td></tr>
+<tr><td><code id="key">key</code></td>
+<td>
+<p>Draw the reference arrow.</p>
+</td></tr>
+<tr><td><code id="hemisphere">hemisphere</code></td>
+<td>
+<p>Feather side for winds on a non-geographic diagram.</p>
+</td></tr>
+<tr><td><code id="variable">variable</code></td>
+<td>
+<p>Logical vector for variable direction reports.</p>
+</td></tr>
+<tr><td><code id="gust">gust</code></td>
+<td>
+<p>Optional peak gust speed in the supplied units. Gust labels use knots.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>Panel with physical components and a direction layer.
+</p>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

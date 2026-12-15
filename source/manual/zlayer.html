@@ -1,0 +1,150 @@
+<!DOCTYPE html><html><head><title>R: Add a spatial layer to a geographic field</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zlayer {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Add a spatial layer to a geographic field</h2>
+
+<h3>Description</h3>
+
+<p>Add stations, survey tracks or filled polygons over a longitude and
+latitude field. Layers appear in call order above the field and its
+contours. A polygon can cover missing-data hatching over land while
+leaving water visible through holes. Use <code>coast = FALSE</code> in <code>zmap()</code>
+when supplying a coastline of your choice. Points use the location of
+their centre for inclusion. Lines follow the shorter longitude interval
+between consecutive vertices. Split pole-enclosing polygons in advance.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zlayer(
+  plot,
+  data,
+  type = c("auto", "points", "lines", "polygons"),
+  x = "lon",
+  y = "lat",
+  group = NULL,
+  source_crs = NULL,
+  label = NULL,
+  colour = "#263843",
+  fill = NULL,
+  width_mm = 0.2,
+  size_mm = 2.4,
+  size_by = NULL,
+  size_max = NULL,
+  alpha = 1,
+  visible = TRUE,
+  site = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>A longitude and latitude field from <code>zplot()</code> or <code>zmap()</code>.</p>
+</td></tr>
+<tr><td><code id="data">data</code></td>
+<td>
+<p>An sf or sfc object containing one geometry type (including
+multipart features), or a data frame with numeric coordinates.</p>
+</td></tr>
+<tr><td><code id="type">type</code></td>
+<td>
+<p>For tables, use <code>"points"</code> or <code>"lines"</code>. For spatial objects
+the default uses the geometry type.</p>
+</td></tr>
+<tr><td><code id="x">x</code>, <code id="y">y</code></td>
+<td>
+<p>Coordinate column names for a table, in x then y order.</p>
+</td></tr>
+<tr><td><code id="group">group</code></td>
+<td>
+<p>Optional column identifying separate lines in a table.
+Rows retain their order. Missing coordinate pairs interrupt a track.</p>
+</td></tr>
+<tr><td><code id="source_crs">source_crs</code></td>
+<td>
+<p>Coordinate reference system of the added layer, required
+for tables and geometry without a declared reference system.</p>
+</td></tr>
+<tr><td><code id="label">label</code></td>
+<td>
+<p>Optional description for the layer key.</p>
+</td></tr>
+<tr><td><code id="colour">colour</code>, <code id="fill">fill</code></td>
+<td>
+<p>Stroke and interior colours. Use NA for no stroke or fill.</p>
+</td></tr>
+<tr><td><code id="width_mm">width_mm</code></td>
+<td>
+<p>Stroke width in millimetres.</p>
+</td></tr>
+<tr><td><code id="size_mm">size_mm</code></td>
+<td>
+<p>Station diameter in millimetres at the reference value.</p>
+</td></tr>
+<tr><td><code id="size_by">size_by</code></td>
+<td>
+<p>Optional numeric station column. Symbol area is proportional
+to its non-negative values. Supply the units in <code>label</code>.</p>
+</td></tr>
+<tr><td><code id="size_max">size_max</code></td>
+<td>
+<p>Reference value for station area. Defaults to the largest
+value. Use the same reference and diameter across panels for comparisons.</p>
+</td></tr>
+<tr><td><code id="alpha">alpha</code></td>
+<td>
+<p>Opacity from zero to one.</p>
+</td></tr>
+<tr><td><code id="visible">visible</code></td>
+<td>
+<p>Draw the layer and its key.</p>
+</td></tr>
+<tr><td><code id="site">site</code></td>
+<td>
+<p>Optional column of names or numbers for point labels. Labels
+use white backgrounds. Placement considers points and earlier labels
+in the same layer. A warning reports labels that do not fit.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A field panel with a list of spatial layers in <code>layers</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
+  p &lt;- zplot(matrix(1:100, 10), coords = list(lat = seq(-37, -36, length.out = 10),
+             lon = seq(174, 175, length.out = 10)), cmap = "forest")
+  sites &lt;- data.frame(lon = c(174.2, 174.7), lat = c(-36.4, -36.8))
+  zlayer(p, sites, source_crs = 4326, label = "Example stations")
+}
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

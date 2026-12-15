@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A GODAS transect · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="paper wide"><span class="tag">Gallery   /   50</span><h1>A GODAS transect</h1><p class="lead">NOAA GODAS temperature, station series, vertical profile and transect.</p><figure><a href="../img/linked-godas.png"><img src="../img/linked-godas.png" alt="A GODAS transect. NOAA GODAS temperature, station series, vertical profile and transect"></a></figure><div class="tools"><a class="button" href="../code/linked-godas.R" download>Download R script ↓</a><a class="button" href="../img/linked-godas.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><pre><code># Data supplied with rzarr. Read one map at a time in panel order.
+library(zplot)
+file &lt;- rzarr::zarr_example_netcdf(&quot;profiles&quot;)
+read_session &lt;- function(data,source) {
+    field &lt;- function(t=1,k=1) zplot(data,variable=&quot;temperature&quot;,index=list(depth=k,time=t),
+        cmap=&quot;thermal&quot;,label=&quot;Temperature (K)&quot;)
+    series &lt;- lapply(1:12,function(t) field(t=t))
+    profiles &lt;- lapply(1:25,function(k) field(k=k))
+    time &lt;- do.call(c,lapply(series,function(a) a$selection$time))
+    depth &lt;- unlist(lapply(profiles,function(a) a$selection$depth))
+    first &lt;- series[[1]]
+    values &lt;- function(panels) {
+        stopifnot(all(vapply(panels,function(a)
+            identical(a$x,first$x) &amp;&amp; identical(a$y,first$y) &amp;&amp; identical(a$units,&quot;K&quot;),logical(1))))
+        simplify2array(lapply(panels,function(a) a$z))
+    }
+    p &lt;- zmap(first,projection=&quot;mercator&quot;,coast=FALSE)
+    zexplore(p,series=values(series),profiles=values(profiles),time=time,depth=depth,
+        source=source,attribution=&quot;NOAA GODAS via rzarr. January 2020 at 5 m. Depth in metres.&quot;) |&gt;
+        zaction(&quot;vertex&quot;,x=12.5,y=-33) |&gt;
+        zaction(&quot;vertex&quot;,x=15.5,y=-31)
+}
+ref &lt;- read_session(file,&quot;NetCDF&quot;)
+image_hash &lt;- function(s) {
+    f &lt;- tempfile(fileext=&quot;.png&quot;)
+    zsave(zviews(s),f,185,162,dpi=240)
+    unname(tools::md5sum(f))
+}
+reference &lt;- image_hash(ref)
+for (version in 2:3) {
+    store &lt;- rzarr::zarr_from_netcdf(file,tempfile(),&quot;temperature&quot;,format=version)
+    s &lt;- read_session(rzarr::zarr_lazy(store,&quot;temperature&quot;),paste(&quot;Zarr&quot;,version))
+    stopifnot(isTRUE(all.equal(s$series,ref$series)),isTRUE(all.equal(s$profiles,ref$profiles)),
+        isTRUE(all.equal(s$time,ref$time)),isTRUE(all.equal(s$depth,ref$depth)),
+        isTRUE(all.equal(s$plot$x,ref$plot$x)),isTRUE(all.equal(s$plot$y,ref$plot$y)),
+        isTRUE(all.equal(zviews(s)$items[-1],zviews(ref)$items[-1])),
+        identical(image_hash(s),reference))
+    message(&quot;Zarr &quot;,version,&quot; matches the NetCDF figure &quot;,reference)
+}
+stopifnot(is.finite(ref$inspection$value))
+print(ref$inspection)
+dir.create(&quot;output&quot;,showWarnings=FALSE)
+zsave(zviews(ref),&quot;output/linked-godas.pdf&quot;,185,162)
+if (interactive()) print(zstudio(ref))</code></pre></details>
+<p class="fine">Explicit imports include rzarr. Some original scripts produce several figures. Run the script in an empty working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zaction.html"><code>zaction()</code></a> &nbsp; <a href="../reference/zexplore.html"><code>zexplore()</code></a> &nbsp; <a href="../reference/zmap.html"><code>zmap()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zstudio.html"><code>zstudio()</code></a> &nbsp; <a href="../reference/zviews.html"><code>zviews()</code></a></div><div class="pager"><a href="facets.html">← Unused groups</a><a href="survey-proof.html">Coastal survey →</a></div></div></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

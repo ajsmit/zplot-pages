@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quantiles with unequal weights · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="paper wide"><span class="tag">024   /   Distributions</span><h1>Quantiles with unequal weights</h1><p class="lead">Compare ordinary quartiles with a deliberately length-biased sample. Both panels group plants by species.</p><figure><a href="../img/e024.png"><img src="../img/e024.png" alt="Quantiles with unequal weights. Compare ordinary quartiles with a deliberately length-biased sample. Both panels group plants by species."></a></figure><div class="tools"><a class="button" href="../code/e024.R" download>Download R script ↓</a><a class="button" href="../img/e024.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><pre><code># Quantiles with unequal weights
+# Compare ordinary quartiles with a deliberately length-biased sample. Both panels group plants by species.
+library(zplot)
+x &lt;- iris$Petal.Length
+y &lt;- iris$Petal.Width
+g &lt;- iris$Species
+fig &lt;- zfigure(zdistribution(x, &quot;box&quot;, g, title = &quot;Equal weights&quot;), zdistribution(x, &quot;box&quot;, g, weights = x^2, title = &quot;Squared length weights&quot;), ncol = 2, font = 8)
+
+zsave(fig, &quot;e024.png&quot;, 168, 121, dpi = 165)</code></pre></details>
+<p class="fine">Run the script in a writable directory. It exports the figure there. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zdistribution.html"><code>zdistribution()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="e023.html">← Bandwidth and apparent modes</a><a href="e025.html">Violin and individual records →</a></div></div></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

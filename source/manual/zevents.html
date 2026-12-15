@@ -1,0 +1,68 @@
+<!DOCTYPE html><html><head><title>R: Match supplied thermal events to a daily series</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zevents {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Match supplied thermal events to a daily series</h2>
+
+<h3>Description</h3>
+
+<p>Supply the output of heatwaveR detect_event, or a table with date_start,
+date_peak and date_end and a daily table with t, temp, seas and thresh.
+For heatwave3, select one location and convert date offsets to dates
+using the source calendar. Keep all source columns, including event_no.
+Daily data may also be a named list of temp, seas and thresh time series
+panels selected from NetCDF or Zarr with <code>zplot()</code>. Use Gregorian dates.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zevents(events, daily = NULL, cold = FALSE, units = "°C")
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="events">events</code></td>
+<td>
+<p>Event table or list containing event and climatology.</p>
+</td></tr>
+<tr><td><code id="daily">daily</code></td>
+<td>
+<p>Optional daily measurements and thresholds.</p>
+</td></tr>
+<tr><td><code id="cold">cold</code></td>
+<td>
+<p>TRUE for cold spells.</p>
+</td></tr>
+<tr><td><code id="units">units</code></td>
+<td>
+<p>Temperature units.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A list with matched tables, units and sign convention.
+</p>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

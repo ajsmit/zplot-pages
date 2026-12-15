@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A log response · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="paper wide"><span class="tag">036   /   Models</span><h1>A log response</h1><p class="lead">Use a log transform for strictly positive measurements. Exponentiating a fitted log mean yields a geometric mean.</p><figure><a href="../img/e036.png"><img src="../img/e036.png" alt="A log response. Use a log transform for strictly positive measurements. Exponentiating a fitted log mean yields a geometric mean."></a></figure><div class="tools"><a class="button" href="../code/e036.R" download>Download R script ↓</a><a class="button" href="../img/e036.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><pre><code># A log response
+# Use a log transform for strictly positive measurements. Exponentiating a fitted log mean yields a geometric mean.
+library(zplot)
+d &lt;- subset(airquality, complete.cases(Ozone, Temp, Wind))
+x &lt;- (d$Temp - 32) * 5 / 9
+y &lt;- d$Ozone
+m &lt;- lm(y ~ x)
+u &lt;- seq(min(x), max(x), length.out = 80)
+q &lt;- exp(predict(lm(log(y) ~ x), data.frame(x = u), interval = &quot;confidence&quot;))
+fig &lt;- zribbon(u, q[, 1], q[, 2], q[, 3], xlab = &quot;Temperature (°C)&quot;, ylab = &quot;Geometric mean ozone (ppb)&quot;)
+
+zsave(fig, &quot;e036.png&quot;, 168, 121, dpi = 165)</code></pre></details>
+<p class="fine">Run the script in a writable directory. It exports the figure there. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zribbon.html"><code>zribbon()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="e035.html">← Diagnostics for an additive regression</a><a href="e037.html">Uncertainty on both axes →</a></div></div></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zevent_view() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zevent_view()</h1><p class="lead">Find the same event on a map, a timeline and a daily record</p>
+
+<h3>Description</h3>
+
+<p>Find the same event on a map, a timeline and a daily record
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zevent_view(
+  map,
+  events,
+  daily,
+  site,
+  depth,
+  event_no,
+  metric = "intensity_max",
+  window = NULL,
+  cold = FALSE,
+  units = "°C"
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="map">map</code></td>
+<td>
+<p>Geographic panel in degrees.</p>
+</td></tr>
+<tr><td><code id="events">events</code></td>
+<td>
+<p>Table accepted by <code>zevents()</code> with site, depth, event_no,
+lon and lat columns. Use a common depth unit across both tables.</p>
+</td></tr>
+<tr><td><code id="daily">daily</code></td>
+<td>
+<p>Daily measurements with matching site and depth columns.</p>
+</td></tr>
+<tr><td><code id="site">site</code>, <code id="depth">depth</code>, <code id="event_no">event_no</code></td>
+<td>
+<p>Single values identifying one event.</p>
+</td></tr>
+<tr><td><code id="metric">metric</code></td>
+<td>
+<p>Numeric column for stem height.</p>
+</td></tr>
+<tr><td><code id="window">window</code></td>
+<td>
+<p>Date limits for the flame panel. Defaults to a fortnight
+either side of the event.</p>
+</td></tr>
+<tr><td><code id="cold">cold</code>, <code id="units">units</code></td>
+<td>
+<p>As in <code>zevents()</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>Figure with the selected source row in the selected component.
+</p>
+
+</article></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

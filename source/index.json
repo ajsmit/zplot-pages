@@ -1,0 +1,662 @@
+[
+  {
+    "key": "m01",
+    "group": "Oceanography",
+    "title": "The seasonal contrast at sea",
+    "note": "Subtract January from July at each ocean cell. The sign distinguishes opposite seasonal cycles across the equator. A two-month difference measures neither a trend nor the full annual range."
+  },
+  {
+    "key": "m02",
+    "group": "Oceanography",
+    "title": "The margins of the Caribbean",
+    "note": "Compare the shallow banks around the Bahamas with the deep basins south of Cuba. The polygons generalise depth contours and cannot resolve navigational hazards."
+  },
+  {
+    "key": "m03",
+    "group": "Atmospheric science",
+    "title": "Winter air over Antarctica",
+    "note": "Follow the labelled isotherms around the pole at 500 hPa. This pressure surface varies in height, so the field represents a level in the atmosphere above the surface."
+  },
+  {
+    "key": "m04",
+    "group": "Geology",
+    "title": "Earthquakes beneath the Fiji region",
+    "note": "Compare epicentres by focal depth across the date line. The three panels use the same map extent and point size. Counts describe the supplied sample, so the panels cannot establish annual earthquake rates."
+  },
+  {
+    "key": "m05",
+    "group": "Geography",
+    "title": "Waterways of the lower Amazon",
+    "note": "Trace the main channel from the confluence near Manaus to the Atlantic. Equal line widths describe the mapped river network, without implying equal discharge."
+  },
+  {
+    "key": "m06",
+    "group": "Oceanography",
+    "title": "The reach of tropical surface water",
+    "note": "Count monthly means of at least 28 °C for each ocean cell. Require all twelve months so incomplete records cannot resemble a short warm season. The threshold describes temperature alone."
+  },
+  {
+    "key": "m07",
+    "group": "Atmospheric science",
+    "title": "Between two pressure levels",
+    "note": "Subtract the July air temperature at 300 hPa from the temperature at 700 hPa. Pressure alone gives no geometric separation, so the difference has units of degrees Celsius per layer."
+  },
+  {
+    "key": "m08",
+    "group": "Geography",
+    "title": "A thousand kilometres from shore",
+    "note": "Compare equal ground distances from six coastal cities. Changing circle shape reflects the projection. Each perimeter follows the WGS84 ellipsoid, including the arcs over land."
+  },
+  {
+    "key": "m09",
+    "group": "Earth science",
+    "title": "The submarine relief of Japan",
+    "note": "Follow the 7,000 m and 8,000 m boundaries east of the islands. Generalised depth polygons resolve the trench system at regional scale. The contours omit small seabed features."
+  },
+  {
+    "key": "m10",
+    "group": "Oceanography",
+    "title": "The thermal gradient across the Southern Ocean",
+    "note": "Estimate the magnitude of the meridional temperature gradient with a centred difference across four degrees of latitude. A high value locates a sharp north–south contrast on the grid. Estimating current speed requires additional information."
+  },
+  {
+    "key": "e061",
+    "group": "Earth science",
+    "title": "Steep slopes on Maunga Whau",
+    "note": "Reverse the stored rows to place north at the top. Use metre coordinates before calculating slope angles."
+  },
+  {
+    "key": "e062",
+    "group": "Earth science",
+    "title": "Direction of descent",
+    "note": "Use a cyclic palette for aspect so adjacent bearings around north have similar colours."
+  },
+  {
+    "key": "e063",
+    "group": "Earth science",
+    "title": "Changing the illumination",
+    "note": "Compare shaded relief for opposite azimuths. Apparent depth changes even though the elevations remain fixed."
+  },
+  {
+    "key": "e064",
+    "group": "Earth science",
+    "title": "A simulated excavation",
+    "note": "Lower a circular patch by two metres and compare cell heights with the original surface. Inspect the cut and fill volumes."
+  },
+  {
+    "key": "e065",
+    "group": "Earth science",
+    "title": "Visibility from a lookout",
+    "note": "Place the observer two metres above a selected grid cell. The visibility calculation uses only the elevation surface."
+  },
+  {
+    "key": "e066",
+    "group": "Earth science",
+    "title": "Index contours and hachures",
+    "note": "Add short downhill ticks along selected contours. Retain the unmodified elevation matrix for later analysis."
+  },
+  {
+    "key": "e067",
+    "group": "Earth science",
+    "title": "A surface coloured by slope",
+    "note": "Use measured elevations for the geometry and calculated slope for colour. Exaggerate the vertical dimension by a factor of two."
+  },
+  {
+    "key": "e068",
+    "group": "Earth science",
+    "title": "Two views of one relief model",
+    "note": "Change only the camera azimuth to compare opposite flanks. Keep the same vertical exaggeration for both views."
+  },
+  {
+    "key": "e069",
+    "group": "Earth science",
+    "title": "Strikes and dips",
+    "note": "Add simulated bedding measurements at three survey positions. The numerical labels give dip angles."
+  },
+  {
+    "key": "e070",
+    "group": "Earth science",
+    "title": "A fault crossing a survey",
+    "note": "Compare a toothed fault with a plain geological contact. The linework is simulated and bears no geological interpretation for the cone."
+  },
+  {
+    "key": "e071",
+    "group": "Ecology",
+    "title": "Community composition by management",
+    "note": "Calculate Bray–Curtis dissimilarities from the dune vegetation scores. Use the first two coordinates for a descriptive ordination."
+  },
+  {
+    "key": "e072",
+    "group": "Ecology",
+    "title": "Observed richness across sites",
+    "note": "Count species with positive scores in each quadrat. Overlay the site values on management-specific boxes."
+  },
+  {
+    "key": "e073",
+    "group": "Ecology",
+    "title": "Three abundant species",
+    "note": "Normalise the selected species within each quadrat. Omit sites where none of the three species occurred."
+  },
+  {
+    "key": "e074",
+    "group": "Ecology",
+    "title": "Species in management order",
+    "note": "Arrange quadrats by management before plotting abundance scores. The sorting index recovers the original site numbers."
+  },
+  {
+    "key": "e075",
+    "group": "Ecology",
+    "title": "Co-occurrence in a presence matrix",
+    "note": "Convert abundance scores to presence. Each matrix cell counts sites where both species occurred."
+  },
+  {
+    "key": "e076",
+    "group": "Ecology",
+    "title": "A similarity tree",
+    "note": "Convert a complete-linkage classification to a phylo object for display. Branches describe clustering of sites by community composition."
+  },
+  {
+    "key": "e077",
+    "group": "Ecology",
+    "title": "Survey effort and non-detection",
+    "note": "Distinguish zero counts from unsurveyed stations. Mark low positive counts separately from absences."
+  },
+  {
+    "key": "e078",
+    "group": "Ecology",
+    "title": "Mixing two sediment sources",
+    "note": "Connect mixtures of two end members in a ternary diagram. Check that all compositions sum to one."
+  },
+  {
+    "key": "e079",
+    "group": "Ecology",
+    "title": "Density of ternary observations",
+    "note": "Generate positive simulated masses and normalise each sample separately. Compare counts with the total sample size."
+  },
+  {
+    "key": "e080",
+    "group": "Ecology",
+    "title": "Seasonal flowering observations",
+    "note": "Bin simulated observation days within a year. Wrapping December and January keeps the seasonal boundary continuous."
+  },
+  {
+    "key": "e081",
+    "group": "Ocean and air",
+    "title": "A winter departure at five metres",
+    "note": "Compare July potential temperature with the mean of twelve monthly fields. Each month receives equal weight and missing months invalidate a cell."
+  },
+  {
+    "key": "e082",
+    "group": "Ocean and air",
+    "title": "Difference between depths",
+    "note": "Check the selected depth coordinates before subtracting the deeper layer from the shallow layer. A positive difference indicates warmer surface water."
+  },
+  {
+    "key": "e083",
+    "group": "Ocean and air",
+    "title": "A time–depth section",
+    "note": "Select one geographic position in the four-dimensional array. A common colour scale follows the vertical structure across months."
+  },
+  {
+    "key": "e084",
+    "group": "Ocean and air",
+    "title": "Two views of a coastal front",
+    "note": "Compare the first and last days of November on a common scale with a single isotherm. The dates refer to the supplied OSTIA sample."
+  },
+  {
+    "key": "e085",
+    "group": "Ocean and air",
+    "title": "A section with a coverage gap",
+    "note": "Select one longitude, remove five dates and mark the gap. Hatching distinguishes unavailable observations from cold water."
+  },
+  {
+    "key": "e086",
+    "group": "Ocean and air",
+    "title": "Temperature change over a fortnight",
+    "note": "Use only cells with observations on both dates. Trace the zero contour to locate the boundary between warming and cooling."
+  },
+  {
+    "key": "e087",
+    "group": "Ocean and air",
+    "title": "Warm days per observed day",
+    "note": "Divide the number of days above 20 °C by the number of valid days. Exclude cells with fewer than twenty observations."
+  },
+  {
+    "key": "e088",
+    "group": "Ocean and air",
+    "title": "Simulated temperature and salinity",
+    "note": "Trace a depth sequence through temperature–salinity space. Use depth as a third variable in the display."
+  },
+  {
+    "key": "e089",
+    "group": "Ocean and air",
+    "title": "A skewed temperature sounding",
+    "note": "Compare simulated temperature and dew point at standard pressure levels. Narrow separation identifies layers close to saturation."
+  },
+  {
+    "key": "e090",
+    "group": "Ocean and air",
+    "title": "A curved satellite swath",
+    "note": "Supply all four corner positions for each simulated grid cell. Curvature in the mesh reflects the sampling geometry."
+  },
+  {
+    "key": "e091",
+    "group": "Composition and space",
+    "title": "Cross-sections through a volume",
+    "note": "Cut the same simulated concentration field along three planes. The selected indices place every plane through the central cell."
+  },
+  {
+    "key": "e092",
+    "group": "Composition and space",
+    "title": "Threshold sensitivity in three dimensions",
+    "note": "Keep the camera and scale fixed. Compare the surfaces bounding concentrations of 0.2 and 0.6 in the simulated body."
+  },
+  {
+    "key": "e093",
+    "group": "Composition and space",
+    "title": "Occupied volume",
+    "note": "Count cells above a concentration threshold. Multiply by the cell volume to estimate the occupied volume in cubic grid units."
+  },
+  {
+    "key": "e094",
+    "group": "Composition and space",
+    "title": "Spatial observations at depth",
+    "note": "Colour simulated samples by their distance from a dipping plane. Depth increases downwards."
+  },
+  {
+    "key": "e095",
+    "group": "Composition and space",
+    "title": "A geodesic over the Pacific",
+    "note": "Connect two port coordinates by a geodesic. Change the map centre to place the Pacific crossing within one panel."
+  },
+  {
+    "key": "e096",
+    "group": "Composition and space",
+    "title": "Equal radii at different latitudes",
+    "note": "Compare the page shape of equal geodesic circles along a meridian. Projection distortion varies with latitude."
+  },
+  {
+    "key": "e097",
+    "group": "Composition and space",
+    "title": "A shared legend with empty groups",
+    "note": "Retain a species colour when one panel lacks that species. Mark a third, entirely empty facet."
+  },
+  {
+    "key": "e098",
+    "group": "Composition and space",
+    "title": "Two measures of spread",
+    "note": "Place a joint portrait beside marginal cumulative distributions. Use a named two-row span to give the relationship more room."
+  },
+  {
+    "key": "e099",
+    "group": "Composition and space",
+    "title": "Lightness and contour position",
+    "note": "Compare the same contour positions on coloured and monochrome backgrounds. Inspect whether the levels remain legible."
+  },
+  {
+    "key": "e100",
+    "group": "Composition and space",
+    "title": "A still from a changing field",
+    "note": "Use one movie specification to reproduce the selected simulated wave phase. Keep colour limits fixed through the sequence."
+  },
+  {
+    "key": "e001",
+    "group": "Fields",
+    "title": "Contours on a measured grid",
+    "note": "Use ten metre spacing along each axis of the Maunga Whau grid. Emphasise every fourth contour to help trace a slope."
+  },
+  {
+    "key": "e002",
+    "group": "Fields",
+    "title": "Hypsometric bands",
+    "note": "Use explicit class boundaries so the uppermost band always means the same elevation range."
+  },
+  {
+    "key": "e003",
+    "group": "Fields",
+    "title": "Local departure from a smooth surface",
+    "note": "Subtract a Gaussian local mean from the measured field. A positive residual denotes a point higher than its surroundings."
+  },
+  {
+    "key": "e004",
+    "group": "Fields",
+    "title": "The highest tenth",
+    "note": "Locate the upper decile without hiding the values beneath the pattern. Check the treatment of ties at the threshold."
+  },
+  {
+    "key": "e005",
+    "group": "Fields",
+    "title": "A missing transect",
+    "note": "Remove a strip of measurements and distinguish missing cells from low elevations with cross-hatching."
+  },
+  {
+    "key": "e006",
+    "group": "Fields",
+    "title": "Two estimates of neighbourhood height",
+    "note": "Add an isolated outlier. Compare the response of the local mean and median on a shared scale."
+  },
+  {
+    "key": "e007",
+    "group": "Fields",
+    "title": "Regrid to unequal spacing",
+    "note": "Sample a regular surface more densely in the middle of the study area. The original survey still determines spatial resolution."
+  },
+  {
+    "key": "e008",
+    "group": "Fields",
+    "title": "Coarser survey blocks",
+    "note": "Compute area means over 50 m blocks. Set the minimum valid fraction before summarising cells close to an edge."
+  },
+  {
+    "key": "e009",
+    "group": "Fields",
+    "title": "Regions separated by a barrier",
+    "note": "Compare smoothing across a simulated step with smoothing restricted to either side of a boundary."
+  },
+  {
+    "key": "e010",
+    "group": "Fields",
+    "title": "An elevation frequency curve",
+    "note": "Weight each complete grid cell by its area. Compare the fraction above a chosen elevation with a direct count."
+  },
+  {
+    "key": "e011",
+    "group": "Sampling",
+    "title": "Nearest station domains",
+    "note": "Assign the closest simulated observation to each location. Mark the stations to see which estimates represent large areas."
+  },
+  {
+    "key": "e012",
+    "group": "Sampling",
+    "title": "Distance weighting",
+    "note": "Change the exponent from one to four. The higher power gives the nearest stations more influence."
+  },
+  {
+    "key": "e013",
+    "group": "Sampling",
+    "title": "A finite search radius",
+    "note": "Avoid distant estimates by restricting the neighbourhood. Cross-hatching identifies cells beyond the chosen radius."
+  },
+  {
+    "key": "e014",
+    "group": "Sampling",
+    "title": "Inside the sampling boundary",
+    "note": "Linear interpolation within triangles leaves unsampled corners outside the convex hull. Compare those corners with nearest station estimates."
+  },
+  {
+    "key": "e015",
+    "group": "Sampling",
+    "title": "Residuals at withheld stations",
+    "note": "Withhold every fifth station. Compare predictions from the closest grid cell with its observed value against the identity line."
+  },
+  {
+    "key": "e016",
+    "group": "Sampling",
+    "title": "Occupancy and sampling effort",
+    "note": "Empty bins and bins with one measurement have different precision. Place counts beside the means."
+  },
+  {
+    "key": "e017",
+    "group": "Sampling",
+    "title": "Range within survey blocks",
+    "note": "Subtract the minimum from the maximum inside each occupied bin. Single observations give a range of zero."
+  },
+  {
+    "key": "e018",
+    "group": "Sampling",
+    "title": "Concentration of samples",
+    "note": "Compare rectangular and hexagonal counts for simulated measurements with the same sample size."
+  },
+  {
+    "key": "e019",
+    "group": "Sampling",
+    "title": "A densely sampled curve",
+    "note": "Rasterise the point cloud separately so axis lettering and reference lines remain sharp in a PDF."
+  },
+  {
+    "key": "e020",
+    "group": "Sampling",
+    "title": "Survey tracks with gaps",
+    "note": "An explicit missing position breaks the survey path. Points preserve the sampling stations on either side of the gap."
+  },
+  {
+    "key": "e021",
+    "group": "Distributions",
+    "title": "Weighted samples by species",
+    "note": "Give each plant a weight proportional to sepal width. Compare the weighted petal length distributions within species."
+  },
+  {
+    "key": "e022",
+    "group": "Distributions",
+    "title": "Contributions to a pooled sample",
+    "note": "Give one species twice the sampling weight and inspect the endpoints of the cumulative curves."
+  },
+  {
+    "key": "e023",
+    "group": "Distributions",
+    "title": "Bandwidth and apparent modes",
+    "note": "Draw the same measurements with two explicit kernel widths. Look for peaks that disappear under heavier smoothing."
+  },
+  {
+    "key": "e024",
+    "group": "Distributions",
+    "title": "Quantiles with unequal weights",
+    "note": "Compare ordinary quartiles with a deliberately length-biased sample. Both panels group plants by species."
+  },
+  {
+    "key": "e025",
+    "group": "Distributions",
+    "title": "Violin and individual records",
+    "note": "Show the measurements alongside a smoothed distribution. Check which groups have repeated measurements."
+  },
+  {
+    "key": "e026",
+    "group": "Distributions",
+    "title": "Intervals after transformation",
+    "note": "Compare central intervals for petal length and its natural logarithm. The relative width of a group changes with the scale."
+  },
+  {
+    "key": "e027",
+    "group": "Distributions",
+    "title": "Joint spread within one species",
+    "note": "Remove between-species variation before comparing marginal distributions and the bivariate pattern."
+  },
+  {
+    "key": "e028",
+    "group": "Distributions",
+    "title": "Paired differences",
+    "note": "Plot differences against pair means for simulated replicate measurements. The dashed limits use the sample standard deviation of differences."
+  },
+  {
+    "key": "e029",
+    "group": "Distributions",
+    "title": "A normal quantile comparison",
+    "note": "Sort one species by length. Compare empirical quantiles with a normal distribution fitted by the sample mean and standard deviation."
+  },
+  {
+    "key": "e030",
+    "group": "Distributions",
+    "title": "Uncertainty in a median",
+    "note": "Simulate bootstrap medians within each species using independent draws of plants. The bars show the central 95 percent of the simulated estimates."
+  },
+  {
+    "key": "e031",
+    "group": "Models",
+    "title": "Mean or individual response",
+    "note": "Compare confidence and prediction intervals for ozone at a given temperature. Both calculations use the same linear fit."
+  },
+  {
+    "key": "e032",
+    "group": "Models",
+    "title": "A curved temperature response",
+    "note": "Fit a quadratic mean and plot the confidence bounds at ordered temperatures. Restrict prediction to the observed range."
+  },
+  {
+    "key": "e033",
+    "group": "Models",
+    "title": "Residual dependence on wind",
+    "note": "Plot departures from a temperature-only model against a different predictor. Use the horizontal line as a zero reference."
+  },
+  {
+    "key": "e034",
+    "group": "Models",
+    "title": "Comparing monthly fits",
+    "note": "Fit separate temperature relationships for each calendar month. Check sample sizes before comparing confidence bands."
+  },
+  {
+    "key": "e035",
+    "group": "Models",
+    "title": "Diagnostics for an additive regression",
+    "note": "Compare residual patterns and influential observations after including wind speed in the ozone model."
+  },
+  {
+    "key": "e036",
+    "group": "Models",
+    "title": "A log response",
+    "note": "Use a log transform for strictly positive measurements. Exponentiating a fitted log mean yields a geometric mean."
+  },
+  {
+    "key": "e037",
+    "group": "Models",
+    "title": "Uncertainty on both axes",
+    "note": "Propagate an assumed thermometer tolerance separately from a relative ozone measurement error for ten records."
+  },
+  {
+    "key": "e038",
+    "group": "Models",
+    "title": "Ordination with group identity",
+    "note": "Standardise all four iris traits before principal component analysis. Retain the original ordering of the plants and check group labels."
+  },
+  {
+    "key": "e039",
+    "group": "Models",
+    "title": "Pairwise relationships after centring",
+    "note": "Remove each species mean before comparing three plant traits. Centring separates variation within species from between-species differences."
+  },
+  {
+    "key": "e040",
+    "group": "Models",
+    "title": "Grouping correlated variables",
+    "note": "Use complete observations so every pair has the same sample support. Preserve both axes when clustering a correlation matrix."
+  },
+  {
+    "key": "e041",
+    "group": "Time series",
+    "title": "Missing days in a rolling mean",
+    "note": "Require seven valid observations in every centred weekly window. Incomplete windows interrupt the line."
+  },
+  {
+    "key": "e042",
+    "group": "Time series",
+    "title": "The seasonal distribution of peaks",
+    "note": "Assign dates above the empirical upper decile to monthly lanes. Check whether a cluster represents repeated high days."
+  },
+  {
+    "key": "e043",
+    "group": "Time series",
+    "title": "Monthly sample coverage",
+    "note": "Separate valid observations from missing days using additive counts. Compare with the calendar length of each month."
+  },
+  {
+    "key": "e044",
+    "group": "Time series",
+    "title": "Irregular time intervals",
+    "note": "Plot a simulated rate that changes only when a new reading arrives. Calculate total exposure from durations and rates."
+  },
+  {
+    "key": "e045",
+    "group": "Time series",
+    "title": "A harmonic signal with noise",
+    "note": "Recover the prominent periods in a simulated daily record. The spectrum uses equally spaced samples."
+  },
+  {
+    "key": "e046",
+    "group": "Time series",
+    "title": "A changing seasonal range",
+    "note": "Generate a deterministic cycle with a widening range. Draw the bounds separately from the seasonal mean."
+  },
+  {
+    "key": "e047",
+    "group": "Time series",
+    "title": "Model spread with missing members",
+    "note": "Remove the first ten readings from two simulated members. Require sufficient coverage for each percentile estimate."
+  },
+  {
+    "key": "e048",
+    "group": "Time series",
+    "title": "An externally supplied warm episode",
+    "note": "Use a supplied event window with daily observations and seasonal thresholds. Check that the peak date agrees with the maximum."
+  },
+  {
+    "key": "e049",
+    "group": "Time series",
+    "title": "A cold spell across leap day",
+    "note": "Preserve the sign of a negative anomaly and supply the lower threshold. Inspect 29 February on the calendar axis."
+  },
+  {
+    "key": "e050",
+    "group": "Time series",
+    "title": "Ranking supplied events",
+    "note": "Rank simulated events by maximum intensity. Keep the event dates for comparing the same five records in calendar order."
+  },
+  {
+    "key": "e051",
+    "group": "Directions",
+    "title": "Bearings across north",
+    "note": "Use circular bins centred on north so observations near 359 and 1 degrees fall together. The simulated bearing uses a common north reference."
+  },
+  {
+    "key": "e052",
+    "group": "Directions",
+    "title": "Changing the denominator",
+    "note": "Classify speeds below two as calm. Compare frequencies among all observations and among moving observations alone."
+  },
+  {
+    "key": "e053",
+    "group": "Directions",
+    "title": "Time-weighted directions",
+    "note": "Give alternate simulated observations three times the duration. Compare sector totals with the sum of observation durations."
+  },
+  {
+    "key": "e054",
+    "group": "Directions",
+    "title": "A daily activity cycle",
+    "note": "Close a cyclic line at midnight using a repeated endpoint. The radius represents simulated activity."
+  },
+  {
+    "key": "e055",
+    "group": "Directions",
+    "title": "A circular interval",
+    "note": "Represent the seasonal range of simulated abundance with radial intervals. Specify the period explicitly in months."
+  },
+  {
+    "key": "e056",
+    "group": "Directions",
+    "title": "East and north components",
+    "note": "Keep equal units along the two axes of a tidal ellipse. One cycle uses a phase lag between the two current components."
+  },
+  {
+    "key": "e057",
+    "group": "Directions",
+    "title": "Rotating currents",
+    "note": "Plot eastward and northward components over their combined speed. Arrows indicate the direction of flow."
+  },
+  {
+    "key": "e058",
+    "group": "Directions",
+    "title": "Trajectories in steady flow",
+    "note": "Seed streamlines along the positive horizontal axis. In rigid rotation every path should retain its initial radius."
+  },
+  {
+    "key": "e059",
+    "group": "Directions",
+    "title": "A gap in the velocity field",
+    "note": "Remove both components along a vertical strip. Streamlines should stop at the missing cells."
+  },
+  {
+    "key": "e060",
+    "group": "Directions",
+    "title": "Reporting gusts and calm winds",
+    "note": "Encode speed in knots. Compare the calm symbol with a station reporting a gust and the flags for high winds."
+  }
+]

@@ -1,0 +1,11 @@
+# A finite search radius
+# Avoid distant estimates by restricting the neighbourhood. Cross-hatching identifies cells beyond the chosen radius.
+library(zplot)
+set.seed(207)
+x <- runif(85)
+y <- runif(85)
+z <- sin(5 * x) + cos(4 * y) + rnorm(85, 0, .12)
+gx <- seq(0, 1, length.out = 60)
+fig <- zgrid(x, y, z, gx, gx, "idw", radius = .12) |> zmissing()
+
+zsave(fig, "e013.png", 168, 121, dpi = 165)

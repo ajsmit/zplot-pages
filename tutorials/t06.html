@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find the right water column · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="book"><aside><span class="tag">Beginners</span><a href="../tutorials/t01.html">01 &nbsp; Which side of the hill?</a><a href="../tutorials/t02.html">02 &nbsp; A survey is a sequence</a><a href="../tutorials/t03.html">03 &nbsp; One array, two questions</a><a href="../tutorials/t04.html">04 &nbsp; What does grey mean?</a><a href="../tutorials/t05.html">05 &nbsp; When two colours mean the same value</a><span class="tag">Building analyses</span><a href="../tutorials/t06.html" aria-current="page">06 &nbsp; Find the right water column</a><a href="../tutorials/t07.html">07 &nbsp; A Zarr slice through a moving front</a><a href="../tutorials/t08.html">08 &nbsp; Crossing the date line</a><a href="../tutorials/t09.html">09 &nbsp; Where should a contour go?</a><a href="../tutorials/t10.html">10 &nbsp; Agreement among ensemble members</a><span class="tag">Applied analyses</span><a href="../tutorials/t11.html">11 &nbsp; Which way is the wind blowing?</a><a href="../tutorials/t12.html">12 &nbsp; A field survey of plant communities</a><a href="../tutorials/t13.html">13 &nbsp; How long did the warm spell last?</a><a href="../tutorials/t14.html">14 &nbsp; Inside a three-dimensional field</a><a href="../tutorials/t15.html">15 &nbsp; A figure for a paper</a></aside><article>
+<span class="tag">Lesson 06 of 15   /   Building analyses</span><h1>Find the right water column</h1><p class="lead">At a fixed longitude, how does the upper ocean change between January and July? The NOAA Global Ocean Data Assimilation System (GODAS) example distributed with rzarr includes longitude, latitude, depth and time. The section requires a decision about two dimensions.</p><p class="fine">Load zplot and install ncdf4, rzarr. <a href="../design.html#installation">Setup instructions</a></p>
+<h2>Inspect before selecting</h2><p>Use ncdf4 to inspect the coordinate vectors. Check the temperature unit in the file. The example has monthly observations for a single year, so the first and seventh indices select January and July.</p><pre><code>library(zplot)
+f &lt;- rzarr::zarr_example_netcdf(&quot;profiles&quot;)
+nc &lt;- ncdf4::nc_open(f)
+print(lapply(nc$dim,function(d) head(d$vals)))
+print(nc$var$temperature$units)
+lon &lt;- nc$dim$lon$vals[2]
+ncdf4::nc_close(nc)</code></pre>
+<h2>Keep latitude and depth</h2><p>Select the same longitude in both months. The labelled contours trace specific temperature levels between grid centres. Compare their positions at a single latitude before looking along the entire section.</p><pre><code>section &lt;- function(i,name) zplot(f,variable=&quot;temperature&quot;,
+  index=list(lon=2,time=i),title=name,contours=c(285,288,290),
+  contour_labels=TRUE,label=&quot;Potential temperature (K)&quot;,cmap=&quot;tide&quot;)
+jan &lt;- section(1,&quot;January 2020&quot;)
+jul &lt;- section(7,&quot;July 2020&quot;)
+fig &lt;- zfigure(jan,jul,ncol=2,share=TRUE,font=9)
+print(fig)</code></pre>
+<figure><a href="../img/t06.png"><img src="../img/t06.png" alt="Find the right water column. The surface belongs at the top of a depth section. Compare the depth labels with the original coordinate vector. A contour can stop at a missing observation or leave the displayed temperature range."></a></figure><p>The surface belongs at the top of a depth section. Compare the depth labels with the original coordinate vector. A contour can stop at a missing observation or leave the displayed temperature range.</p>
+<div class="callout"><h3>Try this yourself</h3><p>Use a coordinate selection for the same longitude. Test whether indexing and coordinate selection return identical January values.</p>
+<details><summary>Compare your answer</summary><pre><code>p &lt;- zplot(f,variable=&quot;temperature&quot;,at=list(lon=lon),index=list(time=1))
+stopifnot(identical(p$z,jan$z))
+print(lon)</code></pre><p>An index can refer to a different place after subsetting. Recording the longitude in the caption makes the section reproducible on another copy of the grid.</p></details></div>
+<a class="button" href="../code/t06.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/04-data-in-R.html">Tangled Bank · data in R</a></p>
+<div class="row"><a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a></div><div class="pager"><a href="t05.html">← When two colours mean the same value</a><a href="t07.html">A Zarr slice through a moving front →</a></div></article></div></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A curved temperature response · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="paper wide"><span class="tag">032   /   Models</span><h1>A curved temperature response</h1><p class="lead">Fit a quadratic mean and plot the confidence bounds at ordered temperatures. Restrict prediction to the observed range.</p><figure><a href="../img/e032.png"><img src="../img/e032.png" alt="A curved temperature response. Fit a quadratic mean and plot the confidence bounds at ordered temperatures. Restrict prediction to the observed range."></a></figure><div class="tools"><a class="button" href="../code/e032.R" download>Download R script ↓</a><a class="button" href="../img/e032.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><pre><code># A curved temperature response
+# Fit a quadratic mean and plot the confidence bounds at ordered temperatures. Restrict prediction to the observed range.
+library(zplot)
+d &lt;- subset(airquality, complete.cases(Ozone, Temp, Wind))
+x &lt;- (d$Temp - 32) * 5 / 9
+y &lt;- d$Ozone
+m &lt;- lm(y ~ x)
+u &lt;- seq(min(x), max(x), length.out = 100)
+fit &lt;- lm(y ~ poly(x, 2))
+b &lt;- predict(fit, data.frame(x = u), interval = &quot;confidence&quot;)
+fig &lt;- zribbon(u, b[, 1], b[, 2], b[, 3], xlab = &quot;Temperature (°C)&quot;, ylab = &quot;Ozone (ppb)&quot;) |&gt; zmark(x, y, &quot;points&quot;, size = 1)
+
+zsave(fig, &quot;e032.png&quot;, 168, 121, dpi = 165)</code></pre></details>
+<p class="fine">Run the script in a writable directory. It exports the figure there. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zmark.html"><code>zmark()</code></a> &nbsp; <a href="../reference/zribbon.html"><code>zribbon()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="e031.html">← Mean or individual response</a><a href="e033.html">Residual dependence on wind →</a></div></div></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

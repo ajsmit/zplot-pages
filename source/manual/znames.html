@@ -1,0 +1,88 @@
+<!DOCTYPE html><html><head><title>R: Place names near their mapped positions</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>znames {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Place names near their mapped positions</h2>
+
+<h3>Description</h3>
+
+<p>Placement is recalculated at the final device size. Higher priority
+labels are considered first. A manual displacement is always retained.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>znames(
+  plot,
+  x,
+  y,
+  labels,
+  kind = "settlement",
+  priority = 1,
+  offset = NULL,
+  size = 8
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>Map or Cartesian panel.</p>
+</td></tr>
+<tr><td><code id="x">x</code>, <code id="y">y</code></td>
+<td>
+<p>Coordinates.</p>
+</td></tr>
+<tr><td><code id="labels">labels</code></td>
+<td>
+<p>Place names. Automatic placement checks other names, point
+marks, contour lines and labels, the built-in coastline and graticule.
+Check other overlays visually and use offsets where needed.</p>
+</td></tr>
+<tr><td><code id="kind">kind</code></td>
+<td>
+<p>Settlement, water or relief lettering.</p>
+</td></tr>
+<tr><td><code id="priority">priority</code></td>
+<td>
+<p>Numeric priorities.</p>
+</td></tr>
+<tr><td><code id="offset">offset</code></td>
+<td>
+<p>Optional two-column matrix of x and y displacements in
+millimetres. Use missing pairs for automatic placement.</p>
+</td></tr>
+<tr><td><code id="size">size</code></td>
+<td>
+<p>Text size in points.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>Panel. A warning lists omitted labels when drawing.
+</p>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

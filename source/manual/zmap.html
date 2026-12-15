@@ -1,0 +1,132 @@
+<!DOCTYPE html><html><head><title>R: Project a longitude and latitude field</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zmap {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Project a longitude and latitude field</h2>
+
+<h3>Description</h3>
+
+<p>Coordinates are longitude and latitude centres in degrees. A map extent
+crops the display. Use <code>at</code> or <code>index</code> in <code>zplot()</code> to limit the source read.
+Polar presets show the selected hemisphere poleward of 60 degrees by
+default on a global field. Supply an extent to change the latitude limit.
+A regional extent must fit between the cuts of the projection.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zmap(
+  data,
+  ...,
+  projection = "equalearth",
+  coast = TRUE,
+  graticule = TRUE,
+  extent = NULL,
+  source_crs = NULL,
+  central_longitude = NULL,
+  standard_parallels = NULL,
+  projected_extent = NULL,
+  border = TRUE,
+  key = c("bottom", "right")
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="data">data</code></td>
+<td>
+<p>A two-dimensional field panel or data accepted by <code>zplot()</code>.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Arguments for <code>zplot()</code> when supplying data.</p>
+</td></tr>
+<tr><td><code id="projection">projection</code></td>
+<td>
+<p>Projected EPSG code, CRS string or one of
+<code>"equalearth"</code>, <code>"robinson"</code>, <code>"mercator"</code>, <code>"lambert"</code> (conformal conic),
+<code>"laea"</code> (Lambert azimuthal equal area), <code>"north_polar"</code> or
+<code>"south_polar"</code> (stereographic, true scale at 70 N or 71 S).</p>
+</td></tr>
+<tr><td><code id="coast">coast</code></td>
+<td>
+<p>Draw the world coastlines from the optional maps package.</p>
+</td></tr>
+<tr><td><code id="graticule">graticule</code></td>
+<td>
+<p>Draw lines of latitude and longitude.</p>
+</td></tr>
+<tr><td><code id="extent">extent</code></td>
+<td>
+<p>West, east, south and north in source degrees. Use increasing
+longitudes, e.g. <code>c(150, 210, -40, 10)</code> for a Pacific region.</p>
+</td></tr>
+<tr><td><code id="source_crs">source_crs</code></td>
+<td>
+<p>Geographic CRS of the coordinates. Defaults to stored
+metadata or WGS84 when unspecified. Longitude always comes first.</p>
+</td></tr>
+<tr><td><code id="central_longitude">central_longitude</code></td>
+<td>
+<p>Central meridian in degrees for named projections.
+Defaults to the regional midpoint for Lambert projections and zero otherwise.</p>
+</td></tr>
+<tr><td><code id="standard_parallels">standard_parallels</code></td>
+<td>
+<p>Two latitudes for the Lambert conformal conic.
+Defaults to one sixth of the latitude span inside each edge.</p>
+</td></tr>
+<tr><td><code id="projected_extent">projected_extent</code></td>
+<td>
+<p>Optional second crop, as minimum and maximum x
+followed by minimum and maximum y in the target CRS units. Reuse the
+same limits and projection to compare regions across dates.</p>
+</td></tr>
+<tr><td><code id="border">border</code></td>
+<td>
+<p>Draw the plain map boundary. Set to FALSE for a frameless map.</p>
+</td></tr>
+<tr><td><code id="key">key</code></td>
+<td>
+<p>Place an individual continuous colour bar below the map or
+on its right. Shared keys, class keys and contour bands appear below.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A printable zplot panel.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
+  coords &lt;- list(lat = -89:89, lon = -179:179)
+  z &lt;- outer(coords$lat, coords$lon, function(a, b) cos(a*pi/180)*sin(b*pi/180))
+  zmap(z, coords = coords, coast = FALSE, label = "Example field")
+}
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

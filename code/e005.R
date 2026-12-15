@@ -1,0 +1,10 @@
+# A missing transect
+# Remove a strip of measurements and distinguish missing cells from low elevations with cross-hatching.
+library(zplot)
+x <- 10 * seq_len(ncol(volcano))
+y <- 10 * seq_len(nrow(volcano))
+a <- zplot(volcano, coords = list(y = y, x = x), label = "Elevation (m)", xlab = "Column distance (m)", ylab = "Row distance (m)")
+a$z[20:48, 28:31] <- NA
+fig <- zmissing(a, cross = TRUE)
+
+zsave(fig, "e005.png", 168, 121, dpi = 165)

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zdiagnostics() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zdiagnostics()</h1><p class="lead">Plot a periodogram, vector phase, correlations or model diagnostics</p>
+
+<h3>Description</h3>
+
+<p>The periodogram uses the positive frequencies and density convention of
+<code>stats::spec.pgram()</code> with no padding or taper. The sampling interval
+determines the frequency scale. Phase is measured clockwise from north.
+Calm vectors have no direction. The correlation matrix uses finite pairs
+separately for each coefficient. Constant columns have undefined correlation.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zspectrum(x, interval = 1, unit = "day", detrend = TRUE, title = NULL)
+
+zphase(east, north, title = NULL)
+
+zcorrelation(x, title = NULL)
+
+zdiagnostics(fit)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="x">x</code></td>
+<td>
+<p>Numeric series at regular intervals, or a numeric matrix or data
+frame with observations in rows for correlations.</p>
+</td></tr>
+<tr><td><code id="interval">interval</code></td>
+<td>
+<p>Positive time between observations in the stated unit.</p>
+</td></tr>
+<tr><td><code id="unit">unit</code></td>
+<td>
+<p>Time unit for the frequency axis.</p>
+</td></tr>
+<tr><td><code id="detrend">detrend</code></td>
+<td>
+<p>Remove a fitted linear trend before computing the spectrum.</p>
+</td></tr>
+<tr><td><code id="title">title</code></td>
+<td>
+<p>Optional heading.</p>
+</td></tr>
+<tr><td><code id="east">east</code>, <code id="north">north</code></td>
+<td>
+<p>Paired vector components in the same units.</p>
+</td></tr>
+<tr><td><code id="fit">fit</code></td>
+<td>
+<p>An unweighted linear model with a single response.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A panel with the spectrum, phase in degrees or pair counts
+in the spectrum, phase or pairs component. Diagnostics return a
+four-panel figure with internally standardised residuals.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>zspectrum(sin(2*pi*(1:96)/12), unit="hour")
+zphase(c(1,0,-1), c(0,2,1))
+zcorrelation(iris[1:4])
+zdiagnostics(stats::lm(dist ~ speed, data=cars))
+</code></pre>
+
+<h3>Worked examples</h3><ul><li><a href="../examples/e035.html">Diagnostics for an additive regression</a></li></ul></article></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

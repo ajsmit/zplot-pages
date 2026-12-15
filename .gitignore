@@ -1,0 +1,5 @@
+source/manual/zplot-package.html
+.DS_Store
+.Rhistory
+.RData
+__pycache__/

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zternary() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zternary()</h1><p class="lead">Draw ternary compositions</p>
+
+<h3>Description</h3>
+
+<p>Draw ternary compositions
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zternary(
+  parts,
+  labels = colnames(parts),
+  normalise = FALSE,
+  type = c("points", "line", "polygon", "density"),
+  bins = 12,
+  colour = "#147D83",
+  title = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="parts">parts</code></td>
+<td>
+<p>Numeric matrix with three columns in left, right, top order.</p>
+</td></tr>
+<tr><td><code id="labels">labels</code></td>
+<td>
+<p>Vertex names.</p>
+</td></tr>
+<tr><td><code id="normalise">normalise</code></td>
+<td>
+<p>Allow positive totals other than one or 100.</p>
+</td></tr>
+<tr><td><code id="type">type</code></td>
+<td>
+<p>Draw observations, paths, a polygon or grouped counts.</p>
+</td></tr>
+<tr><td><code id="bins">bins</code></td>
+<td>
+<p>Subdivisions along each component for counts.</p>
+</td></tr>
+<tr><td><code id="colour">colour</code>, <code id="title">title</code></td>
+<td>
+<p>Mark colour and panel title.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A panel with coordinates, omitted row indices and optional counts.
+</p>
+
+<h3>Worked examples</h3><ul><li><a href="../examples/e073.html">Three abundant species</a></li><li><a href="../examples/e078.html">Mixing two sediment sources</a></li><li><a href="../examples/e079.html">Density of ternary observations</a></li></ul></article></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

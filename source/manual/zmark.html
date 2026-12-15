@@ -1,0 +1,111 @@
+<!DOCTYPE html><html><head><title>R: Add observations, intervals, paths or text to a panel</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zmark {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Add observations, intervals, paths or text to a panel</h2>
+
+<h3>Description</h3>
+
+<p>Positions on a projected map use source longitude and latitude. Add
+overlays before transforming series axes. A missing coordinate splits a line.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zmark(
+  plot,
+  x,
+  y,
+  type = c("points", "line", "segments", "polygon", "rect", "text", "arrows"),
+  xend = x,
+  yend = y,
+  text = NULL,
+  colour = "#153448",
+  fill = colour,
+  size = 2,
+  width = 0.3,
+  pch = 21,
+  lty = 1,
+  angle = 0,
+  face = 1,
+  just = "centre",
+  offset = c(0, 0),
+  halo = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>Panel.</p>
+</td></tr>
+<tr><td><code id="x">x</code>, <code id="y">y</code></td>
+<td>
+<p>Coordinates.</p>
+</td></tr>
+<tr><td><code id="type">type</code></td>
+<td>
+<p>Mark geometry.</p>
+</td></tr>
+<tr><td><code id="xend">xend</code>, <code id="yend">yend</code></td>
+<td>
+<p>Opposite corners or segment ends.</p>
+</td></tr>
+<tr><td><code id="text">text</code></td>
+<td>
+<p>Labels for text marks.</p>
+</td></tr>
+<tr><td><code id="colour">colour</code>, <code id="fill">fill</code></td>
+<td>
+<p>Stroke and fill.</p>
+</td></tr>
+<tr><td><code id="size">size</code>, <code id="width">width</code></td>
+<td>
+<p>Symbol diameter and stroke width in mm. Text size in points.</p>
+</td></tr>
+<tr><td><code id="pch">pch</code>, <code id="lty">lty</code></td>
+<td>
+<p>Point symbol and line type.</p>
+</td></tr>
+<tr><td><code id="angle">angle</code>, <code id="face">face</code>, <code id="just">just</code></td>
+<td>
+<p>Text rotation, face and justification.</p>
+</td></tr>
+<tr><td><code id="offset">offset</code></td>
+<td>
+<p>Text displacement in mm.</p>
+</td></tr>
+<tr><td><code id="halo">halo</code></td>
+<td>
+<p>Optional colour behind lettering.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A copy of the panel with a new mark.
+</p>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

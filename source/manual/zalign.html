@@ -1,0 +1,67 @@
+<!DOCTYPE html><html><head><title>R: Align two fields on the same source grid</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zalign {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Align two fields on the same source grid</h2>
+
+<h3>Description</h3>
+
+<p>Checks the two displayed dimensions including cell boundaries and
+coordinate metadata. The field is transposed when the named axes are
+exchanged. <code>zplot()</code> places descending field axes in increasing order.
+Use unprojected fields. Different measurements may occupy the same grid.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zalign(reference, field, assume_same_crs = FALSE)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="reference">reference</code>, <code id="field">field</code></td>
+<td>
+<p>Field panels from <code>zplot()</code>.</p>
+</td></tr>
+<tr><td><code id="assume_same_crs">assume_same_crs</code></td>
+<td>
+<p>Confirm a common coordinate reference system if
+either field lacks a declaration. For R arrays use the <code>crs</code> attribute.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A copy of the second field with axes in the reference order.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>a &lt;- zplot(volcano)
+b &lt;- zplot(volcano, x = "y", y = "x")
+aligned &lt;- zalign(a, b, assume_same_crs = TRUE)
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

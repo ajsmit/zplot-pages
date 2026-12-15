@@ -1,0 +1,94 @@
+<!DOCTYPE html><html><head><title>R: Arrange panels on a page</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zfigure {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Arrange panels on a page</h2>
+
+<h3>Description</h3>
+
+<p>Labels wrap at word boundaries using the output device's font metrics.
+Use an R expression for mathematical notation. Each map retains the scale
+set by <code>zplot()</code> or <code>zmap()</code>, including panels with a shared colour bar.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zfigure(
+  ...,
+  ncol = 1L,
+  title = NULL,
+  subtitle = NULL,
+  caption = NULL,
+  share = FALSE,
+  font = 10,
+  family = "sans",
+  assume_same_units = FALSE
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Panels returned by <code>zplot()</code> or <code>zmap()</code>.</p>
+</td></tr>
+<tr><td><code id="ncol">ncol</code></td>
+<td>
+<p>Number of panels per row.</p>
+</td></tr>
+<tr><td><code id="title">title</code>, <code id="subtitle">subtitle</code>, <code id="caption">caption</code></td>
+<td>
+<p>Optional figure heading, subheading and source line.</p>
+</td></tr>
+<tr><td><code id="share">share</code></td>
+<td>
+<p>Share a colour bar across fields with the same palette and label.
+Set identical explicit limits or leave all field limits automatic.
+Fields with matching pattern styles and labels share a pattern key.</p>
+</td></tr>
+<tr><td><code id="font">font</code>, <code id="family">family</code></td>
+<td>
+<p>Base size in points and font family for the graphics device.</p>
+</td></tr>
+<tr><td><code id="assume_same_units">assume_same_units</code></td>
+<td>
+<p>Set to TRUE to confirm that fields with missing
+unit metadata use the same units. Known conflicting units always fail.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>An editable zfigure object. Print the object to draw the figure.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>a &lt;- zplot(iris, "Sepal.Length", "Petal.Length", group = "Species")
+b &lt;- zplot(iris, "Sepal.Width", "Petal.Width", group = "Species")
+zfigure(a, b, ncol = 2)
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zvolume() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zvolume()</h1><p class="lead">Draw a terrain surface or a volume in an orthographic view</p>
+
+<h3>Description</h3>
+
+<p>Coordinates must use the same distance unit. Matrices are in y, x
+order and volumes in y, x, z order. A field draped over a surface
+supplies colour independently of elevation. Slices join adjacent
+samples by triangles. Blocks extend halfway to the next centre.
+Isosurfaces use six tetrahedra per cube and omit incomplete cubes.
+Select a bounded volume before plotting. Use a projected coordinate
+system for terrain. The optional lighting changes apparent brightness.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zsurface(
+  height,
+  x = seq_len(ncol(height)),
+  y = seq_len(nrow(height)),
+  values = height,
+  wire = FALSE,
+  limits = NULL,
+  cmap = "forest",
+  title = NULL,
+  label = "Elevation",
+  down = FALSE,
+  lighting = FALSE
+)
+
+zvolume(
+  values,
+  x = seq_len(dim(values)[2]),
+  y = seq_len(dim(values)[1]),
+  z = seq_len(dim(values)[3]),
+  type = c("slices", "blocks", "iso"),
+  slices = list(z = ceiling(length(z)/2)),
+  level = NULL,
+  limits = NULL,
+  cmap = "Viridis",
+  title = NULL,
+  label = "Value",
+  down = TRUE,
+  lighting = FALSE
+)
+
+zobjects(
+  scene = NULL,
+  points,
+  faces = NULL,
+  values = points[, 3],
+  colour = NULL,
+  size = 1,
+  limits = NULL,
+  cmap = "Viridis",
+  title = NULL,
+  label = "Value",
+  down = FALSE,
+  lighting = FALSE
+)
+
+zcamera(scene, azimuth = 145, elevation = 32, exaggeration = 1)
+
+zpick(scene, u, v, resolution = 501L, width = 100)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="height">height</code></td>
+<td>
+<p>Matrix of elevations.</p>
+</td></tr>
+<tr><td><code id="x">x</code>, <code id="y">y</code>, <code id="z">z</code></td>
+<td>
+<p>Increasing coordinates of the grid centres.</p>
+</td></tr>
+<tr><td><code id="values">values</code></td>
+<td>
+<p>Matrix of surface measurements or three-dimensional volume.</p>
+</td></tr>
+<tr><td><code id="wire">wire</code></td>
+<td>
+<p>Draw only grid edges.</p>
+</td></tr>
+<tr><td><code id="limits">limits</code>, <code id="cmap">cmap</code></td>
+<td>
+<p>Fixed colour range and palette as in <code>zplot()</code>.</p>
+</td></tr>
+<tr><td><code id="title">title</code>, <code id="label">label</code></td>
+<td>
+<p>Scene heading and colour key label.</p>
+</td></tr>
+<tr><td><code id="down">down</code></td>
+<td>
+<p>Do larger vertical coordinates represent greater depth?</p>
+</td></tr>
+<tr><td><code id="lighting">lighting</code></td>
+<td>
+<p>Shade triangular faces to show orientation.</p>
+</td></tr>
+<tr><td><code id="type">type</code></td>
+<td>
+<p>Draw orthogonal slices, occupied blocks or one isosurface.</p>
+</td></tr>
+<tr><td><code id="slices">slices</code></td>
+<td>
+<p>Named list of one-based indices along x, y or z.</p>
+</td></tr>
+<tr><td><code id="level">level</code></td>
+<td>
+<p>Scalar isovalue or lower inclusive threshold for blocks.</p>
+</td></tr>
+<tr><td><code id="scene">scene</code></td>
+<td>
+<p>A scene from zsurface, zvolume or zobjects.</p>
+</td></tr>
+<tr><td><code id="points">points</code></td>
+<td>
+<p>Numeric matrix with x, y and vertical coordinates.</p>
+</td></tr>
+<tr><td><code id="faces">faces</code></td>
+<td>
+<p>Optional connectivity matrix with one, two or three vertex
+indices per row. Two columns draw paths and three draw a triangular surface.</p>
+</td></tr>
+<tr><td><code id="colour">colour</code>, <code id="size">size</code></td>
+<td>
+<p>Opaque overlay colour and point diameter or line width in mm.
+Set colour to NULL to use the measurement palette.</p>
+</td></tr>
+<tr><td><code id="azimuth">azimuth</code>, <code id="elevation">elevation</code></td>
+<td>
+<p>Camera bearing clockwise from north and angle
+above the horizontal in degrees.</p>
+</td></tr>
+<tr><td><code id="exaggeration">exaggeration</code></td>
+<td>
+<p>Positive multiplier of vertical distances.</p>
+</td></tr>
+<tr><td><code id="u">u</code>, <code id="v">v</code></td>
+<td>
+<p>Fractional positions within the square image from the lower left.</p>
+</td></tr>
+<tr><td><code id="resolution">resolution</code>, <code id="width">width</code></td>
+<td>
+<p>Image side in pixels and in mm for point and line sizes.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A printable scene for <code>zsave()</code>. Picking returns coordinates
+and the interpolated measurement at the visible pixel, or NULL.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>terrain &lt;- zsurface(volcano, x=10*seq_len(ncol(volcano)),
+                    y=10*seq_len(nrow(volcano)), label="Elevation (m)")
+zcamera(terrain, exaggeration=2)
+</code></pre>
+
+<h3>Worked examples</h3><ul><li><a href="../examples/e091.html">Cross-sections through a volume</a></li><li><a href="../examples/e092.html">Threshold sensitivity in three dimensions</a></li><li><a href="../examples/e093.html">Occupied volume</a></li></ul></article></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

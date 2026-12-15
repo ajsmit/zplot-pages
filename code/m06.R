@@ -1,0 +1,31 @@
+# The reach of tropical surface water
+# Count monthly means of at least 28 °C for each ocean cell. Require all twelve months so incomplete records cannot resemble a short warm season. The threshold describes temperature alone.
+library(zplot)
+cache <- Sys.getenv("ZPLOT_CACHE", tools::R_user_dir("zplot", "cache"))
+dir.create(cache, recursive = TRUE, showWarnings = FALSE)
+fetch <- function(field) {
+  ocean <- field == "sst"
+  dataset <- if (ocean) "noaa.ersst.v5" else "ncep.reanalysis.derived/pressure"
+  url <- sprintf("https://psl.noaa.gov/thredds/fileServer/Datasets/%s/%s.mon.ltm.1991-2020.nc", dataset, field)
+  f <- file.path(cache, paste0(field, ".nc"))
+  if (!file.exists(f)) download.file(url, f, mode = "wb")
+  hash <- if (ocean) "b4f20ecfbf5e4c9276ff9e72adbf6205663e9efd64a3b1e74a0fcd2b3c72e99f" else
+    "8fe6765d70e72bd99ff97dfb62c78cec69b274d3b0431f2dd8792b6bedd8496d"
+  stopifnot(digest::digest(file = f, algo = "sha256") == hash)
+  f
+}
+f <- fetch("sst")
+months <- lapply(1:12, function(i) zplot(f,variable="sst",index=list(time=i)))
+a <- months[[1]]
+n <- Reduce("+",lapply(months,function(x) x$z >= 28))
+p <- zmap(n,coords=list(lat=a$y,lon=a$x),projection="mercator",extent=c(25,158,-26,30),
+  central_longitude=90,coast=FALSE,graticule=FALSE,cmap="Viridis",limits=c(0,12),
+  label="Months at or above 28 °C") |>
+  zearth(scale=50,layers=c("land","coast"),cache=cache,download=TRUE,key=FALSE) |>
+  zframe(interval=5,label_interval=20,width_mm=1)
+fig <- zfigure(p,title="The reach of tropical surface water",font=12,
+  subtitle="06    /    Indian Ocean and western Pacific     ·     1991–2020",
+  caption="NOAA ERSST v5. Counts from twelve monthly climatologies on the native 2° grid. Grey indicates incomplete coverage. Natural Earth, 1:50 million. Mercator projection.")
+
+zsave(fig, "m06.png", 252, 178, dpi = 160)
+zsave(fig, "m06.pdf", 252, 178, dpi = 600)

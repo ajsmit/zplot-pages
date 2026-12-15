@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zcartography() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zcartography()</h1><p class="lead">Style a projected map and add a local distance scale</p>
+
+<h3>Description</h3>
+
+<p>The horizontal scale bar spans a great-circle distance. The
+length uses a sphere of radius 6371.0088 km. North is evaluated at the
+same position. Avoid singularities and choose room for both annotations.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zcartography(
+  plot,
+  style = c("marine", "topographic", "thematic", "monochrome"),
+  north = c("none", "true", "grid"),
+  scale_km = NULL,
+  at = NULL,
+  frame = FALSE,
+  labels = c("none", "degrees", "dms", "metres"),
+  locator = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>Projected panel.</p>
+</td></tr>
+<tr><td><code id="style">style</code></td>
+<td>
+<p>Map style.</p>
+</td></tr>
+<tr><td><code id="north">north</code></td>
+<td>
+<p>True north, grid north or no arrow.</p>
+</td></tr>
+<tr><td><code id="scale_km">scale_km</code></td>
+<td>
+<p>Length of the scale bar in kilometres.</p>
+</td></tr>
+<tr><td><code id="at">at</code></td>
+<td>
+<p>Longitude and latitude of the scale origin.</p>
+</td></tr>
+<tr><td><code id="frame">frame</code></td>
+<td>
+<p>Alternating neatline subdivisions along the projected boundary.</p>
+</td></tr>
+<tr><td><code id="labels">labels</code></td>
+<td>
+<p>Coordinate labels at the outline.</p>
+</td></tr>
+<tr><td><code id="locator">locator</code></td>
+<td>
+<p>Optional west, east, south and north of a locator box.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A panel with editable cartographic settings.
+</p>
+
+</article></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

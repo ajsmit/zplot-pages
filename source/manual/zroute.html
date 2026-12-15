@@ -1,0 +1,75 @@
+<!DOCTYPE html><html><head><title>R: Draw ellipsoidal routes and circles</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zroute {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Draw ellipsoidal routes and circles</h2>
+
+<h3>Description</h3>
+
+<p>Coordinates refer to WGS84. Shortest paths between consecutive positions
+and equal-distance circles use geosphere. Draw a series of circles with
+the same radius to compare local distortion across a projection.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zroute(plot, lon, lat, step = 20, ...)
+
+zcircle(plot, lon, lat, radius, n = 180, ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>Longitude and latitude panel with a WGS84 source.</p>
+</td></tr>
+<tr><td><code id="lon">lon</code>, <code id="lat">lat</code></td>
+<td>
+<p>Vertices for a route or a single centre for a circle.</p>
+</td></tr>
+<tr><td><code id="step">step</code></td>
+<td>
+<p>Maximum distance in km between route samples.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Line style passed to <code>zmark()</code>.</p>
+</td></tr>
+<tr><td><code id="radius">radius</code></td>
+<td>
+<p>Circle radius in km, up to 10000.</p>
+</td></tr>
+<tr><td><code id="n">n</code></td>
+<td>
+<p>Number of segments around the circle.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>Panel with a sampled path.
+</p>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

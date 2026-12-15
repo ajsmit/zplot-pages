@@ -1,0 +1,87 @@
+<!DOCTYPE html><html><head><title>R: Compose a page with grid graphics</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zcompose {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Compose a page with grid graphics</h2>
+
+<h3>Description</h3>
+
+<p>The callback receives the supplied objects and output resolution. Use
+grid viewports for placement. zdraw draws within the current viewport
+without opening a device or starting another page.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zcompose(data, draw)
+
+zdraw(plot, dpi = 120, bare = FALSE, overlay = NULL, underlay = NULL)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="data">data</code></td>
+<td>
+<p>Objects needed to reproduce the page.</p>
+</td></tr>
+<tr><td><code id="draw">draw</code></td>
+<td>
+<p>Function of two arguments, data and dpi.</p>
+</td></tr>
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>A panel or figure. For bare drawing use a field.</p>
+</td></tr>
+<tr><td><code id="dpi">dpi</code></td>
+<td>
+<p>Raster resolution in dots per inch.</p>
+</td></tr>
+<tr><td><code id="bare">bare</code></td>
+<td>
+<p>Omit headings, legends and external axes.</p>
+</td></tr>
+<tr><td><code id="overlay">overlay</code></td>
+<td>
+<p>Optional function of the field panel, called inside
+the clipped panel after data and layers. Use native grid coordinates.</p>
+</td></tr>
+<tr><td><code id="underlay">underlay</code></td>
+<td>
+<p>Optional function called after the field, before contours.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A printable composition accepted by <code>zsave()</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>page &lt;- zcompose(zplot(volcano), function(data, dpi) zdraw(data, dpi))
+print(page)
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

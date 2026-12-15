@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zalign() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zalign()</h1><p class="lead">Align two fields on the same source grid</p>
+
+<h3>Description</h3>
+
+<p>Checks the two displayed dimensions including cell boundaries and
+coordinate metadata. The field is transposed when the named axes are
+exchanged. <code>zplot()</code> places descending field axes in increasing order.
+Use unprojected fields. Different measurements may occupy the same grid.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zalign(reference, field, assume_same_crs = FALSE)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="reference">reference</code>, <code id="field">field</code></td>
+<td>
+<p>Field panels from <code>zplot()</code>.</p>
+</td></tr>
+<tr><td><code id="assume_same_crs">assume_same_crs</code></td>
+<td>
+<p>Confirm a common coordinate reference system if
+either field lacks a declaration. For R arrays use the <code>crs</code> attribute.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A copy of the second field with axes in the reference order.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>a &lt;- zplot(volcano)
+b &lt;- zplot(volcano, x = "y", y = "x")
+aligned &lt;- zalign(a, b, assume_same_crs = TRUE)
+</code></pre>
+
+</article></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

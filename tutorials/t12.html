@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A field survey of plant communities · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="book"><aside><span class="tag">Beginners</span><a href="../tutorials/t01.html">01 &nbsp; Which side of the hill?</a><a href="../tutorials/t02.html">02 &nbsp; A survey is a sequence</a><a href="../tutorials/t03.html">03 &nbsp; One array, two questions</a><a href="../tutorials/t04.html">04 &nbsp; What does grey mean?</a><a href="../tutorials/t05.html">05 &nbsp; When two colours mean the same value</a><span class="tag">Building analyses</span><a href="../tutorials/t06.html">06 &nbsp; Find the right water column</a><a href="../tutorials/t07.html">07 &nbsp; A Zarr slice through a moving front</a><a href="../tutorials/t08.html">08 &nbsp; Crossing the date line</a><a href="../tutorials/t09.html">09 &nbsp; Where should a contour go?</a><a href="../tutorials/t10.html">10 &nbsp; Agreement among ensemble members</a><span class="tag">Applied analyses</span><a href="../tutorials/t11.html">11 &nbsp; Which way is the wind blowing?</a><a href="../tutorials/t12.html" aria-current="page">12 &nbsp; A field survey of plant communities</a><a href="../tutorials/t13.html">13 &nbsp; How long did the warm spell last?</a><a href="../tutorials/t14.html">14 &nbsp; Inside a three-dimensional field</a><a href="../tutorials/t15.html">15 &nbsp; A figure for a paper</a></aside><article>
+<span class="tag">Lesson 12 of 15   /   Applied analyses</span><h1>A field survey of plant communities</h1><p class="lead">Do sites with similar total abundance also have similar species composition? The dune meadow data distributed with vegan contain scores for each plant species at each site. You can address both questions while preserving site identity.</p><p class="fine">Load zplot and install vegan. <a href="../design.html#installation">Setup instructions</a></p>
+<h2>Match sites to field records</h2><p>Inspect the row names before combining the species matrix with the management table. The same number of rows alone cannot verify the pairing. Keep management as a grouping variable and calculate the sum of the recorded scores at each site.</p><pre><code>library(zplot)
+data(&quot;dune&quot;,package=&quot;vegan&quot;)
+data(&quot;dune.env&quot;,package=&quot;vegan&quot;)
+stopifnot(identical(rownames(dune),rownames(dune.env)))
+g &lt;- dune.env$Management
+total &lt;- rowSums(dune)
+print(table(g))</code></pre>
+<h2>Compare two summaries</h2><p>Bray–Curtis dissimilarity compares the species scores between pairs of sites. Place the sites on two axes using classical multidimensional scaling. Nearby points approximate similar composition. The companion boxes retain only the sum of scores.</p><pre><code>D &lt;- vegan::vegdist(dune,method=&quot;bray&quot;)
+xy &lt;- cmdscale(D,k=2)
+colnames(xy) &lt;- c(&quot;Coordinate 1&quot;,&quot;Coordinate 2&quot;)
+a &lt;- zordination(xy,g,title=&quot;Composition&quot;)
+b &lt;- zdistribution(total,&quot;box&quot;,g,raw=TRUE,title=&quot;Sum of scores&quot;)
+fig &lt;- zfigure(a,b,ncol=2,font=9)
+print(fig)</code></pre>
+<figure><a href="../img/t12.png"><img src="../img/t12.png" alt="A field survey of plant communities. Look for overlap among management categories before attributing patterns to management. The ordination is a two-dimensional approximation, and the observations alone cannot separate management effects from differences among sites."></a></figure><p>Look for overlap among management categories before attributing patterns to management. The ordination is a two-dimensional approximation, and the observations alone cannot separate management effects from differences among sites.</p>
+<div class="callout"><h3>Try this yourself</h3><p>Find the closest pair of sites by the original dissimilarities. How far apart are the same sites on the two displayed axes?</p>
+<details><summary>Compare your answer</summary><pre><code>m &lt;- as.matrix(D)
+m[upper.tri(m,diag=TRUE)] &lt;- Inf
+pair &lt;- which(m==min(m),arr.ind=TRUE)[1,]
+print(rownames(dune)[pair])
+print(c(original=min(m),displayed=as.matrix(dist(xy))[pair[1],pair[2]]))</code></pre><p>The projected separation can differ from the original dissimilarity. Keep the original matrix for analyses and use the ordination to examine the pattern.</p></details></div>
+<a class="button" href="../code/t12.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/06-graphics.html">Tangled Bank · graphics</a></p>
+<div class="row"><a href="../reference/zdistribution.html"><code>zdistribution()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zordination.html"><code>zordination()</code></a></div><div class="pager"><a href="t11.html">← Which way is the wind blowing?</a><a href="t13.html">How long did the warm spell last? →</a></div></article></div></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

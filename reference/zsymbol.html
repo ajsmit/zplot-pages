@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zsymbol() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zsymbol()</h1><p class="lead">Add cartographic point and structural symbols</p>
+
+<h3>Description</h3>
+
+<p>Project symbols use page dimensions. Strike follows the right hand
+rule, with dip to the right when looking along strike. The optional
+dip direction is converted to strike before projection.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zsymbol(
+  plot,
+  x,
+  y,
+  symbol = "station",
+  size = 3,
+  colour = "#183649",
+  fill = "white",
+  strike = NA_real_,
+  dip = NA_real_,
+  dip_direction = NULL,
+  label = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>Panel.</p>
+</td></tr>
+<tr><td><code id="x">x</code>, <code id="y">y</code></td>
+<td>
+<p>Positions.</p>
+</td></tr>
+<tr><td><code id="symbol">symbol</code></td>
+<td>
+<p>Symbol name or R point code.</p>
+</td></tr>
+<tr><td><code id="size">size</code></td>
+<td>
+<p>Diameter in millimetres.</p>
+</td></tr>
+<tr><td><code id="colour">colour</code>, <code id="fill">fill</code></td>
+<td>
+<p>Stroke and fill colours.</p>
+</td></tr>
+<tr><td><code id="strike">strike</code>, <code id="dip">dip</code>, <code id="dip_direction">dip_direction</code></td>
+<td>
+<p>Orientation in degrees.</p>
+</td></tr>
+<tr><td><code id="label">label</code></td>
+<td>
+<p>Optional labels.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>Annotated panel.
+</p>
+
+<h3>Worked examples</h3><ul><li><a href="../examples/e069.html">Strikes and dips</a></li><li><a href="../atlas/m05.html">Waterways of the lower Amazon</a></li><li><a href="../atlas/m08.html">A thousand kilometres from shore</a></li></ul></article></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

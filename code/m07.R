@@ -1,0 +1,30 @@
+# Between two pressure levels
+# Subtract the July air temperature at 300 hPa from the temperature at 700 hPa. Pressure alone gives no geometric separation, so the difference has units of degrees Celsius per layer.
+library(zplot)
+cache <- Sys.getenv("ZPLOT_CACHE", tools::R_user_dir("zplot", "cache"))
+dir.create(cache, recursive = TRUE, showWarnings = FALSE)
+fetch <- function(field) {
+  ocean <- field == "sst"
+  dataset <- if (ocean) "noaa.ersst.v5" else "ncep.reanalysis.derived/pressure"
+  url <- sprintf("https://psl.noaa.gov/thredds/fileServer/Datasets/%s/%s.mon.ltm.1991-2020.nc", dataset, field)
+  f <- file.path(cache, paste0(field, ".nc"))
+  if (!file.exists(f)) download.file(url, f, mode = "wb")
+  hash <- if (ocean) "b4f20ecfbf5e4c9276ff9e72adbf6205663e9efd64a3b1e74a0fcd2b3c72e99f" else
+    "8fe6765d70e72bd99ff97dfb62c78cec69b274d3b0431f2dd8792b6bedd8496d"
+  stopifnot(digest::digest(file = f, algo = "sha256") == hash)
+  f
+}
+f <- fetch("air")
+at_level <- function(h) zplot(f,variable="air",index=list(time=7),at=list(level=h))
+a <- at_level(700)
+b <- at_level(300)
+stopifnot(identical(a$x,b$x),identical(a$y,b$y))
+p <- zmap(a$z-b$z,coords=list(lat=a$y,lon=a$x),projection="equalearth",
+  cmap="thermal",label="Temperature difference (°C)",border=FALSE,
+  interpolate="bilinear",graticule=FALSE,contours=seq(25,55,5),contour_colour="white")
+fig <- zfigure(p,title="Between two pressure levels",font=12,
+  subtitle="07    /    July air temperature at 700 hPa minus 300 hPa     ·     1991–2020",
+  caption="NOAA NCEP/NCAR Reanalysis 1. Contours every 5 °C. The lower level can intersect high terrain. Bilinear display, 2.5° grid. Coastlines from maps. Equal Earth projection.")
+
+zsave(fig, "m07.png", 252, 178, dpi = 160)
+zsave(fig, "m07.pdf", 252, 178, dpi = 600)

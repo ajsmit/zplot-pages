@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zborehole() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zborehole()</h1><p class="lead">Locate a borehole survey along a bent section</p>
+
+<h3>Description</h3>
+
+<p>Locate a borehole survey along a bent section
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zborehole(collar, depth, azimuth, inclination, section, corridor = Inf)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="collar">collar</code></td>
+<td>
+<p>Easting, northing and elevation in metres.</p>
+</td></tr>
+<tr><td><code id="depth">depth</code>, <code id="azimuth">azimuth</code>, <code id="inclination">inclination</code></td>
+<td>
+<p>Increasing measured depths starting at zero,
+bearings clockwise from north and angles from vertical down in degrees.</p>
+</td></tr>
+<tr><td><code id="section">section</code></td>
+<td>
+<p>Two-column matrix of section vertices in metres.</p>
+</td></tr>
+<tr><td><code id="corridor">corridor</code></td>
+<td>
+<p>Maximum perpendicular distance from the section.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>Survey positions by the balanced tangential method with along-section
+distance, offset, elevation and true vertical depth in metres.
+</p>
+
+</article></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

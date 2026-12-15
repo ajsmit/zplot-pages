@@ -1,0 +1,89 @@
+<!DOCTYPE html><html><head><title>R: Add cartographic point and structural symbols</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zsymbol {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Add cartographic point and structural symbols</h2>
+
+<h3>Description</h3>
+
+<p>Project symbols use page dimensions. Strike follows the right hand
+rule, with dip to the right when looking along strike. The optional
+dip direction is converted to strike before projection.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zsymbol(
+  plot,
+  x,
+  y,
+  symbol = "station",
+  size = 3,
+  colour = "#183649",
+  fill = "white",
+  strike = NA_real_,
+  dip = NA_real_,
+  dip_direction = NULL,
+  label = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>Panel.</p>
+</td></tr>
+<tr><td><code id="x">x</code>, <code id="y">y</code></td>
+<td>
+<p>Positions.</p>
+</td></tr>
+<tr><td><code id="symbol">symbol</code></td>
+<td>
+<p>Symbol name or R point code.</p>
+</td></tr>
+<tr><td><code id="size">size</code></td>
+<td>
+<p>Diameter in millimetres.</p>
+</td></tr>
+<tr><td><code id="colour">colour</code>, <code id="fill">fill</code></td>
+<td>
+<p>Stroke and fill colours.</p>
+</td></tr>
+<tr><td><code id="strike">strike</code>, <code id="dip">dip</code>, <code id="dip_direction">dip_direction</code></td>
+<td>
+<p>Orientation in degrees.</p>
+</td></tr>
+<tr><td><code id="label">label</code></td>
+<td>
+<p>Optional labels.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>Annotated panel.
+</p>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

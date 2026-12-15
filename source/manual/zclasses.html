@@ -1,0 +1,85 @@
+<!DOCTYPE html><html><head><title>R: Give each field code a colour and a label</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zclasses {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Give each field code a colour and a label</h2>
+
+<h3>Description</h3>
+
+<p>Match numeric values to a fixed key in the supplied order. The same key
+can include classes absent from a regional view. Missing cells retain the
+missing colour from <code>zplot()</code>. Class codes remain available to mask functions.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zclasses(
+  plot,
+  colours,
+  values = seq_along(colours),
+  labels = names(colours),
+  groups = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>A field from <code>zplot()</code> or <code>zmap()</code> with native cells.</p>
+</td></tr>
+<tr><td><code id="colours">colours</code></td>
+<td>
+<p>One colour per code. Names supply the default labels.</p>
+</td></tr>
+<tr><td><code id="values">values</code></td>
+<td>
+<p>Distinct numeric codes, by default 1 through the number of colours.</p>
+</td></tr>
+<tr><td><code id="labels">labels</code></td>
+<td>
+<p>Short class names in key order.</p>
+</td></tr>
+<tr><td><code id="groups">groups</code></td>
+<td>
+<p>Optional group name for each code. Each run starts a new
+column in the key. Narrow figures wrap columns onto additional rows.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A field with a discrete colour key.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>cover &lt;- matrix(c(0, 2, 0, 4, NA, 2), 2)
+zplot(cover, label = "Land cover") |&gt;
+    zclasses(c(Water = "#709FBE", Grass = "#DFCE88", Forest = "#347862"),
+             values = c(0, 2, 4))
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

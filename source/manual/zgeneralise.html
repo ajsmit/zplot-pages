@@ -1,0 +1,67 @@
+<!DOCTYPE html><html><head><title>R: Simplify a polygon coverage for a printed map</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zgeneralise {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Simplify a polygon coverage for a printed map</h2>
+
+<h3>Description</h3>
+
+<p>The shared line network is simplified once in projected coordinates.
+Protected features keep their original boundary. A change in feature
+count or neighbourhood causes the original geometry to be retained.
+The input should be a valid non-overlapping coverage in metres.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zgeneralise(data, tolerance, protect = integer(), min_area = 0)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="data">data</code></td>
+<td>
+<p>An sf layer of individual projected polygons.</p>
+</td></tr>
+<tr><td><code id="tolerance">tolerance</code></td>
+<td>
+<p>Maximum generalisation distance in projected units.</p>
+</td></tr>
+<tr><td><code id="protect">protect</code></td>
+<td>
+<p>Row indices of features whose outlines must be retained.</p>
+</td></tr>
+<tr><td><code id="min_area">min_area</code></td>
+<td>
+<p>Smaller isolated polygons may be displayed as points.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>An sf layer in the original row order. Use a separate layer for
+point features if a minimum area was supplied.
+</p>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

@@ -1,0 +1,13 @@
+# A curved temperature response
+# Fit a quadratic mean and plot the confidence bounds at ordered temperatures. Restrict prediction to the observed range.
+library(zplot)
+d <- subset(airquality, complete.cases(Ozone, Temp, Wind))
+x <- (d$Temp - 32) * 5 / 9
+y <- d$Ozone
+m <- lm(y ~ x)
+u <- seq(min(x), max(x), length.out = 100)
+fit <- lm(y ~ poly(x, 2))
+b <- predict(fit, data.frame(x = u), interval = "confidence")
+fig <- zribbon(u, b[, 1], b[, 2], b[, 3], xlab = "Temperature (°C)", ylab = "Ozone (ppb)") |> zmark(x, y, "points", size = 1)
+
+zsave(fig, "e032.png", 168, 121, dpi = 165)

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grids · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="paper wide"><span class="tag">Gallery   /   38</span><h1>Grids</h1><p class="lead">Original field, bilinear interpolation, Gaussian smoothing and area means.</p><figure><a href="../img/regrid.png"><img src="../img/regrid.png" alt="Grids. Original field, bilinear interpolation, Gaussian smoothing and area means"></a></figure><p>This original example uses delayed processing in rzarr 3.1.2.9008. See <a href="../examples/e007.html">grid interpolation</a> for a matrix example.</p><div class="tools"><a class="button" href="../code/regrid.R" download>Download R script ↓</a><a class="button" href="../img/regrid.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><pre><code>dir.create(&quot;man/figures&quot;, recursive=TRUE, showWarnings=FALSE)
+# Run from the repository root with rzarr, zplot and ragg installed.
+library(rzarr)
+library(zplot)
+
+compare_grids &lt;- function() {
+    store &lt;- zarr_example(example = &quot;ostia&quot;)
+    on.exit(unlink(store, recursive = TRUE))
+    field &lt;- zarr_lazy(store, &quot;sea_surface_temperature&quot;)
+    day &lt;- zarr_sel(field, time = &quot;2019-11-15&quot;, method = &quot;exact&quot;)
+    xy &lt;- zarr_coords(store, &quot;sea_surface_temperature&quot;)
+    # Include all original centres and their midpoints. Avoid extrapolation.
+    finer &lt;- function(x) sort(c(x, x[-length(x)] + diff(x) / 2))
+    fine &lt;- zarr_regrid(day, finer(xy$lon), finer(xy$lat), method = &quot;bilinear&quot;)
+    # Group four centres on each axis. Stored coordinates have rounding error.
+    coarser &lt;- function(x) colMeans(matrix(x, nrow = 4))
+    coarse &lt;- zarr_regrid(day, coarser(xy$lon), coarser(xy$lat),
+                          method = &quot;area&quot;, na.rm = FALSE)
+    filtered &lt;- zarr_smooth(zarr_smooth(day, along = &quot;lon&quot;, sigma = 1),
+                            along = &quot;lat&quot;, sigma = 1)
+    # A missing source gives a missing condition in zarr_where.
+    masked &lt;- zarr_where(day == day, filtered)
+    stopifnot(all(vapply(list(fine, coarse, filtered, masked), inherits,
+                         logical(1), &quot;rzarr_lazy&quot;)))
+    panel &lt;- function(x, title) {
+        zplot(x, title = title, cmap = &quot;thermal&quot;, limits = c(16, 28), contours = 20,
+              label = &quot;Sea surface temperature (\u00b0C)&quot;)
+    }
+    a &lt;- panel(day, &quot;a    Original grid&quot;)
+    b &lt;- panel(fine, &quot;b    Bilinear interpolation&quot;)
+    smoothed &lt;- panel(masked, &quot;c    Gaussian smoothing&quot;)
+    d &lt;- panel(coarse, &quot;d    Area means&quot;)
+    added &lt;- sum(is.na(a$z) &amp; is.finite(zplot(filtered)$z))
+    message(&quot;Missing cells assigned estimates before masking: &quot;, added)
+    stopifnot(identical(is.na(a$z), is.na(smoothed$z)),
+              identical(dim(a$z), c(80L, 80L)), identical(dim(b$z), c(159L, 159L)),
+              identical(dim(d$z), c(20L, 20L)))
+    # Check a complete patch against independent calculations.
+    x &lt;- a$z[1:4, 1:4]
+    # Compare with the regular-grid approximation at this latitude.
+    weights &lt;- outer(cos(a$y[1:4] * pi / 180), rep(1, 4))
+    stopifnot(all(is.finite(x)),
+              abs(b$z[2, 2] - mean(x[1:2, 1:2])) &lt; 1e-7,
+              abs(d$z[1, 1] - weighted.mean(x, weights)) &lt; 1e-7,
+              identical(zplot(day)$z, a$z))
+    zfigure(a, b, smoothed, d, ncol = 2, share = TRUE,
+            title = &quot;The Angola\u2013Benguela front&quot;,
+            subtitle = &quot;Sea surface temperature on 15 November 2019&quot;,
+            caption = &quot;UK Met Office OSTIA     /     White lines mark 20 \u00b0C     /     Grey indicates missing values&quot;)
+}
+
+fig &lt;- compare_grids()
+dir.create(&quot;output&quot;, showWarnings = FALSE)
+zsave(fig, &quot;man/figures/regrid.png&quot;, width = 188, height = 207, dpi = 160)
+zsave(fig, &quot;output/regrid.pdf&quot;, width = 188, height = 207)</code></pre></details>
+<p class="fine">Explicit imports include rzarr. Some original scripts produce several figures. Run the script in an empty working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="atmosphere.html">← Atmosphere</a><a href="observations.html">Observations →</a></div></div></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

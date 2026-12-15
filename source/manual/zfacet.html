@@ -1,0 +1,83 @@
+<!DOCTYPE html><html><head><title>R: Draw comparable panels for categories</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zfacet {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Draw comparable panels for categories</h2>
+
+<h3>Description</h3>
+
+<p>Factor levels determine facet and legend order. Unobserved levels
+remain visible. Give missing categories explicit names before plotting.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zfacet(
+  data,
+  x,
+  y,
+  by,
+  group = NULL,
+  type = c("scatter", "line"),
+  colours = NULL,
+  ncol = 2
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="data">data</code></td>
+<td>
+<p>Observation data frame.</p>
+</td></tr>
+<tr><td><code id="x">x</code>, <code id="y">y</code>, <code id="by">by</code>, <code id="group">group</code></td>
+<td>
+<p>Column names for coordinates, facet and optional group.</p>
+</td></tr>
+<tr><td><code id="type">type</code></td>
+<td>
+<p>Draw points or connect observations in input order.</p>
+</td></tr>
+<tr><td><code id="colours">colours</code></td>
+<td>
+<p>Optional colours named by group.</p>
+</td></tr>
+<tr><td><code id="ncol">ncol</code></td>
+<td>
+<p>Maximum number of panels across the page.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A mosaic with common axis limits.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>zfacet(iris,"Sepal.Length","Sepal.Width","Species")
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

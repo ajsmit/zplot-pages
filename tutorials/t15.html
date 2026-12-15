@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A figure for a paper · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="book"><aside><span class="tag">Beginners</span><a href="../tutorials/t01.html">01 &nbsp; Which side of the hill?</a><a href="../tutorials/t02.html">02 &nbsp; A survey is a sequence</a><a href="../tutorials/t03.html">03 &nbsp; One array, two questions</a><a href="../tutorials/t04.html">04 &nbsp; What does grey mean?</a><a href="../tutorials/t05.html">05 &nbsp; When two colours mean the same value</a><span class="tag">Building analyses</span><a href="../tutorials/t06.html">06 &nbsp; Find the right water column</a><a href="../tutorials/t07.html">07 &nbsp; A Zarr slice through a moving front</a><a href="../tutorials/t08.html">08 &nbsp; Crossing the date line</a><a href="../tutorials/t09.html">09 &nbsp; Where should a contour go?</a><a href="../tutorials/t10.html">10 &nbsp; Agreement among ensemble members</a><span class="tag">Applied analyses</span><a href="../tutorials/t11.html">11 &nbsp; Which way is the wind blowing?</a><a href="../tutorials/t12.html">12 &nbsp; A field survey of plant communities</a><a href="../tutorials/t13.html">13 &nbsp; How long did the warm spell last?</a><a href="../tutorials/t14.html">14 &nbsp; Inside a three-dimensional field</a><a href="../tutorials/t15.html" aria-current="page">15 &nbsp; A figure for a paper</a></aside><article>
+<span class="tag">Lesson 15 of 15   /   Applied analyses</span><h1>A figure for a paper</h1><p class="lead">How much detail will survive at journal width? Return to the coastal front and build a figure that a colleague can reproduce. Choose a measurement, an explicit threshold and a common extent. Save a vector document as well as the image for the web.</p><p class="fine">Load zplot and install rzarr. <a href="../design.html#installation">Setup instructions</a></p>
+<h2>Define the comparison</h2><p>Use daily fields from the OSTIA sample. Pick two dates, record the longitude and latitude range, and use the same temperature limits throughout. The transport processes that might explain a change require separate evidence.</p><pre><code>library(zplot)
+a &lt;- rzarr::zarr_example(example=&quot;ostia&quot;)
+v &lt;- rzarr::zarr_lazy(a,&quot;sea_surface_temperature&quot;)
+dates &lt;- as.Date(c(&quot;2019-11-05&quot;,&quot;2019-11-25&quot;))
+area &lt;- list(lon=c(10.5,13.5),lat=c(-18.5,-15.5))</code></pre>
+<h2>Design for the final width</h2><p>The dots mark cells at or above a specified temperature. The contour traces a second level. Put both definitions in the figure so their meaning survives extraction from the text. Use the dates as panel headings.</p><pre><code>panel &lt;- function(i) {
+  p &lt;- zplot(v,at=c(area,list(time=dates[i])),title=format(dates[i],&quot;%d %B&quot;),
+    cmap=&quot;thermal&quot;,limits=c(16,28),contours=20,label=&quot;Sea surface temperature (°C)&quot;)
+  zstipple(p,function(z) z&gt;=24,&quot;At least 24 °C&quot;,spacing_mm=2)
+}
+a1 &lt;- panel(1)
+a2 &lt;- panel(2)
+fig &lt;- zfigure(a1,a2,ncol=2,share=TRUE,title=&quot;The Angola–Benguela front&quot;,
+  caption=&quot;UK Met Office OSTIA, November 2019. White contours mark 20 °C. Grey indicates missing cells.&quot;,font=9)
+zsave(fig,&quot;front.pdf&quot;,180,120,dpi=350)
+print(fig)</code></pre>
+<figure><a href="../img/t15.png"><img src="../img/t15.png" alt="A figure for a paper. Open the PDF at its intended width. Check the degree symbols, dates and units. Count qualifying cells from the array, since the number of dots also depends on the printed spacing."></a></figure><p>Open the PDF at its intended width. Check the degree symbols, dates and units. Count qualifying cells from the array, since the number of dots also depends on the printed spacing.</p>
+<div class="callout"><h3>Try this yourself</h3><p>Compare the fraction of valid cells at or above 24 °C on each day. How would the answer change if you required valid observations on both dates?</p>
+<details><summary>Compare your answer</summary><pre><code>both &lt;- is.finite(a1$z)&amp;is.finite(a2$z)
+summary_day &lt;- function(p) c(available=mean(p$z&gt;=24,na.rm=TRUE),
+                             common=mean(p$z[both]&gt;=24))
+print(rbind(first=summary_day(a1),last=summary_day(a2)))
+stopifnot(identical(a1$x,a2$x),identical(a1$y,a2$y))</code></pre><p>A fraction of grid cells gives equal weight to each valid centre. A fraction of ocean area requires appropriate cell areas and a defined coastline mask. Keep the sampling rule, data source and script with the final figure.</p></details></div>
+<a class="button" href="../code/t15.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/10-mapping_style.html">Tangled Bank · mapping style</a></p>
+<div class="row"><a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zstipple.html"><code>zstipple()</code></a></div><div class="pager"><a href="t14.html">← Inside a three-dimensional field</a><span></span></div></article></div></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

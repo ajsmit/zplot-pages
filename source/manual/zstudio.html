@@ -1,0 +1,66 @@
+<!DOCTYPE html><html><head><title>R: Edit a linked field locally with Shiny</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zstudio {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Edit a linked field locally with Shiny</h2>
+
+<h3>Description</h3>
+
+<p>To average a region click two opposite corners. Hatching identifies
+selected cells. Use Full extent to clear a regional selection.
+Choose a mode and click the map. Zoom halves both spans around the click.
+For a transect, add successive vertices. To reposition a label from
+<code>znames()</code>, select the name and click the new centre. Offsets are stored
+in physical units. Focus the map and use arrow keys to step through the
+grid. The first key selects the central cell. Use <code>zviews()</code> without
+a browser. The offline archive includes the data and requires a zip utility.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zstudio(session)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="session">session</code></td>
+<td>
+<p>Session from <code>zexplore()</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A Shiny application. Printing the result starts the application.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>if (interactive() &amp;&amp; requireNamespace("shiny", quietly=TRUE)) {
+    zstudio(zexplore(zplot(volcano), source="Maunga Whau"))
+}
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

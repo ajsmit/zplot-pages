@@ -1,0 +1,99 @@
+<!DOCTYPE html><html><head><title>R: Repeat field panels along a named dimension</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zpanels {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Repeat field panels along a named dimension</h2>
+
+<h3>Description</h3>
+
+<p>Repeat field panels along a named dimension
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zpanels(
+  data,
+  along,
+  values = NULL,
+  ...,
+  indices = NULL,
+  at = list(),
+  index = list(),
+  titles = NULL,
+  ncol = 2L,
+  share = TRUE,
+  title = NULL,
+  subtitle = NULL,
+  caption = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="data">data</code></td>
+<td>
+<p>An array, file, store or rzarr field accepted by <code>zplot()</code>.</p>
+</td></tr>
+<tr><td><code id="along">along</code></td>
+<td>
+<p>Name of the dimension to repeat.</p>
+</td></tr>
+<tr><td><code id="values">values</code>, <code id="indices">indices</code></td>
+<td>
+<p>Give either exact coordinate values or one-based
+positions in the order required. Use <code>at</code> and <code>index</code> for other axes.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Other arguments for <code>zplot()</code>, including <code>variable</code> and <code>coords</code>.</p>
+</td></tr>
+<tr><td><code id="at">at</code>, <code id="index">index</code></td>
+<td>
+<p>Other coordinate and position selections for <code>zplot()</code>.</p>
+</td></tr>
+<tr><td><code id="titles">titles</code></td>
+<td>
+<p>Optional vector of panel headings, one per selection.</p>
+</td></tr>
+<tr><td><code id="ncol">ncol</code>, <code id="share">share</code>, <code id="title">title</code>, <code id="subtitle">subtitle</code>, <code id="caption">caption</code></td>
+<td>
+<p>Arguments for <code>zfigure()</code>. Fields
+from this single variable can share a scale even without unit metadata.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A printable zfigure with one field for each selected coordinate.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>a &lt;- array(1:24, c(3, 4, 2))
+zpanels(a, "month", values = c(1, 2),
+        coords = list(lat = 1:3, lon = 10:13, month = 1:2))
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zbands() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zbands()</h1><p class="lead">Fill the intervals between contours</p>
+
+<h3>Description</h3>
+
+<p>A value equal to a break belongs to the higher band. The first and last bands extend
+beyond the outer breaks, indicated by pointed ends on the colour key.
+Each interval has equal space on the key. With a shared key, automatic
+breaks use the combined colour limits of all panels.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zbands(
+  plot,
+  breaks = NULL,
+  bins = NULL,
+  binwidth = NULL,
+  colours = NULL,
+  render = c("vector", "raster")
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>A field from <code>zplot()</code> or <code>zmap()</code>.</p>
+</td></tr>
+<tr><td><code id="breaks">breaks</code></td>
+<td>
+<p>Increasing finite cut points in the units of the field.</p>
+</td></tr>
+<tr><td><code id="bins">bins</code></td>
+<td>
+<p>Number of bands from 2 to 256, including both open ends. Defaults to eight
+if neither breaks nor binwidth is supplied.</p>
+</td></tr>
+<tr><td><code id="binwidth">binwidth</code></td>
+<td>
+<p>Positive interval width. Breaks occur at integer multiples
+of the width strictly inside the colour limits.</p>
+</td></tr>
+<tr><td><code id="colours">colours</code></td>
+<td>
+<p>Optional opaque colour per band, from lowest to highest.
+By default colours are sampled from the field palette.</p>
+</td></tr>
+<tr><td><code id="render">render</code></td>
+<td>
+<p>Draw vector paths or rasterise the same polygons with ragg
+at the export resolution. Contour lines and labels remain separate.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>The optional isoband package traces polygons on the selected matrix.
+Values extend from the outer centres to the cell edges. The surface stops
+where any corner of a grid rectangle is missing. Time gaps remain blank.
+The original matrix determines membership of hatching and stippling masks.
+</p>
+
+
+<h3>Value</h3>
+
+<p>A field panel. For a result named <code>p</code>, inspect the resolved scale
+with <code>zfigure(p)$panels[[1]]$band_scale</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>if (requireNamespace("isoband", quietly = TRUE)) {
+  hill &lt;- zplot(volcano, cmap = "forest", label = "Elevation (m)",
+                contours = c(120, 150, 180), contour_labels = TRUE)
+  zbands(hill, breaks = seq(100, 180, 10))
+}
+</code></pre>
+
+<h3>Worked examples</h3><ul><li><a href="../examples/e002.html">Hypsometric bands</a></li></ul></article></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

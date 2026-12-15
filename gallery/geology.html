@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Groundwater · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="paper wide"><span class="tag">Gallery   /   12</span><h1>Groundwater</h1><p class="lead">Simulated groundwater surfaces across a fault and four deviated boreholes in section.</p><figure><a href="../img/geology.png"><img src="../img/geology.png" alt="Groundwater. Simulated groundwater surfaces across a fault and four deviated boreholes in section"></a></figure><div class="tools"><a class="button" href="../code/geology05.R" download>Download R script ↓</a><a class="button" href="../img/geology.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><pre><code>dir.create(&quot;man/figures&quot;, recursive=TRUE, showWarnings=FALSE)
+# Simulated survey with separate hydraulic heads on each side of a fault.
+library(zplot)
+# Optional local cache supplied as the first script argument.
+args &lt;- commandArgs(TRUE)
+cache &lt;- if (length(args)) args[1] else tempdir()
+dir.create(cache, showWarnings = FALSE, recursive = TRUE)
+dir.create(&quot;output&quot;, showWarnings = FALSE)
+fetch &lt;- function(file, url, sha, magic) {
+    path &lt;- file.path(cache, file)
+    if (!file.exists(path)) download.file(url, path, mode = &quot;wb&quot;, quiet = TRUE)
+    stopifnot(identical(readBin(path, &quot;raw&quot;, length(magic)), as.raw(magic)),
+              digest::digest(file = path, algo = &quot;sha256&quot;) == sha)
+    path
+}
+natural &lt;- function(name, sha, file = paste0(name, &quot;.zip&quot;)) {
+    kind &lt;- if (grepl(&quot;places&quot;, name)) &quot;cultural&quot; else &quot;physical&quot;
+    url &lt;- paste0(&quot;https://naturalearth.s3.amazonaws.com/&quot;, substr(name, 1, 3),
+                  &quot;_&quot;, kind, &quot;/ne_&quot;, name, &quot;.zip&quot;)
+    path &lt;- fetch(file, url, sha, c(80, 75, 3, 4))
+    folder &lt;- tempfile()
+    unzip(path, exdir = folder)
+    sf::st_read(file.path(folder, paste0(&quot;ne_&quot;, name, &quot;.shp&quot;)), quiet = TRUE)
+}
+proof &lt;- function(fig, name, width, height, dpi = 210) {
+    zsave(fig, paste0(&quot;man/figures/&quot;, name, &quot;.png&quot;), width, height, dpi)
+    zsave(fig, paste0(&quot;output/&quot;, name, &quot;.pdf&quot;), width, height, 450)
+}
+
+set.seed(503)
+x &lt;- seq(1,399,2)
+y &lt;- seq(1,239,2)
+wells &lt;- expand.grid(x=seq(20,380,40),y=seq(20,220,40))
+wells$x &lt;- wells$x+runif(nrow(wells),-10,10)
+wells$y &lt;- wells$y+runif(nrow(wells),-10,10)
+fault &lt;- function(y) 173+.23*y
+block &lt;- function(x,y) 1+(x&gt;fault(y))
+head_m &lt;- function(x,y) 86+.044*x+8*sin(y/60)+24*(block(x,y)-1)
+observed &lt;- with(wells,head_m(x,y))
+region &lt;- with(wells,block(x,y))
+target &lt;- outer(y,x,function(y,x) block(x,y))
+surface &lt;- function(separate,title) {
+    p &lt;- zgrid(wells$x,wells$y,observed,x,y,&quot;idw&quot;,radius=95,
+               region=if (separate) region else rep(1,length(region)),
+               target=if (separate) target else target*0+1,
+               cmap=rev(hcl.colors(256,&quot;YlGnBu&quot;)),limits=c(80,140),
+               units=&quot;m&quot;,label=&quot;Hydraulic head (m)&quot;,aspect=&quot;equal&quot;,title=title,
+               xlab=&quot;Easting (m)&quot;,ylab=&quot;Northing (m)&quot;)
+    zmark(p,wells$x,wells$y,fill=&quot;white&quot;,size=1.3,width=.15) |&gt;
+        zline(fault(y),y,&quot;boundary&quot;,width=.45,colour=&quot;#90284C&quot;) |&gt;
+        zmark(c(0,400),120,&quot;line&quot;,width=.32,colour=&quot;#132D40&quot;) |&gt;
+        zmark(c(12,388),127,&quot;text&quot;,text=c(&quot;A&quot;,&quot;B&quot;),size=7.5,face=2,halo=&quot;white&quot;)
+}
+a &lt;- surface(FALSE,&quot;a    All nearby wells&quot;)
+b &lt;- surface(TRUE,&quot;b    Wells in the same fault block&quot;)
+stopifnot(max(b$z[target==1])&lt;=max(observed[region==1])+1e-8,
+          min(b$z[target==2])&gt;=min(observed[region==2])-1e-8)
+upper &lt;- zfigure(a,b,ncol=2,share=TRUE,font=9,title=&quot;Groundwater across a fault&quot;,
+    subtitle=&quot;Simulated well observations    /    Inverse distance weighting within 95 m&quot;)
+at &lt;- x
+ground &lt;- function(x) 149+.025*x+7*cos(x/53)
+line &lt;- cbind(c(0,400),120)
+location &lt;- c(55,142,267,348)
+rocks &lt;- c(Sand=&quot;#EDB658&quot;,Clay=&quot;#994969&quot;,Gravel=&quot;#357C79&quot;)
+profile &lt;- function(i) {
+    x0 &lt;- location[i]
+    h &lt;- zborehole(c(x0,120,ground(x0)),seq(0,100,10),
+                   if (i%%2) 90 else 270,seq(4,24,2),line,2)
+    stopifnot(all(h$inside),tail(h$tvd,1)&lt;100)
+    zsection(h,c(0,28,if (i==2) 74 else 62),c(28,62,100),
+             names(rocks),rocks,exaggeration=1,datum=&quot;m&quot;)
+}
+section &lt;- zplot(at,ground(at),xlab=&quot;Distance from A (m)&quot;,ylab=&quot;Elevation (m)&quot;,
+                 title=&quot;c    Section A to B&quot;,colour=&quot;#493D31&quot;) |&gt;
+    zaxes(x=c(0,400),y=c(30,190),fixed=TRUE)
+section &lt;- zmark(section,c(at,rev(at)),c(ground(at),rep(30,length(at))),
+                 &quot;polygon&quot;,colour=NA,fill=&quot;#EEE8DB&quot;) |&gt;
+    zmark(at,ground(at),&quot;line&quot;,colour=&quot;#493D31&quot;,width=.48) |&gt;
+    zline(rep(fault(120),2),c(30,ground(fault(120))),&quot;boundary&quot;,colour=&quot;#90284C&quot;)
+for (i in seq_along(location)) {
+    bore &lt;- profile(i)
+    section$marks &lt;- c(section$marks,bore$marks)
+}
+for (k in 1:2) {
+    j &lt;- which(block(x,120)==k)
+    section &lt;- zmark(section,x[j],b$z[60,j],&quot;line&quot;,colour=&quot;#13639B&quot;,width=.6)
+}
+section &lt;- zmark(section,c(16,94,160),179,&quot;segments&quot;,c(26,104,170),179,colour=rocks,width=2.3) |&gt;
+    zmark(c(31,109,175),179,&quot;text&quot;,text=names(rocks),size=8,just=&quot;left&quot;) |&gt;
+    zmark(c(245,267),179,&quot;line&quot;,colour=&quot;#13639B&quot;,width=.6) |&gt;
+    zmark(273,179,&quot;text&quot;,text=&quot;Hydraulic head&quot;,size=8,just=&quot;left&quot;)
+lower &lt;- zfigure(section,font=9,caption=paste(&quot;Dashed lines mark the fault. The section uses the nearest grid row in b.&quot;,
+    &quot;Four deviated boreholes show logged intervals. The gap marks missing core. All elevations use a local datum.&quot;))
+proof(zmosaic(upper,lower,ncol=1,heights=c(1.1,1)),&quot;geology&quot;,180,181,190)</code></pre></details>
+<p class="fine">Explicit imports include digest, sf. Some original scripts produce several figures. Run the script in an empty working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zaxes.html"><code>zaxes()</code></a> &nbsp; <a href="../reference/zborehole.html"><code>zborehole()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zgrid.html"><code>zgrid()</code></a> &nbsp; <a href="../reference/zline.html"><code>zline()</code></a> &nbsp; <a href="../reference/zmark.html"><code>zmark()</code></a> &nbsp; <a href="../reference/zmosaic.html"><code>zmosaic()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zsection.html"><code>zsection()</code></a></div><div class="pager"><a href="terrain.html">← Terrain</a><a href="swath.html">Swath →</a></div></div></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

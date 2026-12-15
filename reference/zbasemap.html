@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zbasemap() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zbasemap()</h1><p class="lead">Draw a projected map without a raster</p>
+
+<h3>Description</h3>
+
+<p>Add points, tracks and polygons with <code>zlayer()</code>. PDF and SVG exports
+retain vector paths at any page size.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zbasemap(..., title = NULL)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Map options passed to <code>zmap()</code>, including projection, extent,
+central longitude, graticule and coastline.</p>
+</td></tr>
+<tr><td><code id="title">title</code></td>
+<td>
+<p>Optional panel heading.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A map panel without a field or colour scale.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
+    zbasemap(coast = FALSE) |&gt;
+        zlayer(data.frame(lon = 18.42, lat = -33.93), source_crs = 4326)
+}
+</code></pre>
+
+<h3>Worked examples</h3><ul><li><a href="../examples/e095.html">A geodesic over the Pacific</a></li><li><a href="../examples/e096.html">Equal radii at different latitudes</a></li><li><a href="../atlas/m02.html">The margins of the Caribbean</a></li><li><a href="../atlas/m04.html">Earthquakes beneath the Fiji region</a></li><li><a href="../atlas/m05.html">Waterways of the lower Amazon</a></li><li><a href="../atlas/m08.html">A thousand kilometres from shore</a></li><li><a href="../atlas/m09.html">The submarine relief of Japan</a></li></ul></article></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

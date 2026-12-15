@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mean or individual response · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="paper wide"><span class="tag">031   /   Models</span><h1>Mean or individual response</h1><p class="lead">Compare confidence and prediction intervals for ozone at a given temperature. Both calculations use the same linear fit.</p><figure><a href="../img/e031.png"><img src="../img/e031.png" alt="Mean or individual response. Compare confidence and prediction intervals for ozone at a given temperature. Both calculations use the same linear fit."></a></figure><div class="tools"><a class="button" href="../code/e031.R" download>Download R script ↓</a><a class="button" href="../img/e031.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><pre><code># Mean or individual response
+# Compare confidence and prediction intervals for ozone at a given temperature. Both calculations use the same linear fit.
+library(zplot)
+d &lt;- subset(airquality, complete.cases(Ozone, Temp, Wind))
+x &lt;- (d$Temp - 32) * 5 / 9
+y &lt;- d$Ozone
+m &lt;- lm(y ~ x)
+f &lt;- function(k) zfit(x, y, interval = k, title = k, xlab = &quot;Temperature (°C)&quot;, ylab = &quot;Ozone (ppb)&quot;)
+fig &lt;- zfigure(f(&quot;confidence&quot;), f(&quot;prediction&quot;), ncol = 2, font = 8)
+
+zsave(fig, &quot;e031.png&quot;, 168, 121, dpi = 165)</code></pre></details>
+<p class="fine">Run the script in a writable directory. It exports the figure there. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zfit.html"><code>zfit()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="e030.html">← Uncertainty in a median</a><a href="e032.html">A curved temperature response →</a></div></div></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

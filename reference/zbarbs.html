@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zbarbs() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zbarbs()</h1><p class="lead">Draw currents, winds and meteorological wind barbs</p>
+
+<h3>Description</h3>
+
+<p>Components always describe motion towards the destination. Bearings are
+clockwise from north and describe the origin when from is TRUE. Barbs
+point into the wind. One pennant represents 50 knots, a full barb 10 and
+a short barb 5. Rounding uses the nearest five knots with ties upwards.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zvectors(
+  plot,
+  u = NULL,
+  v = NULL,
+  x = NULL,
+  y = NULL,
+  speed = NULL,
+  bearing = NULL,
+  from = FALSE,
+  angle = 0,
+  stagger = c("centres", "faces"),
+  reference = 1,
+  length_mm = 7,
+  spacing_mm = 5,
+  colour = "#183D50",
+  units = "m/s",
+  constant = FALSE,
+  key = TRUE
+)
+
+zbarbs(
+  plot,
+  u = NULL,
+  v = NULL,
+  x = NULL,
+  y = NULL,
+  speed = NULL,
+  bearing = NULL,
+  units = c("knots", "m/s"),
+  angle = 0,
+  stagger = c("centres", "faces"),
+  length_mm = 7,
+  spacing_mm = 9,
+  colour = "#153448",
+  hemisphere = NULL,
+  variable = FALSE,
+  gust = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>Panel to annotate.</p>
+</td></tr>
+<tr><td><code id="u">u</code>, <code id="v">v</code></td>
+<td>
+<p>East and north components as vectors, matrices or field panels.</p>
+</td></tr>
+<tr><td><code id="x">x</code>, <code id="y">y</code></td>
+<td>
+<p>Station vectors or grid centres, defaulting to the panel axes.</p>
+</td></tr>
+<tr><td><code id="speed">speed</code>, <code id="bearing">bearing</code></td>
+<td>
+<p>Alternative speeds and directions in degrees.</p>
+</td></tr>
+<tr><td><code id="from">from</code></td>
+<td>
+<p>Interpret supplied bearings as origins and draw towards origins.</p>
+</td></tr>
+<tr><td><code id="angle">angle</code></td>
+<td>
+<p>Counterclockwise rotation of grid east from true east in degrees.</p>
+</td></tr>
+<tr><td><code id="stagger">stagger</code></td>
+<td>
+<p>Use faces for an explicit average of adjacent face velocities.</p>
+</td></tr>
+<tr><td><code id="reference">reference</code></td>
+<td>
+<p>Speed represented by length_mm.</p>
+</td></tr>
+<tr><td><code id="length_mm">length_mm</code>, <code id="spacing_mm">spacing_mm</code></td>
+<td>
+<p>Reference length and minimum spacing on the page.</p>
+</td></tr>
+<tr><td><code id="colour">colour</code></td>
+<td>
+<p>Stroke colour.</p>
+</td></tr>
+<tr><td><code id="units">units</code></td>
+<td>
+<p>Speed units. Barbs accept knots or m/s.</p>
+</td></tr>
+<tr><td><code id="constant">constant</code></td>
+<td>
+<p>Use uniform lengths and colour arrows by speed.</p>
+</td></tr>
+<tr><td><code id="key">key</code></td>
+<td>
+<p>Draw the reference arrow.</p>
+</td></tr>
+<tr><td><code id="hemisphere">hemisphere</code></td>
+<td>
+<p>Feather side for winds on a non-geographic diagram.</p>
+</td></tr>
+<tr><td><code id="variable">variable</code></td>
+<td>
+<p>Logical vector for variable direction reports.</p>
+</td></tr>
+<tr><td><code id="gust">gust</code></td>
+<td>
+<p>Optional peak gust speed in the supplied units. Gust labels use knots.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>Panel with physical components and a direction layer.
+</p>
+
+<h3>Worked examples</h3><ul><li><a href="../examples/e060.html">Reporting gusts and calm winds</a></li></ul></article></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

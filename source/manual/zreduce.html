@@ -1,0 +1,73 @@
+<!DOCTYPE html><html><head><title>R: Summarise observations in rectangular bins</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zreduce {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Summarise observations in rectangular bins</h2>
+
+<h3>Description</h3>
+
+<p>Cells include their lower boundaries. The outermost upper boundary
+belongs to the last bin. Coordinates and measurements must be finite
+to contribute. Empty cells are missing even for counts.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zreduce(
+  x,
+  y,
+  value,
+  xb,
+  yb,
+  stat = c("mean", "sum", "min", "max", "count"),
+  ...
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="x">x</code>, <code id="y">y</code>, <code id="value">value</code></td>
+<td>
+<p>Numeric vectors of coordinates and observations.</p>
+</td></tr>
+<tr><td><code id="xb">xb</code>, <code id="yb">yb</code></td>
+<td>
+<p>Strictly increasing bin edges.</p>
+</td></tr>
+<tr><td><code id="stat">stat</code></td>
+<td>
+<p>Statistic for occupied cells.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Field options for <code>zplot()</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A field with valid observation counts in count.
+</p>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

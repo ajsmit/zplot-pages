@@ -1,0 +1,63 @@
+<!DOCTYPE html><html><head><title>R: Centre a diverging field palette or set a circular scale</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zscale {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Centre a diverging field palette or set a circular scale</h2>
+
+<h3>Description</h3>
+
+<p>Centre a diverging field palette or set a circular scale
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zscale(plot, midpoint = NULL, cyclic = FALSE, under = NULL, over = NULL)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>Continuous field.</p>
+</td></tr>
+<tr><td><code id="midpoint">midpoint</code></td>
+<td>
+<p>Data value for the central colour.</p>
+</td></tr>
+<tr><td><code id="cyclic">cyclic</code></td>
+<td>
+<p>Join the ends of a hue circle.</p>
+</td></tr>
+<tr><td><code id="under">under</code>, <code id="over">over</code></td>
+<td>
+<p>Optional colours beyond the limits.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>Panel with fixed limits and a corresponding colour key.
+</p>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

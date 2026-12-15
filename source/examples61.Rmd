@@ -1,0 +1,150 @@
+## +fit
+d <- subset(airquality,complete.cases(Ozone,Temp,Wind))
+x <- (d$Temp-32)*5/9
+y <- d$Ozone
+m <- lm(y ~ x)
+## e031 | Models | Mean or individual response | Compare confidence and prediction intervals for ozone at a given temperature. Both calculations use the same linear fit.
+@fit
+f <- function(k) zfit(x,y,interval=k,title=k,xlab="Temperature (°C)",ylab="Ozone (ppb)")
+fig <- zfigure(f("confidence"),f("prediction"),ncol=2,font=8)
+## e032 | Models | A curved temperature response | Fit a quadratic mean and plot the confidence bounds at ordered temperatures. Restrict prediction to the observed range.
+@fit
+u <- seq(min(x),max(x),length.out=100)
+fit <- lm(y ~ poly(x,2))
+b <- predict(fit,data.frame(x=u),interval="confidence")
+fig <- zribbon(u,b[,1],b[,2],b[,3],xlab="Temperature (°C)",ylab="Ozone (ppb)") |> zmark(x,y,"points",size=1)
+## e033 | Models | Residual dependence on wind | Plot departures from a temperature-only model against a different predictor. Use the horizontal line as a zero reference.
+@fit
+fig <- zplot(d$Wind,resid(m),type="scatter",xlab="Wind (mph)",ylab="Residual ozone (ppb)") |> zreference()
+## e034 | Models | Comparing monthly fits | Fit separate temperature relationships for each calendar month. Check sample sizes before comparing confidence bands.
+@fit
+panels <- lapply(split(seq_along(x),d$Month),function(i) zfit(x[i],y[i],title=paste(month.abb[d$Month[i[1]]],length(i))))
+fig <- do.call(zfigure,c(panels,list(ncol=3,font=8)))
+## e035 | Models | Diagnostics for an additive regression | Compare residual patterns and influential observations after including wind speed in the ozone model.
+@fit
+model <- lm(Ozone ~ Temp+Wind,data=d)
+fig <- zdiagnostics(model)
+## e036 | Models | A log response | Use a log transform for strictly positive measurements. Exponentiating a fitted log mean yields a geometric mean.
+@fit
+u <- seq(min(x),max(x),length.out=80)
+q <- exp(predict(lm(log(y) ~ x),data.frame(x=u),interval="confidence"))
+fig <- zribbon(u,q[,1],q[,2],q[,3],xlab="Temperature (°C)",ylab="Geometric mean ozone (ppb)")
+## e037 | Models | Uncertainty on both axes | Propagate an assumed thermometer tolerance separately from a relative ozone measurement error for ten records.
+@fit
+i <- seq_len(10)
+a <- x[i]
+b <- y[i]
+fig <- zinterval(a,b,a-.5,a+.5,b*.9,b*1.1,xlab="Temperature (°C)",ylab="Ozone (ppb)")
+## e038 | Models | Ordination with group identity | Standardise all four iris traits before principal component analysis. Retain the original ordering of the plants and check group labels.
+scores <- prcomp(iris[1:4],scale.=TRUE)$x
+fig <- zordination(scores,iris$Species)
+stopifnot(identical(fig$group,as.character(iris$Species)))
+## e039 | Models | Pairwise relationships after centring | Remove each species mean before comparing three plant traits. Centring separates variation within species from between-species differences.
+a <- as.data.frame(lapply(iris[1:3],function(v) v-ave(v,iris$Species)))
+fig <- zpairs(a)
+## e040 | Models | Grouping correlated variables | Use complete observations so every pair has the same sample support. Preserve both axes when clustering a correlation matrix.
+a <- na.omit(airquality[1:4])
+r <- cor(a)
+fig <- zcluster(1-r,symmetric=TRUE,label="1 minus Pearson correlation")
+## +series
+d <- airquality
+t <- as.Date("1973-05-01")+seq_len(nrow(d))-1
+v <- d$Ozone
+## e041 | Time series | Missing days in a rolling mean | Require seven valid observations in every centred weekly window. Incomplete windows interrupt the line.
+@series
+w <- as.numeric(stats::filter(v,rep(1/7,7)))
+fig <- zplot(t,w,ylab="Seven-day ozone (ppb)",type="line")
+## e042 | Time series | The seasonal distribution of peaks | Assign dates above the empirical upper decile to monthly lanes. Check whether a cluster represents repeated high days.
+@series
+i <- which(v>quantile(v,.9,na.rm=TRUE))
+lanes <- split(as.numeric(t[i]-t[1]),factor(month.abb[d$Month[i]],levels=month.abb[5:9]),drop=TRUE)
+fig <- zeventplot(lanes,xlab="Days since 1 May 1973")
+## e043 | Time series | Monthly sample coverage | Separate valid observations from missing days using additive counts. Compare with the calendar length of each month.
+@series
+n <- table(d$Month,factor(is.na(v),levels=c(FALSE,TRUE),labels=c("Observed","Missing")))
+fig <- zstack(5:9,unclass(n),xlab="Month",ylab="Days")
+## e044 | Time series | Irregular time intervals | Plot a simulated rate that changes only when a new reading arrives. Calculate total exposure from durations and rates.
+edges <- c(0,2,5,11,12,18,24)
+rate <- c(.5,.9,.4,.1,.7,.2)
+print(sum(diff(edges)*rate))
+fig <- zstairs(edges,rate,xlab="Hour",ylab="Rate per hour")
+## e045 | Time series | A harmonic signal with noise | Recover the prominent periods in a simulated daily record. The spectrum uses equally spaced samples.
+set.seed(414)
+t <- 0:364
+v <- sin(2*pi*t/30)+.6*cos(2*pi*t/7)+rnorm(365,sd=.35)
+fig <- zspectrum(v,interval=1,unit="day")
+## e046 | Time series | A changing seasonal range | Generate a deterministic cycle with a widening range. Draw the bounds separately from the seasonal mean.
+t <- 1:730
+v <- 16+3*sin(2*pi*t/365)
+w <- .5+t/730
+fig <- zribbon(t,v,v-w,v+w,xlab="Day",ylab="Simulated temperature (°C)")
+## e047 | Time series | Model spread with missing members | Remove the first ten readings from two simulated members. Require sufficient coverage for each percentile estimate.
+set.seed(5)
+t <- 1:80
+a <- replicate(12,sin(t/10)+rnorm(80,sd=.3))
+a[1:10,1:2] <- NA
+fig <- zensemble(t,a,support=.7,xlab="Day",ylab="Simulated anomaly")
+## e048 | Time series | An externally supplied warm episode | Use a supplied event window with daily observations and seasonal thresholds. Check that the peak date agrees with the maximum.
+t <- as.Date("2024-02-20")+0:19
+v <- 15+4*exp(-((1:20-10)/4)^2)
+e <- data.frame(date_start=t[7],date_end=t[13],date_peak=t[10],intensity_max=4)
+a <- zevents(e,data.frame(t=t,temp=v,seas=15,thresh=17))
+fig <- zflame(a,title="Simulated warm episode")
+## e049 | Time series | A cold spell across leap day | Preserve the sign of a negative anomaly and supply the lower threshold. Inspect 29 February on the calendar axis.
+t <- as.Date("2024-02-20")+0:19
+v <- 15-4*exp(-((1:20-10)/4)^2)
+e <- data.frame(date_start=t[7],date_end=t[13],date_peak=t[10],intensity_max=-4)
+a <- zevents(e,data.frame(t=t,temp=v,seas=15,thresh=13),cold=TRUE)
+fig <- zflame(a,title="Simulated cold episode")
+## e050 | Time series | Ranking supplied events | Rank simulated events by maximum intensity. Keep the event dates for comparing the same five records in calendar order.
+t <- as.Date("2021-01-01")+c(4,21,52,102,122)
+e <- data.frame(date_start=t,date_end=t+6,date_peak=t+3,intensity_max=c(3.7,2.8,4.2,1.9,3.3))
+a <- zevents(e)
+fig <- zfigure(zlolli(a,by="rank"),zlolli(a,by="peak"),ncol=2,font=8)
+## +wind
+set.seed(53)
+speed <- rgamma(400,shape=2,scale=2)
+bearing <- (rnorm(400,355,32))%%360
+## +flow
+x <- seq(-3,3,length.out=35)
+u <- -outer(x,rep(1,length(x)))
+v <- -t(u)
+p <- zplot(sqrt(u^2+v^2),coords=list(y=x,x=x),label="Simulated speed")
+## e051 | Directions | Bearings across north | Use circular bins centred on north so observations near 359 and 1 degrees fall together. The simulated bearing uses a common north reference.
+@wind
+fig <- zrose(speed,bearing,breaks=c(0,2,4,8,Inf),sectors=12)
+## e052 | Directions | Changing the denominator | Classify speeds below two as calm. Compare frequencies among all observations and among moving observations alone.
+@wind
+f <- function(k) zrose(speed,bearing,calm=2,denominator=k,title=k)
+fig <- zfigure(f("all"),f("moving"),ncol=2,font=8)
+## e053 | Directions | Time-weighted directions | Give alternate simulated observations three times the duration. Compare sector totals with the sum of observation durations.
+@wind
+w <- rep(c(1,3),200)
+fig <- zrose(speed,bearing,weights=w,denominator="count",title="Exposure by direction")
+print(sum(w))
+## e054 | Directions | A daily activity cycle | Close a cyclic line at midnight using a repeated endpoint. The radius represents simulated activity.
+hour <- 0:24
+activity <- 5+3*cos((hour-6)*pi/12)
+fig <- zpolar(hour,activity,period=24,type="line",title="Activity by hour")
+## e055 | Directions | A circular interval | Represent the seasonal range of simulated abundance with radial intervals. Specify the period explicitly in months.
+month <- 0:11
+a <- 5+2*cos(month*pi/6)
+fig <- zpolar(month,a+1,lower=a-1,type="interval",period=12,title="Monthly abundance ranges")
+## e056 | Directions | East and north components | Keep equal units along the two axes of a tidal ellipse. One cycle uses a phase lag between the two current components.
+t <- seq(0,2*pi,length.out=90)
+fig <- zphase(cos(t),.45*sin(t+pi/6),title="Simulated tidal ellipse")
+## e057 | Directions | Rotating currents | Plot eastward and northward components over their combined speed. Arrows indicate the direction of flow.
+@flow
+fig <- zvectors(p,u,v,spacing_mm=9,colour="white")
+## e058 | Directions | Trajectories in steady flow | Seed streamlines along the positive horizontal axis. In rigid rotation every path should retain its initial radius.
+@flow
+seed <- cbind(seq(.4,2.8,.4),0)
+fig <- zstream(p,u,v,seeds=seed,steps=160,colour="white")
+## e059 | Directions | A gap in the velocity field | Remove both components along a vertical strip. Streamlines should stop at the missing cells.
+@flow
+u[,18:19] <- v[,18:19] <- NA
+p$z[,18:19] <- NA
+fig <- zstream(p,u,v,seeds=cbind(1:2,0),colour="white") |> zmissing()
+## e060 | Directions | Reporting gusts and calm winds | Encode speed in knots. Compare the calm symbol with a station reporting a gust and the flags for high winds.
+@flow
+fig <- zbarbs(p,x=c(-2,0,2,-2,0,2),y=rep(c(-1,1),each=3),speed=c(0,5,15,25,50,65),bearing=c(NA,45,90,135,180,240),gust=c(NA,NA,25,NA,NA,NA),length_mm=9,colour="white")

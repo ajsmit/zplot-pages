@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zoverlap() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zoverlap()</h1><p class="lead">Transfer values by polygon intersection in a projected CRS</p>
+
+<h3>Description</h3>
+
+<p>Transfer values by polygon intersection in a projected CRS
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zoverlap(
+  plot,
+  reference,
+  crs,
+  method = c("area", "total"),
+  support = 1,
+  weights = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code>, <code id="reference">reference</code></td>
+<td>
+<p>Source and target fields.</p>
+</td></tr>
+<tr><td><code id="crs">crs</code></td>
+<td>
+<p>Projected analysis CRS. Choose an equal-area projection for totals.</p>
+</td></tr>
+<tr><td><code id="method">method</code></td>
+<td>
+<p>Area mean or proportional transfer of totals.</p>
+</td></tr>
+<tr><td><code id="support">support</code></td>
+<td>
+<p>Minimum valid area fraction.</p>
+</td></tr>
+<tr><td><code id="weights">weights</code></td>
+<td>
+<p>Optional previous result's weights, checked against geometry and masks.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>Target panel with transferred values, weights and valid coverage.
+</p>
+
+</article></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

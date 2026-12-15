@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zinterrupt() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zinterrupt()</h1><p class="lead">Draw an interrupted world map with independent longitude lobes</p>
+
+<h3>Description</h3>
+
+<p>Each lobe uses the same projection with its central meridian at the
+midpoint of the selected interval. Every panel has independent clipping.
+The latitude limits and colour key are shared.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zinterrupt(plot, cuts = c(-180, -60, 60, 180), projection = "equalearth", ...)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>Global longitude field before projection.</p>
+</td></tr>
+<tr><td><code id="cuts">cuts</code></td>
+<td>
+<p>Increasing degrees covering one full turn.</p>
+</td></tr>
+<tr><td><code id="projection">projection</code></td>
+<td>
+<p>Projection preset.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Further arguments for <code>zmap()</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A figure with one panel per lobe.
+</p>
+
+</article></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

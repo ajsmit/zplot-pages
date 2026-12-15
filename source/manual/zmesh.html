@@ -1,0 +1,85 @@
+<!DOCTYPE html><html><head><title>R: Plot curvilinear cells and triangular meshes</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zmesh {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Plot curvilinear cells and triangular meshes</h2>
+
+<h3>Description</h3>
+
+<p>Corner matrices have one more row and column than the field. Alternatively
+supply vectors of vertices and one face per row of a connectivity matrix.
+Node registration draws triangle means and interpolates contours along
+edges. A missing vertex blanks every incident triangle.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zmesh(
+  z,
+  lon,
+  lat,
+  faces = NULL,
+  registration = c("cell", "node"),
+  ...,
+  projection = "equalearth",
+  extent = NULL,
+  coast = FALSE,
+  central_longitude = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="z">z</code></td>
+<td>
+<p>Measurements per cell or node.</p>
+</td></tr>
+<tr><td><code id="lon">lon</code>, <code id="lat">lat</code></td>
+<td>
+<p>Corner coordinates in degrees, in matching order.</p>
+</td></tr>
+<tr><td><code id="faces">faces</code></td>
+<td>
+<p>Optional one-based vertex indices.</p>
+</td></tr>
+<tr><td><code id="registration">registration</code></td>
+<td>
+<p>Location of the supplied measurements.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Field styling arguments to <code>zplot()</code>.</p>
+</td></tr>
+<tr><td><code id="projection">projection</code>, <code id="extent">extent</code>, <code id="coast">coast</code>, <code id="central_longitude">central_longitude</code></td>
+<td>
+<p>As in <code>zmap()</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A projected panel with cell polygons and source values.
+</p>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

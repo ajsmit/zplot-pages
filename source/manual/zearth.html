@@ -1,0 +1,93 @@
+<!DOCTYPE html><html><head><title>R: Add Natural Earth layers to a map</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zearth {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Add Natural Earth layers to a map</h2>
+
+<h3>Description</h3>
+
+<p>Bathymetry is drawn from shallow to deep, followed by land, borders,
+rivers, lakes and coastline. Use <code>zbasemap()</code> for a map without a
+scientific field. Land can cover missing ocean measurements on a <code>zmap()</code>.
+Set <code>coast = FALSE</code> when constructing a map to avoid loading the maps package.
+Add stations and tracks afterwards with <code>zlayer()</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zearth(plot, data = NULL, ..., colours = NULL, width_mm = NULL, key = TRUE)
+
+zmap_sources(plot)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>A map from <code>zbasemap()</code>, <code>zmap()</code> or a longitude and latitude
+panel from <code>zplot()</code>.</p>
+</td></tr>
+<tr><td><code id="data">data</code></td>
+<td>
+<p>Optional reusable result from <code>zearth_data()</code>.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Arguments for <code>zearth_data()</code> when <code>data</code> is omitted.</p>
+</td></tr>
+<tr><td><code id="colours">colours</code></td>
+<td>
+<p>Named vector of colours for the selected layers. Use
+<code>ocean</code> for the background of a blank map and names such as <code>depth200</code>
+for bathymetry. The colours for land and lakes apply to their interiors.</p>
+</td></tr>
+<tr><td><code id="width_mm">width_mm</code></td>
+<td>
+<p>Named positive line widths in millimetres for coast,
+borders or rivers.</p>
+</td></tr>
+<tr><td><code id="key">key</code></td>
+<td>
+<p>Show a depth key on maps with bathymetry.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A map with Natural Earth layers. <code>zmap_sources()</code> returns the
+Natural Earth source records and geographic extent in degrees.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE) &amp;&amp; requireNamespace("digest", quietly = TRUE)) {
+    p &lt;- zbasemap(coast = FALSE, graticule = FALSE) |&gt;
+        zearth(layers = c("land", "rivers", "lakes", "borders", "coast"))
+    print(p)
+    zmap_sources(p)[, c("layer", "scale", "version")]
+}
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

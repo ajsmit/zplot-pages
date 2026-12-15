@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contours · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="paper wide"><span class="tag">Gallery   /   34</span><h1>Contours</h1><p class="lead">Mount Eden with labelled index contours and fine intermediate lines.</p><figure><a href="../img/contours.png"><img src="../img/contours.png" alt="Contours. Mount Eden with labelled index contours and fine intermediate lines"></a></figure><div class="tools"><a class="button" href="../code/aspect.R" download>Download R script ↓</a><a class="button" href="../img/contours.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><pre><code>dir.create(&quot;man/figures&quot;, recursive=TRUE, showWarnings=FALSE)
+# Run from the repository root with zplot installed.
+library(zplot)
+dir.create(&quot;output&quot;, showWarnings = FALSE)
+export &lt;- function(fig, name, width, height) {
+    zsave(fig, file.path(&quot;man/figures&quot;, paste0(name, &quot;.png&quot;)), width, height, dpi = 180)
+    zsave(fig, file.path(&quot;output&quot;, paste0(name, &quot;.pdf&quot;)), width, height, dpi = 300)
+}
+
+panel &lt;- function(latitude, title) {
+    offset &lt;- seq(-1.99, 1.99, length.out = 200)
+    lat &lt;- latitude + offset
+    lon &lt;- 12 + offset
+    rad &lt;- pi / 180
+    a &lt;- outer(lat, lon, function(phi, lambda)
+        sin((phi - latitude) * rad / 2)^2 +
+        cos(phi * rad) * cos(latitude * rad) * sin((lambda - 12) * rad / 2)^2)
+    distance &lt;- 2 * 6371 * asin(sqrt(a))
+    zplot(distance, coords = list(lat = lat, lon = lon), title = title, units = &quot;km&quot;,
+          label = &quot;Distance from the centre (km)&quot;, limits = c(0, 320), cmap = &quot;tide&quot;,
+          contours = 100, contour_labels = TRUE)
+}
+fig &lt;- zfigure(panel(0, &quot;a    Equator&quot;), panel(-17, &quot;b    17\u00b0S&quot;), panel(60, &quot;c    60\u00b0N&quot;),
+               ncol = 3, share = TRUE, title = &quot;Map proportions at three latitudes&quot;,
+               subtitle = &quot;Each map spans 4\u00b0 of longitude and 4\u00b0 of latitude.&quot;,
+               caption = &quot;White contours mark 100 km from each centre on a sphere of radius 6,371 km.&quot;)
+export(fig, &quot;aspect&quot;, 210, 118)
+
+relief &lt;- zplot(volcano, contours = seq(100, 190, 5), index_contours = seq(100, 180, 20),
+                contour_colour = &quot;#60361D&quot;, cmap = c(&quot;#D2E3CF&quot;, &quot;#FFF8DC&quot;, &quot;#F6C78B&quot;),
+                label = &quot;Elevation (m)&quot;, xlab = &quot;Grid column&quot;, ylab = &quot;Grid row&quot;)
+export(zfigure(relief, title = &quot;Maungawhau / Mount Eden&quot;,
+               subtitle = &quot;Contours at 5 m intervals with index contours every 20 m&quot;,
+               caption = &quot;R datasets, volcano    /    Digitised by Ross Ihaka    /    Approximate elevations&quot;), &quot;contours&quot;, 145, 205)</code></pre></details>
+<p class="fine">Some original scripts produce several figures. Run the script in an empty working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="band-masks.html">← Band masks</a><a href="aspect.html">Scale →</a></div></div></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

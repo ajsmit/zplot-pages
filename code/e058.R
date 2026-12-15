@@ -1,0 +1,11 @@
+# Trajectories in steady flow
+# Seed streamlines along the positive horizontal axis. In rigid rotation every path should retain its initial radius.
+library(zplot)
+x <- seq(-3, 3, length.out = 35)
+u <- -outer(x, rep(1, length(x)))
+v <- -t(u)
+p <- zplot(sqrt(u^2 + v^2), coords = list(y = x, x = x), label = "Simulated speed")
+seed <- cbind(seq(.4, 2.8, .4), 0)
+fig <- zstream(p, u, v, seeds = seed, steps = 160, colour = "white")
+
+zsave(fig, "e058.png", 168, 121, dpi = 165)

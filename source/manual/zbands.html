@@ -1,0 +1,105 @@
+<!DOCTYPE html><html><head><title>R: Fill the intervals between contours</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zbands {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Fill the intervals between contours</h2>
+
+<h3>Description</h3>
+
+<p>A value equal to a break belongs to the higher band. The first and last bands extend
+beyond the outer breaks, indicated by pointed ends on the colour key.
+Each interval has equal space on the key. With a shared key, automatic
+breaks use the combined colour limits of all panels.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zbands(
+  plot,
+  breaks = NULL,
+  bins = NULL,
+  binwidth = NULL,
+  colours = NULL,
+  render = c("vector", "raster")
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>A field from <code>zplot()</code> or <code>zmap()</code>.</p>
+</td></tr>
+<tr><td><code id="breaks">breaks</code></td>
+<td>
+<p>Increasing finite cut points in the units of the field.</p>
+</td></tr>
+<tr><td><code id="bins">bins</code></td>
+<td>
+<p>Number of bands from 2 to 256, including both open ends. Defaults to eight
+if neither breaks nor binwidth is supplied.</p>
+</td></tr>
+<tr><td><code id="binwidth">binwidth</code></td>
+<td>
+<p>Positive interval width. Breaks occur at integer multiples
+of the width strictly inside the colour limits.</p>
+</td></tr>
+<tr><td><code id="colours">colours</code></td>
+<td>
+<p>Optional opaque colour per band, from lowest to highest.
+By default colours are sampled from the field palette.</p>
+</td></tr>
+<tr><td><code id="render">render</code></td>
+<td>
+<p>Draw vector paths or rasterise the same polygons with ragg
+at the export resolution. Contour lines and labels remain separate.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>The optional isoband package traces polygons on the selected matrix.
+Values extend from the outer centres to the cell edges. The surface stops
+where any corner of a grid rectangle is missing. Time gaps remain blank.
+The original matrix determines membership of hatching and stippling masks.
+</p>
+
+
+<h3>Value</h3>
+
+<p>A field panel. For a result named <code>p</code>, inspect the resolved scale
+with <code>zfigure(p)$panels[[1]]$band_scale</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>if (requireNamespace("isoband", quietly = TRUE)) {
+  hill &lt;- zplot(volcano, cmap = "forest", label = "Elevation (m)",
+                contours = c(120, 150, 180), contour_labels = TRUE)
+  zbands(hill, breaks = seq(100, 180, 10))
+}
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

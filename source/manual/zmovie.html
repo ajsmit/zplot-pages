@@ -1,0 +1,107 @@
+<!DOCTYPE html><html><head><title>R: Prepare and export a sequence of scientific fields</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zmovie {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Prepare and export a sequence of scientific fields</h2>
+
+<h3>Description</h3>
+
+<p>A function source receives a one-based index. The first pass checks
+scales and finds the common range. Later calls read one frame at a time.
+Use a deterministic function and keep the source unchanged. Represent
+an unavailable date by a field of missing values on the intended grid.
+The labels determine playback order, including any repeated dates.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zmovie(frames, labels, rescale = FALSE, moving = FALSE, title = NULL)
+
+zstill(movie, i)
+
+zanimate(movie, file, fps = 5, width = 160, height = 115, dpi = 150, plays = 0)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="frames">frames</code></td>
+<td>
+<p>List of field panels or a function returning one field.</p>
+</td></tr>
+<tr><td><code id="labels">labels</code></td>
+<td>
+<p>One date or label per frame in display order.</p>
+</td></tr>
+<tr><td><code id="rescale">rescale</code></td>
+<td>
+<p>Allow separate colour limits. Empty frames use the pooled range.</p>
+</td></tr>
+<tr><td><code id="moving">moving</code></td>
+<td>
+<p>Allow the map extent or grid to change between frames.</p>
+</td></tr>
+<tr><td><code id="title">title</code></td>
+<td>
+<p>Optional figure title.</p>
+</td></tr>
+<tr><td><code id="movie">movie</code></td>
+<td>
+<p>Sequence produced by zmovie.</p>
+</td></tr>
+<tr><td><code id="i">i</code></td>
+<td>
+<p>One-based frame number.</p>
+</td></tr>
+<tr><td><code id="file">file</code></td>
+<td>
+<p>Destination ending in .png or .apng. Uses ragg and digest.</p>
+</td></tr>
+<tr><td><code id="fps">fps</code></td>
+<td>
+<p>Whole frames per second, 1 to 100.</p>
+</td></tr>
+<tr><td><code id="width">width</code>, <code id="height">height</code>, <code id="dpi">dpi</code></td>
+<td>
+<p>Width and height in mm and resolution in dots per inch.</p>
+</td></tr>
+<tr><td><code id="plays">plays</code></td>
+<td>
+<p>Whole number of repetitions, zero for continuous looping.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A sequence for zmovie, a printable figure for zstill and the
+file path invisibly for zanimate.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>m &lt;- zmovie(function(i) zplot(volcano + i), c("Before", "After"))
+zstill(m, 2)
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

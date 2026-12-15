@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zgrid() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zgrid()</h1><p class="lead">Grid scattered observations in planar coordinates</p>
+
+<h3>Description</h3>
+
+<p>Supply a region code on each side of a fault or barrier and corresponding
+codes at target centres. Kriging requires an explicit gstat variogram.
+A finite radius blanks targets beyond local support.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zgrid(
+  x,
+  y,
+  z,
+  gx,
+  gy,
+  method = c("nearest", "idw", "triangle", "kriging"),
+  radius = Inf,
+  power = 2,
+  model = NULL,
+  region = rep(1, length(x)),
+  target = matrix(1, length(gy), length(gx)),
+  anisotropy = c(0, 1),
+  duplicate = c("error", "mean"),
+  ...
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="x">x</code>, <code id="y">y</code>, <code id="z">z</code></td>
+<td>
+<p>Sample positions and measurements.</p>
+</td></tr>
+<tr><td><code id="gx">gx</code>, <code id="gy">gy</code></td>
+<td>
+<p>Increasing target centres.</p>
+</td></tr>
+<tr><td><code id="method">method</code></td>
+<td>
+<p>Nearest neighbour, inverse distance, triangulation or ordinary kriging.</p>
+</td></tr>
+<tr><td><code id="radius">radius</code></td>
+<td>
+<p>Maximum search distance in transformed coordinates.</p>
+</td></tr>
+<tr><td><code id="power">power</code></td>
+<td>
+<p>Inverse distance exponent.</p>
+</td></tr>
+<tr><td><code id="model">model</code></td>
+<td>
+<p>Variogram from gstat.</p>
+</td></tr>
+<tr><td><code id="region">region</code>, <code id="target">target</code></td>
+<td>
+<p>Sample region codes and target matrix in y by x order.</p>
+</td></tr>
+<tr><td><code id="anisotropy">anisotropy</code></td>
+<td>
+<p>Axis angle in degrees counterclockwise and positive cross-axis multiplier.</p>
+</td></tr>
+<tr><td><code id="duplicate">duplicate</code></td>
+<td>
+<p>Stop or average at duplicate coordinates.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Arguments for <code>zplot()</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>Field with sample records, method and optional kriging variance.
+</p>
+
+<h3>Worked examples</h3><ul><li><a href="../examples/e011.html">Nearest station domains</a></li><li><a href="../examples/e012.html">Distance weighting</a></li><li><a href="../examples/e013.html">A finite search radius</a></li><li><a href="../examples/e014.html">Inside the sampling boundary</a></li><li><a href="../examples/e015.html">Residuals at withheld stations</a></li></ul></article></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

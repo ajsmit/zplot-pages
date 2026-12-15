@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Climate · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="paper wide"><span class="tag">Gallery   /   21</span><h1>Climate</h1><p class="lead">Thirty climate classes, populated places and numbered cities on a Robinson projection.</p><figure><a href="../img/climate.png"><img src="../img/climate.png" alt="Climate. Thirty climate classes, populated places and numbered cities on a Robinson projection"></a></figure><p>Climate classes from <a href="https://doi.org/10.1038/s41597-023-02549-6">Beck et al. (2023)</a>. Allow space for the global rasters.</p><div class="tools"><a class="button" href="../code/land.R" download>Download R script ↓</a><a class="button" href="../img/climate.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><pre><code>dir.create(&quot;man/figures&quot;, recursive=TRUE, showWarnings=FALSE)
+# Beck et al. (2023), https://doi.org/10.1038/s41597-023-02549-6
+library(zplot)
+library(sf)
+library(terra)
+# Optional local cache supplied as the first script argument.
+args &lt;- commandArgs(TRUE)
+cache &lt;- if (length(args)) args[1] else tempdir()
+dir.create(cache, showWarnings = FALSE, recursive = TRUE)
+dir.create(&quot;output&quot;, showWarnings = FALSE)
+fetch &lt;- function(file, url, sha, magic) {
+    path &lt;- file.path(cache, file)
+    if (!file.exists(path)) download.file(url, path, mode = &quot;wb&quot;, quiet = TRUE)
+    stopifnot(identical(readBin(path, &quot;raw&quot;, length(magic)), as.raw(magic)),
+              digest::digest(file = path, algo = &quot;sha256&quot;) == sha)
+    path
+}
+natural &lt;- function(name, sha, file = paste0(name, &quot;.zip&quot;)) {
+    kind &lt;- if (grepl(&quot;places&quot;, name)) &quot;cultural&quot; else &quot;physical&quot;
+    url &lt;- paste0(&quot;https://naturalearth.s3.amazonaws.com/&quot;, substr(name, 1, 3),
+                  &quot;_&quot;, kind, &quot;/ne_&quot;, name, &quot;.zip&quot;)
+    path &lt;- fetch(file, url, sha, c(80, 75, 3, 4))
+    folder &lt;- tempfile()
+    unzip(path, exdir = folder)
+    sf::st_read(file.path(folder, paste0(&quot;ne_&quot;, name, &quot;.shp&quot;)), quiet = TRUE)
+}
+proof &lt;- function(fig, name, width, height, dpi = 210) {
+    zsave(fig, paste0(&quot;man/figures/&quot;, name, &quot;.png&quot;), width, height, dpi)
+    zsave(fig, paste0(&quot;output/&quot;, name, &quot;.pdf&quot;), width, height, 450)
+}
+
+path &lt;- fetch(&quot;kg.tif&quot;, paste0(&quot;https://data.naturalcapitalalliance.stanford.edu/&quot;,
+              &quot;download/global/koppen_geiger_climatezones/koppen_geiger_climatezones_1991_2020_1km.tif&quot;),
+              &quot;3b5a7ddda98e501d7045a7dc35951d22b486630aee4ac015dde04e0d1216a9d0&quot;,
+              c(73, 73, 43, 0))
+climate &lt;- rast(path)
+stopifnot(all(dim(climate) == c(21600, 43200, 1)), is.lonlat(climate))
+towns &lt;- natural(&quot;10m_populated_places_simple&quot;,
+    &quot;2963ee08f7743f13f37d5243acd77a2f7a510e26a36c7e04b920f1b381f2b251&quot;, &quot;cities.zip&quot;)
+codes &lt;- c(Af = &quot;#8276D1&quot;, Am = &quot;#869FEC&quot;, Aw = &quot;#AACFED&quot;,
+           BWh = &quot;#F8A6A0&quot;, BWk = &quot;#F9D4C6&quot;, BSh = &quot;#F7C67E&quot;, BSk = &quot;#FDE7AD&quot;,
+           Csa = &quot;#FFEA72&quot;, Csb = &quot;#DBCA70&quot;, Csc = &quot;#BFA66F&quot;,
+           Cwa = &quot;#AEE3B8&quot;, Cwb = &quot;#75B990&quot;, Cwc = &quot;#45947D&quot;,
+           Cfa = &quot;#D6E592&quot;, Cfb = &quot;#97D178&quot;, Cfc = &quot;#66AA5B&quot;,
+           Dsa = &quot;#E895D2&quot;, Dsb = &quot;#CA7BAD&quot;, Dsc = &quot;#DEB1C9&quot;, Dsd = &quot;#A9849F&quot;,
+           Dwa = &quot;#DDD7F9&quot;, Dwb = &quot;#BDBDE4&quot;, Dwc = &quot;#9A93BE&quot;, Dwd = &quot;#76608C&quot;,
+           Dfa = &quot;#77D9E8&quot;, Dfb = &quot;#A9DFEB&quot;, Dfc = &quot;#8EBCC3&quot;, Dfd = &quot;#6592AB&quot;,
+           ET = &quot;#E4E1DA&quot;, EF = &quot;#BABDC0&quot;)
+groups &lt;- rep(letters[1:9], c(3, 4, 3, 3, 3, 4, 4, 4, 2))
+panel &lt;- function(r, world, ...) {
+    values &lt;- as.matrix(r, wide = TRUE)
+    use &lt;- sort(unique(as.vector(values[is.finite(values)])))
+    if (world) stopifnot(all(use == 1:30))
+    zmap(values, coords = list(lat = yFromRow(r, 1:nrow(r)), lon = xFromCol(r, 1:ncol(r))),
+         coast = FALSE, graticule = FALSE, missing = &quot;white&quot;, ..., label = &quot;K\u00f6ppen\u2013Geiger climate classes&quot;) |&gt;
+        zclasses(codes[use], values = use, groups = groups[use])
+}
+# Preserve the geographic registration of the sampled cell centres.
+world &lt;- spatSample(climate, size = c(1800, 3600), method = &quot;regular&quot;, as.raster = TRUE)
+selected &lt;- c(&quot;Mexico City&quot;, &quot;Buenos Aires&quot;, &quot;London&quot;, &quot;Lagos&quot;, &quot;Cape Town&quot;,
+           &quot;Cairo&quot;, &quot;New Delhi&quot;, &quot;Beijing&quot;, &quot;Tokyo&quot;, &quot;Melbourne&quot;)
+ordered &lt;- towns[order(-towns$pop_max), ]
+cities &lt;- ordered[match(selected, ordered$nameascii), ]
+cities$id &lt;- seq_along(selected)
+stopifnot(!anyNA(cities$nameascii), all(cities$nameascii == selected))
+p &lt;- panel(world, TRUE, projection = &quot;robinson&quot;, extent = c(-180, 180, -57, 85), border = FALSE) |&gt;
+    zlayer(towns, fill = &quot;#9D271A&quot;, colour = NA, size_mm = .29, alpha = .76,
+           label = &quot;Populated places&quot;) |&gt;
+    zlayer(cities, fill = &quot;#11191E&quot;, colour = &quot;white&quot;, width_mm = .17, size_mm = 2.1,
+           site = &quot;id&quot;, label = &quot;Selected cities&quot;)
+key &lt;- paste(cities$id, selected)
+fig &lt;- zfigure(p, title = &quot;Climate and settlement across continents&quot;,
+    subtitle = &quot;1991\u20132020 climate classes    /    Robinson projection&quot;,
+    caption = paste(paste(key[1:5], collapse = &quot;     &quot;), paste(key[6:10], collapse = &quot;     &quot;),
+        &quot;Beck et al. (2023), sampled at 0.1\u00b0     /     Natural Earth populated places, 1:10 million&quot;,
+        sep = &quot;\n&quot;))
+proof(fig, &quot;climate&quot;, 196, 154, 240)
+
+region &lt;- crop(climate, ext(11, 36, -36, -16))
+cities &lt;- subset(towns, nameascii %in% c(&quot;Windhoek&quot;, &quot;Upington&quot;, &quot;Cape Town&quot;,
+    &quot;Johannesburg&quot;, &quot;Gaborone&quot;, &quot;Maputo&quot;, &quot;Durban&quot;, &quot;Harare&quot;, &quot;Bloemfontein&quot;))
+p &lt;- panel(region, FALSE, projection = &quot;mercator&quot;) |&gt;
+    zlayer(cities, site = &quot;nameascii&quot;, fill = &quot;#192636&quot;, colour = &quot;white&quot;, size_mm = 1.9) |&gt;
+    zframe(interval = 1, label_interval = 5, width_mm = .95)
+fig &lt;- zfigure(p, title = &quot;Climate regions of southern Africa&quot;,
+    subtitle = &quot;1991\u20132020    /    Mercator projection&quot;,
+    caption = &quot;Climate classes from Beck et al. (2023), 30 arc seconds     /     Selected cities from Natural Earth&quot;)
+proof(fig, &quot;southern-africa&quot;, 174, 183)</code></pre></details>
+<p class="fine">Explicit imports include digest, sf, terra. Some original scripts produce several figures. Run the script in an empty working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zclasses.html"><code>zclasses()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zframe.html"><code>zframe()</code></a> &nbsp; <a href="../reference/zlayer.html"><code>zlayer()</code></a> &nbsp; <a href="../reference/zmap.html"><code>zmap()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="fiji.html">← Fiji</a><a href="southern-africa.html">Southern Africa →</a></div></div></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

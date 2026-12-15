@@ -1,0 +1,90 @@
+<!DOCTYPE html><html><head><title>R: Style a projected map and add a local distance scale</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zcartography {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Style a projected map and add a local distance scale</h2>
+
+<h3>Description</h3>
+
+<p>The horizontal scale bar spans a great-circle distance. The
+length uses a sphere of radius 6371.0088 km. North is evaluated at the
+same position. Avoid singularities and choose room for both annotations.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zcartography(
+  plot,
+  style = c("marine", "topographic", "thematic", "monochrome"),
+  north = c("none", "true", "grid"),
+  scale_km = NULL,
+  at = NULL,
+  frame = FALSE,
+  labels = c("none", "degrees", "dms", "metres"),
+  locator = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>Projected panel.</p>
+</td></tr>
+<tr><td><code id="style">style</code></td>
+<td>
+<p>Map style.</p>
+</td></tr>
+<tr><td><code id="north">north</code></td>
+<td>
+<p>True north, grid north or no arrow.</p>
+</td></tr>
+<tr><td><code id="scale_km">scale_km</code></td>
+<td>
+<p>Length of the scale bar in kilometres.</p>
+</td></tr>
+<tr><td><code id="at">at</code></td>
+<td>
+<p>Longitude and latitude of the scale origin.</p>
+</td></tr>
+<tr><td><code id="frame">frame</code></td>
+<td>
+<p>Alternating neatline subdivisions along the projected boundary.</p>
+</td></tr>
+<tr><td><code id="labels">labels</code></td>
+<td>
+<p>Coordinate labels at the outline.</p>
+</td></tr>
+<tr><td><code id="locator">locator</code></td>
+<td>
+<p>Optional west, east, south and north of a locator box.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A panel with editable cartographic settings.
+</p>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

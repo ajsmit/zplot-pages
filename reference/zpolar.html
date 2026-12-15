@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zpolar() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zpolar()</h1><p class="lead">Draw a polar panel</p>
+
+<h3>Description</h3>
+
+<p>Draw a polar panel
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zpolar(
+  angle,
+  radius = rep(1, length(angle)),
+  type = c("points", "line", "interval", "histogram"),
+  lower = 0,
+  period = 360,
+  zero = 0,
+  clockwise = TRUE,
+  breaks = seq(0, period, length.out = 17),
+  limit = NULL,
+  title = NULL,
+  colour = "#167C86"
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="angle">angle</code></td>
+<td>
+<p>Angular observations, measured in the units of period.</p>
+</td></tr>
+<tr><td><code id="radius">radius</code></td>
+<td>
+<p>Non-negative radial measurements or histogram weights.</p>
+</td></tr>
+<tr><td><code id="type">type</code></td>
+<td>
+<p>Plot geometry.</p>
+</td></tr>
+<tr><td><code id="lower">lower</code></td>
+<td>
+<p>Lower ends of radial intervals.</p>
+</td></tr>
+<tr><td><code id="period">period</code></td>
+<td>
+<p>One turn, e.g. 360, 180, 24, 12 or two pi.</p>
+</td></tr>
+<tr><td><code id="zero">zero</code>, <code id="clockwise">clockwise</code></td>
+<td>
+<p>Initial direction in degrees clockwise from north and rotation sense.</p>
+</td></tr>
+<tr><td><code id="breaks">breaks</code></td>
+<td>
+<p>Sector boundaries covering one turn.</p>
+</td></tr>
+<tr><td><code id="limit">limit</code></td>
+<td>
+<p>Common radial maximum.</p>
+</td></tr>
+<tr><td><code id="title">title</code>, <code id="colour">colour</code></td>
+<td>
+<p>Panel title and mark colour.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A panel including the radial maximum and sector totals for histograms.
+</p>
+
+<h3>Worked examples</h3><ul><li><a href="../examples/e054.html">A daily activity cycle</a></li><li><a href="../examples/e055.html">A circular interval</a></li><li><a href="../examples/e080.html">Seasonal flowering observations</a></li></ul></article></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

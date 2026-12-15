@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where should a contour go? · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="book"><aside><span class="tag">Beginners</span><a href="../tutorials/t01.html">01 &nbsp; Which side of the hill?</a><a href="../tutorials/t02.html">02 &nbsp; A survey is a sequence</a><a href="../tutorials/t03.html">03 &nbsp; One array, two questions</a><a href="../tutorials/t04.html">04 &nbsp; What does grey mean?</a><a href="../tutorials/t05.html">05 &nbsp; When two colours mean the same value</a><span class="tag">Building analyses</span><a href="../tutorials/t06.html">06 &nbsp; Find the right water column</a><a href="../tutorials/t07.html">07 &nbsp; A Zarr slice through a moving front</a><a href="../tutorials/t08.html">08 &nbsp; Crossing the date line</a><a href="../tutorials/t09.html" aria-current="page">09 &nbsp; Where should a contour go?</a><a href="../tutorials/t10.html">10 &nbsp; Agreement among ensemble members</a><span class="tag">Applied analyses</span><a href="../tutorials/t11.html">11 &nbsp; Which way is the wind blowing?</a><a href="../tutorials/t12.html">12 &nbsp; A field survey of plant communities</a><a href="../tutorials/t13.html">13 &nbsp; How long did the warm spell last?</a><a href="../tutorials/t14.html">14 &nbsp; Inside a three-dimensional field</a><a href="../tutorials/t15.html">15 &nbsp; A figure for a paper</a></aside><article>
+<span class="tag">Lesson 09 of 15   /   Building analyses</span><h1>Where should a contour go?</h1><p class="lead">Between two observations there are many possible surfaces. How far can we refine the display before we change the quantity being shown? Begin with a simulated ridge sampled at known intervals.</p><p class="fine">Load zplot. <a href="../design.html#installation">Setup instructions</a></p>
+<h2>Choose a reference surface</h2><p>A smooth function gives a known value even between stations. Evaluate the function on a coarse grid first. In a field survey the fine-scale values would be unknown, which is why a controlled example helps.</p><pre><code>library(zplot)
+ridge &lt;- function(y,x) exp(-((x-.5*y)^2)/2)*cos(y/2)
+x &lt;- seq(-4,4,1)
+u &lt;- seq(-4,4,.125)
+p &lt;- zplot(outer(x,x,ridge),coords=list(y=x,x=x),units=&quot;1&quot;,
+           contours=c(-.2,.2,.6),limits=c(-1,1),cmap=&quot;anomaly&quot;)</code></pre>
+<h2>Compare at common coordinates</h2><p>Use bilinear interpolation on a denser target grid and calculate the reference surface at the same positions. Keep both scales fixed. Where is the difference greatest along the central ridge?</p><pre><code>fine &lt;- zregrid(p,x=u,y=u,method=&quot;bilinear&quot;)
+truth &lt;- outer(u,u,ridge)
+q &lt;- zplot(truth,coords=list(y=u,x=u),units=&quot;1&quot;,limits=c(-1,1),
+           contours=c(-.2,.2,.6),cmap=&quot;anomaly&quot;)
+fig &lt;- zfigure(fine,q,ncol=2,share=TRUE,font=9,title=&quot;Interpolation and known surface&quot;)
+print(fig)</code></pre>
+<figure><a href="../img/t09.png"><img src="../img/t09.png" alt="Where should a contour go?. The interpolated field has more cells. It retains the limits imposed by the original sampling interval. Comparing the two surfaces cell by cell separates interpolation error from the appearance of the contours."></a></figure><p>The interpolated field has more cells. It retains the limits imposed by the original sampling interval. Comparing the two surfaces cell by cell separates interpolation error from the appearance of the contours.</p>
+<div class="callout"><h3>Try this yourself</h3><p>Verify that interpolation reproduces the values at the original positions. Calculate the largest absolute error across the finer grid.</p>
+<details><summary>Compare your answer</summary><pre><code>i &lt;- match(x,u)
+stopifnot(max(abs(fine$z[i,i]-p$z))&lt;1e-9)
+print(max(abs(fine$z-truth)))</code></pre><p>Smoothing answers a different question. Repeat the calculation after smoothing the original matrix and check whether the values at the original centres still agree.</p></details></div>
+<a class="button" href="../code/t09.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/10-mapping_style.html">Tangled Bank · mapping style</a></p>
+<div class="row"><a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zregrid.html"><code>zregrid()</code></a></div><div class="pager"><a href="t08.html">← Crossing the date line</a><a href="t10.html">Agreement among ensemble members →</a></div></article></div></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

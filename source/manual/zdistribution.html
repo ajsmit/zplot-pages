@@ -1,0 +1,91 @@
+<!DOCTYPE html><html><head><title>R: Plot weighted distributions</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zdistribution {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Plot weighted distributions</h2>
+
+<h3>Description</h3>
+
+<p>Histogram bins include the left edge and the last upper edge. Box
+hinges use the weighted empirical distribution. Whiskers extend to the
+most distant observations within 1.5 interquartile ranges.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zdistribution(
+  x,
+  type = c("histogram", "density", "box", "violin", "bar"),
+  group = rep("Sample", length(x)),
+  weights = rep(1, length(x)),
+  breaks = 10,
+  bandwidth = NULL,
+  raw = FALSE,
+  colour = "#267F87",
+  title = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="x">x</code></td>
+<td>
+<p>Finite measurements. Missing pairs are omitted.</p>
+</td></tr>
+<tr><td><code id="type">type</code></td>
+<td>
+<p>Distribution geometry.</p>
+</td></tr>
+<tr><td><code id="group">group</code></td>
+<td>
+<p>Group labels, in factor order where supplied.</p>
+</td></tr>
+<tr><td><code id="weights">weights</code></td>
+<td>
+<p>Observation weights.</p>
+</td></tr>
+<tr><td><code id="breaks">breaks</code></td>
+<td>
+<p>Histogram boundaries or a target bin count.</p>
+</td></tr>
+<tr><td><code id="bandwidth">bandwidth</code></td>
+<td>
+<p>Kernel bandwidth in measurement units.</p>
+</td></tr>
+<tr><td><code id="raw">raw</code></td>
+<td>
+<p>Include observations with deterministic horizontal offsets.</p>
+</td></tr>
+<tr><td><code id="colour">colour</code>, <code id="title">title</code></td>
+<td>
+<p>Fill colour and panel title.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A panel with summaries and omitted row numbers.
+</p>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

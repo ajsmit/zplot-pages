@@ -1,0 +1,76 @@
+<!DOCTYPE html><html><head><title>R: Calculate terrain derivatives or a surface difference</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zterrain {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Calculate terrain derivatives or a surface difference</h2>
+
+<h3>Description</h3>
+
+<p>Use horizontal and vertical distances in metres. Slope and downslope
+aspect are in degrees. Relief is the cosine of the illumination angle
+truncated at zero. Cut and fill volumes use full valid cell footprints.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zterrain(
+  plot,
+  method = c("slope", "aspect", "relief", "difference", "viewshed"),
+  azimuth = 315,
+  altitude = 45,
+  reference = NULL,
+  observer = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>Elevation field on a planar grid.</p>
+</td></tr>
+<tr><td><code id="method">method</code></td>
+<td>
+<p>Surface calculation.</p>
+</td></tr>
+<tr><td><code id="azimuth">azimuth</code>, <code id="altitude">altitude</code></td>
+<td>
+<p>Light direction clockwise from north and elevation.</p>
+</td></tr>
+<tr><td><code id="reference">reference</code></td>
+<td>
+<p>Original surface for comparison.</p>
+</td></tr>
+<tr><td><code id="observer">observer</code></td>
+<td>
+<p>Observer x, y and height above terrain for a viewshed.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A derived field. Difference panels include cut and fill in cubic metres.
+</p>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

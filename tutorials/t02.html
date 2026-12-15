@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A survey is a sequence · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="book"><aside><span class="tag">Beginners</span><a href="../tutorials/t01.html">01 &nbsp; Which side of the hill?</a><a href="../tutorials/t02.html" aria-current="page">02 &nbsp; A survey is a sequence</a><a href="../tutorials/t03.html">03 &nbsp; One array, two questions</a><a href="../tutorials/t04.html">04 &nbsp; What does grey mean?</a><a href="../tutorials/t05.html">05 &nbsp; When two colours mean the same value</a><span class="tag">Building analyses</span><a href="../tutorials/t06.html">06 &nbsp; Find the right water column</a><a href="../tutorials/t07.html">07 &nbsp; A Zarr slice through a moving front</a><a href="../tutorials/t08.html">08 &nbsp; Crossing the date line</a><a href="../tutorials/t09.html">09 &nbsp; Where should a contour go?</a><a href="../tutorials/t10.html">10 &nbsp; Agreement among ensemble members</a><span class="tag">Applied analyses</span><a href="../tutorials/t11.html">11 &nbsp; Which way is the wind blowing?</a><a href="../tutorials/t12.html">12 &nbsp; A field survey of plant communities</a><a href="../tutorials/t13.html">13 &nbsp; How long did the warm spell last?</a><a href="../tutorials/t14.html">14 &nbsp; Inside a three-dimensional field</a><a href="../tutorials/t15.html">15 &nbsp; A figure for a paper</a></aside><article>
+<span class="tag">Lesson 02 of 15   /   Beginners</span><h1>A survey is a sequence</h1><p class="lead">Would you join measurements in the order you collected the samples? Imagine towing an instrument offshore and then turning back. Sorting the observations by distance would join records from opposite legs of the survey.</p><p class="fine">Load zplot. <a href="../design.html#installation">Setup instructions</a></p>
+<h2>Preserve the return journey</h2><p>Build a small simulated table with a sampling order, distance from shore and a fluorescence measurement. At four kilometres the instrument records different values on the two legs. Identify the matching rows before plotting.</p><pre><code>library(zplot)
+d &lt;- data.frame(km=c(0,2,4,6,8,6,4,2,0),
+                signal=c(4,6,8,5,3,4,6,5,3))
+print(d[d$km==4,])</code></pre>
+<h2>Show both orderings</h2><p>Use the observations as a data frame and the column names as arguments. Then sort a copy. A line joins neighbouring rows, so the two drawings use different pairs of observations even though every point is unchanged.</p><pre><code>panel &lt;- function(a,title) {
+  zplot(a,&quot;km&quot;,&quot;signal&quot;,type=&quot;line&quot;,title=title,xlab=&quot;Distance (km)&quot;,
+        ylab=&quot;Fluorescence (relative units)&quot;) |&gt;
+    zmark(a$km,a$signal,&quot;points&quot;,fill=&quot;#B84D2F&quot;)
+}
+fig &lt;- zfigure(panel(d,&quot;Sampling order&quot;),panel(d[order(d$km),],&quot;Sorted by distance&quot;),ncol=2,font=9)
+print(fig)</code></pre>
+<figure><a href="../img/t02.png"><img src="../img/t02.png" alt="A survey is a sequence. The vertical segments in the sorted panel connect records taken at different times at the same position. For a distance profile, distinguish the two directions. For a time series, put observation time on the horizontal axis."></a></figure><p>The vertical segments in the sorted panel connect records taken at different times at the same position. For a distance profile, distinguish the two directions. For a time series, put observation time on the horizontal axis.</p>
+<div class="callout"><h3>Try this yourself</h3><p>How far did the instrument travel along the transect? Compare total travel with its displacement between the first and last samples.</p>
+<details><summary>Compare your answer</summary><pre><code>print(sum(abs(diff(d$km))))
+print(tail(d$km,1)-d$km[1])</code></pre><p>Use the sum of absolute increments for travel. The signed increments cancel when the instrument returns to the same point. An array index, like a row number, also needs a physical interpretation.</p></details></div>
+<a class="button" href="../code/t02.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/06-graphics.html">Tangled Bank · graphics</a></p>
+<div class="row"><a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zmark.html"><code>zmark()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a></div><div class="pager"><a href="t01.html">← Which side of the hill?</a><a href="t03.html">One array, two questions →</a></div></article></div></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

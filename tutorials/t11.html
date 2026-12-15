@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which way is the wind blowing? · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="book"><aside><span class="tag">Beginners</span><a href="../tutorials/t01.html">01 &nbsp; Which side of the hill?</a><a href="../tutorials/t02.html">02 &nbsp; A survey is a sequence</a><a href="../tutorials/t03.html">03 &nbsp; One array, two questions</a><a href="../tutorials/t04.html">04 &nbsp; What does grey mean?</a><a href="../tutorials/t05.html">05 &nbsp; When two colours mean the same value</a><span class="tag">Building analyses</span><a href="../tutorials/t06.html">06 &nbsp; Find the right water column</a><a href="../tutorials/t07.html">07 &nbsp; A Zarr slice through a moving front</a><a href="../tutorials/t08.html">08 &nbsp; Crossing the date line</a><a href="../tutorials/t09.html">09 &nbsp; Where should a contour go?</a><a href="../tutorials/t10.html">10 &nbsp; Agreement among ensemble members</a><span class="tag">Applied analyses</span><a href="../tutorials/t11.html" aria-current="page">11 &nbsp; Which way is the wind blowing?</a><a href="../tutorials/t12.html">12 &nbsp; A field survey of plant communities</a><a href="../tutorials/t13.html">13 &nbsp; How long did the warm spell last?</a><a href="../tutorials/t14.html">14 &nbsp; Inside a three-dimensional field</a><a href="../tutorials/t15.html">15 &nbsp; A figure for a paper</a></aside><article>
+<span class="tag">Lesson 11 of 15   /   Applied analyses</span><h1>Which way is the wind blowing?</h1><p class="lead">An eastward current and a wind from the east have opposite directions. If both appear on a map, what should an arrow and a wind barb mean? Start with a field whose direction you can calculate at any position.</p><p class="fine">Load zplot. <a href="../design.html#installation">Setup instructions</a></p>
+<h2>Construct an anticlockwise flow</h2><p>Let the eastward component equal minus the northing and the northward component equal the easting. At a point east of the centre the flow points north. At the centre the speed is zero.</p><pre><code>library(zplot)
+x &lt;- -10:10
+u &lt;- outer(x,x,function(y,x) -y+0*x)
+v &lt;- outer(x,x,function(y,x) x+0*y)
+speed &lt;- sqrt(u^2+v^2)
+print(c(east=u[11,16],north=v[11,16]))</code></pre>
+<h2>Compare arrows with barbs</h2><p>Supply the same velocity components in both panels. The arrow points towards the destination. A meteorological barb extends towards the direction from which the air arrives. The feathers encode speed in knots.</p><pre><code>p &lt;- zplot(speed,coords=list(y=x,x=x),label=&quot;Speed (kn)&quot;,units=&quot;kn&quot;,cmap=&quot;tide&quot;)
+a &lt;- zvectors(p,u,v,units=&quot;kn&quot;,reference=5,spacing_mm=10,colour=&quot;white&quot;)
+b &lt;- zbarbs(p,u,v,spacing_mm=10,colour=&quot;white&quot;,units=&quot;kn&quot;)
+fig &lt;- zfigure(a,b,ncol=2,share=TRUE,title=&quot;Flow arrows and wind barbs&quot;,font=9)
+print(fig)</code></pre>
+<figure><a href="../img/t11.png"><img src="../img/t11.png" alt="Which way is the wind blowing?. Find the point east of the centre again. Compare the direction of the arrowhead with the end bearing the feathers. At low speed, rounding to a barb increment discards some numerical detail."></a></figure><p>Find the point east of the centre again. Compare the direction of the arrowhead with the end bearing the feathers. At low speed, rounding to a barb increment discards some numerical detail.</p>
+<div class="callout"><h3>Try this yourself</h3><p>Derive the compass bearing towards which the flow travels and convert the bearing to the wind source. How should you handle a calm station?</p>
+<details><summary>Compare your answer</summary><pre><code>to &lt;- (atan2(u,v)*180/pi)%%360
+to[speed==0] &lt;- NA
+from &lt;- (to+180)%%360
+stopifnot(to[11,16]==0,from[11,16]==180,is.na(from[11,11]))</code></pre><p>A calm station has no direction. Treating calm winds as northerly winds would distort the frequency in the northern sector of a wind rose.</p></details></div>
+<a class="button" href="../code/t11.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/09-mapping.html">Tangled Bank · mapping</a></p>
+<div class="row"><a href="../reference/zbarbs.html"><code>zbarbs()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zvectors.html"><code>zvectors()</code></a></div><div class="pager"><a href="t10.html">← Agreement among ensemble members</a><a href="t12.html">A field survey of plant communities →</a></div></article></div></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

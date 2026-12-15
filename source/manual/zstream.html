@@ -1,0 +1,90 @@
+<!DOCTYPE html><html><head><title>R: Trace instantaneous streamlines by midpoint integration</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zstream {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Trace instantaneous streamlines by midpoint integration</h2>
+
+<h3>Description</h3>
+
+<p>Trace instantaneous streamlines by midpoint integration
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zstream(
+  plot,
+  u,
+  v,
+  x = plot$x,
+  y = plot$y,
+  seeds = NULL,
+  step = min(diff(x), diff(y))/4,
+  steps = 200,
+  periodic = FALSE,
+  colour = "#17394C"
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>Background panel.</p>
+</td></tr>
+<tr><td><code id="u">u</code>, <code id="v">v</code></td>
+<td>
+<p>Component matrices at increasing x and y centres.</p>
+</td></tr>
+<tr><td><code id="x">x</code>, <code id="y">y</code></td>
+<td>
+<p>Grid centres.</p>
+</td></tr>
+<tr><td><code id="seeds">seeds</code></td>
+<td>
+<p>Matrix of starting positions with x and y columns.</p>
+</td></tr>
+<tr><td><code id="step">step</code></td>
+<td>
+<p>Integration distance in axis units or degrees of latitude.</p>
+</td></tr>
+<tr><td><code id="steps">steps</code></td>
+<td>
+<p>Maximum number of steps each way.</p>
+</td></tr>
+<tr><td><code id="periodic">periodic</code></td>
+<td>
+<p>Wrap a complete longitude grid.</p>
+</td></tr>
+<tr><td><code id="colour">colour</code></td>
+<td>
+<p>Stroke colour. Use NULL to colour by speed.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>Panel with paths in the last mark. Each path records x, y and speed.
+</p>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

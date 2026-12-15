@@ -1,0 +1,98 @@
+<!DOCTYPE html><html><head><title>R: Transfer field values to new cell centres or footprints</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zregrid {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Transfer field values to new cell centres or footprints</h2>
+
+<h3>Description</h3>
+
+<p>Area and mode use overlap weights, including spherical area on lon/lat
+axes. Ties favour the lowest class code. Total apportions each source
+total by its overlap fraction. Mean gives equal weight to contributing
+cells. Linear and bilinear use the same tensor interpolation, with a
+single varying direction when one coordinate matches. Coverage records
+valid target fractions before the support test. Apply masks afterwards.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zregrid(
+  plot,
+  reference = NULL,
+  x = NULL,
+  y = NULL,
+  xbounds = NULL,
+  ybounds = NULL,
+  spacing = NULL,
+  origin = NULL,
+  method = c("nearest", "linear", "bilinear", "area", "total", "mode", "min", "max",
+    "mean", "fraction", "coverage"),
+  support = 1,
+  extrapolate = FALSE,
+  code = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code>, <code id="reference">reference</code></td>
+<td>
+<p>Source and optional target panels in the same CRS.</p>
+</td></tr>
+<tr><td><code id="x">x</code>, <code id="y">y</code></td>
+<td>
+<p>Increasing target centres.</p>
+</td></tr>
+<tr><td><code id="xbounds">xbounds</code>, <code id="ybounds">ybounds</code></td>
+<td>
+<p>Optional consecutive outer edges.</p>
+</td></tr>
+<tr><td><code id="spacing">spacing</code>, <code id="origin">origin</code></td>
+<td>
+<p>Alternative spacing and lower edge per axis.</p>
+</td></tr>
+<tr><td><code id="method">method</code></td>
+<td>
+<p>Transfer rule.</p>
+</td></tr>
+<tr><td><code id="support">support</code></td>
+<td>
+<p>Minimum valid weight fraction.</p>
+</td></tr>
+<tr><td><code id="extrapolate">extrapolate</code></td>
+<td>
+<p>Extend point interpolation with the closest edge value.</p>
+</td></tr>
+<tr><td><code id="code">code</code></td>
+<td>
+<p>Class to count for fraction or retain in preference to the mode.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A new field. Processing history and coverage are stored with the field.
+</p>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html><html><head><title>R: Tabulate and draw wind or current roses</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zrose {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Tabulate and draw wind or current roses</h2>
+
+<h3>Description</h3>
+
+<p>North is centred at zero. Sectors and speed classes include their lower
+edge. A valid calm needs no direction. Missing speeds and moving records
+without a direction contribute no weight. Bearings describe origins for
+wind and destinations for currents.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zrose(
+  speed,
+  bearing,
+  breaks = c(0, 2, 5, 10, Inf),
+  sectors = 16,
+  calm = 0.5,
+  weights = rep(1, length(speed)),
+  denominator = c("all", "moving", "count"),
+  units = "m/s",
+  title = NULL,
+  limit = NULL,
+  colours = hcl.colors(length(breaks) - 1, "Viridis", rev = TRUE)
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="speed">speed</code>, <code id="bearing">bearing</code></td>
+<td>
+<p>Observations in the stated units and degrees.</p>
+</td></tr>
+<tr><td><code id="breaks">breaks</code></td>
+<td>
+<p>Increasing speed boundaries ending at infinity.</p>
+</td></tr>
+<tr><td><code id="sectors">sectors</code></td>
+<td>
+<p>Number of equal directional sectors.</p>
+</td></tr>
+<tr><td><code id="calm">calm</code></td>
+<td>
+<p>Speeds below this value count as calm. Zero is always calm.</p>
+</td></tr>
+<tr><td><code id="weights">weights</code></td>
+<td>
+<p>Non-negative record weights, e.g. sampling duration.</p>
+</td></tr>
+<tr><td><code id="denominator">denominator</code></td>
+<td>
+<p>Percent of all valid weight, moving weight or raw counts.</p>
+</td></tr>
+<tr><td><code id="units">units</code>, <code id="title">title</code></td>
+<td>
+<p>Speed units and panel title.</p>
+</td></tr>
+<tr><td><code id="limit">limit</code></td>
+<td>
+<p>Optional common maximum radial value.</p>
+</td></tr>
+<tr><td><code id="colours">colours</code></td>
+<td>
+<p>Colours in increasing speed order.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A panel containing sector weights, frequencies, calm and total weights.
+</p>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

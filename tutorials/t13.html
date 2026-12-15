@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How long did the warm spell last? · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="book"><aside><span class="tag">Beginners</span><a href="../tutorials/t01.html">01 &nbsp; Which side of the hill?</a><a href="../tutorials/t02.html">02 &nbsp; A survey is a sequence</a><a href="../tutorials/t03.html">03 &nbsp; One array, two questions</a><a href="../tutorials/t04.html">04 &nbsp; What does grey mean?</a><a href="../tutorials/t05.html">05 &nbsp; When two colours mean the same value</a><span class="tag">Building analyses</span><a href="../tutorials/t06.html">06 &nbsp; Find the right water column</a><a href="../tutorials/t07.html">07 &nbsp; A Zarr slice through a moving front</a><a href="../tutorials/t08.html">08 &nbsp; Crossing the date line</a><a href="../tutorials/t09.html">09 &nbsp; Where should a contour go?</a><a href="../tutorials/t10.html">10 &nbsp; Agreement among ensemble members</a><span class="tag">Applied analyses</span><a href="../tutorials/t11.html">11 &nbsp; Which way is the wind blowing?</a><a href="../tutorials/t12.html">12 &nbsp; A field survey of plant communities</a><a href="../tutorials/t13.html" aria-current="page">13 &nbsp; How long did the warm spell last?</a><a href="../tutorials/t14.html">14 &nbsp; Inside a three-dimensional field</a><a href="../tutorials/t15.html">15 &nbsp; A figure for a paper</a></aside><article>
+<span class="tag">Lesson 13 of 15   /   Applied analyses</span><h1>How long did the warm spell last?</h1><p class="lead">A short interval of missing observations can divide an apparent episode. Should the graph join both sides? The answer depends on the event definition used during analysis. Here we supply two simulated events and a daily record with a gap.</p><p class="fine">Load zplot. <a href="../design.html#installation">Setup instructions</a></p>
+<h2>Separate daily measurements from events</h2><p>Use the same dates in both tables. Daily temperatures describe the shape of each excursion. The event table specifies which dates qualify and which day contains the peak. A missing observation marks a break in the daily record.</p><pre><code>library(zplot)
+t &lt;- as.Date(&quot;2024-02-10&quot;)+0:39
+a &lt;- c(rep(0,5),2:5,4:2,rep(0,10),2:6,5:2,rep(0,9))
+a[17] &lt;- NA
+d &lt;- data.frame(t=t,temp=16+a,seas=16,thresh=17.5)
+e &lt;- data.frame(date_start=t[c(6,23)],date_peak=t[c(9,27)],
+                date_end=t[c(12,31)],intensity_max=c(5,6))</code></pre>
+<h2>Link peaks to the record</h2><p>Pass both tables to zevents. The flame panel shades excursions relative to the threshold. The lollipop panel compares the peak intensities supplied for the same events. Look for the missing observation between the two windows.</p><pre><code>events &lt;- zevents(e,d)
+flame &lt;- zflame(events,title=&quot;Daily measurements&quot;)
+peak &lt;- zlolli(events,by=&quot;peak&quot;,top=1,label=&quot;Peak anomaly (°C)&quot;)
+fig &lt;- zfigure(flame,peak,ncol=1,font=8)
+print(fig)</code></pre>
+<figure><a href="../img/t13.png"><img src="../img/t13.png" alt="How long did the warm spell last?. Event intensity here measures departure from the seasonal mean. The difference above the threshold is smaller. Use the definition of the source analysis when you label either quantity. For observational work, supply event records from heatwaveR or heatwave3."></a></figure><p>Event intensity here measures departure from the seasonal mean. The difference above the threshold is smaller. Use the definition of the source analysis when you label either quantity. For observational work, supply event records from heatwaveR or heatwave3.</p>
+<div class="callout"><h3>Try this yourself</h3><p>Calculate the inclusive duration of each event. Check the intensities at the supplied peak dates against the daily series.</p>
+<details><summary>Compare your answer</summary><pre><code>print(as.integer(e$date_end-e$date_start)+1)
+j &lt;- match(e$date_peak,d$t)
+stopifnot(all(d$temp[j]-d$seas[j]==e$intensity_max))</code></pre><p>A plot can show the effect of the gap on observations. Whether an analysis joins neighbouring excursions across a gap belongs in the event method.</p></details></div>
+<a class="button" href="../code/t13.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/07-faceting.html">Tangled Bank · faceting</a></p>
+<div class="row"><a href="../reference/zevents.html"><code>zevents()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zflame.html"><code>zflame()</code></a> &nbsp; <a href="../reference/zlolli.html"><code>zlolli()</code></a></div><div class="pager"><a href="t12.html">← A field survey of plant communities</a><a href="t14.html">Inside a three-dimensional field →</a></div></article></div></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

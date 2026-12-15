@@ -1,0 +1,243 @@
+<!DOCTYPE html><html><head><title>R: Draw an array slice, a series or a scatter plot</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zplot {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Draw an array slice, a series or a scatter plot</h2>
+
+<h3>Description</h3>
+
+<p>Arrays retain their coordinates. In an unnamed matrix the rows give y and
+columns give x, with the first row at the bottom. Depth increases downwards.
+A longitude-latitude map uses the cosine of its central latitude to
+set the width of a degree of longitude. Zooming to a different region
+changes the reference latitude. This spherical approximation is most
+useful for regional maps. Choose <code>zmap()</code> for a specific projection.
+Files are subset before the selected values are loaded. A field uses the
+cell containing each display pixel centre. Contours use source values.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zplot(
+  data,
+  x = NULL,
+  y = NULL,
+  variable = NULL,
+  coords = NULL,
+  at = list(),
+  index = list(),
+  type = c("auto", "line", "scatter", "field"),
+  group = NULL,
+  title = NULL,
+  xlab = NULL,
+  ylab = NULL,
+  label = NULL,
+  cmap = "Viridis",
+  limits = NULL,
+  contours = NULL,
+  colour = c("#126DA1", "#D35C30", "#17816D", "#81559B", "#B58514"),
+  missing = "#E4E9EC",
+  max_cells = 2e+07,
+  sample = NULL,
+  block_cells = 1e+06,
+  units = NULL,
+  aspect = c("auto", "equal"),
+  index_contours = NULL,
+  contour_labels = !is.null(index_contours),
+  contour_colour = "#FFFFFFF0",
+  contour_size = 8,
+  contour_width = if (is.null(index_contours)) 1.1 else 0.6,
+  index_width = 1.5,
+  time_step = NULL,
+  interpolate = c("native", "bilinear", "nearest", "cubic"),
+  bands = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="data">data</code></td>
+<td>
+<p>Numeric vector, data frame, array, rzarr field or dataset,
+local NetCDF file or local Zarr directory.</p>
+</td></tr>
+<tr><td><code id="x">x</code>, <code id="y">y</code></td>
+<td>
+<p>Dimension or column names. For two numeric vectors use
+<code>zplot(x_values, y_values)</code> or <code>zplot(x = x_values, y = y_values)</code>.</p>
+</td></tr>
+<tr><td><code id="variable">variable</code></td>
+<td>
+<p>Variable name for a file, store or dataset.</p>
+</td></tr>
+<tr><td><code id="coords">coords</code></td>
+<td>
+<p>Named coordinate list in array order for R arrays. Use
+<code>zcoord()</code> for bounds, standard names, calendars and vertical direction.</p>
+</td></tr>
+<tr><td><code id="at">at</code>, <code id="index">index</code></td>
+<td>
+<p>Named lists. Use <code>at</code> for one coordinate, an inclusive
+pair of limits or a <code>znear()</code> request. Longitude ranges run eastwards
+across the seam when necessary. Other ranges accept either order.
+Use <code>index</code> for one position counted from one per dimension.
+Leave one or two dimensions free.</p>
+</td></tr>
+<tr><td><code id="type">type</code></td>
+<td>
+<p>Plot type. Automatic selection uses lines for series, points
+for data frames and colour for fields.</p>
+</td></tr>
+<tr><td><code id="group">group</code></td>
+<td>
+<p>Column name in a data frame, or a grouping vector for series.</p>
+</td></tr>
+<tr><td><code id="title">title</code>, <code id="xlab">xlab</code>, <code id="ylab">ylab</code>, <code id="label">label</code></td>
+<td>
+<p>Panel title, axis titles and colour bar title.</p>
+</td></tr>
+<tr><td><code id="cmap">cmap</code></td>
+<td>
+<p>A zplot palette (thermal, tide, anomaly or forest), HCL palette
+name, colour vector or palette function.</p>
+</td></tr>
+<tr><td><code id="limits">limits</code></td>
+<td>
+<p>Increasing pair of colour limits. Values outside use end colours.</p>
+</td></tr>
+<tr><td><code id="contours">contours</code></td>
+<td>
+<p>Optional vector of distinct contour levels in data units.</p>
+</td></tr>
+<tr><td><code id="colour">colour</code></td>
+<td>
+<p>Colours for groups or a single series.</p>
+</td></tr>
+<tr><td><code id="missing">missing</code></td>
+<td>
+<p>Colour for cells with missing values.</p>
+</td></tr>
+<tr><td><code id="max_cells">max_cells</code></td>
+<td>
+<p>Maximum number of values retained for one panel.</p>
+</td></tr>
+<tr><td><code id="sample">sample</code></td>
+<td>
+<p>Optional named maximum cell counts for a field preview,
+e.g. <code>c(lat = 400, lon = 800)</code>. Each consecutive group contributes its
+middle source cell (lower coordinate for even sizes). Limits and contours
+use sampled values. Narrow features and extrema may disappear.</p>
+</td></tr>
+<tr><td><code id="block_cells">block_cells</code></td>
+<td>
+<p>Maximum number of field values per rectangular read.
+For progress or cancellation set option zplot.progress to a function
+of the current block number, total block count and source indices.
+Returning FALSE cancels before fetching the block.
+Coordinate vectors, storage chunks and calculations inside the source
+can require additional memory. The retained panel must fit in memory.</p>
+</td></tr>
+<tr><td><code id="units">units</code></td>
+<td>
+<p>Declare missing measurement units, e.g. <code>"K"</code> or <code>"1"</code> for
+dimensionless values. Convert measurements before changing units.</p>
+</td></tr>
+<tr><td><code id="aspect">aspect</code></td>
+<td>
+<p>For longitude-latitude maps use <code>"auto"</code> for local scaling or
+<code>"equal"</code> for equal lengths per degree. Projected maps always preserve
+equal lengths per projected unit. Other panels fill the available space.</p>
+</td></tr>
+<tr><td><code id="index_contours">index_contours</code></td>
+<td>
+<p>A subset of <code>contours</code> to emphasise with heavier
+lines and automatic labels. Intermediate contours stay unlabelled.</p>
+</td></tr>
+<tr><td><code id="contour_labels">contour_labels</code></td>
+<td>
+<p>Use <code>TRUE</code> for numeric labels on index contours or
+all levels when no index levels are specified. Use <code>FALSE</code> to hide labels.
+To override the automatic selection, supply one
+string per level or a function that converts the levels to strings for
+custom labels. Use an empty string or <code>NA_character_</code> to skip a level.
+By default each continuous line receives at most one label. Use
+<code>zrelief()</code> for repeated labels. Short, sharply curved
+or closely spaced lines may have no suitable position.</p>
+</td></tr>
+<tr><td><code id="contour_colour">contour_colour</code></td>
+<td>
+<p>One colour for the lines and their labels, or one
+colour per level in the order given by <code>contours</code>.</p>
+</td></tr>
+<tr><td><code id="contour_size">contour_size</code></td>
+<td>
+<p>Contour label size in points.</p>
+</td></tr>
+<tr><td><code id="contour_width">contour_width</code>, <code id="index_width">index_width</code></td>
+<td>
+<p>Line widths in R graphics units for
+ordinary contours and index contours, respectively.</p>
+</td></tr>
+<tr><td><code id="time_step">time_step</code></td>
+<td>
+<p>Optional sampling interval for a time axis without
+recorded bounds. Use a positive duration from <code>as.difftime()</code>, or a number
+in days for dates, seconds for date-times and axis units for numeric time.
+Field intervals are centred on the observations. Longer gaps stay blank
+and interrupt lines. Missing field values use the <code>missing</code> colour.
+Without bounds or a step, fields use midpoints and lines join adjacent
+observations. Use explicit bounds for unequal sampling durations.</p>
+</td></tr>
+<tr><td><code id="interpolate">interpolate</code></td>
+<td>
+<p>Display native cells, the nearest centre (<code>"nearest"</code>),
+or use <code>"bilinear"</code> or bounded Hermite <code>"cubic"</code> to interpolate
+continuous measurements before assigning colours. Cell centres determine
+the weights. At outer edges and time gaps the nearest centre on that axis
+sets the value. Incomplete neighbourhoods retain the native cell value.
+Limits, contours and conditions always use the selected measurements.
+Use native cells for categories, flags and significance tests.</p>
+</td></tr>
+<tr><td><code id="bands">bands</code></td>
+<td>
+<p>Optional increasing vector of cut points for filled contours,
+or TRUE for eight bands. See <code>zbands()</code> for colours and interval widths.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A printable zplot panel. The field matrix has rows along y.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>zplot(volcano, label = "Elevation (m)", contours = c(120, 150, 180),
+      contour_labels = TRUE)
+zplot(iris, "Sepal.Length", "Petal.Length", group = "Species")
+zplot(1:20, sqrt(1:20))
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html><html><head><title>R: Mark selected cells with stippling or hatching</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zstipple {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Mark selected cells with stippling or hatching</h2>
+
+<h3>Description</h3>
+
+<p>Each call adds a pattern and its key to a field. Patterns are drawn in
+call order on the field raster, below contours. The field values, colour
+scale and contour levels stay unchanged. The label describes the supplied
+condition. Compute any statistical tests and adjustments before plotting.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zstipple(
+  plot,
+  where,
+  label,
+  ...,
+  spacing_mm = 1.8,
+  diameter_mm = 0.38,
+  placement = c("page", "cell"),
+  colour = "#162B38",
+  alpha = 1,
+  include_missing = FALSE,
+  by_position = FALSE,
+  assume_same_crs = FALSE
+)
+
+zhatch(
+  plot,
+  where,
+  label,
+  ...,
+  angle = 45,
+  cross = FALSE,
+  spacing_mm = 2.4,
+  width_mm = 0.16,
+  colour = "#162B38",
+  alpha = 1,
+  include_missing = FALSE,
+  by_position = FALSE,
+  assume_same_crs = FALSE
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>A field from <code>zplot()</code> or <code>zmap()</code>.</p>
+</td></tr>
+<tr><td><code id="where">where</code></td>
+<td>
+<p>A function of the selected field matrix returning a logical
+matrix of the same shape, a logical array, or a separate binary field
+(zero, one or missing) from <code>zplot()</code>, NetCDF or Zarr.</p>
+</td></tr>
+<tr><td><code id="label">label</code></td>
+<td>
+<p>A description of the condition for the pattern key.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Named selection arguments for a separate source, namely
+<code>coords</code>, <code>variable</code>, <code>at</code>, <code>index</code>, <code>sample</code>, <code>max_cells</code>, <code>block_cells</code> and <code>time_step</code>.
+Select the same region and date in each source.</p>
+</td></tr>
+<tr><td><code id="spacing_mm">spacing_mm</code></td>
+<td>
+<p>Distance between lines or dot centres in millimetres.</p>
+</td></tr>
+<tr><td><code id="diameter_mm">diameter_mm</code>, <code id="width_mm">width_mm</code></td>
+<td>
+<p>Dot diameter or line width in millimetres.</p>
+</td></tr>
+<tr><td><code id="placement">placement</code></td>
+<td>
+<p>Use a regular grid on the page or place a dot at each
+selected cell centre. Page spacing can miss small patches. Cell placement
+ignores spacing on the field and clips each dot to its cell.</p>
+</td></tr>
+<tr><td><code id="colour">colour</code>, <code id="alpha">alpha</code></td>
+<td>
+<p>Pattern colour and opacity between zero and one.</p>
+</td></tr>
+<tr><td><code id="include_missing">include_missing</code></td>
+<td>
+<p>Allow marks on missing field values when the condition
+is true. False and unknown conditions always remain unmarked.</p>
+</td></tr>
+<tr><td><code id="by_position">by_position</code></td>
+<td>
+<p>Confirm an unlabelled logical matrix in the order of
+<code>plot$z</code>. The first row corresponds to the smallest y coordinate and
+the first column to the smallest x coordinate.</p>
+</td></tr>
+<tr><td><code id="assume_same_crs">assume_same_crs</code></td>
+<td>
+<p>As in <code>zalign()</code>. Confirm a common coordinate
+reference system for separate sources with incomplete metadata.</p>
+</td></tr>
+<tr><td><code id="angle">angle</code></td>
+<td>
+<p>Line angle in degrees anticlockwise from horizontal on the page.</p>
+</td></tr>
+<tr><td><code id="cross">cross</code></td>
+<td>
+<p>Add perpendicular lines for cross-hatching.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A field panel with logical masks in <code>patterns</code>, in drawing order.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>p &lt;- zplot(volcano, cmap = "forest", label = "Elevation (m)")
+p &lt;- zstipple(p, function(z) z &gt;= 160, "At least 160 m")
+zhatch(p, function(z) z &lt; 110, "Below 110 m", colour = "white", cross = TRUE)
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

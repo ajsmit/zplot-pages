@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frame · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="paper wide"><span class="tag">Gallery   /   26</span><h1>Frame</h1><p class="lead">January sea surface temperature around Australia with an alternating map frame.</p><figure><a href="../img/frame.png"><img src="../img/frame.png" alt="Frame. January sea surface temperature around Australia with an alternating map frame"></a></figure><div class="tools"><a class="button" href="../code/layers.R" download>Download R script ↓</a><a class="button" href="../img/frame.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><pre><code>dir.create(&quot;man/figures&quot;, recursive=TRUE, showWarnings=FALSE)
+# Run from the package root. Both maps use local Natural Earth polygons.
+library(zplot)
+library(sf)
+library(rnaturalearth)
+
+# A simulated field separates known zeroes, unavailable measurements and land.
+lon &lt;- seq(-114.45, -111.55, .1)
+lat &lt;- seq(28.05, 29.95, .1)
+z &lt;- outer(lat, lon, function(y, x) {
+    .5 + .35 * sin(4 * (y - 28) - 2 * (x + 113)) + .15 * cos(6 * (x + 113))
+})
+z[4:7, 15:19] &lt;- NA
+z[13:16, 8:11] &lt;- NA
+z[18:20, 17:22] &lt;- NA
+z[9, 20] &lt;- 0
+land &lt;- ne_countries(scale = 10, country = &quot;Mexico&quot;, returnclass = &quot;sf&quot;)
+stations &lt;- data.frame(lon = c(-113.95, -113.41, -113.03, -112.77, -112.14),
+                       lat = c(29.80, 29.71, 29.40, 28.95, 28.43))
+track &lt;- st_as_sf(stations, coords = c(&quot;lon&quot;, &quot;lat&quot;), crs = 4326)
+route &lt;- st_sfc(st_linestring(as.matrix(stations)), crs = 4326)
+stopifnot(!any(st_intersects(route, land, sparse = FALSE)))
+track &lt;- st_transform(track, 32612)
+p &lt;- zmap(z, coords = list(lat = lat, lon = lon), projection = &quot;mercator&quot;,
+          coast = FALSE, graticule = FALSE, limits = c(0, 1),
+          label = &quot;Simulated index&quot;, cmap = &quot;Viridis&quot;)
+p &lt;- p |&gt;
+    zmissing(label = &quot;Missing observation&quot;, spacing_mm = 1.65) |&gt;
+    zlayer(land, label = &quot;Land&quot;, fill = &quot;#D4D2D0&quot;, colour = &quot;#53565A&quot;, width_mm = .14) |&gt;
+    zlayer(stations, type = &quot;lines&quot;, source_crs = 4326, colour = &quot;#182A36&quot;, width_mm = .36) |&gt;
+    zlayer(track, label = &quot;Station&quot;, size_mm = 2.5, width_mm = .34) |&gt;
+    zframe(interval = .1, label_interval = .5)
+stopifnot(identical(p$patterns[[1]]$mask, is.na(z)), !p$patterns[[1]]$mask[9, 20])
+fig &lt;- zfigure(p, title = &quot;Survey coverage in the Gulf of California&quot;,
+               subtitle = &quot;Simulated stations and measurements on a 0.1\u00b0 grid&quot;,
+               caption = &quot;Land polygons from Natural Earth, 1:10 million     /     Cross-hatching marks missing measurements at sea&quot;)
+dir.create(&quot;output&quot;, showWarnings = FALSE)
+zsave(fig, &quot;man/figures/layers.png&quot;, 177, 157, dpi = 180)
+zsave(fig, &quot;output/layers.pdf&quot;, 177, 157, dpi = 300)
+
+# An optional file argument selects a local copy of the NOAA monthly climatology.
+args &lt;- commandArgs(trailingOnly = TRUE)
+if (length(args)) {
+    path &lt;- args[1]
+} else {
+    path &lt;- tempfile(fileext = &quot;.nc&quot;)
+    download.file(paste0(&quot;https://psl.noaa.gov/thredds/fileServer/Datasets/&quot;,
+                         &quot;noaa.ersst.v5/sst.mon.ltm.1991-2020.nc&quot;), path, mode = &quot;wb&quot;)
+}
+stopifnot(identical(rawToChar(readBin(path, &quot;raw&quot;, 3L)), &quot;CDF&quot;))
+aus &lt;- ne_countries(scale = 10, country = c(&quot;Australia&quot;, &quot;Papua New Guinea&quot;), returnclass = &quot;sf&quot;)
+p &lt;- zmap(path, variable = &quot;sst&quot;, index = list(time = 1), projection = &quot;mercator&quot;,
+          extent = c(110, 160, -46, -10), coast = FALSE, graticule = FALSE,
+          label = &quot;Sea surface temperature (\u00b0C)&quot;, limits = c(12, 32), cmap = &quot;thermal&quot;,
+          interpolate = &quot;bilinear&quot;, contours = c(16, 21, 26, 29), contour_labels = TRUE,
+          contour_colour = c(&quot;white&quot;, &quot;#102E3D&quot;, &quot;#102E3D&quot;, &quot;white&quot;)) |&gt;
+    zlayer(aus, fill = &quot;#FFF3D3&quot;, colour = &quot;#36352E&quot;, width_mm = .15) |&gt;
+    zframe(interval = 2, label_interval = 10, width_mm = 1.65)
+fig &lt;- zfigure(p, title = &quot;January sea surface temperature around Australia&quot;,
+               subtitle = &quot;1991\u20132020 climatology    /    Mercator projection&quot;,
+               caption = &quot;NOAA ERSST v5, bilinear display     /     Grey marks missing values     /     Natural Earth, 1:10 million&quot;)
+zsave(fig, &quot;man/figures/frame.png&quot;, 179, 181, dpi = 180)
+zsave(fig, &quot;output/frame.pdf&quot;, 179, 181, dpi = 300)</code></pre></details>
+<p class="fine">Explicit imports include rnaturalearth, sf. Some original scripts produce several figures. Run the script in an empty working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zframe.html"><code>zframe()</code></a> &nbsp; <a href="../reference/zlayer.html"><code>zlayer()</code></a> &nbsp; <a href="../reference/zmap.html"><code>zmap()</code></a> &nbsp; <a href="../reference/zmissing.html"><code>zmissing()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="layers.html">← Layers</a><a href="projections.html">Projections →</a></div></div></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

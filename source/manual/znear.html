@@ -1,0 +1,63 @@
+<!DOCTYPE html><html><head><title>R: Select the nearest coordinate within a tolerance</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>znear {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Select the nearest coordinate within a tolerance</h2>
+
+<h3>Description</h3>
+
+<p>Use in the <code>at</code> list of <code>zplot()</code>. Ties require an explicit selection.
+Longitude distances wrap at 360 degrees.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>znear(value, tolerance)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="value">value</code></td>
+<td>
+<p>One coordinate, date or timestamp.</p>
+</td></tr>
+<tr><td><code id="tolerance">tolerance</code></td>
+<td>
+<p>Maximum distance in axis units. Use days for Date, seconds
+for POSIXct and the original offset units for model calendars.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A nearest-coordinate request.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>zplot(volcano, at = list(x = znear(10.1, 0.2)))
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+</div>
+</body></html>

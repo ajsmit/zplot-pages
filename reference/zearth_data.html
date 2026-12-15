@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zearth_data() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zearth_data()</h1><p class="lead">Prepare reusable Natural Earth map data</p>
+
+<h3>Description</h3>
+
+<p>The package includes the 1:110 million layers. Other scales and bathymetry
+require local ZIP archives or explicit permission to download missing files.
+Each file must match the SHA-256 digest in the package source list. Files
+persist until removed by the user. Existing files are never refreshed.
+A prepared object includes the geometry, so redrawing works offline.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zearth_data(
+  scale = 110,
+  layers = c("land", "rivers", "lakes", "coast"),
+  depths = NULL,
+  cache = tools::R_user_dir("zplot", "cache"),
+  download = FALSE
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="scale">scale</code></td>
+<td>
+<p>Map scale denominator in millions. Choose 110, 50 or 10.</p>
+</td></tr>
+<tr><td><code id="layers">layers</code></td>
+<td>
+<p>A selection of <code>"land"</code>, <code>"coast"</code>, <code>"lakes"</code>, <code>"rivers"</code> and
+<code>"borders"</code> (international land boundaries). Islands belong to land.</p>
+</td></tr>
+<tr><td><code id="depths">depths</code></td>
+<td>
+<p>Optional depths in metres, positive down. Choose 200 and/or
+multiples of 1000 up to 10000. Natural Earth supplies generalised polygons
+at 1:10 million only. These are for cartographic context.</p>
+</td></tr>
+<tr><td><code id="cache">cache</code></td>
+<td>
+<p>Local directory for the optional Natural Earth ZIP files.</p>
+</td></tr>
+<tr><td><code id="download">download</code></td>
+<td>
+<p>Allow downloading missing files from Natural Earth.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A collection of map layers and source records for <code>zearth()</code>.
+</p>
+
+
+<h3>References</h3>
+
+<p><a href="https://www.naturalearthdata.com/">https://www.naturalearthdata.com/</a> and
+<a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-bathymetry/">https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-bathymetry/</a>.
+</p>
+
+<h3>Worked examples</h3><ul><li><a href="../atlas/m02.html">The margins of the Caribbean</a></li><li><a href="../atlas/m04.html">Earthquakes beneath the Fiji region</a></li><li><a href="../atlas/m09.html">The submarine relief of Japan</a></li></ul></article></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

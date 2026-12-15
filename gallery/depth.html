@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Depth · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="paper wide"><span class="tag">Gallery   /   36</span><h1>Depth</h1><p class="lead">Two vertical temperature sections off southern Africa.</p><figure><a href="../img/depth.png"><img src="../img/depth.png" alt="Depth. Two vertical temperature sections off southern Africa"></a></figure><div class="tools"><a class="button" href="../code/gallery.R" download>Download R script ↓</a><a class="button" href="../img/depth.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><pre><code>dir.create(&quot;man/figures&quot;, recursive=TRUE, showWarnings=FALSE)
+# Run from the repository root with zplot and rzarr installed.
+library(zplot)
+library(rzarr)
+
+args &lt;- commandArgs(trailingOnly = TRUE)
+if (!length(args)) {
+    source_file &lt;- tempfile(fileext = &quot;.nc&quot;)
+    url &lt;- paste0(&quot;https://psl.noaa.gov/thredds/fileServer/Datasets/noaa.ersst.v5/&quot;,
+                  &quot;sst.mon.ltm.1991-2020.nc&quot;)
+    download.file(url, source_file, mode = &quot;wb&quot;)
+} else source_file &lt;- args[1]
+check_netcdf &lt;- function(path) {
+    magic &lt;- readBin(path, &quot;raw&quot;, n = 4)
+    stopifnot(identical(magic[1:3], charToRaw(&quot;CDF&quot;)) ||
+              identical(magic, as.raw(c(137, 72, 68, 70))))
+}
+check_netcdf(source_file)
+dir.create(&quot;output&quot;, showWarnings = FALSE)
+write_figure &lt;- function(fig, name, width, height) {
+    zsave(fig, file.path(&quot;man/figures&quot;, paste0(name, &quot;.png&quot;)), width, height, dpi = 180)
+    zsave(fig, file.path(&quot;output&quot;, paste0(name, &quot;.pdf&quot;)), width, height, dpi = 300)
+}
+
+world &lt;- zmap(source_file, variable = &quot;sst&quot;, index = list(time = 1),
+              projection = &quot;equalearth&quot;, cmap = &quot;thermal&quot;, limits = c(-2, 32),
+              label = &quot;Sea surface temperature (\u00b0C)&quot;)
+write_figure(zfigure(world, title = &quot;January sea surface temperature&quot;,
+                      subtitle = &quot;Monthly mean for 1991\u20132020&quot;,
+                      caption = &quot;NOAA ERSST v5     /     Equal Earth projection     /     Grey indicates missing values&quot;),
+             &quot;earth&quot;, 190, 138)
+
+store &lt;- zarr_example(example = &quot;ostia&quot;)
+sst &lt;- zarr_lazy(store, &quot;sea_surface_temperature&quot;)
+map &lt;- zplot(sst, at = list(time = &quot;2019-11-15&quot;), contours = 20, contour_labels = TRUE, cmap = &quot;thermal&quot;,
+             title = &quot;a    15 November 2019&quot;)
+section &lt;- zplot(sst, index = list(lon = 30), contours = 20, contour_labels = TRUE, cmap = &quot;thermal&quot;,
+                 title = &quot;b    Along 11.475\u00b0E&quot;, xlab = &quot;November 2019&quot;)
+stopifnot(abs(map$x[30] - 11.475) &lt; 1e-5, identical(map$z[, 30], section$z[, 15]))
+days &lt;- as.Date(&quot;2019-11-01&quot;) + c(0, 14, 29)
+sequence_plot &lt;- zpanels(sst, &quot;time&quot;, days, ncol = 3,
+                         at = list(lon = c(10.5, 13.5), lat = c(-18.5, -15.5)),
+                         titles = c(&quot;a    1 November&quot;, &quot;b    15 November&quot;, &quot;c    30 November&quot;),
+                         title = &quot;The Angola\u2013Benguela front in November 2019&quot;,
+                         subtitle = &quot;Daily sea surface temperature&quot;,
+                         caption = &quot;UK Met Office OSTIA     /     White lines mark 20 \u00b0C     /     Grey indicates missing values&quot;,
+                         cmap = &quot;thermal&quot;, contours = 20, limits = c(16, 28))
+middle &lt;- sequence_plot$panels[[2]]
+stopifnot(identical(middle$z, map$z[11:70, 11:70]),
+          identical(middle$selection$time, days[2]))
+write_figure(sequence_plot, &quot;sequence&quot;, 210, 119)
+unlink(store, recursive = TRUE)
+write_figure(zfigure(map, section, ncol = 2, share = TRUE,
+                      title = &quot;Angola\u2013Benguela front&quot;,
+                      subtitle = &quot;Daily sea surface temperature in November 2019&quot;,
+                      caption = &quot;UK Met Office OSTIA     /     White lines mark 20 \u00b0C     /     Grey indicates missing values&quot;),
+             &quot;ocean&quot;, 210, 133)
+
+nc &lt;- zarr_example_netcdf(&quot;profiles&quot;)
+section &lt;- zplot(nc, variable = &quot;temperature&quot;, index = list(lon = 2, time = 1),
+                 title = &quot;a    January 2020&quot;, contours = c(285, 288, 290),
+                 label = &quot;Potential temperature (K)&quot;, cmap = &quot;tide&quot;)
+winter &lt;- zplot(nc, variable = &quot;temperature&quot;, index = list(lon = 2, time = 7),
+                title = &quot;b    July 2020&quot;, contours = c(285, 288, 290),
+                label = &quot;Potential temperature (K)&quot;, cmap = &quot;tide&quot;)
+coords &lt;- ncdf4::nc_open(nc)
+stopifnot(coords$dim$lon$vals[2] == 13.5,
+          all(format(as.Date(coords$dim$time$vals[c(1, 7)], origin = &quot;2020-01-01&quot;), &quot;%m&quot;) ==
+              c(&quot;01&quot;, &quot;07&quot;)))
+ncdf4::nc_close(coords)
+write_figure(zfigure(section, winter, ncol = 2, share = TRUE,
+                      title = &quot;The water column at 13.5\u00b0E&quot;,
+                      subtitle = &quot;Monthly mean potential temperature off southern Africa&quot;,
+                      caption = &quot;NOAA GODAS     /     White contours at 285, 288 and 290 K&quot;),
+             &quot;depth&quot;, 210, 128)
+
+air_file &lt;- if (length(args) &gt; 1L) args[2] else {
+    path &lt;- tempfile(fileext = &quot;.nc&quot;)
+    download.file(paste0(&quot;https://psl.noaa.gov/thredds/fileServer/Datasets/&quot;,
+                         &quot;ncep.reanalysis.derived/pressure/air.mon.ltm.1991-2020.nc&quot;),
+                  path, mode = &quot;wb&quot;)
+    path
+}
+check_netcdf(air_file)
+air_data &lt;- ncdf4::nc_open(air_file)
+starts &lt;- ncdf4::ncvar_get(air_data, &quot;climatology_bounds&quot;)[1, c(1, 7)]
+stopifnot(air_data$var$air$units == &quot;degC&quot;,
+          air_data$dim$level$units == &quot;millibar&quot;,
+          ncdf4::ncatt_get(air_data, &quot;time&quot;, &quot;climo_period&quot;)$value == &quot;1991/01/01 - 2020/12/31&quot;,
+          all(as.Date(starts / 24, origin = &quot;1800-01-01&quot;) == as.Date(c(&quot;1991-01-01&quot;, &quot;1991-07-01&quot;))))
+ncdf4::nc_close(air_data)
+atmosphere &lt;- function(month, title) {
+    zplot(air_file, variable = &quot;air&quot;, at = list(lon = 330), index = list(time = month),
+          title = title, label = &quot;Air temperature (\u00b0C)&quot;, ylab = &quot;Pressure (hPa)&quot;,
+          cmap = &quot;thermal&quot;, contours = c(-60, -40, -20, 0), limits = c(-95, 30))
+}
+jan &lt;- atmosphere(1, &quot;a    January&quot;)
+jul &lt;- atmosphere(7, &quot;b    July&quot;)
+stopifnot(jan$ydown, jul$ydown, min(jan$z, jul$z) &gt;= -95, max(jan$z, jul$z) &lt;= 30)
+write_figure(zfigure(jan, jul, ncol = 2, share = TRUE,
+                      title = &quot;Air temperature along 30\u00b0W&quot;,
+                      subtitle = &quot;Monthly means on pressure surfaces, 1991\u20132020&quot;,
+                      caption = &quot;NCEP/NCAR Reanalysis     /     White contours at -60, -40, -20 and 0 \u00b0C&quot;),
+             &quot;atmosphere&quot;, 210, 135)
+
+flowers &lt;- zplot(iris, &quot;Sepal.Length&quot;, &quot;Petal.Length&quot;, group = &quot;Species&quot;,
+                 title = &quot;a    Iris morphology&quot;, xlab = &quot;Sepal length (cm)&quot;, ylab = &quot;Petal length (cm)&quot;)
+ozone &lt;- transform(airquality, date = as.Date(sprintf(&quot;1973-%02d-%02d&quot;, Month, Day)))
+air &lt;- zplot(ozone, &quot;date&quot;, &quot;Ozone&quot;, type = &quot;line&quot;, colour = &quot;#116D76&quot;,
+             title = &quot;b    New York, 1973&quot;, xlab = &quot;Sampling date&quot;, ylab = &quot;Ozone (ppb)&quot;)
+write_figure(zfigure(flowers, air, ncol = 2,
+                      caption = &quot;R datasets     /     Anderson&#x27;s iris measurements and New York air quality records&quot;),
+             &quot;observations&quot;, 210, 100)</code></pre></details>
+<p class="fine">Explicit imports include ncdf4, rzarr. Some original scripts produce several figures. Run the script in an empty working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zmap.html"><code>zmap()</code></a> &nbsp; <a href="../reference/zpanels.html"><code>zpanels()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="aspect.html">← Scale</a><a href="atmosphere.html">Atmosphere →</a></div></div></main>
+<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>
