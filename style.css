@@ -99,3 +99,13 @@ td,th{border-bottom:1px solid var(--hair);padding:10px;vertical-align:top;text-a
 @media print{header,footer,.search,.bar,.pager,aside,.tools{display:none}.book{display:block}pre{white-space:pre-wrap;color:#111;background:white;max-height:none}figure{break-inside:avoid}}
 .sourceCode{margin:0}.sourceCode .co{color:#9fc3b4}.sourceCode .st,.sourceCode .ch{color:#f4c47d}.sourceCode .fu,.sourceCode .kw,.sourceCode .cf{color:#8ed5ee}.sourceCode .dv,.sourceCode .fl,.sourceCode .cn{color:#f2a58e}.sourceCode .at{color:#d3e4a5}
 @media print{.sourceCode span{color:inherit!important}}
+
+.stroke-guide table,#stroke-sample{margin-bottom:1.5em}
+.stroke-guide td{font-variant-numeric:tabular-nums;text-align:right}
+.stroke-guide p>a>img{width:100%;border:1px solid var(--hair);border-radius:5px}
+#stroke-sample label{display:flex;align-items:center;gap:.5em}
+#stroke-sample figure{margin:18px 0}
+@media(max-width:540px){
+  #stroke-sample .row{display:grid;grid-template-columns:1fr 1fr}
+  #stroke-sample label{display:grid;gap:.25em;font-size:15px}
+}

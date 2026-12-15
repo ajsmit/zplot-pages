@@ -68,7 +68,7 @@
 <h2 id="stroke-weights-for-figures-and-maps">Stroke weights for figures and maps</h2>
 <p>Data lines, axes, ticks and grid lines have separate widths in millimetres. The standard profile uses 0.32 mm for a data line, 0.20 mm for an axis, 0.15 mm for a tick and 0.10 mm for a grid line. Arrowheads grow with the shaft width and their points end at the supplied coordinates. A dashed arrow has a solid head. Straight arrow tails use the selected line cap. On a curved map route, zplot measures the head length on the page after projection. Streamline direction markers sit halfway along the longest connected part of each drawn path, measured in millimetres.</p>
 <p><img loading="lazy" src="img/stroke-profiles.png" alt="Light, standard and heavy strokes applied to the same lynx series and map of southern Africa" /></p>
-<h3 id="fonts-and-tick-marks">Fonts and tick marks</h3>
+<p><a href="strokes.html">Compare arrowheads and stroke weights, then copy the R code for your selection.</a></p><h3 id="fonts-and-tick-marks">Fonts and tick marks</h3>
 <p>The default is sans serif with outward ticks on the bottom and left axes. For serif lettering and inward ticks on all four sides, add the following settings to your <code>.Rprofile</code> after installing <strong>zplot</strong>. New panels store both choices for later sessions.</p>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">options</span>(</span>
 <span>  <span class="at">zplot.family =</span> <span class="st">&quot;serif&quot;</span>,</span>
@@ -526,5 +526,5 @@
 <p>Every figure in the <a href="gallery/index.html">gallery</a> has its own R script. You will need <strong>heatwaveR</strong> for the heatwaves and <strong>vegan</strong> for the dune meadows, as well as the optional packages for maps and graphics.</p>
 </article></main>
 <footer><span>zplot 1.0.0.9001 · Albertus J. Smit</span><div class="row"><a href="guide.html">Package guide</a>
-<a href="guide.html#stroke-weights-for-figures-and-maps">Stroke settings</a><a href="design.html#installation">Installation</a><a href="design.html#sources">Data and credits</a>
+<a href="strokes.html">Stroke settings</a><a href="design.html#installation">Installation</a><a href="design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

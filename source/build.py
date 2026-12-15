@@ -1,6 +1,6 @@
 """Build the website from the rendered examples and R help files."""
 from pathlib import Path
-import html, json, re, subprocess, zipfile
+import csv, html, json, re, subprocess, zipfile
 
 esc = html.escape
 def load(name):
@@ -27,7 +27,7 @@ def page(file,title,body,active=''):
 <div class="links">{links}</div></nav></header>
 <main>{body.replace('@root/',root)}</main>
 <footer><span>zplot {package["version"]} · Albertus J. Smit</span><div class="row"><a href="{root}guide.html">Package guide</a>
-<a href="{root}guide.html#stroke-weights-for-figures-and-maps">Stroke settings</a><a href="{root}design.html#installation">Installation</a><a href="{root}design.html#sources">Data and credits</a>
+<a href="{root}strokes.html">Stroke settings</a><a href="{root}design.html#installation">Installation</a><a href="{root}design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>'''
     Path(file).write_text(doc+'\n')
 
@@ -165,6 +165,8 @@ for section,(title,note) in meta.items():
     summary=intro('zplot   /   '+section,title,note)
     if section=='atlas':
         summary+='<p class="fine">Digital proofs. Independent print review is deferred.</p>'
+    if section=='gallery':
+        summary+='<p><a href="../strokes.html">Try the arrowheads and stroke weights</a></p>'
     summary+=download(section+'.zip',{'atlas':'All atlas scripts','gallery':'All gallery scripts','examples':'All 100 scripts'}[section])
     summary+=search([r[1] for r in rows] if section!='gallery' else [],'Find a figure or R function')
     summary+=f'<div class="grid {section}">'
@@ -180,7 +182,9 @@ for section,(title,note) in meta.items():
         if k in ('type-ticks','cape-relief','boundaries','arrow-shapes','connections'):
             extra += '<div class="tools">'+download('print/'+k+'.pdf','Publication PDF')+'</div>'
         if k in ('arrow-shapes','connections'):
-            extra += '<p><a href="../guide.html#direction-along-a-path">Place direction marks along paths</a> or choose a default arrowhead with <a href="../reference/zstrokes.html">zstrokes()</a>.</p>'
+            extra += '<p><a href="../strokes.html#mark-direction-along-a-path">Place direction marks along paths</a> or choose a default arrowhead with <a href="../reference/zstrokes.html">zstrokes()</a>.</p>'
+        if k in ('type-ticks','stroke-profiles'):
+            extra += '<p><a href="../strokes.html#set-personal-defaults">Set personal defaults for new panels</a></p>'
         if k == 'type-ticks':
             extra += '<p><a href="../guide.html#fonts-and-tick-marks">Set the font and tick direction in your R profile</a> or use <a href="../reference/zstrokes.html">zstrokes()</a> for one figure.</p>'
         if k == 'label-placement':
@@ -222,6 +226,8 @@ for name in exports:
         if name in functions(Path(f'code/{key}.R').read_text()):
             sub='atlas' if key.startswith('m') else 'examples'
             related+=f'<li><a href="../{sub}/{key}.html">{esc(e["title"])}</a></li>'
+    if name in ('zmark', 'zstrokes', 'zstyle', 'zroute', 'zstream', 'zvectors', 'zfigure'):
+        related += '<li><a href="../strokes.html">Try arrowheads, direction marks and stroke weights</a></li>'
     if name in ('zmark', 'zstrokes', 'zroute', 'zstream', 'zvectors'):
         related += '<li><a href="../gallery/arrow-shapes.html">Compare four arrowhead shapes</a></li>'
     if name in ('zmark', 'zstrokes', 'zdraw', 'zcompose'):
@@ -249,7 +255,37 @@ for name in exports:
     page(f'reference/{name}.html',name+'()',f'<article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>{name}()</h1><p class="lead">{title}</p>{content}{related}</article>','Reference')
     ref+=f'<a class="refrow" data-search="{esc((name+" "+title).lower())}" href="{name}.html"><code>{name}()</code><span>{title}</span></a>'
 page('reference/index.html','Reference',ref,'Reference')
+# The sample is usable with the default settings even without JavaScript.
+sample_script=esc(Path('code/stroke-sample.R').read_text())
+sample=f"""<section id="stroke-sample" aria-label="Arrowhead and weight comparison">
+<div class="row" hidden>
+<label>Arrowhead <select id="stroke-head"><option>stealth</option><option>triangle</option><option>open</option><option selected>curved</option></select></label>
+<label>Weight <select id="stroke-weight"><option>light</option><option selected>standard</option><option>heavy</option></select></label>
+</div>
+<figure><img width="1680" height="440" src="img/stroke-curved-standard.png" alt="Straight and curved paths with curved arrowheads at standard weight">
+<figcaption><code><output for="stroke-weight stroke-head">zstrokes("standard", head = "curved")</output></code></figcaption></figure>
+<details><summary>Show R code for this sample</summary><pre><code>{sample_script}</code></pre></details>
+<div class="tools">{download('code/stroke-sample.R','Download sample R script')}<a href="#set-personal-defaults">Set personal defaults</a></div>
+</section><script src="strokes.js" defer></script>"""
+with Path("source/stroke-widths.tsv").open() as stream:
+    rows=list(csv.reader(stream, delimiter='\t'))
+widths='<table><thead><tr><th>Setting</th>'+''.join(f'<th>{w.title()} (mm)</th>' for w in rows[0][1:])+'</tr></thead><tbody>'
+for role,*values in rows[1:]:
+    widths+=f'<tr><th scope="row"><code>{role}</code></th>'+''.join(f'<td>{value}</td>' for value in values)+'</tr>'
+widths+='</tbody></table>'
+strokes=markdown(Path('source/strokes.md').read_text()).replace('<img ', '<img loading="lazy" ')
+strokes=strokes.replace('<!-- sample -->',sample).replace('<!-- widths -->',widths)
+sections=['Arrowheads','Direction along a path','Symbols, waves and coils','Stroke weights','Personal defaults']
+targets=re.findall('<h2 id="(.*?)">',strokes)
+assert len(targets)==len(sections)
+jump=''.join(f'<a href="#{target}">{name}</a>' for target,name in zip(targets,sections))
+title='Strokes, arrows and symbols'
+page('strokes.html',title, f"""<article class="paper stroke-guide">
+<a class="tag" href="guide.html">← Package guide</a><h1>{title}</h1>
+<div class="row fine" aria-label="Sections">{jump}</div>
+{strokes}</article>""")
 guide=markdown(Path('source/guide.md').read_text())
+guide=guide.replace('<h3 id="fonts-and-tick-marks">','<p><a href="strokes.html">Compare arrowheads and stroke weights, then copy the R code for your selection.</a></p><h3 id="fonts-and-tick-marks">')
 toc=''.join(f'<li><a href="#{target}">{name}</a></li>' for target,name in re.findall('<h2 id="(.*?)">(.*?)</h2>',guide))
 guide=guide.replace('<img ','<img loading="lazy" ')
 page('guide.html','Package guide','<article class="paper"><h1>Package guide</h1><details class="toc"><summary>Go to a section</summary><ul>'+toc+'</ul></details>'+guide+'</article>','Reference')
@@ -268,7 +304,7 @@ for e in [entries[100],entries[103],entries[108]]:
     home+=card(e['key'],'atlas',e['group'],e['title'])
 home+='''</div></section><section class="full"><span class="tag">Working in R</span><h2>Keep the coordinates with the data</h2>
 <p class="lead">To draw a useful figure, we must know where each measurement was made and in which units. Read how zplot keeps this information with the data, and when ggplot2 or Matplotlib may be a better choice.</p>
-<div class="row"><a class="button primary" href="design.html">Why zplot?</a><a href="design.html#installation">Installation</a><a href="guide.html">Package guide</a></div></section>'''
+<div class="row"><a class="button primary" href="design.html">Why zplot?</a><a href="design.html#installation">Installation</a><a href="guide.html">Package guide</a><a href="strokes.html">Strokes, arrows and symbols</a></div></section>'''
 page('index.html','Scientific figures from arrays',home)
 
 for name,files in [('course',[k+'.R' for k,t in lesson_list]),

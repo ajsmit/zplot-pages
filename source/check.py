@@ -86,7 +86,14 @@ exports = Path('source/exports.txt').read_text().splitlines()
 for script in Path("code").glob("*.R"):
     assert "zpanels(" not in script.read_text(), script
 assert {p.stem for p in Path("reference").glob("*.html")} == set(exports) | {"index"}
-assert all(any(link.endswith("guide.html#stroke-weights-for-figures-and-maps") for link in page.links)
+assert all(any(link.endswith("strokes.html") for link in page.links)
            for page in pages.values())
-assert len(pages) == 8 + len(exports) + len(json.loads(Path("source/gallery.json").read_text())) + 125
+samples=set()
+for head in ('stealth','triangle','open','curved'):
+    for weight in ('light','standard','heavy'):
+        data=Path(f'img/stroke-{head}-{weight}.png').read_bytes()
+        assert struct.unpack('>II', data[16:24]) == (1680, 440)
+        samples.add(sha256(data).digest())
+assert len(samples) == 12
+assert len(pages) == 9 + len(exports) + len(json.loads(Path("source/gallery.json").read_text())) + 125
 print(len(pages),'pages and',sum(len(c.links) for c in pages.values()),'links and asset references checked locally.')

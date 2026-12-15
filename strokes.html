@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Strokes, arrows and symbols · zplot</title><link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css"><script defer src="site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="index.html"><img src="mark.svg" alt="">zplot</a>
+<div class="links"><a href="tutorials/index.html">Tutorials</a><a href="examples/index.html">Examples</a><a href="atlas/index.html">Atlas</a><a href="gallery/index.html">Gallery</a><a href="reference/index.html">Reference</a><a href="design.html">Design</a></div></nav></header>
+<main><article class="paper stroke-guide">
+<a class="tag" href="guide.html">← Package guide</a><h1>Strokes, arrows and symbols</h1>
+<div class="row fine" aria-label="Sections"><a href="#choose-an-arrowhead">Arrowheads</a><a href="#mark-direction-along-a-path">Direction along a path</a><a href="#connect-symbols-waves-and-coils">Symbols, waves and coils</a><a href="#balance-stroke-weights">Stroke weights</a><a href="#set-personal-defaults">Personal defaults</a></div>
+<h2 id="choose-an-arrowhead">Choose an arrowhead</h2>
+<p>A terminal arrow marks a destination. Along a fish track, a direction mark between observations leaves both positions visible. Compare the same shape at the end of a straight line and at three positions along a curve. Each sample was drawn in R with zplot.</p>
+<section id="stroke-sample" aria-label="Arrowhead and weight comparison">
+<div class="row" hidden>
+<label>Arrowhead <select id="stroke-head"><option>stealth</option><option>triangle</option><option>open</option><option selected>curved</option></select></label>
+<label>Weight <select id="stroke-weight"><option>light</option><option selected>standard</option><option>heavy</option></select></label>
+</div>
+<figure><img width="1680" height="440" src="img/stroke-curved-standard.png" alt="Straight and curved paths with curved arrowheads at standard weight">
+<figcaption><code><output for="stroke-weight stroke-head">zstrokes("standard", head = "curved")</output></code></figcaption></figure>
+<details><summary>Show R code for this sample</summary><pre><code>library(zplot)
+
+pen &lt;- zstrokes(&quot;standard&quot;, head = &quot;curved&quot;)
+p &lt;- zplot(matrix(1, 22, 84), cmap = c(&quot;white&quot;, &quot;white&quot;),
+           limits = c(0, 1), aspect = &quot;equal&quot;, strokes = pen)
+
+x &lt;- seq(5, 80, length.out = 301)
+y &lt;- 7 + 2.7 * sin(2 * pi * (x - 5) / 75)
+p &lt;- p |&gt;
+    zmark(5, 16, &quot;arrows&quot;, 80, 16, colour = &quot;#193848&quot;) |&gt;
+    zmark(x, y, &quot;line&quot;, arrow_at = c(.25, .6, .9), colour = &quot;#08786F&quot;)
+
+fig &lt;- zcompose(p, function(p, dpi) zdraw(p, dpi, bare = TRUE))
+zsave(fig, &quot;stroke-sample.png&quot;, 84, 22, dpi = 508)
+</code></pre></details>
+<div class="tools"><a class="button" href="code/stroke-sample.R" download>Download sample R script ↓</a><a href="#set-personal-defaults">Set personal defaults</a></div>
+</section><script src="strokes.js" defer></script>
+
+<p>The default <code>"stealth"</code> head has a recessed back edge. Choose <code>"triangle"</code> for a flat back, <code>"open"</code> for straight wings or <code>"curved"</code> for flared wings. The two open heads use the colour of the line. Set <code>fill = NA</code> to draw an outline around a stealth or triangular head.</p>
+<p><a href="img/arrow-shapes.png"><img loading="lazy" src="img/arrow-shapes.png" alt="Four arrowheads at the end of a straight line and along a curve, in light, standard and heavy weights" /></a></p>
+<p><a href="print/arrow-shapes.pdf">Comparison PDF</a> · <a href="code/arrow-shapes.R">R script</a> · <a href="print/arrow-comparison.pdf">Arrow geometry compared with PGF/TikZ</a></p>
+<h2 id="mark-direction-along-a-path">Mark direction along a path</h2>
+<p>The first and last positions of a survey can both be important. In this example the white marks show the direction of travel along an illustrative transect across the Mount Eden elevation grid supplied with R.</p>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">library</span>(zplot)</span>
+<span></span>
+<span>p <span class="ot">&lt;-</span> <span class="fu">zplot</span>(volcano, <span class="at">cmap =</span> <span class="st">&quot;forest&quot;</span>, <span class="at">strokes =</span> <span class="fu">zstrokes</span>(<span class="at">head =</span> <span class="st">&quot;curved&quot;</span>))</span>
+<span>track <span class="ot">&lt;-</span> <span class="fu">zmark</span>(p, <span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">16</span>, <span class="dv">22</span>, <span class="dv">48</span>), <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">42</span>, <span class="dv">56</span>, <span class="dv">69</span>), <span class="st">&quot;line&quot;</span>,</span>
+<span>               <span class="at">arrow_at =</span> <span class="fu">c</span>(<span class="fl">.25</span>, <span class="fl">.75</span>), <span class="at">colour =</span> <span class="st">&quot;white&quot;</span>)</span>
+<span>track</span></code></pre></div>
+<p>The arrow tips lie a quarter and three quarters of the way along the line. zplot measures distance on the page after projection. Adding extra points along a straight section leaves both arrows in place. If a gap splits the line, zplot uses the longest connected section. With <code>"segments"</code>, the same fractions apply to each segment.</p>
+<p>Use values strictly between 0 and 1 for <code>arrow_at</code>. To put an arrow at the destination, use <code>"arrows"</code>. A local <code>head</code> setting overrides the panel choice. Here the shaft is 0.4 mm wide and the head is 3 mm long.</p>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">zmark</span>(p, <span class="dv">8</span>, <span class="dv">12</span>, <span class="st">&quot;arrows&quot;</span>, <span class="dv">48</span>, <span class="dv">69</span>, <span class="at">head =</span> <span class="st">&quot;open&quot;</span>,</span>
+<span>      <span class="at">width_mm =</span> <span class="fl">.4</span>, <span class="at">size_mm =</span> <span class="dv">3</span>, <span class="at">colour =</span> <span class="st">&quot;white&quot;</span>)</span></code></pre></div>
+<p>Without <code>size_mm</code>, the head grows with the width of the shaft. Short arrows have smaller heads to fit the available space.</p>
+<h2 id="connect-symbols-waves-and-coils">Connect symbols, waves and coils</h2>
+<p><a href="img/connections.png"><img loading="lazy" src="img/connections.png" alt="A fish track with open circles, an acoustic signal from a tag to a hydrophone, a coiled lead and a radio link to a shore station" /></a></p>
+<p><a href="print/connections.pdf">Telemetry PDF</a> · <a href="code/connections.R">Complete R script</a> · <a href="gallery/connections.html">Gallery example</a></p>
+<p>The circles on the left show successive positions of a tagged fish. Each circle has a radius of 1.45 mm. Setting <code>shorten_mm = 1.45</code> stops the line at each outline and leaves the centre transparent. For symbols of different sizes, give the start and end distances separately, e.g. <code>shorten_mm = c(2, 3)</code>. Choose the clearances to suit the symbols. Overlapping clearances leave no line to draw.</p>
+<p>The orange wave represents a signal and the blue coil represents a cable. Use plain lines between measurements, since extra oscillations could suggest variation in the observations. The following code saves the three connectors in <code>links.png</code> in your working directory.</p>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">library</span>(zplot)</span>
+<span></span>
+<span>blank <span class="ot">&lt;-</span> <span class="fu">zplot</span>(<span class="fu">matrix</span>(<span class="dv">1</span>, <span class="dv">40</span>, <span class="dv">100</span>), <span class="at">cmap =</span> <span class="fu">c</span>(<span class="st">&quot;white&quot;</span>, <span class="st">&quot;white&quot;</span>),</span>
+<span>               <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">aspect =</span> <span class="st">&quot;equal&quot;</span>)</span>
+<span>links <span class="ot">&lt;-</span> blank <span class="sc">|&gt;</span></span>
+<span>    <span class="fu">zmark</span>(<span class="dv">10</span>, <span class="dv">31</span>, <span class="st">&quot;segments&quot;</span>, <span class="dv">90</span>, <span class="dv">31</span>, <span class="at">head =</span> <span class="st">&quot;curved&quot;</span>,</span>
+<span>          <span class="at">arrow_at =</span> <span class="fl">.58</span>, <span class="at">shorten_mm =</span> <span class="fl">1.45</span>, <span class="at">colour =</span> <span class="st">&quot;#08786F&quot;</span>) <span class="sc">|&gt;</span></span>
+<span>    <span class="fu">zmark</span>(<span class="dv">10</span>, <span class="dv">20</span>, <span class="st">&quot;segments&quot;</span>, <span class="dv">90</span>, <span class="dv">20</span>, <span class="at">decoration =</span> <span class="st">&quot;wave&quot;</span>,</span>
+<span>          <span class="at">amplitude_mm =</span> <span class="dv">1</span>, <span class="at">pitch_mm =</span> <span class="fl">4.5</span>, <span class="at">colour =</span> <span class="st">&quot;#CA551F&quot;</span>) <span class="sc">|&gt;</span></span>
+<span>    <span class="fu">zmark</span>(<span class="dv">10</span>, <span class="dv">9</span>, <span class="st">&quot;segments&quot;</span>, <span class="dv">90</span>, <span class="dv">9</span>, <span class="at">decoration =</span> <span class="st">&quot;coil&quot;</span>,</span>
+<span>          <span class="at">amplitude_mm =</span> <span class="fl">1.5</span>, <span class="at">pitch_mm =</span> <span class="fl">2.45</span>, <span class="at">colour =</span> <span class="st">&quot;#335E91&quot;</span>)</span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zcompose</span>(links, <span class="cf">function</span>(p, dpi) <span class="fu">zdraw</span>(p, dpi, <span class="at">bare =</span> <span class="cn">TRUE</span>))</span>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;links.png&quot;</span>, <span class="dv">140</span>, <span class="dv">56</span>, <span class="at">dpi =</span> <span class="dv">200</span>)</span></code></pre></div>
+<p>The amplitude is the height above the centreline. The pitch is the target spacing between successive peaks. zplot fits whole cycles between short straight ends. If the segment is too short for a cycle, the line stays straight.</p>
+<p>Clearances apply to planar segments and arrows. Use waves and coils on planar segments without direction marks. On a projected map, you can put a direction mark on a geodesic line with <code>path = "geodesic"</code> and <code>arrow_at = .5</code>.</p>
+<h2 id="balance-stroke-weights">Balance stroke weights</h2>
+<p>A fine grid keeps the measurements visible. If the data line needs more emphasis, change <code>line</code> alone. The other widths retain the selected weight. These widths are in millimetres on the exported page.</p>
+<table><thead><tr><th>Setting</th><th>Light (mm)</th><th>Standard (mm)</th><th>Heavy (mm)</th></tr></thead><tbody><tr><th scope="row"><code>axis</code></th><td>0.15</td><td>0.2</td><td>0.3</td></tr><tr><th scope="row"><code>tick</code></th><td>0.1125</td><td>0.15</td><td>0.225</td></tr><tr><th scope="row"><code>grid</code></th><td>0.075</td><td>0.1</td><td>0.15</td></tr><tr><th scope="row"><code>line</code></th><td>0.24</td><td>0.32</td><td>0.48</td></tr><tr><th scope="row"><code>coast</code></th><td>0.12</td><td>0.16</td><td>0.24</td></tr><tr><th scope="row"><code>flow</code></th><td>0.15</td><td>0.2</td><td>0.3</td></tr></tbody></table>
+
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">library</span>(zplot)</span>
+<span></span>
+<span>pen <span class="ot">&lt;-</span> <span class="fu">zstrokes</span>(<span class="st">&quot;light&quot;</span>, <span class="at">line =</span> <span class="st">&quot;heavy&quot;</span>, <span class="at">axis =</span> <span class="fl">.24</span>,</span>
+<span>                <span class="at">cap =</span> <span class="st">&quot;round&quot;</span>, <span class="at">join =</span> <span class="st">&quot;round&quot;</span>)</span>
+<span>series <span class="ot">&lt;-</span> <span class="fu">zplot</span>(<span class="fu">as.numeric</span>(<span class="fu">time</span>(lynx)), <span class="fu">as.numeric</span>(lynx),</span>
+<span>                <span class="at">xlab =</span> <span class="st">&quot;Year&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Lynx pelts&quot;</span>, <span class="at">strokes =</span> pen)</span>
+<span>series</span></code></pre></div>
+<p><a href="gallery/stroke-profiles.html"><img loading="lazy" src="img/stroke-profiles.png" alt="Light, standard and heavy strokes on the same lynx series and map of southern Africa" /></a></p>
+<p>A flat cap (<code>"butt"</code>) stops at the endpoint. Both <code>"square"</code> and <code>"round"</code> extend half a stroke width beyond the endpoint. At corners, <code>"mitre"</code> gives a pointed join, <code>"bevel"</code> cuts across the corner and <code>"round"</code> rounds the corner. Shortened connectors have flat ends.</p>
+<p><a href="print/stroke-details.pdf">Compare caps and joins in the PDF</a> · <a href="code/stroke-profiles.R">R script for the series and map</a></p>
+<h2 id="set-personal-defaults">Set personal defaults</h2>
+<p>Use <a href="design.html#installation">the development version of zplot</a> for these examples. After installation, add the following lines to your <code>.Rprofile</code> to use serif lettering, lighter ticks on all four sides and curved arrowheads in new panels.</p>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">options</span>(</span>
+<span>  <span class="at">zplot.family =</span> <span class="st">&quot;serif&quot;</span>,</span>
+<span>  <span class="at">zplot.strokes =</span> zplot<span class="sc">::</span><span class="fu">zstrokes</span>(</span>
+<span>    <span class="st">&quot;standard&quot;</span>, <span class="at">tick =</span> <span class="st">&quot;light&quot;</span>, <span class="at">head =</span> <span class="st">&quot;curved&quot;</span>,</span>
+<span>    <span class="at">tick_direction =</span> <span class="st">&quot;in&quot;</span>, <span class="at">mirror_ticks =</span> <span class="cn">TRUE</span></span>
+<span>  )</span>
+<span>)</span></code></pre></div>
+<p><a href="gallery/type-ticks.html"><img loading="lazy" src="img/type-ticks.png" alt="The same three orange trees with sans serif lettering and outward ticks on the left, serif lettering and inward ticks on the right" /></a></p>
+<p><a href="print/type-ticks.pdf">Fonts and ticks PDF</a> · <a href="code/type-ticks.R">R script with matching symbols in the legend</a></p>
+<p>The package defaults are <code>"sans"</code>, <code>tick_direction = "out"</code> and <code>mirror_ticks = FALSE</code>. Labels stay outside the frame. Use <code>tick_length</code> and <code>tick_gap</code> for the tick length and the space before the labels, both in millimetres. Map borders and colour bars have separate controls.</p>
+<p>Each panel stores the settings in use when you create the panel. To change one figure while keeping your personal defaults, supply the font and stroke settings to <a href="reference/zfigure.html">zfigure()</a>.</p>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">library</span>(zplot)</span>
+<span></span>
+<span>p <span class="ot">&lt;-</span> <span class="fu">zplot</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">6</span>))</span>
+<span><span class="fu">zfigure</span>(p, <span class="at">family =</span> <span class="st">&quot;sans&quot;</span>,</span>
+<span>        <span class="at">strokes =</span> <span class="fu">zstrokes</span>(<span class="st">&quot;light&quot;</span>, <span class="at">tick_direction =</span> <span class="st">&quot;out&quot;</span>))</span></code></pre></div>
+<p>For more details, see <a href="reference/zstrokes.html">zstrokes()</a>, <a href="reference/zmark.html">zmark()</a> and <a href="reference/zstyle.html">zstyle()</a>. For lettering along a contour, see <a href="gallery/cape-relief.html">Table Mountain and Devil’s Peak</a>.</p>
+</article></main>
+<footer><span>zplot 1.0.0.9001 · Albertus J. Smit</span><div class="row"><a href="guide.html">Package guide</a>
+<a href="strokes.html">Stroke settings</a><a href="design.html#installation">Installation</a><a href="design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>
