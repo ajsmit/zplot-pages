@@ -15,6 +15,10 @@ python3 source/check.py
 
 The second command checks the links between pages, the number of images, that no two figures are the same, and the contents of the four script archives.
 
+## Regenerate Lesson 3
+
+The [additional comparisons](https://ajsmit.github.io/zplot-pages/tutorials/t03.html#comparisons) use the development version of zplot linked in the lesson. Install **rzarr**, **sf** and **maps** for the coastal examples. After preparing the scripts, run `bash source/run.sh code/t03.R`. Check that R writes the main figure and all 12 additional figures. With version 1.0.0 the script draws the original figure and skips the extra comparisons.
+
 ## Revise the worked examples
 
 Edit the lessons in `source/lessons.json` or the R examples in `source/*.Rmd`. Most of the lesson text is Markdown, but the title, headings, first paragraph and caption are plain text. In the example files a heading that begins with a plus sign defines a shared block of R code. A line beginning with an at sign inserts the corresponding block in a standalone script. Rebuild the scripts before regenerating the figures.

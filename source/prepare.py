@@ -38,4 +38,19 @@ for i, lesson in enumerate(json.loads(Path("source/lessons.json").read_text()), 
     key = f"t{i:02}"
     code = f"# {lesson[0]}\nlibrary(zplot)\n\n# {lesson[2]}\n{lesson[4]}\n\n# {lesson[5]}\n{lesson[7]}\n"
     code += f'\nzsave(fig, "{key}.png", 176, 115, dpi = 180)\n\n{comment(lesson[9])}\n{lesson[10]}\n'
+    if len(lesson) > 13:
+        code += '\n# Use the development version for the comparisons below.\n'
+        code += 'if ("locations" %in% names(formals(zpanels))) {\n'
+        for section in lesson[13]:
+            name = f'lesson{i:02}-{section["key"]}.png'
+            save = rf'zsave(\1, "{name}", {section["width"]}, {section["height"]}, dpi = 215)'
+            body, count = re.subn(r'^print\((\w+)\)$', save, section['code'], flags=re.M)
+            assert count == 1, name
+            packages = section['packages']
+            if packages:
+                test = ' && '.join(f'requireNamespace("{p}", quietly = TRUE)' for p in packages)
+                body = (f'if ({test}) {{\n' + textwrap.indent(body, '  ') +
+                        '\n} else {\n  message("For ' + name + ' install ' + ', '.join(packages) + '.")\n}')
+            code += textwrap.indent('\n# ' + section['heading'] + '\n' + body + '\n', '  ')
+        code += '} else {\n  message("For the extra comparisons, use the development version of zplot linked in Lesson 3.")\n}\n'
     Path(f"code/{key}.R").write_text(code)

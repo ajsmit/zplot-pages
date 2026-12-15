@@ -14,6 +14,9 @@ for file in "$@"; do
   if (cd "$work" && Rscript --vanilla "${cmd[@]}"); then
     if test -f "$work/$key-thumb.png"; then mv "$work/$key-thumb.png" "thumb/$key.png"; fi
     mv "$work/$key.png" img/
+    for extra in "$work"/lesson*.png; do
+      if test -f "$extra"; then mv "$extra" img/; fi
+    done
     if test -f "$work/$key.pdf"; then mv "$work/$key.pdf" print/; fi
   else
     echo "FAILED $key" >&2

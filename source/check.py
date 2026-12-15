@@ -3,7 +3,7 @@ from collections import Counter
 from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
-import re, struct
+import json, re, struct
 from urllib.parse import urlsplit,unquote
 from zipfile import ZipFile
 
@@ -61,6 +61,22 @@ for k,n in [('m',10),('t',15),('e',100)]:
                 with png.open('rb') as stream:
                     assert stream.read(8) == bytes.fromhex('89504e470d0a1a0a'), png
             assert '../'+str(full) in pages[Path(section,full.stem+'.html').resolve()].links
+for i, lesson in enumerate(json.loads(Path('source/lessons.json').read_text()), 1):
+    if len(lesson) <= 13:
+        continue
+    script = Path(f'code/t{i:02}.R').read_text()
+    links = pages[Path(f'tutorials/t{i:02}.html').resolve()].links
+    seen = set()
+    for section in lesson[13]:
+        image = Path(f'img/lesson{i:02}-{section["key"]}.png')
+        assert image.name in script and '../' + str(image) in links, image
+        data = image.read_bytes()
+        assert data[:8] == bytes.fromhex('89504e470d0a1a0a'), image
+        pixels = struct.unpack('>II', data[16:24])
+        assert all(abs(section[axis] * 215 / 25.4 - px) < 1
+                   for axis, px in zip(('width', 'height'), pixels)), image
+        seen.add(sha256(data).digest())
+    assert len(seen) == len(lesson[13])
 for archive in Path('.').glob('*.zip'):
     with ZipFile(archive) as z:
         assert z.testzip() is None

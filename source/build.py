@@ -37,8 +37,8 @@ def search(items,placeholder):
 
 def code(text,language='r'):
     return markdown(f'```{language}\n{text.strip()}\n```')
-def picture(k,title,caption=''):
-    if caption: caption=f'<figcaption>Figure 1: {esc(caption)}</figcaption>'
+def picture(k,title,caption='',number=1):
+    if caption: caption=f'<figcaption>Figure {number}: {esc(caption)}</figcaption>'
     return f'<figure><a href="@root/img/{k}.png"><img src="@root/img/{k}.png" alt="{esc(title)}"></a>{caption}</figure>'
 
 def markdown(text):
@@ -103,6 +103,31 @@ for i,l in enumerate(lessons):
     side=outline.replace(f'{k}.html"',f'{k}.html" aria-current="page"')
     deps=depends(Path('code',k+'.R').read_text())
     setup=f'<p class="fine">For this lesson you need zplot{(" and the optional packages "+", ".join(deps)) if len(deps)>1 else " and "+deps[0] if deps else ""}. <a href="../design.html#installation">Setup instructions</a></p>'
+    sections = l[13] if len(l) > 13 else []
+    extra = ''
+    if sections:
+        setup = ('<p class="fine">The first exercise uses <a href="../design.html#installation">zplot 1.0.0</a>. '
+                 'The <a href="#comparisons">extra examples with zpanels()</a> use the development version. '
+                 'You can <a href="#meridian">go straight to the OSTIA time series</a> after setup.</p>')
+        extra = '<h2 id="comparisons">Compare stations, maps and profiles</h2>'
+        extra += markdown('''With `zpanels()` we can follow the patch at several stations while keeping the dates the same. How would you choose the stations to measure the speed of the patch?
+
+Run the examples in order with the array `a` and coordinates `xy` from above. For the [Angola–Benguela front](#meridian), you can start with `library(zplot)` and the **rzarr** package. The two locator maps also need **sf** and **maps**.''')
+        extra += '<details><summary>Install the development version for these comparisons</summary>'
+        extra += markdown('''The [setup instructions](../design.html#installation) explain how to install **remotes** and **Rcpp**. With access to the private repository, run the following code in a fresh R session. The version below includes the station comparisons. If you already have a development build, check for the `locations` argument before reinstalling.''')
+        extra += code('''remotes::install_github(
+  "ajsmit/zplot", ref = "9b5044967fea8f0b738a4819e64e8de59bdb00b5", upgrade = "never"
+)
+library(zplot)
+stopifnot("locations" %in% names(formals(zpanels)))''')
+        extra += '</details><details><summary>Choose a comparison</summary><ul>'
+        extra += ''.join(f'<li><a href="#{s["key"]}">{esc(s["heading"])}</a></li>' for s in sections)
+        extra += '</ul></details>'
+        for number, section in enumerate(sections, 2):
+            extra += f'<h2 id="{section["key"]}">{esc(section["heading"])}</h2>'
+            extra += markdown(section['lead']) + code(section['code'])
+            extra += picture(f'lesson{i+1:02}-{section["key"]}', section['caption'], section['caption'], number)
+            extra += markdown(section['after'])
     content=f'''<div class="book"><aside>{side}</aside><article>
 {intro(f'Lesson {i+1:02} of 15   /   '+groups[i//5],title,lead)}{markdown(opening)}{setup}
 <h2>{esc(l[2])}</h2>{markdown(l[3])}{code('library(zplot)' + chr(10) + l[4])}
@@ -110,8 +135,8 @@ for i,l in enumerate(lessons):
 {picture(k,l[12],l[12])}{markdown(l[8])}
 <div class="callout"><h3>Do this now</h3>{markdown(l[9])}
 <details><summary>Compare your answer</summary>{code(l[10])}{markdown(l[11])}</details></div>
-{download('code/'+k+'.R')}<h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/{tb[i]}.html">Tangled Bank · {tb[i][3:].replace('-',' ').replace('_',' ')}</a></p>
-<div class="row">{see(l[7]+l[4])}</div>{pager(lesson_list,i)}</article></div>'''
+{extra}{download('code/'+k+'.R')}<h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/{tb[i]}.html">Tangled Bank · {tb[i][3:].replace('-',' ').replace('_',' ')}</a></p>
+<div class="row">{see(l[7]+l[4]+''.join(s['code'] for s in sections))}</div>{pager(lesson_list,i)}</article></div>'''
     page('tutorials/'+k+'.html',title,content,'Tutorials')
 page('tutorials/index.html','Tutorials','<article>'+summary+'</article>','Tutorials')
 
@@ -168,6 +193,8 @@ for name in exports:
         if name in functions(Path(f'code/{key}.R').read_text()):
             sub='atlas' if key.startswith('m') else 'examples'
             related+=f'<li><a href="../{sub}/{key}.html">{esc(e["title"])}</a></li>'
+    if name == 'zpanels':
+        related += '<li><a href="../tutorials/t03.html#comparisons">Compare station records and profiles in Lesson 3 (development version)</a></li>'
     if related: related='<h3>Worked examples</h3><ul>'+related+'</ul>'
     page(f'reference/{name}.html',name+'()',f'<article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>{name}()</h1><p class="lead">{title}</p>{content}{related}</article>','Reference')
     ref+=f'<a class="refrow" data-search="{esc((name+" "+title).lower())}" href="{name}.html"><code>{name}()</code><span>{title}</span></a>'
