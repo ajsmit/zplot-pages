@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "4532d12b844a7bd7c6ff953b0d9b6d1e7548ed81", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "a9db583abdcad0d89c6656b2f6f6a13dcc08d955", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
@@ -395,6 +395,8 @@ zplot(sst, locations = sites, at = period, annotations = temperature,
 zplot(sst, locations = sites, at = period, annotations = temperature,
       layout = zplot_layout(mode = "overlay", locator = TRUE))
 ```
+
+The three records have equal plotting heights. Each shared axis has one title and the gridlines continue at the same positions in each panel. Use `inner = TRUE` to repeat the tick labels and axis titles.
 
 Use `share = "x"` to give each station a separate temperature range. The automatic locator requires **sf** and **maps**. For a station between cell centres, set `tolerance` in degrees on each geographic axis. Check the selected coordinates in `fig$panels[[1]]$selection` after assigning the result to `fig`.
 

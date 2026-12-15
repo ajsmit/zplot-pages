@@ -83,7 +83,7 @@
         "lead": "Keep the northing fixed with `at` and choose the eastings with `panels_at`. Only time varies within each panel, so `zplot()` draws a line. Try to predict the days of the three maxima before running the code.",
         "code": "row_series <- zplot(\n  a, panels_at = list(x = c(8, 11, 14)), coords = xy, at = list(y = 10),\n  titles = c(\"8 km east\", \"11 km east\", \"14 km east\"),\n  ncol = 1, share = \"both\", xlab = \"Day\", ylab = \"Signal\",\n  reference = 0.5\n)\nprint(row_series)\npeaks <- vapply(row_series$panels, function(p) p$x[which.max(p$y)], numeric(1))\nstopifnot(all(peaks == c(3, 6, 9)))",
         "caption": "Daily signal at three stations along the same row. The dashed line marks a signal of 0.5.",
-        "after": "The peaks occur on days 3, 6 and 9. The shared axes make the delay easy to see. The line at 0.5 gives us another comparison. For how many days does the signal exceed that value at each station?",
+        "after": "The peaks occur on days 3, 6 and 9. All three plotting areas have the same height, so you can compare the slopes directly. Follow a vertical gridline to compare the signal at the three stations on the same day.\n\nWith `share = \"both\"`, each axis title appears once. To repeat the tick labels and titles in every panel, set `inner = TRUE`. The line at 0.5 gives us another comparison. For how many days does the signal exceed that value at each station?",
         "width": 135,
         "height": 140,
         "packages": []
