@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "99a94c93781590b72507570002b6a1746d761cee", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "28871baf27be39754a5a631a936b9393258bb877", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
@@ -547,6 +547,25 @@ For different intervals on each axis, supply the easting interval first, e.g. `m
 On a full polar map, `zcartography()` places longitude labels around the rim by default. Use `sides` to select sectors of the rim. To turn the text along the rim or place latitude labels on a particular meridian, use `labels = "none"` and draw the labels with `zmark()`. Supply positions in longitude and latitude, offsets in millimetres and angles in degrees anticlockwise from horizontal.
 
 In the [worked example](gallery/projections.html), set `signed_example <- TRUE` and rerun the script. Compare 30°S with −30°, then look at the tilted longitudes on the Lambert map and the horizontal labels inside the polar circle. To try one change at a time, leave `signed_example` set to `FALSE` and edit the settings at the top of the script.
+
+### Which labels fit on the map?
+
+When space is limited, use `priority` to choose which names appear first. Priorities apply across all `znames()` layers. An offset fixes the centre of a label in millimetres relative to the station. With `leader = TRUE`, zplot can search farther from the station and draw a line to the label.
+
+```r
+iceland <- zbasemap(projection = "lambert", extent = c(-26, -13, 63, 67))
+towns <- subset(maps::world.cities, country.etc == "Iceland" &
+                name %in% c("Reykjavik", "Akureyri"))
+iceland <- znames(iceland, towns$long, towns$lat, towns$name, leader = TRUE)
+report <- zsave(iceland, "towns.pdf", 85, 75, label_report = TRUE)
+subset(report, status == "skipped")
+```
+
+The report includes names, visible sites, projected coordinate labels and individual contour label attempts. A contour can have several entries where the line breaks or a label repeats. The positions are in millimetres from the lower left of each plotting area. Use `reason` to see which constraints prevented placement. Fixed offsets take precedence, so inspect the exported map for overlaps after moving a name by hand.
+
+The [Iceland example](gallery/label-placement.html) combines simulated wind barbs and labelled isobars. It shows how a change in page width affects label placement.
+
+## Optional packages
 
 | Operation | Packages |
 | --- | --- |

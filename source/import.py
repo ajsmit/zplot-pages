@@ -4,6 +4,7 @@ from pathlib import Path
 pkg=Path('../zplot')
 # The site has one script per figure. Link the guide to the gallery pages.
 LINKS=[
+ ('[Iceland example](code/label-placement.R)','[Iceland example](gallery/label-placement.html)'),
  ('[Cape coast example](code/boundaries.R)','[Cape coast example](gallery/boundaries.html)'),
  ('[Cape Town script](code/cape-relief.R)','[Cape Town script](gallery/cape-relief.html)'),
  ('[R script for the orange trees](code/type-ticks.R)','[R script for the orange trees](gallery/type-ticks.html)'),

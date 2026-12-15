@@ -181,6 +181,9 @@ for section,(title,note) in meta.items():
             extra += '<div class="tools">'+download('print/'+k+'.pdf','Publication PDF')+'</div>'
         if k == 'type-ticks':
             extra += '<p><a href="../guide.html#fonts-and-tick-marks">Set the font and tick direction in your R profile</a> or use <a href="../reference/zstrokes.html">zstrokes()</a> for one figure.</p>'
+        if k == 'label-placement':
+            extra += '<div class="tools">'+download('print/'+k+'.pdf','Publication PDF')+download('code/'+k+'.csv','Label report (CSV)')+'</div>'
+            extra += '<p>The wind and pressure fields are simulated. The <a href="../reference/zsave.html">export report</a> records the labels drawn at 180 mm and the reason for each omission. The script uses town positions from <code>maps</code> and downloads the coastline from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>'
         if k == 'boundaries':
             extra += '<p>Use <a href="../reference/zcartography.html">zcartography()</a> to set the spacing in degrees or metres. The first run downloads and caches the 1:10 million layers from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>'
         if k == 'cape-relief':
@@ -217,6 +220,8 @@ for name in exports:
         if name in functions(Path(f'code/{key}.R').read_text()):
             sub='atlas' if key.startswith('m') else 'examples'
             related+=f'<li><a href="../{sub}/{key}.html">{esc(e["title"])}</a></li>'
+    if name in ('zsave', 'znames', 'zbarbs', 'zrelief', 'zlayer'):
+        related += '<li><a href="../gallery/label-placement.html">Inspect label placement on a weather map of Iceland</a></li>'
     if name in ('zcartography', 'zmap', 'zrotate', 'zframe'):
         related += '<li><a href="../gallery/boundaries.html">Draw geographic and metric grids along the Cape coast</a></li>'
     if name in ('zlayout', 'zfigure', 'zinset'):

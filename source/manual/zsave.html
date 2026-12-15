@@ -37,7 +37,8 @@ Cairo. Use <code>zeditable()</code> to retain native cell fills and hatching as 
   description = NULL,
   ...,
   width_mm = NULL,
-  height_mm = NULL
+  height_mm = NULL,
+  label_report = FALSE
 )
 </code></pre>
 
@@ -73,12 +74,21 @@ Cairo. Use <code>zeditable()</code> to retain native cell fills and hatching as 
 <td>
 <p>Explicit millimetre aliases for width and height.</p>
 </td></tr>
+<tr><td><code id="label_report">label_report</code></td>
+<td>
+<p>Set to <code>TRUE</code> to return a data frame of place names, sites,
+contour labels and projected coordinate labels from the export. Panels
+follow drawing order, including insets. Positions are label centres in
+millimetres from the lower left of each plotting area. For skipped labels
+the reason column lists constraints encountered at candidate positions.</p>
+</td></tr>
 </table>
 
 
 <h3>Value</h3>
 
-<p>Output path, invisibly.
+<p>The output path by default, or a label report when requested.
+Both results are returned invisibly.
 </p>
 
 

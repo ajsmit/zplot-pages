@@ -8,8 +8,9 @@
 
 <h3>Description</h3>
 
-<p>Placement is recalculated at the final device size. Higher priority
-labels are considered first. A manual displacement is always retained.
+<p>Placement is recalculated at the final device size. Higher priorities apply
+across all calls to <code>znames()</code>. Fixed offsets take precedence over automatic
+labels. Check fixed placements on the final figure.
 </p>
 
 
@@ -23,7 +24,8 @@ labels are considered first. A manual displacement is always retained.
   kind = "settlement",
   priority = 1,
   offset = NULL,
-  size = 8
+  size = 8,
+  leader = NULL
 )
 </code></pre>
 
@@ -41,9 +43,10 @@ labels are considered first. A manual displacement is always retained.
 </td></tr>
 <tr><td><code id="labels">labels</code></td>
 <td>
-<p>Place names. Automatic placement checks other names, point
-marks, contour lines and labels, the built-in coastline and graticule.
-Check other overlays visually and use offsets where needed.</p>
+<p>Place names. Automatic placement avoids other names,
+sites, contour lines and labels, coastline and graticule. It reserves
+space for wind barbs, geological symbols, vector keys, insets, scale
+bars and north arrows. Inspect fixed labels and custom overlays visually.</p>
 </td></tr>
 <tr><td><code id="kind">kind</code></td>
 <td>
@@ -62,12 +65,19 @@ millimetres. Use missing pairs for automatic placement.</p>
 <td>
 <p>Text size in points.</p>
 </td></tr>
+<tr><td><code id="leader">leader</code></td>
+<td>
+<p>Draw a line from the position to the label. By default only
+fixed offsets have leaders. Set <code>TRUE</code> to try more distant positions
+for automatic labels. Supply one logical value or one per label.</p>
+</td></tr>
 </table>
 
 
 <h3>Value</h3>
 
-<p>Panel. A warning lists omitted labels when drawing.
+<p>Panel. A warning lists crowded names when drawing. Use
+<code>zsave(..., label_report = TRUE)</code> to inspect the positions and omissions.
 </p>
 
 
@@ -79,7 +89,7 @@ millimetres. Use missing pairs for automatic placement.</p>
 }
 </code></pre>
 
-<h3>Worked examples</h3><ul><li><a href="../atlas/m02.html">The margins of the Caribbean</a></li><li><a href="../atlas/m05.html">Waterways of the lower Amazon</a></li><li><a href="../atlas/m08.html">A thousand kilometres from shore</a></li><li><a href="../atlas/m09.html">The submarine relief of Japan</a></li></ul></article></main>
+<h3>Worked examples</h3><ul><li><a href="../atlas/m02.html">The margins of the Caribbean</a></li><li><a href="../atlas/m05.html">Waterways of the lower Amazon</a></li><li><a href="../atlas/m08.html">A thousand kilometres from shore</a></li><li><a href="../atlas/m09.html">The submarine relief of Japan</a></li><li><a href="../gallery/label-placement.html">Inspect label placement on a weather map of Iceland</a></li></ul></article></main>
 <footer><span>zplot 1.0.0.9001 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../guide.html#stroke-weights-for-figures-and-maps">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

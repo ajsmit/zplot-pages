@@ -20,8 +20,9 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>Placement is recalculated at the final device size. Higher priority
-labels are considered first. A manual displacement is always retained.
+<p>Placement is recalculated at the final device size. Higher priorities apply
+across all calls to <code>znames()</code>. Fixed offsets take precedence over automatic
+labels. Check fixed placements on the final figure.
 </p>
 
 
@@ -35,7 +36,8 @@ labels are considered first. A manual displacement is always retained.
   kind = "settlement",
   priority = 1,
   offset = NULL,
-  size = 8
+  size = 8,
+  leader = NULL
 )
 </code></pre>
 
@@ -53,9 +55,10 @@ labels are considered first. A manual displacement is always retained.
 </td></tr>
 <tr><td><code id="labels">labels</code></td>
 <td>
-<p>Place names. Automatic placement checks other names, point
-marks, contour lines and labels, the built-in coastline and graticule.
-Check other overlays visually and use offsets where needed.</p>
+<p>Place names. Automatic placement avoids other names,
+sites, contour lines and labels, coastline and graticule. It reserves
+space for wind barbs, geological symbols, vector keys, insets, scale
+bars and north arrows. Inspect fixed labels and custom overlays visually.</p>
 </td></tr>
 <tr><td><code id="kind">kind</code></td>
 <td>
@@ -74,12 +77,19 @@ millimetres. Use missing pairs for automatic placement.</p>
 <td>
 <p>Text size in points.</p>
 </td></tr>
+<tr><td><code id="leader">leader</code></td>
+<td>
+<p>Draw a line from the position to the label. By default only
+fixed offsets have leaders. Set <code>TRUE</code> to try more distant positions
+for automatic labels. Supply one logical value or one per label.</p>
+</td></tr>
 </table>
 
 
 <h3>Value</h3>
 
-<p>Panel. A warning lists omitted labels when drawing.
+<p>Panel. A warning lists crowded names when drawing. Use
+<code>zsave(..., label_report = TRUE)</code> to inspect the positions and omissions.
 </p>
 
 

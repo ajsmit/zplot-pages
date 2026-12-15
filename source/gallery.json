@@ -288,5 +288,10 @@
     "boundaries",
     "Coordinate grids along the Cape coast",
     "Geographic ticks on two Lambert maps and metric ticks on a regional grid and a 200 km square around the Cape Peninsula"
+  ],
+  [
+    "label-placement",
+    "A low south-west of Iceland",
+    "Simulated sea level pressure and wind barbs with curved isobars, town names and a report on label placement"
   ]
 ]
