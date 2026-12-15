@@ -21,7 +21,7 @@ print(fig)</code></pre>
 <div class="callout"><h3>Try this yourself</h3><p>Check the full latitude vector on 15 November. Repeat the test for a different day, keeping the meridian fixed.</p>
 <details><summary>Compare your answer</summary><pre><code>stopifnot(identical(p$z[,30],q$z[,15]))
 last &lt;- zplot(a,index=list(time=30))
-stopifnot(identical(last$z[,30],q$z[,30]))</code></pre><p>This check is stricter than comparing colours in two panels. It includes missing cells and catches a reversal of latitude even where the field looks smooth.</p></details></div>
+stopifnot(identical(last$z[,30],q$z[,30]))</code></pre><p>Both comparisons return silently. The two latitude vectors agree at 11.475°E on 15 November and again on 30 November.</p><p>This check is stricter than comparing colours in two panels. It includes missing cells and catches a reversal of latitude even where the field looks smooth.</p></details></div>
 <a class="button" href="../code/t07.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/07-faceting.html">Tangled Bank · faceting</a></p>
 <div class="row"><a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zmark.html"><code>zmark()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a></div><div class="pager"><a href="t06.html">← Find the right water column</a><a href="t08.html">Crossing the date line →</a></div></article></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>

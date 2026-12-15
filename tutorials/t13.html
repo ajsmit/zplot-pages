@@ -22,7 +22,7 @@ print(fig)</code></pre>
 <div class="callout"><h3>Try this yourself</h3><p>Calculate the inclusive duration of each event. Check the intensities at the supplied peak dates against the daily series.</p>
 <details><summary>Compare your answer</summary><pre><code>print(as.integer(e$date_end-e$date_start)+1)
 j &lt;- match(e$date_peak,d$t)
-stopifnot(all(d$temp[j]-d$seas[j]==e$intensity_max))</code></pre><p>A plot can show the effect of the gap on observations. Whether an analysis joins neighbouring excursions across a gap belongs in the event method.</p></details></div>
+stopifnot(all(d$temp[j]-d$seas[j]==e$intensity_max))</code></pre><p>The events last 7 and 9 days. The daily measurements give peak anomalies of 5 and 6 °C above the seasonal mean.</p><p>A plot can show the effect of the gap on observations. Whether an analysis joins neighbouring excursions across a gap belongs in the event method.</p></details></div>
 <a class="button" href="../code/t13.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/07-faceting.html">Tangled Bank · faceting</a></p>
 <div class="row"><a href="../reference/zevents.html"><code>zevents()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zflame.html"><code>zflame()</code></a> &nbsp; <a href="../reference/zlolli.html"><code>zlolli()</code></a></div><div class="pager"><a href="t12.html">← A field survey of plant communities</a><a href="t14.html">Inside a three-dimensional field →</a></div></article></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>

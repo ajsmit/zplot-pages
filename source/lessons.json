@@ -11,7 +11,7 @@
     "The white point belongs on one of the highest cells. Check the numerical value before judging the apparent summit from the shading. Equal axis scales preserve horizontal distances in this local grid.",
     "Find the elevation in the north-west corner of the plotted matrix. Which entry in the original matrix has the same value?",
     "stopifnot(p$z[nrow(h),1]==h[1,1])\nprint(h[1,1])",
-    "Try a second corner after changing the grid spacing. The elevation should stay fixed while the distance changes. In the next lesson we will use the row order of a table for a different purpose."
+    "The north-west value is 100 m. The selected high point is 195 m in the original row 20, column 31.\n\nTry a second corner after changing the grid spacing. The elevation should stay fixed while the distance changes. In the next lesson we will use the row order of a table for a different purpose."
   ],
   [
     "A survey is a sequence",
@@ -25,7 +25,7 @@
     "The vertical segments in the sorted panel connect records taken at different times at the same position. For a distance profile, distinguish the two directions. For a time series, put observation time on the horizontal axis.",
     "How far did the instrument travel along the transect? Compare total travel with its displacement between the first and last samples.",
     "print(sum(abs(diff(d$km))))\nprint(tail(d$km,1)-d$km[1])",
-    "Use the sum of absolute increments for travel. The signed increments cancel when the instrument returns to the same point. An array index, like a row number, also needs a physical interpretation."
+    "The instrument travelled 16 km and ended at its starting point, giving a displacement of 0 km.\n\nUse the sum of absolute increments for travel. The signed increments cancel when the instrument returns to the same point. An array index, like a row number, also needs a physical interpretation."
   ],
   [
     "One array, two questions",
@@ -39,7 +39,7 @@
     "The two panels intersect at a single measurement. Checking the shared value is a useful habit when you rearrange dimensions or select a subset before a plot.",
     "At what time should the maximum reach a station two kilometres farther east? Verify the original intersection and your prediction directly from the array.",
     "stopifnot(p$z[11,12]==q$y[6],q$y[6]==a[11,12,6])\nprint(which.max(a[11,14,]))",
-    "The model prescribes a speed of one kilometre per day. Real station records also depend on changing patch intensity, so a lag alone cannot establish transport speed."
+    "The second station has its maximum on day 8, two days after the maximum at the first station.\n\nThe model prescribes a speed of one kilometre per day. Real station records also depend on changing patch intensity, so a lag alone cannot establish transport speed."
   ],
   [
     "What does grey mean?",
@@ -53,7 +53,7 @@
     "A zero contributes to a mean. A missing value does not contribute unless you have explicitly estimated a replacement. The hatched cells still belong to the domain when you report survey coverage.",
     "Calculate the fraction of the survey with valid counts. How would including the area outside the survey affect the denominator?",
     "coverage <- sum(is.finite(a)&inside)/sum(inside)\nprint(c(coverage=coverage,zeroes=sum(a==0,na.rm=TRUE)))\nstopifnot(sum(is.na(a)&inside)==11*5)",
-    "Keep the domain with your data. Once both sorts of missing cells have the same code, you cannot reconstruct their origins from that code alone."
+    "The instrument recorded 42 zeroes. Valid observations cover 96.03% of the defined survey area. Adding unsurveyed cells to the denominator would understate coverage.\n\nKeep the domain with your data. Once both sorts of missing cells have the same code, you cannot reconstruct their origins from that code alone."
   ],
   [
     "When two colours mean the same value",
@@ -67,7 +67,7 @@
     "A shared key makes the comparison explicit. Keep a diverging scale for differences with a meaningful centre such as zero. An absolute temperature field can instead use a sequential scale.",
     "Suppose the second instrument supplied kelvin. Convert the measurements before calculating the difference and verify the increment in every cell.",
     "kelvin <- v+2+273.15\ndelta <- kelvin-273.15-v\nstopifnot(max(abs(delta-2))<1e-10)",
-    "A new label alone leaves the values unchanged. In the next group of lessons we will inspect dimensions and units supplied with environmental files."
+    "The minimum and maximum differences are both 2 °C. The conversion subtracts a constant from every temperature supplied in kelvin.\n\nA new label alone leaves the values unchanged. In the next group of lessons we will inspect dimensions and units supplied with environmental files."
   ],
   [
     "Find the right water column",
@@ -81,7 +81,7 @@
     "The surface belongs at the top of a depth section. Compare the depth labels with the original coordinate vector. A contour can stop at a missing observation or leave the displayed temperature range.",
     "Use a coordinate selection for the same longitude. Test whether indexing and coordinate selection return identical January values.",
     "p <- zplot(f,variable=\"temperature\",at=list(lon=lon),index=list(time=1))\nstopifnot(identical(p$z,jan$z))\nprint(lon)",
-    "An index can refer to a different place after subsetting. Recording the longitude in the caption makes the section reproducible on another copy of the grid."
+    "Column two lies at 13.5°E. Both selections returned the same January matrix, including the missing values.\n\nAn index can refer to a different place after subsetting. Recording the longitude in the caption makes the section reproducible on another copy of the grid."
   ],
   [
     "A Zarr slice through a moving front",
@@ -95,7 +95,7 @@
     "A slope on a time section can describe a changing front position. Different flow and heating processes can produce similar slopes. The figure alone cannot distinguish the processes.",
     "Check the full latitude vector on 15 November. Repeat the test for a different day, keeping the meridian fixed.",
     "stopifnot(identical(p$z[,30],q$z[,15]))\nlast <- zplot(a,index=list(time=30))\nstopifnot(identical(last$z[,30],q$z[,30]))",
-    "This check is stricter than comparing colours in two panels. It includes missing cells and catches a reversal of latitude even where the field looks smooth."
+    "Both comparisons return silently. The two latitude vectors agree at 11.475°E on 15 November and again on 30 November.\n\nThis check is stricter than comparing colours in two panels. It includes missing cells and catches a reversal of latitude even where the field looks smooth."
   ],
   [
     "Crossing the date line",
@@ -109,7 +109,7 @@
     "The Greenwich-centred map splits the line to avoid drawing a false route across the continents. The wrapped difference in longitude gives an angular separation along a parallel. To obtain distance, include both latitudes.",
     "Use geosphere to calculate the distance in kilometres. Reverse the endpoints and check whether the distance changes.",
     "a <- c(lon[1],lat[1])\nb <- c(lon[2],lat[2])\nkm <- geosphere::distGeo(a,b)/1000\nprint(km)\nstopifnot(abs(km-geosphere::distGeo(b,a)/1000)<1e-6)",
-    "The map centre changes the continuity of the drawn line. Keep the original positions and ellipsoid with any reported distance."
+    "The geodesic distance is about 7,500 km in either direction. The longitude difference wraps from −266° to 94°.\n\nThe map centre changes the continuity of the drawn line. Keep the original positions and ellipsoid with any reported distance."
   ],
   [
     "Where should a contour go?",
@@ -123,7 +123,7 @@
     "The interpolated field has more cells. It retains the limits imposed by the original sampling interval. Comparing the two surfaces cell by cell separates interpolation error from the appearance of the contours.",
     "Verify that interpolation reproduces the values at the original positions. Calculate the largest absolute error across the finer grid.",
     "i <- match(x,u)\nstopifnot(max(abs(fine$z[i,i]-p$z))<1e-9)\nprint(max(abs(fine$z-truth)))",
-    "Smoothing answers a different question. Repeat the calculation after smoothing the original matrix and check whether the values at the original centres still agree."
+    "The largest absolute error is about 0.150 in the simulated field. At the original grid centres the absolute errors are below the numerical tolerance.\n\nSmoothing answers a different question. Repeat the calculation after smoothing the original matrix and check whether the values at the original centres still agree."
   ],
   [
     "Agreement among ensemble members",
@@ -137,7 +137,7 @@
     "Agreement is a descriptive fraction. A test of statistical significance requires a sampling model and an explicit null hypothesis. State the criterion beside the pattern so the distinction survives reproduction.",
     "Change the denominator to all twelve runs. Count cells whose fraction changes and find the number retained under the original rule.",
     "fixed <- apply(a>0,1:2,sum,na.rm=TRUE)/12\nprint(c(changed=sum(fixed!=f),retained=sum(keep)))\nstopifnot(!any(keep[n<9]))",
-    "Neither denominator is universally appropriate. Describe how missing runs arise, and explain the choice in terms of the scientific comparison."
+    "Changing the denominator changes the fraction in 80 cells. The original support and agreement rules retain 353 cells for stippling.\n\nNeither denominator is universally appropriate. Describe how missing runs arise, and explain the choice in terms of the scientific comparison."
   ],
   [
     "Which way is the wind blowing?",
@@ -147,11 +147,11 @@
     "x <- -10:10\nu <- outer(x,x,function(y,x) -y+0*x)\nv <- outer(x,x,function(y,x) x+0*y)\nspeed <- sqrt(u^2+v^2)\nprint(c(east=u[11,16],north=v[11,16]))",
     "Compare arrows with barbs",
     "Supply the same velocity components in both panels. The arrow points towards the destination. A meteorological barb extends towards the direction from which the air arrives. The feathers encode speed in knots.",
-    "p <- zplot(speed,coords=list(y=x,x=x),label=\"Speed (kn)\",units=\"kn\",cmap=\"tide\")\na <- zvectors(p,u,v,units=\"kn\",reference=5,spacing_mm=10,colour=\"white\")\nb <- zbarbs(p,u,v,spacing_mm=10,colour=\"white\",units=\"kn\")\nfig <- zfigure(a,b,ncol=2,share=TRUE,title=\"Flow arrows and wind barbs\",font=9)",
+    "p <- zplot(speed,coords=list(y=x,x=x),label=\"Speed (kn)\",units=\"kn\",cmap=\"tide\")\na <- zvectors(p,u,v,spacing_mm=10,colour=\"white\")\nb <- zbarbs(p,u,v,spacing_mm=10,colour=\"white\",units=\"kn\")\nfig <- zfigure(a,b,ncol=2,share=TRUE,title=\"Flow arrows and wind barbs\",font=9)",
     "Find the point east of the centre again. Compare the direction of the arrowhead with the end bearing the feathers. At low speed, rounding to a barb increment discards some numerical detail.",
     "Derive the compass bearing towards which the flow travels and convert the bearing to the wind source. How should you handle a calm station?",
     "to <- (atan2(u,v)*180/pi)%%360\nto[speed==0] <- NA\nfrom <- (to+180)%%360\nstopifnot(to[11,16]==0,from[11,16]==180,is.na(from[11,11]))",
-    "A calm station has no direction. Treating calm winds as northerly winds would distort the frequency in the northern sector of a wind rose."
+    "The current heads north at 0°. The corresponding wind comes from 180°, due south. At the centre both components are zero.\n\nA calm station has no direction. Treating calm winds as northerly winds would distort the frequency in the northern sector of a wind rose."
   ],
   [
     "A field survey of plant communities",
@@ -165,7 +165,7 @@
     "Look for overlap among management categories before attributing patterns to management. The ordination is a two-dimensional approximation, and the observations alone cannot separate management effects from differences among sites.",
     "Find the closest pair of sites by the original dissimilarities. How far apart are the same sites on the two displayed axes?",
     "m <- as.matrix(D)\nm[upper.tri(m,diag=TRUE)] <- Inf\npair <- which(m==min(m),arr.ind=TRUE)[1,]\nprint(rownames(dune)[pair])\nprint(c(original=min(m),displayed=as.matrix(dist(xy))[pair[1],pair[2]]))",
-    "The projected separation can differ from the original dissimilarity. Keep the original matrix for analyses and use the ordination to examine the pattern."
+    "Sites 6 and 7 have a Bray–Curtis dissimilarity of 0.227. Their separation in the displayed coordinates is about 0.127.\n\nThe projected separation can differ from the original dissimilarity. Keep the original matrix for analyses and use the ordination to examine the pattern."
   ],
   [
     "How long did the warm spell last?",
@@ -179,7 +179,7 @@
     "Event intensity here measures departure from the seasonal mean. The difference above the threshold is smaller. Use the definition of the source analysis when you label either quantity. For observational work, supply event records from heatwaveR or heatwave3.",
     "Calculate the inclusive duration of each event. Check the intensities at the supplied peak dates against the daily series.",
     "print(as.integer(e$date_end-e$date_start)+1)\nj <- match(e$date_peak,d$t)\nstopifnot(all(d$temp[j]-d$seas[j]==e$intensity_max))",
-    "A plot can show the effect of the gap on observations. Whether an analysis joins neighbouring excursions across a gap belongs in the event method."
+    "The events last 7 and 9 days. The daily measurements give peak anomalies of 5 and 6 °C above the seasonal mean.\n\nA plot can show the effect of the gap on observations. Whether an analysis joins neighbouring excursions across a gap belongs in the event method."
   ],
   [
     "Inside a three-dimensional field",
@@ -193,7 +193,7 @@
     "An opaque surface hides interior values. Follow a horizontal slice through the centre before interpreting the outer shape. The lighting indicates surface orientation, while colour on the slice represents concentration.",
     "Estimate the volume above two thresholds by counting cells. Which threshold gives the larger volume? What approximation have you made at the boundary?",
     "volume <- function(k) sum(v>=k)*diff(x)[1]^3\nprint(c(low=volume(.3),high=volume(.6)))\nstopifnot(volume(.3)>=volume(.6))",
-    "Each qualifying centre contributes a whole cell. Refine the grid and repeat the calculation to see how strongly that choice affects the estimate."
+    "The counts give 1.955 cubic grid units at 0.3 and 0.529 at 0.6. Including only cells whose centres qualify approximates the curved boundary with blocks.\n\nEach qualifying centre contributes a whole cell. Refine the grid and repeat the calculation to see how strongly that choice affects the estimate."
   ],
   [
     "A figure for a paper",
@@ -207,6 +207,6 @@
     "Open the PDF at its intended width. Check the degree symbols, dates and units. Count qualifying cells from the array, since the number of dots also depends on the printed spacing.",
     "Compare the fraction of valid cells at or above 24 °C on each day. How would the answer change if you required valid observations on both dates?",
     "both <- is.finite(a1$z)&is.finite(a2$z)\nsummary_day <- function(p) c(available=mean(p$z>=24,na.rm=TRUE),\n                             common=mean(p$z[both]>=24))\nprint(rbind(first=summary_day(a1),last=summary_day(a2)))\nstopifnot(identical(a1$x,a2$x),identical(a1$y,a2$y))",
-    "A fraction of grid cells gives equal weight to each valid centre. A fraction of ocean area requires appropriate cell areas and a defined coastline mask. Keep the sampling rule, data source and script with the final figure."
+    "On 5 November, 24.74% of the valid cell centres reached 24 °C. On 25 November the fraction was 30.54%. Restricting the calculation to centres observed on both days gave the same percentages for this subset.\n\nA fraction of grid cells gives equal weight to each valid centre. A fraction of ocean area requires appropriate cell areas and a defined coastline mask. Keep the sampling rule, data source and script with the final figure."
   ]
 ]

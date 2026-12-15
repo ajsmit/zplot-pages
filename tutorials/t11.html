@@ -13,7 +13,7 @@ v &lt;- outer(x,x,function(y,x) x+0*y)
 speed &lt;- sqrt(u^2+v^2)
 print(c(east=u[11,16],north=v[11,16]))</code></pre>
 <h2>Compare arrows with barbs</h2><p>Supply the same velocity components in both panels. The arrow points towards the destination. A meteorological barb extends towards the direction from which the air arrives. The feathers encode speed in knots.</p><pre><code>p &lt;- zplot(speed,coords=list(y=x,x=x),label=&quot;Speed (kn)&quot;,units=&quot;kn&quot;,cmap=&quot;tide&quot;)
-a &lt;- zvectors(p,u,v,units=&quot;kn&quot;,reference=5,spacing_mm=10,colour=&quot;white&quot;)
+a &lt;- zvectors(p,u,v,spacing_mm=10,colour=&quot;white&quot;)
 b &lt;- zbarbs(p,u,v,spacing_mm=10,colour=&quot;white&quot;,units=&quot;kn&quot;)
 fig &lt;- zfigure(a,b,ncol=2,share=TRUE,title=&quot;Flow arrows and wind barbs&quot;,font=9)
 print(fig)</code></pre>
@@ -22,7 +22,7 @@ print(fig)</code></pre>
 <details><summary>Compare your answer</summary><pre><code>to &lt;- (atan2(u,v)*180/pi)%%360
 to[speed==0] &lt;- NA
 from &lt;- (to+180)%%360
-stopifnot(to[11,16]==0,from[11,16]==180,is.na(from[11,11]))</code></pre><p>A calm station has no direction. Treating calm winds as northerly winds would distort the frequency in the northern sector of a wind rose.</p></details></div>
+stopifnot(to[11,16]==0,from[11,16]==180,is.na(from[11,11]))</code></pre><p>The current heads north at 0°. The corresponding wind comes from 180°, due south. At the centre both components are zero.</p><p>A calm station has no direction. Treating calm winds as northerly winds would distort the frequency in the northern sector of a wind rose.</p></details></div>
 <a class="button" href="../code/t11.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/09-mapping.html">Tangled Bank · mapping</a></p>
 <div class="row"><a href="../reference/zbarbs.html"><code>zbarbs()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zvectors.html"><code>zvectors()</code></a></div><div class="pager"><a href="t10.html">← Agreement among ensemble members</a><a href="t12.html">A field survey of plant communities →</a></div></article></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>

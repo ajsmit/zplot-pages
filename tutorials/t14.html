@@ -21,7 +21,7 @@ print(fig)</code></pre>
 <div class="callout"><h3>Try this yourself</h3><p>Estimate the volume above two thresholds by counting cells. Which threshold gives the larger volume? What approximation have you made at the boundary?</p>
 <details><summary>Compare your answer</summary><pre><code>volume &lt;- function(k) sum(v&gt;=k)*diff(x)[1]^3
 print(c(low=volume(.3),high=volume(.6)))
-stopifnot(volume(.3)&gt;=volume(.6))</code></pre><p>Each qualifying centre contributes a whole cell. Refine the grid and repeat the calculation to see how strongly that choice affects the estimate.</p></details></div>
+stopifnot(volume(.3)&gt;=volume(.6))</code></pre><p>The counts give 1.955 cubic grid units at 0.3 and 0.529 at 0.6. Including only cells whose centres qualify approximates the curved boundary with blocks.</p><p>Each qualifying centre contributes a whole cell. Refine the grid and repeat the calculation to see how strongly that choice affects the estimate.</p></details></div>
 <a class="button" href="../code/t14.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/04-data-in-R.html">Tangled Bank · data in R</a></p>
 <div class="row"><a href="../reference/zmosaic.html"><code>zmosaic()</code></a> &nbsp; <a href="../reference/zvolume.html"><code>zvolume()</code></a></div><div class="pager"><a href="t13.html">← How long did the warm spell last?</a><a href="t15.html">A figure for a paper →</a></div></article></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>

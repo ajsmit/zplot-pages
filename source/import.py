@@ -37,5 +37,6 @@ text=text.split(' See the [five-current figure]')[0]+('\n\n## Climate classes an
 text=text.replace('tools/review/','code/').replace('tools/gallery.R','code/gallery.R').replace('man/figures/','img/')
 text=text.replace('https://github.com/ajsmit/rzarr','https://ajsmit.github.io/rzarr-pages/')
 text=text.replace('Run `source("code/explorer.R")` from the checkout with sf and Shiny installed.', 'Run `source("code/explorer.R")` from the website checkout, then run `print(zstudio(example_session))` with sf and Shiny installed.')
+text=text.replace('remotes::install_github("ajsmit/zplot", upgrade','remotes::install_github("ajsmit/zplot", ref = "v1.0.0", upgrade')
 Path('source/guide.md').write_text(text)
 subprocess.run(['Rscript','--vanilla','source/import.R'],check=True)

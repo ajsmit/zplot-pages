@@ -26,7 +26,7 @@ print(fig)</code></pre>
 m[upper.tri(m,diag=TRUE)] &lt;- Inf
 pair &lt;- which(m==min(m),arr.ind=TRUE)[1,]
 print(rownames(dune)[pair])
-print(c(original=min(m),displayed=as.matrix(dist(xy))[pair[1],pair[2]]))</code></pre><p>The projected separation can differ from the original dissimilarity. Keep the original matrix for analyses and use the ordination to examine the pattern.</p></details></div>
+print(c(original=min(m),displayed=as.matrix(dist(xy))[pair[1],pair[2]]))</code></pre><p>Sites 6 and 7 have a Bray–Curtis dissimilarity of 0.227. Their separation in the displayed coordinates is about 0.127.</p><p>The projected separation can differ from the original dissimilarity. Keep the original matrix for analyses and use the ordination to examine the pattern.</p></details></div>
 <a class="button" href="../code/t12.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/06-graphics.html">Tangled Bank · graphics</a></p>
 <div class="row"><a href="../reference/zdistribution.html"><code>zdistribution()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zordination.html"><code>zordination()</code></a></div><div class="pager"><a href="t11.html">← Which way is the wind blowing?</a><a href="t13.html">How long did the warm spell last? →</a></div></article></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>

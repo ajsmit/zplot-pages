@@ -23,7 +23,7 @@ print(fig)</code></pre>
 b &lt;- c(lon[2],lat[2])
 km &lt;- geosphere::distGeo(a,b)/1000
 print(km)
-stopifnot(abs(km-geosphere::distGeo(b,a)/1000)&lt;1e-6)</code></pre><p>The map centre changes the continuity of the drawn line. Keep the original positions and ellipsoid with any reported distance.</p></details></div>
+stopifnot(abs(km-geosphere::distGeo(b,a)/1000)&lt;1e-6)</code></pre><p>The geodesic distance is about 7,500 km in either direction. The longitude difference wraps from −266° to 94°.</p><p>The map centre changes the continuity of the drawn line. Keep the original positions and ellipsoid with any reported distance.</p></details></div>
 <a class="button" href="../code/t08.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/09-mapping.html">Tangled Bank · mapping</a></p>
 <div class="row"><a href="../reference/zbasemap.html"><code>zbasemap()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zroute.html"><code>zroute()</code></a></div><div class="pager"><a href="t07.html">← A Zarr slice through a moving front</a><a href="t09.html">Where should a contour go? →</a></div></article></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>

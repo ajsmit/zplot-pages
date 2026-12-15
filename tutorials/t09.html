@@ -22,7 +22,7 @@ print(fig)</code></pre>
 <div class="callout"><h3>Try this yourself</h3><p>Verify that interpolation reproduces the values at the original positions. Calculate the largest absolute error across the finer grid.</p>
 <details><summary>Compare your answer</summary><pre><code>i &lt;- match(x,u)
 stopifnot(max(abs(fine$z[i,i]-p$z))&lt;1e-9)
-print(max(abs(fine$z-truth)))</code></pre><p>Smoothing answers a different question. Repeat the calculation after smoothing the original matrix and check whether the values at the original centres still agree.</p></details></div>
+print(max(abs(fine$z-truth)))</code></pre><p>The largest absolute error is about 0.150 in the simulated field. At the original grid centres the absolute errors are below the numerical tolerance.</p><p>Smoothing answers a different question. Repeat the calculation after smoothing the original matrix and check whether the values at the original centres still agree.</p></details></div>
 <a class="button" href="../code/t09.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/10-mapping_style.html">Tangled Bank · mapping style</a></p>
 <div class="row"><a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zregrid.html"><code>zregrid()</code></a></div><div class="pager"><a href="t08.html">← Crossing the date line</a><a href="t10.html">Agreement among ensemble members →</a></div></article></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>

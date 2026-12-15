@@ -21,7 +21,7 @@ print(fig)</code></pre>
 <div class="callout"><h3>Try this yourself</h3><p>Calculate the fraction of the survey with valid counts. How would including the area outside the survey affect the denominator?</p>
 <details><summary>Compare your answer</summary><pre><code>coverage &lt;- sum(is.finite(a)&amp;inside)/sum(inside)
 print(c(coverage=coverage,zeroes=sum(a==0,na.rm=TRUE)))
-stopifnot(sum(is.na(a)&amp;inside)==11*5)</code></pre><p>Keep the domain with your data. Once both sorts of missing cells have the same code, you cannot reconstruct their origins from that code alone.</p></details></div>
+stopifnot(sum(is.na(a)&amp;inside)==11*5)</code></pre><p>The instrument recorded 42 zeroes. Valid observations cover 96.03% of the defined survey area. Adding unsurveyed cells to the denominator would understate coverage.</p><p>Keep the domain with your data. Once both sorts of missing cells have the same code, you cannot reconstruct their origins from that code alone.</p></details></div>
 <a class="button" href="../code/t04.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/14-tidier.html">Tangled Bank · tidier</a></p>
 <div class="row"><a href="../reference/zmissing.html"><code>zmissing()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a></div><div class="pager"><a href="t03.html">← One array, two questions</a><a href="t05.html">When two colours mean the same value →</a></div></article></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>

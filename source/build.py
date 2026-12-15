@@ -102,7 +102,7 @@ for i,l in enumerate(lessons):
 <h2>{esc(l[5])}</h2><p>{esc(l[6])}</p>{code(l[7]+chr(10)+'print(fig)')}
 {picture(k,title+'. '+l[8])}<p>{esc(l[8])}</p>
 <div class="callout"><h3>Try this yourself</h3><p>{esc(l[9])}</p>
-<details><summary>Compare your answer</summary>{code(l[10])}<p>{esc(l[11])}</p></details></div>
+<details><summary>Compare your answer</summary>{code(l[10])}<p>{esc(l[11]).replace(chr(10)*2,'</p><p>')}</p></details></div>
 {download('code/'+k+'.R')}<h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/{tb[i]}.html">Tangled Bank · {tb[i][3:].replace('-',' ').replace('_',' ')}</a></p>
 <div class="row">{see(l[7]+l[4])}</div>{pager(lesson_list,i)}</article></div>'''
     page('tutorials/'+k+'.html',title,content,'Tutorials')

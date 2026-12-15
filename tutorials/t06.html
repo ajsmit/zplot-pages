@@ -24,7 +24,7 @@ print(fig)</code></pre>
 <div class="callout"><h3>Try this yourself</h3><p>Use a coordinate selection for the same longitude. Test whether indexing and coordinate selection return identical January values.</p>
 <details><summary>Compare your answer</summary><pre><code>p &lt;- zplot(f,variable=&quot;temperature&quot;,at=list(lon=lon),index=list(time=1))
 stopifnot(identical(p$z,jan$z))
-print(lon)</code></pre><p>An index can refer to a different place after subsetting. Recording the longitude in the caption makes the section reproducible on another copy of the grid.</p></details></div>
+print(lon)</code></pre><p>Column two lies at 13.5°E. Both selections returned the same January matrix, including the missing values.</p><p>An index can refer to a different place after subsetting. Recording the longitude in the caption makes the section reproducible on another copy of the grid.</p></details></div>
 <a class="button" href="../code/t06.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/04-data-in-R.html">Tangled Bank · data in R</a></p>
 <div class="row"><a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a></div><div class="pager"><a href="t05.html">← When two colours mean the same value</a><a href="t07.html">A Zarr slice through a moving front →</a></div></article></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>

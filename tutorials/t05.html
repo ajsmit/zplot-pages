@@ -20,7 +20,7 @@ print(fig)</code></pre>
 <div class="callout"><h3>Try this yourself</h3><p>Suppose the second instrument supplied kelvin. Convert the measurements before calculating the difference and verify the increment in every cell.</p>
 <details><summary>Compare your answer</summary><pre><code>kelvin &lt;- v+2+273.15
 delta &lt;- kelvin-273.15-v
-stopifnot(max(abs(delta-2))&lt;1e-10)</code></pre><p>A new label alone leaves the values unchanged. In the next group of lessons we will inspect dimensions and units supplied with environmental files.</p></details></div>
+stopifnot(max(abs(delta-2))&lt;1e-10)</code></pre><p>The minimum and maximum differences are both 2 °C. The conversion subtracts a constant from every temperature supplied in kelvin.</p><p>A new label alone leaves the values unchanged. In the next group of lessons we will inspect dimensions and units supplied with environmental files.</p></details></div>
 <a class="button" href="../code/t05.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/08-brewing.html">Tangled Bank · brewing</a></p>
 <div class="row"><a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a></div><div class="pager"><a href="t04.html">← What does grey mean?</a><a href="t06.html">Find the right water column →</a></div></article></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>

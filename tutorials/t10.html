@@ -24,7 +24,7 @@ print(fig)</code></pre>
 <div class="callout"><h3>Try this yourself</h3><p>Change the denominator to all twelve runs. Count cells whose fraction changes and find the number retained under the original rule.</p>
 <details><summary>Compare your answer</summary><pre><code>fixed &lt;- apply(a&gt;0,1:2,sum,na.rm=TRUE)/12
 print(c(changed=sum(fixed!=f),retained=sum(keep)))
-stopifnot(!any(keep[n&lt;9]))</code></pre><p>Neither denominator is universally appropriate. Describe how missing runs arise, and explain the choice in terms of the scientific comparison.</p></details></div>
+stopifnot(!any(keep[n&lt;9]))</code></pre><p>Changing the denominator changes the fraction in 80 cells. The original support and agreement rules retain 353 cells for stippling.</p><p>Neither denominator is universally appropriate. Describe how missing runs arise, and explain the choice in terms of the scientific comparison.</p></details></div>
 <a class="button" href="../code/t10.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/08-brewing.html">Tangled Bank · brewing</a></p>
 <div class="row"><a href="../reference/zhatch.html"><code>zhatch()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zstipple.html"><code>zstipple()</code></a></div><div class="pager"><a href="t09.html">← Where should a contour go?</a><a href="t11.html">Which way is the wind blowing? →</a></div></article></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
