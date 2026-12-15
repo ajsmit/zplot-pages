@@ -52,12 +52,12 @@ stopifnot(p$z[11, 12] == q$y[6], q$y[6] == a[11, 12, 6])
 print(which.max(a[11, 14, ]))
 
 # Use the development version for the comparisons below.
-if ("appearance" %in% names(formals(zplot))) {
+if (all(c("panels_at", "panels_index") %in% names(formals(zplot)))) {
   # Where was the patch on three different days?
   signal_scale <- zplot_scales(cmap = "tide", limits = c(0, 1))
   maps <- zplot(
     a,
-    panels = list(time = c(3, 6, 9)), coords = xy, ncol = 3,
+    panels_at = list(time = c(3, 6, 9)), coords = xy, ncol = 3,
     titles = c("Day 3", "Day 6", "Day 9"),
     xlab = "East (km)", ylab = "North (km)",
     label = "Signal", scales = signal_scale, aspect = "equal"
@@ -67,7 +67,7 @@ if ("appearance" %in% names(formals(zplot))) {
   # Follow the patch along a transect
   sections <- zplot(
     a,
-    panel_index = list(y = c(11, 15)), coords = xy, ncol = 2,
+    panels_index = list(y = c(11, 15)), coords = xy, ncol = 2,
     titles = c("10 km north", "14 km north"),
     xlab = "Day", ylab = "East (km)", label = "Signal",
     scales = signal_scale
@@ -77,7 +77,7 @@ if ("appearance" %in% names(formals(zplot))) {
   # When does the patch reach each station?
   row_series <- zplot(
     a,
-    panels = list(x = c(8, 11, 14)), coords = xy, at = list(y = 10),
+    panels_at = list(x = c(8, 11, 14)), coords = xy, at = list(y = 10),
     titles = c("8 km east", "11 km east", "14 km east"),
     ncol = 1, share = "both", xlab = "Day", ylab = "Signal",
     reference = 0.5
@@ -144,7 +144,7 @@ if ("appearance" %in% names(formals(zplot))) {
   )
   profiles <- zplot(
     temp,
-    panels = list(station = c(1, 2)),
+    panels_at = list(station = c(1, 2)),
     coords = list(depth = zcoord(depth, units = "m"), station = 1:2),
     titles = c("Inshore", "Offshore"), share = "y",
     xlab = "Temperature (°C)", reference = 16
@@ -161,7 +161,7 @@ if ("appearance" %in% names(formals(zplot))) {
     rows <- zplot_layout(ncol = 1, share = "both")
     meridian <- zplot(
       sst,
-      panels = list(lat = latitudes),
+      panels_at = list(lat = latitudes),
       at = list(lon = 11.025, time = november),
       layout = rows, annotations = temperature
     )

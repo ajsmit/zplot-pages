@@ -66,10 +66,10 @@ The public examples use zplot 1.0.0.9001. If you have access to the private pack
 
 ```r
 install.packages(c("remotes", "Rcpp"))
-remotes::install_github("ajsmit/zplot", ref = "c35ba2e112e57fb83c1c88990f1a6d27ba1fb7f0", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "95f0ce1b4cb5bcc61913ebf6a647de076be8cddf", upgrade = "never")
 library(zplot)
 stopifnot("zstrokes" %in% getNamespaceExports("zplot"),
-          "appearance" %in% names(formals(zplot)))
+          all(c("panels_at", "panels_index") %in% names(formals(zplot))))
 ```
 
 The other packages are optional, and you only need those that your example uses. The following packages are enough for the atlas and most of the exercises.

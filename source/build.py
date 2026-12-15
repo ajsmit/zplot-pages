@@ -115,8 +115,9 @@ for i,l in enumerate(lessons):
 | What do you want to draw? | Argument in `zplot()` |
 | --- | --- |
 | One map for day 6 | `at = list(time = 6)` |
-| One map for every selected day | `panels = list(time = c(3, 6, 9))` |
-| One map for each selected position in the array | `panel_index = list(time = c(3, 6, 9))` |
+| One map for the sixth position in the time dimension | `index = list(time = 6)` |
+| One map for every selected day | `panels_at = list(time = c(3, 6, 9))` |
+| One map for each selected position in the array | `panels_index = list(time = c(3, 6, 9))` |
 | The interval from day 3 to day 9, including both days | `at = list(time = c(3, 9))` with a station selection |
 | One record for each pair of coordinates | `locations = sites` |
 | All the station records on common axes | `locations = sites, layout = "overlay"` |
@@ -130,7 +131,7 @@ Run the examples in order with the array `a` and coordinates `xy` from above. Fo
   "ajsmit/zplot", ref = "{package["revision"]}", upgrade = "never"
 )
 library(zplot)
-stopifnot("appearance" %in% names(formals(zplot)))''')
+stopifnot(all(c("panels_at", "panels_index") %in% names(formals(zplot))))''')
         extra += '</details><details><summary>Choose a comparison</summary><ul>'
         extra += ''.join(f'<li><a href="#{s["key"]}">{esc(s["heading"])}</a></li>' for s in sections)
         extra += '</ul></details>'

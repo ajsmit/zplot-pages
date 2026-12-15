@@ -77,7 +77,7 @@ equal lengths per projected unit. Other panels fill the available space.</p>
 
 <pre><code class='language-R'>rows &lt;- zplot_layout(ncol = 1, share = "both")
 zplot(matrix(1:10, 5), coords = list(day = 1:5, site = 1:2),
-      panels = list(site = 1:2), layout = rows)
+      panels_at = list(site = 1:2), layout = rows)
 </code></pre>
 
 <h3>Worked examples</h3><ul><li><a href="zplot.html">All zplot() arguments</a></li><li><a href="../guide.html#reuse-plot-settings">Reuse plot settings</a></li><li><a href="../tutorials/t03.html#comparisons">Compare stations in Lesson 3</a></li></ul></article></main>
