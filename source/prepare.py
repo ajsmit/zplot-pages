@@ -40,7 +40,7 @@ for i, lesson in enumerate(json.loads(Path("source/lessons.json").read_text()), 
     code += f'\nzsave(fig, "{key}.png", 176, 115, dpi = 180)\n\n{comment(lesson[9])}\n{lesson[10]}\n'
     if len(lesson) > 13:
         code += '\n# Use the development version for the comparisons below.\n'
-        code += 'if ("panels" %in% names(formals(zplot))) {\n'
+        code += 'if ("appearance" %in% names(formals(zplot))) {\n'
         for section in lesson[13]:
             name = f'lesson{i:02}-{section["key"]}.png'
             save = rf'zsave(\1, "{name}", {section["width"]}, {section["height"]}, dpi = 215)'

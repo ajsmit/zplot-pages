@@ -130,7 +130,7 @@ Run the examples in order with the array `a` and coordinates `xy` from above. Fo
   "ajsmit/zplot", ref = "{package["revision"]}", upgrade = "never"
 )
 library(zplot)
-stopifnot("panels" %in% names(formals(zplot)))''')
+stopifnot("appearance" %in% names(formals(zplot)))''')
         extra += '</details><details><summary>Choose a comparison</summary><ul>'
         extra += ''.join(f'<li><a href="#{s["key"]}">{esc(s["heading"])}</a></li>' for s in sections)
         extra += '</ul></details>'
@@ -208,6 +208,15 @@ for name in exports:
             related+=f'<li><a href="../{sub}/{key}.html">{esc(e["title"])}</a></li>'
     if name in ('zstrokes', 'zstyle', 'zmark', 'zfigure', 'zplot', 'zbasemap', 'zvectors'):
         related += '<li><a href="../gallery/stroke-profiles.html">Compare stroke weights on a series and a map</a></li>'
+    if name == 'zplot':
+        groups = [key for key in exports if key.startswith("zplot_")]
+        links = ' · '.join(f'<a href="{key}.html">{key[6:]}</a>' for key in groups)
+        content = ('<p class="callout"><a href="../guide.html#reuse-plot-settings">Reuse plot settings</a><br>' +
+                   links + '</p>' + content)
+    if name.startswith('zplot_'):
+        related += ('<li><a href="zplot.html">All zplot() arguments</a></li>'
+                    '<li><a href="../guide.html#reuse-plot-settings">Reuse plot settings</a></li>'
+                    '<li><a href="../tutorials/t03.html#comparisons">Compare stations in Lesson 3</a></li>')
     if name == 'zplot':
         related += '<li><a href="../tutorials/t03.html#comparisons">Compare station records and profiles in Lesson 3 (development version)</a></li>'
     if related: related='<h3>Worked examples</h3><ul>'+related+'</ul>'

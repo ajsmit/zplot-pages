@@ -52,14 +52,15 @@ stopifnot(p$z[11, 12] == q$y[6], q$y[6] == a[11, 12, 6])
 print(which.max(a[11, 14, ]))
 
 # Use the development version for the comparisons below.
-if ("panels" %in% names(formals(zplot))) {
+if ("appearance" %in% names(formals(zplot))) {
   # Where was the patch on three different days?
+  signal_scale <- zplot_scales(cmap = "tide", limits = c(0, 1))
   maps <- zplot(
     a,
     panels = list(time = c(3, 6, 9)), coords = xy, ncol = 3,
     titles = c("Day 3", "Day 6", "Day 9"),
     xlab = "East (km)", ylab = "North (km)",
-    label = "Signal", limits = c(0, 1), cmap = "tide", aspect = "equal"
+    label = "Signal", scales = signal_scale, aspect = "equal"
   )
   zsave(maps, "lesson03-days.png", 178, 70, dpi = 215)
 
@@ -69,7 +70,7 @@ if ("panels" %in% names(formals(zplot))) {
     panel_index = list(y = c(11, 15)), coords = xy, ncol = 2,
     titles = c("10 km north", "14 km north"),
     xlab = "Day", ylab = "East (km)", label = "Signal",
-    cmap = "tide", limits = c(0, 1)
+    scales = signal_scale
   )
   zsave(sections, "lesson03-sections.png", 155, 98, dpi = 215)
 
@@ -91,10 +92,11 @@ if ("panels" %in% names(formals(zplot))) {
     x = c(8, 11, 14), y = c(10, 14, 10)
   )
   colours <- c(West = "#126389", North = "#B94B29", East = "#157868")
+  station_lines <- zplot_appearance(colour = colours)
   paired <- zplot(
     a,
     coords = xy, locations = sites, titles = "station",
-    at = list(time = c(2, 12)), colour = colours,
+    at = list(time = c(2, 12)), appearance = station_lines,
     ncol = 1, xlab = "Day", ylab = "Signal", reference = 0.5
   )
   zsave(paired, "lesson03-sites.png", 135, 140, dpi = 215)
@@ -104,7 +106,7 @@ if ("panels" %in% names(formals(zplot))) {
   together <- zplot(
     a,
     coords = xy, locations = sites, titles = "station",
-    at = list(time = c(2, 12)), colour = colours,
+    at = list(time = c(2, 12)), appearance = station_lines,
     layout = "overlay", reference = 0.5,
     xlab = "Day", ylab = "Signal"
   )
@@ -114,7 +116,7 @@ if ("panels" %in% names(formals(zplot))) {
   by_station <- zplot(
     a,
     coords = xy, locations = sites, titles = "station",
-    at = list(time = c(2, 12)), colour = colours,
+    at = list(time = c(2, 12)), appearance = station_lines,
     type = "scatter", share = "x", inner = TRUE, ncol = 1,
     xlab = "Day", ylab = "Signal"
   )
@@ -128,7 +130,7 @@ if ("panels" %in% names(formals(zplot))) {
   gaps <- zplot(
     water,
     coords = axes, locations = sites, titles = "station",
-    index = list(depth = 2), share = "none", colour = colours,
+    index = list(depth = 2), share = "none", appearance = station_lines,
     ncol = 1, xlab = "Day", ylab = "Signal"
   )
   zsave(gaps, "lesson03-gaps.png", 135, 141, dpi = 215)
@@ -155,11 +157,13 @@ if ("panels" %in% names(formals(zplot))) {
     sst <- rzarr::zarr_lazy(store, "sea_surface_temperature")
     november <- as.Date(c("2019-11-01", "2019-11-30"))
     latitudes <- c(-16.025, -17.025, -18.025)
+    temperature <- zplot_annotations(ylab = "SST (°C)", reference = 20)
+    rows <- zplot_layout(ncol = 1, share = "both")
     meridian <- zplot(
       sst,
       panels = list(lat = latitudes),
       at = list(lon = 11.025, time = november),
-      ncol = 1, share = "both", ylab = "SST (°C)", reference = 20
+      layout = rows, annotations = temperature
     )
     zsave(meridian, "lesson03-meridian.png", 142, 147, dpi = 215)
   } else {
@@ -175,8 +179,7 @@ if ("panels" %in% names(formals(zplot))) {
     coast_series <- zplot(
       sst,
       locations = coastal, titles = "site",
-      at = list(time = november), ncol = 1,
-      ylab = "SST (°C)", reference = 20
+      at = list(time = november), layout = rows, annotations = temperature
     )
     zsave(coast_series, "lesson03-coast.png", 142, 147, dpi = 215)
     print(coast_series$panels[[2]]$selection)
@@ -194,9 +197,10 @@ if ("panels" %in% names(formals(zplot))) {
     survey$lon[2] <- survey$lon[2] + 0.01
     comparison <- zplot(
       sst,
-      locations = survey, titles = "site", tolerance = 0.02,
-      at = list(time = november), layout = "overlay",
-      locator = TRUE, reference = 20, ylab = "SST (°C)"
+      locations = survey, at = list(time = november),
+      sampling = zplot_sampling(tolerance = 0.02),
+      layout = zplot_layout(mode = "overlay", locator = TRUE),
+      annotations = temperature
     )
     zsave(comparison, "lesson03-locator.png", 180, 105, dpi = 215)
     curves <- comparison$panels[[1]]

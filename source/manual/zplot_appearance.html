@@ -1,0 +1,118 @@
+<!DOCTYPE html><html><head><title>R: Choose series colours, contours and line weights</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zplot_appearance {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Choose series colours, contours and line weights</h2>
+
+<h3>Description</h3>
+
+<p>Supply the result to <code>appearance</code> in <code>zplot()</code>. Only settings you supply
+are stored. Omitted settings keep their usual plotting defaults.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zplot_appearance(
+  ...,
+  colour = NULL,
+  grid = NULL,
+  strokes = NULL,
+  contours = NULL,
+  index_contours = NULL,
+  contour_labels = NULL,
+  contour_colour = NULL,
+  contour_size = NULL,
+  contour_width = NULL,
+  index_width = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Use the full argument names listed below.</p>
+</td></tr>
+<tr><td><code id="colour">colour</code></td>
+<td>
+<p>Colours for groups or a single series.</p>
+</td></tr>
+<tr><td><code id="grid">grid</code></td>
+<td>
+<p>Show or hide gridlines at labelled ticks. Omit for automatic selection.</p>
+</td></tr>
+<tr><td><code id="strokes">strokes</code></td>
+<td>
+<p>A weight name or a specification from <code>zstrokes()</code>. New panels
+use the zplot.strokes option by default.</p>
+</td></tr>
+<tr><td><code id="contours">contours</code></td>
+<td>
+<p>Optional vector of distinct contour levels in data units.</p>
+</td></tr>
+<tr><td><code id="index_contours">index_contours</code></td>
+<td>
+<p>A subset of <code>contours</code> to emphasise with heavier
+lines and automatic labels. Intermediate contours stay unlabelled.</p>
+</td></tr>
+<tr><td><code id="contour_labels">contour_labels</code></td>
+<td>
+<p>Use <code>TRUE</code> for numeric labels on index contours or
+all levels when no index levels are specified. Use <code>FALSE</code> to hide labels.
+To override the automatic selection, supply one
+string per level or a function that converts the levels to strings for
+custom labels. Use an empty string or <code>NA_character_</code> to skip a level.
+By default each continuous line receives at most one label. Use
+<code>zrelief()</code> for repeated labels. Short, sharply curved
+or closely spaced lines may have no suitable position.</p>
+</td></tr>
+<tr><td><code id="contour_colour">contour_colour</code></td>
+<td>
+<p>One colour for the lines and their labels, or one
+colour per level in the order given by <code>contours</code>.</p>
+</td></tr>
+<tr><td><code id="contour_size">contour_size</code></td>
+<td>
+<p>Contour label size in points.</p>
+</td></tr>
+<tr><td><code id="contour_width">contour_width</code>, <code id="index_width">index_width</code></td>
+<td>
+<p>Line widths in R graphics units for
+ordinary contours and index contours, respectively.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A named list of settings for <code>zplot()</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>lines &lt;- zplot_appearance(contours = seq(100, 180, 10), index_contours = 140)
+zplot(volcano, appearance = lines)
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>
+
+</div>
+</body></html>

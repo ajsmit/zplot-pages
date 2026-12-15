@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zplot_scales() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zplot_scales()</h1><p class="lead">Choose a colour scale and map measurements to symbols</p>
+
+<h3>Description</h3>
+
+<p>Supply the result to <code>scales</code> in <code>zplot()</code>. Only settings you supply
+are stored. Omitted settings keep their usual plotting defaults.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zplot_scales(
+  ...,
+  cmap = NULL,
+  limits = NULL,
+  missing = NULL,
+  bands = NULL,
+  units = NULL,
+  colour_by = NULL,
+  scale = NULL,
+  size_by = NULL,
+  size_max = NULL,
+  group_order = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Use the full argument names listed below.</p>
+</td></tr>
+<tr><td><code id="cmap">cmap</code></td>
+<td>
+<p>A zplot palette (thermal, tide, anomaly or forest), HCL palette
+name, colour vector or palette function.</p>
+</td></tr>
+<tr><td><code id="limits">limits</code></td>
+<td>
+<p>Increasing pair of colour limits. Values outside use end colours.</p>
+</td></tr>
+<tr><td><code id="missing">missing</code></td>
+<td>
+<p>Colour for cells with missing values.</p>
+</td></tr>
+<tr><td><code id="bands">bands</code></td>
+<td>
+<p>Optional increasing vector of cut points for filled contours,
+or TRUE for eight bands. See <code>zbands()</code> for colours and interval widths.</p>
+</td></tr>
+<tr><td><code id="units">units</code></td>
+<td>
+<p>Declare missing measurement units, e.g. <code>"K"</code> or <code>"1"</code> for
+dimensionless values. Convert measurements before changing units.</p>
+</td></tr>
+<tr><td><code id="colour_by">colour_by</code></td>
+<td>
+<p>Optional numeric column or measurement vector for scatter colours.</p>
+</td></tr>
+<tr><td><code id="scale">scale</code></td>
+<td>
+<p>Field defining the scatter scale.</p>
+</td></tr>
+<tr><td><code id="size_by">size_by</code></td>
+<td>
+<p>Optional column or numeric vector for symbol area in a scatter plot.</p>
+</td></tr>
+<tr><td><code id="size_max">size_max</code></td>
+<td>
+<p>Maximum value for the area scale. The largest symbol has a diameter of 4 mm.</p>
+</td></tr>
+<tr><td><code id="group_order">group_order</code></td>
+<td>
+<p>Use factor levels or the order of first appearance.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A named list of settings for <code>zplot()</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>elevation &lt;- zplot_scales(cmap = "forest", limits = c(90, 200))
+zplot(volcano, scales = elevation)
+</code></pre>
+
+<h3>Worked examples</h3><ul><li><a href="zplot.html">All zplot() arguments</a></li><li><a href="../guide.html#reuse-plot-settings">Reuse plot settings</a></li><li><a href="../tutorials/t03.html#comparisons">Compare stations in Lesson 3</a></li></ul></article></main>
+<footer><span>zplot 1.0.0.9001 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../guide.html#stroke-weights-for-figures-and-maps">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zplot()</h1><p class="lead">Draw a field, line or scatter plot, or compare array selections</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zplot()</h1><p class="lead">Draw a field, line or scatter plot, or compare array selections</p><p class="callout"><a href="../guide.html#reuse-plot-settings">Reuse plot settings</a><br><a href="zplot_annotations.html">annotations</a> · <a href="zplot_appearance.html">appearance</a> · <a href="zplot_layout.html">layout</a> · <a href="zplot_sampling.html">sampling</a> · <a href="zplot_scales.html">scales</a></p>
 
 <h3>Description</h3>
 
@@ -31,40 +31,15 @@ cell containing each display pixel centre. Contours use source values.
   index = list(),
   type = c("auto", "line", "scatter", "field"),
   group = NULL,
-  title = NULL,
-  xlab = NULL,
-  ylab = NULL,
-  label = NULL,
-  cmap = "Viridis",
-  limits = NULL,
-  contours = NULL,
-  colour = c("#126DA1", "#D35C30", "#17816D", "#81559B", "#B58514"),
-  missing = "#E4E9EC",
-  max_cells = 2e+07,
-  sample = NULL,
-  block_cells = 1e+06,
-  units = NULL,
-  aspect = c("auto", "equal"),
-  index_contours = NULL,
-  contour_labels = !is.null(index_contours),
-  contour_colour = "#FFFFFFF0",
-  contour_size = 8,
-  contour_width = if (is.null(index_contours)) 1.1 else 0.6,
-  index_width = 1.5,
-  time_step = NULL,
-  interpolate = c("native", "bilinear", "nearest", "cubic"),
-  bands = NULL,
   ...,
-  group_order = c("levels", "appearance"),
-  colour_by = NULL,
-  scale = NULL,
-  summary = c("centre", "mean", "min", "max"),
-  size_by = NULL,
-  size_max = NULL,
   panels = NULL,
   panel_index = NULL,
   locations = NULL,
-  strokes = getOption("zplot.strokes", "standard")
+  appearance = NULL,
+  scales = NULL,
+  annotations = NULL,
+  layout = NULL,
+  sampling = NULL
 )
 </code></pre>
 
@@ -108,145 +83,11 @@ for data frames and colour for fields.</p>
 <td>
 <p>Column name in a data frame, or a grouping vector for series.</p>
 </td></tr>
-<tr><td><code id="title">title</code>, <code id="xlab">xlab</code>, <code id="ylab">ylab</code>, <code id="label">label</code></td>
-<td>
-<p>Panel title, axis titles and colour bar title.</p>
-</td></tr>
-<tr><td><code id="cmap">cmap</code></td>
-<td>
-<p>A zplot palette (thermal, tide, anomaly or forest), HCL palette
-name, colour vector or palette function.</p>
-</td></tr>
-<tr><td><code id="limits">limits</code></td>
-<td>
-<p>Increasing pair of colour limits. Values outside use end colours.</p>
-</td></tr>
-<tr><td><code id="contours">contours</code></td>
-<td>
-<p>Optional vector of distinct contour levels in data units.</p>
-</td></tr>
-<tr><td><code id="colour">colour</code></td>
-<td>
-<p>Colours for groups or a single series.</p>
-</td></tr>
-<tr><td><code id="missing">missing</code></td>
-<td>
-<p>Colour for cells with missing values.</p>
-</td></tr>
-<tr><td><code id="max_cells">max_cells</code></td>
-<td>
-<p>Maximum number of values retained for one panel.</p>
-</td></tr>
-<tr><td><code id="sample">sample</code></td>
-<td>
-<p>Optional named maximum cell counts for a field preview,
-e.g. <code>c(lat = 400, lon = 800)</code>. Each consecutive group contributes its
-middle source cell (lower coordinate for even sizes). Limits and contours
-use sampled values. Narrow features and extrema may disappear.</p>
-</td></tr>
-<tr><td><code id="block_cells">block_cells</code></td>
-<td>
-<p>Maximum number of field values per rectangular read.
-For progress or cancellation set option zplot.progress to a function
-of the current block number, total block count and source indices.
-Returning FALSE cancels before fetching the block.
-Coordinate vectors, storage chunks and calculations inside the source
-can require additional memory. The retained panel must fit in memory.</p>
-</td></tr>
-<tr><td><code id="units">units</code></td>
-<td>
-<p>Declare missing measurement units, e.g. <code>"K"</code> or <code>"1"</code> for
-dimensionless values. Convert measurements before changing units.</p>
-</td></tr>
-<tr><td><code id="aspect">aspect</code></td>
-<td>
-<p>For longitude-latitude maps use <code>"auto"</code> for local scaling or
-<code>"equal"</code> for equal lengths per degree. Projected maps always preserve
-equal lengths per projected unit. Other panels fill the available space.</p>
-</td></tr>
-<tr><td><code id="index_contours">index_contours</code></td>
-<td>
-<p>A subset of <code>contours</code> to emphasise with heavier
-lines and automatic labels. Intermediate contours stay unlabelled.</p>
-</td></tr>
-<tr><td><code id="contour_labels">contour_labels</code></td>
-<td>
-<p>Use <code>TRUE</code> for numeric labels on index contours or
-all levels when no index levels are specified. Use <code>FALSE</code> to hide labels.
-To override the automatic selection, supply one
-string per level or a function that converts the levels to strings for
-custom labels. Use an empty string or <code>NA_character_</code> to skip a level.
-By default each continuous line receives at most one label. Use
-<code>zrelief()</code> for repeated labels. Short, sharply curved
-or closely spaced lines may have no suitable position.</p>
-</td></tr>
-<tr><td><code id="contour_colour">contour_colour</code></td>
-<td>
-<p>One colour for the lines and their labels, or one
-colour per level in the order given by <code>contours</code>.</p>
-</td></tr>
-<tr><td><code id="contour_size">contour_size</code></td>
-<td>
-<p>Contour label size in points.</p>
-</td></tr>
-<tr><td><code id="contour_width">contour_width</code>, <code id="index_width">index_width</code></td>
-<td>
-<p>Line widths in R graphics units for
-ordinary contours and index contours, respectively.</p>
-</td></tr>
-<tr><td><code id="time_step">time_step</code></td>
-<td>
-<p>Optional sampling interval for a time axis without
-recorded bounds. Use a positive duration from <code>as.difftime()</code>, or a number
-in days for dates, seconds for date-times and axis units for numeric time.
-Field intervals are centred on the observations. Longer gaps stay blank
-and interrupt lines. Missing field values use the <code>missing</code> colour.
-Without bounds or a step, fields use midpoints and lines join adjacent
-observations. Use explicit bounds for unequal sampling durations.</p>
-</td></tr>
-<tr><td><code id="interpolate">interpolate</code></td>
-<td>
-<p>Display native cells, the nearest centre (<code>"nearest"</code>),
-or use <code>"bilinear"</code> or bounded Hermite <code>"cubic"</code> to interpolate
-continuous measurements before assigning colours. Cell centres determine
-the weights. At outer edges and time gaps the nearest centre on that axis
-sets the value. Incomplete neighbourhoods retain the native cell value.
-Limits, contours and conditions always use the selected measurements.
-Use native cells for categories, flags and significance tests.</p>
-</td></tr>
-<tr><td><code id="bands">bands</code></td>
-<td>
-<p>Optional increasing vector of cut points for filled contours,
-or TRUE for eight bands. See <code>zbands()</code> for colours and interval widths.</p>
-</td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Named comparison options described below. Use full names.</p>
-</td></tr>
-<tr><td><code id="group_order">group_order</code></td>
-<td>
-<p>Use factor levels or the order of first appearance.</p>
-</td></tr>
-<tr><td><code id="colour_by">colour_by</code></td>
-<td>
-<p>Optional numeric column or measurement vector for scatter colours.</p>
-</td></tr>
-<tr><td><code id="scale">scale</code></td>
-<td>
-<p>Field defining the scatter scale.</p>
-</td></tr>
-<tr><td><code id="summary">summary</code></td>
-<td>
-<p>With sample, use the central cell or aggregate all valid cells
-in each bin by mean, minimum or maximum. Aggregates retain valid counts.</p>
-</td></tr>
-<tr><td><code id="size_by">size_by</code></td>
-<td>
-<p>Optional column or numeric vector for symbol area in a scatter plot.</p>
-</td></tr>
-<tr><td><code id="size_max">size_max</code></td>
-<td>
-<p>Maximum value for the area scale. The largest symbol has a diameter of 4 mm.</p>
+<p>Individual settings such as <code>cmap</code>, <code>title</code>, <code>contours</code> or
+<code>ncol</code>. You can combine these with the groups below. Specify each
+setting once. Each group accepts a named list or the corresponding helper.</p>
 </td></tr>
 <tr><td><code id="panels">panels</code></td>
 <td>
@@ -267,10 +108,30 @@ after the selected dimensions. Longitude and latitude also accept
 <code>lon</code> and <code>lat</code>. Each row selects one combination of coordinates.
 An optional <code>site</code> column gives the default titles.</p>
 </td></tr>
-<tr><td><code id="strokes">strokes</code></td>
+<tr><td><code id="appearance">appearance</code></td>
 <td>
-<p>A weight name or a specification from <code>zstrokes()</code>. New panels
-use the zplot.strokes option by default.</p>
+<p>Series colours, contour lines and labels, and stroke
+weights. See <code>zplot_appearance()</code>.</p>
+</td></tr>
+<tr><td><code id="scales">scales</code></td>
+<td>
+<p>Colour palette and limits, measurement units and symbol
+sizes. See <code>zplot_scales()</code>.</p>
+</td></tr>
+<tr><td><code id="annotations">annotations</code></td>
+<td>
+<p>Titles, axis labels and reference lines.
+See <code>zplot_annotations()</code>.</p>
+</td></tr>
+<tr><td><code id="layout">layout</code></td>
+<td>
+<p><code>"panels"</code> or <code>"overlay"</code> for series comparisons, or
+settings for aspect, shared axes and station maps. See <code>zplot_layout()</code>.</p>
+</td></tr>
+<tr><td><code id="sampling">sampling</code></td>
+<td>
+<p>Grid resolution, interpolation, time gaps and station
+tolerance. See <code>zplot_sampling()</code>.</p>
 </td></tr>
 </table>
 
@@ -278,8 +139,8 @@ use the zplot.strokes option by default.</p>
 <h3>Details</h3>
 
 <p>Series, scatter plots and sections have major gridlines at the labelled
-ticks. Maps and other fields do not. Set <code>grid</code> in the returned panel to
-<code>TRUE</code> or <code>FALSE</code> to choose the gridlines, for example <code>p$grid &lt;- FALSE</code>.
+ticks. Maps and other fields omit gridlines by default. Set <code>grid = FALSE</code>
+to hide gridlines or <code>grid = TRUE</code> to draw gridlines.
 </p>
 
 
@@ -336,6 +197,8 @@ colours (requires sf and maps), or supply a projected WGS84 <code>zbasemap()</co
       contour_labels = TRUE)
 zplot(iris, "Sepal.Length", "Petal.Length", group = "Species")
 zplot(1:20, sqrt(1:20))
+elevation &lt;- zplot_scales(cmap = "forest", limits = c(90, 200))
+zplot(volcano, scales = elevation, label = "Elevation (m)")
 a &lt;- array(1:24, c(3, 4, 2))
 axes &lt;- list(lat = 1:3, lon = 10:13, month = 1:2)
 zplot(a, coords = axes, panels = list(month = 1:2))

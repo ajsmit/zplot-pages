@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "6c6171625dbf257d3671124058edfc9d89631316", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "f43250dc14a19a5b415d91477e30fea07c0f5472", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
@@ -21,6 +21,33 @@ sites
 If you supply a data frame, **zplot** draws a scatter plot. Use `type = "line"` to join the observations in the order of the rows. The line is broken wherever a measurement is missing.
 
 ![Iris dimensions by species and a daily ozone series with gaps](img/observations.png)
+
+## Reuse plot settings
+
+If you only want to change a colour or add a label, pass the setting directly to `zplot()`. When you compare several maps, you may want to keep the colours and contour levels the same. Define the settings once, then reuse the lists.
+
+```r
+elevation <- zplot_scales(cmap = "forest", limits = c(90, 200))
+contour_lines <- zplot_appearance(
+  contours = seq(100, 180, 10),
+  index_contours = 140
+)
+
+zplot(volcano, scales = elevation, appearance = contour_lines,
+      label = "Elevation (m)")
+```
+
+Type `zplot_` in an R editor with completion to find the settings for each group. The helpers return named lists. You can also supply a list directly, as in `zplot(volcano, scales = list(cmap = "forest"))`.
+
+| To change | Use | Settings include |
+| --- | --- | --- |
+| Line weights, gridlines and contours | `appearance = zplot_appearance(...)` | `strokes`, `grid`, `contours`, `contour_labels` |
+| Colours for measured values and symbol sizes | `scales = zplot_scales(...)` | `cmap`, `limits`, `colour_by`, `size_by` |
+| Titles, labels and reference lines | `annotations = zplot_annotations(...)` | `title`, `xlab`, `ylab`, `label`, `reference` |
+| Panel arrangement and shared axes | `layout = zplot_layout(...)` | `mode`, `ncol`, `share`, `locator`, `aspect` |
+| Grid resolution and selection tolerance | `sampling = zplot_sampling(...)` | `sample`, `summary`, `interpolate`, `tolerance` |
+
+Give each setting once. If you supply `limits` directly and in `scales`, the call stops so that you can choose which limits to use. Omitted settings keep their usual defaults. You can reuse an appearance with different scales or apply the same annotations to several records.
 
 ## Stroke weights for figures and maps
 
@@ -353,10 +380,11 @@ sites <- data.frame(
   lat = c(-16.025, -17.025, -18.025)
 )
 period <- list(time = as.Date(c("2019-11-01", "2019-11-30")))
-zplot(sst, locations = sites, at = period, titles = "site",
-        ncol = 1, share = "both", ylab = "SST (°C)")
-zplot(sst, locations = sites, at = period, layout = "overlay",
-        ylab = "SST (°C)", reference = 20, locator = TRUE)
+temperature <- zplot_annotations(ylab = "SST (°C)", reference = 20)
+zplot(sst, locations = sites, at = period, annotations = temperature,
+      layout = zplot_layout(ncol = 1, share = "both"))
+zplot(sst, locations = sites, at = period, annotations = temperature,
+      layout = zplot_layout(mode = "overlay", locator = TRUE))
 ```
 
 Use `share = "x"` to give each station a separate temperature range. The automatic locator requires **sf** and **maps**. For a station between cell centres, set `tolerance` in degrees on each geographic axis. Check the selected coordinates in `fig$panels[[1]]$selection` after assigning the result to `fig`.

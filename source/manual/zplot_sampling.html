@@ -1,0 +1,119 @@
+<!DOCTYPE html><html><head><title>R: Select grid cells and control display resolution</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zplot_sampling {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Select grid cells and control display resolution</h2>
+
+<h3>Description</h3>
+
+<p>Supply the result to <code>sampling</code> in <code>zplot()</code>. Only settings you supply
+are stored. Omitted settings keep their usual plotting defaults.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zplot_sampling(
+  ...,
+  sample = NULL,
+  summary = NULL,
+  interpolate = NULL,
+  time_step = NULL,
+  tolerance = NULL,
+  max_cells = NULL,
+  block_cells = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Use the full argument names listed below.</p>
+</td></tr>
+<tr><td><code id="sample">sample</code></td>
+<td>
+<p>Optional named maximum cell counts for a field preview,
+e.g. <code>c(lat = 400, lon = 800)</code>. Each consecutive group contributes its
+middle source cell (lower coordinate for even sizes). Limits and contours
+use sampled values. Narrow features and extrema may disappear.</p>
+</td></tr>
+<tr><td><code id="summary">summary</code></td>
+<td>
+<p>With sample, use the central cell or aggregate all valid cells
+in each bin by mean, minimum or maximum. Aggregates retain valid counts.</p>
+</td></tr>
+<tr><td><code id="interpolate">interpolate</code></td>
+<td>
+<p>Display native cells, the nearest centre (<code>"nearest"</code>),
+or use <code>"bilinear"</code> or bounded Hermite <code>"cubic"</code> to interpolate
+continuous measurements before assigning colours. Cell centres determine
+the weights. At outer edges and time gaps the nearest centre on that axis
+sets the value. Incomplete neighbourhoods retain the native cell value.
+Limits, contours and conditions always use the selected measurements.
+Use native cells for categories, flags and significance tests.</p>
+</td></tr>
+<tr><td><code id="time_step">time_step</code></td>
+<td>
+<p>Optional sampling interval for a time axis without
+recorded bounds. Use a positive duration from <code>as.difftime()</code>, or a number
+in days for dates, seconds for date-times and axis units for numeric time.
+Field intervals are centred on the observations. Longer gaps stay blank
+and interrupt lines. Missing field values use the <code>missing</code> colour.
+Without bounds or a step, fields use midpoints and lines join adjacent
+observations. Use explicit bounds for unequal sampling durations.</p>
+</td></tr>
+<tr><td><code id="tolerance">tolerance</code></td>
+<td>
+<p>For repeated geographic selections, choose the nearest
+centre within this many degrees on each axis. Ties raise an error.
+Zero requires exact equality. The default allows grid rounding.</p>
+</td></tr>
+<tr><td><code id="max_cells">max_cells</code></td>
+<td>
+<p>Maximum number of values retained for one panel.</p>
+</td></tr>
+<tr><td><code id="block_cells">block_cells</code></td>
+<td>
+<p>Maximum number of field values per rectangular read.
+For progress or cancellation set option zplot.progress to a function
+of the current block number, total block count and source indices.
+Returning FALSE cancels before fetching the block.
+Coordinate vectors, storage chunks and calculations inside the source
+can require additional memory. The retained panel must fit in memory.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A named list of settings for <code>zplot()</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>preview &lt;- zplot_sampling(sample = c(y = 40, x = 30), summary = "mean")
+zplot(volcano, sampling = preview)
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>
+
+</div>
+</body></html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html><html><head><title>R: Arrange comparisons and set the aspect ratio</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zplot_layout {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Arrange comparisons and set the aspect ratio</h2>
+
+<h3>Description</h3>
+
+<p>Supply the result to <code>layout</code> in <code>zplot()</code>. Only settings you supply
+are stored. Omitted settings keep their usual plotting defaults.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zplot_layout(
+  ...,
+  mode = NULL,
+  ncol = NULL,
+  share = NULL,
+  inner = NULL,
+  locator = NULL,
+  aspect = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Use the full argument names listed below.</p>
+</td></tr>
+<tr><td><code id="mode">mode</code></td>
+<td>
+<p>Draw series in separate panels (<code>"panels"</code>, the default) or
+on shared axes (<code>"overlay"</code>). The direct form is <code>layout = "overlay"</code>.</p>
+</td></tr>
+<tr><td><code id="ncol">ncol</code></td>
+<td>
+<p>Number of columns for comparisons (default 2).</p>
+</td></tr>
+<tr><td><code id="share">share</code></td>
+<td>
+<p>Fields share their colour bar by default. Use <code>FALSE</code> for
+separate scales. Series share both axes by default. For separate panels
+use <code>"both"</code>, <code>"x"</code>, <code>"y"</code> or <code>"none"</code>.</p>
+</td></tr>
+<tr><td><code id="inner">inner</code></td>
+<td>
+<p>Repeat labels and axis titles on shared interior axes.</p>
+</td></tr>
+<tr><td><code id="locator">locator</code></td>
+<td>
+<p>Use <code>TRUE</code> to append a station map (requires sf and maps)
+or supply a projected WGS84 <code>zbasemap()</code>.</p>
+</td></tr>
+<tr><td><code id="aspect">aspect</code></td>
+<td>
+<p>For longitude-latitude maps use <code>"auto"</code> for local scaling or
+<code>"equal"</code> for equal lengths per degree. Projected maps always preserve
+equal lengths per projected unit. Other panels fill the available space.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A named list of settings for <code>zplot()</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>rows &lt;- zplot_layout(ncol = 1, share = "both")
+zplot(matrix(1:10, 5), coords = list(day = 1:5, site = 1:2),
+      panels = list(site = 1:2), layout = rows)
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>
+
+</div>
+</body></html>

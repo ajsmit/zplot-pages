@@ -82,6 +82,11 @@ zpeaks
 zphase
 zpick
 zplot
+zplot_annotations
+zplot_appearance
+zplot_layout
+zplot_sampling
+zplot_scales
 zpolar
 zpolygon_hatch
 zproject
