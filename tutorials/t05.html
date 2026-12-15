@@ -11,20 +11,24 @@
 <p>Providing <code>units = "degC"</code> has a practical benefit. When we ask <strong>zplot</strong> for a shared colour key later, it compares the units of the two panels first.</p>
 <pre><code>library(zplot)
 # A simulated field with a warm centre
-u &lt;- seq(-2,2,length.out=41)
-v &lt;- outer(u,u,function(y,x) 14+4*exp(-(x^2+y^2)))
+u &lt;- seq(-2, 2, length.out = 41)
+v &lt;- outer(u, u, function(y, x) 14 + 4 * exp(-(x^2 + y^2)))
 # Use the same palette, units and limits each time
-panel &lt;- function(a,title) zplot(a,units=&quot;degC&quot;,cmap=&quot;thermal&quot;,
-  label=&quot;Temperature (°C)&quot;,title=title,limits=c(14,20))</code></pre>
+panel &lt;- function(a, title) {
+  zplot(a,
+    units = &quot;degC&quot;, cmap = &quot;thermal&quot;,
+    label = &quot;Temperature (°C)&quot;, title = title, limits = c(14, 20)
+  )
+}</code></pre>
 <h2>Use one scale for both surveys</h2><p>The second survey is the first with two degrees added to every cell. Both panels use the limits 14 to 20 °C, and <code>share = TRUE</code> draws a single colour key for both surveys.</p>
 <p>What do you think would happen if each panel had its own limits? Each would extend from its own minimum to its own maximum, and the two maps would look identical. The increase of 2 °C would be visible only in the numbers on the two keys.</p>
 <pre><code># The second survey is 2 °C warmer
-a &lt;- panel(v,&quot;First survey&quot;)
-b &lt;- panel(v+2,&quot;Second survey&quot;)
+a &lt;- panel(v, &quot;First survey&quot;)
+b &lt;- panel(v + 2, &quot;Second survey&quot;)
 # Draw one colour key for both panels
-fig &lt;- zfigure(a,b,share=TRUE,ncol=2,font=9)
+fig &lt;- zfigure(a, b, share = TRUE, ncol = 2, font = 9)
 # Check the smallest and largest difference
-print(range(b$z-a$z))
+print(range(b$z - a$z))
 print(fig)</code></pre>
 <figure><a href="../img/t05.png"><img src="../img/t05.png" alt="Simulated temperature in two surveys with a shared colour scale. The second survey is 2 °C warmer in every cell."></a><figcaption>Figure 1: Simulated temperature in two surveys with a shared colour scale. The second survey is 2 °C warmer in every cell.</figcaption></figure><p>With shared limits, the second survey is warmer everywhere, and we can see the difference at the centre as well as near the edges.</p>
 <p>The choice of palette depends on what you plot. Absolute temperatures are ordered from low to high, so a sequential palette is suitable. A map of differences usually has a meaningful midpoint at zero, and for such a map we use a diverging palette. You have seen the same rule in the Tangled Bank chapter on colour (see the link below).</p>
@@ -32,11 +36,11 @@ print(fig)</code></pre>
 <div class="callout"><h3>Do this now</h3><p>Suppose that the second instrument reported its temperatures in kelvin. Convert the measurements to degrees Celsius before you calculate the difference, and check that the increase is 2 °C in every cell.</p>
 
 <details><summary>Compare your answer</summary><pre><code># The second survey in kelvin
-kelvin &lt;- v+2+273.15
+kelvin &lt;- v + 2 + 273.15
 # Convert to degrees Celsius, then subtract
-delta &lt;- kelvin-273.15-v
+delta &lt;- kelvin - 273.15 - v
 # Allow for rounding error
-stopifnot(max(abs(delta-2))&lt;1e-10)</code></pre><p>The difference is 2 °C in every cell. To convert kelvin to degrees Celsius, we subtract 273.15 from each value.</p>
+stopifnot(max(abs(delta - 2)) &lt; 1e-10)</code></pre><p>The difference is 2 °C in every cell. To convert kelvin to degrees Celsius, we subtract 273.15 from each value.</p>
 <p>Remember that changing the label on the colour key does not change the numbers in the field. Convert the values first, and then update the units and the label. In the next group of lessons we will inspect the units in files of environmental data.</p>
 </details></div>
 <a class="button" href="../code/t05.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/08-brewing.html">Tangled Bank · brewing</a></p>

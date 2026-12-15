@@ -13,32 +13,33 @@
 x &lt;- 1:50
 y &lt;- 1:36
 # TRUE within the survey area
-inside &lt;- outer(y,x,function(y,x) x&lt;39+5*sin(y/6))
+inside &lt;- outer(y, x, function(y, x) x &lt; 39 + 5 * sin(y / 6))
 # Simulated counts
-a &lt;- outer(y,x,function(y,x) round(10+8*cos((x+y)/6)))
+a &lt;- outer(y, x, function(y, x) round(10 + 8 * cos((x + y) / 6)))
 # Outside the survey
 a[!inside] &lt;- NA
 # The instrument failed here
-a[12:22,14:18] &lt;- NA
+a[12:22, 14:18] &lt;- NA
 # Counts of zero
-a[5:10,7:13] &lt;- 0</code></pre>
+a[5:10, 7:13] &lt;- 0</code></pre>
 <h2>Mark the instrument failure</h2><p>All of the missing values are first drawn in pale grey. Then <code>zmissing()</code> adds cross-hatching, but only where <code>domain</code> is <code>TRUE</code>. Because we supply <code>inside</code> as the domain, the hatching appears over the failed block and leaves the area beyond the boundary plain.</p>
 <p>Notice that the colour scale starts at zero with <code>limits = c(0, 18)</code>. The zero counts are measurements, so they need a colour of their own.</p>
 <pre><code># Draw all missing values in pale grey
-p &lt;- zplot(a,coords=list(y=y,x=x),limits=c(0,18),label=&quot;Count&quot;,missing=&quot;#E2EAED&quot;)
+p &lt;- zplot(a, coords = list(y = y, x = x), limits = c(0, 18), label = &quot;Count&quot;, missing = &quot;#E2EAED&quot;)
 # Hatch only the missing values inside the survey
-fig &lt;- zmissing(p,domain=inside,by_position=TRUE,cross=TRUE,label=&quot;Instrument gap&quot;)
+fig &lt;- zmissing(p, domain = inside, by_position = TRUE, cross = TRUE, label = &quot;Instrument gap&quot;)
 print(fig)</code></pre>
 <figure><a href="../img/t04.png"><img src="../img/t04.png" alt="Simulated counts within a survey area. Cross-hatching marks the instrument failure and pale grey marks cells outside the survey."></a><figcaption>Figure 1: Simulated counts within a survey area. Cross-hatching marks the instrument failure and pale grey marks cells outside the survey.</figcaption></figure><p>We can now recognise three conditions, namely a zero count, a failed measurement and a cell outside the survey. Can you find each of them in the figure?</p>
 <p>The distinction also affects our calculations. A zero contributes to the mean. A missing value does not, unless you have estimated a replacement. The cross-hatched cells do still belong to the survey area, and we must include them when we report the coverage.</p>
 
 <div class="callout"><h3>Do this now</h3><p>Calculate the fraction of the survey area with valid counts. What would happen to this fraction if you divided by all the cells in the matrix instead?</p>
 
-<details><summary>Compare your answer</summary><pre><code># Divide the valid cells by the cells in the survey area
-coverage &lt;- sum(is.finite(a)&amp;inside)/sum(inside)
-print(c(coverage=coverage,zeroes=sum(a==0,na.rm=TRUE)))
+<details><summary>Compare your answer</summary><pre><code># Fraction of the survey area with valid counts
+mean(!is.na(a[inside]))
+# Number of cells with a count of zero
+sum(a == 0, na.rm = TRUE)
 # The failed block has 11 rows and 5 columns
-stopifnot(sum(is.na(a)&amp;inside)==11*5)</code></pre><p>Valid counts cover 96.03% of the survey area, and 42 cells have a count of zero. If we divided by every cell in the matrix, we would include places that were never part of the survey, and the coverage would appear too low.</p>
+stopifnot(sum(is.na(a[inside])) == 11 * 5)</code></pre><p>The mean of a logical vector is the fraction of values that are <code>TRUE</code>, so <code>mean(!is.na(a[inside]))</code> gives us the coverage directly. Valid counts cover 96.03% of the survey area, and 42 cells have a count of zero. If we divided by every cell in the matrix, we would include places that were never part of the survey, and the coverage would appear too low.</p>
 <p>Save the survey area together with your data. Once both kinds of missing cells are stored as <code>NA</code> and the survey area is lost, the data alone cannot show you which cells had a failed instrument.</p>
 </details></div>
 <a class="button" href="../code/t04.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/14-tidier.html">Tangled Bank · tidier</a></p>

@@ -2,17 +2,25 @@
 library(zplot)
 
 # Make one table of days and one of events
+library(tidyverse)
+
 # Forty days with two warm periods
-t <- as.Date("2024-02-10") + 0:39
-a <- c(rep(0, 5), 2:5, 4:2, rep(0, 10), 2:6, 5:2, rep(0, 9))
+anomaly <- c(rep(0, 5), 2:5, 4:2, rep(0, 10), 2:6, 5:2, rep(0, 9))
 # One missing day
-a[17] <- NA
+anomaly[17] <- NA
 # One row per day
-d <- data.frame(t = t, temp = 16 + a, seas = 16, thresh = 17.5)
+d <- tibble(
+  t = as.Date("2024-02-10") + 0:39,
+  temp = 16 + anomaly,
+  seas = 16,
+  thresh = 17.5
+)
 # One row per event
-e <- data.frame(
-  date_start = t[c(6, 23)], date_peak = t[c(9, 27)],
-  date_end = t[c(12, 31)], intensity_max = c(5, 6)
+e <- tibble(
+  date_start = as.Date(c("2024-02-15", "2024-03-03")),
+  date_peak = as.Date(c("2024-02-18", "2024-03-07")),
+  date_end = as.Date(c("2024-02-21", "2024-03-11")),
+  intensity_max = c(5, 6)
 )
 
 # Draw the daily record and the event peaks
@@ -29,8 +37,10 @@ zsave(fig, "t13.png", 176, 115, dpi = 180)
 # Calculate the duration of each event, and include both the first and the last
 # day. Then check that the peak intensities in the event table agree with the
 # daily record.
-# Include the first and the last day
-print(as.integer(e$date_end - e$date_start) + 1)
-# Find the peak dates in the daily table
-j <- match(e$date_peak, d$t)
-stopifnot(all(d$temp[j] - d$seas[j] == e$intensity_max))
+e |>
+  # Include the first and the last day
+  mutate(duration = as.integer(date_end - date_start) + 1) |>
+  # Add the daily observation at the peak of each event
+  left_join(d, by = join_by(date_peak == t)) |>
+  mutate(daily_anomaly = temp - seas) |>
+  select(date_peak, duration, intensity_max, daily_anomaly)

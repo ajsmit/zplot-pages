@@ -4,8 +4,8 @@ library(zplot)
 # Make a flow with a known direction
 x <- -10:10
 # Eastward and northward components
-u <- outer(x, x, function(y, x) -y + 0 * x)
-v <- outer(x, x, function(y, x) x + 0 * y)
+u <- outer(x, x, function(y, x) -y)
+v <- outer(x, x, function(y, x) x)
 # Speed, whatever the direction
 speed <- sqrt(u^2 + v^2)
 # Components 5 units east of the centre

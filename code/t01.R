@@ -18,7 +18,7 @@ y <- north[ij[1]]
 # Plot the elevations and mark the highest point
 # Create a plot of the volcano data with contours and mark the highest point
 p <- zplot(
-  h[, ncol(h):1], # an array with the western edge on the left
+  z, # an array with the western edge on the left
   coords = list(y = north, x = east),
   xlab = "Easting (m)",
   ylab = "Northing (m)",

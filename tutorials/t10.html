@@ -8,29 +8,30 @@
 <span class="tag">Lesson 10 of 15   /   Building analyses</span><h1>Agreement among ensemble members</h1><p class="lead">How many model runs indicate a positive anomaly at a particular place? Climate studies often combine many runs, called an ensemble, and mark the cells in which most of the runs agree.</p><p>Missing runs make the answer more difficult. If all the available runs are positive, the fraction is one. But were there 12 runs or only two? We must count the available runs before we interpret the fraction.</p>
 <p class="fine">For this lesson you need zplot. <a href="../design.html#installation">Setup instructions</a></p>
 <h2>Count the available runs</h2><p>We simulate 12 runs by adding random variation to one spatial pattern. Then we remove ten of the runs from a corner of the map, which leaves only two.</p>
-<p>The code calculates two matrices. In <code>n</code> we have the number of available runs in each cell, and in <code>f</code> the fraction of those runs with a value above zero. The same steps apply to a real ensemble, provided that all the runs have the same units.</p>
+<p>The code calculates two matrices. In <code>n</code> we have the number of available runs in each cell, and in <code>f</code> the fraction of those runs with a value above zero. In both cases, <code>apply()</code> with <code>1:2</code> repeats the calculation for every row and column, i.e. for every cell of the map. The same steps apply to a real ensemble, provided that all the runs have the same units.</p>
 <pre><code>library(zplot)
 # Make the random numbers reproducible
 set.seed(95)
-u &lt;- seq(-2,2,length.out=40)
+u &lt;- seq(-2, 2, length.out = 40)
 # One spatial pattern with 12 noisy runs
-mu &lt;- outer(u,u,function(y,x) sin(2*x)*cos(y))
-a &lt;- replicate(12,mu+matrix(rnorm(length(mu),sd=.6),40))
+mu &lt;- outer(u, u, function(y, x) sin(2 * x) * cos(y))
+a &lt;- replicate(12, mu + matrix(rnorm(length(mu), sd = .6), 40))
 # Remove ten runs from one corner
-a[1:12,1:10,1:10] &lt;- NA
-# Count the available runs, then the fraction above zero
-n &lt;- apply(is.finite(a),1:2,sum)
-f &lt;- apply(a&gt;0,1:2,sum,na.rm=TRUE)/n</code></pre>
+a[1:12, 1:10, 1:10] &lt;- NA
+# Number of available runs in each cell
+n &lt;- apply(!is.na(a), 1:2, sum)
+# Fraction of the available runs above zero
+f &lt;- apply(a &gt; 0, 1:2, mean, na.rm = TRUE)</code></pre>
 <h2>Draw the rule on the map</h2><p>The colours show the mean of the available runs. We add dots with <code>zstipple()</code> where two conditions are both true, namely that at least nine runs are available and that at least 75% of these are positive.</p>
 <p>Cells with fewer than nine runs receive white hatching from <code>zhatch()</code>. Without the hatching, a cell with no dots could mean poor agreement or too few runs, and we would not know which.</p>
 <pre><code># The mean of the available runs
-m &lt;- apply(a,1:2,mean,na.rm=TRUE)
-p &lt;- zplot(m,cmap=&quot;anomaly&quot;,limits=c(-1.5,1.5),label=&quot;Mean simulated change&quot;)
+m &lt;- apply(a, 1:2, mean, na.rm = TRUE)
+p &lt;- zplot(m, cmap = &quot;anomaly&quot;, limits = c(-1.5, 1.5), label = &quot;Mean simulated change&quot;)
 # Enough runs, and enough agreement
-keep &lt;- n&gt;=9 &amp; f&gt;=.75
+keep &lt;- n &gt;= 9 &amp; f &gt;= .75
 # Dots for agreement, hatching for too few runs
-fig &lt;- zstipple(p,keep,&quot;At least 75% positive&quot;,by_position=TRUE) |&gt;
-  zhatch(n&lt;9,&quot;Fewer than 9 runs&quot;,by_position=TRUE,colour=&quot;white&quot;)
+fig &lt;- zstipple(p, keep, &quot;At least 75% positive&quot;, by_position = TRUE) |&gt;
+  zhatch(n &lt; 9, &quot;Fewer than 9 runs&quot;, by_position = TRUE, colour = &quot;white&quot;)
 print(fig)</code></pre>
 <figure><a href="../img/t10.png"><img src="../img/t10.png" alt="Mean of 12 simulated runs. Dots mark cells with at least nine runs of which at least 75% are positive. White hatching marks cells with fewer than nine runs."></a><figcaption>Figure 1: Mean of 12 simulated runs. Dots mark cells with at least nine runs of which at least 75% are positive. White hatching marks cells with fewer than nine runs.</figcaption></figure><p>Dots cover much of the area with a positive mean, and the hatched corner identifies the cells where we have too few runs to judge.</p>
 <p>Agreement is a description of the runs that we have. It is different from a test of statistical significance, for which we need a null hypothesis and a model of how the runs were sampled. State your rule in the key or the caption, as we did here, so that nobody mistakes the dots for a <em>p</em>-value.</p>
@@ -38,10 +39,13 @@ print(fig)</code></pre>
 <div class="callout"><h3>Do this now</h3><p>Divide by all 12 runs instead of the available runs. In how many cells does the fraction change? How many cells have dots under the original rule?</p>
 
 <details><summary>Compare your answer</summary><pre><code># Divide by all 12 runs
-fixed &lt;- apply(a&gt;0,1:2,sum,na.rm=TRUE)/12
-print(c(changed=sum(fixed!=f),retained=sum(keep)))
+fixed &lt;- apply(a &gt; 0, 1:2, sum, na.rm = TRUE) / 12
+# Cells in which the fraction changes (allow for rounding error)
+sum(abs(fixed - f) &gt; 1e-9)
+# Cells with dots under the original rule
+sum(keep)
 # No dots where there are too few runs
-stopifnot(!any(keep[n&lt;9]))</code></pre><p>The fraction changes in 80 cells, all of them in the corner with missing runs. The original rule places dots in 353 cells.</p>
+stopifnot(!any(keep[n &lt; 9]))</code></pre><p>The fraction changes in 80 cells, all of them in the corner with missing runs. The original rule places dots in 353 cells.</p>
 <p>Which of the two fractions is correct? The answer depends on why the runs are missing. Find out what happened to them, and then explain your choice in terms of the question that you want to answer.</p>
 </details></div>
 <a class="button" href="../code/t10.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/08-brewing.html">Tangled Bank · brewing</a></p>

@@ -25,8 +25,9 @@ zsave(fig, "t04.png", 176, 115, dpi = 180)
 
 # Calculate the fraction of the survey area with valid counts. What would happen
 # to this fraction if you divided by all the cells in the matrix instead?
-# Divide the valid cells by the cells in the survey area
-coverage <- sum(is.finite(a) & inside) / sum(inside)
-print(c(coverage = coverage, zeroes = sum(a == 0, na.rm = TRUE)))
+# Fraction of the survey area with valid counts
+mean(!is.na(a[inside]))
+# Number of cells with a count of zero
+sum(a == 0, na.rm = TRUE)
 # The failed block has 11 rows and 5 columns
-stopifnot(sum(is.na(a) & inside) == 11 * 5)
+stopifnot(sum(is.na(a[inside])) == 11 * 5)

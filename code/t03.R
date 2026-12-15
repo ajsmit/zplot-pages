@@ -6,10 +6,12 @@ library(zplot)
 y <- 0:20
 x <- 0:30
 day <- 1:15
-# One matrix for each day, combined in an array
-a <- simplify2array(lapply(day, function(d) {
+# The patch on one day, as a matrix
+patch <- function(d) {
   outer(y, x, function(y, x) exp(-((x - d - 5)^2 + (y - 10)^2) / 18))
-}))
+}
+# Repeat for every day and combine the matrices in an array
+a <- sapply(day, patch, simplify = "array")
 # Rows, columns and days
 print(dim(a))
 

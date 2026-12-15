@@ -14,7 +14,7 @@
 f &lt;- rzarr::zarr_example_netcdf(&quot;profiles&quot;)
 nc &lt;- ncdf4::nc_open(f)
 # Print the first values of each dimension
-print(lapply(nc$dim,function(d) head(d$vals)))
+print(lapply(nc$dim, function(d) head(d$vals)))
 # Check the unit of temperature
 print(nc$var$temperature$units)
 # Keep the second longitude, then close the file
@@ -23,13 +23,17 @@ ncdf4::nc_close(nc)</code></pre>
 <h2>Keep latitude and depth</h2><p>The function <code>section()</code> fixes the longitude and the month with <code>index = list(lon = 2, time = i)</code>. Latitude and depth remain, and they become the two axes.</p>
 <p>We also add three labelled contours. Each contour joins positions that have the same temperature, so we can compare its depth in January with its depth in July. Start with a single latitude, such as 34°S, before you compare the entire section.</p>
 <pre><code># Fix the longitude and the month
-section &lt;- function(i,name) zplot(f,variable=&quot;temperature&quot;,
-  index=list(lon=2,time=i),title=name,contours=c(285,288,290),
-  contour_labels=TRUE,label=&quot;Potential temperature (K)&quot;,cmap=&quot;tide&quot;)
+section &lt;- function(i, name) {
+  zplot(f,
+    variable = &quot;temperature&quot;,
+    index = list(lon = 2, time = i), title = name, contours = c(285, 288, 290),
+    contour_labels = TRUE, label = &quot;Potential temperature (K)&quot;, cmap = &quot;tide&quot;
+  )
+}
 # The first and seventh months
-jan &lt;- section(1,&quot;January 2020&quot;)
-jul &lt;- section(7,&quot;July 2020&quot;)
-fig &lt;- zfigure(jan,jul,ncol=2,share=TRUE,font=9)
+jan &lt;- section(1, &quot;January 2020&quot;)
+jul &lt;- section(7, &quot;July 2020&quot;)
+fig &lt;- zfigure(jan, jul, ncol = 2, share = TRUE, font = 9)
 print(fig)</code></pre>
 <figure><a href="../img/t06.png"><img src="../img/t06.png" alt="GODAS potential temperature along 13.5°E in January and July 2020. White contours mark 285, 288 and 290 K."></a><figcaption>Figure 1: GODAS potential temperature along 13.5°E in January and July 2020. White contours mark 285, 288 and 290 K.</figcaption></figure><p>The surface is at the top of the figure and depth increases downwards, as we expect for a depth section. Compare the depths on the axis with the values that you printed from the file.</p>
 <p>How deep is the 290 K contour at 34°S in each month? You may also notice that the 285 K contour ends inside the panel. A contour ends where it reaches the edge of the data or a missing cell.</p>
@@ -37,9 +41,9 @@ print(fig)</code></pre>
 <div class="callout"><h3>Do this now</h3><p>Select the same longitude by its coordinate instead of its position. Do the two methods return identical values for January?</p>
 
 <details><summary>Compare your answer</summary><pre><code># Select the longitude by its coordinate
-p &lt;- zplot(f,variable=&quot;temperature&quot;,at=list(lon=lon),index=list(time=1))
+p &lt;- zplot(f, variable = &quot;temperature&quot;, at = list(lon = lon), index = list(time = 1))
 # Compare with the January section above
-stopifnot(identical(p$z,jan$z))
+stopifnot(identical(p$z, jan$z))
 print(lon)</code></pre><p>Yes, the two matrices are identical, including the missing values. Position two on the longitude axis is at 13.5°E.</p>
 <p>Both methods are useful, but a position depends on the file. If somebody gives you a smaller copy of the grid, the second longitude may be somewhere else. State the longitude in your caption, and others will be able to find the same section in any copy of the data.</p>
 </details></div>

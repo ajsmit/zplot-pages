@@ -24,11 +24,11 @@ z &lt;- h[, ncol(h):1] # western edge on the left, as plotted
 ij &lt;- arrayInd(which.max(z), dim(z)) # row and column of the maximum
 x &lt;- east[ij[2]]
 y &lt;- north[ij[1]]</code></pre>
-<h2>Plot the elevations and mark the highest point</h2><p>We supply the matrix with its columns reversed and the coordinates of its rows (<code>y</code>) and columns (<code>x</code>). Contours are drawn every 10 m. With <code>index_contours = 140</code>, the 140 m contour is heavier than the others, which makes it easy to follow around the hill. <code>contour_labels = TRUE</code> adds the elevation, but only to the index contour. If you would like a label on every contour, remove the <code>index_contours</code> line.</p>
+<h2>Plot the elevations and mark the highest point</h2><p>We supply <code>z</code>, the matrix with its columns reversed, and the coordinates of its rows (<code>y</code>) and columns (<code>x</code>). Contours are drawn every 10 m. With <code>index_contours = 140</code>, the 140 m contour is heavier than the others, which makes it easy to follow around the hill. <code>contour_labels = TRUE</code> adds the elevation, but only to the index contour. If you would like a label on every contour, remove the <code>index_contours</code> line.</p>
 <p><code>zplot()</code> returns the figure as an object, here called <code>p</code>. We then use <code>zmark()</code> to add a white point at the position that we calculated.</p>
 <pre><code># Create a plot of the volcano data with contours and mark the highest point
 p &lt;- zplot(
-  h[, ncol(h):1], # an array with the western edge on the left
+  z, # an array with the western edge on the left
   coords = list(y = north, x = east),
   xlab = &quot;Easting (m)&quot;,
   ylab = &quot;Northing (m)&quot;,
@@ -47,8 +47,8 @@ print(fig)</code></pre>
 <div class="callout"><h3>Do this now</h3><p>Find the elevation in the north-west corner of the plotted matrix. Which entry in the original matrix has the same value?</p>
 
 <details><summary>Compare your answer</summary><pre><code># North is the last row and west is the last column of the original
-stopifnot(p$z[nrow(h),1]==h[nrow(h),ncol(h)])
-print(h[nrow(h),ncol(h)])</code></pre><p>The elevation in the north-west corner is 94 m, and the same value is in row 87, column 61 of the original matrix. The highest cell is 195 m, in row 20 and column 31. Its column number is the same in both matrices, because column 31 is in the middle of the 61 columns.</p>
+stopifnot(p$z[nrow(h), 1] == h[nrow(h), ncol(h)])
+print(h[nrow(h), ncol(h)])</code></pre><p>The elevation in the north-west corner is 94 m, and the same value is in row 87, column 61 of the original matrix. The highest cell is 195 m, in row 20 and column 31. Its column number is the same in both matrices, because column 31 is in the middle of the 61 columns.</p>
 <p>Now change the grid spacing and try a different corner. The elevation should stay the same while the distances change.</p>
 <p>Always confirm the orientation of a grid with its source before you interpret the direction of a slope. In the next lesson, the order of the rows has a different meaning.</p>
 </details></div>

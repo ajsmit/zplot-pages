@@ -11,22 +11,26 @@
 <p>The vector <code>u</code> has a spacing of 0.125, and we will use it for the finer grid. The contour levels and colour limits are fixed now so that the figures we draw later are comparable.</p>
 <pre><code>library(zplot)
 # The height of the ridge at any position
-ridge &lt;- function(y,x) exp(-((x-.5*y)^2)/2)*cos(y/2)
+ridge &lt;- function(y, x) exp(-((x - .5 * y)^2) / 2) * cos(y / 2)
 # The survey grid, then the finer grid
-x &lt;- seq(-4,4,1)
-u &lt;- seq(-4,4,.125)
+x &lt;- seq(-4, 4, 1)
+u &lt;- seq(-4, 4, .125)
 # Sample the ridge at the survey positions
-p &lt;- zplot(outer(x,x,ridge),coords=list(y=x,x=x),units=&quot;1&quot;,
-           contours=c(-.2,.2,.6),limits=c(-1,1),cmap=&quot;anomaly&quot;)</code></pre>
+p &lt;- zplot(outer(x, x, ridge),
+  coords = list(y = x, x = x), units = &quot;1&quot;,
+  contours = c(-.2, .2, .6), limits = c(-1, 1), cmap = &quot;anomaly&quot;
+)</code></pre>
 <h2>Compare the surfaces at the same positions</h2><p><code>zregrid()</code> with <code>method = "bilinear"</code> estimates a height at each position of the finer grid from the surrounding observations. We then calculate the true height at the same positions with <code>outer(u, u, ridge)</code>.</p>
 <p>Before you look at the numbers, study the two panels below. Where along the ridge do you expect the largest error?</p>
 <pre><code># Estimate the height on the finer grid
-fine &lt;- zregrid(p,x=u,y=u,method=&quot;bilinear&quot;)
+fine &lt;- zregrid(p, x = u, y = u, method = &quot;bilinear&quot;)
 # Calculate the true height at the same positions
-truth &lt;- outer(u,u,ridge)
-q &lt;- zplot(truth,coords=list(y=u,x=u),units=&quot;1&quot;,limits=c(-1,1),
-           contours=c(-.2,.2,.6),cmap=&quot;anomaly&quot;)
-fig &lt;- zfigure(fine,q,ncol=2,share=TRUE,font=9,title=&quot;Interpolation and known surface&quot;)
+truth &lt;- outer(u, u, ridge)
+q &lt;- zplot(truth,
+  coords = list(y = u, x = u), units = &quot;1&quot;, limits = c(-1, 1),
+  contours = c(-.2, .2, .6), cmap = &quot;anomaly&quot;
+)
+fig &lt;- zfigure(fine, q, ncol = 2, share = TRUE, font = 9, title = &quot;Interpolation and known surface&quot;)
 print(fig)</code></pre>
 <figure><a href="../img/t09.png"><img src="../img/t09.png" alt="A simulated ridge interpolated from a coarse grid (left) and calculated directly (right). White contours mark -0.2, 0.2 and 0.6."></a><figcaption>Figure 1: A simulated ridge interpolated from a coarse grid (left) and calculated directly (right). White contours mark -0.2, 0.2 and 0.6.</figcaption></figure><p>The interpolated contours have corners, whereas the true contours are smooth curves. Both panels have the same number of cells, but the left panel was calculated from only 81 observations.</p>
 <p>So, the appearance of a contour is a poor guide to its accuracy. To measure the error, we need to subtract one surface from the other, cell by cell.</p>
@@ -34,10 +38,10 @@ print(fig)</code></pre>
 <div class="callout"><h3>Do this now</h3><p>Confirm that interpolation returns the original values at the survey positions. Then calculate the largest absolute error on the finer grid.</p>
 
 <details><summary>Compare your answer</summary><pre><code># Find the survey positions in the finer grid
-i &lt;- match(x,u)
-stopifnot(max(abs(fine$z[i,i]-p$z))&lt;1e-9)
+i &lt;- match(x, u)
+stopifnot(max(abs(fine$z[i, i] - p$z)) &lt; 1e-9)
 # The largest error anywhere on the finer grid
-print(max(abs(fine$z-truth)))</code></pre><p>The largest absolute error is ca. 0.150, compared with a maximum ridge height of 1. It occurs between the observations near the top of the ridge, where the surface is strongly curved. At the survey positions the error is zero apart from rounding.</p>
+print(max(abs(fine$z - truth)))</code></pre><p>The largest absolute error is ca. 0.150, compared with a maximum ridge height of 1. It occurs between the observations near the top of the ridge, where the surface is strongly curved. At the survey positions the error is zero apart from rounding.</p>
 <p>Smoothing is a different operation. It replaces each value with an average of its neighbours, so the values at the survey positions may change too. Try this with <code>zsmooth(p, 1)</code> and compare the result with <code>p$z</code>.</p>
 </details></div>
 <a class="button" href="../code/t09.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/10-mapping_style.html">Tangled Bank · mapping style</a></p>

@@ -10,9 +10,10 @@ mu <- outer(u, u, function(y, x) sin(2 * x) * cos(y))
 a <- replicate(12, mu + matrix(rnorm(length(mu), sd = .6), 40))
 # Remove ten runs from one corner
 a[1:12, 1:10, 1:10] <- NA
-# Count the available runs, then the fraction above zero
-n <- apply(is.finite(a), 1:2, sum)
-f <- apply(a > 0, 1:2, sum, na.rm = TRUE) / n
+# Number of available runs in each cell
+n <- apply(!is.na(a), 1:2, sum)
+# Fraction of the available runs above zero
+f <- apply(a > 0, 1:2, mean, na.rm = TRUE)
 
 # Draw the rule on the map
 # The mean of the available runs
@@ -30,6 +31,9 @@ zsave(fig, "t10.png", 176, 115, dpi = 180)
 # the fraction change? How many cells have dots under the original rule?
 # Divide by all 12 runs
 fixed <- apply(a > 0, 1:2, sum, na.rm = TRUE) / 12
-print(c(changed = sum(fixed != f), retained = sum(keep)))
+# Cells in which the fraction changes (allow for rounding error)
+sum(abs(fixed - f) > 1e-9)
+# Cells with dots under the original rule
+sum(keep)
 # No dots where there are too few runs
 stopifnot(!any(keep[n < 9]))

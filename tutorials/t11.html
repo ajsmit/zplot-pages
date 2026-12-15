@@ -12,20 +12,20 @@
 <pre><code>library(zplot)
 x &lt;- -10:10
 # Eastward and northward components
-u &lt;- outer(x,x,function(y,x) -y+0*x)
-v &lt;- outer(x,x,function(y,x) x+0*y)
+u &lt;- outer(x, x, function(y, x) -y)
+v &lt;- outer(x, x, function(y, x) x)
 # Speed, whatever the direction
-speed &lt;- sqrt(u^2+v^2)
+speed &lt;- sqrt(u^2 + v^2)
 # Components 5 units east of the centre
-print(c(east=u[11,16],north=v[11,16]))</code></pre>
+print(c(east = u[11, 16], north = v[11, 16]))</code></pre>
 <h2>Compare the two symbols</h2><p>Both panels receive the same <code>u</code> and <code>v</code>. <code>zvectors()</code> draws arrows that point to where the flow is going. <code>zbarbs()</code> draws wind barbs, with the shaft extending towards the direction that the wind comes from.</p>
 <p>The feathers on a barb give the speed in knots. A short feather represents 5 knots and a long feather represents 10 knots, and we add them together.</p>
 <pre><code># Draw the speed first
-p &lt;- zplot(speed,coords=list(y=x,x=x),label=&quot;Speed (kn)&quot;,units=&quot;kn&quot;,cmap=&quot;tide&quot;)
+p &lt;- zplot(speed, coords = list(y = x, x = x), label = &quot;Speed (kn)&quot;, units = &quot;kn&quot;, cmap = &quot;tide&quot;)
 # Add arrows, then barbs, with the same components
-a &lt;- zvectors(p,u,v,units=&quot;kn&quot;,reference=5,spacing_mm=10,colour=&quot;white&quot;)
-b &lt;- zbarbs(p,u,v,spacing_mm=10,colour=&quot;white&quot;,units=&quot;kn&quot;)
-fig &lt;- zfigure(a,b,ncol=2,share=TRUE,title=&quot;Flow arrows and wind barbs&quot;,font=9)
+a &lt;- zvectors(p, u, v, units = &quot;kn&quot;, reference = 5, spacing_mm = 10, colour = &quot;white&quot;)
+b &lt;- zbarbs(p, u, v, spacing_mm = 10, colour = &quot;white&quot;, units = &quot;kn&quot;)
+fig &lt;- zfigure(a, b, ncol = 2, share = TRUE, title = &quot;Flow arrows and wind barbs&quot;, font = 9)
 print(fig)</code></pre>
 <figure><a href="../img/t11.png"><img src="../img/t11.png" alt="A simulated anticlockwise flow drawn with arrows (left) and wind barbs (right). Colour shows the speed in knots."></a><figcaption>Figure 1: A simulated anticlockwise flow drawn with arrows (left) and wind barbs (right). Colour shows the speed in knots.</figcaption></figure><p>Find the position east of the centre in both panels. The arrow points north, whereas the shaft of the barb extends to the south. Both describe the same flow.</p>
 <p>Barbs round the speed to the nearest 5 knots. The two open circles near the centre are places where the speed was low enough to be rounded to zero. If small differences in speed are important for your question, include the speed as a colour scale, as we have done here.</p>
@@ -33,12 +33,12 @@ print(fig)</code></pre>
 <div class="callout"><h3>Do this now</h3><p>Calculate the compass bearing towards which the flow moves, and convert it to the bearing from which a wind would come. What should we do with a calm station?</p>
 
 <details><summary>Compare your answer</summary><pre><code># The bearing towards which the flow moves
-to &lt;- (atan2(u,v)*180/pi)%%360
+to &lt;- (atan2(u, v) * 180 / pi) %% 360
 # Calm stations have no direction
-to[speed==0] &lt;- NA
+to[speed == 0] &lt;- NA
 # The opposite bearing, for wind
-from &lt;- (to+180)%%360
-stopifnot(to[11,16]==0,from[11,16]==180,is.na(from[11,11]))</code></pre><p>East of the centre, the flow moves towards 0° (north). A wind with the same components comes from 180°, i.e. it is a southerly wind.</p>
+from &lt;- (to + 180) %% 360
+stopifnot(to[11, 16] == 0, from[11, 16] == 180, is.na(from[11, 11]))</code></pre><p>East of the centre, the flow moves towards 0° (north). A wind with the same components comes from 180°, i.e. it is a southerly wind.</p>
 <p>Notice that we set the direction to <code>NA</code> where the speed is zero. A calm station has no direction, but <code>atan2(0, 0)</code> returns zero in R, which is also the bearing for north. If we kept that value, a wind rose would show too many observations in the northern sector.</p>
 </details></div>
 <a class="button" href="../code/t11.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/09-mapping.html">Tangled Bank · mapping</a></p>

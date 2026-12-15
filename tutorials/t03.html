@@ -8,29 +8,35 @@
 <span class="tag">Lesson 03 of 15   /   Beginners</span><h1>Maps and time series from one array</h1><p class="lead">Where is the simulated signal strongest on day six, and how long does it persist at one station? The first question needs a map, and the second needs a time series. We can draw both from a single array.</p><p>An array extends a matrix with a third dimension, which is time in this lesson. To plot it, we choose which dimensions to keep and fix the remaining ones at a single position.</p>
 <p class="fine">For this lesson you need zplot. <a href="../design.html#installation">Setup instructions</a></p>
 <h2>Simulate a moving patch</h2><p>We will simulate a patch of high signal that moves east by one kilometre per day. Rows hold the northing, columns hold the easting, and the third dimension holds the day. Distances are in kilometres.</p>
-<p>The call to <code>lapply()</code> makes one matrix for each day, and <code>simplify2array()</code> combines the 15 matrices into an array. Check that <code>dim(a)</code> returns the number of rows, columns and days that you expect.</p>
+<p>The function <code>patch()</code> returns the matrix for one day. Inside it, <code>outer()</code> calculates the signal for every combination of northing and easting. We then use <code>sapply()</code> to run <code>patch()</code> for each day and combine the 15 matrices into an array. Check that <code>dim(a)</code> returns the number of rows, columns and days that you expect.</p>
 <pre><code>library(zplot)
 # Coordinates in km and days
 y &lt;- 0:20
 x &lt;- 0:30
 day &lt;- 1:15
-# One matrix for each day, combined in an array
-a &lt;- simplify2array(lapply(day,function(d) {
-  outer(y,x,function(y,x) exp(-((x-d-5)^2+(y-10)^2)/18))
-}))
+# The patch on one day, as a matrix
+patch &lt;- function(d) {
+  outer(y, x, function(y, x) exp(-((x - d - 5)^2 + (y - 10)^2) / 18))
+}
+# Repeat for every day and combine the matrices in an array
+a &lt;- sapply(day, patch, simplify = &quot;array&quot;)
 # Rows, columns and days
 print(dim(a))</code></pre>
 <h2>Take two slices</h2><p>For the map, we fix the time with <code>index = list(time = 6)</code> and keep both spatial dimensions. For the time series, we fix the row and the column, and keep all the days.</p>
 <p>Be careful with the station's position. R counts from one, but our coordinates start at zero. So, row 11 and column 12 are at 10 km north and 11 km east.</p>
 <pre><code># Name the dimensions in array order
-xy &lt;- list(y=y,x=x,time=day)
+xy &lt;- list(y = y, x = x, time = day)
 # A map: fix the day
-p &lt;- zplot(a,coords=xy,index=list(time=6),title=&quot;Day 6&quot;,
-           label=&quot;Signal&quot;,xlab=&quot;East (km)&quot;,ylab=&quot;North (km)&quot;)
+p &lt;- zplot(a,
+  coords = xy, index = list(time = 6), title = &quot;Day 6&quot;,
+  label = &quot;Signal&quot;, xlab = &quot;East (km)&quot;, ylab = &quot;North (km)&quot;
+)
 # A time series: fix the row and the column
-q &lt;- zplot(a,coords=xy,index=list(y=11,x=12),type=&quot;line&quot;,
-           xlab=&quot;Day&quot;,ylab=&quot;Signal&quot;,title=&quot;Fixed station&quot;)
-fig &lt;- zfigure(p,q,ncol=2,font=9)
+q &lt;- zplot(a,
+  coords = xy, index = list(y = 11, x = 12), type = &quot;line&quot;,
+  xlab = &quot;Day&quot;, ylab = &quot;Signal&quot;, title = &quot;Fixed station&quot;
+)
+fig &lt;- zfigure(p, q, ncol = 2, font = 9)
 print(fig)</code></pre>
 <figure><a href="../img/t03.png"><img src="../img/t03.png" alt="Simulated signal on day 6 (left) and through time at a station 11 km east and 10 km north (right)."></a><figcaption>Figure 1: Simulated signal on day 6 (left) and through time at a station 11 km east and 10 km north (right).</figcaption></figure><p>Both panels include the measurement made at the station on day six. If the two values differ, we have selected the wrong row, column or day. I recommend this check whenever you rearrange the dimensions of an array or plot a subset of the values.</p>
 <p>On the map we can see the extent of the patch on one day. The time series shows how the signal increased and decreased as the patch passed the station.</p>
@@ -38,9 +44,9 @@ print(fig)</code></pre>
 <div class="callout"><h3>Do this now</h3><p>On which day should the maximum reach a station 2 km farther east? Make your prediction first, then check it (and the shared value in the two panels) with the array.</p>
 
 <details><summary>Compare your answer</summary><pre><code># The two panels share one measurement
-stopifnot(p$z[11,12]==q$y[6],q$y[6]==a[11,12,6])
+stopifnot(p$z[11, 12] == q$y[6], q$y[6] == a[11, 12, 6])
 # The day of the maximum, two columns farther east
-print(which.max(a[11,14,]))</code></pre><p>The second station has its maximum on day 8, which is two days after the maximum at the first station. This is what we expect from a patch that moves one kilometre per day.</p>
+print(which.max(a[11, 14, ]))</code></pre><p>The second station has its maximum on day 8, which is two days after the maximum at the first station. This is what we expect from a patch that moves one kilometre per day.</p>
 <p>We know the speed because we wrote the simulation. At real stations the patch may also strengthen or weaken as it moves, so a delay between two stations is insufficient evidence for the speed of transport.</p>
 </details></div>
 <a class="button" href="../code/t03.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/04-data-in-R.html">Tangled Bank · data in R</a></p>

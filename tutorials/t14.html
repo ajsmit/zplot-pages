@@ -11,22 +11,26 @@
 <p>Why do we use 33 positions along each axis? With an odd number, the middle position is exactly at zero, and <code>stopifnot()</code> confirms that the maximum is there.</p>
 <pre><code>library(zplot)
 # Positions along each axis
-x &lt;- seq(-2,2,length.out=33)
+x &lt;- seq(-2, 2, length.out = 33)
 # Squared distance from the centre, with a tilt along y
-r &lt;- outer(x,x,function(y,x) (x-.7*y)^2+2*y^2)
+r &lt;- outer(x, x, function(y, x) (x - .7 * y)^2 + 2 * y^2)
 # Add the third dimension
-v &lt;- outer(r,x,function(r,z) exp(-r-4*z^2))
+v &lt;- outer(r, x, function(r, z) exp(-r - 4 * z^2))
 # The maximum is at the centre
-stopifnot(v[17,17,17]==1)</code></pre>
+stopifnot(v[17, 17, 17] == 1)</code></pre>
 <h2>Draw the slices and the surface</h2><p>In the first view, <code>slices</code> selects position 17 along each axis, which gives us three planes through the centre. In the second view, <code>type = "iso"</code> draws a surface at all the places where the concentration is 0.3. This is called an isosurface, and it is the three-dimensional equivalent of a contour.</p>
 <p>Both panels have the same camera position, so we can compare the shapes directly.</p>
 <pre><code># Three planes through the centre
-a &lt;- zvolume(v,x,x,x,slices=list(x=17,y=17,z=17),
-             limits=c(0,1),title=&quot;Central planes&quot;)
+a &lt;- zvolume(v, x, x, x,
+  slices = list(x = 17, y = 17, z = 17),
+  limits = c(0, 1), title = &quot;Central planes&quot;
+)
 # The surface at a concentration of 0.3
-b &lt;- zvolume(v,x,x,x,type=&quot;iso&quot;,level=.3,lighting=TRUE,
-             limits=c(0,1),title=&quot;Concentration of 0.3&quot;)
-fig &lt;- zmosaic(a,b,ncol=2)
+b &lt;- zvolume(v, x, x, x,
+  type = &quot;iso&quot;, level = .3, lighting = TRUE,
+  limits = c(0, 1), title = &quot;Concentration of 0.3&quot;
+)
+fig &lt;- zmosaic(a, b, ncol = 2)
 print(fig)</code></pre>
 <figure><a href="../img/t14.png"><img src="../img/t14.png" alt="Three central planes through a simulated concentration field (left) and the surface where the concentration is 0.3 (right)."></a><figcaption>Figure 1: Three central planes through a simulated concentration field (left) and the surface where the concentration is 0.3 (right).</figcaption></figure><p>The slices show how the concentration changes inside the lens. The isosurface shows the outer shape more clearly, but it hides everything within.</p>
 <p>Use the colours on the slices to estimate concentration. On the isosurface every point has the same concentration, and the differences in brightness come from the lighting, which helps us to see the orientation of the surface.</p>
@@ -34,9 +38,9 @@ print(fig)</code></pre>
 <div class="callout"><h3>Do this now</h3><p>Estimate the volume with a concentration above 0.3, and again above 0.6, by counting cells. Which volume is larger? What have we assumed about cells at the edge?</p>
 
 <details><summary>Compare your answer</summary><pre><code># Number of cells multiplied by the volume of a cell
-volume &lt;- function(k) sum(v&gt;=k)*diff(x)[1]^3
-print(c(low=volume(.3),high=volume(.6)))
-stopifnot(volume(.3)&gt;=volume(.6))</code></pre><p>The estimated volume is 1.955 cubic units at a threshold of 0.3 and 0.529 at 0.6. The lower threshold includes more of the lens, so its volume must be larger.</p>
+volume &lt;- function(k) sum(v &gt;= k) * diff(x)[1]^3
+print(c(low = volume(.3), high = volume(.6)))
+stopifnot(volume(.3) &gt;= volume(.6))</code></pre><p>The estimated volume is 1.955 cubic units at a threshold of 0.3 and 0.529 at 0.6. The lower threshold includes more of the lens, so its volume must be larger.</p>
 <p>We count a whole cell whenever its centre is above the threshold, and leave out the whole cell when it is not. The smooth edge of the lens is therefore approximated by blocks. Repeat the calculation on a finer grid to see how much this assumption affects your estimate.</p>
 </details></div>
 <a class="button" href="../code/t14.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/04-data-in-R.html">Tangled Bank · data in R</a></p>

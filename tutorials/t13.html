@@ -6,40 +6,52 @@
 <div class="links"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
 <main><div class="book"><aside><span class="tag">Beginners</span><a href="../tutorials/t01.html">01 &nbsp; Which way is north in a matrix?</a><a href="../tutorials/t02.html">02 &nbsp; The order of observations along a transect</a><a href="../tutorials/t03.html">03 &nbsp; Maps and time series from one array</a><a href="../tutorials/t04.html">04 &nbsp; Missing values, zeroes and the edge of a survey</a><a href="../tutorials/t05.html">05 &nbsp; Colour scales for comparing fields</a><span class="tag">Building analyses</span><a href="../tutorials/t06.html">06 &nbsp; Depth sections from a NetCDF file</a><a href="../tutorials/t07.html">07 &nbsp; A moving front on a map and through time</a><a href="../tutorials/t08.html">08 &nbsp; Drawing a route across the date line</a><a href="../tutorials/t09.html">09 &nbsp; How interpolation affects contours</a><a href="../tutorials/t10.html">10 &nbsp; Agreement among ensemble members</a><span class="tag">Applied analyses</span><a href="../tutorials/t11.html">11 &nbsp; Current arrows and wind barbs</a><a href="../tutorials/t12.html">12 &nbsp; Comparing plant communities among sites</a><a href="../tutorials/t13.html" aria-current="page">13 &nbsp; Plotting warm events with gaps in the record</a><a href="../tutorials/t14.html">14 &nbsp; Slices and surfaces in three dimensions</a><a href="../tutorials/t15.html">15 &nbsp; Preparing a figure for a paper</a></aside><article>
 <span class="tag">Lesson 13 of 15   /   Applied analyses</span><h1>Plotting warm events with gaps in the record</h1><p class="lead">If the temperature record has a missing day, should the line join the observations on either side? In a figure the answer is no, because the line would suggest a measurement that we do not have.</p><p>Whether two warm periods on either side of a gap count as one event is a separate question, and the answer comes from the method that you use to detect events. Here we will supply two simulated events and a daily record with one missing day, and concentrate on drawing the figure.</p>
-<p class="fine">For this lesson you need zplot. <a href="../design.html#installation">Setup instructions</a></p>
+<p class="fine">For this lesson you need zplot and tidyverse. <a href="../design.html#installation">Setup instructions</a></p>
 <h2>Make one table of days and one of events</h2><p>We need two tables. The daily table <code>d</code> has the date, the temperature, the seasonal mean (16 °C) and the threshold (17.5 °C). The event table <code>e</code> has one row per event, with its start, peak and end dates and its maximum intensity.</p>
 <p>Both tables use the same dates. This is what allows us to connect an event with its daily observations. The value on day 17 is missing.</p>
 <pre><code>library(zplot)
+library(tidyverse)
+
 # Forty days with two warm periods
-t &lt;- as.Date(&quot;2024-02-10&quot;)+0:39
-a &lt;- c(rep(0,5),2:5,4:2,rep(0,10),2:6,5:2,rep(0,9))
+anomaly &lt;- c(rep(0, 5), 2:5, 4:2, rep(0, 10), 2:6, 5:2, rep(0, 9))
 # One missing day
-a[17] &lt;- NA
+anomaly[17] &lt;- NA
 # One row per day
-d &lt;- data.frame(t=t,temp=16+a,seas=16,thresh=17.5)
+d &lt;- tibble(
+  t = as.Date(&quot;2024-02-10&quot;) + 0:39,
+  temp = 16 + anomaly,
+  seas = 16,
+  thresh = 17.5
+)
 # One row per event
-e &lt;- data.frame(date_start=t[c(6,23)],date_peak=t[c(9,27)],
-                date_end=t[c(12,31)],intensity_max=c(5,6))</code></pre>
+e &lt;- tibble(
+  date_start = as.Date(c(&quot;2024-02-15&quot;, &quot;2024-03-03&quot;)),
+  date_peak = as.Date(c(&quot;2024-02-18&quot;, &quot;2024-03-07&quot;)),
+  date_end = as.Date(c(&quot;2024-02-21&quot;, &quot;2024-03-11&quot;)),
+  intensity_max = c(5, 6)
+)</code></pre>
 <h2>Draw the daily record and the event peaks</h2><p><code>zevents()</code> combines the two tables. From the result we draw two figures. <code>zflame()</code> shows the daily temperatures and shades the area above the threshold, and <code>zlolli()</code> shows one vertical line for each event, with a height that represents the peak intensity.</p>
 <p>Can you find the missing day between the two events?</p>
 <pre><code># Combine the two tables
-events &lt;- zevents(e,d)
+events &lt;- zevents(e, d)
 # Daily temperatures above the threshold
-flame &lt;- zflame(events,title=&quot;Daily measurements&quot;)
+flame &lt;- zflame(events, title = &quot;Daily measurements&quot;)
 # Peak intensity of each event
-peak &lt;- zlolli(events,by=&quot;peak&quot;,top=1,label=&quot;Peak anomaly (°C)&quot;)
-fig &lt;- zfigure(flame,peak,ncol=1,font=8)
+peak &lt;- zlolli(events, by = &quot;peak&quot;, top = 1, label = &quot;Peak anomaly (°C)&quot;)
+fig &lt;- zfigure(flame, peak, ncol = 1, font = 8)
 print(fig)</code></pre>
 <figure><a href="../img/t13.png"><img src="../img/t13.png" alt="Simulated daily temperature with the area above the 17.5 °C threshold shaded (top) and the peak anomaly of each event (bottom)."></a><figcaption>Figure 1: Simulated daily temperature with the area above the 17.5 °C threshold shaded (top) and the peak anomaly of each event (bottom).</figcaption></figure><p>The larger event comes second, and we can see this in both panels. The line in the upper panel has a short break at the missing day.</p>
 <p>Be careful when you label an intensity. In this lesson it is the departure from the seasonal mean, so the peaks are 5 °C and 6 °C. Measured from the threshold, the same peaks would be only 3.5 °C and 4.5 °C. For real data, use <strong>heatwaveR</strong> or <strong>heatwave3</strong> to detect the events, and follow the definition of intensity in that analysis.</p>
 
 <div class="callout"><h3>Do this now</h3><p>Calculate the duration of each event, and include both the first and the last day. Then check that the peak intensities in the event table agree with the daily record.</p>
 
-<details><summary>Compare your answer</summary><pre><code># Include the first and the last day
-print(as.integer(e$date_end-e$date_start)+1)
-# Find the peak dates in the daily table
-j &lt;- match(e$date_peak,d$t)
-stopifnot(all(d$temp[j]-d$seas[j]==e$intensity_max))</code></pre><p>The events last 7 and 9 days. Their peaks are 5 °C and 6 °C above the seasonal mean, which agrees with the event table.</p>
+<details><summary>Compare your answer</summary><pre><code>e |&gt;
+  # Include the first and the last day
+  mutate(duration = as.integer(date_end - date_start) + 1) |&gt;
+  # Add the daily observation at the peak of each event
+  left_join(d, by = join_by(date_peak == t)) |&gt;
+  mutate(daily_anomaly = temp - seas) |&gt;
+  select(date_peak, duration, intensity_max, daily_anomaly)</code></pre><p>The events last 7 and 9 days. Their peaks are 5 °C and 6 °C above the seasonal mean, which agrees with the event table. We use <code>left_join()</code> to find the daily observation on the peak date of each event, so that we can compare the two columns.</p>
 <p>Why do we add one to the difference between the dates? An event that starts and ends on the same day has a difference of zero, but it lasted for one day.</p>
 </details></div>
 <a class="button" href="../code/t13.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/07-faceting.html">Tangled Bank · faceting</a></p>

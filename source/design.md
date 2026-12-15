@@ -69,7 +69,8 @@ If somebody gave you the source archive, run `R CMD INSTALL zplot_1.0.0.tar.gz` 
 
 ```r
 install.packages(c("ragg", "png", "ncdf4", "sf", "maps", "digest",
-                   "geosphere", "isoband", "geometry", "vegan", "ape"))
+                   "geosphere", "isoband", "geometry", "vegan", "ape",
+                   "tidyverse"))
 ```
 
 Lessons 6, 7 and 15 use the example datasets in [**rzarr**](https://ajsmit.github.io/rzarr-pages/). The tutorials and worked examples were tested with **rzarr** 3.1.2. Some of the older scripts in the gallery need additional packages, including **heatwave3**, **heatwaveR**, **terra** and **rnaturalearthhires**. See the [package guide](guide.html) for the details.
