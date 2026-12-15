@@ -38,13 +38,6 @@ text=text.replace('https://github.com/ajsmit/rzarr','https://ajsmit.github.io/rz
 text=text.replace('Install **sf** and **Shiny**, and run `source("code/explorer.R")` from the checkout.', 'Install **sf** and **Shiny**, run `source("code/explorer.R")` in your copy of the website repository, and then run `print(zstudio(example_session))`.')
 revision=json.loads(Path("source/package.json").read_text())["revision"]
 text=text.replace('remotes::install_github("ajsmit/zplot", upgrade',f'remotes::install_github("ajsmit/zplot", ref = "{revision}", upgrade')
-# The pinned package README predates the coordinate labelling example.
-heading='### Coordinate labels on projected maps'
-if heading not in text:
-    table='| Operation | Packages |'
-    guide=Path('source/guide.md').read_text()
-    section=guide[guide.index(heading):guide.index(table,guide.index(heading))]
-    text=text.replace(table,section+table,1)
 text=text.replace('[worked example](code/projections.R)','[worked example](gallery/projections.html)')
 for old,new in LINKS:
     assert text.count(old)==1,old
