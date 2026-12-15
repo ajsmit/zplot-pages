@@ -37,7 +37,7 @@ LINKS=[
 ]
 text=(pkg/'README.md').read_text()
 text=text[text.index('## Start with R'):text.index('## Reproduce the gallery')]
-text=re.sub(r'The \[comparison with other plotting libraries\].+','This section introduces the main additions in version 1.0.0. If you would like to know how **zplot** compares with other plotting packages, see the [design notes](design.html).',text)
+text=re.sub(r'The \[comparison with other plotting libraries\].+','See the [design notes](design.html) for a comparison with other plotting packages.',text)
 text=text.split(' See the [five-current figure]')[0]+('\n\n## Climate classes and sites'+text.split('## Climate classes and sites')[1])
 text=text.replace('tools/review/','code/').replace('man/figures/','img/')
 text=text.replace('https://github.com/ajsmit/rzarr','https://ajsmit.github.io/rzarr-pages/')

@@ -2,7 +2,7 @@
 
 [Open the website](https://ajsmit.github.io/zplot-pages/) · [Course](https://ajsmit.github.io/zplot-pages/tutorials/) · [Examples](https://ajsmit.github.io/zplot-pages/examples/) · [Atlas](https://ajsmit.github.io/zplot-pages/atlas/)
 
-This repository contains the public documentation for development version 1.0.0.9001. The [stroke comparison](https://ajsmit.github.io/zplot-pages/gallery/stroke-profiles.html) shows the same time series and map under all three profiles. Read the [design notes](source/design.md) to learn about the plotting approach, how to obtain the package and where the data come from. The source code of the R package is in a separate private repository.
+This repository contains the public documentation for zplot 1.5.0. The [stroke comparison](https://ajsmit.github.io/zplot-pages/gallery/stroke-profiles.html) shows the same time series and map under all three profiles. Read the [design notes](source/design.md) to learn about the plotting approach, how to obtain the package and where the data come from. The source code of the R package is in a separate private repository.
 
 ## Rebuild the site
 
@@ -17,7 +17,7 @@ The second command checks the links between pages, the number of images, that no
 
 ## Regenerate Lesson 3
 
-The [additional comparisons](https://ajsmit.github.io/zplot-pages/tutorials/t03.html#comparisons) use the development version of zplot linked in the lesson. Install **rzarr**, **sf** and **maps** for the coastal examples. After preparing the scripts, run `bash source/run.sh code/t03.R`. Check that R writes the main figure and all 13 additional figures. With version 1.0.0 the script draws the original figure and skips the extra comparisons.
+The [additional comparisons](https://ajsmit.github.io/zplot-pages/tutorials/t03.html#comparisons) use zplot 1.5.0 linked in the lesson. Install **rzarr**, **sf** and **maps** for the coastal examples. After preparing the scripts, run `bash source/run.sh code/t03.R`. Check that R writes the main figure and all 13 additional figures. With version 1.0.0 the script draws the original figure and skips the extra comparisons.
 
 ## Revise the worked examples
 
@@ -38,6 +38,6 @@ The optional formatting step uses styler and preserves the original code when th
 
 Every figure in the gallery has one R script in `code/`, with the same name as the figure. Edit these scripts directly, and add the name, title and description of a new figure to `source/gallery.json`. Then run `bash source/run.sh code/NAME.R` to make the figure. The eddy script needs two files that `code/eddy_tracks.py` extracts from the AVISO+ atlas.
 
-The guide and function reference use the development revision recorded in `source/package.json`. Install that revision before refreshing the exported names and rendering figures. To refresh both with an authorised package checkout at `../zplot`, run `python3 source/import.py`. Note that the script replaces `source/guide.md` with text from the package README, so make lasting changes to the guide in that README. Keep source data, manuscript material and private package archives outside the public checkout.
+The guide and function reference use the release revision recorded in `source/package.json`. Install that revision before refreshing the exported names and rendering figures. To refresh both with an authorised package checkout at `../zplot`, run `python3 source/import.py`. Note that the script replaces `source/guide.md` with text from the package README, so make lasting changes to the guide in that README. Keep source data, manuscript material and private package archives outside the public checkout.
 
-Inspect all rendered figures and verify data attribution before publishing changes. Independent scientific reproduction remains due in 1.0.1. The professional print review is deferred.
+Inspect all rendered figures and verify data attribution before publishing changes. Independent scientific reproduction and the professional print review remain deferred.

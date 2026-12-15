@@ -88,7 +88,7 @@ A flat cap (`"butt"`) stops at the endpoint. Both `"square"` and `"round"` exten
 
 ## Set personal defaults
 
-Use [the development version of zplot](design.html#installation) for these examples. After installation, add the following lines to your `.Rprofile` to use serif lettering, lighter ticks on all four sides and curved arrowheads in new panels.
+Use [zplot 1.5.0](design.html#installation) for these examples. After installation, add the following lines to your `.Rprofile` to use serif lettering, lighter ticks on all four sides and curved arrowheads in new panels.
 
 ```r
 options(

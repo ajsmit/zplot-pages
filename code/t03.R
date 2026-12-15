@@ -51,7 +51,7 @@ stopifnot(p$z[11, 12] == q$y[6], q$y[6] == a[11, 12, 6])
 # The day of the maximum, two columns farther east
 print(which.max(a[11, 14, ]))
 
-# Use the development version for the comparisons below.
+# Use zplot 1.5.0 for the comparisons below.
 if (all(c("panels_at", "panels_index") %in% names(formals(zplot)))) {
   # Where was the patch on three different days?
   signal_scale <- zplot_scales(cmap = "tide", limits = c(0, 1))
@@ -236,5 +236,5 @@ if (all(c("panels_at", "panels_index") %in% names(formals(zplot)))) {
     message("For lesson03-region.png install rzarr, sf, maps.")
   }
 } else {
-  message("For the extra comparisons, use the development version of zplot linked in Lesson 3.")
+  message("For the extra comparisons, use zplot 1.5.0 linked in Lesson 3.")
 }

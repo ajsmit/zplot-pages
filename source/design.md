@@ -62,11 +62,11 @@ A data line in the standard profile is 0.32 mm wide, twice the width of a coastl
 
 ## Installation
 
-The public examples use zplot 1.0.0.9001. If you have access to the private package repository, the following commands install the revision used to draw the figures on this site. Run the commands in a fresh R session.
+The public examples use zplot 1.5.0. If you have access to the private package repository, the following commands install the revision used to draw the figures on this site. Run the commands in a fresh R session.
 
 ```r
 install.packages(c("remotes", "Rcpp"))
-remotes::install_github("ajsmit/zplot", ref = "fe21aefd815926900a46f91e9a384ca570f3400e", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "v1.5.0", upgrade = "never")
 library(zplot)
 stopifnot("zstrokes" %in% getNamespaceExports("zplot"),
           all(c("panels_at", "panels_index") %in% names(formals(zplot))))
@@ -80,7 +80,7 @@ install.packages(c("ragg", "png", "ncdf4", "sf", "maps", "digest",
                    "tidyverse"))
 ```
 
-The [optional station comparisons in Lesson 3](tutorials/t03.html#comparisons) use the development version of **zplot**. The ocean examples in Lesson 3 and the exercises in Lessons 6, 7 and 15 use the example datasets in [**rzarr**](https://ajsmit.github.io/rzarr-pages/). The tutorials and worked examples were tested with **rzarr** 3.1.2. Some of the scripts in the gallery need additional packages, including **heatwaveR**, **terra**, **rnaturalearth** and **rnaturalearthhires**. The page of each figure lists the packages that the script loads.
+The [optional station comparisons in Lesson 3](tutorials/t03.html#comparisons) use **zplot** 1.5.0. The ocean examples in Lesson 3 and the exercises in Lessons 6, 7 and 15 use the example datasets in [**rzarr**](https://ajsmit.github.io/rzarr-pages/). The tutorials and worked examples were tested on macOS with **rzarr** 3.1.2.9008. Some of the scripts in the gallery need additional packages, including **heatwaveR**, **terra**, **rnaturalearth** and **rnaturalearthhires**. The page of each figure lists the packages that the script loads.
 
 ## Sources
 
@@ -92,4 +92,4 @@ The course follows the teaching approach of BCB744 on [The Tangled Bank](https:/
 
 ### Review status
 
-The checks of version 1.0.0 passed on macOS, Linux and Windows with **rzarr** 3.1.2. Numerical comparisons and visual checks on screen support this version. The atlas consists of digital designs that were prepared with AI assistance. Scientists in the four disciplines still have to reproduce the figures independently, and this is planned for version 1.0.1. The review of printed maps by practising cartographers has been deferred.
+We ran the tutorials, examples and atlas scripts with the zplot 1.5.0 source archive. The checks included numerical comparisons and inspection of digital proofs. The atlas maps were prepared with AI assistance. Independent reproduction by scientists and the review of printed maps by practising cartographers remain deferred.

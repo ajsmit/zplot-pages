@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "fe21aefd815926900a46f91e9a384ca570f3400e", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "v1.5.0", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
@@ -102,9 +102,11 @@ To leave room for symbols, use `shorten_mm = c(2, 3)` on a planar segment or arr
 
 The [acoustic telemetry script](gallery/connections.html) uses `decoration = "wave"` for the acoustic signal and `decoration = "coil"` for the cable. Both are schematic symbols. Use plain lines for measured values. The options `amplitude_mm` and `pitch_mm` control the height of each oscillation above the centreline and the distance between successive peaks.
 
-## What changed in 1.0.0
+## What changed in 1.5.0
 
-This section introduces the main additions in version 1.0.0. If you would like to know how **zplot** compares with other plotting packages, see the [design notes](design.html).
+Use `zplot(a, panels_at = list(time = dates))` in place of `zpanels(a, "time", dates)`. Use `panels_index` to select positions. You can combine the resulting panels with a time series in `zfigure()`. On a logarithmic depth axis, zplot now interpolates contour crossings in metres before transforming the coordinates.
+
+See the [design notes](design.html) for a comparison with other plotting packages.
 
 ### Distributions, relationships and grouped records
 
@@ -426,7 +428,7 @@ Before you subtract one field from another, make sure that their cells agree. `z
 
 ### Compare stations over the same dates
 
-In the development version, fix the longitude and repeat the latitude to follow the temperature at several points along a meridian. Time is the only dimension that varies within each panel.
+Fix the longitude and repeat the latitude to follow the temperature at several points along a meridian. Time is the only dimension that varies within each panel.
 
 ```r
 zplot(sst, panels_at = list(lat = c(-16.025, -17.025, -18.025)),

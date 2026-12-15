@@ -107,7 +107,7 @@ for i,l in enumerate(lessons):
     sections = l[13] if len(l) > 13 else []
     extra = ''
     if sections:
-        setup = ('<p class="fine"><a href="../design.html#installation">Install the development version</a> to run the full lesson. '
+        setup = ('<p class="fine"><a href="../design.html#installation">Install zplot 1.5.0</a> to run the full lesson. '
                  'Jump to <a href="#comparisons">choosing panels</a> or <a href="#meridian">the OSTIA time series</a>.</p>')
         extra = '<h2 id="comparisons">Compare stations, maps and profiles</h2>'
         extra += markdown('''How would you choose stations to measure the speed of the patch? We can keep the same dates for each station and draw all the records with one call to `zplot()`.
@@ -125,7 +125,7 @@ for i,l in enumerate(lessons):
 Use `zfigure()` to arrange plots you made separately, as we did with the map and the time series above.
 
 Run the examples in order with the array `a` and coordinates `xy` from above. For the [Angola–Benguela front](#meridian), you can start with `library(zplot)` and the **rzarr** package. The two locator maps also need **sf** and **maps**.''')
-        extra += '<details><summary>Install the development version for these comparisons</summary>'
+        extra += '<details><summary>Install zplot 1.5.0 for these comparisons</summary>'
         extra += markdown("With access to the private repository, run the following code in a fresh R session. The [setup instructions](../design.html#installation) explain how to install **remotes** and **Rcpp**.")
         extra += code(f'''remotes::install_github(
   "ajsmit/zplot", ref = "{package["revision"]}", upgrade = "never"
@@ -254,7 +254,7 @@ for name in exports:
                     '<li><a href="../guide.html#reuse-plot-settings">Reuse plot settings</a></li>'
                     '<li><a href="../tutorials/t03.html#comparisons">Compare stations in Lesson 3</a></li>')
     if name == 'zplot':
-        related += '<li><a href="../tutorials/t03.html#comparisons">Compare station records and profiles in Lesson 3 (development version)</a></li>'
+        related += '<li><a href="../tutorials/t03.html#comparisons">Compare station records and profiles in Lesson 3 (1.5.0)</a></li>'
     if related: related='<h3>Worked examples</h3><ul>'+related+'</ul>'
     page(f'reference/{name}.html',name+'()',f'<article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>{name}()</h1><p class="lead">{title}</p>{content}{related}</article>','Reference')
     ref+=f'<a class="refrow" data-search="{esc((name+" "+title).lower())}" href="{name}.html"><code>{name}()</code><span>{title}</span></a>'
@@ -295,7 +295,7 @@ guide=guide.replace('<img ','<img loading="lazy" ')
 page('guide.html','Package guide','<article class="paper"><h1>Package guide</h1><details class="toc"><summary>Go to a section</summary><ul>'+toc+'</ul></details>'+guide+'</article>','Reference')
 page('design.html','Design and engineering','<article class="paper">'+markdown(Path('source/design.md').read_text())+'</article>','Design')
 home=f'''<section class="hero"><div>
-<span class="tag">R package &nbsp; / &nbsp; Development version {package["version"]}</span>
+<span class="tag">R package &nbsp; / &nbsp; Version {package["version"]}</span>
 <h1>Scientific figures<br><i>from arrays</i></h1>
 <p class="lead">With zplot you can follow an ocean front through time, map a mountain or compare field surveys. It draws directly from R arrays, NetCDF files and Zarr stores.</p>
 <div class="row"><a class="button primary" href="tutorials/t01.html">Start the course →</a><a class="button" href="examples/index.html">Explore 100 examples</a></div></div>

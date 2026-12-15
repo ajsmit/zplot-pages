@@ -85,7 +85,7 @@ zsave(fig, &quot;stroke-sample.png&quot;, 84, 22, dpi = 508)
 <p>A flat cap (<code>"butt"</code>) stops at the endpoint. Both <code>"square"</code> and <code>"round"</code> extend half a stroke width beyond the endpoint. At corners, <code>"mitre"</code> gives a pointed join, <code>"bevel"</code> cuts across the corner and <code>"round"</code> rounds the corner. Shortened connectors have flat ends.</p>
 <p><a href="print/stroke-details.pdf">Compare caps and joins in the PDF</a> · <a href="code/stroke-profiles.R">R script for the series and map</a></p>
 <h2 id="set-personal-defaults">Set personal defaults</h2>
-<p>Use <a href="design.html#installation">the development version of zplot</a> for these examples. After installation, add the following lines to your <code>.Rprofile</code> to use serif lettering, lighter ticks on all four sides and curved arrowheads in new panels.</p>
+<p>Use <a href="design.html#installation">zplot 1.5.0</a> for these examples. After installation, add the following lines to your <code>.Rprofile</code> to use serif lettering, lighter ticks on all four sides and curved arrowheads in new panels.</p>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">options</span>(</span>
 <span>  <span class="at">zplot.family =</span> <span class="st">&quot;serif&quot;</span>,</span>
 <span>  <span class="at">zplot.strokes =</span> zplot<span class="sc">::</span><span class="fu">zstrokes</span>(</span>
@@ -104,6 +104,6 @@ zsave(fig, &quot;stroke-sample.png&quot;, 84, 22, dpi = 508)
 <span>        <span class="at">strokes =</span> <span class="fu">zstrokes</span>(<span class="st">&quot;light&quot;</span>, <span class="at">tick_direction =</span> <span class="st">&quot;out&quot;</span>))</span></code></pre></div>
 <p>For more details, see <a href="reference/zstrokes.html">zstrokes()</a>, <a href="reference/zmark.html">zmark()</a> and <a href="reference/zstyle.html">zstyle()</a>. For lettering along a contour, see <a href="gallery/cape-relief.html">Table Mountain and Devil’s Peak</a>.</p>
 </article></main>
-<footer><span>zplot 1.0.0.9001 · Albertus J. Smit</span><div class="row"><a href="guide.html">Package guide</a>
+<footer><span>zplot 1.5.0 · Albertus J. Smit</span><div class="row"><a href="guide.html">Package guide</a>
 <a href="strokes.html">Stroke settings</a><a href="design.html#installation">Installation</a><a href="design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>
