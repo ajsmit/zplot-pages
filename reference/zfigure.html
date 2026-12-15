@@ -24,7 +24,7 @@ set by <code>zplot()</code> or <code>zmap()</code>, including panels with a shar
   caption = NULL,
   share = FALSE,
   font = 10,
-  family = "sans",
+  family = NULL,
   assume_same_units = FALSE,
   strokes = NULL
 )
@@ -57,7 +57,10 @@ is retained by default. Set <code>share = FALSE</code> to draw separate bars.</p
 </td></tr>
 <tr><td><code id="font">font</code>, <code id="family">family</code></td>
 <td>
-<p>Base size in points and font family for the graphics device.</p>
+<p>Base size in points and font family for the graphics device.
+Choose <code>"serif"</code> or <code>"sans"</code> for the whole figure. By default the first
+input sets the font for shared text and panels retain their font choices.
+Use <code>zstyle()</code> for individual panel overrides.</p>
 </td></tr>
 <tr><td><code id="assume_same_units">assume_same_units</code></td>
 <td>

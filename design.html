@@ -73,7 +73,7 @@
 <h2 id="installation">Installation</h2>
 <p>The public examples use zplot 1.0.0.9001. If you have access to the private package repository, the following commands install the revision used to draw the figures on this site. Run the commands in a fresh R session.</p>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">&quot;remotes&quot;</span>, <span class="st">&quot;Rcpp&quot;</span>))</span>
-<span>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;ajsmit/zplot&quot;</span>, <span class="at">ref =</span> <span class="st">&quot;0e379ed0552f762bf03d294d4247c9c333c6d5a8&quot;</span>, <span class="at">upgrade =</span> <span class="st">&quot;never&quot;</span>)</span>
+<span>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;ajsmit/zplot&quot;</span>, <span class="at">ref =</span> <span class="st">&quot;f3bbe491bb7b7ad77d5c8ef7b76525ff6088052f&quot;</span>, <span class="at">upgrade =</span> <span class="st">&quot;never&quot;</span>)</span>
 <span><span class="fu">library</span>(zplot)</span>
 <span><span class="fu">stopifnot</span>(<span class="st">&quot;zstrokes&quot;</span> <span class="sc">%in%</span> <span class="fu">getNamespaceExports</span>(<span class="st">&quot;zplot&quot;</span>),</span>
 <span>          <span class="fu">all</span>(<span class="fu">c</span>(<span class="st">&quot;panels_at&quot;</span>, <span class="st">&quot;panels_index&quot;</span>) <span class="sc">%in%</span> <span class="fu">names</span>(<span class="fu">formals</span>(zplot))))</span></code></pre></div>

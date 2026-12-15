@@ -27,7 +27,12 @@ retain vector paths at any page size.
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zbasemap(..., title = NULL, strokes = getOption("zplot.strokes", "standard"))
+<pre><code class='language-R'>zbasemap(
+  ...,
+  title = NULL,
+  strokes = getOption("zplot.strokes", "standard"),
+  family = getOption("zplot.family", "sans")
+)
 </code></pre>
 
 
@@ -47,6 +52,12 @@ central longitude, graticule and coastline.</p>
 <td>
 <p>A weight name or a specification from <code>zstrokes()</code>. New panels
 use the zplot.strokes option by default.</p>
+</td></tr>
+<tr><td><code id="family">family</code></td>
+<td>
+<p>Font family for a new panel. Use <code>"serif"</code> or <code>"sans"</code>, or
+an installed font name. Set <code>options(zplot.family = "serif")</code> in your
+.Rprofile for a personal default. The package default is <code>"sans"</code>.</p>
 </td></tr>
 </table>
 

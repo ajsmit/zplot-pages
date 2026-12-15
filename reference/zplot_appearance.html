@@ -20,6 +20,7 @@ are stored. Omitted settings keep their usual plotting defaults.
   colour = NULL,
   grid = NULL,
   strokes = NULL,
+  family = NULL,
   contours = NULL,
   index_contours = NULL,
   contour_labels = NULL,
@@ -51,6 +52,12 @@ are stored. Omitted settings keep their usual plotting defaults.
 <p>A weight name or a specification from <code>zstrokes()</code>. New panels
 use the zplot.strokes option by default.</p>
 </td></tr>
+<tr><td><code id="family">family</code></td>
+<td>
+<p>Font family for a new panel. Use <code>"serif"</code> or <code>"sans"</code>, or
+an installed font name. Set <code>options(zplot.family = "serif")</code> in your
+.Rprofile for a personal default. The package default is <code>"sans"</code>.</p>
+</td></tr>
 <tr><td><code id="contours">contours</code></td>
 <td>
 <p>Optional vector of distinct contour levels in data units.</p>
@@ -68,7 +75,7 @@ To override the automatic selection, supply one
 string per level or a function that converts the levels to strings for
 custom labels. Use an empty string or <code>NA_character_</code> to skip a level.
 By default each continuous line receives at most one label. Use
-<code>zrelief()</code> for repeated labels. Short, sharply curved
+<code>zrelief()</code> for curved or repeated labels. Short, sharply curved
 or closely spaced lines may have no suitable position.</p>
 </td></tr>
 <tr><td><code id="contour_colour">contour_colour</code></td>

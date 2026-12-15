@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "0e379ed0552f762bf03d294d4247c9c333c6d5a8", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "f3bbe491bb7b7ad77d5c8ef7b76525ff6088052f", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
@@ -41,7 +41,7 @@ Type `zplot_` in an R editor with completion to find the settings for each group
 
 | To change | Use | Settings include |
 | --- | --- | --- |
-| Line weights, gridlines and contours | `appearance = zplot_appearance(...)` | `strokes`, `grid`, `contours`, `contour_labels` |
+| Fonts, line weights, gridlines and contours | `appearance = zplot_appearance(...)` | `family`, `strokes`, `grid`, `contours`, `contour_labels` |
 | Colours for measured values and symbol sizes | `scales = zplot_scales(...)` | `cmap`, `limits`, `colour_by`, `size_by` |
 | Titles, labels and reference lines | `annotations = zplot_annotations(...)` | `title`, `xlab`, `ylab`, `label`, `reference` |
 | Panel arrangement and shared axes | `layout = zplot_layout(...)` | `mode`, `ncol`, `share`, `locator`, `aspect` |
@@ -55,13 +55,29 @@ Data lines, axes, ticks and grid lines have separate widths in millimetres. The 
 
 ![Light, standard and heavy strokes applied to the same lynx series and map of southern Africa](img/stroke-profiles.png)
 
-Use the `zplot.strokes` option in your `.Rprofile` for a personal default. A new panel stores the settings, so you can save a figure and reproduce its strokes in another R session.
+### Fonts and tick marks
+
+The default is sans serif with outward ticks on the bottom and left axes. For serif lettering and inward ticks on all four sides, add the following settings to your `.Rprofile` after installing **zplot**. New panels store both choices for later sessions.
 
 ```r
-options(zplot.strokes = zplot::zstrokes("light", line = "standard"))
+options(
+  zplot.family = "serif",
+  zplot.strokes = zplot::zstrokes(tick_direction = "in", mirror_ticks = TRUE)
+)
+```
 
+Use `tick_direction = "out"` for outward ticks. With `mirror_ticks = TRUE`, the opposite edges repeat the ticks. Labels stay outside the frame. The direction setting applies to Cartesian axes, including secondary axes. Map borders and colour bars have separate settings.
+
+![Trunk circumference against age for three orange trees, with outward ticks and sans serif lettering on the left and inward ticks and serif lettering on the right](img/type-ticks.png)
+
+To show a symbol at each observation and in the legend, use `zgroups(..., symbols = c(5, 0, 8), markers = TRUE)`. The [R script for the orange trees](gallery/type-ticks.html) uses the Orange data supplied with R.
+
+You can choose a different font or tick direction for a single figure. Use `zstyle(fig, panel = 2, family = "serif")` to change the second panel of a figure.
+
+```r
 p <- zplot(1:6, c(2, 4, 3, 5, 4, 6))
-zfigure(p, strokes = zstrokes(axis = 0.24, tick_length = 1.6))
+zfigure(p, family = "sans",
+        strokes = zstrokes("light", line = "standard", tick_direction = "out"))
 ```
 
 Choose `"light"`, `"standard"` or `"heavy"` for a whole figure or for a particular role. You can also set an exact width in millimetres. For an individual arrow, `zmark(..., width_mm = 0.4, size_mm = 3)` sets the shaft width and head length. The [gallery script](gallery/stroke-profiles.html) reproduces the profile comparison.
@@ -224,7 +240,22 @@ Index contours are heavier lines at regular intervals that make a map easier to 
 
 You can also write your own labels. Supply a character vector in the same order as the levels, or a function such as `contour_labels = function(z) sprintf("%.1f m", z)`. An empty string leaves a level without a label. `contour_size` sets the size of the labels in points. `contour_colour` takes one colour for all the lines or one for each level.
 
-Each label follows the direction of its contour, and the line is interrupted to make space for the text. A continuous line receives no more than one label. For long contours, `zrelief(p, repeat_mm = 60)` adds more. **zplot** leaves out a label where the line bends sharply or where other contours and labels are too close. Check the figure at its final size, particularly near coastlines and the lines of the graticule.
+By default, **zplot** places one straight label along each continuous contour where space permits. For longer lines, `zrelief(p, repeat_mm = 60)` repeats the labels at intervals of about 60 mm.
+
+### Curved contour labels
+
+Use `curved = TRUE` to turn each character along the contour. **zplot** measures the letters on the page after projection. Where a bend is too sharp, the label moves to a gentler section or is omitted. A white outline around the letters helps when the contours lie close together.
+
+```r
+p <- zplot(volcano, contours = seq(100, 190, 5),
+           index_contours = seq(100, 180, 20), contour_colour = "grey30")
+zrelief(p, curved = TRUE, label_colour = "black", halo = "white",
+        label_face = "bold")
+```
+
+![Table Mountain and Devil’s Peak in Cape Town, with 20 m contours and heavier index contours every 100 m](img/cape-relief.png)
+
+The [Cape Town script](gallery/cape-relief.html) uses [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), with global terrain data courtesy of the U.S. Geological Survey. It applies a Gaussian filter with a standard deviation of 0.85 grid cells and interpolates the elevations with cubic splines. The contours and shaded relief use the same smoothed surface. North is at the top.
 
 ## Filled contours
 

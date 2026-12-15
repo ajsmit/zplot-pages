@@ -14,7 +14,15 @@
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zgroups(plot, colours, symbols = 21, lines = 1, unused = FALSE, guide = TRUE)
+<pre><code class='language-R'>zgroups(
+  plot,
+  colours,
+  symbols = 21,
+  lines = 1,
+  unused = FALSE,
+  guide = TRUE,
+  markers = FALSE
+)
 </code></pre>
 
 
@@ -40,6 +48,12 @@
 <tr><td><code id="guide">guide</code></td>
 <td>
 <p>Draw the group key.</p>
+</td></tr>
+<tr><td><code id="markers">markers</code></td>
+<td>
+<p>Draw each group's symbol at the observations on a line and
+in its legend sample. Use open symbols such as 5 and 0 for diamonds and
+squares with the line visible through the centre.</p>
 </td></tr>
 </table>
 

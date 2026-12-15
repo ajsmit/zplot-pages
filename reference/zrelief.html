@@ -21,7 +21,11 @@ Flat neighbourhoods and edges receive no ticks.
   repeat_mm = 60,
   relief = FALSE,
   hachures = c("none", "down", "up"),
-  every = 5
+  every = 5,
+  curved = FALSE,
+  label_colour = NULL,
+  halo = NULL,
+  label_face = c("plain", "bold", "italic", "bold.italic")
 )
 </code></pre>
 
@@ -49,6 +53,24 @@ Flat neighbourhoods and edges receive no ticks.
 <td>
 <p>Draw one tick per specified number of contour vertices.</p>
 </td></tr>
+<tr><td><code id="curved">curved</code></td>
+<td>
+<p>Follow the contour with each character of the label. Short
+fragments and tight turns may have no suitable position.</p>
+</td></tr>
+<tr><td><code id="label_colour">label_colour</code></td>
+<td>
+<p>Optional text colour. By default labels use the contour colour.</p>
+</td></tr>
+<tr><td><code id="halo">halo</code></td>
+<td>
+<p>Optional colour for a narrow outline around the lettering. A halo
+allows labels to overlap fine, unlabelled contours on closely spaced slopes.</p>
+</td></tr>
+<tr><td><code id="label_face">label_face</code></td>
+<td>
+<p>Font face for contour labels.</p>
+</td></tr>
 </table>
 
 
@@ -61,6 +83,8 @@ Flat neighbourhoods and edges receive no ticks.
 <h3>Examples</h3>
 
 <pre><code class='language-R'>zrelief(zplot(volcano, contours = seq(100, 190, 10)), hachures = "down")
+p &lt;- zplot(volcano, contours = seq(100, 190, 5), index_contours = seq(100, 180, 20))
+zrelief(p, curved = TRUE, label_colour = "black", halo = "white")
 </code></pre>
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e066.html">Index contours and hachures</a></li></ul></article></main>

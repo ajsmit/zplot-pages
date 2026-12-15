@@ -177,6 +177,12 @@ for section,(title,note) in meta.items():
             extra='<div class="tools">'+download('print/'+k+'.pdf','Publication PDF')+download('print/'+k+'-A2.pdf','A2 poster PDF')+'</div><p class="fine">The first time that you run the script, it may download public data files. <a href="../design.html#sources">Data and projection notes</a></p>'
         if k == 'projections':
             extra += markdown(Path('source/projections.md').read_text())
+        if k in ('type-ticks','cape-relief'):
+            extra += '<div class="tools">'+download('print/'+k+'.pdf','Publication PDF')+'</div>'
+        if k == 'type-ticks':
+            extra += '<p><a href="../guide.html#fonts-and-tick-marks">Set the font and tick direction in your R profile</a> or use <a href="../reference/zstrokes.html">zstrokes()</a> for one figure.</p>'
+        if k == 'cape-relief':
+            extra += '<p>North is at the top. The <a href="../reference/zrelief.html">contour labels</a> follow the smoothed elevation contours. The script downloads one <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen terrain tile</a> and requires the R packages <strong>png</strong> and <strong>digest</strong>. Global terrain data courtesy of the U.S. Geological Survey.</p>'
         if k == 'stroke-profiles':
             extra += '<p>The arrows in this <a href="../print/arrow-comparison.pdf">comparison with PGF/TikZ</a> have shaft widths of 0.15, 0.32 and 0.60 mm from top to bottom. A second <a href="../print/stroke-details.pdf">vector comparison of line caps and joins</a> shows both packages drawing the same corners and arrow tails with a 1 mm stroke.</p>'
         if k=='eddies':

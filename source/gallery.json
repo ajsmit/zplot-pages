@@ -273,5 +273,15 @@
     "aligned",
     "Two global maps above a section",
     "Simulated surface temperatures in January and July with a July depth section along 9°W"
+  ],
+  [
+    "type-ticks",
+    "Fonts and tick marks",
+    "The same three orange trees with different typefaces and tick directions. Each symbol appears on the line and in the legend"
+  ],
+  [
+    "cape-relief",
+    "Table Mountain and Devil’s Peak",
+    "Shaded relief in Cape Town with contours every 20 m and curved labels on the 100 m index contours"
   ]
 ]
