@@ -190,6 +190,10 @@ for section,(title,note) in meta.items():
         if k == 'label-placement':
             extra += '<div class="tools">'+download('print/'+k+'.pdf','Publication PDF')+download('code/'+k+'.csv','Label report (CSV)')+'</div>'
             extra += '<p>The wind and pressure fields are simulated. The <a href="../reference/zsave.html">export report</a> records the labels drawn at 180 mm and the reason for each omission. The script uses town positions from <code>maps</code> and downloads the coastline from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>'
+            extra += '<h2>Will the labels fit in one column?</h2>'
+            extra += '<p>Run the full script below, then export the same figure at 85 mm. The type stays the same size on paper. Look for Akureyri on the north coast and compare the isobars that still have room for a label.</p>'
+            extra += code('narrow <- zsave(fig, "label-placement-85.png", 85, 104, dpi = 144,\n                label_report = TRUE)\nsubset(narrow, status == "skipped", select = c(type, label, reason))')
+            extra += '<p>Compare the <a href="../img/label-placement-85.png">85 mm map</a> and its <a href="../code/label-placement-85.csv">label report</a> with the 180 mm version above. Both PNG files were drawn on macOS. Font metrics vary across systems, so check the report for the file you plan to publish.</p>'
         if k == 'boundaries':
             extra += '<p>Use <a href="../reference/zcartography.html">zcartography()</a> to set the spacing in degrees or metres. The first run downloads and caches the 1:10 million layers from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>'
         if k == 'cape-relief':
