@@ -107,20 +107,30 @@ for i,l in enumerate(lessons):
     sections = l[13] if len(l) > 13 else []
     extra = ''
     if sections:
-        setup = ('<p class="fine">The <a href="../design.html#installation">documented development build</a> runs the full lesson. '
-                 'The <a href="#comparisons">extra examples with zpanels()</a> use the development version. '
-                 'You can <a href="#meridian">go straight to the OSTIA time series</a> after setup.</p>')
+        setup = ('<p class="fine"><a href="../design.html#installation">Install the development version</a> to run the full lesson. '
+                 'Jump to <a href="#comparisons">choosing panels</a> or <a href="#meridian">the OSTIA time series</a>.</p>')
         extra = '<h2 id="comparisons">Compare stations, maps and profiles</h2>'
-        extra += markdown('''With `zpanels()` we can follow the patch at several stations while keeping the dates the same. How would you choose the stations to measure the speed of the patch?
+        extra += markdown('''How would you choose stations to measure the speed of the patch? We can keep the same dates for each station and draw all the records with one call to `zplot()`.
+
+| What do you want to draw? | Argument in `zplot()` |
+| --- | --- |
+| One map for day 6 | `at = list(time = 6)` |
+| One map for every selected day | `panels = list(time = c(3, 6, 9))` |
+| One map for each selected position in the array | `panel_index = list(time = c(3, 6, 9))` |
+| The interval from day 3 to day 9, including both days | `at = list(time = c(3, 9))` with a station selection |
+| One record for each pair of coordinates | `locations = sites` |
+| All the station records on common axes | `locations = sites, layout = "overlay"` |
+
+Use `zfigure()` to arrange plots you made separately, as we did with the map and the time series above.
 
 Run the examples in order with the array `a` and coordinates `xy` from above. For the [Angola–Benguela front](#meridian), you can start with `library(zplot)` and the **rzarr** package. The two locator maps also need **sf** and **maps**.''')
         extra += '<details><summary>Install the development version for these comparisons</summary>'
-        extra += markdown('''The [setup instructions](../design.html#installation) explain how to install **remotes** and **Rcpp**. With access to the private repository, run the following code in a fresh R session. The version below includes the station comparisons. If you already have a development build, check for the `locations` argument before reinstalling.''')
+        extra += markdown("With access to the private repository, run the following code in a fresh R session. The [setup instructions](../design.html#installation) explain how to install **remotes** and **Rcpp**.")
         extra += code(f'''remotes::install_github(
   "ajsmit/zplot", ref = "{package["revision"]}", upgrade = "never"
 )
 library(zplot)
-stopifnot("locations" %in% names(formals(zpanels)))''')
+stopifnot("panels" %in% names(formals(zplot)))''')
         extra += '</details><details><summary>Choose a comparison</summary><ul>'
         extra += ''.join(f'<li><a href="#{s["key"]}">{esc(s["heading"])}</a></li>' for s in sections)
         extra += '</ul></details>'
@@ -198,7 +208,7 @@ for name in exports:
             related+=f'<li><a href="../{sub}/{key}.html">{esc(e["title"])}</a></li>'
     if name in ('zstrokes', 'zstyle', 'zmark', 'zfigure', 'zplot', 'zbasemap', 'zvectors'):
         related += '<li><a href="../gallery/stroke-profiles.html">Compare stroke weights on a series and a map</a></li>'
-    if name == 'zpanels':
+    if name == 'zplot':
         related += '<li><a href="../tutorials/t03.html#comparisons">Compare station records and profiles in Lesson 3 (development version)</a></li>'
     if related: related='<h3>Worked examples</h3><ul>'+related+'</ul>'
     page(f'reference/{name}.html',name+'()',f'<article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>{name}()</h1><p class="lead">{title}</p>{content}{related}</article>','Reference')

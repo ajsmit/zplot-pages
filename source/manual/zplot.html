@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><title>R: Draw an array slice, a series or a scatter plot</title>
+<!DOCTYPE html><html><head><title>R: Draw a field, line or scatter plot, or compare array...</title>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
@@ -16,7 +16,7 @@ function processMathHTML() {
 
 <table style="width: 100%;"><tr><td>zplot {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
 
-<h2>Draw an array slice, a series or a scatter plot</h2>
+<h2>Draw a field, line or scatter plot, or compare array selections</h2>
 
 <h3>Description</h3>
 
@@ -73,6 +73,9 @@ cell containing each display pixel centre. Contours use source values.
   summary = c("centre", "mean", "min", "max"),
   size_by = NULL,
   size_max = NULL,
+  panels = NULL,
+  panel_index = NULL,
+  locations = NULL,
   strokes = getOption("zplot.strokes", "standard")
 )
 </code></pre>
@@ -230,7 +233,7 @@ or TRUE for eight bands. See <code>zbands()</code> for colours and interval widt
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Reserved. Use full names for group order, summaries and measured marks.</p>
+<p>Named comparison options described below. Use full names.</p>
 </td></tr>
 <tr><td><code id="group_order">group_order</code></td>
 <td>
@@ -257,6 +260,25 @@ in each bin by mean, minimum or maximum. Aggregates retain valid counts.</p>
 <td>
 <p>Maximum value for the area scale. The largest symbol has a diameter of 4 mm.</p>
 </td></tr>
+<tr><td><code id="panels">panels</code></td>
+<td>
+<p>A named list giving coordinates along one array dimension.
+Each coordinate produces a panel in the supplied order. For example,
+<code>panels = list(time = dates)</code> draws one map per date, whereas
+<code>at = list(time = range(dates))</code> selects the entire interval.</p>
+</td></tr>
+<tr><td><code id="panel_index">panel_index</code></td>
+<td>
+<p>A named list of one-based positions for one repeated
+dimension, such as <code>panel_index = list(time = c(3, 1))</code>.</p>
+</td></tr>
+<tr><td><code id="locations">locations</code></td>
+<td>
+<p>A data frame with one row per site and columns named
+after the selected dimensions. Longitude and latitude also accept
+<code>lon</code> and <code>lat</code>. Each row selects one combination of coordinates.
+An optional <code>site</code> column gives the default titles.</p>
+</td></tr>
 <tr><td><code id="strokes">strokes</code></td>
 <td>
 <p>A weight name or a specification from <code>zstrokes()</code>. New panels
@@ -275,8 +297,49 @@ ticks. Maps and other fields do not. Set <code>grid</code> in the returned panel
 
 <h3>Value</h3>
 
-<p>A printable zplot panel. The field matrix has rows along y.
+<p>A printable zplot panel with field rows along y, or a <code>zfigure()</code>
+for repeated selections. Inspect <code>selection</code> in each panel for the
+chosen coordinates. Overlaid series record selections in legend order.
 </p>
+
+
+<h3>Comparing array selections</h3>
+
+<p>Use one of <code>panels</code>, <code>panel_index</code> or <code>locations</code>. The same <code>at</code> and
+<code>index</code> selections apply to each panel. Leave one dimension free for
+a series or profile, or two for a field. Choose series colours in
+selection order or name the colours by panel title.
+</p>
+
+<ul>
+<li><p> Use <code>titles</code> for individual headings or the name of a column in
+<code>locations</code>. Overlaid series need distinct headings for the legend.
+</p>
+</li>
+<li> <p><code>ncol</code> sets the number of columns (default 2). Use <code>title</code>,
+<code>subtitle</code> and <code>caption</code> for the figure.
+</p>
+</li>
+<li><p> Fields share a colour bar by default. Use <code>share = FALSE</code> for
+separate scales. Series share both axes by default. Choose
+<code>share = "x"</code>, <code>"y"</code>, <code>"both"</code> or <code>"none"</code> for separate panels.
+Use <code>inner = TRUE</code> to repeat interior tick labels and axis titles.
+</p>
+</li>
+<li><p> Set <code>layout = "overlay"</code> to draw series on one set of axes.
+Numeric <code>reference</code> values mark the measurement axis of each series.
+</p>
+</li>
+<li><p> Geographic coordinates match at grid precision by default. Set
+<code>tolerance = 0</code> for exact equality or a positive tolerance in degrees
+for nearest centres on each geographic axis. Ties raise an error.
+</p>
+</li>
+<li><p> Set <code>locator = TRUE</code> to map the selected centres in the series
+colours (requires sf and maps), or supply a projected WGS84 <code>zbasemap()</code>.
+</p>
+</li></ul>
+
 
 
 <h3>Examples</h3>
@@ -285,6 +348,12 @@ ticks. Maps and other fields do not. Set <code>grid</code> in the returned panel
       contour_labels = TRUE)
 zplot(iris, "Sepal.Length", "Petal.Length", group = "Species")
 zplot(1:20, sqrt(1:20))
+a &lt;- array(1:24, c(3, 4, 2))
+axes &lt;- list(lat = 1:3, lon = 10:13, month = 1:2)
+zplot(a, coords = axes, panels = list(month = 1:2))
+zplot(a, coords = axes, panels = list(lat = c(1, 3)), at = list(lon = 11))
+sites &lt;- data.frame(site = c("A", "B"), lat = c(1, 3), lon = c(12, 10))
+zplot(a, coords = axes, locations = sites, layout = "overlay")
 </code></pre>
 
 <hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>

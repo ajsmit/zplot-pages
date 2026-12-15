@@ -52,11 +52,11 @@ stopifnot(p$z[11, 12] == q$y[6], q$y[6] == a[11, 12, 6])
 print(which.max(a[11, 14, ]))
 
 # Use the development version for the comparisons below.
-if ("locations" %in% names(formals(zpanels))) {
+if ("panels" %in% names(formals(zplot))) {
   # Where was the patch on three different days?
-  maps <- zpanels(
-    a, "time", c(3, 6, 9),
-    coords = xy, ncol = 3,
+  maps <- zplot(
+    a,
+    panels = list(time = c(3, 6, 9)), coords = xy, ncol = 3,
     titles = c("Day 3", "Day 6", "Day 9"),
     xlab = "East (km)", ylab = "North (km)",
     label = "Signal", limits = c(0, 1), cmap = "tide", aspect = "equal"
@@ -64,9 +64,9 @@ if ("locations" %in% names(formals(zpanels))) {
   zsave(maps, "lesson03-days.png", 178, 70, dpi = 215)
 
   # Follow the patch along a transect
-  sections <- zpanels(
-    a, "y",
-    indices = c(11, 15), coords = xy, ncol = 2,
+  sections <- zplot(
+    a,
+    panel_index = list(y = c(11, 15)), coords = xy, ncol = 2,
     titles = c("10 km north", "14 km north"),
     xlab = "Day", ylab = "East (km)", label = "Signal",
     cmap = "tide", limits = c(0, 1)
@@ -74,9 +74,9 @@ if ("locations" %in% names(formals(zpanels))) {
   zsave(sections, "lesson03-sections.png", 155, 98, dpi = 215)
 
   # When does the patch reach each station?
-  row_series <- zpanels(
-    a, "x", c(8, 11, 14),
-    coords = xy, at = list(y = 10),
+  row_series <- zplot(
+    a,
+    panels = list(x = c(8, 11, 14)), coords = xy, at = list(y = 10),
     titles = c("8 km east", "11 km east", "14 km east"),
     ncol = 1, share = "both", xlab = "Day", ylab = "Signal",
     reference = 0.5
@@ -91,7 +91,7 @@ if ("locations" %in% names(formals(zpanels))) {
     x = c(8, 11, 14), y = c(10, 14, 10)
   )
   colours <- c(West = "#126389", North = "#B94B29", East = "#157868")
-  paired <- zpanels(
+  paired <- zplot(
     a,
     coords = xy, locations = sites, titles = "station",
     at = list(time = c(2, 12)), colour = colours,
@@ -101,7 +101,7 @@ if ("locations" %in% names(formals(zpanels))) {
   stopifnot(all(paired$panels[[2]]$y == a[15, 12, 2:12]))
 
   # Compare the three curves on one set of axes
-  together <- zpanels(
+  together <- zplot(
     a,
     coords = xy, locations = sites, titles = "station",
     at = list(time = c(2, 12)), colour = colours,
@@ -111,7 +111,7 @@ if ("locations" %in% names(formals(zpanels))) {
   zsave(together, "lesson03-overlay.png", 138, 82, dpi = 215)
 
   # Does the choice of scale change the comparison?
-  by_station <- zpanels(
+  by_station <- zplot(
     a,
     coords = xy, locations = sites, titles = "station",
     at = list(time = c(2, 12)), colour = colours,
@@ -125,7 +125,7 @@ if ("locations" %in% names(formals(zpanels))) {
   water[11, 9, 5:6, 2] <- NA
   water[15, 12, , 2] <- NA
   axes <- c(xy, list(depth = zcoord(c(0, 5), units = "m")))
-  gaps <- zpanels(
+  gaps <- zplot(
     water,
     coords = axes, locations = sites, titles = "station",
     index = list(depth = 2), share = "none", colour = colours,
@@ -140,8 +140,9 @@ if ("locations" %in% names(formals(zpanels))) {
     12 + 8 * exp(-depth / 18),
     12 + 8 * exp(-depth / 45)
   )
-  profiles <- zpanels(
-    temp, "station", c(1, 2),
+  profiles <- zplot(
+    temp,
+    panels = list(station = c(1, 2)),
     coords = list(depth = zcoord(depth, units = "m"), station = 1:2),
     titles = c("Inshore", "Offshore"), share = "y",
     xlab = "Temperature (°C)", reference = 16
@@ -154,8 +155,9 @@ if ("locations" %in% names(formals(zpanels))) {
     sst <- rzarr::zarr_lazy(store, "sea_surface_temperature")
     november <- as.Date(c("2019-11-01", "2019-11-30"))
     latitudes <- c(-16.025, -17.025, -18.025)
-    meridian <- zpanels(
-      sst, "lat", latitudes,
+    meridian <- zplot(
+      sst,
+      panels = list(lat = latitudes),
       at = list(lon = 11.025, time = november),
       ncol = 1, share = "both", ylab = "SST (°C)", reference = 20
     )
@@ -170,7 +172,7 @@ if ("locations" %in% names(formals(zpanels))) {
       site = c("Northern", "Central", "Southern"),
       lon = c(11.025, 11.525, 11.775), lat = latitudes
     )
-    coast_series <- zpanels(
+    coast_series <- zplot(
       sst,
       locations = coastal, titles = "site",
       at = list(time = november), ncol = 1,
@@ -190,7 +192,7 @@ if ("locations" %in% names(formals(zpanels))) {
   if (requireNamespace("rzarr", quietly = TRUE) && requireNamespace("sf", quietly = TRUE) && requireNamespace("maps", quietly = TRUE)) {
     survey <- coastal
     survey$lon[2] <- survey$lon[2] + 0.01
-    comparison <- zpanels(
+    comparison <- zplot(
       sst,
       locations = survey, titles = "site", tolerance = 0.02,
       at = list(time = november), layout = "overlay",
@@ -212,7 +214,7 @@ if ("locations" %in% names(formals(zpanels))) {
       projection = "mercator", extent = c(8, 16, -20, -14),
       title = "Angola and Namibia"
     )
-    regional <- zpanels(
+    regional <- zplot(
       sst,
       locations = coastal, locator = region, ncol = 2,
       ylab = "SST (°C)", reference = c(18, 20)

@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "7edcb4046a09e34686d78ffe128ef4d10aa60321", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "28efa67caa272aefcf1dac8a0e0f63eb6b5aa754", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
@@ -320,7 +320,7 @@ The patterns are drawn beneath the contours, in the order in which you add them 
 
 ```r
 dates <- as.Date(c("2019-11-01", "2019-11-15", "2019-11-30"))
-fig <- zpanels(sst, "time", dates, ncol = 3,
+fig <- zplot(sst, panels = list(time = dates), ncol = 3,
                at = list(lon = c(10.5, 13.5), lat = c(-18.5, -15.5)),
                titles = c("1 November", "15 November", "30 November"),
                cmap = "thermal", contours = 20, limits = c(16, 28))
@@ -329,7 +329,7 @@ fig
 
 ![Daily OSTIA sea surface temperature at the Angola–Benguela front on three dates in November 2019](img/sequence.png)
 
-`zpanels()` draws one panel for each date in the order that you give. You can also use positions, so `indices = c(3, 1)` draws the third date and then the first. The panels have the same colour scale. A date without any measurements keeps its place, and its scale comes from the other panels. Set `share = FALSE` if you want a separate scale for each panel, and supply `limits` if one of these panels is empty.
+Use `panels` to draw one panel for each date in the order you specify. With `at = list(time = range(dates))` you select all dates in the interval. To compare positions, `panel_index = list(time = c(3, 1))` draws the third date and then the first. The panels have the same colour scale. A date without any measurements keeps its place, and its scale comes from the other panels. Set `share = FALSE` if you want a separate scale for each panel, and supply `limits` if one of these panels is empty.
 
 Panels with different axes, such as a map and a section, can use the same colour key. When you combine separate fields with `zfigure(..., share = TRUE)`, **zplot** checks that their units agree. You must convert kelvin to degrees Celsius before combining them in one figure. If the units are missing, supply them with `units`, and use `units = "1"` for a variable without dimensions. Set `assume_same_units = TRUE` only after you have checked the units yourself.
 
@@ -340,7 +340,7 @@ Before you subtract one field from another, make sure that their cells agree. `z
 In the development version, fix the longitude and repeat the latitude to follow the temperature at several points along a meridian. Time is the only dimension that varies within each panel.
 
 ```r
-zpanels(sst, "lat", c(-16.025, -17.025, -18.025),
+zplot(sst, panels = list(lat = c(-16.025, -17.025, -18.025)),
         at = list(lon = 11.025), ncol = 1, ylab = "SST (°C)")
 ```
 
@@ -353,9 +353,9 @@ sites <- data.frame(
   lat = c(-16.025, -17.025, -18.025)
 )
 period <- list(time = as.Date(c("2019-11-01", "2019-11-30")))
-zpanels(sst, locations = sites, at = period, titles = "site",
+zplot(sst, locations = sites, at = period, titles = "site",
         ncol = 1, share = "both", ylab = "SST (°C)")
-zpanels(sst, locations = sites, at = period, layout = "overlay",
+zplot(sst, locations = sites, at = period, layout = "overlay",
         ylab = "SST (°C)", reference = 20, locator = TRUE)
 ```
 

@@ -78,7 +78,6 @@ zobjects
 zordination
 zoverlap
 zpairs
-zpanels
 zpeaks
 zphase
 zpick

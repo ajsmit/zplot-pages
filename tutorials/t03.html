@@ -6,7 +6,7 @@
 <div class="links"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
 <main><div class="book"><aside><span class="tag">Beginners</span><a href="../tutorials/t01.html">01 &nbsp; Which way is north in a matrix?</a><a href="../tutorials/t02.html">02 &nbsp; The order of observations along a transect</a><a href="../tutorials/t03.html" aria-current="page">03 &nbsp; Maps and time series from one array</a><a href="../tutorials/t04.html">04 &nbsp; Missing values, zeroes and the edge of a survey</a><a href="../tutorials/t05.html">05 &nbsp; Colour scales for comparing fields</a><span class="tag">Building analyses</span><a href="../tutorials/t06.html">06 &nbsp; Depth sections from a NetCDF file</a><a href="../tutorials/t07.html">07 &nbsp; A moving front on a map and through time</a><a href="../tutorials/t08.html">08 &nbsp; Drawing a route across the date line</a><a href="../tutorials/t09.html">09 &nbsp; How interpolation affects contours</a><a href="../tutorials/t10.html">10 &nbsp; Agreement among ensemble members</a><span class="tag">Applied analyses</span><a href="../tutorials/t11.html">11 &nbsp; Current arrows and wind barbs</a><a href="../tutorials/t12.html">12 &nbsp; Comparing plant communities among sites</a><a href="../tutorials/t13.html">13 &nbsp; Plotting warm events with gaps in the record</a><a href="../tutorials/t14.html">14 &nbsp; Slices and surfaces in three dimensions</a><a href="../tutorials/t15.html">15 &nbsp; Preparing a figure for a paper</a></aside><article>
 <span class="tag">Lesson 03 of 15   /   Beginners</span><h1>Maps and time series from one array</h1><p class="lead">Where is the simulated signal strongest on day six, and how long does it persist at one station? The first question needs a map, and the second needs a time series. We can draw both from a single array.</p><p>An array extends a matrix with a third dimension, which is time in this lesson. To plot it, we choose which dimensions to keep and fix the remaining ones at a single value.</p>
-<p class="fine">The <a href="../design.html#installation">documented development build</a> runs the full lesson. The <a href="#comparisons">extra examples with zpanels()</a> use the development version. You can <a href="#meridian">go straight to the OSTIA time series</a> after setup.</p>
+<p class="fine"><a href="../design.html#installation">Install the development version</a> to run the full lesson. Jump to <a href="#comparisons">choosing panels</a> or <a href="#meridian">the OSTIA time series</a>.</p>
 <h2>Simulate a moving patch</h2><p>We will simulate a patch of high signal that moves east by one kilometre per day. Rows hold the northing, columns hold the easting, and the third dimension holds the day. Distances are in kilometres.</p>
 <p>The function <code>patch()</code> returns the matrix for one day. Inside it, <code>outer()</code> calculates the signal for every combination of northing and easting. We then use <code>sapply()</code> to run <code>patch()</code> for each day and combine the 15 matrices into an array. Check that <code>dim(a)</code> returns the number of rows, columns and days that you expect.</p>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">library</span>(zplot)</span>
@@ -69,18 +69,53 @@
 <p>The second station has its maximum on day 8, which is two days after the maximum at the first station. This is what we expect from a patch that moves one kilometre per day.</p>
 <p>We know the speed because we wrote the simulation. At real stations the patch may also strengthen or weaken as it moves, so a delay between two stations is insufficient evidence for the speed of transport.</p>
 </details></div>
-<h2 id="comparisons">Compare stations, maps and profiles</h2><p>With <code>zpanels()</code> we can follow the patch at several stations while keeping the dates the same. How would you choose the stations to measure the speed of the patch?</p>
+<h2 id="comparisons">Compare stations, maps and profiles</h2><p>How would you choose stations to measure the speed of the patch? We can keep the same dates for each station and draw all the records with one call to <code>zplot()</code>.</p>
+<table>
+<thead>
+<tr>
+<th>What do you want to draw?</th>
+<th>Argument in <code>zplot()</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One map for day 6</td>
+<td><code>at = list(time = 6)</code></td>
+</tr>
+<tr>
+<td>One map for every selected day</td>
+<td><code>panels = list(time = c(3, 6, 9))</code></td>
+</tr>
+<tr>
+<td>One map for each selected position in the array</td>
+<td><code>panel_index = list(time = c(3, 6, 9))</code></td>
+</tr>
+<tr>
+<td>The interval from day 3 to day 9, including both days</td>
+<td><code>at = list(time = c(3, 9))</code> with a station selection</td>
+</tr>
+<tr>
+<td>One record for each pair of coordinates</td>
+<td><code>locations = sites</code></td>
+</tr>
+<tr>
+<td>All the station records on common axes</td>
+<td><code>locations = sites, layout = "overlay"</code></td>
+</tr>
+</tbody>
+</table>
+<p>Use <code>zfigure()</code> to arrange plots you made separately, as we did with the map and the time series above.</p>
 <p>Run the examples in order with the array <code>a</code> and coordinates <code>xy</code> from above. For the <a href="#meridian">Angola–Benguela front</a>, you can start with <code>library(zplot)</code> and the <strong>rzarr</strong> package. The two locator maps also need <strong>sf</strong> and <strong>maps</strong>.</p>
-<details><summary>Install the development version for these comparisons</summary><p>The <a href="../design.html#installation">setup instructions</a> explain how to install <strong>remotes</strong> and <strong>Rcpp</strong>. With access to the private repository, run the following code in a fresh R session. The version below includes the station comparisons. If you already have a development build, check for the <code>locations</code> argument before reinstalling.</p>
+<details><summary>Install the development version for these comparisons</summary><p>With access to the private repository, run the following code in a fresh R session. The <a href="../design.html#installation">setup instructions</a> explain how to install <strong>remotes</strong> and <strong>Rcpp</strong>.</p>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>remotes<span class="sc">::</span><span class="fu">install_github</span>(</span>
-<span>  <span class="st">&quot;ajsmit/zplot&quot;</span>, <span class="at">ref =</span> <span class="st">&quot;7edcb4046a09e34686d78ffe128ef4d10aa60321&quot;</span>, <span class="at">upgrade =</span> <span class="st">&quot;never&quot;</span></span>
+<span>  <span class="st">&quot;ajsmit/zplot&quot;</span>, <span class="at">ref =</span> <span class="st">&quot;28efa67caa272aefcf1dac8a0e0f63eb6b5aa754&quot;</span>, <span class="at">upgrade =</span> <span class="st">&quot;never&quot;</span></span>
 <span>)</span>
 <span><span class="fu">library</span>(zplot)</span>
-<span><span class="fu">stopifnot</span>(<span class="st">&quot;locations&quot;</span> <span class="sc">%in%</span> <span class="fu">names</span>(<span class="fu">formals</span>(zpanels)))</span></code></pre></div>
+<span><span class="fu">stopifnot</span>(<span class="st">&quot;panels&quot;</span> <span class="sc">%in%</span> <span class="fu">names</span>(<span class="fu">formals</span>(zplot)))</span></code></pre></div>
 </details><details><summary>Choose a comparison</summary><ul><li><a href="#days">Where was the patch on three different days?</a></li><li><a href="#sections">Follow the patch along a transect</a></li><li><a href="#row">When does the patch reach each station?</a></li><li><a href="#sites">What if the stations lie on different rows?</a></li><li><a href="#overlay">Compare the three curves on one set of axes</a></li><li><a href="#scales">Does the choice of scale change the comparison?</a></li><li><a href="#gaps">What happens if a station stops recording?</a></li><li><a href="#profiles">Compare profiles at the same depths</a></li><li><a href="#meridian">Try the same comparison at the Angola–Benguela front</a></li><li><a href="#coast">Move two stations closer to the coast</a></li><li><a href="#locator">Which grid cells did we sample?</a></li><li><a href="#region">Give the stations a wider geographical context</a></li></ul></details><h2 id="days">Where was the patch on three different days?</h2><p>You already know how to draw the map for day six. What would you change to see the patch approach the station and then move away?</p>
-<p>Give <code>zpanels()</code> a dimension and the coordinates to repeat along that dimension. Each time we fix a day, two dimensions remain, so we get a map. With a shared colour scale, the same shade represents the same signal in each panel.</p>
-<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>maps <span class="ot">&lt;-</span> <span class="fu">zpanels</span>(</span>
-<span>  a, <span class="st">&quot;time&quot;</span>, <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">6</span>, <span class="dv">9</span>), <span class="at">coords =</span> xy, <span class="at">ncol =</span> <span class="dv">3</span>,</span>
+<p>In the first map you used <code>at = list(time = 6)</code>. Now replace <code>at</code> with <code>panels</code> and supply the three days. Each time we fix a day, two dimensions remain, so we get a map. With a shared colour scale, the same shade represents the same signal in each panel.</p>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>maps <span class="ot">&lt;-</span> <span class="fu">zplot</span>(</span>
+<span>  a, <span class="at">panels =</span> <span class="fu">list</span>(<span class="at">time =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">6</span>, <span class="dv">9</span>)), <span class="at">coords =</span> xy, <span class="at">ncol =</span> <span class="dv">3</span>,</span>
 <span>  <span class="at">titles =</span> <span class="fu">c</span>(<span class="st">&quot;Day 3&quot;</span>, <span class="st">&quot;Day 6&quot;</span>, <span class="st">&quot;Day 9&quot;</span>),</span>
 <span>  <span class="at">xlab =</span> <span class="st">&quot;East (km)&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;North (km)&quot;</span>,</span>
 <span>  <span class="at">label =</span> <span class="st">&quot;Signal&quot;</span>, <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">cmap =</span> <span class="st">&quot;tide&quot;</span>, <span class="at">aspect =</span> <span class="st">&quot;equal&quot;</span></span>
@@ -88,18 +123,18 @@
 <span><span class="fu">print</span>(maps)</span></code></pre></div>
 <figure><a href="../img/lesson03-days.png"><img src="../img/lesson03-days.png" alt="Simulated signal on days 3, 6 and 9. Distances are in kilometres."></a><figcaption>Figure 2: Simulated signal on days 3, 6 and 9. Distances are in kilometres.</figcaption></figure><p>Find the centre of the patch in each map. The centre moves 3 km between successive maps, and its maximum stays constant. With <code>share = FALSE</code> each field can have a separate colour key. If you want the colours to span each field’s observed range, omit the fixed <code>limits</code> as well.</p>
 <h2 id="sections">Follow the patch along a transect</h2><p>Keep all 15 days and fix the northing instead. Now the horizontal axis shows time, the vertical axis shows distance east and colour shows the signal. Oceanographers and atmospheric scientists call a diagram of this kind a Hovmöller diagram.</p>
-<p>Here we choose rows by position. Row 11 is 10 km north because the first row represents 0 km. The command <code>zpanels(a, "y", c(10, 14), coords = xy)</code> would select the same two rows by coordinate.</p>
-<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>sections <span class="ot">&lt;-</span> <span class="fu">zpanels</span>(</span>
-<span>  a, <span class="st">&quot;y&quot;</span>, <span class="at">indices =</span> <span class="fu">c</span>(<span class="dv">11</span>, <span class="dv">15</span>), <span class="at">coords =</span> xy, <span class="at">ncol =</span> <span class="dv">2</span>,</span>
+<p>Use <code>panel_index</code> to repeat a selection by position. The relationship between <code>panels</code> and <code>panel_index</code> is the same as the relationship between <code>at</code> and <code>index</code>. Row 11 is 10 km north because the first row represents 0 km. The command <code>zplot(a, coords = xy, panels = list(y = c(10, 14)))</code> would select the same two rows by coordinate.</p>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>sections <span class="ot">&lt;-</span> <span class="fu">zplot</span>(</span>
+<span>  a, <span class="at">panel_index =</span> <span class="fu">list</span>(<span class="at">y =</span> <span class="fu">c</span>(<span class="dv">11</span>, <span class="dv">15</span>)), <span class="at">coords =</span> xy, <span class="at">ncol =</span> <span class="dv">2</span>,</span>
 <span>  <span class="at">titles =</span> <span class="fu">c</span>(<span class="st">&quot;10 km north&quot;</span>, <span class="st">&quot;14 km north&quot;</span>),</span>
 <span>  <span class="at">xlab =</span> <span class="st">&quot;Day&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;East (km)&quot;</span>, <span class="at">label =</span> <span class="st">&quot;Signal&quot;</span>,</span>
 <span>  <span class="at">cmap =</span> <span class="st">&quot;tide&quot;</span>, <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)</span>
 <span>)</span>
 <span><span class="fu">print</span>(sections)</span></code></pre></div>
 <figure><a href="../img/lesson03-sections.png"><img src="../img/lesson03-sections.png" alt="Signal by day and distance east along two parallel transects."></a><figcaption>Figure 3: Signal by day and distance east along two parallel transects.</figcaption></figure><p>The strongest signal occurs farther east on each successive day. Why is the band fainter along the second transect? Compare the northing of the second transect with the centre of the patch in the maps.</p>
-<h2 id="row">When does the patch reach each station?</h2><p>Fix the northing at 10 km and repeat the easting. Only time varies within each panel, so <code>zpanels()</code> draws a line. Try to predict the days of the three maxima before running the code.</p>
-<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>row_series <span class="ot">&lt;-</span> <span class="fu">zpanels</span>(</span>
-<span>  a, <span class="st">&quot;x&quot;</span>, <span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">11</span>, <span class="dv">14</span>), <span class="at">coords =</span> xy, <span class="at">at =</span> <span class="fu">list</span>(<span class="at">y =</span> <span class="dv">10</span>),</span>
+<h2 id="row">When does the patch reach each station?</h2><p>Keep the northing fixed with <code>at</code> and choose the eastings with <code>panels</code>. Only time varies within each panel, so <code>zplot()</code> draws a line. Try to predict the days of the three maxima before running the code.</p>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>row_series <span class="ot">&lt;-</span> <span class="fu">zplot</span>(</span>
+<span>  a, <span class="at">panels =</span> <span class="fu">list</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">11</span>, <span class="dv">14</span>)), <span class="at">coords =</span> xy, <span class="at">at =</span> <span class="fu">list</span>(<span class="at">y =</span> <span class="dv">10</span>),</span>
 <span>  <span class="at">titles =</span> <span class="fu">c</span>(<span class="st">&quot;8 km east&quot;</span>, <span class="st">&quot;11 km east&quot;</span>, <span class="st">&quot;14 km east&quot;</span>),</span>
 <span>  <span class="at">ncol =</span> <span class="dv">1</span>, <span class="at">share =</span> <span class="st">&quot;both&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;Day&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Signal&quot;</span>,</span>
 <span>  <span class="at">reference =</span> <span class="fl">0.5</span></span>
@@ -115,7 +150,7 @@
 <span>  <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">11</span>, <span class="dv">14</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">14</span>, <span class="dv">10</span>)</span>
 <span>)</span>
 <span>colours <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">West =</span> <span class="st">&quot;#126389&quot;</span>, <span class="at">North =</span> <span class="st">&quot;#B94B29&quot;</span>, <span class="at">East =</span> <span class="st">&quot;#157868&quot;</span>)</span>
-<span>paired <span class="ot">&lt;-</span> <span class="fu">zpanels</span>(</span>
+<span>paired <span class="ot">&lt;-</span> <span class="fu">zplot</span>(</span>
 <span>  a, <span class="at">coords =</span> xy, <span class="at">locations =</span> sites, <span class="at">titles =</span> <span class="st">&quot;station&quot;</span>,</span>
 <span>  <span class="at">at =</span> <span class="fu">list</span>(<span class="at">time =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">12</span>)), <span class="at">colour =</span> colours,</span>
 <span>  <span class="at">ncol =</span> <span class="dv">1</span>, <span class="at">xlab =</span> <span class="st">&quot;Day&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Signal&quot;</span>, <span class="at">reference =</span> <span class="fl">0.5</span></span>
@@ -124,7 +159,7 @@
 <span><span class="fu">stopifnot</span>(<span class="fu">all</span>(paired<span class="sc">$</span>panels[[<span class="dv">2</span>]]<span class="sc">$</span>y <span class="sc">==</span> a[<span class="dv">15</span>, <span class="dv">12</span>, <span class="dv">2</span><span class="sc">:</span><span class="dv">12</span>]))</span></code></pre></div>
 <figure><a href="../img/lesson03-sites.png"><img src="../img/lesson03-sites.png" alt="Signal at the western, northern and eastern stations from day 2 to day 12."></a><figcaption>Figure 5: Signal at the western, northern and eastern stations from day 2 to day 12.</figcaption></figure><p>The northern station reaches its maximum on day 6, but its signal stays below 0.5. The last line checks every value in the middle panel against row 15 and column 12 of the array.</p>
 <h2 id="overlay">Compare the three curves on one set of axes</h2><p>Use <code>layout = "overlay"</code> when you want to compare peak times or find the days on which two stations have similar values. The names in <code>colours</code> keep the colours associated with the stations if you change the order of the rows.</p>
-<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>together <span class="ot">&lt;-</span> <span class="fu">zpanels</span>(</span>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>together <span class="ot">&lt;-</span> <span class="fu">zplot</span>(</span>
 <span>  a, <span class="at">coords =</span> xy, <span class="at">locations =</span> sites, <span class="at">titles =</span> <span class="st">&quot;station&quot;</span>,</span>
 <span>  <span class="at">at =</span> <span class="fu">list</span>(<span class="at">time =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">12</span>)), <span class="at">colour =</span> colours,</span>
 <span>  <span class="at">layout =</span> <span class="st">&quot;overlay&quot;</span>, <span class="at">reference =</span> <span class="fl">0.5</span>,</span>
@@ -133,7 +168,7 @@
 <span><span class="fu">print</span>(together)</span></code></pre></div>
 <figure><a href="../img/lesson03-overlay.png"><img src="../img/lesson03-overlay.png" alt="Three station records on common axes. The dashed line marks a signal of 0.5."></a><figcaption>Figure 6: Three station records on common axes. The dashed line marks a signal of 0.5.</figcaption></figure><p>On day 6 the western and eastern stations are the same distance from the centre. Check the two signals in the array with <code>a[11, c(9, 15), 6]</code>. Why do the two curves cross on that day?</p>
 <h2 id="scales">Does the choice of scale change the comparison?</h2><p>If the question is when each station reaches its maximum, you may prefer a separate vertical scale for each station. Here the points mark the individual days and <code>inner = TRUE</code> repeats the day labels.</p>
-<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>by_station <span class="ot">&lt;-</span> <span class="fu">zpanels</span>(</span>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>by_station <span class="ot">&lt;-</span> <span class="fu">zplot</span>(</span>
 <span>  a, <span class="at">coords =</span> xy, <span class="at">locations =</span> sites, <span class="at">titles =</span> <span class="st">&quot;station&quot;</span>,</span>
 <span>  <span class="at">at =</span> <span class="fu">list</span>(<span class="at">time =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">12</span>)), <span class="at">colour =</span> colours,</span>
 <span>  <span class="at">type =</span> <span class="st">&quot;scatter&quot;</span>, <span class="at">share =</span> <span class="st">&quot;x&quot;</span>, <span class="at">inner =</span> <span class="cn">TRUE</span>, <span class="at">ncol =</span> <span class="dv">1</span>,</span>
@@ -174,7 +209,7 @@
 <span>water[<span class="dv">11</span>, <span class="dv">9</span>, <span class="dv">5</span><span class="sc">:</span><span class="dv">6</span>, <span class="dv">2</span>] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
 <span>water[<span class="dv">15</span>, <span class="dv">12</span>, , <span class="dv">2</span>] <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
 <span>axes <span class="ot">&lt;-</span> <span class="fu">c</span>(xy, <span class="fu">list</span>(<span class="at">depth =</span> <span class="fu">zcoord</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">5</span>), <span class="at">units =</span> <span class="st">&quot;m&quot;</span>)))</span>
-<span>gaps <span class="ot">&lt;-</span> <span class="fu">zpanels</span>(</span>
+<span>gaps <span class="ot">&lt;-</span> <span class="fu">zplot</span>(</span>
 <span>  water, <span class="at">coords =</span> axes, <span class="at">locations =</span> sites, <span class="at">titles =</span> <span class="st">&quot;station&quot;</span>,</span>
 <span>  <span class="at">index =</span> <span class="fu">list</span>(<span class="at">depth =</span> <span class="dv">2</span>), <span class="at">share =</span> <span class="st">&quot;none&quot;</span>, <span class="at">colour =</span> colours,</span>
 <span>  <span class="at">ncol =</span> <span class="dv">1</span>, <span class="at">xlab =</span> <span class="st">&quot;Day&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Signal&quot;</span></span>
@@ -188,8 +223,8 @@
 <span>  <span class="dv">12</span> <span class="sc">+</span> <span class="dv">8</span> <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>depth <span class="sc">/</span> <span class="dv">18</span>),</span>
 <span>  <span class="dv">12</span> <span class="sc">+</span> <span class="dv">8</span> <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>depth <span class="sc">/</span> <span class="dv">45</span>)</span>
 <span>)</span>
-<span>profiles <span class="ot">&lt;-</span> <span class="fu">zpanels</span>(</span>
-<span>  temp, <span class="st">&quot;station&quot;</span>, <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>),</span>
+<span>profiles <span class="ot">&lt;-</span> <span class="fu">zplot</span>(</span>
+<span>  temp, <span class="at">panels =</span> <span class="fu">list</span>(<span class="at">station =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>)),</span>
 <span>  <span class="at">coords =</span> <span class="fu">list</span>(<span class="at">depth =</span> <span class="fu">zcoord</span>(depth, <span class="at">units =</span> <span class="st">&quot;m&quot;</span>), <span class="at">station =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>),</span>
 <span>  <span class="at">titles =</span> <span class="fu">c</span>(<span class="st">&quot;Inshore&quot;</span>, <span class="st">&quot;Offshore&quot;</span>), <span class="at">share =</span> <span class="st">&quot;y&quot;</span>,</span>
 <span>  <span class="at">xlab =</span> <span class="st">&quot;Temperature (°C)&quot;</span>, <span class="at">reference =</span> <span class="dv">16</span></span>
@@ -197,13 +232,13 @@
 <span><span class="fu">print</span>(profiles)</span></code></pre></div>
 <figure><a href="../img/lesson03-profiles.png"><img src="../img/lesson03-profiles.png" alt="Simulated temperature profiles at two stations. The vertical dashed lines mark 16 °C."></a><figcaption>Figure 9: Simulated temperature profiles at two stations. The vertical dashed lines mark 16 °C.</figcaption></figure><p>The temperature decreases more slowly with depth at the offshore station. Where does the temperature fall below 16 °C at each station? Give a range between consecutive measurements. Depth and pressure increase downwards by default. The reference line now runs vertically because temperature is on the horizontal axis.</p>
 <h2 id="meridian">Try the same comparison at the Angola–Benguela front</h2><p>The <a href="../examples/e084.html">two maps in Example 84</a> show the front on the first and last days of November 2019. What happened between those dates? We can follow daily sea surface temperature (SST) at three latitudes along 11.025°E.</p>
-<p>This example uses the OSTIA dataset supplied with <strong>rzarr</strong>. The array has dimensions <code>time</code>, <code>lat</code> and <code>lon</code>. We select the same 30 dates for every location. A lazy field lets us select each record before loading its measurements.</p>
+<p>This example uses the OSTIA dataset supplied with <strong>rzarr</strong>. The array has dimensions <code>time</code>, <code>lat</code> and <code>lon</code>. In <code>at</code> the two dates specify the first and last days of an interval. We keep all 30 days at each latitude. To draw the two maps in Example 84, use <code>zplot(sst, panels = list(time = november), contours = 20, cmap = "thermal", limits = c(16, 28))</code> instead. A lazy field lets us select each record before loading its measurements.</p>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>store <span class="ot">&lt;-</span> rzarr<span class="sc">::</span><span class="fu">zarr_example</span>(<span class="at">example =</span> <span class="st">&quot;ostia&quot;</span>)</span>
 <span>sst <span class="ot">&lt;-</span> rzarr<span class="sc">::</span><span class="fu">zarr_lazy</span>(store, <span class="st">&quot;sea_surface_temperature&quot;</span>)</span>
 <span>november <span class="ot">&lt;-</span> <span class="fu">as.Date</span>(<span class="fu">c</span>(<span class="st">&quot;2019-11-01&quot;</span>, <span class="st">&quot;2019-11-30&quot;</span>))</span>
 <span>latitudes <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">16.025</span>, <span class="sc">-</span><span class="fl">17.025</span>, <span class="sc">-</span><span class="fl">18.025</span>)</span>
-<span>meridian <span class="ot">&lt;-</span> <span class="fu">zpanels</span>(</span>
-<span>  sst, <span class="st">&quot;lat&quot;</span>, latitudes,</span>
+<span>meridian <span class="ot">&lt;-</span> <span class="fu">zplot</span>(</span>
+<span>  sst, <span class="at">panels =</span> <span class="fu">list</span>(<span class="at">lat =</span> latitudes),</span>
 <span>  <span class="at">at =</span> <span class="fu">list</span>(<span class="at">lon =</span> <span class="fl">11.025</span>, <span class="at">time =</span> november),</span>
 <span>  <span class="at">ncol =</span> <span class="dv">1</span>, <span class="at">share =</span> <span class="st">&quot;both&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;SST (°C)&quot;</span>, <span class="at">reference =</span> <span class="dv">20</span></span>
 <span>)</span>
@@ -214,7 +249,7 @@
 <span>  <span class="at">site =</span> <span class="fu">c</span>(<span class="st">&quot;Northern&quot;</span>, <span class="st">&quot;Central&quot;</span>, <span class="st">&quot;Southern&quot;</span>),</span>
 <span>  <span class="at">lon =</span> <span class="fu">c</span>(<span class="fl">11.025</span>, <span class="fl">11.525</span>, <span class="fl">11.775</span>), <span class="at">lat =</span> latitudes</span>
 <span>)</span>
-<span>coast_series <span class="ot">&lt;-</span> <span class="fu">zpanels</span>(</span>
+<span>coast_series <span class="ot">&lt;-</span> <span class="fu">zplot</span>(</span>
 <span>  sst, <span class="at">locations =</span> coastal, <span class="at">titles =</span> <span class="st">&quot;site&quot;</span>,</span>
 <span>  <span class="at">at =</span> <span class="fu">list</span>(<span class="at">time =</span> november), <span class="at">ncol =</span> <span class="dv">1</span>,</span>
 <span>  <span class="at">ylab =</span> <span class="st">&quot;SST (°C)&quot;</span>, <span class="at">reference =</span> <span class="dv">20</span></span>
@@ -226,12 +261,12 @@
 <span>  <span class="fu">all</span>(<span class="fu">vapply</span>(coast_series<span class="sc">$</span>panels, <span class="cf">function</span>(p) <span class="fu">length</span>(p<span class="sc">$</span>x), <span class="fu">integer</span>(<span class="dv">1</span>)) <span class="sc">==</span> <span class="dv">30</span>)</span>
 <span>)</span></code></pre></div>
 <figure><a href="../img/lesson03-coast.png"><img src="../img/lesson03-coast.png" alt="Daily OSTIA temperatures at three selected grid cells off south-western Africa during November 2019."></a><figcaption>Figure 11: Daily OSTIA temperatures at three selected grid cells off south-western Africa during November 2019.</figcaption></figure><p>The northern records agree because both selections refer to the same grid cell. Compare the middle records. How does the choice of longitude affect the dates when the temperature exceeds 20 °C?</p>
-<p>The decimal coordinates of a grid cell may have been stored at single precision. <code>zpanels()</code> allows for the rounding of geographic centres. To require exact numerical equality use <code>tolerance = 0</code>. For a nearby site, use a positive tolerance in degrees on each axis. The function reports ties. A tolerance in longitude represents a shorter distance at higher latitudes.</p>
+<p>The decimal coordinates of a grid cell may have been stored at single precision. <code>zplot()</code> allows for the rounding of geographic centres. To require exact numerical equality use <code>tolerance = 0</code>. For a nearby site, use a positive tolerance in degrees on each axis. The function reports ties. A tolerance in longitude represents a shorter distance at higher latitudes.</p>
 <h2 id="locator">Which grid cells did we sample?</h2><p>What if a station lies between grid centres? Shift the central station by 0.01° east. A tolerance of 0.02° allows us to select the same cell. Compare the resulting curve with the original central record.</p>
 <p>The locator uses the centres of the selected cells. It needs <strong>sf</strong> and <strong>maps</strong>. You can also pass a projected <code>zbasemap()</code> to <code>locator</code> to set the projection and extent yourself.</p>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>survey <span class="ot">&lt;-</span> coastal</span>
 <span>survey<span class="sc">$</span>lon[<span class="dv">2</span>] <span class="ot">&lt;-</span> survey<span class="sc">$</span>lon[<span class="dv">2</span>] <span class="sc">+</span> <span class="fl">0.01</span></span>
-<span>comparison <span class="ot">&lt;-</span> <span class="fu">zpanels</span>(</span>
+<span>comparison <span class="ot">&lt;-</span> <span class="fu">zplot</span>(</span>
 <span>  sst, <span class="at">locations =</span> survey, <span class="at">titles =</span> <span class="st">&quot;site&quot;</span>, <span class="at">tolerance =</span> <span class="fl">0.02</span>,</span>
 <span>  <span class="at">at =</span> <span class="fu">list</span>(<span class="at">time =</span> november), <span class="at">layout =</span> <span class="st">&quot;overlay&quot;</span>,</span>
 <span>  <span class="at">locator =</span> <span class="cn">TRUE</span>, <span class="at">reference =</span> <span class="dv">20</span>, <span class="at">ylab =</span> <span class="st">&quot;SST (°C)&quot;</span></span>
@@ -250,7 +285,7 @@
 <span>  <span class="at">projection =</span> <span class="st">&quot;mercator&quot;</span>, <span class="at">extent =</span> <span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">16</span>, <span class="sc">-</span><span class="dv">20</span>, <span class="sc">-</span><span class="dv">14</span>),</span>
 <span>  <span class="at">title =</span> <span class="st">&quot;Angola and Namibia&quot;</span></span>
 <span>)</span>
-<span>regional <span class="ot">&lt;-</span> <span class="fu">zpanels</span>(</span>
+<span>regional <span class="ot">&lt;-</span> <span class="fu">zplot</span>(</span>
 <span>  sst, <span class="at">locations =</span> coastal, <span class="at">locator =</span> region, <span class="at">ncol =</span> <span class="dv">2</span>,</span>
 <span>  <span class="at">ylab =</span> <span class="st">&quot;SST (°C)&quot;</span>, <span class="at">reference =</span> <span class="fu">c</span>(<span class="dv">18</span>, <span class="dv">20</span>)</span>
 <span>)</span>
@@ -261,7 +296,7 @@
 <span>))</span></code></pre></div>
 <figure><a href="../img/lesson03-region.png"><img src="../img/lesson03-region.png" alt="November 2019 SST records with reference lines at 18 and 20 °C. The Mercator map shows the three stations."></a><figcaption>Figure 13: November 2019 SST records with reference lines at 18 and 20 °C. The Mercator map shows the three stations.</figcaption></figure><p>Which station would you monitor to record the most crossings of 20 °C in November? Change the reference temperature to 18 °C and check whether you would choose the same station. In <a href="t07.html">Lesson 7</a> we’ll compare a map with a section through the front.</p>
 <a class="button" href="../code/t03.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/04-data-in-R.html">Tangled Bank · data in R</a></p>
-<div class="row"><a href="../reference/zbasemap.html"><code>zbasemap()</code></a> &nbsp; <a href="../reference/zcoord.html"><code>zcoord()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zpanels.html"><code>zpanels()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a></div><div class="pager"><a href="t02.html">← The order of observations along a transect</a><a href="t04.html">Missing values, zeroes and the edge of a survey →</a></div></article></div></main>
+<div class="row"><a href="../reference/zbasemap.html"><code>zbasemap()</code></a> &nbsp; <a href="../reference/zcoord.html"><code>zcoord()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a></div><div class="pager"><a href="t02.html">← The order of observations along a transect</a><a href="t04.html">Missing values, zeroes and the edge of a survey →</a></div></article></div></main>
 <footer><span>zplot 1.0.0.9001 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../guide.html#stroke-weights-for-figures-and-maps">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

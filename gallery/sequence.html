@@ -6,7 +6,7 @@
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
 <main><div class="paper wide"><span class="tag">Gallery   /   31</span><h1>Dates</h1><p class="lead">Three OSTIA maps from November 2019 with a shared scale.</p><figure><a href="../img/sequence.png"><img src="../img/sequence.png" alt="Dates. Three OSTIA maps from November 2019 with a shared scale"></a></figure><div class="tools"><a class="button" href="../code/sequence.R" download>Download R script ↓</a><a class="button" href="../img/sequence.png" download>PNG ↓</a></div>
 <details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># The same region on three dates</span></span>
-<span><span class="co"># How did the Angola–Benguela front move during November 2019? zpanels() draws</span></span>
+<span><span class="co"># How did the Angola–Benguela front move during November 2019? zplot() draws</span></span>
 <span><span class="co"># one map for each date and uses the same colour scale in every panel.</span></span>
 <span></span>
 <span><span class="co"># Load the packages</span></span>
@@ -18,10 +18,9 @@
 <span>sst <span class="ot">&lt;-</span> <span class="fu">zarr_lazy</span>(store, <span class="st">&quot;sea_surface_temperature&quot;</span>)</span>
 <span></span>
 <span><span class="co"># Draw one panel for each date</span></span>
-<span>fig <span class="ot">&lt;-</span> <span class="fu">zpanels</span>(</span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zplot</span>(</span>
 <span>  sst,</span>
-<span>  <span class="at">along =</span> <span class="st">&quot;time&quot;</span>,</span>
-<span>  <span class="at">values =</span> <span class="fu">as.Date</span>(<span class="fu">c</span>(<span class="st">&quot;2019-11-01&quot;</span>, <span class="st">&quot;2019-11-15&quot;</span>, <span class="st">&quot;2019-11-30&quot;</span>)),</span>
+<span>  <span class="at">panels =</span> <span class="fu">list</span>(<span class="at">time =</span> <span class="fu">as.Date</span>(<span class="fu">c</span>(<span class="st">&quot;2019-11-01&quot;</span>, <span class="st">&quot;2019-11-15&quot;</span>, <span class="st">&quot;2019-11-30&quot;</span>))),</span>
 <span>  <span class="at">at =</span> <span class="fu">list</span>(<span class="at">lon =</span> <span class="fu">c</span>(<span class="fl">10.5</span>, <span class="fl">13.5</span>), <span class="at">lat =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">18.5</span>, <span class="sc">-</span><span class="fl">15.5</span>)), <span class="co"># Select a smaller region</span></span>
 <span>  <span class="at">ncol =</span> <span class="dv">3</span>,</span>
 <span>  <span class="at">cmap =</span> <span class="st">&quot;thermal&quot;</span>,</span>
@@ -37,7 +36,7 @@
 <span><span class="fu">zsave</span>(fig, <span class="st">&quot;sequence.png&quot;</span>, <span class="at">width =</span> <span class="dv">210</span>, <span class="at">height =</span> <span class="dv">119</span>, <span class="at">dpi =</span> <span class="dv">180</span>)</span></code></pre></div>
 </details>
 <p class="fine">You will also need rzarr. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
-<div class="row"><a href="../reference/zpanels.html"><code>zpanels()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="patterns.html">← Patterns</a><a href="bands.html">Bands →</a></div></div></main>
+<div class="row"><a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="patterns.html">← Patterns</a><a href="bands.html">Bands →</a></div></div></main>
 <footer><span>zplot 1.0.0.9001 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../guide.html#stroke-weights-for-figures-and-maps">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

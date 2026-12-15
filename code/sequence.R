@@ -1,5 +1,5 @@
 # The same region on three dates
-# How did the Angola–Benguela front move during November 2019? zpanels() draws
+# How did the Angola–Benguela front move during November 2019? zplot() draws
 # one map for each date and uses the same colour scale in every panel.
 
 # Load the packages
@@ -11,10 +11,9 @@ store <- zarr_example(example = "ostia")
 sst <- zarr_lazy(store, "sea_surface_temperature")
 
 # Draw one panel for each date
-fig <- zpanels(
+fig <- zplot(
   sst,
-  along = "time",
-  values = as.Date(c("2019-11-01", "2019-11-15", "2019-11-30")),
+  panels = list(time = as.Date(c("2019-11-01", "2019-11-15", "2019-11-30"))),
   at = list(lon = c(10.5, 13.5), lat = c(-18.5, -15.5)), # Select a smaller region
   ncol = 3,
   cmap = "thermal",
