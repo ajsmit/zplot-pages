@@ -11,4 +11,4 @@ a <- zplot(h, coords = list(y = y, x = x), units = "m", aspect = "equal", xlab =
 f <- function(az) zterrain(a, "relief", azimuth = az, altitude = 35)
 fig <- zfigure(f(315), f(135), ncol = 2, title = "North-west and south-east illumination")
 
-zsave(fig, "e063.png", 168, 121, dpi = 165)
+zsave(fig, "e063.png", 124, 96, dpi = 225)

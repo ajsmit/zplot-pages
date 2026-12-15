@@ -16,11 +16,20 @@ for src in sorted(Path('source').glob('*.Rmd')):
         key, group, title, note = line.split(' | ')
         body = re.sub(r'^@([\w-]+)$', lambda m: common[m[1]], body, flags=re.M)
         atlas = key.startswith('m')
-        width, height, dpi = (252,178,600) if atlas else (168,121,165)
+        # Use physical dimensions for type size and dpi for image detail.
+        # Dense panel grids need enough room for separate axes.
+        sizes = {
+            "m03": (162, 132, 250), "m04": (180, 124, 225),
+            "m10": (188, 142, 216),
+            "e034": (146, 108, 195), "e035": (133, 108, 210),
+            "e039": (148, 138, 195), "e097": (134, 116, 210),
+            "e089": (118, 113, 240), "e098": (130, 104, 215),
+        }
+        width, height, dpi = sizes.get(key, (168, 133, 242) if atlas else (124, 96, 225))
         code = f'# {title}\n{comment(note)}\nlibrary(zplot)\n{body}\n'
-        code += f'\nzsave(fig, "{key}.png", {width}, {height}, dpi = {160 if atlas else dpi})\n'
+        code += f'\nzsave(fig, "{key}.png", {width}, {height}, dpi = {dpi})\n'
         if atlas:
-            code += f'zsave(fig, "{key}.pdf", {width}, {height}, dpi = {dpi})\n'
+            code += f'zsave(fig, "{key}.pdf", {width}, {height}, dpi = 600)\n'
         Path(f'code/{key}.R').write_text(code)
         entries.append(dict(key=key, group=group, title=title, note=note))
 assert len(set(e['key'] for e in entries)) == len(entries)

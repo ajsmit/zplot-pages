@@ -12,4 +12,4 @@ u[, 18:19] <- v[, 18:19] <- NA
 p$z[, 18:19] <- NA
 fig <- zstream(p, u, v, seeds = cbind(1:2, 0), colour = "white") |> zmissing()
 
-zsave(fig, "e059.png", 168, 121, dpi = 165)
+zsave(fig, "e059.png", 124, 96, dpi = 225)

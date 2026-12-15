@@ -12,4 +12,4 @@ b <- seq(0, 1, .25)
 f <- function(stat) zreduce(x, y, z, b, b, stat)$z
 fig <- zplot(f("max") - f("min"), label = "Within-bin range")
 
-zsave(fig, "e017.png", 168, 121, dpi = 165)
+zsave(fig, "e017.png", 124, 96, dpi = 225)

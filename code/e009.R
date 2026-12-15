@@ -11,4 +11,4 @@ region <- 1L + (col(a$z) > 30)
 a$z <- a$z + 40 * (region - 1)
 fig <- zfigure(zsmooth(a, 4), zsmooth(a, 4, region = region), share = TRUE, assume_same_units = TRUE, ncol = 2, title = "Unrestricted and restricted means")
 
-zsave(fig, "e009.png", 168, 121, dpi = 165)
+zsave(fig, "e009.png", 124, 96, dpi = 225)

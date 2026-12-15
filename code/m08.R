@@ -21,5 +21,5 @@ fig <- zfigure(p,title="A thousand kilometres from shore",font=12,
   subtitle="08    /    A common distance from six Atlantic cities",
   caption="Red circles mark 1,000 km from approximate city centres on WGS84. Natural Earth, 1:50 million. Robinson projection centred on 24°W.")
 
-zsave(fig, "m08.png", 252, 178, dpi = 160)
-zsave(fig, "m08.pdf", 252, 178, dpi = 600)
+zsave(fig, "m08.png", 168, 133, dpi = 242)
+zsave(fig, "m08.pdf", 168, 133, dpi = 600)

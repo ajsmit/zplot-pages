@@ -10,4 +10,4 @@ g <- iris$Species
 a <- sort(x[g == "versicolor"])
 fig <- zplot(qnorm(ppoints(a)), a, type = "scatter", xlab = "Standard normal quantile", ylab = "Length (cm)") |> zreference(mean(a), sd(a))
 
-zsave(fig, "e029.png", 168, 121, dpi = 165)
+zsave(fig, "e029.png", 124, 96, dpi = 225)

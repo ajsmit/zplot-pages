@@ -10,4 +10,4 @@ g <- iris$Species
 i <- g == "virginica"
 fig <- zjoint(x[i], y[i], "Length (cm)", "Width (cm)")
 
-zsave(fig, "e027.png", 168, 121, dpi = 165)
+zsave(fig, "e027.png", 124, 96, dpi = 225)

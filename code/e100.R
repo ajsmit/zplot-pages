@@ -8,4 +8,4 @@ frame <- function(k) zplot(outer(u, u, function(y, x) sin(x + .3 * k) * cos(y)),
 movie <- zmovie(frame, 1:12, title = "Simulated wave phase")
 fig <- zstill(movie, 7)
 
-zsave(fig, "e100.png", 168, 121, dpi = 165)
+zsave(fig, "e100.png", 124, 96, dpi = 225)

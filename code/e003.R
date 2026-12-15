@@ -9,4 +9,4 @@ a <- zplot(volcano, coords = list(y = y, x = x), label = "Elevation (m)", xlab =
 b <- zsmooth(a, width = 3)
 fig <- zplot(a$z - b$z, cmap = "anomaly", limits = c(-9, 9), label = "Residual (m)")
 
-zsave(fig, "e003.png", 168, 121, dpi = 165)
+zsave(fig, "e003.png", 124, 96, dpi = 225)

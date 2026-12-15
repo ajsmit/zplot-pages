@@ -10,4 +10,4 @@ a <- zplot(volcano, coords = list(y = y, x = x), label = "Elevation (m)", xlab =
 gx <- sort(unique(c(seq(10, 610, 30), seq(200, 400, 5))))
 fig <- zregrid(a, x = gx, y = y, method = "bilinear")
 
-zsave(fig, "e007.png", 168, 121, dpi = 165)
+zsave(fig, "e007.png", 124, 96, dpi = 225)

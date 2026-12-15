@@ -15,4 +15,4 @@ idx <- function(v) sapply(v, function(a) which.min(abs(gx - a)))
 pred <- p$z[cbind(idx(y[keep]), idx(x[keep]))]
 fig <- zplot(z[keep], pred, type = "scatter", xlab = "Observed", ylab = "Predicted") |> zreference(slope = 1, lty = 2)
 
-zsave(fig, "e015.png", 168, 121, dpi = 165)
+zsave(fig, "e015.png", 124, 96, dpi = 225)

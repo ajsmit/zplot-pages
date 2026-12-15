@@ -115,7 +115,7 @@ p <- zplot(sqrt(u^2+v^2),coords=list(y=x,x=x),label="Simulated speed")
 fig <- zrose(speed,bearing,breaks=c(0,2,4,8,Inf),sectors=12)
 ## e052 | Directions | Changing the denominator | What percentage of the winds is in each sector? The answer depends on whether we include the calm observations in the total. Here we define speeds below two as calm and compare both versions. Always tell people which one you used.
 @wind
-f <- function(k) zrose(speed,bearing,calm=2,denominator=k,title=k)
+f <- function(k) zrose(speed,bearing,breaks=c(2,5,10,Inf),calm=2,denominator=k,title=k)
 fig <- zfigure(f("all"),f("moving"),ncol=2,font=8)
 ## e053 | Directions | Time-weighted directions | Observations do not always represent the same length of time. We give every second observation three times the duration of the others and add the durations in each direction. The total of all the sectors must equal the sum of the durations that the code prints.
 @wind

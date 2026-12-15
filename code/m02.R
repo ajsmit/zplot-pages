@@ -23,5 +23,5 @@ fig <- zfigure(p,
   caption = "Natural Earth, 1:10 million. Generalised SRTM Plus bathymetry. Mercator projection. Unsuitable for navigation."
 )
 
-zsave(fig, "m02.png", 252, 178, dpi = 160)
-zsave(fig, "m02.pdf", 252, 178, dpi = 600)
+zsave(fig, "m02.png", 168, 133, dpi = 242)
+zsave(fig, "m02.pdf", 168, 133, dpi = 600)

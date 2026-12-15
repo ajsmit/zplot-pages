@@ -13,4 +13,4 @@ u <- x + y
 v <- x - y
 fig <- zfigure(zbins(u, v, bins = 12, hex = FALSE), zbins(u, v, bins = 12, hex = TRUE), ncol = 2, title = "Rectangular and hexagonal bins")
 
-zsave(fig, "e018.png", 168, 121, dpi = 165)
+zsave(fig, "e018.png", 124, 96, dpi = 225)

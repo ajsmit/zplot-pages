@@ -10,4 +10,4 @@ a <- zplot(h, coords = list(y = y, x = x), units = "m", aspect = "equal", xlab =
 scene <- zsurface(h, x, y, wire = TRUE, label = "Elevation (m)")
 fig <- zmosaic(zcamera(scene, azimuth = 45, exaggeration = 2), zcamera(scene, azimuth = 225, exaggeration = 2), ncol = 2)
 
-zsave(fig, "e068.png", 168, 121, dpi = 165)
+zsave(fig, "e068.png", 124, 96, dpi = 225)

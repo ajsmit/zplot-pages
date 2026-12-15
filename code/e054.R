@@ -7,4 +7,4 @@ hour <- 0:24
 activity <- 5 + 3 * cos((hour - 6) * pi / 12)
 fig <- zpolar(hour, activity, period = 24, type = "line", title = "Activity by hour")
 
-zsave(fig, "e054.png", 168, 121, dpi = 165)
+zsave(fig, "e054.png", 124, 96, dpi = 225)

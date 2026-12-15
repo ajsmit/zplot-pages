@@ -10,4 +10,4 @@ y <- d$Ozone
 m <- lm(y ~ x)
 fig <- zplot(d$Wind, resid(m), type = "scatter", xlab = "Wind (mph)", ylab = "Residual ozone (ppb)") |> zreference()
 
-zsave(fig, "e033.png", 168, 121, dpi = 165)
+zsave(fig, "e033.png", 124, 96, dpi = 225)

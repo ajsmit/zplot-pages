@@ -14,4 +14,4 @@ b$z[patch] <- b$z[patch] - 2
 fig <- zterrain(b, "difference", reference = a)
 print(fig$volume)
 
-zsave(fig, "e064.png", 168, 121, dpi = 165)
+zsave(fig, "e064.png", 124, 96, dpi = 225)

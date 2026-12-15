@@ -19,12 +19,12 @@ p <- zbasemap(projection = "mercator", extent = c(124, 156, 25, 46), coast = FAL
     c("Tokyo", "Osaka", "Sapporo", "Fukuoka"),
     size = 9
   ) |>
-  zframe(interval = 2, label_interval = 4, width_mm = .85)
+  zframe(interval = 2, label_interval = c(8, 4), width_mm = .85)
 fig <- zfigure(p,
   title = "The submarine relief of Japan", font = 12,
   subtitle = "09    /    Shelf seas and the western Pacific trench system",
   caption = "Natural Earth, 1:10 million. Generalised SRTM Plus bathymetry. Mercator projection. Unsuitable for navigation."
 )
 
-zsave(fig, "m09.png", 252, 178, dpi = 160)
-zsave(fig, "m09.pdf", 252, 178, dpi = 600)
+zsave(fig, "m09.png", 168, 133, dpi = 242)
+zsave(fig, "m09.pdf", 168, 133, dpi = 600)

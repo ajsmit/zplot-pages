@@ -30,5 +30,5 @@ fig <- zfigure(one(1), one(2), one(3),
   caption = "R datasets, quakes. Each point locates one epicentre. Natural Earth, 1:10 million. Mercator projection centred on 180°."
 )
 
-zsave(fig, "m04.png", 252, 178, dpi = 160)
-zsave(fig, "m04.pdf", 252, 178, dpi = 600)
+zsave(fig, "m04.png", 180, 124, dpi = 225)
+zsave(fig, "m04.pdf", 180, 124, dpi = 600)

@@ -17,7 +17,7 @@ a &lt;- lapply(1:12, function(i) slice(i)$z)
 p &lt;- slice(7)
 fig &lt;- zplot(a[[7]] - Reduce(&quot;+&quot;, a) / 12, coords = list(lat = p$y, lon = p$x), cmap = &quot;anomaly&quot;, limits = c(-5, 5), label = &quot;July departure (K)&quot;)
 
-zsave(fig, &quot;e081.png&quot;, 168, 121, dpi = 165)</code></pre></details>
+zsave(fig, &quot;e081.png&quot;, 124, 96, dpi = 225)</code></pre></details>
 <p class="fine">You will also need rzarr. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="e080.html">← Seasonal flowering observations</a><a href="e082.html">Difference between depths →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>

@@ -30,5 +30,5 @@ fig <- zfigure(p,title="The reach of tropical surface water",font=12,
   subtitle="06    /    Indian Ocean and western Pacific     ·     1991–2020",
   caption="NOAA ERSST v5. Counts from twelve monthly climatologies on the native 2° grid. Grey indicates incomplete coverage. Natural Earth, 1:50 million. Mercator projection.")
 
-zsave(fig, "m06.png", 252, 178, dpi = 160)
-zsave(fig, "m06.pdf", 252, 178, dpi = 600)
+zsave(fig, "m06.png", 168, 133, dpi = 242)
+zsave(fig, "m06.pdf", 168, 133, dpi = 600)

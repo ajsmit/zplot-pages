@@ -8,4 +8,4 @@ e <- data.frame(date_start = t, date_end = t + 6, date_peak = t + 3, intensity_m
 a <- zevents(e)
 fig <- zfigure(zlolli(a, by = "rank"), zlolli(a, by = "peak"), ncol = 2, font = 8)
 
-zsave(fig, "e050.png", 168, 121, dpi = 165)
+zsave(fig, "e050.png", 124, 96, dpi = 225)

@@ -139,7 +139,7 @@ p <- zbasemap(projection="mercator",extent=c(124,156,25,46),coast=FALSE,graticul
     depth7000="#352048",depth8000="#1F0D2D")) |>
   znames(c(139.7,135.5,141.35,130.4),c(35.68,34.7,43.06,33.59),
          c("Tokyo","Osaka","Sapporo","Fukuoka"),size=9) |>
-  zframe(interval=2,label_interval=4,width_mm=.85)
+  zframe(interval=2,label_interval=c(8,4),width_mm=.85)
 fig <- zfigure(p,title="The submarine relief of Japan",font=12,
   subtitle="09    /    Shelf seas and the western Pacific trench system",
   caption="Natural Earth, 1:10 million. Generalised SRTM Plus bathymetry. Mercator projection. Unsuitable for navigation.")

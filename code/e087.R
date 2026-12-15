@@ -12,4 +12,4 @@ p[n < 20] <- NA
 a <- zplot(sst, index = list(time = 1))
 fig <- zplot(p, coords = list(lat = a$y, lon = a$x), limits = c(0, 1), label = "Fraction above 20 °C")
 
-zsave(fig, "e087.png", 168, 121, dpi = 165)
+zsave(fig, "e087.png", 124, 96, dpi = 225)

@@ -9,4 +9,4 @@ v <- d$Ozone
 w <- as.numeric(stats::filter(v, rep(1 / 7, 7)))
 fig <- zplot(t, w, ylab = "Seven-day ozone (ppb)", type = "line")
 
-zsave(fig, "e041.png", 168, 121, dpi = 165)
+zsave(fig, "e041.png", 124, 96, dpi = 225)

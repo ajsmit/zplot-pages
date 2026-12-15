@@ -9,4 +9,4 @@ p <- zplot(sst, index = list(lon = 30), cmap = "thermal")
 p$z[, 11:15] <- NA
 fig <- zmissing(p)
 
-zsave(fig, "e085.png", 168, 121, dpi = 165)
+zsave(fig, "e085.png", 124, 96, dpi = 225)

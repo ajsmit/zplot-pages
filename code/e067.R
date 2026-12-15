@@ -10,4 +10,4 @@ a <- zplot(h, coords = list(y = y, x = x), units = "m", aspect = "equal", xlab =
 s <- zterrain(a, "slope")
 fig <- zcamera(zsurface(h, x, y, values = s$z, label = "Slope (degrees)"), exaggeration = 2)
 
-zsave(fig, "e067.png", 168, 121, dpi = 165)
+zsave(fig, "e067.png", 124, 96, dpi = 225)

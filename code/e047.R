@@ -10,4 +10,4 @@ a <- replicate(12, sin(t / 10) + rnorm(80, sd = .3))
 a[1:10, 1:2] <- NA
 fig <- zensemble(t, a, support = .7, xlab = "Day", ylab = "Simulated anomaly")
 
-zsave(fig, "e047.png", 168, 121, dpi = 165)
+zsave(fig, "e047.png", 124, 96, dpi = 225)

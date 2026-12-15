@@ -8,4 +8,4 @@ a <- na.omit(airquality[1:4])
 r <- cor(a)
 fig <- zcluster(1 - r, symmetric = TRUE, label = "1 minus Pearson correlation")
 
-zsave(fig, "e040.png", 168, 121, dpi = 165)
+zsave(fig, "e040.png", 124, 96, dpi = 225)

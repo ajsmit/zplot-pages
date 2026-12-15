@@ -9,4 +9,4 @@ g <- iris$Species
 w <- ifelse(g == "setosa", 2, 1)
 fig <- zempirical(x, weights = w, group = g, pooled = TRUE, xlab = "Petal length (cm)")
 
-zsave(fig, "e022.png", 168, 121, dpi = 165)
+zsave(fig, "e022.png", 124, 96, dpi = 225)

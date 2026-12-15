@@ -3,6 +3,7 @@ from collections import Counter
 from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
+import re, struct
 from urllib.parse import urlsplit,unquote
 from zipfile import ZipFile
 
@@ -38,6 +39,28 @@ for k,n in [('m',10),('t',15),('e',100)]:
     assert len(files)==n
     hashes=Counter(sha256(f.read_bytes()).digest() for f in files)
     assert max(hashes.values())==1
+    if k in ('e', 'm'):
+        section = 'examples' if k == 'e' else 'atlas'
+        links = pages[Path(section, 'index.html').resolve()].links
+        previews = [Path('thumb', f.name) for f in files]
+        assert {p.name for p in previews} == {p.name for p in Path('thumb').glob(k+'*.png')}
+        assert len({sha256(p.read_bytes()).digest() for p in previews}) == n
+        for full, small in zip(files, previews):
+            assert '../'+str(small) in links
+            assert full.read_bytes() != small.read_bytes()
+            script = Path('code', full.stem + '.R').read_text()
+            match = re.search(r'zsave\(fig, "' + re.escape(full.name) +
+                              r'", (\d+), (\d+), dpi = (\d+)\)', script)
+            assert match, full
+            width, height, dpi = map(int, match.groups())
+            assert width < (252 if k == 'm' else 168), full
+            pixels = struct.unpack('>II', full.read_bytes()[16:24])
+            assert all(abs(mm * dpi / 25.4 - px) < 1
+                       for mm, px in zip((width, height), pixels)), full
+            for png in (full, small):
+                with png.open('rb') as stream:
+                    assert stream.read(8) == bytes.fromhex('89504e470d0a1a0a'), png
+            assert '../'+str(full) in pages[Path(section,full.stem+'.html').resolve()].links
 for archive in Path('.').glob('*.zip'):
     with ZipFile(archive) as z:
         assert z.testzip() is None

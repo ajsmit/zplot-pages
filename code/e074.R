@@ -15,4 +15,4 @@ colnames(mat) <- NULL
 fig <- zabundance(mat)
 print(j)
 
-zsave(fig, "e074.png", 168, 121, dpi = 165)
+zsave(fig, "e074.png", 124, 96, dpi = 225)

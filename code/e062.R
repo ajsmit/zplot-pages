@@ -11,4 +11,4 @@ a <- zplot(h, coords = list(y = y, x = x), units = "m", aspect = "equal", xlab =
 fig <- zterrain(a, "aspect")
 fig$palette <- hcl(h = seq(0, 360, length.out = 256), c = 55, l = 65)
 
-zsave(fig, "e062.png", 168, 121, dpi = 165)
+zsave(fig, "e062.png", 124, 96, dpi = 225)

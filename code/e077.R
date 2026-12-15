@@ -9,4 +9,4 @@ a <- matrix(rpois(48, 2), 4, dimnames = list(LETTERS[1:4], NULL))
 effort <- c(0, 2, 1, 2, 1, 2, 0, 1, 1, 1, 2, 1)
 fig <- zabundance(a, effort, below = a == 1)
 
-zsave(fig, "e077.png", 168, 121, dpi = 165)
+zsave(fig, "e077.png", 124, 96, dpi = 225)

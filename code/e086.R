@@ -9,4 +9,4 @@ p <- zplot(sst, index = list(time = 1))
 q <- zplot(sst, index = list(time = 15))
 fig <- zplot(q$z - p$z, coords = list(lat = p$y, lon = p$x), cmap = "anomaly", limits = c(-5, 5), contours = 0, label = "Change (°C)")
 
-zsave(fig, "e086.png", 168, 121, dpi = 165)
+zsave(fig, "e086.png", 124, 96, dpi = 225)

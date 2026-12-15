@@ -11,4 +11,4 @@ q <- slice(1, 10)
 print(c(p$selection$depth, q$selection$depth))
 fig <- zplot(p$z - q$z, coords = list(lat = p$y, lon = p$x), label = "Difference (K)")
 
-zsave(fig, "e082.png", 168, 121, dpi = 165)
+zsave(fig, "e082.png", 124, 96, dpi = 225)

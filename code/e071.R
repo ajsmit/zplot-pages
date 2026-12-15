@@ -13,4 +13,4 @@ xy <- cmdscale(vegan::vegdist(ab), k = 2)
 colnames(xy) <- c("Axis 1", "Axis 2")
 fig <- zordination(xy, g, labels = rownames(dune))
 
-zsave(fig, "e071.png", 168, 121, dpi = 165)
+zsave(fig, "e071.png", 124, 96, dpi = 225)

@@ -24,5 +24,5 @@ fig <- zfigure(p,
   caption = "Natural Earth, 1:10 million. Red dots indicate approximate city centres. Mercator projection."
 )
 
-zsave(fig, "m05.png", 252, 178, dpi = 160)
-zsave(fig, "m05.pdf", 252, 178, dpi = 600)
+zsave(fig, "m05.png", 168, 133, dpi = 242)
+zsave(fig, "m05.pdf", 168, 133, dpi = 600)

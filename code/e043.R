@@ -9,4 +9,4 @@ v <- d$Ozone
 n <- table(d$Month, factor(is.na(v), levels = c(FALSE, TRUE), labels = c("Observed", "Missing")))
 fig <- zstack(5:9, unclass(n), xlab = "Month", ylab = "Days")
 
-zsave(fig, "e043.png", 168, 121, dpi = 165)
+zsave(fig, "e043.png", 124, 96, dpi = 225)

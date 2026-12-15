@@ -12,4 +12,4 @@ i <- order(colSums(ab), decreasing = TRUE)[1:3]
 rich <- rowSums(ab > 0)
 fig <- zdistribution(rich, "box", g, raw = TRUE, title = "Species per site")
 
-zsave(fig, "e072.png", 168, 121, dpi = 165)
+zsave(fig, "e072.png", 124, 96, dpi = 225)

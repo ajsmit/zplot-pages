@@ -10,4 +10,4 @@ a <- zplot(volcano, coords = list(y = y, x = x), label = "Elevation (m)", xlab =
 q <- quantile(a$z, .9)
 fig <- zstipple(a, function(z) z >= q, "Upper decile", colour = "white")
 
-zsave(fig, "e004.png", 168, 121, dpi = 165)
+zsave(fig, "e004.png", 124, 96, dpi = 225)

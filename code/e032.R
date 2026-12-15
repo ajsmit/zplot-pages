@@ -13,4 +13,4 @@ fit <- lm(y ~ poly(x, 2))
 b <- predict(fit, data.frame(x = u), interval = "confidence")
 fig <- zribbon(u, b[, 1], b[, 2], b[, 3], xlab = "Temperature (°C)", ylab = "Ozone (ppb)") |> zmark(x, y, "points", size = 1)
 
-zsave(fig, "e032.png", 168, 121, dpi = 165)
+zsave(fig, "e032.png", 124, 96, dpi = 225)

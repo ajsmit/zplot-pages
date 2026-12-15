@@ -9,4 +9,4 @@ v <- outer(r, u, function(r, z) exp(-r - 2 * z^2))
 print(sum(v > .35) * diff(u)[1]^3)
 fig <- zvolume(v, u, u, u, type = "blocks", level = .35, limits = c(0, 1))
 
-zsave(fig, "e093.png", 168, 121, dpi = 165)
+zsave(fig, "e093.png", 124, 96, dpi = 225)

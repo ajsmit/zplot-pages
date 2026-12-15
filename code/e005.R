@@ -9,4 +9,4 @@ a <- zplot(volcano, coords = list(y = y, x = x), label = "Elevation (m)", xlab =
 a$z[20:48, 28:31] <- NA
 fig <- zmissing(a, cross = TRUE)
 
-zsave(fig, "e005.png", 168, 121, dpi = 165)
+zsave(fig, "e005.png", 124, 96, dpi = 225)

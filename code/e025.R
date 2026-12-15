@@ -9,4 +9,4 @@ y <- iris$Petal.Width
 g <- iris$Species
 fig <- zdistribution(x, "violin", g, raw = TRUE, title = "Petal length by species (cm)")
 
-zsave(fig, "e025.png", 168, 121, dpi = 165)
+zsave(fig, "e025.png", 124, 96, dpi = 225)

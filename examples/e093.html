@@ -16,7 +16,7 @@ v &lt;- outer(r, u, function(r, z) exp(-r - 2 * z^2))
 print(sum(v &gt; .35) * diff(u)[1]^3)
 fig &lt;- zvolume(v, u, u, u, type = &quot;blocks&quot;, level = .35, limits = c(0, 1))
 
-zsave(fig, &quot;e093.png&quot;, 168, 121, dpi = 165)</code></pre></details>
+zsave(fig, &quot;e093.png&quot;, 124, 96, dpi = 225)</code></pre></details>
 <p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zvolume.html"><code>zvolume()</code></a></div><div class="pager"><a href="e092.html">← Threshold sensitivity in three dimensions</a><a href="e094.html">Spatial observations at depth →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>

@@ -11,4 +11,4 @@ m <- lm(y ~ x)
 panels <- lapply(split(seq_along(x), d$Month), function(i) zfit(x[i], y[i], title = paste(month.abb[d$Month[i[1]]], length(i))))
 fig <- do.call(zfigure, c(panels, list(ncol = 3, font = 8)))
 
-zsave(fig, "e034.png", 168, 121, dpi = 165)
+zsave(fig, "e034.png", 146, 108, dpi = 195)

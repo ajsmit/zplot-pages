@@ -12,4 +12,4 @@ i <- order(colSums(ab), decreasing = TRUE)[1:3]
 part <- ab[, i]
 fig <- zternary(part[rowSums(part) > 0, ], normalise = TRUE)
 
-zsave(fig, "e073.png", 168, 121, dpi = 165)
+zsave(fig, "e073.png", 124, 96, dpi = 225)

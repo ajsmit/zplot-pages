@@ -26,5 +26,5 @@ fig <- zfigure(p, title="Winter air over Antarctica", font=12,
   subtitle="03    /    July at 500 hPa     ·     1991–2020",
   caption="NOAA NCEP/NCAR Reanalysis 1. Bilinear display of a 2.5° grid. Coastlines from maps. South polar stereographic projection.")
 
-zsave(fig, "m03.png", 252, 178, dpi = 160)
-zsave(fig, "m03.pdf", 252, 178, dpi = 600)
+zsave(fig, "m03.png", 162, 132, dpi = 250)
+zsave(fig, "m03.pdf", 162, 132, dpi = 600)

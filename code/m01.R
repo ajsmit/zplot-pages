@@ -33,5 +33,5 @@ fig <- zfigure(p, title = "The seasonal contrast at sea", font = 12,
   subtitle = "01    /    Sea surface temperature     ·     Pacific centre     ·     1991–2020",
   caption = "NOAA ERSST v5, 2° grid. Bilinear display. Grey marks missing values. Natural Earth, 1:50 million. Robinson projection.")
 
-zsave(fig, "m01.png", 252, 178, dpi = 160)
-zsave(fig, "m01.pdf", 252, 178, dpi = 600)
+zsave(fig, "m01.png", 168, 133, dpi = 242)
+zsave(fig, "m01.pdf", 168, 133, dpi = 600)

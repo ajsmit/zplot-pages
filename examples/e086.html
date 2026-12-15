@@ -16,7 +16,7 @@ p &lt;- zplot(sst, index = list(time = 1))
 q &lt;- zplot(sst, index = list(time = 15))
 fig &lt;- zplot(q$z - p$z, coords = list(lat = p$y, lon = p$x), cmap = &quot;anomaly&quot;, limits = c(-5, 5), contours = 0, label = &quot;Change (°C)&quot;)
 
-zsave(fig, &quot;e086.png&quot;, 168, 121, dpi = 165)</code></pre></details>
+zsave(fig, &quot;e086.png&quot;, 124, 96, dpi = 225)</code></pre></details>
 <p class="fine">You will also need rzarr. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="e085.html">← A section with a coverage gap</a><a href="e087.html">Warm days per observed day →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>

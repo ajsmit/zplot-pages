@@ -9,4 +9,4 @@ y <- iris$Petal.Width
 g <- iris$Species
 fig <- zempirical(x, weights = iris$Sepal.Width, group = g, rug = TRUE, xlab = "Petal length (cm)")
 
-zsave(fig, "e021.png", 168, 121, dpi = 165)
+zsave(fig, "e021.png", 124, 96, dpi = 225)

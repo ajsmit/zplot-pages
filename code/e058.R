@@ -11,4 +11,4 @@ p <- zplot(sqrt(u^2 + v^2), coords = list(y = x, x = x), label = "Simulated spee
 seed <- cbind(seq(.4, 2.8, .4), 0)
 fig <- zstream(p, u, v, seeds = seed, steps = 160, colour = "white")
 
-zsave(fig, "e058.png", 168, 121, dpi = 165)
+zsave(fig, "e058.png", 124, 96, dpi = 225)

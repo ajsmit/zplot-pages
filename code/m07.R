@@ -29,5 +29,5 @@ fig <- zfigure(p,title="Between two pressure levels",font=12,
   subtitle="07    /    July air temperature at 700 hPa minus 300 hPa     ·     1991–2020",
   caption="NOAA NCEP/NCAR Reanalysis 1. Contours every 5 °C. The lower level can intersect high terrain. Bilinear display, 2.5° grid. Coastlines from maps. Equal Earth projection.")
 
-zsave(fig, "m07.png", 252, 178, dpi = 160)
-zsave(fig, "m07.pdf", 252, 178, dpi = 600)
+zsave(fig, "m07.png", 168, 133, dpi = 242)
+zsave(fig, "m07.pdf", 168, 133, dpi = 600)

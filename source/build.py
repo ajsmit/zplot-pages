@@ -67,10 +67,11 @@ def see(text):
     return ' &nbsp; '.join(f'<a href="@root/reference/{fn}.html"><code>{fn}()</code></a>' for fn in functions(text))
 
 def card(key,section,tag,title,note='',words='',group=''):
+    folder = 'thumb' if section in ('atlas', 'examples') else 'img'
     data = esc(' '.join([key,tag,title,note,words]).lower())
     note = f'<p>{esc(note)}</p>' if note else ''
     return f'''<a class="card" data-search="{data}" data-group="{esc(group)}" href="@root/{section}/{key}.html">
-<img src="@root/img/{key}.png" loading="lazy" alt="{esc(title)}"><span class="tag">{esc(tag)}</span><strong>{esc(title)}</strong>{note}</a>'''
+<img src="@root/{folder}/{key}.png" loading="lazy" alt="{esc(title)}"><span class="tag">{esc(tag)}</span><strong>{esc(title)}</strong>{note}</a>'''
 
 def scriptbox(k,script,alt,extra='',legacy=False):
     path='code/'+script+'.R'
@@ -183,7 +184,7 @@ home='''<section class="hero"><div>
 <h1>Scientific figures<br><i>from arrays</i></h1>
 <p class="lead">With zplot you can follow an ocean front through time, map a mountain or compare field surveys. It draws directly from R arrays, NetCDF files and Zarr stores.</p>
 <div class="row"><a class="button primary" href="tutorials/t01.html">Start the course →</a><a class="button" href="examples/index.html">Explore 100 examples</a></div></div>
-<a class="hero-art" href="atlas/m02.html"><div class="crop"><img src="img/m02.png" alt="Detail of the depth bands surrounding Cuba and Hispaniola"></div><div class="heading"><span><span class="badge">Atlas &nbsp; 02</span> &nbsp; The margins of the Caribbean</span><b>↗</b></div></a>
+<a class="hero-art" href="atlas/m02.html"><div class="crop"><img src="thumb/m02.png" alt="Detail of the depth bands surrounding Cuba and Hispaniola"></div><div class="heading"><span><span class="badge">Atlas &nbsp; 02</span> &nbsp; The margins of the Caribbean</span><b>↗</b></div></a>
 </section><section class="block"><div class="heading"><h2>Learn with field data</h2><a href="tutorials/index.html">All 15 lessons →</a></div><div class="grid">'''
 for n in [1,7,12]:
     home+=card(f't{n:02}','tutorials',f'Lesson {n:02}',lessons[n-1][0])

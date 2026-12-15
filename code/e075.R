@@ -13,4 +13,4 @@ p <- 1 * (ab[, i] > 0)
 fig <- zplot(crossprod(p), label = "Shared sites", xlab = "Species index", ylab = "Species index")
 print(colnames(p))
 
-zsave(fig, "e075.png", 168, 121, dpi = 165)
+zsave(fig, "e075.png", 124, 96, dpi = 225)

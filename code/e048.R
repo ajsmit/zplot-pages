@@ -10,4 +10,4 @@ e <- data.frame(date_start = t[7], date_end = t[13], date_peak = t[10], intensit
 a <- zevents(e, data.frame(t = t, temp = v, seas = 15, thresh = 17))
 fig <- zflame(a, title = "Simulated warm episode")
 
-zsave(fig, "e048.png", 168, 121, dpi = 165)
+zsave(fig, "e048.png", 124, 96, dpi = 225)

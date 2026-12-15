@@ -11,4 +11,4 @@ w <- rep(c(1, 3), 200)
 fig <- zrose(speed, bearing, weights = w, denominator = "count", title = "Exposure by direction")
 print(sum(w))
 
-zsave(fig, "e053.png", 168, 121, dpi = 165)
+zsave(fig, "e053.png", 124, 96, dpi = 225)

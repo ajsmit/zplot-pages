@@ -11,4 +11,4 @@ m <- lm(y ~ x)
 model <- lm(Ozone ~ Temp + Wind, data = d)
 fig <- zdiagnostics(model)
 
-zsave(fig, "e035.png", 168, 121, dpi = 165)
+zsave(fig, "e035.png", 133, 108, dpi = 210)

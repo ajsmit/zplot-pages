@@ -12,4 +12,4 @@ gx <- seq(0, 1, length.out = 60)
 fit <- function(k) zgrid(x, y, z, gx, gx, "idw", power = k)
 fig <- zfigure(fit(1), fit(4), ncol = 2, share = TRUE, assume_same_units = TRUE, title = "Simulated stations, powers 1 and 4")
 
-zsave(fig, "e012.png", 168, 121, dpi = 165)
+zsave(fig, "e012.png", 124, 96, dpi = 225)

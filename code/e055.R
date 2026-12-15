@@ -7,4 +7,4 @@ month <- 0:11
 a <- 5 + 2 * cos(month * pi / 6)
 fig <- zpolar(month, a + 1, lower = a - 1, type = "interval", period = 12, title = "Monthly abundance ranges")
 
-zsave(fig, "e055.png", 168, 121, dpi = 165)
+zsave(fig, "e055.png", 124, 96, dpi = 225)

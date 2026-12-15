@@ -10,4 +10,4 @@ a <- zplot(h, coords = list(y = y, x = x), units = "m", aspect = "equal", xlab =
 p <- zplot(h, coords = list(y = y, x = x), contours = seq(100, 190, 5), index_contours = seq(100, 180, 20), contour_labels = TRUE, cmap = "forest", aspect = "equal")
 fig <- zrelief(p, hachures = "down", every = 3, repeat_mm = 35)
 
-zsave(fig, "e066.png", 168, 121, dpi = 165)
+zsave(fig, "e066.png", 124, 96, dpi = 225)

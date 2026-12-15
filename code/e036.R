@@ -12,4 +12,4 @@ u <- seq(min(x), max(x), length.out = 80)
 q <- exp(predict(lm(log(y) ~ x), data.frame(x = u), interval = "confidence"))
 fig <- zribbon(u, q[, 1], q[, 2], q[, 3], xlab = "Temperature (°C)", ylab = "Geometric mean ozone (ppb)")
 
-zsave(fig, "e036.png", 168, 121, dpi = 165)
+zsave(fig, "e036.png", 124, 96, dpi = 225)

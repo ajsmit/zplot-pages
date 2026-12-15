@@ -11,4 +11,4 @@ h <- as.vector(a$z)
 fig <- zempirical(h, weights = rep(100, length(h)), complement = TRUE, xlab = "Elevation (m)")
 print(mean(h > 150))
 
-zsave(fig, "e010.png", 168, 121, dpi = 165)
+zsave(fig, "e010.png", 124, 96, dpi = 225)

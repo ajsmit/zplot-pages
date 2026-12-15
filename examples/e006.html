@@ -17,7 +17,7 @@ a &lt;- zplot(volcano, coords = list(y = y, x = x), label = &quot;Elevation (m)&
 a$z[18, 26] &lt;- 500
 fig &lt;- zfigure(zsmooth(a, 2, &quot;mean&quot;, support = .2), zsmooth(a, 2, &quot;median&quot;, support = .2), share = TRUE, assume_same_units = TRUE, ncol = 2, title = &quot;Mean and median after a simulated spike&quot;)
 
-zsave(fig, &quot;e006.png&quot;, 168, 121, dpi = 165)</code></pre></details>
+zsave(fig, &quot;e006.png&quot;, 124, 96, dpi = 225)</code></pre></details>
 <p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zsmooth.html"><code>zsmooth()</code></a></div><div class="pager"><a href="e005.html">← A missing transect</a><a href="e007.html">Regrid to unequal spacing →</a></div></div></main>
 <footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>

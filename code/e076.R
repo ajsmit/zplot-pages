@@ -12,4 +12,4 @@ i <- order(colSums(ab), decreasing = TRUE)[1:3]
 hc <- hclust(vegan::vegdist(ab))
 fig <- ztree(ape::as.phylo(hc), title = "Dune vegetation sites")
 
-zsave(fig, "e076.png", 168, 121, dpi = 165)
+zsave(fig, "e076.png", 124, 96, dpi = 225)

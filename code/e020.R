@@ -12,4 +12,4 @@ i <- order(x)
 z[i[35:42]] <- NA
 fig <- zplot(x[i], z[i], type = "line", xlab = "Position", ylab = "Simulated response") |> zmark(x[i], z[i], "points", size = 1)
 
-zsave(fig, "e020.png", 168, 121, dpi = 165)
+zsave(fig, "e020.png", 124, 96, dpi = 225)

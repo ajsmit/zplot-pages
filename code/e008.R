@@ -8,4 +8,4 @@ y <- 10 * seq_len(nrow(volcano))
 a <- zplot(volcano, coords = list(y = y, x = x), label = "Elevation (m)", xlab = "Column distance (m)", ylab = "Row distance (m)")
 fig <- zregrid(a, x = seq(30, 580, 50), y = seq(30, 830, 50), method = "area", support = .8)
 
-zsave(fig, "e008.png", 168, 121, dpi = 165)
+zsave(fig, "e008.png", 124, 96, dpi = 225)

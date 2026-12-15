@@ -32,5 +32,5 @@ fig <- zfigure(p,title="The thermal gradient across the Southern Ocean",font=12,
   subtitle="10    /    South Atlantic sector     ·     January     ·     1991–2020",
   caption="NOAA ERSST v5. Absolute difference across 4° of latitude, using 111.2 km per degree. Grey marks missing cells. Bilinear display. Natural Earth, 1:50 million. Lambert conformal conic projection.")
 
-zsave(fig, "m10.png", 252, 178, dpi = 160)
-zsave(fig, "m10.pdf", 252, 178, dpi = 600)
+zsave(fig, "m10.png", 188, 142, dpi = 216)
+zsave(fig, "m10.pdf", 188, 142, dpi = 600)

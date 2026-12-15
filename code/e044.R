@@ -9,4 +9,4 @@ rate <- c(.5, .9, .4, .1, .7, .2)
 print(sum(diff(edges) * rate))
 fig <- zstairs(edges, rate, xlab = "Hour", ylab = "Rate per hour")
 
-zsave(fig, "e044.png", 168, 121, dpi = 165)
+zsave(fig, "e044.png", 124, 96, dpi = 225)

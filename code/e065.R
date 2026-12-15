@@ -9,4 +9,4 @@ y <- 10 * (seq_len(nrow(h)) - 1)
 a <- zplot(h, coords = list(y = y, x = x), units = "m", aspect = "equal", xlab = "Easting (m)", ylab = "Northing (m)")
 fig <- zterrain(a, "viewshed", observer = c(300, 400, 2))
 
-zsave(fig, "e065.png", 168, 121, dpi = 165)
+zsave(fig, "e065.png", 124, 96, dpi = 225)
