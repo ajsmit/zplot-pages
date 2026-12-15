@@ -4,6 +4,8 @@ from pathlib import Path
 pkg=Path('../zplot')
 # The site has one script per figure. Link the guide to the gallery pages.
 LINKS=[
+ ('[Bézier example](code/bezier-links.R)','[Bézier example](gallery/bezier-links.html)'),
+ ('[oxygen example](code/math-labels.R)','[oxygen example](gallery/math-labels.html)'),
  ('[arrowhead comparison](code/arrow-shapes.R)','[arrowhead comparison](gallery/arrow-shapes.html)'),
  ('[acoustic telemetry script](code/connections.R)','[acoustic telemetry script](gallery/connections.html)'),
  ('[Iceland example](code/label-placement.R)','[Iceland example](gallery/label-placement.html)'),

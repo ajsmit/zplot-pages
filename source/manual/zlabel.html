@@ -1,0 +1,70 @@
+<!DOCTYPE html><html><head><title>R: Set scientific labels with units, subscripts and powers</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zlabel {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Set scientific labels with units, subscripts and powers</h2>
+
+<h3>Description</h3>
+
+<p>Use the result as an axis title, colour scale label, heading or text mark.
+Ordinary text and unit symbols use the panel font. In a string, <code style="white-space: pre;">&#8288;_2&#8288;</code> is a
+subscript and <code style="white-space: pre;">&#8288;^-1&#8288;</code> is a superscript. Use grDevices::plotmath expressions
+for Greek letters, fractions or italic variables. zplot measures the full
+expression on the output device. Font availability can vary by device.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zlabel(text, units = NULL)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="text">text</code></td>
+<td>
+<p>One string or mathematical expression.</p>
+</td></tr>
+<tr><td><code id="units">units</code></td>
+<td>
+<p>Optional unit string or expression in parentheses.
+Separate unit symbols with spaces. Use <code>"degC"</code> for degrees Celsius.
+This argument sets the displayed label. Supply measurement metadata
+separately with the <code>units</code> argument of <code>zplot()</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A single R expression for use with plotmath.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>zplot(1:5, c(8, 7, 6, 5, 4),
+      xlab = zlabel("Time", "h"), ylab = zlabel("O_2", "mg L^-1"))
+zlabel(expression(Delta*T), "degC")
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>
+
+</div>
+</body></html>

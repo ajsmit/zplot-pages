@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "fe21aefd815926900a46f91e9a384ca570f3400e", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "f3c014dad3d4a3d80981440d1870e787522ead9c", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
@@ -96,11 +96,41 @@ zmark(p, c(8, 16, 22, 48), c(12, 42, 56, 69), "line",
 
 Choose `"open"` for straight wings or `"curved"` for flared wings. The filled shapes are `"stealth"` and `"triangle"`. Set `head` in `zstrokes()` for the whole panel or in `zmark()` for one path. The [arrowhead comparison](gallery/arrow-shapes.html) uses the same paths at each weight.
 
-To leave room for symbols, use `shorten_mm = c(2, 3)` on a planar segment or arrow. The line starts 2 mm from the first position and stops 3 mm before the second.
+### Join symbols with straight and curved paths
+
+Give a point and a connector the same coordinates. The ends of planar segments and arrows now follow the outlines of circles, squares, diamonds and triangles drawn with `zmark()`. You can add the points before or after the connectors. A transparent symbol keeps its centre clear.
+
+```r
+p <- zplot(volcano, cmap = "forest")
+p |>
+    zmark(c(10, 45), c(25, 65), pch = c(21, 23), size_mm = 6,
+          fill = NA, colour = "white") |>
+    zmark(10, 25, "arrows", 45, 65, bend = 35, colour = "white")
+```
+
+![Straight and curved paths joining transparent circles, squares, diamonds and triangles](img/bezier-links.png)
+
+`bend` sets the departure angle in degrees. Positive angles turn to the left looking from the start towards the end. For an asymmetric curve, supply two control points in the same coordinates as the endpoints, e.g. `control = rbind(c(18, 50), c(35, 20))`. The arrowhead follows the tangent where the curve reaches the symbol. The [Bézier example](gallery/bezier-links.html) compares both methods.
+
+On maps these are schematic paths. Use `path = "geodesic"` for a route along the ellipsoid. To set manual clearances, `shorten_mm = c(2, 3)` starts the line 2 mm from the first position and stops 3 mm before the second. Use `shorten_mm = 0` to connect the centres. A continuous data series still passes through its observations.
 
 ![Acoustic telemetry schematic with a wave between the fish tag and hydrophone, a coiled lead and direction marks along the radio link and fish track](img/connections.png)
 
 The [acoustic telemetry script](gallery/connections.html) uses `decoration = "wave"` for the acoustic signal and `decoration = "coil"` for the cable. Both are schematic symbols. Use plain lines for measured values. The options `amplitude_mm` and `pitch_mm` control the height of each oscillation above the centreline and the distance between successive peaks.
+
+### Scientific labels and units
+
+Use `zlabel()` to keep words and unit symbols upright while setting subscripts and powers. In the [oxygen example](gallery/math-labels.html), both panels show the same simulated daily cycle. The arrow marks the minimum, and the expression at the lower right gives the daily range.
+
+```r
+zplot(1:5, c(8, 7, 6, 5, 4),
+      xlab = zlabel("Time", "h"),
+      ylab = zlabel("Dissolved O_2", "mg L^-1"))
+```
+
+![The same simulated oxygen concentration over a day with serif and sans serif labels](img/math-labels.png)
+
+For a Greek letter or a fraction, use an R mathematical expression, e.g. `zlabel(expression(Delta*T), "degC")`. Axis titles and colour scale labels use the dimensions of the expression on the output device. The units in a label affect only the displayed text. Use `units` in `zplot()` for the measurement metadata.
 
 ## What changed in 1.0.0
 

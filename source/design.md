@@ -66,7 +66,7 @@ The public examples use zplot 1.0.0.9001. If you have access to the private pack
 
 ```r
 install.packages(c("remotes", "Rcpp"))
-remotes::install_github("ajsmit/zplot", ref = "fe21aefd815926900a46f91e9a384ca570f3400e", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "f3c014dad3d4a3d80981440d1870e787522ead9c", upgrade = "never")
 library(zplot)
 stopifnot("zstrokes" %in% getNamespaceExports("zplot"),
           all(c("panels_at", "panels_index") %in% names(formals(zplot))))

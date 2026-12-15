@@ -181,6 +181,10 @@ for section,(title,note) in meta.items():
             extra += markdown(Path('source/projections.md').read_text())
         if k in ('type-ticks','cape-relief','boundaries','arrow-shapes','connections'):
             extra += '<div class="tools">'+download('print/'+k+'.pdf','Publication PDF')+'</div>'
+        if k in ('bezier-links','math-labels'):
+            extra += '<div class="tools">'+download('print/'+k+'.pdf','Publication PDF')+download('print/'+k+'.svg','SVG')+'</div>'
+            anchor = 'symbol-boundaries-and-bezier-paths' if k == 'bezier-links' else 'scientific-labels-and-units'
+            extra += '<p><a href="../strokes.html#'+anchor+'">Read how to choose the settings for this figure</a>.</p>'
         if k in ('arrow-shapes','connections'):
             extra += '<p><a href="../strokes.html#mark-direction-along-a-path">Place direction marks along paths</a> or choose a default arrowhead with <a href="../reference/zstrokes.html">zstrokes()</a>.</p>'
         if k in ('type-ticks','stroke-profiles'):
@@ -230,6 +234,10 @@ for name in exports:
         if name in functions(Path(f'code/{key}.R').read_text()):
             sub='atlas' if key.startswith('m') else 'examples'
             related+=f'<li><a href="../{sub}/{key}.html">{esc(e["title"])}</a></li>'
+    if name in ('zmark', 'zstrokes', 'zdraw'):
+        related += '<li><a href="../gallery/bezier-links.html">Join symbols with Bézier paths</a></li>'
+    if name in ('zlabel', 'zmark', 'zaxes', 'zfigure', 'zplot_annotations'):
+        related += '<li><a href="../gallery/math-labels.html">Set scientific labels and units</a></li>'
     if name in ('zmark', 'zstrokes', 'zstyle', 'zroute', 'zstream', 'zvectors', 'zfigure'):
         related += '<li><a href="../strokes.html">Try arrowheads, direction marks and stroke weights</a></li>'
     if name in ('zmark', 'zstrokes', 'zroute', 'zstream', 'zvectors'):
@@ -278,8 +286,9 @@ for role,*values in rows[1:]:
     widths+=f'<tr><th scope="row"><code>{role}</code></th>'+''.join(f'<td>{value}</td>' for value in values)+'</tr>'
 widths+='</tbody></table>'
 strokes=markdown(Path('source/strokes.md').read_text()).replace('<img ', '<img loading="lazy" ')
+strokes=strokes.replace('id="symbol-boundaries-and-bézier-paths"', 'id="symbol-boundaries-and-bezier-paths"')
 strokes=strokes.replace('<!-- sample -->',sample).replace('<!-- widths -->',widths)
-sections=['Arrowheads','Direction along a path','Symbols, waves and coils','Stroke weights','Personal defaults']
+sections=['Arrowheads','Direction along a path','Bézier paths','Waves and coils','Stroke weights','Scientific labels','Personal defaults']
 targets=re.findall('<h2 id="(.*?)">',strokes)
 assert len(targets)==len(sections)
 jump=''.join(f'<a href="#{target}">{name}</a>' for target,name in zip(targets,sections))
