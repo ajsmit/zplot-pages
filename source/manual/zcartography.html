@@ -36,7 +36,12 @@ same position. Avoid singularities and choose room for both annotations.
   at = NULL,
   frame = FALSE,
   labels = c("none", "degrees", "dms", "metres"),
-  locator = NULL
+  locator = NULL,
+  distance = c("sphere", "WGS84"),
+  scale_unit = c("km", "nmi"),
+  divisions = 1,
+  interval = NULL,
+  sides = c("bottom", "left")
 )
 </code></pre>
 
@@ -58,7 +63,9 @@ same position. Avoid singularities and choose room for both annotations.
 </td></tr>
 <tr><td><code id="scale_km">scale_km</code></td>
 <td>
-<p>Length of the scale bar in kilometres.</p>
+<p>Length of the scale bar in kilometres. A warning indicates
+more than 10 percent variation in local horizontal scale across sampled
+positions in the visible map.</p>
 </td></tr>
 <tr><td><code id="at">at</code></td>
 <td>
@@ -76,6 +83,26 @@ same position. Avoid singularities and choose room for both annotations.
 <td>
 <p>Optional west, east, south and north of a locator box.</p>
 </td></tr>
+<tr><td><code id="distance">distance</code></td>
+<td>
+<p>Earth model for the distance scale.</p>
+</td></tr>
+<tr><td><code id="scale_unit">scale_unit</code></td>
+<td>
+<p>Display kilometres or nautical miles. The input remains in km.</p>
+</td></tr>
+<tr><td><code id="divisions">divisions</code></td>
+<td>
+<p>Number of scale segments.</p>
+</td></tr>
+<tr><td><code id="interval">interval</code></td>
+<td>
+<p>One angular interval or separate longitude and latitude intervals.</p>
+</td></tr>
+<tr><td><code id="sides">sides</code></td>
+<td>
+<p>Labelled boundaries. Use bottom, top, left or right.</p>
+</td></tr>
 </table>
 
 
@@ -84,7 +111,16 @@ same position. Avoid singularities and choose room for both annotations.
 <p>A panel with editable cartographic settings.
 </p>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
+    p &lt;- zbasemap(coast = FALSE)
+    zcartography(p, labels = "degrees")
+}
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>
 
 </div>
 </body></html>

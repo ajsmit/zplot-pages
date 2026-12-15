@@ -35,7 +35,10 @@ remain visible. Give missing categories explicit names before plotting.
   group = NULL,
   type = c("scatter", "line"),
   colours = NULL,
-  ncol = 2
+  ncol = 2,
+  scales = c("fixed", "free", "column", "row"),
+  collect = FALSE,
+  inner = TRUE
 )
 </code></pre>
 
@@ -63,6 +66,18 @@ remain visible. Give missing categories explicit names before plotting.
 <td>
 <p>Maximum number of panels across the page.</p>
 </td></tr>
+<tr><td><code id="scales">scales</code></td>
+<td>
+<p>Common scales, per-panel free scales, x per column or y per row.</p>
+</td></tr>
+<tr><td><code id="collect">collect</code></td>
+<td>
+<p>Draw one group legend in the first panel.</p>
+</td></tr>
+<tr><td><code id="inner">inner</code></td>
+<td>
+<p>Draw interior tick labels.</p>
+</td></tr>
 </table>
 
 
@@ -77,7 +92,7 @@ remain visible. Give missing categories explicit names before plotting.
 <pre><code class='language-R'>zfacet(iris,"Sepal.Length","Sepal.Width","Species")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>
 
 </div>
 </body></html>

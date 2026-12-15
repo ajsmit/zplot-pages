@@ -26,7 +26,15 @@ function processMathHTML() {
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zts(temperature, salinity, depth = NULL, title = NULL)
+<pre><code class='language-R'>zts(
+  temperature,
+  salinity,
+  depth = NULL,
+  title = NULL,
+  sigma0 = NULL,
+  absolute = FALSE,
+  conservative = FALSE
+)
 </code></pre>
 
 
@@ -45,6 +53,14 @@ function processMathHTML() {
 <td>
 <p>Panel title.</p>
 </td></tr>
+<tr><td><code id="sigma0">sigma0</code></td>
+<td>
+<p>Optional potential density anomaly levels in kg per cubic metre.</p>
+</td></tr>
+<tr><td><code id="absolute">absolute</code>, <code id="conservative">conservative</code></td>
+<td>
+<p>Confirm Absolute Salinity in g/kg and Conservative Temperature in degrees Celsius.</p>
+</td></tr>
 </table>
 
 
@@ -53,7 +69,13 @@ function processMathHTML() {
 <p>Scatter plot with depth colours and retained observations.
 </p>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>zts(1:6, seq(34, 35, length.out = 6), depth = 6:1)
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>
 
 </div>
 </body></html>

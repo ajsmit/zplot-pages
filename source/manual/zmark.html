@@ -20,8 +20,9 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>Positions on a projected map use source longitude and latitude. Add
-overlays before transforming series axes. A missing coordinate splits a line.
+<p>Positions on a projected map use source longitude and latitude. Supply
+marks in original data units before or after transforming series axes.
+A missing coordinate splits a line.
 </p>
 
 
@@ -45,7 +46,15 @@ overlays before transforming series axes. A missing coordinate splits a line.
   face = 1,
   just = "centre",
   offset = c(0, 0),
-  halo = NULL
+  halo = NULL,
+  ...,
+  colour_by = NULL,
+  fill_by = NULL,
+  scale = NULL,
+  units = NULL,
+  size_mm = NULL,
+  width_mm = NULL,
+  path = c("planar", "geodesic")
 )
 </code></pre>
 
@@ -79,7 +88,9 @@ overlays before transforming series axes. A missing coordinate splits a line.
 </td></tr>
 <tr><td><code id="size">size</code>, <code id="width">width</code></td>
 <td>
-<p>Symbol diameter and stroke width in mm. Text size in points.</p>
+<p>Symbol diameter and stroke width in mm. Text size uses points.
+For arrows, an explicit size gives the axial head length in mm. The default
+scales with shaft width. Short arrows fit the head within the segment.</p>
 </td></tr>
 <tr><td><code id="pch">pch</code>, <code id="lty">lty</code></td>
 <td>
@@ -97,6 +108,30 @@ overlays before transforming series axes. A missing coordinate splits a line.
 <td>
 <p>Optional colour behind lettering.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Reserved. Use full names for measurement and path options.</p>
+</td></tr>
+<tr><td><code id="colour_by">colour_by</code>, <code id="fill_by">fill_by</code></td>
+<td>
+<p>Numeric measurements mapped to a colour scale.</p>
+</td></tr>
+<tr><td><code id="scale">scale</code></td>
+<td>
+<p>Optional field defining a shared colour scale.</p>
+</td></tr>
+<tr><td><code id="units">units</code></td>
+<td>
+<p>Measurement units for comparison with the scale.</p>
+</td></tr>
+<tr><td><code id="size_mm">size_mm</code>, <code id="width_mm">width_mm</code></td>
+<td>
+<p>Explicit millimetre aliases for symbols and strokes.</p>
+</td></tr>
+<tr><td><code id="path">path</code></td>
+<td>
+<p>Use &quot;geodesic&quot; to sample WGS84 segments or arrows across the date line.</p>
+</td></tr>
 </table>
 
 
@@ -105,7 +140,13 @@ overlays before transforming series axes. A missing coordinate splits a line.
 <p>A copy of the panel with a new mark.
 </p>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>zmark(zplot(volcano), 30, 40, size_mm = 3)
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>
 
 </div>
 </body></html>

@@ -1,9 +1,10 @@
 """Collect the package guide and function reference from the adjacent release checkout."""
-import re,subprocess
+import json,re,subprocess
 from pathlib import Path
 pkg=Path('../zplot')
 # The site has one script per figure. Link the guide to the gallery pages.
 LINKS=[
+ ('[gallery script](code/strokes.R)','[gallery script](gallery/stroke-profiles.html)'),
  ('[gallery script](code/gallery09.R)','[gallery script](gallery/scenes.html)'),
  ('[gallery](code/gallery09.R)','[gallery](gallery/routes.html)'),
  ('[working example](code/explorer.R)','[working example](gallery/explorer.html)'),
@@ -35,9 +36,10 @@ text=text.split(' See the [five-current figure]')[0]+('\n\n## Climate classes an
 text=text.replace('tools/review/','code/').replace('man/figures/','img/')
 text=text.replace('https://github.com/ajsmit/rzarr','https://ajsmit.github.io/rzarr-pages/')
 text=text.replace('Install **sf** and **Shiny**, and run `source("code/explorer.R")` from the checkout.', 'Install **sf** and **Shiny**, run `source("code/explorer.R")` in your copy of the website repository, and then run `print(zstudio(example_session))`.')
-text=text.replace('remotes::install_github("ajsmit/zplot", upgrade','remotes::install_github("ajsmit/zplot", ref = "major-gridlines", upgrade')
+revision=json.loads(Path("source/package.json").read_text())["revision"]
+text=text.replace('remotes::install_github("ajsmit/zplot", upgrade',f'remotes::install_github("ajsmit/zplot", ref = "{revision}", upgrade')
 for old,new in LINKS:
     assert text.count(old)==1,old
     text=text.replace(old,new)
-Path('source/guide.md').write_text(text)
+Path('source/guide.md').write_text(text.rstrip()+"\n")
 subprocess.run(['Rscript','--vanilla','source/import.R'],check=True)

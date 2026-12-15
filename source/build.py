@@ -9,6 +9,7 @@ def load(name):
 entries = sorted(load('index'),key=lambda e:e['key'])
 lessons = load('lessons')
 library = load('gallery')
+package = load('package')
 exports = Path('source/exports.txt').read_text().split()
 groups = ['Beginners','Building analyses','Applied analyses']
 nav = [('tutorials/','Tutorials'),('examples/','Examples'),('atlas/','Atlas'),('gallery/','Gallery'),('reference/','Reference'),('design.html','Design')]
@@ -25,8 +26,8 @@ def page(file,title,body,active=''):
 <body><header><nav aria-label="Main"><a class="logo" href="{root}index.html"><img src="{root}mark.svg" alt="">zplot</a>
 <div class="links">{links}</div></nav></header>
 <main>{body.replace('@root/',root)}</main>
-<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="{root}guide.html">Package guide</a>
-<a href="{root}design.html#installation">Installation</a><a href="{root}design.html#sources">Data and credits</a>
+<footer><span>zplot {package["version"]} · Albertus J. Smit</span><div class="row"><a href="{root}guide.html">Package guide</a>
+<a href="{root}guide.html#stroke-weights-for-figures-and-maps">Stroke settings</a><a href="{root}design.html#installation">Installation</a><a href="{root}design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>'''
     Path(file).write_text(doc+'\n')
 
@@ -106,7 +107,7 @@ for i,l in enumerate(lessons):
     sections = l[13] if len(l) > 13 else []
     extra = ''
     if sections:
-        setup = ('<p class="fine">The first exercise uses <a href="../design.html#installation">zplot 1.0.0</a>. '
+        setup = ('<p class="fine">The <a href="../design.html#installation">documented development build</a> runs the full lesson. '
                  'The <a href="#comparisons">extra examples with zpanels()</a> use the development version. '
                  'You can <a href="#meridian">go straight to the OSTIA time series</a> after setup.</p>')
         extra = '<h2 id="comparisons">Compare stations, maps and profiles</h2>'
@@ -115,8 +116,8 @@ for i,l in enumerate(lessons):
 Run the examples in order with the array `a` and coordinates `xy` from above. For the [Angola–Benguela front](#meridian), you can start with `library(zplot)` and the **rzarr** package. The two locator maps also need **sf** and **maps**.''')
         extra += '<details><summary>Install the development version for these comparisons</summary>'
         extra += markdown('''The [setup instructions](../design.html#installation) explain how to install **remotes** and **Rcpp**. With access to the private repository, run the following code in a fresh R session. The version below includes the station comparisons. If you already have a development build, check for the `locations` argument before reinstalling.''')
-        extra += code('''remotes::install_github(
-  "ajsmit/zplot", ref = "9b5044967fea8f0b738a4819e64e8de59bdb00b5", upgrade = "never"
+        extra += code(f'''remotes::install_github(
+  "ajsmit/zplot", ref = "{package["revision"]}", upgrade = "never"
 )
 library(zplot)
 stopifnot("locations" %in% names(formals(zpanels)))''')
@@ -163,6 +164,8 @@ for section,(title,note) in meta.items():
         extra=''
         if section=='atlas':
             extra='<div class="tools">'+download('print/'+k+'.pdf','Publication PDF')+download('print/'+k+'-A2.pdf','A2 poster PDF')+'</div><p class="fine">The first time that you run the script, it may download public data files. <a href="../design.html#sources">Data and projection notes</a></p>'
+        if k == 'stroke-profiles':
+            extra += '<p>The arrows in this <a href="../print/arrow-comparison.pdf">comparison with PGF/TikZ</a> have shaft widths of 0.15, 0.32 and 0.60 mm from top to bottom.</p>'
         if k=='eddies':
             extra='''<p>You will need the two delayed-time all-satellite files from the <a href="https://doi.org/10.24400/527896/a01-2026.001">AVISO+ META4.0 atlas</a>. Install Python, NumPy and netCDF4, and then download the <a href="../code/eddy_tracks.py">track extraction script</a> set ATLAS to the directory containing the two files, and run these commands in the directory with the R script.</p>'''+code('for kind in cyclonic anticyclonic; do\n  python3 eddy_tracks.py "$ATLAS" "$kind" > "$kind.csv.gz"\ndone\nRscript eddies.R','bash')
         if s=='regrid': extra='<p>This example uses delayed processing in rzarr 3.1.2.9008. For a simpler example with a matrix, see <a href="../examples/e007.html">grid interpolation</a>.</p>'
@@ -183,8 +186,8 @@ for path in Path('source/manual').glob('*.html'):
     for name in re.findall(r'^(z\w+)\(',usage,re.M):
         if name in exports: aliases[name]=(title,content)
 assert set(aliases)==set(exports),set(exports)-set(aliases)
-ref=intro('Reference   /   1.0.0','R functions','Use these pages when you know the name of a function and want to check its arguments, default settings or the object that it returns. The package guide explains how the functions work together, with longer examples.')
-ref+='<a class="button" href="../guide.html">Open the package guide →</a>'+search([],'Search all 120 functions')
+ref=intro('Reference   /   '+package['version'],'R functions','Use these pages when you know the name of a function and want to check its arguments, default settings or the object that it returns. The package guide explains how the functions work together, with longer examples.')
+ref+='<a class="button" href="../guide.html">Open the package guide →</a>'+search([],f'Search all {len(exports)} functions')
 for name in exports:
     title,content=aliases[name]
     related=''
@@ -193,6 +196,8 @@ for name in exports:
         if name in functions(Path(f'code/{key}.R').read_text()):
             sub='atlas' if key.startswith('m') else 'examples'
             related+=f'<li><a href="../{sub}/{key}.html">{esc(e["title"])}</a></li>'
+    if name in ('zstrokes', 'zstyle', 'zmark', 'zfigure', 'zplot', 'zbasemap', 'zvectors'):
+        related += '<li><a href="../gallery/stroke-profiles.html">Compare stroke weights on a series and a map</a></li>'
     if name == 'zpanels':
         related += '<li><a href="../tutorials/t03.html#comparisons">Compare station records and profiles in Lesson 3 (development version)</a></li>'
     if related: related='<h3>Worked examples</h3><ul>'+related+'</ul>'
@@ -204,8 +209,8 @@ toc=''.join(f'<li><a href="#{target}">{name}</a></li>' for target,name in re.fin
 guide=guide.replace('<img ','<img loading="lazy" ')
 page('guide.html','Package guide','<article class="paper"><h1>Package guide</h1><details class="toc"><summary>Go to a section</summary><ul>'+toc+'</ul></details>'+guide+'</article>','Reference')
 page('design.html','Design and engineering','<article class="paper">'+markdown(Path('source/design.md').read_text())+'</article>','Design')
-home='''<section class="hero"><div>
-<span class="tag">R package &nbsp; / &nbsp; Version 1.0.0</span>
+home=f'''<section class="hero"><div>
+<span class="tag">R package &nbsp; / &nbsp; Development version {package["version"]}</span>
 <h1>Scientific figures<br><i>from arrays</i></h1>
 <p class="lead">With zplot you can follow an ocean front through time, map a mountain or compare field surveys. It draws directly from R arrays, NetCDF files and Zarr stores.</p>
 <div class="row"><a class="button primary" href="tutorials/t01.html">Start the course →</a><a class="button" href="examples/index.html">Explore 100 examples</a></div></div>

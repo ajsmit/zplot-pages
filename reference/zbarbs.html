@@ -34,7 +34,8 @@ a short barb 5. Rounding uses the nearest five knots with ties upwards.
   colour = "#183D50",
   units = "m/s",
   constant = FALSE,
-  key = TRUE
+  key = TRUE,
+  bearing_type = NULL
 )
 
 zbarbs(
@@ -113,6 +114,11 @@ zbarbs(
 <td>
 <p>Draw the reference arrow.</p>
 </td></tr>
+<tr><td><code id="bearing_type">bearing_type</code></td>
+<td>
+<p>Use &quot;from&quot; for wind origins and &quot;to&quot; for destinations.
+Arrows show motion in either case. Omit for the legacy convention.</p>
+</td></tr>
 <tr><td><code id="hemisphere">hemisphere</code></td>
 <td>
 <p>Feather side for winds on a non-geographic diagram.</p>
@@ -133,7 +139,17 @@ zbarbs(
 <p>Panel with physical components and a direction layer.
 </p>
 
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>u &lt;- matrix(2, 5, 5)
+v &lt;- matrix(0, 5, 5)
+p &lt;- zplot(u)
+zvectors(p, u, v, units = "m/s")
+zbarbs(p, u, v, units = "m/s")
+</code></pre>
+
 <h3>Worked examples</h3><ul><li><a href="../examples/e060.html">Reporting gusts and calm winds</a></li></ul></article></main>
-<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
-<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<footer><span>zplot 1.0.0.9001 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../guide.html#stroke-weights-for-figures-and-maps">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

@@ -2,7 +2,7 @@
 
 [Open the website](https://ajsmit.github.io/zplot-pages/) · [Course](https://ajsmit.github.io/zplot-pages/tutorials/) · [Examples](https://ajsmit.github.io/zplot-pages/examples/) · [Atlas](https://ajsmit.github.io/zplot-pages/atlas/)
 
-This repository contains the public documentation for zplot 1.0.0. Read the [design notes](source/design.md) to learn about the plotting approach, how to obtain the package and where the data come from. The source code of the R package is in a separate private repository.
+This repository contains the public documentation for development version 1.0.0.9001. The [stroke comparison](https://ajsmit.github.io/zplot-pages/gallery/stroke-profiles.html) shows the same time series and map under all three profiles. Read the [design notes](source/design.md) to learn about the plotting approach, how to obtain the package and where the data come from. The source code of the R package is in a separate private repository.
 
 ## Rebuild the site
 
@@ -38,6 +38,6 @@ The optional formatting step uses styler and preserves the original code when th
 
 Every figure in the gallery has one R script in `code/`, with the same name as the figure. Edit these scripts directly, and add the name, title and description of a new figure to `source/gallery.json`. Then run `bash source/run.sh code/NAME.R` to make the figure. The eddy script needs two files that `code/eddy_tracks.py` extracts from the AVISO+ atlas.
 
-The guide and function reference were imported from zplot 1.0.0. To refresh both with an authorised package checkout at `../zplot`, run `python3 source/import.py`. Note that the script replaces `source/guide.md` with text from the package README, so make lasting changes to the guide in that README. Keep source data, manuscript material and private package archives outside the public checkout.
+The guide and function reference use the development revision recorded in `source/package.json`. Install that revision before refreshing the exported names and rendering figures. To refresh both with an authorised package checkout at `../zplot`, run `python3 source/import.py`. Note that the script replaces `source/guide.md` with text from the package README, so make lasting changes to the guide in that README. Keep source data, manuscript material and private package archives outside the public checkout.
 
 Inspect all rendered figures and verify data attribution before publishing changes. Independent scientific reproduction remains due in 1.0.1. The professional print review is deferred.

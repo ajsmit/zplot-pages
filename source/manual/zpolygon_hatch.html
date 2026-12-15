@@ -67,7 +67,18 @@ function processMathHTML() {
 <p>A panel with editable hatching and a matching legend sample.
 </p>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
+    p &lt;- zbasemap(coast = FALSE)
+    ring &lt;- rbind(c(0, 0), c(2, 0), c(1, 2), c(0, 0))
+    area &lt;- sf::st_sf(geometry = sf::st_sfc(sf::st_polygon(list(ring)), crs = 4326))
+    zpolygon_hatch(p, area, "Survey area")
+}
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>
 
 </div>
 </body></html>

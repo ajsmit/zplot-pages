@@ -14,7 +14,16 @@
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zskewt(pressure, temperature, dewpoint, skew = 35, title = NULL)
+<pre><code class='language-R'>zskewt(
+  pressure,
+  temperature,
+  dewpoint,
+  skew = 35,
+  title = NULL,
+  guides = FALSE,
+  u = NULL,
+  v = NULL
+)
 </code></pre>
 
 
@@ -37,6 +46,14 @@
 <td>
 <p>Panel title.</p>
 </td></tr>
+<tr><td><code id="guides">guides</code></td>
+<td>
+<p>Include dry and saturated adiabats and constant mixing ratios.</p>
+</td></tr>
+<tr><td><code id="u">u</code>, <code id="v">v</code></td>
+<td>
+<p>Optional eastward and northward winds in metres per second.</p>
+</td></tr>
 </table>
 
 
@@ -45,7 +62,13 @@
 <p>Sounding panel including the transformed coordinates.
 </p>
 
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>zskewt(c(1000, 850, 700), c(20, 10, 0), c(16, 5, -4), guides = TRUE)
+</code></pre>
+
 <h3>Worked examples</h3><ul><li><a href="../examples/e089.html">A skewed temperature sounding</a></li></ul></article></main>
-<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
-<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<footer><span>zplot 1.0.0.9001 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../guide.html#stroke-weights-for-figures-and-maps">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

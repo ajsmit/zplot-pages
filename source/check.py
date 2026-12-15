@@ -82,5 +82,18 @@ for archive in Path('.').glob('*.zip'):
         assert z.testzip() is None
         for item in z.namelist():
             assert Path('source' if item.endswith('.sh') else 'code',item).read_bytes()==z.read(item)
-assert len(pages)==306
+exports = Path('source/exports.txt').read_text().splitlines()
+assert {p.stem for p in Path("reference").glob("*.html")} == set(exports) | {"index"}
+assert all(any(link.endswith("guide.html#stroke-weights-for-figures-and-maps") for link in page.links)
+           for page in pages.values())
+expected = {Path(x) for x in ("index.html", "guide.html", "design.html")}
+for section, keys in (
+    ("reference", exports),
+    ("gallery", [entry[0] for entry in json.loads(Path("source/gallery.json").read_text())]),
+    ("tutorials", [f"t{i:02}" for i in range(1, 16)]),
+    ("examples", [f"e{i:03}" for i in range(1, 101)]),
+    ("atlas", [f"m{i:02}" for i in range(1, 11)]),
+):
+    expected.update(Path(section, key + ".html") for key in ["index", *keys])
+assert set(pages) == {path.resolve() for path in expected}
 print(len(pages),'pages and',sum(len(c.links) for c in pages.values()),'links and asset references checked locally.')

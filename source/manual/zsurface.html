@@ -180,9 +180,13 @@ and the interpolated measurement at the visible pixel, or NULL.
 <pre><code class='language-R'>terrain &lt;- zsurface(volcano, x=10*seq_len(ncol(volcano)),
                     y=10*seq_len(nrow(volcano)), label="Elevation (m)")
 zcamera(terrain, exaggeration=2)
+cube &lt;- array(1:60, c(3, 5, 4))
+section &lt;- zvolume(cube, slices = list(z = c(2, 4)))
+zpick(section, 0.5, 0.5)
+zobjects(section, points = matrix(c(3, 2, 1), nrow = 1), colour = "red")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>
 
 </div>
 </body></html>

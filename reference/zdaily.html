@@ -39,7 +39,17 @@ within each event. Dates describe the supplied period only.
 <p>An event series with original daily identifiers and categories.
 </p>
 
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>t &lt;- as.Date("2000-02-27") + 0:4
+d &lt;- data.frame(site = "A", depth = 5, t = t, temp = c(3, 2, 1, 2, 3), seas = 4, thresh = 3)
+d$event_no &lt;- c(0, 1, 1, 1, 0)
+d$intensity &lt;- d$temp - d$seas
+events &lt;- zdaily(d, cold = TRUE)
+</code></pre>
+
 </article></main>
-<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
-<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<footer><span>zplot 1.0.0.9001 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../guide.html#stroke-weights-for-figures-and-maps">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

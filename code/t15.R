@@ -24,6 +24,7 @@ panel <- function(i) {
 a1 <- panel(1)
 a2 <- panel(2)
 fig <- zfigure(a1, a2,
+  strokes = "standard",
   ncol = 2, share = TRUE, title = "The Angola–Benguela front",
   caption = "UK Met Office OSTIA, November 2019. White contours mark 20 °C. Grey indicates missing cells.", font = 9
 )

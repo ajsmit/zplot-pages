@@ -54,18 +54,24 @@ The table needs two additional columns for the coordinates. This is no problem f
 
 **Keep the shape of the map correct.** A degree of longitude becomes shorter towards the poles. For a regional map in longitude and latitude, **zplot** adjusts the width of the map with the cosine of the middle latitude. A projected map has equal scales along its two axes, but the distance on the ground may still vary across the page. Have a look at the [Atlantic distance circles](atlas/m08.html) before you choose a projection for your own region.
 
+## Line widths on the page
+
+A data line in the standard profile is 0.32 mm wide, twice the width of a coastline. Axes use 0.20 mm and grid lines use 0.10 mm. Using physical widths keeps the same hierarchy in a PDF and a raster export at the same page size. A short arrow keeps its tip at the specified endpoint. Its head becomes smaller when the space along the shaft is limited.
+
+[Compare the three profiles](gallery/stroke-profiles.html) or [choose personal defaults](guide.html#stroke-weights-for-figures-and-maps).
+
 ## Installation
 
-This website and the example scripts are public, but the **zplot** package is still in a private repository. If you have access to the repository and can compile R packages on your computer, install version 1.0.0 with major gridlines as follows. The release tagged `v1.0.0` draws the same figures without gridlines.
+The public examples use zplot 1.0.0.9001. If you have access to the private package repository, the following commands install the revision used to draw the figures on this site. Run the commands in a fresh R session.
 
 ```r
 install.packages(c("remotes", "Rcpp"))
-remotes::install_github("ajsmit/zplot", ref = "major-gridlines", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "7edcb4046a09e34686d78ffe128ef4d10aa60321", upgrade = "never")
 library(zplot)
-stopifnot(packageVersion("zplot") == "1.0.0")
+stopifnot("zstrokes" %in% getNamespaceExports("zplot"))
 ```
 
-If somebody gave you the source archive, run `R CMD INSTALL zplot_1.0.0.tar.gz` in a terminal instead. The other packages are optional, and you only need those that your example uses. The following packages are enough for the atlas and most of the exercises.
+The other packages are optional, and you only need those that your example uses. The following packages are enough for the atlas and most of the exercises.
 
 ```r
 install.packages(c("ragg", "png", "ncdf4", "sf", "maps", "digest",

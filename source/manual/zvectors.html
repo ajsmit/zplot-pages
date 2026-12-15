@@ -46,7 +46,8 @@ a short barb 5. Rounding uses the nearest five knots with ties upwards.
   colour = "#183D50",
   units = "m/s",
   constant = FALSE,
-  key = TRUE
+  key = TRUE,
+  bearing_type = NULL
 )
 
 zbarbs(
@@ -125,6 +126,11 @@ zbarbs(
 <td>
 <p>Draw the reference arrow.</p>
 </td></tr>
+<tr><td><code id="bearing_type">bearing_type</code></td>
+<td>
+<p>Use &quot;from&quot; for wind origins and &quot;to&quot; for destinations.
+Arrows show motion in either case. Omit for the legacy convention.</p>
+</td></tr>
 <tr><td><code id="hemisphere">hemisphere</code></td>
 <td>
 <p>Feather side for winds on a non-geographic diagram.</p>
@@ -145,7 +151,17 @@ zbarbs(
 <p>Panel with physical components and a direction layer.
 </p>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>u &lt;- matrix(2, 5, 5)
+v &lt;- matrix(0, 5, 5)
+p &lt;- zplot(u)
+zvectors(p, u, v, units = "m/s")
+zbarbs(p, u, v, units = "m/s")
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>
 
 </div>
 </body></html>

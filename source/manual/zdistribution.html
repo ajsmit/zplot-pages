@@ -37,7 +37,8 @@ most distant observations within 1.5 interquartile ranges.
   bandwidth = NULL,
   raw = FALSE,
   colour = "#267F87",
-  title = NULL
+  title = NULL,
+  trim = FALSE
 )
 </code></pre>
 
@@ -77,6 +78,12 @@ most distant observations within 1.5 interquartile ranges.
 <td>
 <p>Fill colour and panel title.</p>
 </td></tr>
+<tr><td><code id="trim">trim</code></td>
+<td>
+<p>Restrict violin or density support to the observed range of each group.
+The default uses the pooled range. Each violin scales to its peak density.
+Empty groups are omitted. A single distinct value has zero spread.</p>
+</td></tr>
 </table>
 
 
@@ -85,7 +92,13 @@ most distant observations within 1.5 interquartile ranges.
 <p>A panel with summaries and omitted row numbers.
 </p>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>zdistribution(iris$Sepal.Width, "violin", iris$Species, trim = TRUE)
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>
 
 </div>
 </body></html>

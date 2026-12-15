@@ -47,7 +47,19 @@ the same edition and source data remain unchanged.
 <p>A map with Natural Earth layers.
 </p>
 
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE) &amp;&amp;
+    requireNamespace("digest", quietly = TRUE)) {
+    cache &lt;- Sys.getenv("ZPLOT_CACHE")
+    if (nzchar(cache) &amp;&amp; file.exists(file.path(cache, "ne_110m_land.zip"))) {
+        p &lt;- zdetail(zbasemap(coast = FALSE), 100, layers = "land", cache = cache)
+    }
+}
+</code></pre>
+
 </article></main>
-<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
-<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<footer><span>zplot 1.0.0.9001 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../guide.html#stroke-weights-for-figures-and-maps">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

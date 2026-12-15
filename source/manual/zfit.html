@@ -34,7 +34,11 @@ function processMathHTML() {
   title = NULL,
   xlab = "",
   ylab = "",
-  colour = "#197583"
+  colour = "#197583",
+  group = NULL,
+  method = c("lm", "loess"),
+  span = 0.75,
+  predictions = NULL
 )
 </code></pre>
 
@@ -63,6 +67,22 @@ for a single observation under the linear model.</p>
 <td>
 <p>Line and ribbon colour.</p>
 </td></tr>
+<tr><td><code id="group">group</code></td>
+<td>
+<p>Optional grouping vector. Fit each group separately.</p>
+</td></tr>
+<tr><td><code id="method">method</code></td>
+<td>
+<p>Fit a straight line or a local polynomial.</p>
+</td></tr>
+<tr><td><code id="span">span</code></td>
+<td>
+<p>Neighbourhood fraction for local fits.</p>
+</td></tr>
+<tr><td><code id="predictions">predictions</code></td>
+<td>
+<p>Optional ordered data frame with x, fit, lwr and upr columns.</p>
+</td></tr>
 </table>
 
 
@@ -77,7 +97,7 @@ for a single observation under the linear model.</p>
 <pre><code class='language-R'>zfit(cars$speed,cars$dist,xlab="Speed",ylab="Stopping distance")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>
 
 </div>
 </body></html>

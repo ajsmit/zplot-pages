@@ -14,7 +14,15 @@
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zscale(plot, midpoint = NULL, cyclic = FALSE, under = NULL, over = NULL)
+<pre><code class='language-R'>zscale(
+  plot,
+  midpoint = NULL,
+  cyclic = FALSE,
+  under = NULL,
+  over = NULL,
+  report = FALSE,
+  missing_label = NULL
+)
 </code></pre>
 
 
@@ -37,6 +45,14 @@
 <td>
 <p>Optional colours beyond the limits.</p>
 </td></tr>
+<tr><td><code id="report">report</code></td>
+<td>
+<p>Report the fraction below and above the displayed limits.</p>
+</td></tr>
+<tr><td><code id="missing_label">missing_label</code></td>
+<td>
+<p>Optional legend label for a missing cell swatch.</p>
+</td></tr>
 </table>
 
 
@@ -45,7 +61,13 @@
 <p>Panel with fixed limits and a corresponding colour key.
 </p>
 
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>zscale(zplot(volcano - 140), midpoint = 0)
+</code></pre>
+
 </article></main>
-<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
-<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<footer><span>zplot 1.0.0.9001 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../guide.html#stroke-weights-for-figures-and-maps">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

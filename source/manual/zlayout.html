@@ -26,7 +26,7 @@ function processMathHTML() {
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zlayout(design, ..., widths = NULL, heights = NULL)
+<pre><code class='language-R'>zlayout(design, ..., widths = NULL, heights = NULL, align = FALSE)
 </code></pre>
 
 
@@ -46,6 +46,11 @@ span and use a full stop for an empty cell.</p>
 <td>
 <p>Relative column widths and row heights.</p>
 </td></tr>
+<tr><td><code id="align">align</code></td>
+<td>
+<p>Measure adjacent panels with equal widths in a row together.
+Supply a complete <code>zfigure()</code> for a row with one shared colour bar.</p>
+</td></tr>
 </table>
 
 
@@ -61,7 +66,7 @@ span and use a full stop for an empty cell.</p>
 zlayout(c("AA","BC"), A=p, B=zplot(1:5), C=zplot(5:1))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>
 
 </div>
 </body></html>

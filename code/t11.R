@@ -17,7 +17,7 @@ p <- zplot(speed, coords = list(y = x, x = x), label = "Speed (kn)", units = "kn
 # Add arrows, then barbs, with the same components
 a <- zvectors(p, u, v, units = "kn", reference = 5, spacing_mm = 10, colour = "white")
 b <- zbarbs(p, u, v, spacing_mm = 10, colour = "white", units = "kn")
-fig <- zfigure(a, b, ncol = 2, share = TRUE, title = "Flow arrows and wind barbs", font = 9)
+fig <- zfigure(a, b, strokes = zstrokes(flow = "standard"), ncol = 2, share = TRUE, title = "Flow arrows and wind barbs", font = 9)
 
 zsave(fig, "t11.png", 176, 115, dpi = 180)
 

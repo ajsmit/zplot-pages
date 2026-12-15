@@ -43,13 +43,17 @@ between consecutive vertices. Split pole-enclosing polygons in advance.
   label = NULL,
   colour = "#263843",
   fill = NULL,
-  width_mm = 0.2,
+  width_mm = NULL,
   size_mm = 2.4,
   size_by = NULL,
   size_max = NULL,
   alpha = 1,
   visible = TRUE,
-  site = NULL
+  site = NULL,
+  colour_by = NULL,
+  fill_by = NULL,
+  scale = NULL,
+  units = NULL
 )
 </code></pre>
 
@@ -125,6 +129,18 @@ value. Use the same reference and diameter across panels for comparisons.</p>
 use white backgrounds. Placement considers points and earlier labels
 in the same layer. A warning reports labels that do not fit.</p>
 </td></tr>
+<tr><td><code id="colour_by">colour_by</code>, <code id="fill_by">fill_by</code></td>
+<td>
+<p>A column or vector of values for each feature.</p>
+</td></tr>
+<tr><td><code id="scale">scale</code></td>
+<td>
+<p>Optional field panel defining the colours and key.</p>
+</td></tr>
+<tr><td><code id="units">units</code></td>
+<td>
+<p>Units of the attribute, checked against the scale.</p>
+</td></tr>
 </table>
 
 
@@ -144,7 +160,7 @@ in the same layer. A warning reports labels that do not fit.</p>
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>
 
 </div>
 </body></html>

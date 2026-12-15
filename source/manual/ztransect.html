@@ -26,7 +26,7 @@ function processMathHTML() {
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>ztransect(plot, x, y)
+<pre><code class='language-R'>ztransect(plot, x, y, method = c("native", "bilinear"))
 </code></pre>
 
 
@@ -41,6 +41,10 @@ function processMathHTML() {
 <td>
 <p>Positions in traversal order.</p>
 </td></tr>
+<tr><td><code id="method">method</code></td>
+<td>
+<p>Use the containing cell or bilinear interpolation between centres.</p>
+</td></tr>
 </table>
 
 
@@ -50,7 +54,13 @@ function processMathHTML() {
 and latitude, or planar distance in coordinate units, and native values.
 </p>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>ztransect(zplot(volcano), 2:6, 3:7, method = "bilinear")
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>
 
 </div>
 </body></html>

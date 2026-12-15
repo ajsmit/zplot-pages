@@ -82,7 +82,16 @@ millimetres. Use missing pairs for automatic placement.</p>
 <p>Panel. A warning lists omitted labels when drawing.
 </p>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
+    p &lt;- zbasemap(coast = FALSE)
+    znames(p, 18.42, -33.92, "Cape Town")
+}
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>
 
 </div>
 </body></html>

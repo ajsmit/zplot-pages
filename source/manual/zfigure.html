@@ -37,7 +37,8 @@ set by <code>zplot()</code> or <code>zmap()</code>, including panels with a shar
   share = FALSE,
   font = 10,
   family = "sans",
-  assume_same_units = FALSE
+  assume_same_units = FALSE,
+  strokes = NULL
 )
 </code></pre>
 
@@ -59,7 +60,8 @@ set by <code>zplot()</code> or <code>zmap()</code>, including panels with a shar
 </td></tr>
 <tr><td><code id="share">share</code></td>
 <td>
-<p>Share a colour bar across fields with the same palette and label.
+<p>Share a colour bar across fields or measured marks with the same palette and label.
+Marks must use the same limits and units as the combined scale.
 Set identical explicit limits or leave all field limits automatic.
 Fields with matching pattern styles and labels share a pattern key.</p>
 </td></tr>
@@ -71,6 +73,11 @@ Fields with matching pattern styles and labels share a pattern key.</p>
 <td>
 <p>Set to TRUE to confirm that fields with missing
 unit metadata use the same units. Known conflicting units always fail.</p>
+</td></tr>
+<tr><td><code id="strokes">strokes</code></td>
+<td>
+<p>Optional weight name or <code>zstrokes()</code> settings for all panels.
+By default each panel retains its stroke settings.</p>
 </td></tr>
 </table>
 
@@ -88,7 +95,7 @@ b &lt;- zplot(iris, "Sepal.Width", "Petal.Width", group = "Species")
 zfigure(a, b, ncol = 2)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>
 
 </div>
 </body></html>

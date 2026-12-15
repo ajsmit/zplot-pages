@@ -35,6 +35,7 @@ zedit
 zeditable
 zempirical
 zensemble
+zestimates
 zevent_view
 zeventplot
 zevents
@@ -105,6 +106,7 @@ zstairs
 zstill
 zstipple
 zstream
+zstrokes
 zstudio
 zstyle
 zsurface

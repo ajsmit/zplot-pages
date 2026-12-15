@@ -47,7 +47,17 @@ The latitude limits and colour key are shared.
 <p>A figure with one panel per lobe.
 </p>
 
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
+    p &lt;- zplot(matrix(1:72, 6), coords = list(lat = seq(-75, 75, 30),
+                                            lon = seq(-165, 165, 30)))
+    fig &lt;- zinterrupt(p, coast = FALSE)
+}
+</code></pre>
+
 </article></main>
-<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
-<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<footer><span>zplot 1.0.0.9001 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../guide.html#stroke-weights-for-figures-and-maps">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

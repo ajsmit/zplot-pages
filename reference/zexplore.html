@@ -44,12 +44,14 @@ zaction(
   levels = NULL,
   colour = "white",
   width = 0.8,
-  revision = session$revision
+  revision = session$revision,
+  combine = c("replace", "union", "subtract", "intersect"),
+  mode = c("filter", "highlight")
 )
 
 zviews(session)
 
-zrecipe(session)
+zrecipe(session, selections = FALSE)
 
 zexport(session, directory)
 </code></pre>
@@ -99,7 +101,9 @@ with positive weight. The session region records counts and weight sums.</p>
 </td></tr>
 <tr><td><code id="action">action</code></td>
 <td>
-<p>One of select, brush, vertex, clear, zoom, reset, layer, contours,
+<p>Use records with one-based cell indices in x (panel matrix order),
+polygon with vertex coordinates in x and y, or interval with two time bounds in x.
+Other actions include select, brush, vertex, clear, zoom, reset, layer, contours,
 label or undo. Reset restores the original extent. Undo reverses the
 last edit. Selection changes replace the current selection.</p>
 </td></tr>
@@ -131,6 +135,18 @@ An empty vector of levels removes contours.</p>
 <td>
 <p>Expected session revision. A stale action fails without an edit.</p>
 </td></tr>
+<tr><td><code id="combine">combine</code></td>
+<td>
+<p>Replace, unite, subtract or intersect spatial selections.</p>
+</td></tr>
+<tr><td><code id="mode">mode</code></td>
+<td>
+<p>Filter summaries or highlight while keeping the full denominator.</p>
+</td></tr>
+<tr><td><code id="selections">selections</code></td>
+<td>
+<p>Include recorded selections and view changes in the recipe.</p>
+</td></tr>
 <tr><td><code id="directory">directory</code></td>
 <td>
 <p>Empty or new directory for the offline session.
@@ -156,9 +172,11 @@ s &lt;- zexplore(zplot(a[,,1]),series=a,source="Five sample grids")
 s &lt;- zaction(s,"select",x=2,y=1)
 s$inspection
 zviews(s)
+zrecipe(s, selections = TRUE)
+zexport(s, tempfile())
 </code></pre>
 
 </article></main>
-<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
-<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<footer><span>zplot 1.0.0.9001 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../guide.html#stroke-weights-for-figures-and-maps">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

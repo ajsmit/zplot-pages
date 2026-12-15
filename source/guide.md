@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "major-gridlines", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "7edcb4046a09e34686d78ffe128ef4d10aa60321", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
@@ -21,6 +21,23 @@ sites
 If you supply a data frame, **zplot** draws a scatter plot. Use `type = "line"` to join the observations in the order of the rows. The line is broken wherever a measurement is missing.
 
 ![Iris dimensions by species and a daily ozone series with gaps](img/observations.png)
+
+## Stroke weights for figures and maps
+
+Data lines, axes, ticks and grid lines have separate widths in millimetres. The standard profile uses 0.32 mm for a data line, 0.20 mm for an axis, 0.15 mm for a tick and 0.10 mm for a grid line. Arrowheads grow with the shaft width and their points end at the supplied coordinates. A dashed arrow has a solid head.
+
+![Light, standard and heavy strokes applied to the same lynx series and map of southern Africa](img/stroke-profiles.png)
+
+Use the `zplot.strokes` option in your `.Rprofile` for a personal default. A new panel stores the settings, so you can save a figure and reproduce its strokes in another R session.
+
+```r
+options(zplot.strokes = zplot::zstrokes("light", line = "standard"))
+
+p <- zplot(1:6, c(2, 4, 3, 5, 4, 6))
+zfigure(p, strokes = zstrokes(axis = 0.24, tick_length = 1.6))
+```
+
+Choose `"light"`, `"standard"` or `"heavy"` for a whole figure or for a particular role. You can also set an exact width in millimetres. For an individual arrow, `zmark(..., width_mm = 0.4, size_mm = 3)` sets the shaft width and head length. The [gallery script](gallery/stroke-profiles.html) reproduces the profile comparison.
 
 ## What changed in 1.0.0
 
@@ -317,6 +334,32 @@ fig
 Panels with different axes, such as a map and a section, can use the same colour key. When you combine separate fields with `zfigure(..., share = TRUE)`, **zplot** checks that their units agree. You must convert kelvin to degrees Celsius before combining them in one figure. If the units are missing, supply them with `units`, and use `units = "1"` for a variable without dimensions. Set `assume_same_units = TRUE` only after you have checked the units yourself.
 
 Before you subtract one field from another, make sure that their cells agree. `zalign(reference, field)` compares the centres, edges, calendars and CRS, and returns the second field with its axes in the same order as the first. R arrays have no CRS unless you add the `crs` attribute. If the CRS of either field is unknown, check the sources, and then confirm that they agree with `assume_same_crs = TRUE`. The function does not compare the dates, depths or other dimensions that you fixed, so check these coordinates separately.
+
+### Compare stations over the same dates
+
+In the development version, fix the longitude and repeat the latitude to follow the temperature at several points along a meridian. Time is the only dimension that varies within each panel.
+
+```r
+zpanels(sst, "lat", c(-16.025, -17.025, -18.025),
+        at = list(lon = 11.025), ncol = 1, ylab = "SST (°C)")
+```
+
+For stations on different meridians, give one longitude and latitude per row. The measurements stay in the OSTIA array. A common time interval applies to every row.
+
+```r
+sites <- data.frame(
+  site = c("Northern", "Central", "Southern"),
+  lon = c(11.025, 11.525, 11.775),
+  lat = c(-16.025, -17.025, -18.025)
+)
+period <- list(time = as.Date(c("2019-11-01", "2019-11-30")))
+zpanels(sst, locations = sites, at = period, titles = "site",
+        ncol = 1, share = "both", ylab = "SST (°C)")
+zpanels(sst, locations = sites, at = period, layout = "overlay",
+        ylab = "SST (°C)", reference = 20, locator = TRUE)
+```
+
+Use `share = "x"` to give each station a separate temperature range. The automatic locator requires **sf** and **maps**. For a station between cell centres, set `tolerance` in degrees on each geographic axis. Check the selected coordinates in `fig$panels[[1]]$selection` after assigning the result to `fig`.
 
 ## Work from a NetCDF file
 

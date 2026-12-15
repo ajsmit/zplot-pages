@@ -86,7 +86,19 @@ zwrite_gis(
 <p>A panel on import or the file name on export.
 </p>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
+    if (requireNamespace("terra", quietly = TRUE)) {
+        r &lt;- terra::rast(nrows = 3, ncols = 4, vals = 1:12)
+        p &lt;- zgis(r)
+        zwrite_gis(p, tempfile(fileext = ".tif"))
+    }
+}
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>
 
 </div>
 </body></html>

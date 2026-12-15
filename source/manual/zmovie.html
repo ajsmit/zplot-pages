@@ -99,9 +99,13 @@ file path invisibly for zanimate.
 
 <pre><code class='language-R'>m &lt;- zmovie(function(i) zplot(volcano + i), c("Before", "After"))
 zstill(m, 2)
+if (requireNamespace("ragg", quietly = TRUE) &amp;&amp;
+    requireNamespace("digest", quietly = TRUE)) {
+    zanimate(m, tempfile(fileext = ".png"), fps = 2, dpi = 72)
+}
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>
 
 </div>
 </body></html>

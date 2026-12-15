@@ -57,7 +57,15 @@ function processMathHTML() {
 <p>A figure with the shared group guide in the first selected panel.
 </p>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>p &lt;- zplot(1:4, group = rep(c("A", "B"), each = 2))
+p &lt;- zgroups(p, c(A = "navy", B = "gold"))
+fig &lt;- zguide(p, p, ncol = 2)
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>
 
 </div>
 </body></html>

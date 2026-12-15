@@ -34,7 +34,8 @@ function processMathHTML() {
   colours = NULL,
   exaggeration = 1,
   datum = "m",
-  title = NULL
+  title = NULL,
+  units = NULL
 )
 </code></pre>
 
@@ -70,6 +71,10 @@ function processMathHTML() {
 <td>
 <p>Panel title.</p>
 </td></tr>
+<tr><td><code id="units">units</code></td>
+<td>
+<p>Optional units for numeric assay values.</p>
+</td></tr>
 </table>
 
 
@@ -78,7 +83,14 @@ function processMathHTML() {
 <p>A section with blank unsampled intervals and interval coordinates.
 </p>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>s &lt;- zborehole(c(1, 1, 100), 0:4, 0, 0, rbind(c(0, 0), c(0, 5)))
+zsection(s, c(0, 3), c(1, 4), c(2, 5))
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>
 
 </div>
 </body></html>

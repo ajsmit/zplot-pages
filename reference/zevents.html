@@ -50,7 +50,17 @@ panels selected from NetCDF or Zarr with <code>zplot()</code>. Use Gregorian dat
 <p>A list with matched tables, units and sign convention.
 </p>
 
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>t &lt;- as.Date("2000-02-27") + 0:4
+d &lt;- data.frame(site = "A", depth = 5, t = t, temp = c(3, 2, 1, 2, 3), seas = 4, thresh = 3)
+e &lt;- data.frame(site = "A", depth = 5, event_no = 1, lon = 2, lat = 2,
+                date_start = t[2], date_peak = t[3], date_end = t[4], intensity_max = -3)
+events &lt;- zevents(e, d, cold = TRUE)
+</code></pre>
+
 <h3>Worked examples</h3><ul><li><a href="../examples/e048.html">An externally supplied warm episode</a></li><li><a href="../examples/e049.html">A cold spell across leap day</a></li><li><a href="../examples/e050.html">Ranking supplied events</a></li></ul></article></main>
-<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
-<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<footer><span>zplot 1.0.0.9001 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../guide.html#stroke-weights-for-figures-and-maps">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

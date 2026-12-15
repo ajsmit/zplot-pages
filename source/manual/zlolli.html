@@ -73,7 +73,17 @@ function processMathHTML() {
 <p>A panel with the original event records and highlighted row numbers.
 </p>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>t &lt;- as.Date("2000-02-27") + 0:4
+d &lt;- data.frame(site = "A", depth = 5, t = t, temp = c(3, 2, 1, 2, 3), seas = 4, thresh = 3)
+e &lt;- data.frame(site = "A", depth = 5, event_no = 1, lon = 2, lat = 2,
+                date_start = t[2], date_peak = t[3], date_end = t[4], intensity_max = -3)
+zlolli(zevents(e, d, cold = TRUE))
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>
 
 </div>
 </body></html>

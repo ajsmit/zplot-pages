@@ -21,6 +21,7 @@
 
 <h2>Draw the figure at its final width</h2><p>The function <code>panel()</code> draws one date. Dots mark the cells at 24 °C or warmer, and a contour marks 20 °C. Both are explained in the key or the caption, because people often see a figure without the surrounding text.</p>
 <p><code>zsave()</code> takes the width and height in millimetres. At 180 mm the figure fits the full width of many journal pages, but check the requirements of your own journal. We save a PDF, in which the lines and text remain sharp at any size.</p>
+<p>Both panels use the standard stroke profile. To compare a lighter grid with the same data lines, change <code>strokes = "standard"</code> to <code>strokes = zstrokes(grid = "light")</code> in the figure below. The <a href="../gallery/stroke-profiles.html">stroke comparison</a> shows all three weights at the same page size.</p>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Draw one date</span></span>
 <span>panel <span class="ot">&lt;-</span> <span class="cf">function</span>(i) {</span>
 <span>  p <span class="ot">&lt;-</span> <span class="fu">zplot</span>(v,</span>
@@ -33,6 +34,7 @@
 <span>a1 <span class="ot">&lt;-</span> <span class="fu">panel</span>(<span class="dv">1</span>)</span>
 <span>a2 <span class="ot">&lt;-</span> <span class="fu">panel</span>(<span class="dv">2</span>)</span>
 <span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(a1, a2,</span>
+<span>  <span class="at">strokes =</span> <span class="st">&quot;standard&quot;</span>,</span>
 <span>  <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">share =</span> <span class="cn">TRUE</span>, <span class="at">title =</span> <span class="st">&quot;The Angola–Benguela front&quot;</span>,</span>
 <span>  <span class="at">caption =</span> <span class="st">&quot;UK Met Office OSTIA, November 2019. White contours mark 20 °C. Grey indicates missing cells.&quot;</span>, <span class="at">font =</span> <span class="dv">9</span></span>
 <span>)</span>
@@ -62,6 +64,6 @@
 </details></div>
 <a class="button" href="../code/t15.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/10-mapping_style.html">Tangled Bank · mapping style</a></p>
 <div class="row"><a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zstipple.html"><code>zstipple()</code></a></div><div class="pager"><a href="t14.html">← Slices and surfaces in three dimensions</a><span></span></div></article></div></main>
-<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
-<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<footer><span>zplot 1.0.0.9001 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../guide.html#stroke-weights-for-figures-and-maps">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

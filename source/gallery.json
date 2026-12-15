@@ -263,5 +263,10 @@
     "weather-proof",
     "Weather chart",
     "Simulated wind barbs and fronts over southern Africa"
+  ],
+  [
+    "stroke-profiles",
+    "Stroke weights for figures and maps",
+    "The same lynx series and southern African coastline drawn with light, standard and heavy strokes"
   ]
 ]

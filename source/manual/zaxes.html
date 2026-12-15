@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><title>R: Zoom or transform series axes</title>
+<!DOCTYPE html><html><head><title>R: Zoom or transform axes on series and unprojected sections</title>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
@@ -16,11 +16,11 @@ function processMathHTML() {
 
 <table style="width: 100%;"><tr><td>zaxes {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
 
-<h2>Zoom or transform series axes</h2>
+<h2>Zoom or transform axes on series and unprojected sections</h2>
 
 <h3>Description</h3>
 
-<p>Zoom or transform series axes
+<p>Zoom or transform axes on series and unprojected sections
 </p>
 
 
@@ -35,7 +35,9 @@ function processMathHTML() {
   xticks = NULL,
   yticks = NULL,
   fixed = FALSE,
-  secondary = NULL
+  secondary = NULL,
+  secondary_title = NULL,
+  minor = FALSE
 )
 </code></pre>
 
@@ -45,7 +47,7 @@ function processMathHTML() {
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
 <td>
-<p>Series or scatter panel.</p>
+<p>Series, scatter panel or unprojected section.</p>
 </td></tr>
 <tr><td><code id="x">x</code>, <code id="y">y</code></td>
 <td>
@@ -53,7 +55,7 @@ function processMathHTML() {
 </td></tr>
 <tr><td><code id="xscale">xscale</code>, <code id="yscale">yscale</code></td>
 <td>
-<p>Linear, log10 or signed log10 of one plus magnitude.</p>
+<p>Linear, log10, symlog or signed square root (sqrt).</p>
 </td></tr>
 <tr><td><code id="xticks">xticks</code>, <code id="yticks">yticks</code></td>
 <td>
@@ -67,6 +69,14 @@ function processMathHTML() {
 <td>
 <p>Optional pair of mutually inverse y conversion functions.</p>
 </td></tr>
+<tr><td><code id="secondary_title">secondary_title</code></td>
+<td>
+<p>Title and units for the secondary axis.</p>
+</td></tr>
+<tr><td><code id="minor">minor</code></td>
+<td>
+<p>Include minor log ticks at two and five times powers of ten.</p>
+</td></tr>
 </table>
 
 
@@ -76,7 +86,13 @@ function processMathHTML() {
 in the original panel. Invalid logarithms interrupt paths.
 </p>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>zaxes(zplot(1:100), yscale = "log10")
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>
 
 </div>
 </body></html>

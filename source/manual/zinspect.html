@@ -36,7 +36,8 @@ underlying variable when available.
   at = list(),
   index = list(),
   sample = NULL,
-  block_cells = 1e+06
+  block_cells = 1e+06,
+  summary = c("centre", "mean", "min", "max")
 )
 </code></pre>
 
@@ -79,6 +80,10 @@ Returning FALSE cancels before fetching the block.
 Coordinate vectors, storage chunks and calculations inside the source
 can require additional memory. The retained panel must fit in memory.</p>
 </td></tr>
+<tr><td><code id="summary">summary</code></td>
+<td>
+<p>Use the same summary as zplot to estimate full bin reads.</p>
+</td></tr>
 </table>
 
 
@@ -98,7 +103,7 @@ storage chunks and additional inputs to delayed calculations.
 <pre><code class='language-R'>zinspect(volcano, at = list(x = c(8, 30)), sample = c(y = 20))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>
 
 </div>
 </body></html>

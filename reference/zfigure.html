@@ -25,7 +25,8 @@ set by <code>zplot()</code> or <code>zmap()</code>, including panels with a shar
   share = FALSE,
   font = 10,
   family = "sans",
-  assume_same_units = FALSE
+  assume_same_units = FALSE,
+  strokes = NULL
 )
 </code></pre>
 
@@ -47,7 +48,8 @@ set by <code>zplot()</code> or <code>zmap()</code>, including panels with a shar
 </td></tr>
 <tr><td><code id="share">share</code></td>
 <td>
-<p>Share a colour bar across fields with the same palette and label.
+<p>Share a colour bar across fields or measured marks with the same palette and label.
+Marks must use the same limits and units as the combined scale.
 Set identical explicit limits or leave all field limits automatic.
 Fields with matching pattern styles and labels share a pattern key.</p>
 </td></tr>
@@ -59,6 +61,11 @@ Fields with matching pattern styles and labels share a pattern key.</p>
 <td>
 <p>Set to TRUE to confirm that fields with missing
 unit metadata use the same units. Known conflicting units always fail.</p>
+</td></tr>
+<tr><td><code id="strokes">strokes</code></td>
+<td>
+<p>Optional weight name or <code>zstrokes()</code> settings for all panels.
+By default each panel retains its stroke settings.</p>
 </td></tr>
 </table>
 
@@ -76,7 +83,7 @@ b &lt;- zplot(iris, "Sepal.Width", "Petal.Width", group = "Species")
 zfigure(a, b, ncol = 2)
 </code></pre>
 
-<h3>Worked examples</h3><ul><li><a href="../examples/e006.html">Two estimates of neighbourhood height</a></li><li><a href="../examples/e009.html">Regions separated by a barrier</a></li><li><a href="../examples/e012.html">Distance weighting</a></li><li><a href="../examples/e014.html">Inside the sampling boundary</a></li><li><a href="../examples/e016.html">Occupancy and sampling effort</a></li><li><a href="../examples/e018.html">Concentration of samples</a></li><li><a href="../examples/e023.html">Bandwidth and apparent modes</a></li><li><a href="../examples/e024.html">Quantiles with unequal weights</a></li><li><a href="../examples/e026.html">Intervals after transformation</a></li><li><a href="../examples/e031.html">Mean or individual response</a></li><li><a href="../examples/e050.html">Ranking supplied events</a></li><li><a href="../examples/e052.html">Changing the denominator</a></li><li><a href="../examples/e063.html">Changing the illumination</a></li><li><a href="../examples/e095.html">A geodesic over the Pacific</a></li><li><a href="../atlas/m01.html">The seasonal contrast at sea</a></li><li><a href="../atlas/m02.html">The margins of the Caribbean</a></li><li><a href="../atlas/m03.html">Winter air over Antarctica</a></li><li><a href="../atlas/m04.html">Earthquakes beneath the Fiji region</a></li><li><a href="../atlas/m05.html">Waterways of the lower Amazon</a></li><li><a href="../atlas/m06.html">The reach of tropical surface water</a></li><li><a href="../atlas/m07.html">Between two pressure levels</a></li><li><a href="../atlas/m08.html">A thousand kilometres from shore</a></li><li><a href="../atlas/m09.html">The submarine relief of Japan</a></li><li><a href="../atlas/m10.html">The thermal gradient across the Southern Ocean</a></li></ul></article></main>
-<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
-<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<h3>Worked examples</h3><ul><li><a href="../examples/e006.html">Two estimates of neighbourhood height</a></li><li><a href="../examples/e009.html">Regions separated by a barrier</a></li><li><a href="../examples/e012.html">Distance weighting</a></li><li><a href="../examples/e014.html">Inside the sampling boundary</a></li><li><a href="../examples/e016.html">Occupancy and sampling effort</a></li><li><a href="../examples/e018.html">Concentration of samples</a></li><li><a href="../examples/e023.html">Bandwidth and apparent modes</a></li><li><a href="../examples/e024.html">Quantiles with unequal weights</a></li><li><a href="../examples/e026.html">Intervals after transformation</a></li><li><a href="../examples/e031.html">Mean or individual response</a></li><li><a href="../examples/e050.html">Ranking supplied events</a></li><li><a href="../examples/e052.html">Changing the denominator</a></li><li><a href="../examples/e063.html">Changing the illumination</a></li><li><a href="../examples/e095.html">A geodesic over the Pacific</a></li><li><a href="../atlas/m01.html">The seasonal contrast at sea</a></li><li><a href="../atlas/m02.html">The margins of the Caribbean</a></li><li><a href="../atlas/m03.html">Winter air over Antarctica</a></li><li><a href="../atlas/m04.html">Earthquakes beneath the Fiji region</a></li><li><a href="../atlas/m05.html">Waterways of the lower Amazon</a></li><li><a href="../atlas/m06.html">The reach of tropical surface water</a></li><li><a href="../atlas/m07.html">Between two pressure levels</a></li><li><a href="../atlas/m08.html">A thousand kilometres from shore</a></li><li><a href="../atlas/m09.html">The submarine relief of Japan</a></li><li><a href="../atlas/m10.html">The thermal gradient across the Southern Ocean</a></li><li><a href="../gallery/stroke-profiles.html">Compare stroke weights on a series and a map</a></li></ul></article></main>
+<footer><span>zplot 1.0.0.9001 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../guide.html#stroke-weights-for-figures-and-maps">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

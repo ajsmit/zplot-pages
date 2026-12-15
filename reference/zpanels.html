@@ -4,11 +4,14 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zpanels()</h1><p class="lead">Repeat field panels along a named dimension</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zpanels()</h1><p class="lead">Compare array slices at coordinates or paired locations</p>
 
 <h3>Description</h3>
 
-<p>Repeat field panels along a named dimension
+<p>With one varying dimension each selection gives a line or scatter plot.
+Time runs horizontally. Depth and pressure run vertically by default.
+With two varying dimensions each selection gives a field.
+File and lazy array selections are made before reading measurements.
 </p>
 
 
@@ -27,7 +30,13 @@
   share = TRUE,
   title = NULL,
   subtitle = NULL,
-  caption = NULL
+  caption = NULL,
+  locations = NULL,
+  layout = c("panels", "overlay"),
+  inner = FALSE,
+  tolerance = NULL,
+  reference = NULL,
+  locator = FALSE
 )
 </code></pre>
 
@@ -41,47 +50,93 @@
 </td></tr>
 <tr><td><code id="along">along</code></td>
 <td>
-<p>Name of the dimension to repeat.</p>
+<p>Dimension to repeat. Omit when supplying <code>locations</code>.</p>
 </td></tr>
 <tr><td><code id="values">values</code>, <code id="indices">indices</code></td>
 <td>
-<p>Give either exact coordinate values or one-based
-positions in the order required. Use <code>at</code> and <code>index</code> for other axes.</p>
+<p>Give either coordinate values or one-based positions
+in the order required. Use <code>at</code> and <code>index</code> for other axes.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Other arguments for <code>zplot()</code>, including <code>variable</code> and <code>coords</code>.</p>
+<p>Arguments for <code>zplot()</code>, including <code>variable</code>, <code>coords</code> and
+<code>colour</code>. For series give one colour, a vector in selection order or
+colours named by panel title.</p>
 </td></tr>
 <tr><td><code id="at">at</code>, <code id="index">index</code></td>
 <td>
-<p>Other coordinate and position selections for <code>zplot()</code>.</p>
+<p>Common selections for <code>zplot()</code>. A pair of dates in
+<code>at = list(time = ...)</code> selects the same interval at every station.</p>
 </td></tr>
 <tr><td><code id="titles">titles</code></td>
 <td>
-<p>Optional vector of panel headings, one per selection.</p>
+<p>One heading per selection or the name of a column in
+<code>locations</code>. Overlays use the headings as distinct legend labels.</p>
 </td></tr>
-<tr><td><code id="ncol">ncol</code>, <code id="share">share</code>, <code id="title">title</code>, <code id="subtitle">subtitle</code>, <code id="caption">caption</code></td>
+<tr><td><code id="ncol">ncol</code>, <code id="title">title</code>, <code id="subtitle">subtitle</code>, <code id="caption">caption</code></td>
 <td>
-<p>Arguments for <code>zfigure()</code>. Fields
-from this single variable can share a scale even without unit metadata.</p>
+<p>Arguments for <code>zfigure()</code>.</p>
+</td></tr>
+<tr><td><code id="share">share</code></td>
+<td>
+<p>For fields, share the colour bar (<code>TRUE</code>) or use separate
+scales (<code>FALSE</code>). For series choose <code>"both"</code> (or <code>TRUE</code>), <code>"x"</code>, <code>"y"</code>
+or <code>"none"</code> (or <code>FALSE</code>). An overlay always shares both axes.</p>
+</td></tr>
+<tr><td><code id="locations">locations</code></td>
+<td>
+<p>A data frame with one row per site and columns named
+after the selected dimensions. Longitude and latitude also accept
+<code>lon</code> and <code>lat</code>. Each row selects one combination of coordinates.
+An optional <code>site</code> column gives the default titles.</p>
+</td></tr>
+<tr><td><code id="layout">layout</code></td>
+<td>
+<p>Draw series in separate panels or overlay the series.</p>
+</td></tr>
+<tr><td><code id="inner">inner</code></td>
+<td>
+<p>Repeat tick labels and axis titles on shared interior axes.</p>
+</td></tr>
+<tr><td><code id="tolerance">tolerance</code></td>
+<td>
+<p>Maximum nearest-coordinate distance in degrees on each
+geographic axis. Ties raise an error. By default geographic values
+match at the precision of the grid, including single-precision centres.
+Set zero to require exact equality. Other axes retain exact selection.</p>
+</td></tr>
+<tr><td><code id="reference">reference</code></td>
+<td>
+<p>Numeric reference values on the measurement axis of
+every series. The lines are clipped to the displayed range.</p>
+</td></tr>
+<tr><td><code id="locator">locator</code></td>
+<td>
+<p>Set <code>TRUE</code> to append a map of the selected cell centres
+(requires sf and maps), or supply a projected <code>zbasemap()</code> in WGS84.
+Stations use the same colours as the series.</p>
 </td></tr>
 </table>
 
 
 <h3>Value</h3>
 
-<p>A printable zfigure with one field for each selected coordinate.
+<p>A printable zfigure. Each panel records the selected coordinates
+in <code>selection</code>. An overlay records a list of selections in legend order.
 </p>
 
 
 <h3>Examples</h3>
 
 <pre><code class='language-R'>a &lt;- array(1:24, c(3, 4, 2))
-zpanels(a, "month", values = c(1, 2),
-        coords = list(lat = 1:3, lon = 10:13, month = 1:2))
+axes &lt;- list(lat = 1:3, lon = 10:13, month = 1:2)
+zpanels(a, "month", c(1, 2), coords = axes)
+zpanels(a, "lat", c(1, 3), coords = axes, at = list(lon = 11), ncol = 1)
+sites &lt;- data.frame(site = c("A", "B"), lat = c(1, 3), lon = c(12, 10))
+zpanels(a, coords = axes, locations = sites, titles = "site", layout = "overlay")
 </code></pre>
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e084.html">Two views of a coastal front</a></li><li><a href="../tutorials/t03.html#comparisons">Compare station records and profiles in Lesson 3 (development version)</a></li></ul></article></main>
-<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
-<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<footer><span>zplot 1.0.0.9001 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../guide.html#stroke-weights-for-figures-and-maps">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zstrokes() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zstrokes()</h1><p class="lead">Set stroke weights and arrow shapes</p>
+
+<h3>Description</h3>
+
+<p>New panels take their stroke settings from the R option <code>zplot.strokes</code>.
+Put <code>options(zplot.strokes = "light")</code> in your .Rprofile for a personal
+default. Each panel stores its settings, including when saved with saveRDS().
+Use <code>zstyle()</code> to change an existing figure or one of its panels.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zstrokes(
+  weight = "standard",
+  axis = weight,
+  tick = weight,
+  grid = weight,
+  line = weight,
+  coast = weight,
+  flow = weight,
+  cap = "butt",
+  join = "round",
+  head = "stealth",
+  tick_length = 1.2,
+  tick_gap = 1.3
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="weight">weight</code></td>
+<td>
+<p>Overall stroke weight. Light and heavy use 0.75 and 1.5 times
+the standard widths. An explicit role width takes precedence.</p>
+</td></tr>
+<tr><td><code id="axis">axis</code>, <code id="tick">tick</code>, <code id="grid">grid</code>, <code id="line">line</code>, <code id="coast">coast</code>, <code id="flow">flow</code></td>
+<td>
+<p>Width in mm, or a weight name for
+that role. Standard widths are 0.20 mm for axes and frames, 0.15 for
+ticks, 0.10 for grid lines and graticules, 0.32 for data lines, 0.16 for
+coastlines and 0.20 for flow arrows. Explicit mark widths take precedence.</p>
+</td></tr>
+<tr><td><code id="cap">cap</code>, <code id="join">join</code></td>
+<td>
+<p>End and corner shapes for data paths. Ticks and grid lines
+have flat ends. Rectangular frames have mitred corners.</p>
+</td></tr>
+<tr><td><code id="head">head</code></td>
+<td>
+<p>Arrowhead shape. The stealth shape has a recessed back edge.
+The triangle has a straight back edge. Both scale with shaft width.</p>
+</td></tr>
+<tr><td><code id="tick_length">tick_length</code>, <code id="tick_gap">tick_gap</code></td>
+<td>
+<p>Outward tick length and space between ticks
+and labels in mm on Cartesian axes. Zero suppresses the tick length or gap.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A stroke specification for the zplot.strokes option or <code>zstyle()</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>old &lt;- options(zplot.strokes = zstrokes("light", line = "heavy"))
+p &lt;- zplot(1:5)
+options(old)
+zstyle(p, strokes = zstrokes(axis = 0.24, head = "triangle"))
+</code></pre>
+
+<h3>Worked examples</h3><ul><li><a href="../gallery/stroke-profiles.html">Compare stroke weights on a series and a map</a></li></ul></article></main>
+<footer><span>zplot 1.0.0.9001 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../guide.html#stroke-weights-for-figures-and-maps">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

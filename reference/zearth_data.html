@@ -69,7 +69,19 @@ at 1:10 million only. These are for cartographic context.</p>
 <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-bathymetry/">https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-bathymetry/</a>.
 </p>
 
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE) &amp;&amp;
+    requireNamespace("digest", quietly = TRUE)) {
+    cache &lt;- Sys.getenv("ZPLOT_CACHE")
+    if (nzchar(cache) &amp;&amp; file.exists(file.path(cache, "ne_110m_land.zip"))) {
+        land &lt;- zearth_data(layers = "land", cache = cache)
+    }
+}
+</code></pre>
+
 <h3>Worked examples</h3><ul><li><a href="../atlas/m02.html">The margins of the Caribbean</a></li><li><a href="../atlas/m04.html">Earthquakes beneath the Fiji region</a></li><li><a href="../atlas/m09.html">The submarine relief of Japan</a></li></ul></article></main>
-<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
-<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<footer><span>zplot 1.0.0.9001 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../guide.html#stroke-weights-for-figures-and-maps">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

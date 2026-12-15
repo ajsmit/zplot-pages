@@ -59,7 +59,17 @@ The latitude limits and colour key are shared.
 <p>A figure with one panel per lobe.
 </p>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
+    p &lt;- zplot(matrix(1:72, 6), coords = list(lat = seq(-75, 75, 30),
+                                            lon = seq(-165, 165, 30)))
+    fig &lt;- zinterrupt(p, coast = FALSE)
+}
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>
 
 </div>
 </body></html>

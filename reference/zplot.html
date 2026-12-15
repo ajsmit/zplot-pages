@@ -17,10 +17,6 @@ useful for regional maps. Choose <code>zmap()</code> for a specific projection.
 Files are subset before the selected values are loaded. A field uses the
 cell containing each display pixel centre. Contours use source values.
 </p>
-<p>Series, scatter plots and sections have major gridlines at the labelled
-ticks. Maps and other fields do not. Set <code>grid</code> in the returned panel to
-<code>TRUE</code> or <code>FALSE</code> to choose the gridlines, for example <code>p$grid &lt;- FALSE</code>.
-</p>
 
 
 <h3>Usage</h3>
@@ -57,7 +53,15 @@ ticks. Maps and other fields do not. Set <code>grid</code> in the returned panel
   index_width = 1.5,
   time_step = NULL,
   interpolate = c("native", "bilinear", "nearest", "cubic"),
-  bands = NULL
+  bands = NULL,
+  ...,
+  group_order = c("levels", "appearance"),
+  colour_by = NULL,
+  scale = NULL,
+  summary = c("centre", "mean", "min", "max"),
+  size_by = NULL,
+  size_max = NULL,
+  strokes = getOption("zplot.strokes", "standard")
 )
 </code></pre>
 
@@ -212,7 +216,49 @@ Use native cells for categories, flags and significance tests.</p>
 <p>Optional increasing vector of cut points for filled contours,
 or TRUE for eight bands. See <code>zbands()</code> for colours and interval widths.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Reserved. Use full names for group order, summaries and measured marks.</p>
+</td></tr>
+<tr><td><code id="group_order">group_order</code></td>
+<td>
+<p>Use factor levels or the order of first appearance.</p>
+</td></tr>
+<tr><td><code id="colour_by">colour_by</code></td>
+<td>
+<p>Optional numeric column or measurement vector for scatter colours.</p>
+</td></tr>
+<tr><td><code id="scale">scale</code></td>
+<td>
+<p>Field defining the scatter scale.</p>
+</td></tr>
+<tr><td><code id="summary">summary</code></td>
+<td>
+<p>With sample, use the central cell or aggregate all valid cells
+in each bin by mean, minimum or maximum. Aggregates retain valid counts.</p>
+</td></tr>
+<tr><td><code id="size_by">size_by</code></td>
+<td>
+<p>Optional column or numeric vector for symbol area in a scatter plot.</p>
+</td></tr>
+<tr><td><code id="size_max">size_max</code></td>
+<td>
+<p>Maximum value for the area scale. The largest symbol has a diameter of 4 mm.</p>
+</td></tr>
+<tr><td><code id="strokes">strokes</code></td>
+<td>
+<p>A weight name or a specification from <code>zstrokes()</code>. New panels
+use the zplot.strokes option by default.</p>
+</td></tr>
 </table>
+
+
+<h3>Details</h3>
+
+<p>Series, scatter plots and sections have major gridlines at the labelled
+ticks. Maps and other fields do not. Set <code>grid</code> in the returned panel to
+<code>TRUE</code> or <code>FALSE</code> to choose the gridlines, for example <code>p$grid &lt;- FALSE</code>.
+</p>
 
 
 <h3>Value</h3>
@@ -229,7 +275,7 @@ zplot(iris, "Sepal.Length", "Petal.Length", group = "Species")
 zplot(1:20, sqrt(1:20))
 </code></pre>
 
-<h3>Worked examples</h3><ul><li><a href="../examples/e001.html">Contours on a measured grid</a></li><li><a href="../examples/e002.html">Hypsometric bands</a></li><li><a href="../examples/e003.html">Local departure from a smooth surface</a></li><li><a href="../examples/e004.html">The highest tenth</a></li><li><a href="../examples/e005.html">A missing transect</a></li><li><a href="../examples/e006.html">Two estimates of neighbourhood height</a></li><li><a href="../examples/e007.html">Regrid to unequal spacing</a></li><li><a href="../examples/e008.html">Coarser survey blocks</a></li><li><a href="../examples/e009.html">Regions separated by a barrier</a></li><li><a href="../examples/e010.html">An elevation frequency curve</a></li><li><a href="../examples/e015.html">Residuals at withheld stations</a></li><li><a href="../examples/e017.html">Range within survey blocks</a></li><li><a href="../examples/e019.html">A densely sampled curve</a></li><li><a href="../examples/e020.html">Survey tracks with gaps</a></li><li><a href="../examples/e028.html">Paired differences</a></li><li><a href="../examples/e029.html">A normal quantile comparison</a></li><li><a href="../examples/e033.html">Residual dependence on wind</a></li><li><a href="../examples/e041.html">Missing days in a rolling mean</a></li><li><a href="../examples/e057.html">Rotating currents</a></li><li><a href="../examples/e058.html">Trajectories in steady flow</a></li><li><a href="../examples/e059.html">A gap in the velocity field</a></li><li><a href="../examples/e060.html">Reporting gusts and calm winds</a></li><li><a href="../examples/e061.html">Steep slopes on Maunga Whau</a></li><li><a href="../examples/e062.html">Direction of descent</a></li><li><a href="../examples/e063.html">Changing the illumination</a></li><li><a href="../examples/e064.html">A simulated excavation</a></li><li><a href="../examples/e065.html">Visibility from a lookout</a></li><li><a href="../examples/e066.html">Index contours and hachures</a></li><li><a href="../examples/e067.html">A surface coloured by slope</a></li><li><a href="../examples/e068.html">Two views of one relief model</a></li><li><a href="../examples/e069.html">Strikes and dips</a></li><li><a href="../examples/e070.html">A fault crossing a survey</a></li><li><a href="../examples/e075.html">Co-occurrence in a presence matrix</a></li><li><a href="../examples/e081.html">A winter departure at five metres</a></li><li><a href="../examples/e082.html">Difference between depths</a></li><li><a href="../examples/e083.html">A time–depth section</a></li><li><a href="../examples/e085.html">A section with a coverage gap</a></li><li><a href="../examples/e086.html">Temperature change over a fortnight</a></li><li><a href="../examples/e087.html">Warm days per observed day</a></li><li><a href="../examples/e098.html">Two measures of spread</a></li><li><a href="../examples/e099.html">Lightness and contour position</a></li><li><a href="../examples/e100.html">A still from a changing field</a></li><li><a href="../atlas/m01.html">The seasonal contrast at sea</a></li><li><a href="../atlas/m03.html">Winter air over Antarctica</a></li><li><a href="../atlas/m06.html">The reach of tropical surface water</a></li><li><a href="../atlas/m07.html">Between two pressure levels</a></li><li><a href="../atlas/m10.html">The thermal gradient across the Southern Ocean</a></li></ul></article></main>
-<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
-<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<h3>Worked examples</h3><ul><li><a href="../examples/e001.html">Contours on a measured grid</a></li><li><a href="../examples/e002.html">Hypsometric bands</a></li><li><a href="../examples/e003.html">Local departure from a smooth surface</a></li><li><a href="../examples/e004.html">The highest tenth</a></li><li><a href="../examples/e005.html">A missing transect</a></li><li><a href="../examples/e006.html">Two estimates of neighbourhood height</a></li><li><a href="../examples/e007.html">Regrid to unequal spacing</a></li><li><a href="../examples/e008.html">Coarser survey blocks</a></li><li><a href="../examples/e009.html">Regions separated by a barrier</a></li><li><a href="../examples/e010.html">An elevation frequency curve</a></li><li><a href="../examples/e015.html">Residuals at withheld stations</a></li><li><a href="../examples/e017.html">Range within survey blocks</a></li><li><a href="../examples/e019.html">A densely sampled curve</a></li><li><a href="../examples/e020.html">Survey tracks with gaps</a></li><li><a href="../examples/e028.html">Paired differences</a></li><li><a href="../examples/e029.html">A normal quantile comparison</a></li><li><a href="../examples/e033.html">Residual dependence on wind</a></li><li><a href="../examples/e041.html">Missing days in a rolling mean</a></li><li><a href="../examples/e057.html">Rotating currents</a></li><li><a href="../examples/e058.html">Trajectories in steady flow</a></li><li><a href="../examples/e059.html">A gap in the velocity field</a></li><li><a href="../examples/e060.html">Reporting gusts and calm winds</a></li><li><a href="../examples/e061.html">Steep slopes on Maunga Whau</a></li><li><a href="../examples/e062.html">Direction of descent</a></li><li><a href="../examples/e063.html">Changing the illumination</a></li><li><a href="../examples/e064.html">A simulated excavation</a></li><li><a href="../examples/e065.html">Visibility from a lookout</a></li><li><a href="../examples/e066.html">Index contours and hachures</a></li><li><a href="../examples/e067.html">A surface coloured by slope</a></li><li><a href="../examples/e068.html">Two views of one relief model</a></li><li><a href="../examples/e069.html">Strikes and dips</a></li><li><a href="../examples/e070.html">A fault crossing a survey</a></li><li><a href="../examples/e075.html">Co-occurrence in a presence matrix</a></li><li><a href="../examples/e081.html">A winter departure at five metres</a></li><li><a href="../examples/e082.html">Difference between depths</a></li><li><a href="../examples/e083.html">A time–depth section</a></li><li><a href="../examples/e085.html">A section with a coverage gap</a></li><li><a href="../examples/e086.html">Temperature change over a fortnight</a></li><li><a href="../examples/e087.html">Warm days per observed day</a></li><li><a href="../examples/e098.html">Two measures of spread</a></li><li><a href="../examples/e099.html">Lightness and contour position</a></li><li><a href="../examples/e100.html">A still from a changing field</a></li><li><a href="../atlas/m01.html">The seasonal contrast at sea</a></li><li><a href="../atlas/m03.html">Winter air over Antarctica</a></li><li><a href="../atlas/m06.html">The reach of tropical surface water</a></li><li><a href="../atlas/m07.html">Between two pressure levels</a></li><li><a href="../atlas/m10.html">The thermal gradient across the Southern Ocean</a></li><li><a href="../gallery/stroke-profiles.html">Compare stroke weights on a series and a map</a></li></ul></article></main>
+<footer><span>zplot 1.0.0.9001 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../guide.html#stroke-weights-for-figures-and-maps">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

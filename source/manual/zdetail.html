@@ -59,7 +59,19 @@ the same edition and source data remain unchanged.
 <p>A map with Natural Earth layers.
 </p>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE) &amp;&amp;
+    requireNamespace("digest", quietly = TRUE)) {
+    cache &lt;- Sys.getenv("ZPLOT_CACHE")
+    if (nzchar(cache) &amp;&amp; file.exists(file.path(cache, "ne_110m_land.zip"))) {
+        p &lt;- zdetail(zbasemap(coast = FALSE), 100, layers = "land", cache = cache)
+    }
+}
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>
 
 </div>
 </body></html>

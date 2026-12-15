@@ -27,7 +27,7 @@ retain vector paths at any page size.
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zbasemap(..., title = NULL)
+<pre><code class='language-R'>zbasemap(..., title = NULL, strokes = getOption("zplot.strokes", "standard"))
 </code></pre>
 
 
@@ -42,6 +42,11 @@ central longitude, graticule and coastline.</p>
 <tr><td><code id="title">title</code></td>
 <td>
 <p>Optional panel heading.</p>
+</td></tr>
+<tr><td><code id="strokes">strokes</code></td>
+<td>
+<p>A weight name or a specification from <code>zstrokes()</code>. New panels
+use the zplot.strokes option by default.</p>
 </td></tr>
 </table>
 
@@ -60,7 +65,7 @@ central longitude, graticule and coastline.</p>
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>
 
 </div>
 </body></html>

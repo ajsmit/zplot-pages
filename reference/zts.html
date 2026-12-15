@@ -14,7 +14,15 @@
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zts(temperature, salinity, depth = NULL, title = NULL)
+<pre><code class='language-R'>zts(
+  temperature,
+  salinity,
+  depth = NULL,
+  title = NULL,
+  sigma0 = NULL,
+  absolute = FALSE,
+  conservative = FALSE
+)
 </code></pre>
 
 
@@ -33,6 +41,14 @@
 <td>
 <p>Panel title.</p>
 </td></tr>
+<tr><td><code id="sigma0">sigma0</code></td>
+<td>
+<p>Optional potential density anomaly levels in kg per cubic metre.</p>
+</td></tr>
+<tr><td><code id="absolute">absolute</code>, <code id="conservative">conservative</code></td>
+<td>
+<p>Confirm Absolute Salinity in g/kg and Conservative Temperature in degrees Celsius.</p>
+</td></tr>
 </table>
 
 
@@ -41,7 +57,13 @@
 <p>Scatter plot with depth colours and retained observations.
 </p>
 
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>zts(1:6, seq(34, 35, length.out = 6), depth = 6:1)
+</code></pre>
+
 <h3>Worked examples</h3><ul><li><a href="../examples/e088.html">Simulated temperature and salinity</a></li></ul></article></main>
-<footer><span>zplot 1.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
-<a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<footer><span>zplot 1.0.0.9001 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../guide.html#stroke-weights-for-figures-and-maps">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

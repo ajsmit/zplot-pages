@@ -26,7 +26,15 @@ function processMathHTML() {
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zscale(plot, midpoint = NULL, cyclic = FALSE, under = NULL, over = NULL)
+<pre><code class='language-R'>zscale(
+  plot,
+  midpoint = NULL,
+  cyclic = FALSE,
+  under = NULL,
+  over = NULL,
+  report = FALSE,
+  missing_label = NULL
+)
 </code></pre>
 
 
@@ -49,6 +57,14 @@ function processMathHTML() {
 <td>
 <p>Optional colours beyond the limits.</p>
 </td></tr>
+<tr><td><code id="report">report</code></td>
+<td>
+<p>Report the fraction below and above the displayed limits.</p>
+</td></tr>
+<tr><td><code id="missing_label">missing_label</code></td>
+<td>
+<p>Optional legend label for a missing cell swatch.</p>
+</td></tr>
 </table>
 
 
@@ -57,7 +73,13 @@ function processMathHTML() {
 <p>Panel with fixed limits and a corresponding colour key.
 </p>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0 ]</div></main>
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>zscale(zplot(volcano - 140), midpoint = 0)
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.0.0.9001 ]</div></main>
 
 </div>
 </body></html>
