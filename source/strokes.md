@@ -157,7 +157,7 @@ zplot(phase, sin(phase),
 
 Use one label per tick position on either axis. In the [two-station example](gallery/latex-maths.html), the legend gives the phase at each station. Pass the labels to [zgroups()](reference/zgroups.html) in the same order as the colours. The group names in the data stay unchanged.
 
-For a station label with an automatic position, use [znames()](reference/znames.html). The space around the label depends on the dimensions of the expression on the output device.
+For a station label with an automatic position, use [znames()](reference/znames.html). When you label a point, zplot allows space for both the symbol and the expression on the output device. A leader starts at the outline of a closed symbol at the same coordinates. If you choose a fixed offset, check the label position against nearby points and lines.
 
 ## Patterned fills
 

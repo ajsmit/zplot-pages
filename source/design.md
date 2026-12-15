@@ -78,7 +78,7 @@ The [tidal graph](gallery/latex-maths.html) and [kelp blade lengths](gallery/tex
 
 ```r
 install.packages(c("remotes", "Rcpp", "latex2exp"))
-remotes::install_github("ajsmit/zplot", ref = "ec3394f3b617971c1046d1e829d1996603f296cb", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "9deecc302a6910693b240f57cd5fe4c7991878aa", upgrade = "never")
 library(zplot)
 ```
 

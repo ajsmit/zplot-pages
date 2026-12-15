@@ -137,7 +137,7 @@ For a Greek letter or a fraction, use an R mathematical expression, e.g. `zlabel
 The following examples use the development version of zplot. If you have access to the package repository, run this command in a fresh R session.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "ec3394f3b617971c1046d1e829d1996603f296cb", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "9deecc302a6910693b240f57cd5fe4c7991878aa", upgrade = "never")
 library(zplot)
 ```
 
