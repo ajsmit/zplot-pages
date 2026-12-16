@@ -1,0 +1,18 @@
+<section id="rift-compare" hidden>
+<h2>What changes along the ridge?</h2>
+<p>Drag the divider across the Ethiopian Highlands. Each pair shows the same terrain and the same three lights.</p>
+<label for="rift-effect">Compare</label>
+<select id="rift-effect">
+  <option value="AC">A and C · All shadows</option>
+  <option value="AB">A and B · Direct light</option>
+  <option value="BC">B and C · Diffuse skylight</option>
+</select>
+<div class="rift-pair">
+  <img data-view="A" src="../img/rift-A.png" alt="A. Ethiopian Highlands with local hill-shading">
+  <img data-view="B" src="../img/rift-B.png" alt="B. Shadows from the west and east">
+  <img data-view="C" src="../img/rift-C.png" alt="C. Shadows and reduced skylight in sheltered valleys">
+  <span aria-hidden="true"></span>
+</div>
+<input type="range" min="0" max="100" value="48" aria-label="Width of the left view in percent">
+<div class="rift-labels"><strong></strong><strong></strong></div>
+</section>

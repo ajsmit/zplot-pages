@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9011
+# zplot version 2.1.0.9012
 # The elevation and slope of a volcano
 # Where is Maunga Whau in Auckland steepest? We draw the elevation, and then
 # calculate the slope from the same grid.

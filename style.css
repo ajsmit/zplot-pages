@@ -109,3 +109,13 @@ td,th{border-bottom:1px solid var(--hair);padding:10px;vertical-align:top;text-a
   #stroke-sample .row{display:grid;grid-template-columns:1fr 1fr}
   #stroke-sample label{display:grid;gap:.25em;font-size:15px}
 }
+
+#rift-compare {margin: 2rem 0}
+.rift-pair {position: relative; aspect-ratio: 5/3; margin-top: 1rem; overflow: hidden; cursor: ew-resize; touch-action: pan-y}
+.rift-pair img {position:absolute; inset:0; width:100%; pointer-events:none; user-select:none}
+.rift-pair span {position:absolute; top:0; bottom:0; left:var(--divider); width:2px; background:white; box-shadow:0 0 3px #0007}
+.rift-pair span::after {content:"↔"; display:grid; place-items:center; position:absolute; top:50%; transform:translate(-50%,-50%); width:2em; height:2em; border-radius:50%; background:white; box-shadow:0 1px 5px #0004}
+#rift-compare input {width:100%; padding:0; margin:12px 0 0; accent-color:var(--sea)}
+.rift-labels {display:flex; justify-content:space-between; gap:10px; font-size:.85rem}
+.rift-labels strong:last-child {text-align:right}
+@media print {#rift-compare {display:none}}

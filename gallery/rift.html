@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Light over the Horn of Africa · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="paper wide"><span class="tag">Gallery   /   01</span><h1>Light over the Horn of Africa</h1><p class="lead">A relief map of the Red Sea and the Gulf of Aden. Three enlargements of the Ethiopian Highlands show how ridges obstruct direct light and diffuse skylight.</p><figure><a href="../img/rift.png"><img src="../img/rift.png" alt="Light over the Horn of Africa. A relief map of the Red Sea and the Gulf of Aden. Three enlargements of the Ethiopian Highlands show how ridges obstruct direct light and diffuse skylight."></a></figure><div class="tools"><a class="button" href="../print/rift.pdf" download>A3 relief map ↓</a><a class="button" href="../data/africa-relief.tif" download>Elevation grid ↓</a><a class="button" href="../data/africa-relief.R" download>Prepare the grid ↓</a></div><section id="rift-compare" hidden>
+<h2>What changes along the ridge?</h2>
+<p>Drag the divider across the Ethiopian Highlands. Each pair shows the same terrain and the same three lights.</p>
+<label for="rift-effect">Compare</label>
+<select id="rift-effect">
+  <option value="AC">A and C · All shadows</option>
+  <option value="AB">A and B · Direct light</option>
+  <option value="BC">B and C · Diffuse skylight</option>
+</select>
+<div class="rift-pair">
+  <img data-view="A" src="../img/rift-A.png" alt="A. Ethiopian Highlands with local hill-shading">
+  <img data-view="B" src="../img/rift-B.png" alt="B. Shadows from the west and east">
+  <img data-view="C" src="../img/rift-C.png" alt="C. Shadows and reduced skylight in sheltered valleys">
+  <span aria-hidden="true"></span>
+</div>
+<input type="range" min="0" max="100" value="48" aria-label="Width of the left view in percent">
+<div class="rift-labels"><strong></strong><strong></strong></div>
+</section>
+<h2 id="what-darkens-a-valley">What darkens a valley?</h2>
+<p>Follow the pale ridge on the right of the enlargement. Compare the opposite slopes in A and B first. Both views use the same warm north-western light, blue eastern light and weaker light from the south. In A each slope receives light according to its orientation. In B a higher ridge can block either of the first two lights. Where both lights are obstructed, diffuse skylight still illuminates the valley.</p>
+<p>In C the surrounding terrain also obscures part of the sky. The highest visible slope in each of eight directions determines how much diffuse light reaches a horizontal surface. With <code>occlusion = 0.82</code>, 82% of the diffuse light varies with that estimate. The rest remains uniform. The main map uses the settings in C.</p>
+<h2 id="try-changing-one-light">Try changing one light</h2>
+<p>In the script, set <code>lamps$trace[2] &lt;- FALSE</code> just before the call to <code>relief()</code>. The blue light still illuminates east-facing slopes, including slopes behind a ridge. Restore the original setting and change <code>lamps$radius[2] &lt;- 0</code> to give the eastern light a sharp shadow. A larger radius makes the transition from shade to direct light more gradual.</p>
+<p>For a light with a positive angular radius, zplot samples seven vertical strips across the disc. Each search estimates the visible fraction of one strip. On this 3 km grid, <code>rays = 48</code> limits the search to 144 km in the projected plane. The detail includes an extra margin for ridges outside the frame. The optional macOS GPU and the default C++ calculation use the same search.</p>
+<h2 id="which-positions-and-heights-can-i-measure">Which positions and heights can I measure?</h2>
+<p>The <a href="https://doi.org/10.25921/fd45-gt74">NOAA ETOPO 2022 grid</a> gives heights relative to the EGM2008 geoid. Use the grid for elevation measurements. Lighting changes the displayed colours and the slopes used for shading are exaggerated fourteenfold. These studio lights illustrate relief. Estimating solar exposure requires actual sun positions and slopes.</p>
+<p>The <a href="https://www.naturalearthdata.com/">Natural Earth</a> coastline and lakes are separate vector features at 1:50 million. The first run downloads both layers into the zplot cache. The script uses terra, sf and digest. The overhead view preserves the projected positions of the outer cell centres. An oblique view would require projecting each feature onto the visible terrain.</p>
+<p>Compare the <a href="africa.html">continental relief and bathymetry</a> from the same elevation grid.</p>
+<div class="tools"><a class="button" href="../code/rift.R" download>Download R script ↓</a><a class="button" href="../img/rift.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0.9012</span></span>
+<span><span class="co"># Light over the Horn of Africa</span></span>
+<span><span class="co"># Annual or seasonal sunlight would require solar positions and true slopes.</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span><span class="fu">library</span>(grid)</span>
+<span><span class="fu">library</span>(terra)</span>
+<span></span>
+<span>file <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="fu">Sys.getenv</span>(<span class="st">&quot;ROOT&quot;</span>, <span class="st">&quot;.&quot;</span>), <span class="st">&quot;data&quot;</span>, <span class="st">&quot;africa-relief.tif&quot;</span>)</span>
+<span><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(file)) {</span>
+<span>  file <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.tif&quot;</span>)</span>
+<span>  <span class="fu">download.file</span>(<span class="st">&quot;https://ajsmit.github.io/zplot-pages/data/africa-relief.tif&quot;</span>, file, <span class="at">mode =</span> <span class="st">&quot;wb&quot;</span>)</span>
+<span>}</span>
+<span><span class="fu">stopifnot</span>(digest<span class="sc">::</span><span class="fu">digest</span>(<span class="at">file =</span> file, <span class="at">algo =</span> <span class="st">&quot;sha256&quot;</span>) <span class="sc">==</span></span>
+<span>  <span class="st">&quot;77c95262bb6a7e7ecb6dd75327a4179fa1dcf0a941563885e4c7259b8beb8db0&quot;</span>)</span>
+<span>height <span class="ot">&lt;-</span> <span class="fu">rast</span>(file, <span class="at">guessCRS =</span> <span class="cn">FALSE</span>)</span>
+<span><span class="cf">if</span> (<span class="sc">!</span><span class="fu">nzchar</span>(<span class="fu">crs</span>(height))) <span class="fu">crs</span>(height) <span class="ot">&lt;-</span> <span class="st">&quot;+proj=eqearth +lon_0=17 +datum=WGS84 +units=m&quot;</span></span>
+<span></span>
+<span><span class="co"># Leave a margin around the detail so that ridges outside can cast shadows.</span></span>
+<span>horn <span class="ot">&lt;-</span> <span class="fu">crop</span>(height, <span class="fu">ext</span>(<span class="dv">1230000</span>, <span class="dv">3570000</span>, <span class="dv">30000</span>, <span class="dv">2370000</span>))</span>
+<span>detail <span class="ot">&lt;-</span> <span class="fu">ext</span>(<span class="dv">1758000</span>, <span class="dv">2208000</span>, <span class="dv">1230000</span>, <span class="dv">1500000</span>)</span>
+<span>margin <span class="ot">&lt;-</span> <span class="dv">48</span> <span class="sc">*</span> <span class="fu">res</span>(horn)[<span class="dv">1</span>]</span>
+<span>highlands <span class="ot">&lt;-</span> <span class="fu">crop</span>(height, detail <span class="sc">+</span> margin)</span>
+<span>lamps <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span>  <span class="at">azimuth =</span> <span class="fu">c</span>(<span class="dv">305</span>, <span class="dv">74</span>, <span class="dv">188</span>), <span class="at">elevation =</span> <span class="fu">c</span>(<span class="dv">24</span>, <span class="dv">18</span>, <span class="dv">48</span>),</span>
+<span>  <span class="at">colour =</span> <span class="fu">c</span>(<span class="st">&quot;#FFCC89&quot;</span>, <span class="st">&quot;#66BDFF&quot;</span>, <span class="st">&quot;#FF8B91&quot;</span>), <span class="at">weight =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="fl">2.7</span>, <span class="fl">.9</span>),</span>
+<span>  <span class="at">trace =</span> <span class="fu">c</span>(<span class="cn">TRUE</span>, <span class="cn">TRUE</span>, <span class="cn">FALSE</span>), <span class="at">radius =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">7</span>, <span class="dv">0</span>)</span>
+<span>)</span>
+<span>levels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">5500</span>, <span class="sc">-</span><span class="dv">3500</span>, <span class="sc">-</span><span class="dv">1800</span>, <span class="sc">-</span><span class="dv">600</span>, <span class="sc">-</span><span class="dv">100</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">300</span>, <span class="dv">750</span>, <span class="dv">1500</span>, <span class="dv">2300</span>, <span class="dv">3200</span>, <span class="dv">4600</span>)</span>
+<span>inks <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span>  <span class="st">&quot;#0B1C32&quot;</span>, <span class="st">&quot;#163D58&quot;</span>, <span class="st">&quot;#23697C&quot;</span>, <span class="st">&quot;#58AAA7&quot;</span>, <span class="st">&quot;#9FCDC0&quot;</span>, <span class="st">&quot;#D2E4CC&quot;</span>,</span>
+<span>  <span class="st">&quot;#E8D8A7&quot;</span>, <span class="st">&quot;#E4AE6C&quot;</span>, <span class="st">&quot;#BE6E49&quot;</span>, <span class="st">&quot;#874740&quot;</span>, <span class="st">&quot;#653A45&quot;</span>, <span class="st">&quot;#AE8480&quot;</span>, <span class="st">&quot;#FFE5BD&quot;</span></span>
+<span>)</span>
+<span>relief <span class="ot">&lt;-</span> <span class="cf">function</span>(x, rays, occlusion, width) {</span>
+<span>  <span class="fu">zlandscape</span>(x,</span>
+<span>    <span class="at">lights =</span> lamps, <span class="at">ambient =</span> <span class="fl">.39</span>, <span class="at">shading =</span> <span class="dv">14</span>,</span>
+<span>    <span class="at">rays =</span> rays, <span class="at">occlusion =</span> occlusion, <span class="at">altitude =</span> <span class="dv">90</span>, <span class="at">perspective =</span> <span class="dv">0</span>,</span>
+<span>    <span class="at">breaks =</span> levels, <span class="at">colours =</span> inks, <span class="at">width =</span> width</span>
+<span>  )</span>
+<span>}</span>
+<span>map <span class="ot">&lt;-</span> <span class="fu">relief</span>(horn, <span class="dv">48</span>, <span class="fl">.82</span>, <span class="dv">3700</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zearth</span>(</span>
+<span>    <span class="at">scale =</span> <span class="dv">50</span>, <span class="at">layers =</span> <span class="fu">c</span>(<span class="st">&quot;coast&quot;</span>, <span class="st">&quot;lakes&quot;</span>), <span class="at">download =</span> <span class="cn">TRUE</span>,</span>
+<span>    <span class="at">colours =</span> <span class="fu">c</span>(<span class="at">coast =</span> <span class="st">&quot;#162F37CB&quot;</span>, <span class="at">lakes =</span> <span class="st">&quot;#5899A8&quot;</span>), <span class="at">width_mm =</span> <span class="fu">c</span>(<span class="at">coast =</span> <span class="fl">.14</span>)</span>
+<span>  )</span>
+<span>panels <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span>  <span class="fu">relief</span>(highlands, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1700</span>), <span class="fu">relief</span>(highlands, <span class="dv">48</span>, <span class="dv">0</span>, <span class="dv">1700</span>),</span>
+<span>  <span class="fu">relief</span>(highlands, <span class="dv">48</span>, <span class="fl">.82</span>, <span class="dv">1700</span>)</span>
+<span>)</span>
+<span></span>
+<span><span class="co"># Use physical dimensions for the A3 page. In plan view the limits</span></span>
+<span><span class="co"># of the terrain mesh coincide with the outer cell centres.</span></span>
+<span>u <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">unit</span>(x, <span class="st">&quot;mm&quot;</span>)</span>
+<span>ink <span class="ot">&lt;-</span> <span class="st">&quot;#182F39&quot;</span></span>
+<span>accent <span class="ot">&lt;-</span> <span class="st">&quot;#953F27&quot;</span></span>
+<span>label <span class="ot">&lt;-</span> <span class="cf">function</span>(s, x, y, size, <span class="at">face =</span> <span class="dv">1</span>, <span class="at">col =</span> ink, <span class="at">align =</span> <span class="st">&quot;left&quot;</span>, <span class="at">family =</span> <span class="st">&quot;sans&quot;</span>, <span class="at">angle =</span> <span class="dv">0</span>) {</span>
+<span>  <span class="fu">grid.text</span>(s, <span class="fu">u</span>(x), <span class="fu">u</span>(y),</span>
+<span>    <span class="at">just =</span> align, <span class="at">rot =</span> angle,</span>
+<span>    <span class="at">gp =</span> <span class="fu">gpar</span>(<span class="at">fontsize =</span> size, <span class="at">fontfamily =</span> family, <span class="at">fontface =</span> face, <span class="at">col =</span> col)</span>
+<span>  )</span>
+<span>}</span>
+<span>rule <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y, <span class="at">col =</span> ink, <span class="at">lwd =</span> <span class="fl">.6</span>) <span class="fu">grid.lines</span>(<span class="fu">u</span>(x), <span class="fu">u</span>(y), <span class="at">gp =</span> <span class="fu">gpar</span>(<span class="at">col =</span> col, <span class="at">lwd =</span> lwd))</span>
+<span>draw <span class="ot">&lt;-</span> <span class="cf">function</span>(p, x, y, w, h, dpi) {</span>
+<span>  <span class="fu">pushViewport</span>(<span class="fu">viewport</span>(<span class="fu">u</span>(x), <span class="fu">u</span>(y), <span class="fu">u</span>(w), <span class="fu">u</span>(h)))</span>
+<span>  <span class="fu">zdraw</span>(p, dpi)</span>
+<span>  <span class="fu">popViewport</span>()</span>
+<span>}</span>
+<span>sheet <span class="ot">&lt;-</span> <span class="fu">zcompose</span>(<span class="fu">list</span>(map, panels), <span class="cf">function</span>(objects, dpi) {</span>
+<span>  <span class="fu">grid.rect</span>(<span class="at">gp =</span> <span class="fu">gpar</span>(<span class="at">fill =</span> <span class="st">&quot;#FAF6EB&quot;</span>, <span class="at">col =</span> <span class="cn">NA</span>))</span>
+<span>  <span class="fu">label</span>(<span class="st">&quot;E A S T   A F R I C A      /      T E R R A I N   A N D   B A T H Y M E T R Y&quot;</span>, <span class="dv">17</span>, <span class="dv">407</span>, <span class="dv">10</span>, <span class="dv">2</span>, accent)</span>
+<span>  <span class="fu">label</span>(<span class="st">&quot;01     /     EQUAL EARTH&quot;</span>, <span class="dv">280</span>, <span class="dv">407</span>, <span class="dv">10</span>, <span class="dv">2</span>, accent, <span class="st">&quot;right&quot;</span>)</span>
+<span>  <span class="fu">label</span>(<span class="st">&quot;The Horn of Africa&quot;</span>, <span class="dv">16</span>, <span class="dv">391</span>, <span class="dv">39</span>, <span class="dv">1</span>, ink, <span class="st">&quot;left&quot;</span>, <span class="st">&quot;serif&quot;</span>)</span>
+<span>  <span class="fu">label</span>(<span class="st">&quot;Height above EGM2008  (m)&quot;</span>, <span class="dv">280</span>, <span class="dv">397</span>, <span class="dv">10</span>, <span class="dv">2</span>, ink, <span class="st">&quot;right&quot;</span>)</span>
+<span>  lut <span class="ot">&lt;-</span> <span class="fu">colorRampPalette</span>(inks)(<span class="dv">520</span>)</span>
+<span>  <span class="fu">grid.rect</span>(<span class="fu">u</span>(<span class="dv">163</span> <span class="sc">+</span> (<span class="fu">seq_along</span>(lut) <span class="sc">-</span> <span class="fl">.5</span>) <span class="sc">*</span> <span class="dv">117</span> <span class="sc">/</span> <span class="dv">520</span>), <span class="fu">u</span>(<span class="dv">391</span>), <span class="fu">u</span>(<span class="dv">117</span> <span class="sc">/</span> <span class="dv">520</span> <span class="sc">+</span> <span class="fl">.02</span>), <span class="fu">u</span>(<span class="fl">3.6</span>),</span>
+<span>    <span class="at">gp =</span> <span class="fu">gpar</span>(<span class="at">col =</span> <span class="cn">NA</span>, <span class="at">fill =</span> lut)</span>
+<span>  )</span>
+<span>  ticks <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">5500</span>, <span class="sc">-</span><span class="dv">1800</span>, <span class="sc">-</span><span class="dv">100</span>, <span class="dv">0</span>, <span class="dv">750</span>, <span class="dv">2300</span>, <span class="dv">4600</span>)</span>
+<span>  at <span class="ot">&lt;-</span> <span class="dv">163</span> <span class="sc">+</span> (<span class="fu">match</span>(ticks, levels) <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="dv">117</span> <span class="sc">/</span> <span class="dv">12</span></span>
+<span>  <span class="fu">grid.segments</span>(<span class="fu">u</span>(at), <span class="fu">u</span>(<span class="fl">389.2</span>), <span class="fu">u</span>(at), <span class="fu">u</span>(<span class="dv">388</span>), <span class="at">gp =</span> <span class="fu">gpar</span>(<span class="at">col =</span> ink, <span class="at">lwd =</span> <span class="fl">.7</span>))</span>
+<span>  <span class="fu">label</span>(<span class="fu">format</span>(ticks, <span class="at">trim =</span> <span class="cn">TRUE</span>, <span class="at">big.mark =</span> <span class="st">&quot;,&quot;</span>), at, <span class="fl">385.5</span>, <span class="dv">8</span>, <span class="dv">1</span>, ink, <span class="st">&quot;centre&quot;</span>)</span>
+<span>  <span class="fu">draw</span>(objects[[<span class="dv">1</span>]], <span class="fl">148.5</span>, <span class="fl">245.5</span>, <span class="dv">263</span>, <span class="dv">263</span>, dpi)</span>
+<span>  scale <span class="ot">&lt;-</span> <span class="dv">263</span> <span class="sc">/</span> (<span class="fu">xmax</span>(horn) <span class="sc">-</span> <span class="fu">xmin</span>(horn) <span class="sc">-</span> <span class="dv">3000</span>)</span>
+<span>  xy <span class="ot">&lt;-</span> <span class="cf">function</span>(lon, lat) {</span>
+<span>    a <span class="ot">&lt;-</span> <span class="fu">project</span>(<span class="fu">cbind</span>(lon, lat), <span class="st">&quot;EPSG:4326&quot;</span>, <span class="fu">crs</span>(horn))</span>
+<span>    <span class="fu">cbind</span>(<span class="dv">17</span> <span class="sc">+</span> (a[, <span class="dv">1</span>] <span class="sc">-</span> <span class="fu">xmin</span>(horn) <span class="sc">-</span> <span class="dv">1500</span>) <span class="sc">*</span> scale, <span class="dv">114</span> <span class="sc">+</span> (a[, <span class="dv">2</span>] <span class="sc">-</span> <span class="fu">ymin</span>(horn) <span class="sc">-</span> <span class="dv">1500</span>) <span class="sc">*</span> scale)</span>
+<span>  }</span>
+<span>  <span class="co"># The curved meridians meet the lower and upper frame at different positions.</span></span>
+<span>  <span class="cf">for</span> (lat <span class="cf">in</span> <span class="fu">seq</span>(<span class="dv">3</span>, <span class="dv">18</span>, <span class="dv">3</span>)) {</span>
+<span>    y <span class="ot">&lt;-</span> <span class="fu">xy</span>(<span class="dv">37</span>, lat)[<span class="dv">1</span>, <span class="dv">2</span>]</span>
+<span>    <span class="cf">if</span> (y <span class="sc">&gt;</span> <span class="dv">114</span> <span class="sc">&amp;&amp;</span> y <span class="sc">&lt;</span> <span class="dv">377</span>) {</span>
+<span>      <span class="fu">rule</span>(<span class="fu">c</span>(<span class="fl">15.8</span>, <span class="dv">17</span>), <span class="fu">rep</span>(y, <span class="dv">2</span>))</span>
+<span>      <span class="fu">label</span>(<span class="fu">paste0</span>(lat, <span class="st">&quot;°N&quot;</span>), <span class="fl">14.6</span>, y, <span class="dv">8</span>, <span class="dv">1</span>, ink, <span class="st">&quot;right&quot;</span>)</span>
+<span>      <span class="fu">rule</span>(<span class="fu">c</span>(<span class="dv">280</span>, <span class="fl">281.2</span>), <span class="fu">rep</span>(y, <span class="dv">2</span>))</span>
+<span>    }</span>
+<span>  }</span>
+<span>  <span class="cf">for</span> (edge <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">114</span>, <span class="dv">377</span>)) {</span>
+<span>    lat <span class="ot">&lt;-</span> <span class="fu">project</span>(</span>
+<span>      <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">2000000</span>, <span class="cf">if</span> (edge <span class="sc">==</span> <span class="dv">114</span>) <span class="dv">31500</span> <span class="cf">else</span> <span class="dv">2368500</span>), <span class="at">nrow =</span> <span class="dv">1</span>),</span>
+<span>      <span class="fu">crs</span>(horn), <span class="st">&quot;EPSG:4326&quot;</span></span>
+<span>    )[<span class="dv">1</span>, <span class="dv">2</span>]</span>
+<span>    <span class="cf">for</span> (lon <span class="cf">in</span> <span class="fu">seq</span>(<span class="dv">30</span>, <span class="dv">54</span>, <span class="dv">3</span>)) {</span>
+<span>      x <span class="ot">&lt;-</span> <span class="fu">xy</span>(lon, lat)[<span class="dv">1</span>, <span class="dv">1</span>]</span>
+<span>      <span class="cf">if</span> (x <span class="sc">&gt;</span> <span class="dv">17</span> <span class="sc">&amp;&amp;</span> x <span class="sc">&lt;</span> <span class="dv">280</span>) {</span>
+<span>        <span class="fu">rule</span>(<span class="fu">rep</span>(x, <span class="dv">2</span>), edge <span class="sc">+</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="cf">if</span> (edge <span class="sc">==</span> <span class="dv">114</span>) <span class="sc">-</span><span class="fl">1.2</span> <span class="cf">else</span> <span class="fl">1.2</span>))</span>
+<span>        <span class="cf">if</span> (edge <span class="sc">==</span> <span class="dv">377</span>) <span class="fu">label</span>(<span class="fu">paste0</span>(lon, <span class="st">&quot;°E&quot;</span>), x, <span class="fl">380.2</span>, <span class="dv">8</span>, <span class="dv">1</span>, ink, <span class="st">&quot;centre&quot;</span>)</span>
+<span>      }</span>
+<span>    }</span>
+<span>  }</span>
+<span>  geo <span class="ot">&lt;-</span> <span class="cf">function</span>(name, lon, lat, rot, <span class="at">size =</span> <span class="dv">12</span>, <span class="at">col =</span> <span class="st">&quot;#FFF5DA&quot;</span>) {</span>
+<span>    a <span class="ot">&lt;-</span> <span class="fu">xy</span>(lon, lat)</span>
+<span>    <span class="cf">for</span> (t <span class="cf">in</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">2</span> <span class="sc">*</span> pi, <span class="at">length.out =</span> <span class="dv">12</span>)) {</span>
+<span>      <span class="fu">label</span>(name, a[<span class="dv">1</span>] <span class="sc">+</span> <span class="fu">cos</span>(t) <span class="sc">*</span> <span class="fl">.26</span>, a[<span class="dv">2</span>] <span class="sc">+</span> <span class="fu">sin</span>(t) <span class="sc">*</span> <span class="fl">.26</span>, size, <span class="dv">3</span>, <span class="st">&quot;#16263585&quot;</span>, <span class="st">&quot;centre&quot;</span>, <span class="st">&quot;serif&quot;</span>, rot)</span>
+<span>    }</span>
+<span>    <span class="fu">label</span>(name, a[<span class="dv">1</span>], a[<span class="dv">2</span>], size, <span class="dv">3</span>, col, <span class="st">&quot;centre&quot;</span>, <span class="st">&quot;serif&quot;</span>, rot)</span>
+<span>  }</span>
+<span>  <span class="fu">geo</span>(<span class="st">&quot;R E D   S E A&quot;</span>, <span class="fl">40.6</span>, <span class="fl">16.4</span>, <span class="sc">-</span><span class="dv">48</span>)</span>
+<span>  <span class="fu">geo</span>(<span class="st">&quot;G U L F   O F   A D E N&quot;</span>, <span class="fl">47.8</span>, <span class="fl">12.7</span>, <span class="dv">9</span>)</span>
+<span>  <span class="fu">geo</span>(<span class="st">&quot;I N D I A N    O C E A N&quot;</span>, <span class="fl">49.7</span>, <span class="fl">3.4</span>, <span class="dv">0</span>, <span class="dv">14</span>)</span>
+<span>  <span class="fu">geo</span>(<span class="st">&quot;Ethiopian Highlands&quot;</span>, <span class="fl">37.2</span>, <span class="fl">12.7</span>, <span class="dv">10</span>, <span class="dv">13</span>)</span>
+<span>  <span class="fu">geo</span>(<span class="st">&quot;Afar&quot;</span>, <span class="fl">41.2</span>, <span class="fl">11.8</span>, <span class="sc">-</span><span class="dv">15</span>)</span>
+<span>  <span class="fu">geo</span>(<span class="st">&quot;Somali Plateau&quot;</span>, <span class="fl">45.3</span>, <span class="fl">7.1</span>, <span class="dv">9</span>, <span class="dv">13</span>)</span>
+<span>  <span class="fu">geo</span>(<span class="st">&quot;Kenya&quot;</span>, <span class="fl">37.3</span>, <span class="fl">2.1</span>, <span class="dv">0</span>)</span>
+<span>  <span class="fu">geo</span>(<span class="st">&quot;Lake Turkana&quot;</span>, <span class="fl">36.1</span>, <span class="fl">3.5</span>, <span class="dv">85</span>, <span class="dv">10</span>)</span>
+<span>  <span class="fu">grid.rect</span>(<span class="fu">u</span>(<span class="dv">17</span> <span class="sc">+</span> (<span class="fu">mean</span>(<span class="fu">c</span>(<span class="fu">xmin</span>(detail), <span class="fu">xmax</span>(detail))) <span class="sc">-</span> <span class="fu">xmin</span>(horn) <span class="sc">-</span> <span class="dv">1500</span>) <span class="sc">*</span> scale),</span>
+<span>    <span class="fu">u</span>(<span class="dv">114</span> <span class="sc">+</span> (<span class="fu">mean</span>(<span class="fu">c</span>(<span class="fu">ymin</span>(detail), <span class="fu">ymax</span>(detail))) <span class="sc">-</span> <span class="fu">ymin</span>(horn) <span class="sc">-</span> <span class="dv">1500</span>) <span class="sc">*</span> scale),</span>
+<span>    <span class="fu">u</span>(<span class="dv">450000</span> <span class="sc">*</span> scale), <span class="fu">u</span>(<span class="dv">270000</span> <span class="sc">*</span> scale),</span>
+<span>    <span class="at">gp =</span> <span class="fu">gpar</span>(<span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">col =</span> <span class="st">&quot;#FFF9DB&quot;</span>, <span class="at">lwd =</span> <span class="fl">1.1</span>)</span>
+<span>  )</span>
+<span>  <span class="fu">label</span>(<span class="st">&quot;Ethiopian Highlands&quot;</span>, <span class="dv">17</span>, <span class="dv">104</span>, <span class="dv">19</span>, <span class="dv">1</span>, ink, <span class="st">&quot;left&quot;</span>, <span class="st">&quot;serif&quot;</span>)</span>
+<span>  <span class="fu">label</span>(<span class="st">&quot;Three views of the outlined area    /    450 × 270 km on the grid&quot;</span>, <span class="dv">280</span>, <span class="dv">104</span>, <span class="dv">10</span>, <span class="dv">1</span>, ink, <span class="st">&quot;right&quot;</span>)</span>
+<span>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) {</span>
+<span>    cx <span class="ot">&lt;-</span> <span class="fl">59.5</span> <span class="sc">+</span> (i <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="dv">89</span></span>
+<span>    <span class="fu">pushViewport</span>(<span class="fu">viewport</span>(<span class="fu">u</span>(cx), <span class="fu">u</span>(<span class="dv">72</span>), <span class="fu">u</span>(<span class="dv">85</span>), <span class="fu">u</span>(<span class="dv">51</span>), <span class="at">clip =</span> <span class="st">&quot;on&quot;</span>))</span>
+<span>    <span class="fu">draw</span>(objects[[<span class="dv">2</span>]][[i]], <span class="fl">42.5</span>, <span class="fl">25.5</span>, <span class="dv">85</span> <span class="sc">*</span> (<span class="fu">ncol</span>(highlands) <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">/</span> <span class="dv">150</span>, <span class="dv">85</span> <span class="sc">*</span> (<span class="fu">nrow</span>(highlands) <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">/</span> <span class="dv">150</span>, dpi)</span>
+<span>    <span class="fu">popViewport</span>()</span>
+<span>    <span class="fu">label</span>(</span>
+<span>      <span class="fu">c</span>(<span class="st">&quot;A    Local hill-shading&quot;</span>, <span class="st">&quot;B    Two lights cast shadows&quot;</span>, <span class="st">&quot;C    Less skylight in valleys&quot;</span>)[i],</span>
+<span>      cx <span class="sc">-</span> <span class="fl">42.5</span>, <span class="dv">41</span>, <span class="dv">11</span>, <span class="dv">2</span></span>
+<span>    )</span>
+<span>  }</span>
+<span>  <span class="fu">rule</span>(<span class="fu">c</span>(<span class="dv">17</span>, <span class="dv">280</span>), <span class="fu">c</span>(<span class="dv">34</span>, <span class="dv">34</span>))</span>
+<span>  <span class="fu">label</span>(<span class="st">&quot;NOAA ETOPO 2022    /    3 km cells    /    Natural Earth lakes and coastline    /    Equal Earth centred on 17°E    /    Grid north upwards&quot;</span>, <span class="dv">17</span>, <span class="dv">26</span>, <span class="dv">10</span>)</span>
+<span>  <span class="fu">label</span>(<span class="st">&quot;The map and C use the same lighting. Slope exaggeration 14×. The colours include the effects of illumination.&quot;</span>, <span class="dv">17</span>, <span class="dv">18</span>, <span class="dv">10</span>)</span>
+<span>})</span>
+<span><span class="fu">zsave</span>(sheet, <span class="st">&quot;rift.pdf&quot;</span>, <span class="dv">297</span>, <span class="dv">420</span>, <span class="at">dpi =</span> <span class="dv">345</span>)</span>
+<span><span class="fu">zsave</span>(sheet, <span class="st">&quot;rift.png&quot;</span>, <span class="dv">297</span>, <span class="dv">420</span>, <span class="at">dpi =</span> <span class="dv">160</span>)</span>
+<span></span>
+<span><span class="co"># Export the same three enlargements for the gallery comparison.</span></span>
+<span>detail_view <span class="ot">&lt;-</span> <span class="cf">function</span>(p, dpi) {</span>
+<span>  <span class="fu">draw</span>(p, <span class="dv">75</span>, <span class="dv">45</span>, <span class="fu">ncol</span>(highlands) <span class="sc">-</span> <span class="dv">1</span>, <span class="fu">nrow</span>(highlands) <span class="sc">-</span> <span class="dv">1</span>, dpi)</span>
+<span>}</span>
+<span><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) {</span>
+<span>  window <span class="ot">&lt;-</span> <span class="fu">zcompose</span>(panels[[i]], detail_view)</span>
+<span>  <span class="fu">zsave</span>(window, <span class="fu">paste0</span>(<span class="st">&quot;rift-&quot;</span>, LETTERS[i], <span class="st">&quot;.png&quot;</span>), <span class="dv">150</span>, <span class="dv">90</span>, <span class="at">dpi =</span> <span class="dv">203</span>)</span>
+<span>}</span></code></pre></div>
+</details>
+<p class="fine">You will also need digest, grid, terra. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zcompose.html"><code>zcompose()</code></a> &nbsp; <a href="../reference/zdraw.html"><code>zdraw()</code></a> &nbsp; <a href="../reference/zearth.html"><code>zearth()</code></a> &nbsp; <a href="../reference/zlandscape.html"><code>zlandscape()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><span></span><a href="channel.html">The Mozambique Channel →</a></div></div></main>
+<footer><span>zplot 2.1.0.9012 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

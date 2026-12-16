@@ -38,7 +38,8 @@ on the source grid.
   width = 1600,
   shadow = 0,
   gloss = 0,
-  shininess = 36
+  shininess = 36,
+  occlusion = 0
 )
 </code></pre>
 
@@ -96,7 +97,13 @@ an orthographic view.</p>
 <td>
 <p>Data frame with azimuth clockwise from grid north, elevation
 above the horizon (degrees), colour and positive weight for each light.
-The first light casts shadows.</p>
+Optional logical column <code>trace</code> selects lights for terrain shadows.
+By default only the first light casts a terrain shadow. Optional
+<code>radius</code> gives the apparent angular radius of each source in degrees.
+Zero gives a sharp shadow. Positive radii must keep the disc above the
+horizon and below the zenith. Omit the column for the original
+single ray with a slope tolerance of 0.16 on either side.
+The sheet and colour bar follow the first light independently.</p>
 </td></tr>
 <tr><td><code id="ambient">ambient</code></td>
 <td>
@@ -105,7 +112,8 @@ The first light casts shadows.</p>
 <tr><td><code id="rays">rays</code></td>
 <td>
 <p>Maximum distance to search for obstructions in cells. Zero
-disables cast shadows. Gaps transmit light.</p>
+disables terrain shadows and sky occlusion. Gaps transmit light.
+Use <code>shadow = 0</code> to disable the separate sheet shadow.</p>
 </td></tr>
 <tr><td><code id="engine">engine</code></td>
 <td>
@@ -134,6 +142,14 @@ on each side). A small value such as 0.008 gives a narrow penumbra.</p>
 <p>Blinn-Phong exponent. Larger values narrow the highlights.
 Reflections use the viewing direction at the centre of the image.</p>
 </td></tr>
+<tr><td><code id="occlusion">occlusion</code></td>
+<td>
+<p>Fraction of ambient light subject to obstruction by
+terrain, from zero to one. Eight horizon searches estimate the
+cosine-weighted sky fraction above a horizontal surface. The grid
+edge counts as open sky. This is an illustration at the specified
+shading exaggeration. Use the original elevations for measurements.</p>
+</td></tr>
 </table>
 
 
@@ -153,6 +169,6 @@ print(hill)
 </code></pre>
 
 </article></main>
-<footer><span>zplot 2.1.0.9011 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9012 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

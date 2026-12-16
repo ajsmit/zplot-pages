@@ -257,9 +257,12 @@ for section,(title,note) in meta.items():
             extra += '<p>Compare the <a href="../img/label-placement-85.png">85 mm map</a> and its <a href="../code/label-placement-85.csv">label report</a> with the 180 mm version above. Both PNG files were drawn on macOS. Font metrics vary across systems, so check the report for the file you plan to publish.</p>'
         if k == 'boundaries':
             extra += '<p>Use <a href="../reference/zcartography.html">zcartography()</a> to set the spacing in degrees or metres. The first run downloads and caches the 1:10 million layers from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>'
+        if k == 'channel':
+            links = download('print/channel.pdf','A3 relief map') + download('data/channel.tif','2 km grid') + download('data/channel-grid.R','Prepare the grid')
+            extra += '<div class="tools">'+links+'</div>'+markdown(Path('source/channel.md').read_text())
         if k == 'rift':
             links = download('print/rift.pdf','A3 relief map') + download('data/africa-relief.tif','Elevation grid') + download('data/africa-relief.R','Prepare the grid')
-            extra += '<div class="tools">'+links+'</div>'+markdown(Path('source/rift.md').read_text())
+            extra += '<div class="tools">'+links+'</div>'+Path('source/rift-slider.html').read_text()+markdown(Path('source/rift.md').read_text())
         if k == 'africa':
             links = download('print/africa.pdf','A3 land and sea') + download('print/africa-land.pdf','A3 land with cast shadows') + download('data/africa-land.tif','Land grid') + download('data/africa-relief.tif','Elevation grid') + download('data/africa-relief.R','Prepare the grid')
             extra += '<div class="tools">'+links+'</div>'+markdown(Path('source/africa.md').read_text())

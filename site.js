@@ -42,3 +42,44 @@ if (search) {
   window.addEventListener("pageshow",filter);
   filter();
 }
+
+const comparison = document.querySelector("#rift-compare");
+if (comparison) {
+  const pair = comparison.querySelector(".rift-pair");
+  const choice = comparison.querySelector("select");
+  const range = comparison.querySelector("input");
+  const names = {A: "Local shading", B: "Direct shadows", C: "Shadows and reduced skylight"};
+  function showPair() {
+    const [left, right] = choice.value;
+    for (const image of pair.querySelectorAll("img")) {
+      const id = image.dataset.view;
+      image.hidden = id !== left && id !== right;
+      image.style.clipPath = id === left
+        ? "inset(0 calc(100% - var(--divider)) 0 0)"
+        : "inset(0 0 0 var(--divider))";
+    }
+    const labels = comparison.querySelectorAll("strong");
+    labels[0].textContent = left + " · " + names[left];
+    labels[1].textContent = right + " · " + names[right];
+  }
+  function position() {
+    pair.style.setProperty("--divider", range.value + "%");
+  }
+  function drag(event) {
+    const bounds = pair.getBoundingClientRect();
+    range.value = 100 * (event.clientX - bounds.left) / bounds.width;
+    position();
+  }
+  pair.addEventListener("pointerdown", event => {
+    pair.setPointerCapture(event.pointerId);
+    drag(event);
+  });
+  pair.addEventListener("pointermove", event => {
+    if (pair.hasPointerCapture(event.pointerId)) drag(event);
+  });
+  range.addEventListener("input", position);
+  choice.addEventListener("change", showPair);
+  showPair();
+  position();
+  comparison.hidden = false;
+}
