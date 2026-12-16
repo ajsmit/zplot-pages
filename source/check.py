@@ -32,6 +32,9 @@ for path in pages:
 for name in ("design.html", "guide.html", "tutorials/t03.html"):
     refs = re.findall(r'v\d+\.\d+\.\d+(?:\.\d+)?', Path(name).read_text())
     assert package["revision"] in refs, (name, refs)
+    for line in Path(name).read_text().splitlines():
+        if "ref" in line and "upgrade" in line and "never" in line:
+            assert package["revision"] in line, (name, line)
 for name in ("course", "examples", "atlas", "gallery"):
     assert Path(name + ".zip").is_file(), name
 statement = Path('source/statement.txt').read_text().strip()

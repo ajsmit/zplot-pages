@@ -14,9 +14,11 @@ installed = subprocess.check_output(
 )
 if installed != version:
     raise SystemExit(f"Install zplot {version} first. Found {installed}.")
+# Stable links use /vX.Y.0 and stay pinned when the live examples move on.
+pattern = re.compile(rf"(?<!/v)(?<![\d.]){re.escape(old)}(?!\d|\.\d)")
 for name in ("README.md", "source/design.md", "source/strokes.md"):
     p = Path(name)
-    p.write_text(re.sub(rf"(?<![\d.]){re.escape(old)}(?![.\d])", version, p.read_text().replace("/v"+old, "/@stable")).replace("/@stable", "/v"+old))
+    p.write_text(pattern.sub(version, p.read_text()))
 config.write_text(json.dumps(dict(version=version, revision="v"+version), indent=2)+"\n")
 subprocess.run(["python3", "source/import.py"], check=True)
 subprocess.run(["python3", "source/prepare.py"], check=True)
