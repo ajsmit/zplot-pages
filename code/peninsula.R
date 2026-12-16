@@ -7,24 +7,30 @@ library(zplot)
 library(sf)
 
 # Use the local copy when available. Verify the source archive before extraction.
-bundle <- "peninsula.zip"
-if (!file.exists(bundle)) bundle <- file.path(Sys.getenv("ROOT"), "data", "peninsula.zip")
-if (!file.exists(bundle)) {
-  bundle <- tempfile(fileext = ".zip")
-  download.file("https://ajsmit.github.io/zplot-pages/data/peninsula.zip", bundle, mode = "wb")
+folder <- Sys.getenv("ZPLOT_CAPE_DATA")
+if (!nzchar(folder)) {
+  bundle <- "peninsula.zip"
+  if (!file.exists(bundle)) bundle <- file.path(Sys.getenv("ROOT"), "data", "peninsula.zip")
+  if (!file.exists(bundle)) {
+    bundle <- tempfile(fileext = ".zip")
+    download.file("https://ajsmit.github.io/zplot-pages/data/peninsula.zip", bundle, mode = "wb")
+  }
+  stopifnot(digest::digest(file = bundle, algo = "sha256") ==
+    "b87060e12db2ab07a6b552a6a47ed90b8080b1ba79eb94f07397f80597e7ffc4")
+  folder <- tempfile()
+  unzip(bundle, exdir = folder)
 }
-stopifnot(digest::digest(file = bundle, algo = "sha256") ==
-  "b87060e12db2ab07a6b552a6a47ed90b8080b1ba79eb94f07397f80597e7ffc4")
-folder <- tempfile()
-unzip(bundle, exdir = folder)
-read_map <- function(layer) st_read(file.path(folder, "layers.gpkg"), layer = layer, quiet = TRUE)
+read_map <- function(layer) {
+  zmap_data(file.path(folder, "layers.gpkg"), layer, crs = 32734,
+            attribution = "OpenStreetMap contributors, ODbL 1.0")
+}
 sea <- read_map("ocean")
 coast <- read_map("coast")
 land <- read_map("land")
 roads <- read_map("network")
 sites <- read_map("sites")
-r <- terra::rast(file.path(folder, "height.tif"))
-terra::units(r) <- "m"
+r <- zmap_data(file.path(folder, "height.tif"), crs = 32734, units = "m",
+               attribution = "USGS via Mapzen Terrain Tiles")
 stopifnot(terra::same.crs(r, "EPSG:32734"), st_crs(roads) == st_crs(32734),
           all(dim(r)[1:2] == c(1017, 819)))
 
@@ -46,14 +52,9 @@ relief <- zgis(r, aspect = "equal",
           label_colour = "#21201E", label_face = "bold")
 
 # Coastal tints follow distance from the shoreline, independent of depth.
-p <- zlayer(relief, sea, fill = "#DAE9EA", colour = NA)
-shore <- st_union(st_geometry(coast))
-for (radius in c(780, 520, 330, 195, 105, 50)) {
-  zone <- st_intersection(st_geometry(sea), st_buffer(shore, radius, nQuadSegs = 6))
-  p <- zlayer(p, st_simplify(zone, dTolerance = 2), fill = "#FFFFFF2D", colour = NA)
-}
+p <- zshore(relief, coast, sea, tolerance = 2)
 p <- p |>
-  zlayer(subset(land, kind %in% c("wood", "forest", "garden")), fill = "#73997757", colour = NA) |>
+  zlayer(land[land$kind %in% c("wood", "forest", "garden"), ], fill = "#73997757", colour = NA) |>
   zlayer(subset(land, kind %in% c("park", "golf_course", "pitch", "recreation_ground")),
     fill = "#99BA825E", colour = NA) |>
   zlayer(subset(land, kind %in% c("orchard", "vineyard")), fill = "#B0B97169", colour = NA) |>
@@ -68,7 +69,7 @@ p <- p |>
 base_map <- p
 p <- base_map |>
   znetwork(read_map("trails"), "kind", width_mm = .7, path = "#894929AB") |>
-  znetwork(subset(roads, kind != "stream"), "kind", "zlevel", width_mm = .65,
+  znetwork(roads[roads$kind != "stream", ], "kind", "zlevel", width_mm = .65,
     colour = "#726A62", major = "#F4C37C", rail = "#273238")
 
 # Use the source coordinates for the point symbols.
@@ -80,8 +81,8 @@ peaks <- subset(sites, kind == "peak" & name %in% c("Lion's Head", "Devil's Peak
   "Karbonkelberg", "Grootkop", "Constantiaberg", "Chapman's Peak", "Noordhoek Peak"))
 xy <- st_coordinates(peaks)
 p <- zsymbol(p, xy[,1], xy[,2], "summit", size = 2.9, colour = ink)
-xy <- st_coordinates(subset(roads, kind == "cable"))
-p <- zsymbol(p, xy[c(1,nrow(xy)),1], xy[c(1,nrow(xy)),2], "cableway", size = 3.4)
+xy <- st_coordinates(zterminals(roads[roads$kind == "cable", ]))
+p <- zsymbol(p, xy[,1], xy[,2], "cableway", size = 3.4)
 xy <- st_coordinates(subset(sites, name %in% c("Kloof Nek", "Constantianek")))
 p <- zsymbol(p, xy[,1], xy[,2], "pass", size = 2.9)
 

@@ -94,7 +94,7 @@ def scriptbox(k,script,alt,extra=''):
 def cape_lesson():
     script = Path('code/peninsula.R').read_text()
     starts = {
-        'input': '# zplot version', 'grid': 'r <- terra::rast(', 'relief': 'levels <- seq(',
+        'input': '# zplot version', 'grid': 'r <- zmap_data(', 'relief': 'levels <- seq(',
         'coast': '# Coastal tints', 'network': '# Draw tracks', 'symbols': '# Use the source coordinates',
         'names': '# Place names', 'landmarks': '# OpenStreetMap landmarks',
         'detail': '# A larger scale', 'sheet': '# Compose the printed sheet',
@@ -104,16 +104,20 @@ def cape_lesson():
     assert offsets == sorted(offsets) and offsets[0] == 0
     blocks = {k: script[a:b] for k, a, b in zip(starts, offsets, offsets[1:])}
     blocks['proofs'] = Path('source/peninsula-proofs.R').read_text()
+    blocks['scale'] = Path('source/peninsula-scale.R').read_text()
+    blocks['rebuild'] = Path('data/prepare/rebuild.R').read_text()
     lesson = Path('source/cape-town.md').read_text()
     assert sorted(re.findall(r'{{code:(\w+)}}', lesson)) == sorted(blocks)
     for k, source in blocks.items():
         snippet = '```r\n' + source.strip() + '\n```'
+        if k == 'rebuild':
+            snippet = '<details>\n<summary>Show the complete R reconstruction</summary>\n\n' + snippet + '\n\n</details>'
         if k == 'names':
             snippet = '<details>\n<summary>Show the regional name placements</summary>\n\n' + snippet + '\n\n</details>'
         lesson = lesson.replace('{{code:'+k+'}}', snippet)
     body = markdown(lesson)
     figures = re.findall(r'<p>{{figure:([\w-]+)\|(.+?)}}</p>', body)
-    assert len(figures) == 6, figures
+    assert len(figures) == 7, figures
     for n,(k,caption) in enumerate(figures, 1):
         body = body.replace('<p>{{figure:'+k+'|'+caption+'}}</p>', picture(k, html.unescape(caption), html.unescape(caption), n))
     headings = re.findall('<h2 id="([^"]+)">([^<]+)</h2>', body)
@@ -121,7 +125,7 @@ def cape_lesson():
     side = '<span class="tag">Cape Town</span>' + ''.join(f'<a href="#{key}">{heading}</a>' for key,heading in headings)
     title = 'Map Cape Town and Table Mountain'
     lead = 'How do we show the relief of a mountain and the streets at its foot on one A3 sheet? Start with a grid of elevations, add the transport network and draw a larger plan of the City Bowl.'
-    tools = '<div class="tools">'+download('code/peninsula.R')+download('data/peninsula.zip','Map data')+download('print/peninsula.pdf','A3 print')+'</div>'
+    tools = '<div class="tools">'+download('code/peninsula.R')+download('data/peninsula.zip','Map data')+download('print/peninsula.pdf','A3 print')+download('data/cape-preparation.zip','Rebuild in R')+'</div>'
     text = '<div class="book"><aside>'+side+'</aside><article>'+intro('Cartography   /   zplot '+package['version'], title, lead)
     text += tools + body + tools + '<div class="row">'+see(script)+'</div></article></div>'
     page('tutorials/cape-town.html', title, text, 'Tutorials')

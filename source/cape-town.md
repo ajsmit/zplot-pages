@@ -13,7 +13,7 @@ The main frame measures 273 by 339 mm. Multiply by 75 m per millimetre to obtain
 [Install the development version of zplot](../design.html#installation), then install the supporting packages once.
 
 ```r
-install.packages(c("sf", "terra", "digest"))
+install.packages(c("sf", "terra", "digest", "png"))
 ```
 
 Download the [R script](../code/peninsula.R) and the [prepared data](../data/peninsula.zip) to an empty directory. Set your R working directory to that location. Keep the archive compressed. If you have an internet connection, the script can download the archive when you first run the example. After you save the archive alongside the script, the drawing works offline.
@@ -74,6 +74,8 @@ The light comes from the north-west (315° clockwise from grid north) at an alti
 
 {{code:coast}}
 
+The shoreline and water polygon serve different purposes. With `zshore()`, each buffer follows the line and the colour stays within the water polygon. Reversing the direction of a line leaves the result unchanged. The map retains the separate coastline stroke, so you can place the stroke above land cover.
+
 The pale coastal bands show distance from shore. The widest buffer extends 780 m into the sea. Intersecting each buffer with the ocean polygon confines the tint to the water. Each successive band adds a little white. For a map of measured water depths, omit the bands and use a depth scale with its units and vertical datum.
 
 The last two digits of an eight-digit hexadecimal colour set opacity. In `#73997757`, the final `57` corresponds to 87/255, or about 34% opacity. The slope shading remains visible beneath the woodland tint. Compare the parks in the City Bowl with the forested slopes to the east.
@@ -92,7 +94,7 @@ For each level, `znetwork()` first draws the outer road strokes. The narrower in
 
 {{code:symbols}}
 
-Use the feature coordinates for the summit symbol. You can move a crowded name to one side without changing the location of the summit. The terminal selection assumes the cableway features follow a single ordered route. Check the endpoints if you substitute a new network.
+Use the feature coordinates for the summit symbol. You can move a crowded name to one side without changing the location of the summit. Use `zterminals()` on the complete cable route. It joins segments even when the rows are out of sequence or the coordinates run in opposite directions. A disconnected route, a loop or a branch has no unique pair of terminals. A clipped route can end at the frame, so locate the stations before cropping.
 
 {{figure:cape-city|Selected roads, railways and trails with summit and station symbols. The bounds match the preceding relief and coastal maps.}}
 
@@ -127,6 +129,20 @@ A named fraction such as `"Long Street" = .5` places the name halfway along the 
 You can reproduce the intermediate views at the same bounds. These windows show enlarged drawings for inspection. Use the final PDF to assess size on paper.
 
 {{code:proofs}}
+
+## Which buildings fit on paper?
+
+Imagine printing the same neighbourhood on two maps. A building covering 100 m² occupies 1 mm² at 1:10,000. At 1:75,000 a building must cover 5,625 m² to occupy the same area on paper. We can inspect the consequences of that choice before removing a single building from the original dataset.
+
+{{code:scale}}
+
+{{figure:cape-scale|The same City Bowl extent with a minimum building area of 1 mm² at the two stated scales. Both views are enlarged to the same size for comparison.}}
+
+At the larger scale, 288 of the 320 buildings qualify. Only three meet the regional threshold. We keep all 320 in the published inset because the pattern of small buildings along each street helps to distinguish individual blocks.
+
+The column `reason` in `attr(kept, "selection")` distinguishes small features from features beyond the frame. The area test uses the complete geometry supplied to the function. If you crop the polygons first, the remaining area can be much smaller. To retain an important small building, supply its identifier in `protect` and specify the identifier column with `id`. The original OpenStreetMap identifiers are available in the R reconstruction below.
+
+**Try another area threshold.** Set `min_mm2 = 0.25` and compare the two drawings. A long narrow building may pass an area test even when its short side is too narrow to draw at the chosen line width. Examine the result at the final print scale.
 
 ## Mark a site locally
 
@@ -177,11 +193,48 @@ Print at actual size on A3 paper. The main frame should measure 273 by 339 mm. U
 
 ## Rebuild the input layers from source
 
-You can complete the map in R with the prepared data. To investigate how each layer was selected, download the [optional preparation scripts and original checksums](../data/cape-preparation.zip). Run the commands in the enclosed README in an empty directory. This step uses Python for geographic data preparation. All drawing takes place in zplot.
+The [R reconstruction and checksums](../data/cape-preparation.zip) reproduce the terrain and prepare a second edition of the vector layers. Use a fresh directory with `rebuild.R`, `snapshot.sha256` and [peninsula.R](../code/peninsula.R). The regional import requires the OpenStreetMap driver in GDAL, the geographic data library used by sf. You can check availability with `"OSM" %in% sf::st_drivers()$name`.
+
+Run `source("rebuild.R")` once. The first run retrieves all missing source files. A file with a different checksum stops the calculation. This is likely when BBBike publishes a newer street extract. Keep the original downloads for later work. To redraw from the prepared archive at the top of the lesson, leave the environment variable `ZPLOT_CAPE_DATA` unset.
+
+{{code:rebuild}}
+
+For the reconstructed edition, run the following in the same directory. Save the earlier PDF and PNG elsewhere if you intend to compare both editions.
+
+```r
+Sys.setenv(ZPLOT_CAPE_DATA = normalizePath("cape-r"))
+source("peninsula.R")
+Sys.unsetenv("ZPLOT_CAPE_DATA")
+zmap_sources(art)[, c("view", "layer", "file", "crs")]
+```
+
+The source records distinguish the main map from the inset. Each record describes an input file used by the field or a recorded layer. A manually placed symbol has no file record. Check the feature identifiers in the underlying data when working with individual sites. Preserve the input files and the metadata alongside your figure.
 
 * **Terrain.** The twenty [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) span columns 2255–2258 and rows 2457–2461 at zoom 12. Each Terrarium pixel encodes metres as `256 * red + green + blue / 256 - 32768`. Join the tiles in row order before reprojection to avoid interpolating independently along tile edges. Cubic resampling gives 25 m display cells. This spacing does not increase the resolution of the source survey. Global terrain data courtesy of the US Geological Survey.
 * **Shoreline.** The [BBBike Cape Town extract](https://download.bbbike.org/osm/bbbike/CapeTown/) records an OpenStreetMap snapshot from 12 December 2026. Project the source lines, clip with a 500 m margin, close the coast against the outer boundary and select the polygon containing an offshore point. Check the harbour, islands and enclosed reservoirs. A gap in the coastline can join water to land.
 * **Generalisation.** The main map uses a 2 m simplification tolerance for the road and railway lines. It retains buildings larger than 6,000 m² and named trails longer than 200 m. The City Bowl uses the original street geometry and individual buildings. These choices depend on the scale and the purpose of the map.
 * **Reproducibility.** Compare the 21 input checksums before interpreting any changes. A newer extract can change a road, a building or the available labels. For the published edition, use the archived GeoTIFF and GeoPackage. The vector data are © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The derived database is available under the [Open Database Licence](https://opendatacommons.org/licenses/odbl/1-0/).
+
+## Compare the two editions
+
+I compared the R reconstruction with the original GeoTIFF and GeoPackage using the same 21 input files. The largest absolute elevation difference across the 819 by 1,017 grid was less than 0.000008 m. This measures numerical agreement between two calculations. It gives no estimate of the accuracy of elevations on Table Mountain.
+
+| Layer | Archived features | R reconstruction |
+| --- | ---: | ---: |
+| Ocean | 1 | 1 |
+| Shoreline | 94 | 94 |
+| Named sites | 225 | 225 |
+| Land cover | 1,520 | 1,513 |
+| Inset buildings | 320 | 320 |
+| Regional buildings | 178 | 177 |
+| Inset streets | 177 | 177 |
+| Regional network | 18,715 | 18,715 |
+| Selected trails | 238 | 238 |
+
+Equal counts can conceal differences in geometry or attributes. The combined regional line lengths differed by less than a millimetre. The R import assigned six more sections to the underground level because the import recognises additional tunnel tags. Inspect the `tunnel` and `layer` columns before using the network to interpret crossings.
+
+The polygon differences deserve a closer look. A minimum area applied after clipping can remove small pieces along the frame. An OpenStreetMap way can also have its own tags and form part of a larger polygon. The stadium at Green Point illustrates the problem. Its outer way has a stadium tag and also belongs to a building relation. The reconstructed land layer lacks the separate stadium feature present in the archive. GDAL reported 11 unclosed rings in the wider city extract. All retained geometries passed the validity check, but that check cannot establish whether every feature survived conversion.
+
+On one Mac the R preparation took 58 seconds including the downloads and 14 seconds with the same files available locally. These are single runs, excluding the drawing step. The map remains reproducible from the prepared archive if the online sources change.
 
 The same procedure transfers to a mountain catchment or an estuary. Choose the terrain source and horizontal reference system for the new region. Set the scale before choosing the features. A map of flood exposure needs different information from a street plan, even when both use the same relief.

@@ -1,21 +1,20 @@
-# Rebuilding the Cape Town data
+# Rebuild the Cape Town layers in R
 
-The [R example](../../code/peninsula.R) works directly with [the prepared archive](../peninsula.zip). Use the scripts in this directory only to reproduce the data preparation or to investigate changes in the sources.
+Use zplot 2.1.0.9003, sf with the GDAL OSM driver, terra, digest and png. Download the [drawing script](https://ajsmit.github.io/zplot-pages/code/peninsula.R) and save the script beside rebuild.R and snapshot.sha256 in an empty directory. Allow space for the city extract, the temporary GeoPackage and the prepared data. The temporary file for this city can exceed 150 MB.
 
-Create an empty working directory. Copy the four Python scripts, the requirements and the checksums into that directory. Use an isolated Python environment with the packages listed in requirements.txt. The extraction replaces derived files with the same names.
+Run the following commands in that directory.
 
-```sh
-python3 -m venv env
-env/bin/python -m pip install -r requirements.txt
-env/bin/python fetch.py
-(cd data && shasum -a 256 -c ../snapshot.sha256)
-env/bin/python terrain.py
-env/bin/python extract.py
-env/bin/python trim.py
+```r
+source("rebuild.R")
+Sys.setenv(ZPLOT_CAPE_DATA = normalizePath("cape-r"))
+source("peninsula.R")
+Sys.unsetenv("ZPLOT_CAPE_DATA")
 ```
 
-Check the hashes before using the results. BBBike refreshes the city extract and the source tiles may change. A different digest signals a different input. The feature counts and names used by the lesson apply to the published snapshot. For a new survey, review the geometry and select the new street names before rendering.
+The script downloads missing terrain tiles and a regional OpenStreetMap extract. It checks the SHA-256 digests against the 16 December 2026 downloads. BBBike updates the extract regularly. A different edition will stop the reconstruction. Keep the changed file separate for comparison. For the reference map, use the [prepared layers](https://ajsmit.github.io/zplot-pages/data/peninsula.zip) alongside peninsula.R with ZPLOT_CAPE_DATA unset.
 
-To use the local files, replace the archive download, verification and extraction block in the R example with `folder <- "."`. Leave the verification in place for the published archive. GeoPackage creation dates can change even for identical features.
+To repeat the reconstruction offline, copy tiles, city.osm.pbf and both preparation files to a fresh directory. Set download = FALSE in the elevation call for a strict cache check. The output directory cape-r contains the GeoTIFF, the GeoPackage and source records for the tiles and city extract.
 
-The script polygonises the coastline and selects the water polygon that contains a known offshore point. A new region needs a fresh extent, projection, tile range, city extract and water check. Inspect islands and enclosed water before classifying polygons. See the [data notes](../README.md) for source attribution and licensing.
+The [workshop](https://ajsmit.github.io/zplot-pages/tutorials/cape-town.html) compares the R result with the earlier archive. Counts differ for some polygon layers and tunnel classifications. Inspect the geometry around holes, bridges and the edge of the frame before using a new extract.
+
+Global terrain data courtesy of the US Geological Survey via [Mapzen](https://registry.opendata.aws/terrain-tiles/). Urban and coastal geometry © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) via [BBBike](https://download.bbbike.org/osm/bbbike/CapeTown/). The derived vector database uses the [Open Database Licence](https://opendatacommons.org/licenses/odbl/1-0/).

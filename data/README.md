@@ -11,3 +11,7 @@ The elevation grid uses [Mapzen Terrain Tiles](https://registry.opendata.aws/ter
 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). The GeoPackage is a derived database under the [Open Database Licence 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The source was the [BBBike Cape Town extract](https://download.bbbike.org/osm/bbbike/CapeTown/) obtained on 16 December 2026.
 
 The regional map omits service streets, small buildings and most unnamed paths. Road and rail centrelines have a simplification tolerance of 2 m. The inset retains the original street geometry and individual building outlines in the City Bowl. The R script specifies the selected landmark positions and places the regional names by hand. The scale bar measures distances on the projected grid.
+
+## Reconstruct the map in R
+
+[Download the R procedure and source checksums](cape-preparation.zip). The [workshop](../tutorials/cape-town.html) compares the original and reconstructed layers. The Python scripts in the prepare directory document the earlier preparation of the archived GeoPackage.

@@ -124,6 +124,10 @@ assert len(samples) == 12
 workshop = Path("tutorials/cape-town.html")
 text = workshop.read_text()
 assert package["version"] in text and "{{" not in text
-assert all(f"../img/cape-{k}.png" in text for k in ("height", "coast", "city", "plan"))
+assert all(f"../img/cape-{k}.png" in text for k in ("height", "coast", "city", "plan", "scale"))
+with ZipFile("data/cape-preparation.zip") as archive:
+    assert archive.testzip() is None
+    for filename in ("README.md", "snapshot.sha256", "rebuild.R"):
+        assert archive.read(filename) == Path("data/prepare", filename).read_bytes()
 assert len(pages) == 10 + len(exports) + len(json.loads(Path("source/gallery.json").read_text())) + 125
 print(len(pages),'pages and',sum(len(c.links) for c in pages.values()),'links and asset references checked locally.')
