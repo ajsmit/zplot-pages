@@ -37,7 +37,10 @@ labels. Check fixed placements on the final figure.
   priority = 1,
   offset = NULL,
   size = 8,
-  leader = NULL
+  leader = NULL,
+  id = NULL,
+  colour = NULL,
+  halo = "white"
 )
 </code></pre>
 
@@ -51,11 +54,16 @@ labels. Check fixed placements on the final figure.
 </td></tr>
 <tr><td><code id="x">x</code>, <code id="y">y</code></td>
 <td>
-<p>Coordinates.</p>
+<p>Coordinates. For maps, supply an sf table as <code>x</code> and omit <code>y</code>.
+Supply point features or polygons. Each polygon label starts inside
+the largest part in the projected map plane. With GEOS 3.9 or later,
+zplot tries the centre of the largest inscribed circle first. With
+older libraries zplot uses a point on the surface. A long name can extend
+beyond a boundary. Use <code>offset</code> to refine the final position.</p>
 </td></tr>
 <tr><td><code id="labels">labels</code></td>
 <td>
-<p>Place names or <code>ztex()</code> expressions. Automatic placement avoids other names,
+<p>For sf features, the name column. Otherwise place names or <code>ztex()</code> expressions. Automatic placement avoids other names,
 sites, contour lines and labels, coastline and graticule. It reserves
 space for wind barbs, geological symbols, vector keys, insets, scale
 bars and north arrows. Inspect fixed labels and custom overlays visually.</p>
@@ -66,7 +74,7 @@ bars and north arrows. Inspect fixed labels and custom overlays visually.</p>
 </td></tr>
 <tr><td><code id="priority">priority</code></td>
 <td>
-<p>Numeric priorities.</p>
+<p>Numeric priorities or the name of a numeric sf column.</p>
 </td></tr>
 <tr><td><code id="offset">offset</code></td>
 <td>
@@ -82,6 +90,15 @@ millimetres. Use missing pairs for automatic placement.</p>
 <p>Draw a line from the position to the label. By default only
 fixed offsets have leaders. Set <code>TRUE</code> to try more distant positions
 for automatic labels. Supply one logical value or one per label.</p>
+</td></tr>
+<tr><td><code id="id">id</code></td>
+<td>
+<p>Optional column of unique feature identifiers in an sf table.
+Name the rows of <code>offset</code> by identifier to adjust selected labels.</p>
+</td></tr>
+<tr><td><code id="colour">colour</code>, <code id="halo">halo</code></td>
+<td>
+<p>Optional text and outline colours for the group of names.</p>
 </td></tr>
 </table>
 
@@ -101,7 +118,7 @@ for automatic labels. Supply one logical value or one per label.</p>
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9003 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9004 ]</div></main>
 
 </div>
 </body></html>

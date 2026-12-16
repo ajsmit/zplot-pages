@@ -40,7 +40,10 @@ Flat neighbourhoods and edges receive no ticks.
   label_face = c("plain", "bold", "italic", "bold.italic"),
   shade = FALSE,
   azimuth = 315,
-  altitude = 44
+  altitude = 44,
+  positive = c("up", "down"),
+  exaggeration = 1,
+  strength = 0.65
 )
 </code></pre>
 
@@ -90,12 +93,27 @@ allows labels to overlap fine, unlabelled contours on closely spaced slopes.</p>
 <td>
 <p>Draw hillshade behind the contours of a planar field in metres.
 The returned field contains illumination. The isolines retain the source
-elevations and their units. Use <code>zplot()</code> with equal aspect.</p>
+elevations and their units. Use <code>"tint"</code> to shade the existing colours
+while preserving the original field, limits and colour key. Use equal
+aspect and metres on all axes. Missing neighbours leave colours unchanged.</p>
 </td></tr>
 <tr><td><code id="azimuth">azimuth</code>, <code id="altitude">altitude</code></td>
 <td>
 <p>Light bearing clockwise from grid north and elevation
 above the horizon, in degrees.</p>
+</td></tr>
+<tr><td><code id="positive">positive</code></td>
+<td>
+<p>Direction of increasing values. Use <code>"down"</code> for depth.
+Changes the illumination and slope ticks only.</p>
+</td></tr>
+<tr><td><code id="exaggeration">exaggeration</code></td>
+<td>
+<p>Positive multiplier for slopes in the illumination.</p>
+</td></tr>
+<tr><td><code id="strength">strength</code></td>
+<td>
+<p>Fraction of the light contrast applied to a tint (0 to 1).</p>
 </td></tr>
 </table>
 
@@ -113,7 +131,7 @@ p &lt;- zplot(volcano, contours = seq(100, 190, 5), index_contours = seq(100, 18
 zrelief(p, curved = TRUE, label_colour = "black", halo = "white")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9003 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9004 ]</div></main>
 
 </div>
 </body></html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The submarine flanks of Hawaiʻi · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="paper wide"><span class="tag">Gallery   /   02</span><h1>The submarine flanks of Hawaiʻi</h1><p class="lead">NOAA depth estimates on a 500 m grid with isobaths at 250 m intervals. The A3 sheet shows the island and the adjacent seafloor at 1:1,000,000.</p><figure><a href="../img/hawaii-depth.png"><img src="../img/hawaii-depth.png" alt="The submarine flanks of Hawaiʻi. NOAA depth estimates on a 500 m grid with isobaths at 250 m intervals. The A3 sheet shows the island and the adjacent seafloor at 1:1,000,000."></a></figure><div class="tools"><a class="button" href="../print/hawaii-depth.pdf" download>A3 print PDF ↓</a><a class="button" href="../data/hawaii-maps.zip" download>Prepared data ↓</a><a class="button" href="../data/hawaii-build.R" download>Prepare the data in R ↓</a></div><h2 id="which-way-does-the-seabed-slope">Which way does the seabed slope?</h2>
+<p>Find the channel between Maui and Hawaiʻi. The contours join places at the same depth. Trace the 1,000 m line around the islands, then compare the spacing with the contours off the southern tip of Hawaiʻi. Where neighbouring contours lie close together, the seabed slopes more steeply.</p>
+<p>Depth increases downwards. If we use depth as elevation, we illuminate the opposite sides of ridges and troughs. Try changing <code>positive = "down"</code> to <code>"up"</code> in the script. The light changes direction across each slope, while the isobaths stay in place. Restore the depth convention before exporting your map.</p>
+<figure><a href="../img/hawaii-depth-detail.png"><img src="../img/hawaii-depth-detail.png" alt="Isobaths south-east of Hawaiʻi at 250 m intervals. Curved labels follow the 1,000 m index contours."></a><figcaption>Isobaths south-east of Hawaiʻi at 250 m intervals. Curved labels follow the 1,000 m index contours.</figcaption></figure>
+
+<h2 id="where-can-a-label-fit">Where can a label fit?</h2>
+<p>Inspect <code>report</code> after running the script. Compare the number of labels placed at each depth with the reasons for skipping a contour. A short loop around a seamount may have too little room for a number. A bend may be too sharp for the letters to follow. The contour remains visible in both cases.</p>
+<p>The final check requires at least one label at each depth from 1,000 to 5,000 m in steps of 1,000 m. Try reducing the page size with a proportionate change in scale. Which depth loses the most labels?</p>
+<h2 id="how-much-detail-can-we-infer">How much detail can we infer?</h2>
+<p>We use <a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model">NOAA ETOPO 2022</a> surface elevations at 15 arc seconds. The preparation script resamples the grid in Universal Transverse Mercator (UTM) zone 5N by bilinear interpolation. We reverse the sign and retain positive depths relative to the EGM2008 geoid. Each 500 m cell spans half a millimetre at the printed scale. A higher export resolution gives smoother lettering and lines. The depth estimates still represent the same grid.</p>
+<p>We multiply slopes by four for illumination. The colour key shows the palette before shading. For a depth estimate, check the labelled contours or query the grid directly. Close to shore, the gridded zero level can differ from the mapped coastline. Use this regional map for teaching and research. Navigation requires a hydrographic chart.</p>
+<p>The land outlines come from the <a href="https://doi.org/10.5066/P9YWXT41">USGS geological database</a> accompanying <a href="https://doi.org/10.3133/sim3143">Sherrod and colleagues' geological map</a>. Compare the <a href="hawaii-geology.html">geological sheet</a> to locate each volcanic region.</p>
+<h2 id="reproduce-the-sheet">Reproduce the sheet</h2>
+<p>Install zplot, sf, terra and digest. Run the R script in a writable folder. The script checks the SHA-256 digest of the prepared archive before extraction. To repeat the spatial processing, run the preparation script in an empty folder, then run <code>Sys.setenv(ZPLOT_HAWAII = getwd())</code> in the same R session before plotting. Print the PDF at actual size on A3 paper.</p>
+<div class="tools"><a class="button" href="../code/hawaii-depth.R" download>Download R script ↓</a><a class="button" href="../img/hawaii-depth.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0.9004</span></span>
+<span><span class="co"># Sherrod et al., USGS. https://doi.org/10.3133/sim3143 and https://doi.org/10.5066/P9YWXT41</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span><span class="fu">library</span>(sf)</span>
+<span></span>
+<span><span class="co"># To use a local rebuild, set ZPLOT_HAWAII to the output of hawaii-build.R.</span></span>
+<span>folder <span class="ot">&lt;-</span> <span class="fu">Sys.getenv</span>(<span class="st">&quot;ZPLOT_HAWAII&quot;</span>)</span>
+<span><span class="cf">if</span> (<span class="sc">!</span><span class="fu">nzchar</span>(folder)) {</span>
+<span>  bundle <span class="ot">&lt;-</span> <span class="st">&quot;hawaii-maps.zip&quot;</span></span>
+<span>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(bundle)) bundle <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="fu">Sys.getenv</span>(<span class="st">&quot;ROOT&quot;</span>), <span class="st">&quot;data&quot;</span>, <span class="fu">basename</span>(bundle))</span>
+<span>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(bundle)) {</span>
+<span>    bundle <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.zip&quot;</span>)</span>
+<span>    <span class="fu">download.file</span>(<span class="st">&quot;https://ajsmit.github.io/zplot-pages/data/hawaii-maps.zip&quot;</span>, bundle, <span class="at">mode =</span> <span class="st">&quot;wb&quot;</span>)</span>
+<span>  }</span>
+<span>  <span class="fu">stopifnot</span>(digest<span class="sc">::</span><span class="fu">digest</span>(<span class="at">file =</span> bundle, <span class="at">algo =</span> <span class="st">&quot;sha256&quot;</span>) <span class="sc">==</span></span>
+<span>    <span class="st">&quot;a2bd4766fd1a5b944cc398b92c01116058f64652bb2860dd284b8c3c01a5baf5&quot;</span>)</span>
+<span>  folder <span class="ot">&lt;-</span> <span class="fu">tempfile</span>()</span>
+<span>  <span class="fu">unzip</span>(bundle, <span class="at">exdir =</span> folder)</span>
+<span>}</span>
+<span>island <span class="ot">&lt;-</span> <span class="cf">function</span>(layer) {</span>
+<span>  <span class="fu">zmap_data</span>(<span class="fu">file.path</span>(folder, <span class="st">&quot;island.gpkg&quot;</span>), layer,</span>
+<span>    <span class="at">crs =</span> <span class="dv">32605</span>,</span>
+<span>    <span class="at">attribution =</span> <span class="st">&quot;Sherrod et al., USGS, doi:10.5066/P9YWXT41&quot;</span></span>
+<span>  )</span>
+<span>}</span>
+<span></span>
+<span><span class="co"># NOAA ETOPO 2022 surface elevations, converted to positive depths in metres.</span></span>
+<span><span class="co"># https://www.ncei.noaa.gov/products/etopo-global-relief-model</span></span>
+<span>depth <span class="ot">&lt;-</span> <span class="fu">zmap_data</span>(<span class="fu">file.path</span>(folder, <span class="st">&quot;depth.tif&quot;</span>),</span>
+<span>  <span class="at">crs =</span> <span class="dv">32605</span>,</span>
+<span>  <span class="at">units =</span> <span class="st">&quot;m&quot;</span>, <span class="at">attribution =</span> <span class="st">&quot;NOAA ETOPO 2022, 15 arc seconds&quot;</span></span>
+<span>)</span>
+<span>levels <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">250</span>, <span class="dv">5750</span>, <span class="dv">250</span>)</span>
+<span>index <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">1000</span>, <span class="dv">5000</span>, <span class="dv">1000</span>)</span>
+<span>sea <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;#F2F6DC&quot;</span>, <span class="st">&quot;#AFE1CB&quot;</span>, <span class="st">&quot;#69C7BA&quot;</span>, <span class="st">&quot;#309CAF&quot;</span>, <span class="st">&quot;#287594&quot;</span>, <span class="st">&quot;#21496E&quot;</span>, <span class="st">&quot;#132847&quot;</span>)</span>
+<span>map <span class="ot">&lt;-</span> <span class="fu">zgis</span>(depth,</span>
+<span>  <span class="at">aspect =</span> <span class="st">&quot;equal&quot;</span>, <span class="at">cmap =</span> sea, <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">6000</span>),</span>
+<span>  <span class="at">label =</span> <span class="st">&quot;Depth (m)&quot;</span>, <span class="at">missing =</span> <span class="st">&quot;#F4ECD7&quot;</span>, <span class="at">interpolate =</span> <span class="st">&quot;bilinear&quot;</span>,</span>
+<span>  <span class="at">contours =</span> levels, <span class="at">index_contours =</span> index, <span class="at">contour_size =</span> <span class="fl">7.5</span>,</span>
+<span>  <span class="at">contour_colour =</span> <span class="fu">ifelse</span>(levels <span class="sc">%in%</span> index, <span class="fu">ifelse</span>(levels <span class="sc">&lt;</span> <span class="dv">3000</span>, <span class="st">&quot;#103D58CC&quot;</span>, <span class="st">&quot;#CCF3F6AB&quot;</span>), <span class="fu">ifelse</span>(levels <span class="sc">&lt;</span> <span class="dv">3000</span>, <span class="st">&quot;#103D5877&quot;</span>, <span class="st">&quot;#CCF3F64D&quot;</span>)),</span>
+<span>  <span class="at">contour_width =</span> <span class="fl">.2</span>, <span class="at">index_width =</span> <span class="fl">.39</span>,</span>
+<span>  <span class="at">contour_labels =</span> <span class="cf">function</span>(v) <span class="fu">ifelse</span>(v <span class="sc">%in%</span> index, <span class="fu">paste</span>(v, <span class="st">&quot;m&quot;</span>), <span class="st">&quot;&quot;</span>)</span>
+<span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zrelief</span>(</span>
+<span>    <span class="at">shade =</span> <span class="st">&quot;tint&quot;</span>, <span class="at">positive =</span> <span class="st">&quot;down&quot;</span>, <span class="at">exaggeration =</span> <span class="dv">4</span>, <span class="at">strength =</span> <span class="fl">.8</span>,</span>
+<span>    <span class="at">curved =</span> <span class="cn">TRUE</span>, <span class="at">repeat_mm =</span> <span class="dv">120</span>, <span class="at">label_face =</span> <span class="st">&quot;bold&quot;</span>,</span>
+<span>    <span class="at">label_colour =</span> <span class="st">&quot;#15314A&quot;</span>, <span class="at">halo =</span> <span class="st">&quot;#EFF9F2&quot;</span></span>
+<span>  ) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zlayer</span>(<span class="fu">island</span>(<span class="st">&quot;land&quot;</span>), <span class="at">fill =</span> <span class="st">&quot;#F4ECD7&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;#244F57&quot;</span>, <span class="at">width_mm =</span> <span class="fl">.22</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">znames</span>(<span class="dv">245000</span>, <span class="dv">2170000</span>, <span class="st">&quot;Hawaiʻi&quot;</span>,</span>
+<span>    <span class="at">kind =</span> <span class="st">&quot;relief&quot;</span>, <span class="at">size =</span> <span class="dv">21</span>,</span>
+<span>    <span class="at">offset =</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="dv">1</span>), <span class="at">colour =</span> <span class="st">&quot;#89684D&quot;</span>, <span class="at">halo =</span> <span class="st">&quot;#F4ECD7&quot;</span></span>
+<span>  ) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">znames</span>(<span class="dv">150000</span>, <span class="dv">2308000</span>, <span class="st">&quot;Maui&quot;</span>,</span>
+<span>    <span class="at">kind =</span> <span class="st">&quot;relief&quot;</span>, <span class="at">size =</span> <span class="dv">14</span>,</span>
+<span>    <span class="at">offset =</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="dv">1</span>), <span class="at">colour =</span> <span class="st">&quot;#89684D&quot;</span>, <span class="at">halo =</span> <span class="st">&quot;#F4ECD7&quot;</span></span>
+<span>  )</span>
+<span>art <span class="ot">&lt;-</span> <span class="fu">zsheet</span>(map, <span class="st">&quot;The submarine flanks of Hawaiʻi&quot;</span>,</span>
+<span>  <span class="at">subtitle =</span> <span class="st">&quot;01     /     NORTH PACIFIC      •      ISOBATHS EVERY 250 m&quot;</span>,</span>
+<span>  <span class="at">accent =</span> <span class="st">&quot;#157D83&quot;</span>, <span class="at">ticks =</span> <span class="dv">50000</span>, <span class="at">scale =</span> <span class="dv">1000000</span>, <span class="at">key =</span> <span class="st">&quot;auto&quot;</span>,</span>
+<span>  <span class="at">caption =</span> <span class="st">&quot;NOAA ETOPO 2022   /   500 m grid   •   Depth below EGM2008   •   Relief exaggerated 4×   •   Land from Sherrod et al., USGS   •   WGS 84 / UTM 5N   •   For regional study only&quot;</span></span>
+<span>)</span>
+<span><span class="fu">zsave</span>(art, <span class="st">&quot;hawaii-depth.png&quot;</span>, <span class="dv">297</span>, <span class="dv">420</span>, <span class="at">dpi =</span> <span class="dv">155</span>)</span>
+<span>report <span class="ot">&lt;-</span> <span class="fu">zsave</span>(art, <span class="st">&quot;hawaii-depth.pdf&quot;</span>, <span class="dv">297</span>, <span class="dv">420</span>, <span class="at">dpi =</span> <span class="dv">400</span>, <span class="at">label_report =</span> <span class="cn">TRUE</span>)</span>
+<span></span>
+<span><span class="co"># Check coverage of the index contours at the intended print size.</span></span>
+<span>labels <span class="ot">&lt;-</span> <span class="fu">subset</span>(report, type <span class="sc">==</span> <span class="st">&quot;contour&quot;</span>)</span>
+<span><span class="fu">print</span>(<span class="fu">table</span>(labels<span class="sc">$</span>label, labels<span class="sc">$</span>status))</span>
+<span><span class="fu">print</span>(<span class="fu">table</span>(labels<span class="sc">$</span>reason[labels<span class="sc">$</span>status <span class="sc">==</span> <span class="st">&quot;skipped&quot;</span>]))</span>
+<span><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">paste</span>(index, <span class="st">&quot;m&quot;</span>) <span class="sc">%in%</span> labels<span class="sc">$</span>label[labels<span class="sc">$</span>status <span class="sc">==</span> <span class="st">&quot;placed&quot;</span>]))</span></code></pre></div>
+</details>
+<p class="fine">You will also need digest, sf. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zgis.html"><code>zgis()</code></a> &nbsp; <a href="../reference/zlayer.html"><code>zlayer()</code></a> &nbsp; <a href="../reference/zmap_data.html"><code>zmap_data()</code></a> &nbsp; <a href="../reference/znames.html"><code>znames()</code></a> &nbsp; <a href="../reference/zrelief.html"><code>zrelief()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zsheet.html"><code>zsheet()</code></a></div><div class="pager"><a href="peninsula.html">← Cape Town and Table Mountain</a><a href="hawaii-geology.html">Volcanic terrains of Hawaiʻi →</a></div></div></main>
+<footer><span>zplot 2.1.0.9004 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

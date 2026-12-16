@@ -136,7 +136,7 @@ with ZipFile("data/hawaii-maps.zip") as archive:
     assert archive.testzip() is None
 for k in ("hawaii-depth", "hawaii-geology"):
     text = Path(f"gallery/{k}.html").read_text()
-    assert all("../" + name in text for name in (f"print/{k}.pdf", f"code/{k}.R",
+    assert all("../" + name in text for name in (f"print/{k}.pdf", f"code/{k}.R", f"img/{k}-detail.png",
                "data/hawaii-maps.zip", "data/hawaii-build.R"))
     assert sha256(Path("data/hawaii-maps.zip").read_bytes()).hexdigest() in Path(f"code/{k}.R").read_text()
 print(len(pages),'pages and',sum(len(c.links) for c in pages.values()),'links and asset references checked locally.')

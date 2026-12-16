@@ -20,6 +20,7 @@ for job in "$examples" "$lessons" "$proofs"; do
   wait "$job" || failed=1
 done
 if ((failed)); then exit 1; fi
+python3 source/hawaii-proof.py
 bash source/shore-proofs.sh
 bash source/posters.sh
 python3 source/build.py

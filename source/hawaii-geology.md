@@ -10,11 +10,15 @@ The database records whether a fault is concealed (`IsCon`) separately from conf
 
 Follow a trace near Kīlauea and compare the solid and broken segments with the samples in the key. Change the concealed line to `linetype = "dotted"` and export again. The sample changes with the line because `zsheet(key = "auto")` uses the labelled layers on the map.
 
+<figure><a href="../img/hawaii-geology-detail.png"><img src="../img/hawaii-geology-detail.png" alt="Contacts and normal faults around Kīlauea. Dashed lines indicate concealed sections of normal faults."></a><figcaption>Contacts and normal faults around Kīlauea. Dashed lines indicate concealed sections of normal faults.</figcaption></figure>
+
 ## Place a name inside a region
 
 On a projected grid, zplot selects the largest part of each polygon. With current spatial libraries, the first candidate position is the centre of the largest circle that fits inside that part. The algorithm accounts for holes. A long name can still cross a narrow boundary, so inspect the final PDF at print size.
 
 Try removing the `offset` argument. The correction for Kīlauea shifts the name 5 mm west and 2 mm south on paper. We use the name as a unique identifier in this grouped table, so changing row order preserves the correction.
+
+At 1:600,000 each millimetre on paper represents 600 m on the grid. The script uses that conversion and the south-west corner of the map to locate the centre of each printed name. We check each centre against the matching region with `st_within()`. A centre can fall inside a polygon while the first or last letters extend beyond the boundary, so the width of the name still needs a visual check.
 
 ## Reproduce the sheet
 

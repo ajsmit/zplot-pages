@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9003
+# zplot version 2.1.0.9004
 # Temperature change over a fortnight
 # Where did the sea warm or cool between 1 and 15 November 2019? We subtract the
 # first date from the second. The contour at zero separates warming from
