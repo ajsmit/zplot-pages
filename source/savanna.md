@@ -1,0 +1,1 @@
+The lower view retains 24% of the original contrast per axial distance equal to the longer side of the grid. The nearest visible point retains full contrast. The exaggerated heights affect this distance. These settings illustrate depth and imply no estimate of atmospheric visibility.

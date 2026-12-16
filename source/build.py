@@ -260,6 +260,17 @@ for section,(title,note) in meta.items():
         if k == 'channel':
             links = download('print/channel.pdf','A3 relief map') + download('data/channel.tif','2 km grid') + download('data/channel-grid.R','Prepare the grid')
             extra += '<div class="tools">'+links+'</div>'+markdown(Path('source/channel.md').read_text())
+        relief_series = ['karoo','atlas-scales','savanna','malagasy','ridge-light','crossing']
+        if k in relief_series:
+            links = download('print/'+k+'.pdf','A3 relief map') + download('data/africa-relief.tif','Elevation grid') + download('data/africa-relief.R','Prepare elevations')
+            if k in ('karoo','malagasy'):
+                links += download('data/rock-units.tif','Geological units') + download('data/rock-units.R','Prepare geology')
+            if k == 'malagasy':
+                links += download('data/africa-land.tif','Land elevations')
+            extra += '<div class="tools">'+links+'</div>'
+            extra += '<p>African relief studies &nbsp; ' + ' &nbsp; / &nbsp; '.join('<strong>'+str(i)+'</strong>' if a==k else '<a href="'+a+'.html">'+str(i)+'</a>' for i,a in enumerate(relief_series,1))+'</p>'
+            extra += markdown(Path('source/'+k+'.md').read_text())
+            extra += '<p>All six views use <a href="https://doi.org/10.25921/fd45-gt74">NOAA ETOPO 2022</a> on a 3 km Equal Earth grid centred on 17°E. Heights refer to EGM2008. Use the grid for measurements. The oblique views exaggerate height and the lighting alters the printed colours.</p>'
         if k == 'rift':
             links = download('print/rift.pdf','A3 relief map') + download('data/africa-relief.tif','Elevation grid') + download('data/africa-relief.R','Prepare the grid')
             extra += '<div class="tools">'+links+'</div>'+Path('source/rift-slider.html').read_text()+markdown(Path('source/rift.md').read_text())

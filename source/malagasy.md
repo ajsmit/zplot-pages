@@ -1,0 +1,1 @@
+The Natural Earth land mask defines the sea surface. The [USGS geological units](https://doi.org/10.3133/ofr97470A) determine the land colours. Class indices select illustrative surface finishes independently of colour. The broad reflection over water changes with the viewing direction even though the surface is level.
