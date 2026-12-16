@@ -257,6 +257,9 @@ for section,(title,note) in meta.items():
             extra += '<p>Compare the <a href="../img/label-placement-85.png">85 mm map</a> and its <a href="../code/label-placement-85.csv">label report</a> with the 180 mm version above. Both PNG files were drawn on macOS. Font metrics vary across systems, so check the report for the file you plan to publish.</p>'
         if k == 'boundaries':
             extra += '<p>Use <a href="../reference/zcartography.html">zcartography()</a> to set the spacing in degrees or metres. The first run downloads and caches the 1:10 million layers from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>'
+        if k in ('hawaii-depth', 'hawaii-geology'):
+            extra += '<div class="tools">'+download('print/'+k+'.pdf','A3 print PDF')+download('data/hawaii-maps.zip','Prepared data')+download('data/hawaii-build.R','Prepare the data in R')+'</div>'
+            extra += markdown(Path('source', k+'.md').read_text())
         if k == 'peninsula':
             extra += '<p><a href="../tutorials/cape-town.html">Follow the complete cartography workshop</a> from the elevation grid to the printed sheet.</p>'
             extra += '<p>Print the PDF at actual size on A3 paper. The marginal numbers give grid coordinates in kilometres. Pale bands follow distance from the shore and convey no water depths. Railways show track locations, irrespective of service.</p>'

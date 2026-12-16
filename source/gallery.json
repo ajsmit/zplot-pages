@@ -5,6 +5,16 @@
     "An A3 topographic sheet at 1:75,000 with 20 m contours and curved labels at 100 m intervals. The inset shows streets around the Company’s Garden at 1:10,000."
   ],
   [
+    "hawaii-depth",
+    "The submarine flanks of Hawaiʻi",
+    "NOAA depth estimates on a 500 m grid with isobaths at 250 m intervals. The A3 sheet shows the island and the adjacent seafloor at 1:1,000,000."
+  ],
+  [
+    "hawaii-geology",
+    "Volcanic terrains of Hawaiʻi",
+    "USGS map units grouped by volcano, with contacts and normal faults. Dashed lines mark concealed parts of the fault traces. A3 at 1:600,000."
+  ],
+  [
     "landmarks",
     "Cartographic symbols for landmarks and transport",
     "Compare the same twelve vector symbols at two print sizes. Use the names below each pair with zsymbol()."

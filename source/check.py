@@ -131,4 +131,12 @@ with ZipFile("data/cape-preparation.zip") as archive:
         assert archive.read(filename) == Path("data/prepare", filename).read_bytes()
 assert all(f"../img/{k}.png" in text and f"../print/{k}.pdf" in text for k in ("cyclades", "reservoirs"))
 assert len(pages) == 10 + len(exports) + len(json.loads(Path("source/gallery.json").read_text())) + 125
+with ZipFile("data/hawaii-maps.zip") as archive:
+    assert set(archive.namelist()) == {"depth.tif", "island.gpkg"}
+    assert archive.testzip() is None
+for k in ("hawaii-depth", "hawaii-geology"):
+    text = Path(f"gallery/{k}.html").read_text()
+    assert all("../" + name in text for name in (f"print/{k}.pdf", f"code/{k}.R",
+               "data/hawaii-maps.zip", "data/hawaii-build.R"))
+    assert sha256(Path("data/hawaii-maps.zip").read_bytes()).hexdigest() in Path(f"code/{k}.R").read_text()
 print(len(pages),'pages and',sum(len(c.links) for c in pages.values()),'links and asset references checked locally.')
