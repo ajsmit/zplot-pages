@@ -13,9 +13,9 @@ stopifnot(digest::digest(file = src, algo = "sha256") ==
 height <- rast(src)
 # Transform horizontal coordinates only. Retain the original EGM2008 heights.
 crs(height) <- "EPSG:4326"
-metres <- zterrain_grid(height, bounds = c(-5700000, 5700000, -5100000, 5100000),
+metres <- zterrain_grid(height, bounds = c(-5700000, 5700000, -5430000, 5670000),
                          resolution = 3000,
-                         crs = "+proj=laea +lon_0=17 +lat_0=1 +datum=WGS84 +units=m")
+                         crs = "+proj=eqearth +lon_0=17 +datum=WGS84 +units=m")
 writeRaster(round(metres), "africa-relief.tif", datatype = "INT2S",
             gdal = c("COMPRESS=DEFLATE", "PREDICTOR=2"), overwrite = TRUE)
 
@@ -31,7 +31,7 @@ folder <- tempfile()
 unzip(coast, exdir = folder)
 countries <- vect(file.path(folder, "ne_50m_admin_0_countries.shp"))
 land <- crop(countries[countries$CONTINENT == "Africa", ], ext(-21, 55, -36, 39))
-africa <- zterrain_grid(height, bounds = c(-4320000, 4320000, -4260000, 4260000),
+africa <- zterrain_grid(height, bounds = c(-3600000, 3600000, -4680000, 4920000),
                         crs = crs(metres), resolution = 3000, mask = land)
 writeRaster(round(africa), "africa-land.tif", datatype = "INT2S",
             gdal = c("COMPRESS=DEFLATE", "PREDICTOR=2"), overwrite = TRUE)

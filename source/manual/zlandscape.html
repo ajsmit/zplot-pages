@@ -48,7 +48,9 @@ on the source grid.
   rays = 64,
   engine = c("cpu", "gpu"),
   width = 1600,
-  shadow = 0
+  shadow = 0,
+  gloss = 0,
+  shininess = 36
 )
 </code></pre>
 
@@ -58,15 +60,17 @@ on the source grid.
 <table role = "presentation">
 <tr><td><code id="height">height</code></td>
 <td>
-<p>Numeric matrix of signed elevations, increasing upwards.</p>
+<p>Matrix of signed heights increasing upwards, a projected
+square-cell SpatRaster or a local path to such a raster. Raster rows
+are oriented automatically. Use <code>zterrain_grid()</code> to prepare inputs.</p>
 </td></tr>
 <tr><td><code id="cellsize">cellsize</code></td>
 <td>
-<p>Horizontal distance between adjacent centres.</p>
+<p>Distance between adjacent centres. Omit for rasters.</p>
 </td></tr>
 <tr><td><code id="values">values</code></td>
 <td>
-<p>Optional aligned matrix for the colour drape. Defaults to height.</p>
+<p>Optional aligned matrix or raster for the colour drape. Defaults to height.</p>
 </td></tr>
 <tr><td><code id="breaks">breaks</code></td>
 <td>
@@ -85,7 +89,7 @@ outside the anchors. Supply bounds covering all observed classes.</p>
 </td></tr>
 <tr><td><code id="shading">shading</code></td>
 <td>
-<p>Vertical multiplier for slopes and shadows.</p>
+<p>Vertical multiplier for surface lighting and terrain self-shadow.</p>
 </td></tr>
 <tr><td><code id="bearing">bearing</code></td>
 <td>
@@ -125,7 +129,22 @@ disables cast shadows. Gaps transmit light.</p>
 </td></tr>
 <tr><td><code id="shadow">shadow</code></td>
 <td>
-<p>Offset of the silhouette shadow as a fraction of image width.</p>
+<p>Softness of the shadow on a horizontal sheet at height zero.
+For values above 0.001, sample 25 directions across a light disc of
+angular radius 8 times the setting in radians (limited by the horizon
+and zenith). Opacity decreases with distance from the terrain. Zero disables the sheet shadow.
+Positive heights cast shadows according to exaggeration and the first
+light. Allow space around the image for the shadow (up to 20 percent
+on each side). A small value such as 0.008 gives a narrow penumbra.</p>
+</td></tr>
+<tr><td><code id="gloss">gloss</code></td>
+<td>
+<p>Specular reflection strength, from zero (matte) to one.</p>
+</td></tr>
+<tr><td><code id="shininess">shininess</code></td>
+<td>
+<p>Blinn-Phong exponent. Larger values narrow the highlights.
+Reflections use the viewing direction at the centre of the image.</p>
 </td></tr>
 </table>
 

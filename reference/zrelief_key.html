@@ -25,7 +25,8 @@ The first terrain light determines the shadow direction on the page.
   width_mm = 7,
   depth_mm = 6,
   font = 9,
-  ink = "#292320"
+  ink = "#292320",
+  map_width_mm = NULL
 )
 </code></pre>
 
@@ -69,6 +70,14 @@ gives a flat bar.</p>
 <tr><td><code id="ink">ink</code></td>
 <td>
 <p>Colour for labels and edges.</p>
+</td></tr>
+<tr><td><code id="map_width_mm">map_width_mm</code></td>
+<td>
+<p>Actual width of the rendered terrain in millimetres.
+For a continuous height scale, draw the side profile to the same
+vertical scale as the terrain at the centre of projection, before
+foreshortening. The lowest anchor defines the base. Leave unset for
+an independent colour variable or a constant edge.</p>
 </td></tr>
 </table>
 
