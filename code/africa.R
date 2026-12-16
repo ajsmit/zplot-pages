@@ -4,6 +4,16 @@
 library(zplot)
 library(grid)
 
+# Some GeoTIFF drivers store Equal Earth in a separate .aux.xml file.
+# Restore the documented horizontal CRS only for the verified grids below.
+equal_earth <- function(path) {
+  r <- terra::rast(path, guessCRS = FALSE)
+  if (!nzchar(terra::crs(r))) {
+    terra::crs(r) <- "+proj=eqearth +lon_0=17 +datum=WGS84 +units=m +no_defs"
+  }
+  r
+}
+
 file <- file.path(Sys.getenv("ROOT", "."), "data", "africa-relief.tif")
 if (!file.exists(file)) {
   file <- tempfile(fileext = ".tif")
@@ -16,7 +26,7 @@ sun <- data.frame(
   colour = c("#FFE3BE", "#98C7FF", "#D58C73"), weight = c(5, 1.4, .55)
 )
 view <- zlandscape(
-  file, width = 4000,
+  equal_earth(file), width = 4000,
   altitude = 64, perspective = .22, exaggeration = 49, shading = 19,
   ambient = .42, rays = 96, lights = sun,
   breaks = c(-8000, -5500, -3500, -1000, -200, -1, 0, 400, 900, 1500, 2500, 4000, 7000),
@@ -62,7 +72,7 @@ stopifnot(digest::digest(file = land, algo = "sha256") ==
 sun$elevation[1] <- 24
 sun$azimuth[1] <- 298
 mountains <- zlandscape(
-  land, width = 4000, lights = sun, exaggeration = 141, shading = 22,
+  equal_earth(land), width = 4000, lights = sun, exaggeration = 141, shading = 22,
   perspective = 0, altitude = 66, ambient = .38, shadow = .009,
   breaks = c(-500, 0, 350, 850, 1500, 2800, 4000, 5500),
   colours = c("#325654", "#628B70", "#B6BB72", "#F1CF86",

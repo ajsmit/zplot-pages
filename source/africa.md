@@ -17,3 +17,5 @@ The colour bar casts a shadow from a ramp. Its height above the lowest colour an
 ## Why does the shadow extend further off some coasts?
 
 On the [second sheet](../print/africa-land.pdf) the Natural Earth country polygons define the African land area. The light comes from the west-north-west at 24° above the horizon. Trace the shadow along the east coast. Higher ground can project a shadow across lower ground and beyond the coast. Lowering the light lengthens the shadow. Set `shadow = 0.003` for a sharper edge. The shape depends on the terrain heights and vertical exaggeration.
+
+If your GIS needs the projection separately, save the [land and sea coordinates](../data/africa-relief.tif.aux.xml) and the [land coordinates](../data/africa-land.tif.aux.xml) beside the corresponding TIFFs. The R script checks each download and restores the projection when the companion file is absent.
