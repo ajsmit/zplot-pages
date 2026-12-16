@@ -132,10 +132,20 @@ with ZipFile("data/cape-preparation.zip") as archive:
         assert archive.read(filename) == Path("data/prepare", filename).read_bytes()
 assert all(f"../img/{k}.png" in text and f"../print/{k}.pdf" in text for k in ("cyclades", "reservoirs"))
 assert len(pages) == 10 + len(exports) + len(json.loads(Path("source/gallery.json").read_text())) + 125
-for k in ("tybee", "field-section", "machiasport"):
+for k in ("tybee", "field-section", "machiasport", "howard", "isobaths", "formations"):
     text = Path(f"gallery/{k}.html").read_text()
     for name in (f"print/{k}.pdf", f"code/{k}.R", f"img/{k}.png"):
         assert "../" + name in text and Path(name).is_file(), name
+for k, files in {"howard": ["print/howard-logs.pdf","img/howard-logs.png","code/howard.csv",
+                              "data/howard.tif","data/howard-build.R"],
+                 "isobaths": ["print/isobaths-A4.pdf","data/hawaii-maps.zip"]}.items():
+    text = Path(f"gallery/{k}.html").read_text()
+    assert all("../"+name in text and Path(name).is_file() for name in files)
+assert sha256(Path("data/howard.tif").read_bytes()).hexdigest() in Path("code/howard.R").read_text()
+with Path("code/howard.csv").open() as stream:
+    fractures = list(csv.DictReader(stream))
+assert Counter(row["hole"] for row in fractures) == {"C-501": 4, "C-114": 15}
+assert all(row["inside"] == "TRUE" and float(row["offset"]) <= 12 for row in fractures)
 with Path("code/tybee.csv").open() as stream:
     records = list(csv.DictReader(stream))
 assert len(records) == 4070

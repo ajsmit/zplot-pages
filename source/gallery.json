@@ -5,6 +5,21 @@
     "An A3 topographic sheet at 1:75,000 with 20 m contours and curved labels at 100 m intervals. The inset shows streets around the Company’s Garden at 1:10,000."
   ],
   [
+    "howard",
+    "Fractures beneath Howard Mountain",
+    "An A3 map of terrain near Machiasport, Maine, at 1:1,000. The section follows the line from A to B and shows fracture orientations in two boreholes."
+  ],
+  [
+    "isobaths",
+    "Depth around Hawaiʻi",
+    "Eight depth intervals from NOAA ETOPO 2022. The A3 and A4 sheets use the same depth grid and different levels of shoreline detail."
+  ],
+  [
+    "formations",
+    "Rock units along a folded coast",
+    "Five simulated lithologies, a normal fault and a thrust. Curved names follow a river, a ridge and the 150 m isobath."
+  ],
+  [
     "hawaii-depth",
     "The submarine flanks of Hawaiʻi",
     "NOAA depth estimates on a 500 m grid with isobaths at 250 m intervals. The A3 sheet shows the island and the adjacent seafloor at 1:1,000,000."
