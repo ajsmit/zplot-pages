@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zlandscape() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zlandscape()</h1><p class="lead">Draw a perspective view of a regular elevation grid</p>
+
+<h3>Description</h3>
+
+<p>Use square horizontal cells in the same length unit as height. Project
+longitude and latitude to a metric grid before drawing. The first row
+faces south and the first column faces west. Missing samples interrupt
+the mesh. A view shows visible surfaces only. Measure distance and area
+on the source grid.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zlandscape(
+  height,
+  cellsize,
+  values = height,
+  breaks = c(-6000, -3000, -200, -1, 0, 500, 1500, 3000, 5500),
+  colours = c("#112A49", "#216177", "#68BDCA", "#BFE2D5", "#739968", "#C5C88A",
+    "#DEA96D", "#96583F", "#FFF8E9"),
+  exaggeration = 1,
+  shading = exaggeration,
+  bearing = 0,
+  altitude = 65,
+  perspective = 0.14,
+  lights = data.frame(azimuth = c(315, 80), elevation = c(35, 40), colour = c("#FFE6BF",
+    "#A3CCFF"), weight = c(4, 1)),
+  ambient = 0.38,
+  rays = 64,
+  engine = c("cpu", "gpu"),
+  width = 1600,
+  shadow = 0
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="height">height</code></td>
+<td>
+<p>Numeric matrix of signed elevations, increasing upwards.</p>
+</td></tr>
+<tr><td><code id="cellsize">cellsize</code></td>
+<td>
+<p>Horizontal distance between adjacent centres.</p>
+</td></tr>
+<tr><td><code id="values">values</code></td>
+<td>
+<p>Optional aligned matrix for the colour drape. Defaults to height.</p>
+</td></tr>
+<tr><td><code id="breaks">breaks</code></td>
+<td>
+<p>Increasing colour anchors (one per colour) or class boundaries
+(one more than the number of colours). Classes include their lower bound
+and the last class includes the upper bound. Continuous colours saturate
+outside the anchors. Supply bounds covering all observed classes.</p>
+</td></tr>
+<tr><td><code id="colours">colours</code></td>
+<td>
+<p>Opaque colours in ascending order.</p>
+</td></tr>
+<tr><td><code id="exaggeration">exaggeration</code></td>
+<td>
+<p>Vertical multiplier for the camera view.</p>
+</td></tr>
+<tr><td><code id="shading">shading</code></td>
+<td>
+<p>Vertical multiplier for slopes and shadows.</p>
+</td></tr>
+<tr><td><code id="bearing">bearing</code></td>
+<td>
+<p>Camera direction clockwise from grid north in degrees.</p>
+</td></tr>
+<tr><td><code id="altitude">altitude</code></td>
+<td>
+<p>Camera elevation above the horizon in degrees.</p>
+</td></tr>
+<tr><td><code id="perspective">perspective</code></td>
+<td>
+<p>Inverse camera distance in grid spans. Zero selects
+an orthographic view.</p>
+</td></tr>
+<tr><td><code id="lights">lights</code></td>
+<td>
+<p>Data frame with azimuth clockwise from grid north, elevation
+above the horizon (degrees), colour and positive weight for each light.
+The first light casts shadows.</p>
+</td></tr>
+<tr><td><code id="ambient">ambient</code></td>
+<td>
+<p>Fraction of flat illumination supplied by diffuse light.</p>
+</td></tr>
+<tr><td><code id="rays">rays</code></td>
+<td>
+<p>Maximum distance to search for obstructions in cells. Zero
+disables cast shadows. Gaps transmit light.</p>
+</td></tr>
+<tr><td><code id="engine">engine</code></td>
+<td>
+<p>Use portable C++ or the optional macOS OpenCL GPU for rays.</p>
+</td></tr>
+<tr><td><code id="width">width</code></td>
+<td>
+<p>Width of the rendered image in pixels.</p>
+</td></tr>
+<tr><td><code id="shadow">shadow</code></td>
+<td>
+<p>Offset of the silhouette shadow as a fraction of image width.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A printable composition with the camera and colour scale in
+<code>data</code>. Use <code>zrelief_key()</code> for a matching colour bar.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>hill &lt;- zlandscape(volcano, 10, breaks = c(90, 130, 170, 200),
+                   colours = c("darkgreen", "wheat", "tan", "white"),
+                   width = 500)
+print(hill)
+</code></pre>
+
+</article></main>
+<footer><span>zplot 2.1.0.9011 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

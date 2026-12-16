@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9010
+# zplot version 2.1.0.9011
 # The shape of a map at three latitudes
 # A degree of longitude becomes shorter towards the poles. If zplot draws the
 # maps in the correct proportions, a line 100 km from the centre is a circle.

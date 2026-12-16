@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9010
+# zplot version 2.1.0.9011
 # Occupancy and sampling effort
 # A mean of one observation and a mean of eight look the same on a map, although
 # they differ greatly in precision. We place the number of observations in each

@@ -11,3 +11,5 @@ Keep the camera fixed and set `rays = 0` to remove cast shadows. Compare the Eth
 Try `altitude = 90`, `perspective = 0` and `exaggeration = 1` for a plan view. Retain `shading = 19` to compare the same illumination. For measured heights, sample the elevation array directly.
 
 The script uses portable C++. On Macs with an OpenCL graphics device, `engine = "gpu"` in `zlandscape()` runs the shadow calculation on the graphics processor. Both methods use the same ray search. The first run includes compilation time.
+
+The side of the bar shows the height above the lowest colour anchor at the vertical scale of the model centre, before foreshortening. If you change the drawing width, set `map_width_mm` to the new image width. For a matte surface leave `gloss = 0`. To inspect highlights on the ridges try `gloss = 0.4` and `shininess = 48`. Compare both views before using a glossy surface to distinguish colour classes.
