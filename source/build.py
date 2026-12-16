@@ -90,6 +90,44 @@ def scriptbox(k,script,alt,extra=''):
 <p class="fine">{req}The script saves the figure in your working directory. See <a href="@root/design.html#installation">installation and optional packages</a>.</p>
 <div class="row">{see(text)}</div>'''
 
+# The Cape Town lesson uses the same source blocks as the gallery download.
+def cape_lesson():
+    script = Path('code/peninsula.R').read_text()
+    starts = {
+        'input': '# zplot version', 'grid': 'r <- terra::rast(', 'relief': 'levels <- seq(',
+        'coast': '# Coastal tints', 'network': '# Draw tracks', 'symbols': '# Use the source coordinates',
+        'names': '# Place names', 'landmarks': '# OpenStreetMap landmarks',
+        'detail': '# A larger scale', 'sheet': '# Compose the printed sheet',
+        'export': '# Export both',
+    }
+    offsets = [script.index(start) for start in starts.values()] + [len(script)]
+    assert offsets == sorted(offsets) and offsets[0] == 0
+    blocks = {k: script[a:b] for k, a, b in zip(starts, offsets, offsets[1:])}
+    blocks['proofs'] = Path('source/peninsula-proofs.R').read_text()
+    lesson = Path('source/cape-town.md').read_text()
+    assert sorted(re.findall(r'{{code:(\w+)}}', lesson)) == sorted(blocks)
+    for k, source in blocks.items():
+        snippet = '```r\n' + source.strip() + '\n```'
+        if k == 'names':
+            snippet = '<details>\n<summary>Show the regional name placements</summary>\n\n' + snippet + '\n\n</details>'
+        lesson = lesson.replace('{{code:'+k+'}}', snippet)
+    body = markdown(lesson)
+    figures = re.findall(r'<p>{{figure:([\w-]+)\|(.+?)}}</p>', body)
+    assert len(figures) == 6, figures
+    for n,(k,caption) in enumerate(figures, 1):
+        body = body.replace('<p>{{figure:'+k+'|'+caption+'}}</p>', picture(k, html.unescape(caption), html.unescape(caption), n))
+    headings = re.findall('<h2 id="([^"]+)">([^<]+)</h2>', body)
+    assert len(headings) >= 12 and '{{' not in body
+    side = '<span class="tag">Cape Town</span>' + ''.join(f'<a href="#{key}">{heading}</a>' for key,heading in headings)
+    title = 'Map Cape Town and Table Mountain'
+    lead = 'How do we show the relief of a mountain and the streets at its foot on one A3 sheet? Start with a grid of elevations, add the transport network and draw a larger plan of the City Bowl.'
+    tools = '<div class="tools">'+download('code/peninsula.R')+download('data/peninsula.zip','Map data')+download('print/peninsula.pdf','A3 print')+'</div>'
+    text = '<div class="book"><aside>'+side+'</aside><article>'+intro('Cartography   /   zplot '+package['version'], title, lead)
+    text += tools + body + tools + '<div class="row">'+see(script)+'</div></article></div>'
+    page('tutorials/cape-town.html', title, text, 'Tutorials')
+
+cape_lesson()
+
 # The course
 tb=['04-data-in-R','06-graphics','04-data-in-R','14-tidier','08-brewing','04-data-in-R','07-faceting','09-mapping','10-mapping_style','08-brewing','09-mapping','06-graphics','07-faceting','04-data-in-R','10-mapping_style']
 lesson_list=[(f't{i:02}',l[0]) for i,l in enumerate(lessons,1)]
@@ -99,6 +137,7 @@ for i,(k,title) in enumerate(lesson_list):
     outline+=f'<a href="@root/tutorials/{k}.html">{i+1:02} &nbsp; {esc(title)}</a>'
 summary=intro('A practical course','Scientific graphics in 15 lessons','We begin with a matrix of elevations and end with a figure that is ready for a research paper. Each lesson starts with a scientific question and shows you the R code and the figure. I encourage you to do the exercise at the end before you look at the answer.')
 summary+='<div class="tools"><a class="button primary" href="t01.html">Start lesson 1 →</a>'+download('course.zip','All lesson scripts')+'<a href="../design.html#installation">Get set up</a></div>'
+summary += '<div class="callout"><h3><a href="cape-town.html">Cartography workshop · Cape Town and Table Mountain</a></h3><p>Work from a grid of elevations to an A3 sheet with labelled contours, railways and a street plan. Includes the R script and data.</p></div>'
 for i,l in enumerate(lessons):
     k,title=lesson_list[i]
     lead,_,opening=l[1].partition('\n\n')
@@ -215,6 +254,7 @@ for section,(title,note) in meta.items():
         if k == 'boundaries':
             extra += '<p>Use <a href="../reference/zcartography.html">zcartography()</a> to set the spacing in degrees or metres. The first run downloads and caches the 1:10 million layers from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>'
         if k == 'peninsula':
+            extra += '<p><a href="../tutorials/cape-town.html">Follow the complete cartography workshop</a> from the elevation grid to the printed sheet.</p>'
             extra += '<p>Print the PDF at actual size on A3 paper. The marginal numbers give grid coordinates in kilometres. Pale bands follow distance from the shore and convey no water depths. Railways show track locations, irrespective of service.</p>'
             extra += '<p><a href="../data/peninsula.zip">Download the elevation grid and street data</a> or run the script with <strong>sf</strong>, <strong>terra</strong> and <strong>digest</strong>. See the <a href="../gallery/landmarks.html">symbol sheet</a> for the available landmarks.</p>'
             extra += '<p>Vector data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> via <a href="https://download.bbbike.org/osm/bbbike/CapeTown/">BBBike</a>. The derived GeoPackage is available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database Licence</a>. Global terrain data courtesy of the US Geological Survey via <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a>.</p>'

@@ -14,9 +14,13 @@ for file in "$@"; do
   if [[ "$key" =~ ^[me][0-9]+$ ]]; then
     cmd=("$ROOT/source/thumb.R" "$ROOT/$file")
   fi
+  if test "$key" = peninsula; then
+    cmd=(-e 'source(file.path(Sys.getenv("ROOT"), "code", "peninsula.R")); source(file.path(Sys.getenv("ROOT"), "source", "peninsula-proofs.R"))')
+  fi
   if (cd "$work" && Rscript --vanilla "${cmd[@]}"); then
     if test -f "$work/$key-thumb.png"; then mv "$work/$key-thumb.png" "thumb/$key.png"; fi
     mv "$work/$key.png" img/
+    if test "$key" = peninsula; then mv "$work"/cape-{height,coast,city,plan}.png img/; fi
     for extra in "$work"/lesson*.png; do
       if test -f "$extra"; then mv "$extra" img/; fi
     done

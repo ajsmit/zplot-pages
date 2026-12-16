@@ -121,5 +121,9 @@ for head in ('stealth','triangle','open','curved'):
         assert struct.unpack('>II', data[16:24]) == (1680, 440)
         samples.add(sha256(data).digest())
 assert len(samples) == 12
-assert len(pages) == 9 + len(exports) + len(json.loads(Path("source/gallery.json").read_text())) + 125
+workshop = Path("tutorials/cape-town.html")
+text = workshop.read_text()
+assert package["version"] in text and "{{" not in text
+assert all(f"../img/cape-{k}.png" in text for k in ("height", "coast", "city", "plan"))
+assert len(pages) == 10 + len(exports) + len(json.loads(Path("source/gallery.json").read_text())) + 125
 print(len(pages),'pages and',sum(len(c.links) for c in pages.values()),'links and asset references checked locally.')

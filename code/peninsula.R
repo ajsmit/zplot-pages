@@ -24,31 +24,32 @@ land <- read_map("land")
 roads <- read_map("network")
 sites <- read_map("sites")
 r <- terra::rast(file.path(folder, "height.tif"))
-elevation <- terra::as.matrix(r, wide = TRUE)[nrow(r):1, ]
-coords <- list(northing = rev(terra::yFromRow(r)), easting = terra::xFromCol(r))
+terra::units(r) <- "m"
+stopifnot(terra::same.crs(r, "EPSG:32734"), st_crs(roads) == st_crs(32734),
+          all(dim(r)[1:2] == c(1017, 819)))
+
 levels <- seq(20, 1060, 20)
 index <- seq(100, 1000, 100)
 ink <- "#182F34"
 blue <- "#346775"
 
 # A single elevation grid supplies the light and the labelled isolines.
-p <- zplot(elevation, coords = coords, x = "easting", units = "m", aspect = "equal",
+relief <- zgis(r, aspect = "equal",
   contours = levels, index_contours = index, contour_size = 6.25,
   contour_colour = ifelse(levels %in% index, "#252425BF", "#33333373"),
   contour_width = .205, index_width = .43,
   contour_labels = function(v) ifelse(v %in% index,
     paste(format(v, big.mark = ",", trim = TRUE), "m"), "")
 ) |>
-  zdeclare(crs = 32734) |>
   zsmooth(width = 1.05) |>
   zrelief(shade = TRUE, curved = TRUE, repeat_mm = 120, halo = "white",
-          label_colour = "#21201E", label_face = "bold") |>
-  zlayer(sea, fill = "#DAE9EA", colour = NA)
+          label_colour = "#21201E", label_face = "bold")
 
 # Coastal tints follow distance from the shoreline, independent of depth.
+p <- zlayer(relief, sea, fill = "#DAE9EA", colour = NA)
+shore <- st_union(st_geometry(coast))
 for (radius in c(780, 520, 330, 195, 105, 50)) {
-  zone <- st_intersection(st_geometry(sea), st_buffer(st_union(st_geometry(coast)), radius,
-                                                       nQuadSegs = 6))
+  zone <- st_intersection(st_geometry(sea), st_buffer(shore, radius, nQuadSegs = 6))
   p <- zlayer(p, st_simplify(zone, dTolerance = 2), fill = "#FFFFFF2D", colour = NA)
 }
 p <- p |>
@@ -61,7 +62,11 @@ p <- p |>
     fill = "#AACED5", colour = "#649AA9", width_mm = .075) |>
   zlayer(subset(roads, kind == "stream"), colour = "#5699A9B5", width_mm = .095) |>
   zlayer(coast, colour = "#46656B", width_mm = .17) |>
-  zlayer(read_map("large"), colour = NA, fill = "#8D797054") |>
+  zlayer(read_map("large"), colour = NA, fill = "#8D797054")
+
+# Draw tracks and roads in order of height above ground.
+base_map <- p
+p <- base_map |>
   znetwork(read_map("trails"), "kind", width_mm = .7, path = "#894929AB") |>
   znetwork(subset(roads, kind != "stream"), "kind", "zlevel", width_mm = .65,
     colour = "#726A62", major = "#F4C37C", rail = "#273238")
@@ -79,6 +84,9 @@ xy <- st_coordinates(subset(roads, kind == "cable"))
 p <- zsymbol(p, xy[c(1,nrow(xy)),1], xy[c(1,nrow(xy)),2], "cableway", size = 3.4)
 xy <- st_coordinates(subset(sites, name %in% c("Kloof Nek", "Constantianek")))
 p <- zsymbol(p, xy[,1], xy[,2], "pass", size = 2.9)
+
+transport <- p
+
 # Place names by hand on the printed sheet. Distances are in mm from the south-west corner.
 name_at <- function(p, label, x, y, size = 8.6, face = 1, angle = 0,
                     colour = ink, halo = "#FFFFFFEF") {
@@ -147,14 +155,16 @@ detail <- zbasemap(bounds = c(260950, 261800, 6242600, 6243250),
       "Parliament Street" = .58, "Barrack Street" = .52, "Loop Street" = .43,
       "Saint Johns Road" = .45))
 detail <- zsymbol(detail, 261048, 6242719, "museum", size = 4)
-sheet <- function(p, detail, heading = "City Bowl    /    Company’s Garden") {
-  zsheet(p, "Cape Town & Table Mountain",
+
+# Compose the printed sheet.
+art <- zsheet(p, "Cape Town & Table Mountain",
     scale = 75000, ticks = 5000, subtitle = "S O U T H   A F R I C A     /     W E S T E R N   C A P E",
     key = c(road = "Main road", rail = "Railway", rail_stop = "Station",
             path = "Trail", summit = "Summit", cableway = "Cableway", pass = "Pass", hospital = "Hospital", museum = "Museum"),
-    inset = detail, box = c(9, 255, 85, 65), inset_title = heading,
+    inset = detail, box = c(9, 255, 85, 65), inset_title = "City Bowl    /    Company’s Garden",
     caption = "WGS 84   /   UTM 34S (km)        •        Contours 20 m   /   Index 100 m        •        Relief   USGS via Mapzen        •        © OpenStreetMap contributors   /   ODbL        •        December 2026")
-}
-art <- sheet(p, detail)
+
+# Export both the print and screen editions.
+stopifnot(identical(zdescribe(art)$body, "map"))
 zsave(art, "peninsula.pdf", 297, 420, dpi = 600)
 zsave(art, "peninsula.png", 297, 420, dpi = 185)
