@@ -1,3 +1,4 @@
+# zplot version 2.1.0
 # Three abundant species
 # A ternary diagram shows three proportions that add up to one. We take the
 # three species with the highest total scores and calculate their shares at each

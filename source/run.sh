@@ -4,6 +4,9 @@ export ROOT=$PWD
 mkdir -p img print thumb
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
+if test -n "${ZPLOT_EDDIES:-}"; then
+  cp "$ZPLOT_EDDIES"/{anti,}cyclonic.csv.gz "$work/"
+fi
 for file in "$@"; do
   key=$(basename "$file" .R)
   echo "$key"
@@ -17,7 +20,13 @@ for file in "$@"; do
     for extra in "$work"/lesson*.png; do
       if test -f "$extra"; then mv "$extra" img/; fi
     done
-    if test -f "$work/$key.pdf"; then mv "$work/$key.pdf" print/; fi
+    for extra in "$work"/"$key"*.pdf "$work"/"$key"*.svg; do
+      if test -f "$extra"; then mv "$extra" print/; fi
+    done
+    if test "$key" = label-placement; then
+      mv "$work"/label-placement*.csv code/
+      mv "$work"/label-placement-85.png img/
+    fi
   else
     echo "FAILED $key" >&2
     failed=1

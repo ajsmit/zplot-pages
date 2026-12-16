@@ -1,3 +1,4 @@
+# zplot version 2.1.0
 # One heatwave on a map and through time
 # Where and when did the strongest heatwave occur? The left column shows the
 # event. The right column shows a period without any observations.

@@ -40,7 +40,13 @@ set by <code>zplot()</code> or <code>zmap()</code>, including panels with a shar
 </td></tr>
 <tr><td><code id="ncol">ncol</code></td>
 <td>
-<p>Number of panels per row.</p>
+<p>Number of panels per row. Use <code>"auto"</code> to compare regular
+grids at the drawing size. The comparison preserves panel order and
+excludes grids with insufficient space for axes and titles. It favours
+fewer axes with overlapping ticks, then less overlap in millimetres. Ties
+favour the longest minimum panel side, then the largest total plotting
+area, then fewer columns. The comparison excludes annotation placement
+and custom map frames. Set a number to keep the same grid at every size.</p>
 </td></tr>
 <tr><td><code id="title">title</code>, <code id="subtitle">subtitle</code>, <code id="caption">caption</code></td>
 <td>
@@ -48,7 +54,17 @@ set by <code>zplot()</code> or <code>zmap()</code>, including panels with a shar
 </td></tr>
 <tr><td><code id="share">share</code></td>
 <td>
-<p>Share a colour bar across fields or measured marks with the same palette and label.
+<p>Use <code>"auto"</code> to collect equivalent colour bars and group
+legends without changing the data or scale limits. All participating
+panels in the grid must agree for each type of guide. Colour bars
+require matching quantities, known units, conventions and colour rules.
+For unnamed arrays supply a descriptive label and units. A group
+legend requires matching column or dimension names, levels and styles.
+For grouping vectors, declare the grouping variable with
+<code>zdeclare(p, convention = list(group = "site"))</code>. Adaptive symbol
+sizes can vary across panels. Use a common <code>size_mm</code> in <code>zgroups()</code>
+to share a legend for such symbols.
+Use <code>TRUE</code> to combine colour ranges across compatible fields.
 Marks must use the same limits and units as the combined scale.
 Set identical explicit limits or leave all field limits automatic.
 Fields with matching pattern styles and labels share a pattern key.
@@ -121,6 +137,6 @@ zfigure(maps, q, ncol = 2, font = 9)
 </code></pre>
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e006.html">Two estimates of neighbourhood height</a></li><li><a href="../examples/e009.html">Regions separated by a barrier</a></li><li><a href="../examples/e012.html">Distance weighting</a></li><li><a href="../examples/e014.html">Inside the sampling boundary</a></li><li><a href="../examples/e016.html">Occupancy and sampling effort</a></li><li><a href="../examples/e018.html">Concentration of samples</a></li><li><a href="../examples/e023.html">Bandwidth and apparent modes</a></li><li><a href="../examples/e024.html">Quantiles with unequal weights</a></li><li><a href="../examples/e026.html">Intervals after transformation</a></li><li><a href="../examples/e031.html">Mean or individual response</a></li><li><a href="../examples/e050.html">Ranking supplied events</a></li><li><a href="../examples/e052.html">Changing the denominator</a></li><li><a href="../examples/e063.html">Changing the illumination</a></li><li><a href="../examples/e095.html">A geodesic over the Pacific</a></li><li><a href="../atlas/m01.html">The seasonal contrast at sea</a></li><li><a href="../atlas/m02.html">The margins of the Caribbean</a></li><li><a href="../atlas/m03.html">Winter air over Antarctica</a></li><li><a href="../atlas/m04.html">Earthquakes beneath the Fiji region</a></li><li><a href="../atlas/m05.html">Waterways of the lower Amazon</a></li><li><a href="../atlas/m06.html">The reach of tropical surface water</a></li><li><a href="../atlas/m07.html">Between two pressure levels</a></li><li><a href="../atlas/m08.html">A thousand kilometres from shore</a></li><li><a href="../atlas/m09.html">The submarine relief of Japan</a></li><li><a href="../atlas/m10.html">The thermal gradient across the Southern Ocean</a></li><li><a href="../gallery/latex-maths.html">Write LaTeX maths in a tidal graph</a></li><li><a href="../gallery/math-labels.html">Set scientific labels and units</a></li><li><a href="../strokes.html">Try arrowheads, direction marks and stroke weights</a></li><li><a href="../gallery/aligned.html">Align two global maps with a depth section</a></li><li><a href="../gallery/stroke-profiles.html">Compare stroke weights on a series and a map</a></li></ul></article></main>
-<footer><span>zplot 2.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

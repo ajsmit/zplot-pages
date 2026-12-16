@@ -1,3 +1,4 @@
+# zplot version 2.1.0
 # The submarine relief of Japan
 # Follow the 7,000 m and 8,000 m contours east of Japan. They show the deep
 # trenches of the western Pacific. The depths have been simplified, which is
@@ -17,7 +18,7 @@ p <- zbasemap(projection = "mercator", extent = c(124, 156, 25, 46), coast = FAL
   )) |>
   znames(c(139.7, 135.5, 141.35, 130.4), c(35.68, 34.7, 43.06, 33.59),
     c("Tokyo", "Osaka", "Sapporo", "Fukuoka"),
-    size = 9
+    offset = rbind(c(9, -2), c(0, -6), c(-11, 0), c(1, 6)), leader = TRUE, size = 9
   ) |>
   zframe(interval = 2, label_interval = c(8, 4), width_mm = .85)
 fig <- zfigure(p,

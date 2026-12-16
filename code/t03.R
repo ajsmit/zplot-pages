@@ -1,3 +1,4 @@
+# zplot version 2.1.0
 # Maps and time series from one array
 library(zplot)
 
@@ -51,7 +52,7 @@ stopifnot(p$z[11, 12] == q$y[6], q$y[6] == a[11, 12, 6])
 # The day of the maximum, two columns farther east
 print(which.max(a[11, 14, ]))
 
-# Use zplot 2.0.0 for the comparisons below.
+# Use zplot 2.1.0 for the comparisons below.
 if (all(c("panels_at", "panels_index") %in% names(formals(zplot)))) {
   # Where was the patch on three different days?
   signal_scale <- zplot_scales(cmap = "tide", limits = c(0, 1))
@@ -89,6 +90,19 @@ if (all(c("panels_at", "panels_index") %in% names(formals(zplot)))) {
   zsave(row_series, "lesson03-row.png", 135, 140, dpi = 215)
   peaks <- vapply(row_series$panels, function(p) p$x[which.max(p$y)], numeric(1))
   stopifnot(all(peaks == c(3, 6, 9)))
+
+  # Compare three tracks at two northings
+  tracks <- zplot(
+    a,
+    coords = xy, at = list(x = c(10, 12)),
+    panels_at = list(y = c(8, 10)), group = "x", ncol = 1,
+    titles = c("8 km north", "10 km north"), xlab = "Day", ylab = "Signal"
+  ) |>
+    zgroups(c("10" = "#166D99", "11" = "#C3542F", "12" = "#17816D"),
+      labels = c("10 km east", "11 km east", "12 km east")
+    )
+  zsave(tracks, "lesson03-grouped.png", 150, 112, dpi = 215)
+  stopifnot(all(tracks$panels[[1]]$y[tracks$panels[[1]]$group == "11"] == a[9, 12, ]))
 
   # What if the stations lie on different rows?
   sites <- data.frame(
@@ -236,5 +250,5 @@ if (all(c("panels_at", "panels_index") %in% names(formals(zplot)))) {
     message("For lesson03-region.png install rzarr, sf, maps.")
   }
 } else {
-  message("For the extra comparisons, use zplot 2.0.0 linked in Lesson 3.")
+  message("For the extra comparisons, use zplot 2.1.0 linked in Lesson 3.")
 }

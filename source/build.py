@@ -111,7 +111,7 @@ for i,l in enumerate(lessons):
     sections = l[13] if len(l) > 13 else []
     extra = ''
     if sections:
-        setup = ('<p class="fine"><a href="../design.html#installation">Install zplot 2.0.0</a> to run the full lesson. '
+        setup = (f'<p class="fine"><a href="../design.html#installation">Install zplot {package["version"]}</a> to run the full lesson. '
                  'Jump to <a href="#comparisons">choosing panels</a> or <a href="#meridian">the OSTIA time series</a>.</p>')
         extra = '<h2 id="comparisons">Compare stations, maps and profiles</h2>'
         extra += markdown('''How would you choose stations to measure the speed of the patch? We can keep the same dates for each station and draw all the records with one call to `zplot()`.
@@ -123,13 +123,14 @@ for i,l in enumerate(lessons):
 | One map for every selected day | `panels_at = list(time = c(3, 6, 9))` |
 | One map for each selected position in the array | `panels_index = list(time = c(3, 6, 9))` |
 | The interval from day 3 to day 9, including both days | `at = list(time = c(3, 9))` with a station selection |
+| One panel per northing with a line for each easting | `panels_at = list(y = c(8, 10)), group = "x"` |
 | One record for each pair of coordinates | `locations = sites` |
 | All the station records on common axes | `locations = sites, layout = "overlay"` |
 
 Use `zfigure()` to arrange plots you made separately, as we did with the map and the time series above.
 
 Run the examples in order with the array `a` and coordinates `xy` from above. For the [Angola–Benguela front](#meridian), you can start with `library(zplot)` and the **rzarr** package. The two locator maps also need **sf** and **maps**.''')
-        extra += '<details><summary>Install zplot 2.0.0 for these comparisons</summary>'
+        extra += f'<details><summary>Install zplot {package["version"]} for these comparisons</summary>'
         extra += markdown("With access to the private repository, run the following code in a fresh R session. The [setup instructions](../design.html#installation) explain how to install **remotes** and **Rcpp**.")
         extra += code(f'''remotes::install_github(
   "ajsmit/zplot", ref = "{package["revision"]}", upgrade = "never"
@@ -282,7 +283,7 @@ for name in exports:
                     '<li><a href="../guide.html#reuse-plot-settings">Reuse plot settings</a></li>'
                     '<li><a href="../tutorials/t03.html#comparisons">Compare stations in Lesson 3</a></li>')
     if name == 'zplot':
-        related += '<li><a href="../tutorials/t03.html#comparisons">Compare station records and profiles in Lesson 3 (2.0.0)</a></li>'
+        related += f'<li><a href="../tutorials/t03.html#comparisons">Compare station records and profiles in Lesson 3 ({package["version"]})</a></li>'
     if related: related='<h3>Worked examples</h3><ul>'+related+'</ul>'
     page(f'reference/{name}.html',name+'()',f'<article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>{name}()</h1><p class="lead">{title}</p>{content}{related}</article>','Reference')
     ref+=f'<a class="refrow" data-search="{esc((name+" "+title).lower())}" href="{name}.html"><code>{name}()</code><span>{title}</span></a>'
@@ -329,7 +330,10 @@ home=f'''<section class="hero"><div>
 {statement_html}
 <div class="row"><a class="button primary" href="tutorials/t01.html">Start the course →</a><a class="button" href="examples/index.html">Explore 100 examples</a></div></div>
 <a class="hero-art" href="atlas/m02.html"><div class="crop"><img src="thumb/m02.png" alt="Detail of the depth bands surrounding Cuba and Hispaniola"></div><div class="heading"><span><span class="badge">Atlas &nbsp; 02</span> &nbsp; The margins of the Caribbean</span><b>↗</b></div></a>
-</section><section class="block"><div class="heading"><h2>Learn with field data</h2><a href="tutorials/index.html">All 15 lessons →</a></div><div class="grid">'''
+</section><section class="block"><div class="heading"><h2>Examples for {package["version"]}</h2><a href="guide.html#publication-widths">Print settings →</a></div><div class="grid">'''
+for k,t,n in library[:3]:
+    home+=card(k,'gallery','Worked example',t,n)
+home+='''</div></section><section class="block"><div class="heading"><h2>Learn with field data</h2><a href="tutorials/index.html">All 15 lessons →</a></div><div class="grid">'''
 for n in [1,7,12]:
     home+=card(f't{n:02}','tutorials',f'Lesson {n:02}',lessons[n-1][0])
 home+='''</div></section><section class="block"><div class="heading"><h2>From the atlas</h2><a href="atlas/index.html">All ten maps →</a></div><div class="grid">'''

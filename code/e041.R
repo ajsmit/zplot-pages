@@ -1,3 +1,4 @@
+# zplot version 2.1.0
 # Missing days in a rolling mean
 # A seven-day running mean shows the changes over weeks more clearly than the
 # daily values do. But what should we do about missing days? Here we require all

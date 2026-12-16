@@ -1,3 +1,4 @@
+# zplot version 2.1.0
 # A geodesic over the Pacific
 # The shortest route between these two ports crosses the Pacific. On a map
 # centred on Greenwich the route is divided between the two edges. When we

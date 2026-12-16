@@ -88,14 +88,18 @@ Leave one or two dimensions free.</p>
 </td></tr>
 <tr><td><code id="type">type</code></td>
 <td>
-<p>Plot type. Automatic selection uses lines for series, points
-for data frames and colour for fields.</p>
+<p>Use points for paired measurements in vectors or named
+columns. A single vector, a series from an array or a Date or POSIXct
+horizontal axis gives a line. Measured point colour or size selects
+points. Fields use colour. Set type explicitly to override the default.</p>
 </td></tr>
 <tr><td><code id="group">group</code></td>
 <td>
 <p>Column name in a data frame, a grouping vector for series or
 the name of an array dimension. For an array, leave one other dimension
-varying. Each group coordinate labels one series or profile.</p>
+varying. Each group coordinate labels one series or profile.
+Select another dimension with <code>panels_at</code> or <code>panels_index</code> to repeat
+the groups across panels. You can also group records within <code>locations</code>.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
@@ -183,14 +187,25 @@ selection order or name the colours by panel title.
 </p>
 </li>
 <li> <p><code>ncol</code> sets the number of columns (default 2). Use <code>title</code>,
-<code>subtitle</code> and <code>caption</code> for the figure.
+<code>subtitle</code> and <code>caption</code> for the figure. For one panel dimension or
+a set of locations, <code>ncol = "auto"</code> compares grids at the drawing
+size using the rules in <code>zfigure()</code>. With two panel dimensions,
+omit <code>ncol</code> to keep the second dimension across columns.
 </p>
 </li>
 <li><p> Fields share a colour bar by default. Use <code>share = FALSE</code> for
-separate scales. Series share both axes by default. Choose
+separate scales. With <code>share = "auto"</code>, fields keep their existing
+scales and collect matching bars as in <code>zfigure()</code>.
+Series share both axes by default. Choose
 <code>share = "x"</code>, <code>"y"</code>, <code>"both"</code> or <code>"none"</code> for separate panels.
 Shared axes use a single title and retain gridlines in each panel.
 Use <code>inner = TRUE</code> to repeat interior tick labels and axis titles.
+</p>
+</li>
+<li><p> With <code>group</code>, matching legends are collected when sharing axes.
+Use <code>share = FALSE</code> for separate axes and legends or <code>share = "auto"</code>
+for separate axes with automatic legend collection. Each panel already
+contains several series, so omit <code>layout = "overlay"</code> and <code>locator</code>.
 </p>
 </li>
 <li><p> Set <code>layout = "overlay"</code> to draw series on one set of axes.
@@ -227,7 +242,7 @@ sites &lt;- data.frame(site = c("A", "B"), lat = c(1, 3), lon = c(12, 10))
 zplot(a, coords = axes, locations = sites, layout = "overlay")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.0.0 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0 ]</div></main>
 
 </div>
 </body></html>

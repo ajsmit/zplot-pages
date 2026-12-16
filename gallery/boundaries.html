@@ -4,43 +4,57 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="paper wide"><span class="tag">Gallery   /   58</span><h1>Coordinate grids along the Cape coast</h1><p class="lead">Geographic ticks on two Lambert maps and metric ticks on a regional grid and a 200 km square around the Cape Peninsula.</p><figure><a href="../img/boundaries.png"><img src="../img/boundaries.png" alt="Coordinate grids along the Cape coast. Geographic ticks on two Lambert maps and metric ticks on a regional grid and a 200 km square around the Cape Peninsula"></a></figure><div class="tools"><a class="button" href="../print/boundaries.pdf" download>Publication PDF ↓</a></div><p>Use <a href="../reference/zcartography.html">zcartography()</a> to set the spacing in degrees or metres. The first run downloads and caches the 1:10 million layers from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p><div class="tools"><a class="button" href="../code/boundaries.R" download>Download R script ↓</a><a class="button" href="../img/boundaries.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># The same stretch of the south-western Cape coast in two coordinate systems.</span></span>
+<main><div class="paper wide"><span class="tag">Gallery   /   59</span><h1>Coordinate grids along the Cape coast</h1><p class="lead">Geographic ticks on two Lambert maps and metric ticks on a regional grid and a 200 km square around the Cape Peninsula.</p><figure><a href="../img/boundaries.png"><img src="../img/boundaries.png" alt="Coordinate grids along the Cape coast. Geographic ticks on two Lambert maps and metric ticks on a regional grid and a 200 km square around the Cape Peninsula"></a></figure><div class="tools"><a class="button" href="../print/boundaries.pdf" download>Publication PDF ↓</a></div><p>Use <a href="../reference/zcartography.html">zcartography()</a> to set the spacing in degrees or metres. The first run downloads and caches the 1:10 million layers from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p><div class="tools"><a class="button" href="../code/boundaries.R" download>Download R script ↓</a><a class="button" href="../img/boundaries.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0</span></span>
+<span><span class="co"># The same stretch of the south-western Cape coast in two coordinate systems.</span></span>
 <span><span class="co"># The upper maps use angular coordinates. The lower maps use UTM zone 34S.</span></span>
 <span><span class="fu">library</span>(zplot)</span>
 <span></span>
 <span><span class="co"># Cache the Natural Earth layers after the first download.</span></span>
-<span>land <span class="ot">&lt;-</span> <span class="fu">zearth_data</span>(<span class="dv">10</span>, <span class="at">layers =</span> <span class="fu">c</span>(<span class="st">&quot;land&quot;</span>, <span class="st">&quot;coast&quot;</span>, <span class="st">&quot;rivers&quot;</span>, <span class="st">&quot;lakes&quot;</span>),</span>
-<span>                    <span class="at">depths =</span> <span class="fu">c</span>(<span class="dv">200</span>, <span class="dv">1000</span>, <span class="dv">3000</span>), <span class="at">download =</span> <span class="cn">TRUE</span>)</span>
+<span>land <span class="ot">&lt;-</span> <span class="fu">zearth_data</span>(<span class="dv">10</span>,</span>
+<span>  <span class="at">layers =</span> <span class="fu">c</span>(<span class="st">&quot;land&quot;</span>, <span class="st">&quot;coast&quot;</span>, <span class="st">&quot;rivers&quot;</span>, <span class="st">&quot;lakes&quot;</span>),</span>
+<span>  <span class="at">depths =</span> <span class="fu">c</span>(<span class="dv">200</span>, <span class="dv">1000</span>, <span class="dv">3000</span>), <span class="at">download =</span> <span class="cn">TRUE</span></span>
+<span>)</span>
 <span>base_map <span class="ot">&lt;-</span> <span class="cf">function</span>(...) {</span>
-<span>    <span class="fu">zbasemap</span>(..., <span class="at">coast =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
-<span>        <span class="fu">zearth</span>(land, <span class="at">key =</span> <span class="cn">FALSE</span>, <span class="at">colours =</span> <span class="fu">c</span>(<span class="at">depth200 =</span> <span class="st">&quot;#BEDFE5&quot;</span>, <span class="at">depth1000 =</span> <span class="st">&quot;#95C8D9&quot;</span>,</span>
-<span>                                              <span class="at">depth3000 =</span> <span class="st">&quot;#71A8C3&quot;</span>))</span>
+<span>  <span class="fu">zbasemap</span>(..., <span class="at">coast =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span>    <span class="fu">zearth</span>(land, <span class="at">key =</span> <span class="cn">FALSE</span>, <span class="at">colours =</span> <span class="fu">c</span>(</span>
+<span>      <span class="at">depth200 =</span> <span class="st">&quot;#BEDFE5&quot;</span>, <span class="at">depth1000 =</span> <span class="st">&quot;#95C8D9&quot;</span>,</span>
+<span>      <span class="at">depth3000 =</span> <span class="st">&quot;#71A8C3&quot;</span></span>
+<span>    ))</span>
 <span>}</span>
 <span>cape <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">17</span>, <span class="dv">23</span>, <span class="sc">-</span><span class="dv">36</span>, <span class="sc">-</span><span class="dv">31</span>)</span>
 <span>all_sides <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;bottom&quot;</span>, <span class="st">&quot;top&quot;</span>, <span class="st">&quot;left&quot;</span>, <span class="st">&quot;right&quot;</span>)</span>
 <span>conic <span class="ot">&lt;-</span> <span class="fu">base_map</span>(<span class="at">projection =</span> <span class="st">&quot;lambert&quot;</span>, <span class="at">extent =</span> cape, <span class="at">title =</span> <span class="st">&quot;A   Lambert conformal conic&quot;</span>)</span>
-<span>a <span class="ot">&lt;-</span> <span class="fu">zcartography</span>(conic, <span class="at">labels =</span> <span class="st">&quot;degrees&quot;</span>, <span class="at">interval =</span> <span class="dv">1</span>, <span class="at">frame =</span> <span class="st">&quot;graduated&quot;</span>,</span>
-<span>                  <span class="at">sides =</span> all_sides)</span>
+<span>a <span class="ot">&lt;-</span> <span class="fu">zcartography</span>(conic,</span>
+<span>  <span class="at">labels =</span> <span class="st">&quot;degrees&quot;</span>, <span class="at">interval =</span> <span class="dv">1</span>, <span class="at">frame =</span> <span class="st">&quot;graduated&quot;</span>,</span>
+<span>  <span class="at">sides =</span> all_sides</span>
+<span>)</span>
 <span>b <span class="ot">&lt;-</span> <span class="fu">zcartography</span>(<span class="fu">zrotate</span>(<span class="fu">zedit</span>(conic, <span class="at">title =</span> <span class="st">&quot;B   Map rotated by 20 degrees&quot;</span>), <span class="dv">20</span>),</span>
-<span>                  <span class="at">labels =</span> <span class="st">&quot;degrees&quot;</span>, <span class="at">interval =</span> <span class="dv">1</span>, <span class="at">frame =</span> <span class="st">&quot;graduated&quot;</span>)</span>
+<span>  <span class="at">labels =</span> <span class="st">&quot;degrees&quot;</span>, <span class="at">interval =</span> <span class="dv">1</span>, <span class="at">frame =</span> <span class="st">&quot;graduated&quot;</span></span>
+<span>)</span>
 <span></span>
 <span><span class="co"># Eastings and northings refer to the unrotated grid in metres.</span></span>
-<span>utm <span class="ot">&lt;-</span> <span class="fu">base_map</span>(<span class="at">projection =</span> <span class="dv">32734</span>, <span class="at">extent =</span> cape, <span class="at">graticule =</span> <span class="cn">FALSE</span>,</span>
-<span>                 <span class="at">title =</span> <span class="st">&quot;C   UTM zone 34S&quot;</span>)</span>
+<span>utm <span class="ot">&lt;-</span> <span class="fu">base_map</span>(</span>
+<span>  <span class="at">projection =</span> <span class="dv">32734</span>, <span class="at">extent =</span> cape, <span class="at">graticule =</span> <span class="cn">FALSE</span>,</span>
+<span>  <span class="at">title =</span> <span class="st">&quot;C   UTM zone 34S&quot;</span></span>
+<span>)</span>
 <span>regional <span class="ot">&lt;-</span> <span class="fu">zcartography</span>(utm, <span class="at">labels =</span> <span class="st">&quot;metres&quot;</span>, <span class="at">metric_interval =</span> <span class="dv">100000</span>, <span class="at">frame =</span> <span class="st">&quot;graduated&quot;</span>)</span>
-<span>zoom <span class="ot">&lt;-</span> <span class="fu">base_map</span>(<span class="at">projection =</span> <span class="dv">32734</span>, <span class="at">extent =</span> cape, <span class="at">graticule =</span> <span class="cn">FALSE</span>,</span>
-<span>                  <span class="at">projected_extent =</span> <span class="fu">c</span>(<span class="dv">200000</span>, <span class="dv">400000</span>, <span class="dv">6120000</span>, <span class="dv">6320000</span>),</span>
-<span>                  <span class="at">title =</span> <span class="st">&quot;D   Cape Peninsula and False Bay&quot;</span>)</span>
+<span>zoom <span class="ot">&lt;-</span> <span class="fu">base_map</span>(</span>
+<span>  <span class="at">projection =</span> <span class="dv">32734</span>, <span class="at">extent =</span> cape, <span class="at">graticule =</span> <span class="cn">FALSE</span>,</span>
+<span>  <span class="at">projected_extent =</span> <span class="fu">c</span>(<span class="dv">200000</span>, <span class="dv">400000</span>, <span class="dv">6120000</span>, <span class="dv">6320000</span>),</span>
+<span>  <span class="at">title =</span> <span class="st">&quot;D   Cape Peninsula and False Bay&quot;</span></span>
+<span>)</span>
 <span>d <span class="ot">&lt;-</span> <span class="fu">zcartography</span>(zoom, <span class="at">labels =</span> <span class="st">&quot;metres&quot;</span>, <span class="at">metric_interval =</span> <span class="dv">50000</span>, <span class="at">frame =</span> <span class="st">&quot;graduated&quot;</span>)</span>
-<span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(a, b, regional, d, <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">font =</span> <span class="dv">10</span>,</span>
-<span>               <span class="at">title =</span> <span class="st">&quot;Coordinate grids along the Cape coast&quot;</span>,</span>
-<span>               <span class="at">caption =</span> <span class="st">&quot;Natural Earth, 1:10 million. Blue shading deepens at 200, 1,000 and 3,000 m.&quot;</span>)</span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(a, b, regional, d,</span>
+<span>  <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">font =</span> <span class="dv">10</span>,</span>
+<span>  <span class="at">title =</span> <span class="st">&quot;Coordinate grids along the Cape coast&quot;</span>,</span>
+<span>  <span class="at">caption =</span> <span class="st">&quot;Natural Earth, 1:10 million. Blue shading deepens at 200, 1,000 and 3,000 m.&quot;</span></span>
+<span>)</span>
 <span><span class="fu">zsave</span>(fig, <span class="st">&quot;boundaries.png&quot;</span>, <span class="dv">200</span>, <span class="dv">210</span>, <span class="at">dpi =</span> <span class="dv">216</span>)</span>
 <span><span class="fu">zsave</span>(fig, <span class="st">&quot;boundaries.pdf&quot;</span>, <span class="dv">200</span>, <span class="dv">210</span>, <span class="at">dpi =</span> <span class="dv">216</span>)</span></code></pre></div>
 </details>
 <p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zbasemap.html"><code>zbasemap()</code></a> &nbsp; <a href="../reference/zcartography.html"><code>zcartography()</code></a> &nbsp; <a href="../reference/zearth.html"><code>zearth()</code></a> &nbsp; <a href="../reference/zearth_data.html"><code>zearth_data()</code></a> &nbsp; <a href="../reference/zedit.html"><code>zedit()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zrotate.html"><code>zrotate()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="cape-relief.html">← Table Mountain and Devil’s Peak</a><a href="label-placement.html">A low south-west of Iceland →</a></div></div></main>
-<footer><span>zplot 2.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

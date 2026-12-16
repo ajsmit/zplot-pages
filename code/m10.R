@@ -1,3 +1,4 @@
+# zplot version 2.1.0
 # The thermal gradient across the Southern Ocean
 # Where does the sea surface temperature change most rapidly from north to
 # south? For each cell we compare the temperatures 2° to the north and 2° to the

@@ -1,3 +1,4 @@
+# zplot version 2.1.0
 # Colour scales for comparing fields
 library(zplot)
 

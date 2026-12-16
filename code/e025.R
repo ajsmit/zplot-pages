@@ -1,3 +1,4 @@
+# zplot version 2.1.0
 # Violin and individual records
 # A violin plot shows the shape of a distribution, but its smooth outline does
 # not show the number of observations. So, we add the individual measurements.

@@ -39,7 +39,8 @@ Cairo. Use <code>zeditable()</code> to retain native cell fills and hatching as 
   width_mm = NULL,
   height_mm = NULL,
   label_report = FALSE,
-  page = getOption("zplot.page")
+  page = getOption("zplot.page"),
+  layout_report = FALSE
 )
 </code></pre>
 
@@ -93,12 +94,40 @@ the reason column lists constraints encountered at candidate positions.</p>
 The default follows <code>options(zplot.page = ...)</code>. Explicit dimensions
 override the corresponding page dimensions.</p>
 </td></tr>
+<tr><td><code id="layout_report">layout_report</code></td>
+<td>
+<p>Use <code>"check"</code> to render a temporary proof in the
+requested format and return measurements without creating or replacing
+<code>file</code>. Use <code>TRUE</code> to save the figure and return the same report.
+Panel origins are relative to the lower left of the page. Frame gaps
+include any axes, headings and guides between neighbouring frames in
+the same grid. The legend gap measures the space from the upper frame
+or mirrored ticks to the bottom of the legend block.
+Negative tick clearance predicts overlap before grid suppresses text.
+<code>shortfall_mm</code> is the overlap. <code>required_span_mm</code> is the estimated
+minimum width or height of the plotting area at the current font,
+limits and tick positions. Check again after resizing. NA denotes
+an unavailable measurement. Checks cover standard panel axes.
+Custom drawings and graduated map frames have separate layouts.
+With automatic guide collection, <code>guides</code> records each comparison
+of two or more guides, the view paths and the reason for keeping
+separate guides when the comparison fails.
+With <code>ncol = "auto"</code>, the arrangements table lists the grids tested
+at the drawing size. The selected row gives the chosen column count.
+Conflicts count standard axes with overlapping ticks. The reason
+column describes failures to fit. Use first_panel to identify each
+grid in a nested layout. For fixed scales, <code>spare_height_mm</code> measures
+the height left after compacting the rows. The suggested grid height
+(<code>try_height_mm</code>) keeps the tallest row. Check the shorter proof
+because the number of ticks and the preferred grid can change.</p>
+</td></tr>
 </table>
 
 
 <h3>Value</h3>
 
-<p>The output path by default, or a label report when requested.
+<p>The output path by default, or the label data frame when requested.
+With layout_report, a list of panels, labels and issues takes precedence.
 Both results are returned invisibly.
 </p>
 
@@ -109,7 +138,7 @@ Both results are returned invisibly.
 zsave(zplot(1:5), output)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.0.0 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0 ]</div></main>
 
 </div>
 </body></html>

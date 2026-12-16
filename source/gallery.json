@@ -1,5 +1,10 @@
 [
   [
+    "depth-records",
+    "Three longitudes at two depths",
+    "Compare monthly temperature records directly from a Zarr array. Both panels use one legend."
+  ],
+  [
     "scenes",
     "Terrain and volumes",
     "Draped surfaces, volume slices, blocks, an isosurface and boreholes"

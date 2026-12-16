@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "v2.0.0", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "v2.1.0", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
@@ -34,11 +34,44 @@ p <- zplot(temperature, panels_at = list(site = c("Bay", "Cape")),
 zsave(p, "stations.png", page = zpage("A4", span = 1), dpi = 300)
 ```
 
+To compare arrangements at a given size, use `ncol = "auto"`. Check the selected row of `arrangements` to see how many panels fit across the page. The calculation uses the destination fonts and the space left for the data after placing headings, axes and guides.
+
+```r
+records <- zplot(temperature, panels_at = list(site = c("Bay", "Cape")),
+                 ncol = "auto", ylab = "Temperature (°C)")
+proof <- zsave(records, "records.png", width = 176, height = 85,
+               layout_report = "check")
+proof$arrangements
+```
+
+The comparison counts axes with overlapping ticks before comparing panel sizes. If a grid of maps leaves unused height, try the selected row’s `try_height_mm` and check the shorter proof. Check annotation placement in `proof$labels` after the grid has been selected. A numeric `ncol` fixes the arrangement across sizes and file formats. Use the same number for PDF and SVG when small differences in font metrics could change the chosen grid. With two panel dimensions, omit `ncol` to preserve the rows and columns of the comparison.
+
 For a whole session, use `options(zplot.page = zpage("A4", columns = 2))`. With 17 mm margins and a 6 mm gutter, one column measures 85 mm on A4 or 87.95 mm on Letter paper. Across both columns the available widths are 176 and 181.9 mm respectively. Explicit dimensions take precedence.
 
 For ordinary Cartesian plots, type size varies with panel width. Ordinary points respond to local crowding and the number of visible observations. Measured symbol sizes and explicit choices keep their assigned values. The default gap of 1.8 mm in regular grids excludes space for axes, legends and alignment. Use `options(zplot.adaptive = FALSE)` for fixed defaults. Maps and mixed layouts have separate spacing rules.
 
 For crowded ordinations, save with `label_report = TRUE` to locate omitted names. Try a wider page or prepare an enlarged view of the affected scores. Check the exported figure at publication size.
+
+## Compare sites at several depths
+
+Which site warms first at each depth? In the simulated records below, `group` identifies the sites and `panels_at` selects the depths. Both panels use the same axes and one legend. The dimensions can appear in any order as long as the coordinates match the array.
+
+```r
+coords <- list(day = 1:6, site = c("Bay", "Cape"), depth = c(5, 55))
+temp <- array(c(17, 18, 20, 21, 20, 19, 16, 16, 17, 19, 21, 20,
+                15, 15, 15, 16, 17, 17, 15, 15, 16, 17, 17, 16),
+              dim = lengths(coords))
+fig <- zplot(temp, coords = coords, group = "site",
+             panels_at = list(depth = c(5, 55)), ncol = "auto",
+             titles = c("5 m", "55 m"), ylab = "Temperature (°C)")
+fig
+proof <- zsave(fig, "depths.pdf", 176, 91, layout_report = "check")
+proof$guides
+```
+
+Use `share = "auto"` to keep each panel’s range and collect matching guides. For maps, a shared colour bar requires the same quantity, units, colour limits and colour rules. To combine compatible field ranges deliberately, use `share = TRUE`. The [NetCDF and Zarr example](gallery/depth-records.html) compares monthly records at two depths and maps temperature in January and July.
+
+When you combine panels with `zfigure(..., share = "auto")`, zplot checks colour bars and group legends separately within each grid. If a panel differs, the guides of that type stay separate. Look in `proof$guides$reason` for the first difference. Recheck the figure after changing a scale or editing a symbol.
 
 ## Reuse plot settings
 
@@ -191,7 +224,7 @@ A symbol at every observation can obscure a densely sampled curve. The [temperat
 ```r
 hour <- seq(0, 24, by = .25)
 temp <- 18 + 1.5 * cos(2*pi*(hour - 15)/24)
-zplot(hour, temp, group = rep("Surface", length(hour)),
+zplot(hour, temp, type = "line", group = rep("Surface", length(hour)),
       xlab = "Hour of day", ylab = zlabel("Temperature", "degC")) |>
     zgroups(c(Surface = "#006963"), markers = TRUE, marker_every = 12,
             symbols = 21, fill = NA, size_mm = 4.7, marker_gap_mm = 0)
@@ -989,7 +1022,7 @@ zfigure(zflame(events, as.Date(c("2010-11-01", "2011-05-01"))),
 
 `zdistribution()` draws histograms, bars, density curves, boxplots and violins, and it also returns the summary values behind each figure. If you have calculated the intervals yourself, use `zribbon()`. For the members of an ensemble, `zensemble()` calculates weighted quantiles. When there are too many points to distinguish, `zbins()` counts them in tiles or hexagons, and `zdense()` saves them as an image while the labels remain editable.
 
-The remaining functions adjust a figure. Add observations and intervals with `zmark()`, change the limits of the axes with `zaxes()`, and edit a panel or layer with `zedit()`. `zgroups()` sets the colour of each group. `zguide()` combines matching keys and `zlink()` gives panels the same range. For a complicated layout, `zmosaic()` accepts figures within figures, unequal widths and empty positions, and `zinset()` adds a small locator map. If you want to edit a small field in an SVG file, use `zeditable()` before saving, and add a `description` for people who use a screen reader.
+The remaining functions adjust a figure. Add observations and intervals with `zmark()`, change the limits of the axes with `zaxes()`, and edit a panel or layer with `zedit()`. `zgroups()` sets the colour of each group. `zguide()` combines matching keys and `zlink()` gives panels the same range. To align a latitude–time field and a station record, use `zfigure(field, record, ncol = 1) |> zlink("x")`. Both panels must use the same time dimension, axis title and scale. For a complicated layout, `zmosaic()` accepts figures within figures, unequal widths and empty positions, and `zinset()` adds a small locator map. If you want to edit a small field in an SVG file, use `zeditable()` before saving, and add a `description` for people who use a screen reader.
 
 Every figure in the [gallery](gallery/index.html) has its own R script. You will need **heatwaveR** for the heatwaves and **vegan** for the dune meadows, as well as the optional packages for maps and graphics.
 

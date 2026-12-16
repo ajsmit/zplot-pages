@@ -52,7 +52,13 @@ set by <code>zplot()</code> or <code>zmap()</code>, including panels with a shar
 </td></tr>
 <tr><td><code id="ncol">ncol</code></td>
 <td>
-<p>Number of panels per row.</p>
+<p>Number of panels per row. Use <code>"auto"</code> to compare regular
+grids at the drawing size. The comparison preserves panel order and
+excludes grids with insufficient space for axes and titles. It favours
+fewer axes with overlapping ticks, then less overlap in millimetres. Ties
+favour the longest minimum panel side, then the largest total plotting
+area, then fewer columns. The comparison excludes annotation placement
+and custom map frames. Set a number to keep the same grid at every size.</p>
 </td></tr>
 <tr><td><code id="title">title</code>, <code id="subtitle">subtitle</code>, <code id="caption">caption</code></td>
 <td>
@@ -60,7 +66,17 @@ set by <code>zplot()</code> or <code>zmap()</code>, including panels with a shar
 </td></tr>
 <tr><td><code id="share">share</code></td>
 <td>
-<p>Share a colour bar across fields or measured marks with the same palette and label.
+<p>Use <code>"auto"</code> to collect equivalent colour bars and group
+legends without changing the data or scale limits. All participating
+panels in the grid must agree for each type of guide. Colour bars
+require matching quantities, known units, conventions and colour rules.
+For unnamed arrays supply a descriptive label and units. A group
+legend requires matching column or dimension names, levels and styles.
+For grouping vectors, declare the grouping variable with
+<code>zdeclare(p, convention = list(group = "site"))</code>. Adaptive symbol
+sizes can vary across panels. Use a common <code>size_mm</code> in <code>zgroups()</code>
+to share a legend for such symbols.
+Use <code>TRUE</code> to combine colour ranges across compatible fields.
 Marks must use the same limits and units as the combined scale.
 Set identical explicit limits or leave all field limits automatic.
 Fields with matching pattern styles and labels share a pattern key.
@@ -132,7 +148,7 @@ q &lt;- zplot(signal, coords = axes, at = list(x = 2, y = 2))
 zfigure(maps, q, ncol = 2, font = 9)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.0.0 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0 ]</div></main>
 
 </div>
 </body></html>

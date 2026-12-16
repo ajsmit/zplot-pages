@@ -24,6 +24,16 @@ class Check(HTMLParser):
                 self.links.append(row[k])
 
 pages={f.resolve():Check(f) for f in Path('.').rglob('*.html') if 'source' not in f.parts}
+package = json.loads(Path("source/package.json").read_text())
+version = package["version"]
+assert package["revision"] == "v" + version
+for path in pages:
+    assert f"<footer><span>zplot {version} ·" in path.read_text(), path
+for name in ("design.html", "guide.html", "tutorials/t03.html"):
+    refs = re.findall(r'v\d+\.\d+\.\d+(?:\.\d+)?', Path(name).read_text())
+    assert package["revision"] in refs, (name, refs)
+for name in ("course", "examples", "atlas", "gallery"):
+    assert Path(name + ".zip").is_file(), name
 statement = Path('source/statement.txt').read_text().strip()
 assert statement and statement in Path('README.md').read_text()
 for name in ('index.html', 'guide.html', 'design.html'):
@@ -89,6 +99,7 @@ for archive in Path('.').glob('*.zip'):
             assert Path('source' if item.endswith('.sh') else 'code',item).read_bytes()==z.read(item)
 exports = Path('source/exports.txt').read_text().splitlines()
 for script in Path("code").glob("*.R"):
+    assert script.read_text().startswith(f"# zplot version {version}\n"), script
     assert "zpanels(" not in script.read_text(), script
 assert {p.stem for p in Path("reference").glob("*.html")} == set(exports) | {"index"}
 assert all(any(link.endswith("strokes.html") for link in page.links)

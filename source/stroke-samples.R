@@ -1,4 +1,4 @@
-# Run from the website root with zplot 1.5.0 installed.
+# Run from the website root with the package version in source/package.json.
 template <- readLines("code/stroke-sample.R")
 for (head in c("stealth", "triangle", "open", "curved")) {
     for (weight in c("light", "standard", "heavy")) {

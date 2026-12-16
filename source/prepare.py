@@ -5,6 +5,7 @@ from pathlib import Path
 def comment(text):
     return textwrap.fill(text, 80, initial_indent='# ', subsequent_indent='# ')
 
+version = json.loads(Path("source/package.json").read_text())["version"]
 entries = []
 for src in sorted(Path('source').glob('*.Rmd')):
     common = {}
@@ -39,7 +40,7 @@ for i, lesson in enumerate(json.loads(Path("source/lessons.json").read_text()), 
     code = f"# {lesson[0]}\nlibrary(zplot)\n\n# {lesson[2]}\n{lesson[4]}\n\n# {lesson[5]}\n{lesson[7]}\n"
     code += f'\nzsave(fig, "{key}.png", 176, 115, dpi = 180)\n\n{comment(lesson[9])}\n{lesson[10]}\n'
     if len(lesson) > 13:
-        code += '\n# Use zplot 2.0.0 for the comparisons below.\n'
+        code += '\n# Use zplot ' + version + ' for the comparisons below.\n'
         code += 'if (all(c("panels_at", "panels_index") %in% names(formals(zplot)))) {\n'
         for section in lesson[13]:
             name = f'lesson{i:02}-{section["key"]}.png'
@@ -52,5 +53,5 @@ for i, lesson in enumerate(json.loads(Path("source/lessons.json").read_text()), 
                 body = (f'if ({test}) {{\n' + textwrap.indent(body, '  ') +
                         '\n} else {\n  message("For ' + name + ' install ' + ', '.join(packages) + '.")\n}')
             code += textwrap.indent('\n# ' + section['heading'] + '\n' + body + '\n', '  ')
-        code += '} else {\n  message("For the extra comparisons, use zplot 2.0.0 linked in Lesson 3.")\n}\n'
+        code += '} else {\n  message("For the extra comparisons, use zplot ' + version + ' linked in Lesson 3.")\n}\n'
     Path(f"code/{key}.R").write_text(code)

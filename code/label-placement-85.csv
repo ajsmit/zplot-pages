@@ -1,21 +1,21 @@
-"panel","type","label","status","reason","x_mm","y_mm"
-1,"coordinate","35°W","skipped","wind barb",NA,NA
-1,"coordinate","30°W","placed","",18.1166313723167,8.46484316793606
-1,"coordinate","25°W","placed","",28.4319516316181,8.62979370042743
-1,"coordinate","20°W","placed","",38.6816648078426,9.03382601962022
-1,"coordinate","15°W","placed","",49.5398369942034,5.38361285299651
-1,"coordinate","10°W","skipped","panel edge",NA,NA
-1,"coordinate","58°N","placed","",8.13841679222715,5.844187039527
-1,"coordinate","60°N","placed","",14.263859779921,12.664514388646
-1,"coordinate","62°N","skipped","wind barb",NA,NA
-1,"coordinate","64°N","placed","",17.2339804317333,28.3345540107161
-1,"coordinate","66°N","skipped","wind barb",NA,NA
-1,"coordinate","68°N","placed","",15.3285314679436,45.1133866505086
-1,"contour","1000","skipped","wind barb, station, fixed name, coordinate label, line crossing",NA,NA
-1,"contour","1008","skipped","station, wind barb, fixed name, coordinate label",NA,NA
-1,"contour","992","placed","",27.5114424989484,31.7673025507465
-1,"contour","984","skipped","wind barb, fixed name, coordinate label, station, contour label",NA,NA
-1,"contour","976","skipped","wind barb, fixed name, coordinate label",NA,NA
-1,"contour","1008","skipped","wind barb, coordinate label",NA,NA
-1,"name","Reykjavik","fixed","",38.1049994928306,16.741334423665
-1,"name","Akureyri","placed","",44.895511365492,42.370310540981
+"panel","type","label","status","reason","x_mm","y_mm","view"
+1,"coordinate","35°W","placed","",8.08046942753788,6.40574434080118,"1"
+1,"coordinate","30°W","placed","",20.3661395651098,9.0402653871477,"1"
+1,"coordinate","25°W","placed","",32.0261952916073,9.13189024292567,"1"
+1,"coordinate","20°W","placed","",43.5911667067682,10.0663919037107,"1"
+1,"coordinate","15°W","placed","",55.8901033888022,5.55805603323785,"1"
+1,"coordinate","10°W","skipped","panel edge",NA,NA,"1"
+1,"coordinate","58°N","skipped","coordinate label",NA,NA,"1"
+1,"coordinate","60°N","placed","",8.74092473815078,15.8940289129079,"1"
+1,"coordinate","62°N","skipped","wind barb",NA,NA,"1"
+1,"coordinate","64°N","placed","",18.983568688949,32.0219743269653,"1"
+1,"coordinate","66°N","skipped","wind barb",NA,NA,"1"
+1,"coordinate","68°N","placed","",16.5408656941947,50.9928858319519,"1"
+1,"contour","1000","skipped","wind barb, station, fixed name, coordinate label",NA,NA,"1"
+1,"contour","1008","placed","",30.9707170667073,45.6132225241593,"1"
+1,"contour","992","skipped","wind barb, station, fixed name, coordinate label",NA,NA,"1"
+1,"contour","984","placed","",31.8998935575848,30.9655563771976,"1"
+1,"contour","976","placed","",24.7314039029279,17.853135208734,"1"
+1,"contour","1008","skipped","wind barb, coordinate label",NA,NA,"1"
+1,"name","Reykjavik","fixed","",42.4274516957401,20.383998142814,"1"
+1,"name","Akureyri","placed","",52.1308647224983,46.1383417086552,"1"

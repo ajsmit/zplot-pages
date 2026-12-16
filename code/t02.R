@@ -1,3 +1,4 @@
+# zplot version 2.1.0
 # The order of observations along a transect
 library(zplot)
 

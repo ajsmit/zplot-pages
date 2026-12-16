@@ -39,7 +39,9 @@ function processMathHTML() {
   secondary_title = NULL,
   minor = FALSE,
   xlabels = NULL,
-  ylabels = NULL
+  ylabels = NULL,
+  xlab = NULL,
+  ylab = NULL
 )
 </code></pre>
 
@@ -85,6 +87,11 @@ the axis. Name the positions to supply custom labels.</p>
 <p>Strings or expressions from <code>ztex()</code> or
 grDevices::plotmath, one per explicit tick position.</p>
 </td></tr>
+<tr><td><code id="xlab">xlab</code>, <code id="ylab">ylab</code></td>
+<td>
+<p>Axis titles. Use an empty string to remove a title.
+Changing a title leaves the tick labels in place.</p>
+</td></tr>
 </table>
 
 
@@ -100,7 +107,7 @@ in the original panel. Invalid logarithms interrupt paths.
 <pre><code class='language-R'>zaxes(zplot(1:100), yscale = "log10")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.0.0 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0 ]</div></main>
 
 </div>
 </body></html>
