@@ -35,6 +35,55 @@ The interval is about 91 m long. In the profile, several narrow intervals can oc
 
 A row with equal start and end distances marks a point intersection. Concealment describes the mapped fault trace. The fault depth and dip remain unknown along this route, so the profile shows only the intersections at the surface. Use borehole surveys and measured lithological intervals with [zsection()](../reference/zsection.html) to examine subsurface observations.
 
+## Which part of the route should we enlarge?
+
+Look for the short Mauna Loa interval near 69 km on the A3 sheet. Can you distinguish both boundaries? Measure the space available on the exported page before changing the grid spacing or the line widths.
+
+```r
+proof <- zsave(art, "check.pdf", 297, 420, layout_report = "check")
+subset(proof$profiles, crowded)
+```
+
+The check uses the dimensions of the profile inside the sheet. The horizontal length of the Mauna Loa interval is about 0.11 mm. For two successive fault marks, zplot subtracts half of each stroke width from the distance between their centres. A negative gap means the strokes overlap horizontally.
+
+The default clearance of 0.5 mm is a printing preference. Adjust `clearance_mm` in [zprofile()](../reference/zprofile.html) to suit the paper and the intended viewing distance. With the default setting, the A3 check flags five short intervals and one gap between fault marks. Only complete visible intervals contribute to the check. An isolated polygon contact has zero length and appears in `section$intersections` with `kind = "contact"`.
+
+## Compare the proposed enlargements
+
+Let's prepare a separate figure 210 mm wide and 180 mm high. The upper panel shows the full route and the lower panel shows the selected range. Use the same page dimensions for the trial and the final export.
+
+```r
+trial <- zenlarge(section, 210, 180)
+trial$candidates
+subset(trial$index, crowded)
+zenlarge(section, 210, 180, x = c(119, 130))$candidates
+```
+
+The starting distances refer to A throughout. [zenlarge()](../reference/zenlarge.html) groups neighbouring warnings and tests up to five ranges. Each trial measures the two panels at the requested size. The recovered count includes only features that now have enough horizontal space. The unresolved count includes warnings outside the selected range.
+
+Choose the area you wish to discuss. For the fault traces on the eastern side of the island, I used 119 to 130 km. Compare the solid and dashed marks near 125 km.
+
+```r
+pair <- zenlarge(section, x = c(119, 130), approve = TRUE)
+report <- zsave(pair, "east.pdf", 210, 180, layout_report = TRUE)
+subset(report$profiles, panel == 2)
+```
+
+<figure><a href="../print/hawaii-profile-east.pdf"><img src="../img/hawaii-profile-east.png" alt="Profile across Hawaiʻi with the 119 to 130 km section enlarged below the overview."></a><figcaption>Eastern detail. The blue and orange intervals show terrain attributed to Kīlauea and Mauna Loa. Dashed marks indicate concealed faults. <a href="../print/hawaii-profile-east.pdf">Download the eastern PDF</a>.</figcaption></figure>
+
+The short blue interval near 122.5 km occupies about 1.44 mm in the detail. The horizontal gap between the two concealed fault marks near 125 km increases to about 5.80 mm. Check the distances in the intersections table if two traces coincide. Enlarging the figure cannot separate marks at the same distance.
+
+What happened to the warning near 69 km? The eastern detail excludes that part of the route. Choose a second range on the western side.
+
+```r
+west <- zenlarge(section, x = c(65, 73), approve = TRUE)
+zsave(west, "west.pdf", 210, 180)
+```
+
+<figure><a href="../print/hawaii-profile-west.pdf"><img src="../img/hawaii-profile-west.png" alt="Western detail with the short Mauna Loa interval between two Hualālai intervals."></a><figcaption>Western detail from 65 to 73 km. The short orange interval near 69 km measures about 2.12 mm on the exported page. <a href="../print/hawaii-profile-west.pdf">Download the western PDF</a>.</figcaption></figure>
+
+Both details retain fivefold vertical exaggeration and the EGM2008 datum. Try comparing `pair$panels[[2]]$transect` with `section$transect`. The enlargement uses the original samples. The extra detail in the coloured line comes from the polygon boundaries.
+
 ## What if you have only bathymetry?
 
 Use the depth grid from the same archive. In that file, depth increases downwards and the land cells are missing. Keep the route unchanged.

@@ -92,4 +92,20 @@ art <- zsheet(map, "Across the island of Hawaiʻi",
   caption = "NOAA ETOPO 2022   /   500 m grid    •    Sherrod et al., USGS SIM 3143    •    WGS 84 / UTM 5N    •    Surface colours indicate volcanoes. Short strokes mark intersections with faults."
 )
 zsave(art, "hawaii-profile.png", 297, 420, dpi = 155)
-zsave(art, "hawaii-profile.pdf", 297, 420, dpi = 400)
+proof <- zsave(art, "hawaii-profile.pdf", 297, 420, dpi = 400, layout_report = TRUE)
+
+# Check printed separations in millimetres on the actual A3 sheet.
+print(subset(proof$profiles, crowded))
+print(zenlarge(section, 210, 180)$candidates)
+
+# Review two ranges in kilometres from A at the intended export size.
+for (name in c("east", "west")) {
+  bounds <- if (name == "east") c(119, 130) else c(65, 73)
+  trial <- zenlarge(section, 210, 180, x = bounds)
+  print(trial$candidates)
+  pair <- zenlarge(section, x = bounds, approve = TRUE)
+  file <- paste0("hawaii-profile-", name)
+  report <- zsave(pair, paste0(file, ".pdf"), 210, 180, layout_report = TRUE)
+  print(subset(report$profiles, panel == 2))
+  zsave(pair, paste0(file, ".png"), 210, 180, dpi = 200)
+}

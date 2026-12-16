@@ -141,3 +141,8 @@ for k in ("hawaii-depth", "hawaii-geology", "hawaii-profile"):
     assert sha256(Path("data/hawaii-maps.zip").read_bytes()).hexdigest() in Path(f"code/{k}.R").read_text()
 assert sha256(Path("data/hawaii-height.tif").read_bytes()).hexdigest() in Path("code/hawaii-profile.R").read_text()
 print(len(pages),'pages and',sum(len(c.links) for c in pages.values()),'links and asset references checked locally.')
+
+for side in ("east", "west"):
+    profile = Path("gallery/hawaii-profile.html").read_text()
+    for path in (f"img/hawaii-profile-{side}.png", f"print/hawaii-profile-{side}.pdf"):
+        assert "../" + path in profile and Path(path).is_file()
