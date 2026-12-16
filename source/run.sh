@@ -33,6 +33,7 @@ for file in "$@"; do
     if test "$key" = marker-joins; then
       mv "$work"/marker-joins-85.png img/
     fi
+    if test "$key" = tybee; then mv "$work/tybee.csv" code/; fi
     if test "$key" = label-placement; then
       mv "$work"/label-placement*.csv code/
       mv "$work"/label-placement-85.png img/

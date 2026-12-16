@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soundings across Tybee Roads · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="paper wide"><span class="tag">Gallery   /   05</span><h1>Soundings across Tybee Roads</h1><p class="lead">Measured depths from the 1974 NOAA survey over an interpolated depth grid. The box outlines the enlarged area.</p><figure><a href="../img/tybee.png"><img src="../img/tybee.png" alt="Soundings across Tybee Roads. Measured depths from the 1974 NOAA survey over an interpolated depth grid. The box outlines the enlarged area."></a></figure><div class="tools"><a class="button" href="../print/tybee.pdf" download>Publication PDF ↓</a></div><h2 id="which-depths-did-the-surveyors-measure">Which depths did the surveyors measure?</h2>
+<p>Look at the dark channel. The numbers mark individual soundings. The blue shading gives estimated depths between observations, and the thin lines follow the 2, 5, 8 and 11 m contours of the grid. Both use metres below mean low water. The survey dates from 1974. Use this historical example for scientific illustration only. Never use the map for navigation.</p>
+<p>The complete script downloads <a href="https://www.ngdc.noaa.gov/nos/H08001-H10000/H09459.html">NOAA survey H09459</a> and checks the file against its SHA-256 checksum. You'll need <strong>sf</strong> and <strong>digest</strong>. Keep the original line number as an identifier so you can trace any printed value to the survey file.</p>
+<h2 id="separate-the-observations-from-the-grid">Separate the observations from the grid</h2>
+<p>The <a href="https://www.ngdc.noaa.gov/mgg/dat/geodas/docs/hyd93.htm">HYD93 format</a> stores depths as tenths of a metre. We retain depth records with cartographic code 711. The <a href="https://data.ngdc.noaa.gov/platforms/ocean/nos/coast/H08001-H10000/H09459/GEODAS/H09459_h93.htm">file documentation</a> distinguishes the original survey datum from the North American Datum of 1983 used for the archived positions. Transform the archived coordinates to Universal Transverse Mercator zone 17N (EPSG 26917) before measuring distances in metres.</p>
+<p>The rectangle spans 3 km from west to east and 2.1 km from south to north. It contains 2,035 soundings. To estimate a depth at each grid centre, we weight observations within 112 m by inverse distance raised to the power 1.5. The grid spacing is 20 m. Where positions coincide, we use their mean for interpolation and retain the separate records for labelling. A finer grid cannot add information between survey lines. Try reducing the search radius and look for gaps in coverage.</p>
+<h2 id="compare-the-printed-sizes">Compare the printed sizes</h2>
+<p>Run the script below, then compare two proofs. The check records where each number would appear without writing a file.</p>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>coverage <span class="ot">&lt;-</span> <span class="cf">function</span>(width, height) {</span>
+<span>  proof <span class="ot">&lt;-</span> <span class="fu">zsave</span>(map, <span class="st">&quot;proof.pdf&quot;</span>, width, height, <span class="at">layout_report =</span> <span class="st">&quot;check&quot;</span>)</span>
+<span>  <span class="fu">with</span>(proof<span class="sc">$</span>soundings, <span class="fu">table</span>(status, reason))</span>
+<span>}</span>
+<span><span class="fu">coverage</span>(<span class="dv">90</span>, <span class="dv">100</span>)</span>
+<span><span class="fu">coverage</span>(<span class="dv">180</span>, <span class="dv">160</span>)</span></code></pre></div>
+<p>The type size and 11 mm separation stay fixed on paper. By default, <a href="../reference/zsoundings.html">zsoundings()</a> considers shallower observations first. If a number would cross a contour or another reserved feature, the record remains in the report. Its position stays fixed. To prioritise particular surveys, supply a numeric priority per observation. Larger values take precedence.</p>
+<h2 id="choose-the-area-to-enlarge">Choose the area to enlarge</h2>
+<p><a href="../reference/zenlarge.html">zenlarge()</a> tries up to four areas with many omitted labels. Each trial uses the intended paper size. Compare the number of newly visible records with the number lost when the frame displaces labels. Counts refer to distinct observations across the two panels. Several observations may have the same depth.</p>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>plan<span class="sc">$</span>candidates</span>
+<span>area <span class="ot">&lt;-</span> <span class="fu">zenlarge</span>(map, <span class="dv">210</span>, <span class="dv">345</span>,</span>
+<span>  <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">514700</span>, <span class="dv">515660</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">3544310</span>, <span class="dv">3544980</span>)</span>
+<span>)</span>
+<span>area<span class="sc">$</span>candidates</span></code></pre></div>
+<p>We chose a rectangle across both slopes of the channel. Inspect the bounds in metres before setting <code>approve = TRUE</code>. To find a printed depth in the source data, match its identifier in <code>proof$soundings</code> to <code>d$id</code>. The same record can appear in both panels. Font metrics vary by device, so check the final PDF separately from the screen image.</p>
+<p><a href="../code/tybee.csv">Download the PDF placement report</a> to compare the two panels by identifier. The report contains one row per observation per panel. The coordinates <code>x_mm</code> and <code>y_mm</code> give positions relative to the lower left of each plotting area.</p>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>shown <span class="ot">&lt;-</span> <span class="fu">subset</span>(proof<span class="sc">$</span>soundings, status <span class="sc">==</span> <span class="st">&quot;placed&quot;</span>)</span>
+<span><span class="fu">table</span>(shown<span class="sc">$</span>panel)</span>
+<span><span class="fu">length</span>(<span class="fu">unique</span>(shown<span class="sc">$</span>id))</span></code></pre></div>
+<div class="tools"><a class="button" href="../code/tybee.R" download>Download R script ↓</a><a class="button" href="../img/tybee.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0.9007</span></span>
+<span><span class="co"># Historical survey H09459 (1974). For research and illustration only.</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span><span class="fu">library</span>(sf)</span>
+<span></span>
+<span>file <span class="ot">&lt;-</span> <span class="st">&quot;H09459.a93.gz&quot;</span></span>
+<span><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(file)) {</span>
+<span>  file <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.gz&quot;</span>)</span>
+<span>  <span class="fu">download.file</span>(<span class="st">&quot;https://data.ngdc.noaa.gov/platforms/ocean/nos/coast/H08001-H10000/H09459/GEODAS/H09459.a93.gz&quot;</span>, file, <span class="at">mode =</span> <span class="st">&quot;wb&quot;</span>)</span>
+<span>}</span>
+<span><span class="fu">stopifnot</span>(digest<span class="sc">::</span><span class="fu">digest</span>(<span class="at">file =</span> file, <span class="at">algo =</span> <span class="st">&quot;sha256&quot;</span>) <span class="sc">==</span></span>
+<span>  <span class="st">&quot;0ae9e9eca08b1512cb6263283d3b9e42dbbd07a956d14e57c3b4d4dac207d14a&quot;</span>)</span>
+<span>read_survey <span class="ot">&lt;-</span> <span class="cf">function</span>(file) {</span>
+<span>  con <span class="ot">&lt;-</span> <span class="fu">gzfile</span>(file)</span>
+<span>  <span class="fu">on.exit</span>(<span class="fu">close</span>(con))</span>
+<span>  z <span class="ot">&lt;-</span> <span class="fu">readLines</span>(con)</span>
+<span>  d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span>    <span class="at">id =</span> <span class="fu">seq_along</span>(z), <span class="at">lon =</span> <span class="fu">as.numeric</span>(<span class="fu">substr</span>(z, <span class="dv">18</span>, <span class="dv">27</span>)) <span class="sc">/</span> <span class="dv">1</span>e6,</span>
+<span>    <span class="at">lat =</span> <span class="fu">as.numeric</span>(<span class="fu">substr</span>(z, <span class="dv">9</span>, <span class="dv">17</span>)) <span class="sc">/</span> <span class="dv">1</span>e6, <span class="at">depth =</span> <span class="fu">as.numeric</span>(<span class="fu">substr</span>(z, <span class="dv">28</span>, <span class="dv">33</span>)) <span class="sc">/</span> <span class="dv">10</span></span>
+<span>  )</span>
+<span>  d[<span class="fu">substr</span>(z, <span class="dv">34</span>, <span class="dv">37</span>) <span class="sc">==</span> <span class="st">&quot;0711&quot;</span>, ]</span>
+<span>}</span>
+<span>d <span class="ot">&lt;-</span> <span class="fu">read_survey</span>(file)</span>
+<span>xy <span class="ot">&lt;-</span> <span class="fu">st_coordinates</span>(<span class="fu">st_transform</span>(<span class="fu">st_as_sf</span>(d, <span class="at">coords =</span> <span class="fu">c</span>(<span class="st">&quot;lon&quot;</span>, <span class="st">&quot;lat&quot;</span>), <span class="at">crs =</span> <span class="dv">4269</span>), <span class="dv">26917</span>))</span>
+<span>d<span class="sc">$</span>x <span class="ot">&lt;-</span> <span class="fu">round</span>(xy[, <span class="dv">1</span>], <span class="dv">2</span>)</span>
+<span>d<span class="sc">$</span>y <span class="ot">&lt;-</span> <span class="fu">round</span>(xy[, <span class="dv">2</span>], <span class="dv">2</span>)</span>
+<span>d <span class="ot">&lt;-</span> <span class="fu">subset</span>(d, x <span class="sc">&gt;=</span> <span class="dv">513000</span> <span class="sc">&amp;</span> x <span class="sc">&lt;=</span> <span class="dv">516000</span> <span class="sc">&amp;</span> y <span class="sc">&gt;=</span> <span class="dv">3543600</span> <span class="sc">&amp;</span> y <span class="sc">&lt;=</span> <span class="dv">3545700</span>)</span>
+<span><span class="fu">stopifnot</span>(<span class="fu">nrow</span>(d) <span class="sc">==</span> <span class="dv">2035</span>)</span>
+<span></span>
+<span>sea <span class="ot">&lt;-</span> <span class="fu">colorRampPalette</span>(<span class="fu">c</span>(<span class="st">&quot;#F6E7C4&quot;</span>, <span class="st">&quot;#C0E2DA&quot;</span>, <span class="st">&quot;#71C0C5&quot;</span>, <span class="st">&quot;#388CA7&quot;</span>, <span class="st">&quot;#15517A&quot;</span>))</span>
+<span>map <span class="ot">&lt;-</span> <span class="fu">zgrid</span>(d<span class="sc">$</span>x, d<span class="sc">$</span>y, d<span class="sc">$</span>depth, <span class="fu">seq</span>(<span class="dv">513010</span>, <span class="dv">515990</span>, <span class="dv">20</span>), <span class="fu">seq</span>(<span class="dv">3543610</span>, <span class="dv">3545690</span>, <span class="dv">20</span>),</span>
+<span>  <span class="at">method =</span> <span class="st">&quot;idw&quot;</span>, <span class="at">radius =</span> <span class="dv">112</span>, <span class="at">duplicate =</span> <span class="st">&quot;mean&quot;</span>, <span class="at">power =</span> <span class="fl">1.5</span>, <span class="at">units =</span> <span class="st">&quot;m&quot;</span>,</span>
+<span>  <span class="at">cmap =</span> <span class="fu">sea</span>(<span class="dv">128</span>), <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">14</span>), <span class="at">aspect =</span> <span class="st">&quot;equal&quot;</span>, <span class="at">contours =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">11</span>),</span>
+<span>  <span class="at">contour_colour =</span> <span class="st">&quot;#17587994&quot;</span>, <span class="at">contour_width =</span> <span class="fl">.18</span>, <span class="at">interpolate =</span> <span class="st">&quot;bilinear&quot;</span>,</span>
+<span>  <span class="at">xlab =</span> <span class="st">&quot;Easting (m)&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Northing (m)&quot;</span>, <span class="at">title =</span> <span class="st">&quot;Tybee Roads   /   1974&quot;</span>,</span>
+<span>  <span class="at">label =</span> <span class="st">&quot;Depth below mean low water (m)&quot;</span></span>
+<span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zdeclare</span>(<span class="at">crs =</span> <span class="dv">26917</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zsoundings</span>(d<span class="sc">$</span>x, d<span class="sc">$</span>y, d<span class="sc">$</span>depth, <span class="st">&quot;Mean low water&quot;</span>, <span class="at">id =</span> d<span class="sc">$</span>id, <span class="at">size =</span> <span class="dv">7</span>, <span class="at">spacing_mm =</span> <span class="dv">11</span>)</span>
+<span></span>
+<span>plan <span class="ot">&lt;-</span> <span class="fu">zenlarge</span>(map, <span class="dv">210</span>, <span class="dv">345</span>)</span>
+<span><span class="fu">print</span>(plan<span class="sc">$</span>candidates)</span>
+<span>pair <span class="ot">&lt;-</span> <span class="fu">zenlarge</span>(map, <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">514700</span>, <span class="dv">515660</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">3544310</span>, <span class="dv">3544980</span>), <span class="at">approve =</span> <span class="cn">TRUE</span>)</span>
+<span>proof <span class="ot">&lt;-</span> <span class="fu">zsave</span>(pair, <span class="st">&quot;tybee.pdf&quot;</span>, <span class="dv">210</span>, <span class="dv">345</span>, <span class="at">layout_report =</span> <span class="cn">TRUE</span>)</span>
+<span><span class="fu">write.csv</span>(proof<span class="sc">$</span>soundings, <span class="st">&quot;tybee.csv&quot;</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span><span class="fu">print</span>(<span class="fu">with</span>(proof<span class="sc">$</span>soundings, <span class="fu">table</span>(panel, reason)))</span>
+<span><span class="fu">zsave</span>(pair, <span class="st">&quot;tybee.png&quot;</span>, <span class="dv">210</span>, <span class="dv">345</span>, <span class="at">dpi =</span> <span class="dv">165</span>)</span></code></pre></div>
+</details>
+<p class="fine">You will also need digest, sf. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zdeclare.html"><code>zdeclare()</code></a> &nbsp; <a href="../reference/zenlarge.html"><code>zenlarge()</code></a> &nbsp; <a href="../reference/zgrid.html"><code>zgrid()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zsoundings.html"><code>zsoundings()</code></a></div><div class="pager"><a href="hawaii-profile.html">← Across the island of Hawaiʻi</a><a href="field-section.html">From outcrop to borehole →</a></div></div></main>
+<footer><span>zplot 2.1.0.9007 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

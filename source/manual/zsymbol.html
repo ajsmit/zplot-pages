@@ -39,7 +39,8 @@ dip direction is converted to strike before projection.
   strike = NA_real_,
   dip = NA_real_,
   dip_direction = NULL,
-  label = NULL
+  label = NULL,
+  key = FALSE
 )
 </code></pre>
 
@@ -72,11 +73,22 @@ These use vector strokes and require no icon font.</p>
 </td></tr>
 <tr><td><code id="strike">strike</code>, <code id="dip">dip</code>, <code id="dip_direction">dip_direction</code></td>
 <td>
-<p>Orientation in degrees.</p>
+<p>For bedding or foliation give strike clockwise
+from grid north on planar maps or true north for longitude and latitude.
+Dip is between zero and 90 degrees. Alternatively give the dip direction
+clockwise from north. Supply bearings in the coordinate system of the map.
+A horizontal plane requires no bearing. An unknown dip leaves a strike line.</p>
 </td></tr>
 <tr><td><code id="label">label</code></td>
 <td>
 <p>Optional labels.</p>
+</td></tr>
+<tr><td><code id="key">key</code></td>
+<td>
+<p>Include a symbol key in the panel or automatic sheet key.
+A short tick indicates bedding dip, an open chevron indicates foliation.
+Vertical planes have marks on both sides. A circled cross indicates
+horizontal bedding and a circled bar indicates horizontal foliation.</p>
 </td></tr>
 </table>
 
@@ -95,7 +107,7 @@ These use vector strokes and require no icon font.</p>
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9006 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9007 ]</div></main>
 
 </div>
 </body></html>

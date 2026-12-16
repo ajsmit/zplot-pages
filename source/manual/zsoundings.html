@@ -1,0 +1,114 @@
+<!DOCTYPE html><html><head><title>R: Label surveyed depths at their observation positions</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zsoundings {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Label surveyed depths at their observation positions</h2>
+
+<h3>Description</h3>
+
+<p>Supply measured depths in metres, positive down from one stated datum.
+The shallowest observation has first choice of space by default. Ties
+follow input order. Text stays centred at the observation. Overlapping
+soundings are omitted from the drawing and retained in the report.
+Selection is for scientific illustration only. Never use for navigation.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zsoundings(
+  plot,
+  x,
+  y,
+  depth,
+  datum,
+  id = NULL,
+  priority = NULL,
+  spacing_mm = 9,
+  digits = 1,
+  size = 8,
+  colour = "#102F45",
+  halo = "#FFFFFFE0"
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>A map panel.</p>
+</td></tr>
+<tr><td><code id="x">x</code>, <code id="y">y</code></td>
+<td>
+<p>Coordinates in the map input system. Alternatively supply an
+sf point table as x, omit y and name the depth column.</p>
+</td></tr>
+<tr><td><code id="depth">depth</code></td>
+<td>
+<p>Non-negative depths in metres. Missing depths remain unlabelled.</p>
+</td></tr>
+<tr><td><code id="datum">datum</code></td>
+<td>
+<p>Vertical reference shared by the observations.</p>
+</td></tr>
+<tr><td><code id="id">id</code></td>
+<td>
+<p>Optional unique identifiers or an sf column name.</p>
+</td></tr>
+<tr><td><code id="priority">priority</code></td>
+<td>
+<p>Optional numeric priorities, highest first, or an sf column.</p>
+</td></tr>
+<tr><td><code id="spacing_mm">spacing_mm</code></td>
+<td>
+<p>Minimum distance on paper between labelled positions.</p>
+</td></tr>
+<tr><td><code id="digits">digits</code></td>
+<td>
+<p>Number of decimal places for display, from zero to three.</p>
+</td></tr>
+<tr><td><code id="size">size</code></td>
+<td>
+<p>Text size in points.</p>
+</td></tr>
+<tr><td><code id="colour">colour</code>, <code id="halo">halo</code></td>
+<td>
+<p>Ink and outline colours.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A map. Use <code>zsave()</code> with layout_report to obtain the soundings
+table with source identifiers, original depths, plotted positions in
+millimetres and reasons for omission. Use <code>zenlarge()</code> to compare areas.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>p &lt;- zplot(matrix(1:25, 5), coords=list(lat=1:5, lon=1:5))
+zsoundings(p, c(2, 3), c(2, 4), c(9.1, 12.6), datum="Mean sea level")
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9007 ]</div></main>
+
+</div>
+</body></html>

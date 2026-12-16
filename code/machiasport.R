@@ -1,3 +1,4 @@
+# zplot version 2.1.0.9007
 # C-501, USGS SIR 2009-5120, Appendix 5, Table 5G-1.
 library(zplot)
 fractures <- data.frame(
@@ -11,7 +12,8 @@ route <- rbind(c(0, 0), 11 * c(sin(az), cos(az)))
 below_ground <- c(11.10, 24.37, 32.43, 33.19) * .3048
 collar <- 3.3 * .3048
 survey <- zborehole(c(0, 0, collar), c(0, fractures$depth), 77,
-  section = route, tvd = c(0, collar + below_ground))
+  section = route, tvd = c(0, collar + below_ground)
+)
 panel <- zsection(survey,
   structures = fractures, trace_m = 1.45, datum = "m relative to ground",
   title = "Machiasport   /   Borehole C-501"
@@ -23,8 +25,11 @@ panel <- panel |>
   zmark(-1, 0, "segments", 11, 0, colour = "#849995", lty = 2) |>
   zmark(10.5, .45, "text", text = "Ground at collar", just = "right", size = 9) |>
   zmark(s$chainage[1:3], s$elevation[1:3], "text",
-        text = sprintf("%.2f m", s$depth[1:3]), just = "right", offset = c(-12, 0), size = 9) |>
-  zmark(s$chainage[4], s$elevation[4], "text", text = "13.84 m", just = "left",
-        offset = c(10, -3), size = 9)
+    text = sprintf("%.2f m", s$depth[1:3]), just = "right", offset = c(-12, 0), size = 9
+  ) |>
+  zmark(s$chainage[4], s$elevation[4], "text",
+    text = "13.84 m", just = "left",
+    offset = c(10, -3), size = 9
+  )
 zsave(panel, "machiasport.pdf", 165, 188)
 zsave(panel, "machiasport.png", 165, 188, dpi = 190)

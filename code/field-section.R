@@ -1,3 +1,4 @@
+# zplot version 2.1.0.9007
 # Simulated outcrop measurements and boreholes in a local survey grid.
 library(zplot)
 line <- rbind(c(0, 90), c(400, 90))
@@ -8,7 +9,8 @@ top <- terrain(north, east)
 ids <- c("B1", "B2", "B3")
 holes <- lapply(seq_along(ids), function(i) {
   zborehole(c(east[i], north[i], top[i]), 0:140, c(90, 270, 90)[i], c(8, 14, 6)[i],
-    section = line, corridor = 10)
+    section = line, corridor = 10
+  )
 })
 names(holes) <- ids
 
@@ -28,9 +30,11 @@ map <- base_map |>
   zmark(east, north, "points", size = 2, fill = "#193F4A") |>
   zmark(east, north, "text", text = ids, offset = c(0, 4), size = 9, face = 2) |>
   zsymbol(c(42, 125, 187, 274, 355), c(125, 47, 140, 49, 128), "bedding",
-    strike = c(0, 22, 8, 350, 320), dip = c(0, 32, 49, 66, 90), size = 7, key = TRUE) |>
+    strike = c(0, 22, 8, 350, 320), dip = c(0, 32, 49, 66, 90), size = 7, key = TRUE
+  ) |>
   zsymbol(c(70, 248, 325), c(37, 129, 47), "foliation",
-    dip_direction = c(230, 245, 263), dip = c(55, 62, 71), size = 7, colour = "#872F32", key = TRUE)
+    dip_direction = c(230, 245, 263), dip = c(55, 62, 71), size = 7, colour = "#872F32", key = TRUE
+  )
 
 planes <- data.frame(
   hole = rep(ids, each = 2), depth = c(22, 101, 31, 87, 39, 104),
@@ -40,8 +44,10 @@ section <- zsection(holes,
   hole = rep(ids, each = 3),
   from = c(0, 32, 85, 0, 50, 91, 0, 58, 121),
   to = c(32, 78, 140, 50, 91, 140, 58, 112, 140),
-  value = c("Sandstone", "Shale", "Quartzite", "Sandstone", "Shale",
-            "Quartzite", "Shale", "Sandstone", "Quartzite"),
+  value = c(
+    "Sandstone", "Shale", "Quartzite", "Sandstone", "Shale",
+    "Quartzite", "Shale", "Sandstone", "Quartzite"
+  ),
   colours = c(Sandstone = "#CC893E", Shale = "#428487", Quartzite = "#635689"),
   structures = planes, trace_m = 37, title = "West to east   /   Vertical section"
 ) |> zaxes(x = c(0, 400))

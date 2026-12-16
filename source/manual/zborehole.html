@@ -26,7 +26,15 @@ function processMathHTML() {
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zborehole(collar, depth, azimuth, inclination, section, corridor = Inf)
+<pre><code class='language-R'>zborehole(
+  collar,
+  depth,
+  azimuth,
+  inclination = NULL,
+  section,
+  corridor = Inf,
+  tvd = NULL
+)
 </code></pre>
 
 
@@ -50,13 +58,20 @@ bearings clockwise from north and angles from vertical down in degrees.</p>
 <td>
 <p>Maximum perpendicular distance from the section.</p>
 </td></tr>
+<tr><td><code id="tvd">tvd</code></td>
+<td>
+<p>Optional true vertical depths below the collar in metres, starting
+at zero. Supply either inclination or tvd. With tvd, each interval is
+straight and follows the azimuth at its start. The last azimuth is unused.</p>
+</td></tr>
 </table>
 
 
 <h3>Value</h3>
 
-<p>Survey positions by the balanced tangential method with along-section
-distance, offset, elevation and true vertical depth in metres.
+<p>Survey positions with distance along the section, offset, elevation
+and true vertical depth in metres. With inclinations, positions follow
+the balanced tangential method.
 </p>
 
 
@@ -65,7 +80,7 @@ distance, offset, elevation and true vertical depth in metres.
 <pre><code class='language-R'>s &lt;- zborehole(c(1, 1, 100), 0:4, 0, 0, rbind(c(0, 0), c(0, 5)))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9006 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9007 ]</div></main>
 
 </div>
 </body></html>

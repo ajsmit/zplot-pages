@@ -27,7 +27,8 @@ dip direction is converted to strike before projection.
   strike = NA_real_,
   dip = NA_real_,
   dip_direction = NULL,
-  label = NULL
+  label = NULL,
+  key = FALSE
 )
 </code></pre>
 
@@ -60,11 +61,22 @@ These use vector strokes and require no icon font.</p>
 </td></tr>
 <tr><td><code id="strike">strike</code>, <code id="dip">dip</code>, <code id="dip_direction">dip_direction</code></td>
 <td>
-<p>Orientation in degrees.</p>
+<p>For bedding or foliation give strike clockwise
+from grid north on planar maps or true north for longitude and latitude.
+Dip is between zero and 90 degrees. Alternatively give the dip direction
+clockwise from north. Supply bearings in the coordinate system of the map.
+A horizontal plane requires no bearing. An unknown dip leaves a strike line.</p>
 </td></tr>
 <tr><td><code id="label">label</code></td>
 <td>
 <p>Optional labels.</p>
+</td></tr>
+<tr><td><code id="key">key</code></td>
+<td>
+<p>Include a symbol key in the panel or automatic sheet key.
+A short tick indicates bedding dip, an open chevron indicates foliation.
+Vertical planes have marks on both sides. A circled cross indicates
+horizontal bedding and a circled bar indicates horizontal foliation.</p>
 </td></tr>
 </table>
 
@@ -84,6 +96,6 @@ These use vector strokes and require no icon font.</p>
 </code></pre>
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e069.html">Strikes and dips</a></li><li><a href="../atlas/m05.html">Waterways of the lower Amazon</a></li><li><a href="../atlas/m08.html">A thousand kilometres from shore</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9006 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9007 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

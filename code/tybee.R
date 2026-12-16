@@ -1,3 +1,4 @@
+# zplot version 2.1.0.9007
 # Historical survey H09459 (1974). For research and illustration only.
 library(zplot)
 library(sf)
@@ -13,8 +14,10 @@ read_survey <- function(file) {
   con <- gzfile(file)
   on.exit(close(con))
   z <- readLines(con)
-  d <- data.frame(id = seq_along(z), lon = as.numeric(substr(z, 18, 27)) / 1e6,
-                  lat = as.numeric(substr(z, 9, 17)) / 1e6, depth = as.numeric(substr(z, 28, 33)) / 10)
+  d <- data.frame(
+    id = seq_along(z), lon = as.numeric(substr(z, 18, 27)) / 1e6,
+    lat = as.numeric(substr(z, 9, 17)) / 1e6, depth = as.numeric(substr(z, 28, 33)) / 10
+  )
   d[substr(z, 34, 37) == "0711", ]
 }
 d <- read_survey(file)
@@ -39,5 +42,6 @@ plan <- zenlarge(map, 210, 345)
 print(plan$candidates)
 pair <- zenlarge(map, x = c(514700, 515660), y = c(3544310, 3544980), approve = TRUE)
 proof <- zsave(pair, "tybee.pdf", 210, 345, layout_report = TRUE)
+write.csv(proof$soundings, "tybee.csv", row.names = FALSE)
 print(with(proof$soundings, table(panel, reason)))
 zsave(pair, "tybee.png", 210, 345, dpi = 165)

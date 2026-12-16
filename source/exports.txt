@@ -119,6 +119,7 @@ zsheet
 zshore
 zskewt
 zsmooth
+zsoundings
 zspectrum
 zstack
 zstairs

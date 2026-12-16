@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9006", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9007", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
@@ -1085,6 +1085,22 @@ Can we interpolate groundwater levels across a fault? The [simulated groundwater
 `zgis()` reads a **terra** raster, a **stars** object or the path to a raster file that GDAL supports. To use your grid in other software, save it as a GeoTIFF with `zwrite_gis()`. Polygons and contour lines can be saved as a GeoPackage. Surfer grids often do not include a CRS, so you may have to supply one. When you want a finished page with axes and a legend, use `zsave()` instead.
 
 `zgrid()` interpolates from scattered samples, and needs projected coordinates. For ordinary kriging, supply a variogram, and the result will include the kriging variance. To keep the two sides of a fault apart, give the samples and the new grid the same region codes. Drawing a fault with `zline()` adds it to the map but does not affect the interpolation.
+
+### Measured depths and structural observations
+
+On the [Tybee Roads map](https://ajsmit.github.io/zplot-pages/gallery/tybee.html), numbers give individual soundings in metres below mean low water. Colour represents depths interpolated between survey lines. Supply a map and the observations separately.
+
+```r
+survey <- zsoundings(map, d$x, d$y, d$depth, "Mean low water", id = d$id)
+plan <- zenlarge(survey, 210, 345)
+plan$candidates
+```
+
+Compare recovered labels with losses elsewhere in the pair. Once you have chosen an area, supply its frame coordinates as `x` and `y` and set `approve = TRUE`. Check the final placement with `zsave(layout_report = TRUE)`. Its `soundings` table includes missing depths and records outside each panel. Use the maps for scientific illustration only.
+
+The [simulated field survey](https://ajsmit.github.io/zplot-pages/gallery/field-section.html) uses a local north reference for the map and the section. For inclined bedding, the short tick points down dip. A strike of 30° under the right-hand rule gives a dip direction of 120°. Supply either bearing to `zsymbol()` and set `key = TRUE` for a matching key.
+
+The [Machiasport section](https://ajsmit.github.io/zplot-pages/gallery/machiasport.html) uses reported vertical depths below the casing. The label beside each fracture gives the measured distance down the hole. The short line through each observation shows apparent dip in the section plane. You can compare true and apparent dip in the section’s `structures` table.
 
 `zborehole()` calculates the path of an inclined borehole, and `zsection()` places its intervals on a section. For terrain analysis, the horizontal distances and the elevations must both be in metres. The viewshed is a simple calculation that uses the nearest grid cell along each line of sight. `zdrainage()` stops where it reaches flat ground or a depression.
 

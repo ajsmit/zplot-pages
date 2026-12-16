@@ -1,5 +1,6 @@
 """Validate files, navigation, downloads and course contents without a server."""
 from collections import Counter
+import csv
 from hashlib import sha256
 from html.parser import HTMLParser
 from pathlib import Path
@@ -135,6 +136,13 @@ for k in ("tybee", "field-section", "machiasport"):
     text = Path(f"gallery/{k}.html").read_text()
     for name in (f"print/{k}.pdf", f"code/{k}.R", f"img/{k}.png"):
         assert "../" + name in text and Path(name).is_file(), name
+with Path("code/tybee.csv").open() as stream:
+    records = list(csv.DictReader(stream))
+assert len(records) == 4070
+assert {row["panel"] for row in records} == {"1", "2"}
+assert len({(r["id"], r["panel"]) for r in records}) == len(records)
+assert all(r["datum"] == "Mean low water" for r in records)
+assert all(float(r["depth"]) == float(r["label"]) for r in records if r["status"] == "placed")
 with ZipFile("data/hawaii-maps.zip") as archive:
     assert set(archive.namelist()) == {"depth.tif", "island.gpkg"}
     assert archive.testzip() is None

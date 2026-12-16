@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9006
+# zplot version 2.1.0.9007
 # Coarser survey blocks
 # We can summarise the 10 m cells as area means over blocks of 50 m. With
 # support = .8, a block needs valid data over at least 80% of its area before we

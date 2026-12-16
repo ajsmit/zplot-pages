@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zsoundings() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zsoundings()</h1><p class="lead">Label surveyed depths at their observation positions</p>
+
+<h3>Description</h3>
+
+<p>Supply measured depths in metres, positive down from one stated datum.
+The shallowest observation has first choice of space by default. Ties
+follow input order. Text stays centred at the observation. Overlapping
+soundings are omitted from the drawing and retained in the report.
+Selection is for scientific illustration only. Never use for navigation.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zsoundings(
+  plot,
+  x,
+  y,
+  depth,
+  datum,
+  id = NULL,
+  priority = NULL,
+  spacing_mm = 9,
+  digits = 1,
+  size = 8,
+  colour = "#102F45",
+  halo = "#FFFFFFE0"
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>A map panel.</p>
+</td></tr>
+<tr><td><code id="x">x</code>, <code id="y">y</code></td>
+<td>
+<p>Coordinates in the map input system. Alternatively supply an
+sf point table as x, omit y and name the depth column.</p>
+</td></tr>
+<tr><td><code id="depth">depth</code></td>
+<td>
+<p>Non-negative depths in metres. Missing depths remain unlabelled.</p>
+</td></tr>
+<tr><td><code id="datum">datum</code></td>
+<td>
+<p>Vertical reference shared by the observations.</p>
+</td></tr>
+<tr><td><code id="id">id</code></td>
+<td>
+<p>Optional unique identifiers or an sf column name.</p>
+</td></tr>
+<tr><td><code id="priority">priority</code></td>
+<td>
+<p>Optional numeric priorities, highest first, or an sf column.</p>
+</td></tr>
+<tr><td><code id="spacing_mm">spacing_mm</code></td>
+<td>
+<p>Minimum distance on paper between labelled positions.</p>
+</td></tr>
+<tr><td><code id="digits">digits</code></td>
+<td>
+<p>Number of decimal places for display, from zero to three.</p>
+</td></tr>
+<tr><td><code id="size">size</code></td>
+<td>
+<p>Text size in points.</p>
+</td></tr>
+<tr><td><code id="colour">colour</code>, <code id="halo">halo</code></td>
+<td>
+<p>Ink and outline colours.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A map. Use <code>zsave()</code> with layout_report to obtain the soundings
+table with source identifiers, original depths, plotted positions in
+millimetres and reasons for omission. Use <code>zenlarge()</code> to compare areas.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>p &lt;- zplot(matrix(1:25, 5), coords=list(lat=1:5, lon=1:5))
+zsoundings(p, c(2, 3), c(2, 4), c(9.1, 12.6), datum="Mean sea level")
+</code></pre>
+
+</article></main>
+<footer><span>zplot 2.1.0.9007 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

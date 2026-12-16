@@ -38,3 +38,11 @@ area$candidates
 ```
 
 We chose a rectangle across both slopes of the channel. Inspect the bounds in metres before setting `approve = TRUE`. To find a printed depth in the source data, match its identifier in `proof$soundings` to `d$id`. The same record can appear in both panels. Font metrics vary by device, so check the final PDF separately from the screen image.
+
+[Download the PDF placement report](../code/tybee.csv) to compare the two panels by identifier. The report contains one row per observation per panel. The coordinates `x_mm` and `y_mm` give positions relative to the lower left of each plotting area.
+
+```r
+shown <- subset(proof$soundings, status == "placed")
+table(shown$panel)
+length(unique(shown$id))
+```
