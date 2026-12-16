@@ -51,7 +51,15 @@ on the source grid.
   shadow = 0,
   gloss = 0,
   shininess = 36,
-  occlusion = 0
+  occlusion = 0,
+  lines = list(),
+  relief = NULL,
+  transmission = 1,
+  haze = "#D9E4EE",
+  materials = NULL,
+  bounce = 0,
+  base = NULL,
+  wall = "#233448"
 )
 </code></pre>
 
@@ -152,7 +160,8 @@ on each side). A small value such as 0.008 gives a narrow penumbra.</p>
 <tr><td><code id="shininess">shininess</code></td>
 <td>
 <p>Blinn-Phong exponent. Larger values narrow the highlights.
-Reflections use the viewing direction at the centre of the image.</p>
+Scalar gloss uses the viewing direction at the image centre.
+With materials, perspective views use the local viewing ray.</p>
 </td></tr>
 <tr><td><code id="occlusion">occlusion</code></td>
 <td>
@@ -161,6 +170,64 @@ terrain, from zero to one. Eight horizon searches estimate the
 cosine-weighted sky fraction above a horizontal surface. The grid
 edge counts as open sky. This is an illustration at the specified
 shading exaggeration. Use the original elevations for measurements.</p>
+</td></tr>
+<tr><td><code id="lines">lines</code></td>
+<td>
+<p>List of strokes in drawing order. Each list supplies paired
+<code>x</code> and <code>y</code> (NA separates paths), referenced sf line <code>geometry</code> for
+raster inputs, or <code>levels</code> for height contours. Coordinates use the
+raster projection or distances east and north from the first matrix
+centre. Optional <code>colour</code> accepts alpha. Use <code>width</code> in image pixels
+(default 1). Coverage extends up to two cells on either side of a path.
+Lines follow visible triangles. Very steep slopes can narrow the ink.</p>
+</td></tr>
+<tr><td><code id="relief">relief</code></td>
+<td>
+<p>Optional data frame with Gaussian standard deviations
+<code>sigma</code> (0.5 to 128 cells) and positive <code>weight</code> summing to one.
+Blend slopes of local planes fitted within three standard deviations
+on each axis. Only lighting changes. Heights, ray paths and gaps stay
+fixed. Singular fits drop out and remaining weights are normalised.
+Where all fits fail, use the default one- and five-cell differences.
+<code>data$incomplete</code> counts cells missing at least one fit.</p>
+</td></tr>
+<tr><td><code id="transmission">transmission</code></td>
+<td>
+<p>Fraction of image contrast retained per axial distance
+equal to the longer horizontal grid span. One disables aerial perspective.
+Distance starts at the nearest visible pixel and includes exaggerated
+height. The effect blends display colours and line ink towards <code>haze</code>.</p>
+</td></tr>
+<tr><td><code id="haze">haze</code></td>
+<td>
+<p>Opaque atmospheric colour. This is an illustrative depth cue.</p>
+</td></tr>
+<tr><td><code id="materials">materials</code></td>
+<td>
+<p>Optional list of <code>id</code> (aligned matrix or raster of
+positive integer indices), <code>gloss</code> and <code>shininess</code> vectors. Each
+visible cell needs a valid index into both vectors. Use nearest
+neighbours for indices. Material and colour classes are independent.
+These settings replace scalar reflection controls at the vertices.</p>
+</td></tr>
+<tr><td><code id="bounce">bounce</code></td>
+<td>
+<p>Fraction from zero to one for one diffuse reflection.
+Each horizontal receiver samples directly lit slopes above its horizon
+in 16 directions within <code>rays</code> cells. A neutral reflector preserves
+the light colours. Ambient light and highlights contribute no bounce.
+Light from below is omitted. This is illustrative shading in display
+colours. Bright channels can saturate. Use traced lights.</p>
+</td></tr>
+<tr><td><code id="base">base</code></td>
+<td>
+<p>Optional height below all visible terrain. Draw vertical
+walls from visible outer edges to this arbitrary level. Gaps remain
+open. Use positive exaggeration and disable the separate sheet shadow.</p>
+</td></tr>
+<tr><td><code id="wall">wall</code></td>
+<td>
+<p>Opaque colour for the outer faces of the relief block.</p>
 </td></tr>
 </table>
 
@@ -180,7 +247,7 @@ shading exaggeration. Use the original elevations for measurements.</p>
 print(hill)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9012 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9013 ]</div></main>
 
 </div>
 </body></html>

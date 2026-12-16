@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Rift at last light · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="paper wide"><span class="tag">Gallery   /   03</span><h1>The Rift at last light</h1><p class="lead">Two views north across Tanzania and Kenya. In the lower view, colours fade towards blue-grey with increasing distance along the camera axis.</p><figure><a href="../img/savanna.png"><img src="../img/savanna.png" alt="The Rift at last light. Two views north across Tanzania and Kenya. In the lower view, colours fade towards blue-grey with increasing distance along the camera axis."></a></figure><div class="tools"><a class="button" href="../print/savanna.pdf" download>A3 relief map ↓</a><a class="button" href="../data/africa-relief.tif" download>Elevation grid ↓</a><a class="button" href="../data/africa-relief.R" download>Prepare elevations ↓</a></div><p>African relief studies &nbsp; <a href="karoo.html">1</a> &nbsp; / &nbsp; <a href="atlas-scales.html">2</a> &nbsp; / &nbsp; <strong>3</strong> &nbsp; / &nbsp; <a href="malagasy.html">4</a> &nbsp; / &nbsp; <a href="ridge-light.html">5</a> &nbsp; / &nbsp; <a href="crossing.html">6</a></p><p>The lower view retains 24% of the original contrast per axial distance equal to the longer side of the grid. The nearest visible point retains full contrast. The exaggerated heights affect this distance. These settings illustrate depth and imply no estimate of atmospheric visibility.</p>
+<p>All six views use <a href="https://doi.org/10.25921/fd45-gt74">NOAA ETOPO 2022</a> on a 3 km Equal Earth grid centred on 17°E. Heights refer to EGM2008. Use the grid for measurements. The oblique views exaggerate height and the lighting alters the printed colours.</p><div class="tools"><a class="button" href="../code/savanna.R" download>Download R script ↓</a><a class="button" href="../img/savanna.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0.9013</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span><span class="fu">library</span>(terra)</span>
+<span><span class="fu">library</span>(grid)</span>
+<span>read_grid <span class="ot">&lt;-</span> <span class="cf">function</span>(name, sha) {</span>
+<span>  f <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="fu">Sys.getenv</span>(<span class="st">&quot;ROOT&quot;</span>,<span class="st">&quot;.&quot;</span>),<span class="st">&quot;data&quot;</span>,<span class="fu">paste0</span>(name,<span class="st">&quot;.tif&quot;</span>))</span>
+<span>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(f)) {</span>
+<span>    f <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext=</span><span class="st">&quot;.tif&quot;</span>)</span>
+<span>    <span class="fu">download.file</span>(<span class="fu">paste0</span>(<span class="st">&quot;https://ajsmit.github.io/zplot-pages/data/&quot;</span>,name,<span class="st">&quot;.tif&quot;</span>),f,<span class="at">mode=</span><span class="st">&quot;wb&quot;</span>)</span>
+<span>  }</span>
+<span>  <span class="fu">stopifnot</span>(digest<span class="sc">::</span><span class="fu">digest</span>(<span class="at">file=</span>f,<span class="at">algo=</span><span class="st">&quot;sha256&quot;</span>)<span class="sc">==</span>sha)</span>
+<span>  r <span class="ot">&lt;-</span> <span class="fu">rast</span>(f,<span class="at">guessCRS=</span><span class="cn">FALSE</span>)</span>
+<span>  <span class="cf">if</span>(<span class="sc">!</span><span class="fu">nzchar</span>(<span class="fu">crs</span>(r))) <span class="fu">crs</span>(r) <span class="ot">&lt;-</span> <span class="st">&quot;+proj=eqearth +lon_0=17 +datum=WGS84 +units=m&quot;</span></span>
+<span>  r</span>
+<span>}</span>
+<span>height <span class="ot">&lt;-</span> <span class="fu">read_grid</span>(<span class="st">&quot;africa-relief&quot;</span>,<span class="st">&quot;77c95262bb6a7e7ecb6dd75327a4179fa1dcf0a941563885e4c7259b8beb8db0&quot;</span>)</span>
+<span><span class="co"># Across northern Tanzania and Kenya. Preserve the same camera and relief.</span></span>
+<span>z <span class="ot">&lt;-</span> <span class="fu">crop</span>(height,<span class="fu">ext</span>(<span class="dv">1170000</span>,<span class="dv">2451000</span>,<span class="sc">-</span><span class="dv">648000</span>,<span class="dv">141000</span>))</span>
+<span>lamps <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">azimuth=</span><span class="fu">c</span>(<span class="dv">285</span>,<span class="dv">48</span>),<span class="at">elevation=</span><span class="fu">c</span>(<span class="dv">18</span>,<span class="dv">27</span>),<span class="at">colour=</span><span class="fu">c</span>(<span class="st">&quot;#FFC774&quot;</span>,<span class="st">&quot;#B6C3FF&quot;</span>),</span>
+<span>                    <span class="at">weight=</span><span class="fu">c</span>(<span class="dv">4</span>,<span class="dv">2</span>),<span class="at">trace=</span><span class="fu">c</span>(<span class="cn">TRUE</span>,<span class="cn">TRUE</span>),<span class="at">radius=</span><span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">6</span>))</span>
+<span>inks <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;#162B53&quot;</span>,<span class="st">&quot;#195975&quot;</span>,<span class="st">&quot;#617674&quot;</span>,<span class="st">&quot;#836354&quot;</span>,<span class="st">&quot;#CE8455&quot;</span>,<span class="st">&quot;#F8C281&quot;</span>,<span class="st">&quot;#E86132&quot;</span>,<span class="st">&quot;#FFE6BC&quot;</span>)</span>
+<span>m <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1200</span>,<span class="sc">-</span><span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">700</span>,<span class="dv">1400</span>,<span class="dv">2400</span>,<span class="dv">3800</span>,<span class="dv">5400</span>)</span>
+<span>scene <span class="ot">&lt;-</span> <span class="cf">function</span>(t) <span class="fu">zlandscape</span>(z,<span class="at">altitude=</span><span class="dv">16</span>,<span class="at">perspective=</span><span class="fl">.27</span>,<span class="at">exaggeration=</span><span class="dv">34</span>,</span>
+<span>    <span class="at">breaks=</span>m,<span class="at">colours=</span>inks,<span class="at">shading=</span><span class="dv">11</span>,<span class="at">lights=</span>lamps,<span class="at">ambient=</span><span class="fl">.34</span>,<span class="at">occlusion=</span><span class="fl">.7</span>,</span>
+<span>    <span class="at">transmission=</span>t,<span class="at">haze=</span><span class="st">&quot;#BFCFE4&quot;</span>,<span class="at">width=</span><span class="dv">4570</span>)</span>
+<span>pair <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="fu">scene</span>(<span class="dv">1</span>),<span class="fu">scene</span>(<span class="fl">.24</span>))</span>
+<span></span>
+<span><span class="co"># Specify the page in millimetres. The map keeps the camera aspect ratio.</span></span>
+<span>u <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">unit</span>(x,<span class="st">&quot;mm&quot;</span>)</span>
+<span>label <span class="ot">&lt;-</span> <span class="cf">function</span>(s,x,y,<span class="at">size=</span><span class="dv">11</span>,<span class="at">face=</span><span class="dv">1</span>,<span class="at">col=</span>ink,<span class="at">just=</span><span class="st">&quot;left&quot;</span>,<span class="at">family=</span><span class="st">&quot;sans&quot;</span>) {</span>
+<span>  <span class="fu">grid.text</span>(s,<span class="fu">u</span>(x),<span class="fu">u</span>(y),<span class="at">just=</span>just,<span class="at">gp=</span><span class="fu">gpar</span>(<span class="at">fontsize=</span>size,<span class="at">fontface=</span>face,<span class="at">col=</span>col,<span class="at">fontfamily=</span>family))</span>
+<span>}</span>
+<span>box <span class="ot">&lt;-</span> <span class="cf">function</span>(x,y,w,h,col) <span class="fu">grid.rect</span>(<span class="fu">u</span>(x),<span class="fu">u</span>(y),<span class="fu">u</span>(w),<span class="fu">u</span>(h),<span class="at">gp=</span><span class="fu">gpar</span>(<span class="at">fill=</span>col,<span class="at">col=</span><span class="cn">NA</span>))</span>
+<span>paint <span class="ot">&lt;-</span> <span class="cf">function</span>(p,x,y,w,h,dpi) {</span>
+<span>  <span class="fu">pushViewport</span>(<span class="fu">viewport</span>(<span class="fu">u</span>(x),<span class="fu">u</span>(y),<span class="fu">u</span>(w),<span class="fu">u</span>(h)))</span>
+<span>  <span class="fu">zdraw</span>(p,dpi)</span>
+<span>  <span class="fu">popViewport</span>()</span>
+<span>}</span>
+<span>heading <span class="ot">&lt;-</span> <span class="cf">function</span>(n,region,title,info) {</span>
+<span>  <span class="fu">grid.rect</span>(<span class="at">gp=</span><span class="fu">gpar</span>(<span class="at">fill=</span>paper,<span class="at">col=</span><span class="cn">NA</span>))</span>
+<span>  <span class="fu">label</span>(<span class="fu">paste</span>(<span class="st">&quot;A F R I C A      /     &quot;</span>,n,<span class="st">&quot;      +      &quot;</span>,region),<span class="dv">15</span>,<span class="dv">284</span>,<span class="dv">11</span>,<span class="dv">2</span>,accent)</span>
+<span>  <span class="fu">label</span>(title,<span class="dv">14</span>,<span class="dv">267</span>,<span class="dv">42</span>,<span class="dv">1</span>,ink,<span class="st">&quot;left&quot;</span>,<span class="st">&quot;serif&quot;</span>)</span>
+<span>  <span class="fu">label</span>(info,<span class="dv">405</span>,<span class="dv">282</span>,<span class="dv">11</span>,<span class="dv">2</span>,ink,<span class="st">&quot;right&quot;</span>)</span>
+<span>  <span class="fu">box</span>(<span class="dv">210</span>,<span class="dv">254</span>,<span class="dv">390</span>,<span class="fl">.22</span>,accent)</span>
+<span>}</span>
+<span>footer <span class="ot">&lt;-</span> <span class="cf">function</span>(a,b) {</span>
+<span>  <span class="fu">box</span>(<span class="dv">210</span>,<span class="dv">26</span>,<span class="dv">390</span>,<span class="fl">.22</span>,accent)</span>
+<span>  <span class="fu">label</span>(a,<span class="dv">15</span>,<span class="dv">19</span>,<span class="dv">11</span>,<span class="dv">2</span>)</span>
+<span>  <span class="fu">label</span>(b,<span class="dv">15</span>,<span class="dv">11</span>,<span class="fl">10.5</span>)</span>
+<span>  <span class="fu">label</span>(<span class="st">&quot;EQUAL EARTH     /     17°E&quot;</span>,<span class="dv">405</span>,<span class="dv">15</span>,<span class="dv">10</span>,<span class="dv">2</span>,accent,<span class="st">&quot;right&quot;</span>)</span>
+<span>}</span>
+<span>ink <span class="ot">&lt;-</span> <span class="st">&quot;#F6EEE6&quot;</span></span>
+<span>accent <span class="ot">&lt;-</span> <span class="st">&quot;#F4B365&quot;</span></span>
+<span>paper <span class="ot">&lt;-</span> <span class="st">&quot;#10192C&quot;</span></span>
+<span>sheet <span class="ot">&lt;-</span> <span class="fu">zcompose</span>(pair,<span class="cf">function</span>(p,dpi) {</span>
+<span>  <span class="fu">heading</span>(<span class="st">&quot;03&quot;</span>,<span class="st">&quot;TANZANIA AND KENYA&quot;</span>,<span class="st">&quot;The Rift at last light&quot;</span>,<span class="st">&quot;LOOKING NORTH    /    16° ABOVE THE HORIZON&quot;</span>)</span>
+<span>  <span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>) {</span>
+<span>    y <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">198</span>,<span class="dv">89</span>)[i]</span>
+<span>    <span class="fu">paint</span>(p[[i]],<span class="dv">233</span>,y,<span class="dv">343</span>,<span class="dv">101</span>,dpi)</span>
+<span>    <span class="fu">label</span>(<span class="fu">c</span>(<span class="st">&quot;I&quot;</span>,<span class="st">&quot;II&quot;</span>)[i],<span class="dv">15</span>,y<span class="sc">+</span><span class="dv">28</span>,<span class="dv">29</span>,<span class="dv">1</span>,accent,<span class="st">&quot;left&quot;</span>,<span class="st">&quot;serif&quot;</span>)</span>
+<span>    <span class="fu">label</span>(<span class="fu">c</span>(<span class="st">&quot;Clear&quot;</span>,<span class="st">&quot;Haze&quot;</span>)[i],<span class="dv">15</span>,y<span class="sc">+</span><span class="dv">12</span>,<span class="dv">21</span>,<span class="dv">1</span>,ink,<span class="st">&quot;left&quot;</span>,<span class="st">&quot;serif&quot;</span>)</span>
+<span>    <span class="fu">label</span>(<span class="fu">c</span>(<span class="st">&quot;100%&quot;</span>,<span class="st">&quot;24%&quot;</span>)[i],<span class="dv">15</span>,y<span class="sc">-</span><span class="dv">4</span>,<span class="dv">13</span>,<span class="dv">2</span>,accent)</span>
+<span>    <span class="fu">label</span>(<span class="st">&quot;transmission&quot;</span>,<span class="dv">15</span>,y<span class="sc">-</span><span class="dv">11</span>,<span class="dv">11</span>)</span>
+<span>    <span class="fu">label</span>(<span class="st">&quot;per grid span&quot;</span>,<span class="dv">15</span>,y<span class="sc">-</span><span class="dv">18</span>,<span class="dv">11</span>)</span>
+<span>  }</span>
+<span>  <span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">3</span><span class="sc">:</span><span class="dv">8</span>) {</span>
+<span>    x <span class="ot">&lt;-</span> <span class="dv">246</span><span class="sc">+</span>(i<span class="sc">-</span><span class="dv">3</span>)<span class="sc">*</span><span class="dv">27</span></span>
+<span>    <span class="fu">box</span>(x,<span class="dv">268</span>,<span class="dv">7</span>,<span class="dv">4</span>,inks[i])</span>
+<span>    <span class="fu">label</span>(m[i],x<span class="sc">+</span><span class="dv">5</span>,<span class="dv">268</span>,<span class="dv">10</span>,<span class="dv">2</span>)</span>
+<span>  }</span>
+<span>  <span class="fu">label</span>(<span class="st">&quot;m&quot;</span>,<span class="dv">405</span>,<span class="dv">268</span>,<span class="dv">10</span>,<span class="dv">2</span>,ink,<span class="st">&quot;right&quot;</span>)</span>
+<span>  <span class="fu">footer</span>(<span class="st">&quot;NOAA ETOPO 2022   /   Height above EGM2008   /   3 km cells   /   Height ×34   /   Shading ×11&quot;</span>,</span>
+<span>  <span class="st">&quot;Both views use the same two lights. The lower view simulates haze along the camera axis. The swatches show colours before lighting and haze.&quot;</span>)</span>
+<span>})</span>
+<span><span class="fu">zsave</span>(sheet, <span class="st">&#39;savanna.pdf&#39;</span>, <span class="dv">420</span>, <span class="dv">297</span>, <span class="at">dpi=</span><span class="dv">320</span>)</span>
+<span><span class="fu">zsave</span>(sheet, <span class="st">&#39;savanna.png&#39;</span>, <span class="dv">420</span>, <span class="dv">297</span>, <span class="at">dpi=</span><span class="dv">135</span>)</span></code></pre></div>
+</details>
+<p class="fine">You will also need digest, grid, terra. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zcompose.html"><code>zcompose()</code></a> &nbsp; <a href="../reference/zdraw.html"><code>zdraw()</code></a> &nbsp; <a href="../reference/zlandscape.html"><code>zlandscape()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="atlas-scales.html">← Three scales of the High Atlas</a><a href="malagasy.html">Two finishes for one island →</a></div></div></main>
+<footer><span>zplot 2.1.0.9013 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>
