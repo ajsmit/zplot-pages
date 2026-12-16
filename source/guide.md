@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9009", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9010", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
@@ -1265,3 +1265,17 @@ Version 2.0.0 makes two further corrections to existing figures. Contours now pa
 | `zfigure(kelvin, celsius, assume_same_units = TRUE)` | `zfigure(zconvert(kelvin, "degC", f), celsius, share = TRUE)` | 1.8.0 | Both work | Assume equal units only where the metadata are missing. |
 
 The same table is installed with the package, with one runnable example per row. Open it with `read.csv(system.file("policy", "migration.csv", package = "zplot"))`. Figures saved by an earlier version can still be drawn. Apply `zupgrade()` to a copy before you edit the figure, and keep the original file.
+
+## Control map detail at print size
+
+Use [the Hawaiʻi depth grid](https://ajsmit.github.io/zplot-pages/gallery/seabed.html) to compare the same map on two sheets. The colour key stays fixed when the smaller sheet omits intermediate isobaths. The light bearings affect the shading alone.
+
+```r
+map <- zgis(depth, aspect = "equal") |>
+  zdepth_bands(c(250, 750, 1500, 2500, 3500, 4500, 5250),
+               datum = "EGM2008", positive = "down",
+               contours = seq(500, 5500, 500), index = seq(1000, 5000, 1000)) |>
+  zrelief(shade = "tint", azimuth = c(265, 305, 345), minor_max_scale = 1200000)
+```
+
+On a geological map, simplify the complete coverage before colouring individual units. The [Willow valley workshop](https://ajsmit.github.io/zplot-pages/gallery/folds.html) shows how to protect a reference site and repeat a name along a river.

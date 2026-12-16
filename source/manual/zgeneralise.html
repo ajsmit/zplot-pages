@@ -29,7 +29,14 @@ The input should be a valid non-overlapping coverage in metres.
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zgeneralise(data, tolerance, protect = integer(), min_area = 0)
+<pre><code class='language-R'>zgeneralise(
+  data,
+  tolerance,
+  protect = integer(),
+  min_area = 0,
+  scale = NULL,
+  tolerance_mm = NULL
+)
 </code></pre>
 
 
@@ -52,6 +59,11 @@ The input should be a valid non-overlapping coverage in metres.
 <td>
 <p>Smaller isolated polygons may be displayed as points.</p>
 </td></tr>
+<tr><td><code id="scale">scale</code>, <code id="tolerance_mm">tolerance_mm</code></td>
+<td>
+<p>Alternatively specify the map scale denominator
+and tolerance in millimetres on paper. Supply a coverage in metres.</p>
+</td></tr>
 </table>
 
 
@@ -71,7 +83,7 @@ point features if a minimum area was supplied.
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9009 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9010 ]</div></main>
 
 </div>
 </body></html>

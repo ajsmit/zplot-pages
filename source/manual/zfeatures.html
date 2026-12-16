@@ -37,7 +37,8 @@ Geometry remains unchanged. For polygon simplification see <code>zgeneralise()</
   min_mm = 0,
   min_mm2 = 0,
   protect = NULL,
-  id = "id"
+  id = "id",
+  max_scale = NULL
 )
 </code></pre>
 
@@ -73,6 +74,13 @@ Geometry remains unchanged. For polygon simplification see <code>zgeneralise()</
 <td>
 <p>Column giving stable feature identifiers.</p>
 </td></tr>
+<tr><td><code id="max_scale">max_scale</code></td>
+<td>
+<p>Optional largest scale denominator at which each feature
+appears. Supply a numeric column name or a positive number per row.
+Use Inf for a feature to retain at all scales. Protection overrides
+size and scale thresholds inside the frame.</p>
+</td></tr>
 </table>
 
 
@@ -81,7 +89,7 @@ Geometry remains unchanged. For polygon simplification see <code>zgeneralise()</
 <p>Selected sf rows with a selection report in input order.
 </p>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9009 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9010 ]</div></main>
 
 </div>
 </body></html>

@@ -52,7 +52,9 @@ truncated at zero. Cut and fill volumes use full valid cell footprints.
 </td></tr>
 <tr><td><code id="azimuth">azimuth</code>, <code id="altitude">altitude</code></td>
 <td>
-<p>Light direction clockwise from north and elevation.</p>
+<p>One or more light bearings clockwise from grid
+north and a single elevation in degrees. Multiple bearings contribute
+equally after clipping each negative illumination to zero.</p>
 </td></tr>
 <tr><td><code id="reference">reference</code></td>
 <td>
@@ -76,7 +78,7 @@ truncated at zero. Cut and fill volumes use full valid cell footprints.
 <pre><code class='language-R'>zterrain(zplot(volcano, units = "m"), "slope")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9009 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9010 ]</div></main>
 
 </div>
 </body></html>

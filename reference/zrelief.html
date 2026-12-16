@@ -31,7 +31,8 @@ Flat neighbourhoods and edges receive no ticks.
   altitude = 44,
   positive = c("up", "down"),
   exaggeration = 1,
-  strength = 0.65
+  strength = 0.65,
+  minor_max_scale = NULL
 )
 </code></pre>
 
@@ -87,7 +88,8 @@ aspect and metres on all axes. Missing neighbours leave colours unchanged.</p>
 </td></tr>
 <tr><td><code id="azimuth">azimuth</code>, <code id="altitude">altitude</code></td>
 <td>
-<p>Light bearing clockwise from grid north and elevation
+<p>One or more light bearings clockwise from grid
+north (averaged with equal weights) and one elevation
 above the horizon, in degrees.</p>
 </td></tr>
 <tr><td><code id="positive">positive</code></td>
@@ -102,7 +104,16 @@ the default shading is a tint. A later call retains earlier tint settings.</p>
 </td></tr>
 <tr><td><code id="strength">strength</code></td>
 <td>
-<p>Fraction of the light contrast applied to a tint (0 to 1).</p>
+<p>Fraction of the light contrast applied to a tint (0 to 1).
+A tint over filled contours adds a transparent raster over the original
+bands. Labels and contour lines remain independent of the illumination.</p>
+</td></tr>
+<tr><td><code id="minor_max_scale">minor_max_scale</code></td>
+<td>
+<p>Optional maximum scale denominator for intermediate
+contours on an equal-scale metric map. Below this level of detail only
+index contours remain. Omitted levels appear in the label report.
+Set NULL to remove an earlier threshold. Use without hachures.</p>
 </td></tr>
 </table>
 
@@ -121,6 +132,6 @@ zrelief(p, curved = TRUE, label_colour = "black", halo = "white")
 </code></pre>
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e066.html">Index contours and hachures</a></li><li><a href="../gallery/label-placement.html">Inspect label placement on a weather map of Iceland</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9009 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9010 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

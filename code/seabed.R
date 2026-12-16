@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9009
+# zplot version 2.1.0.9010
 # Sherrod et al., USGS. https://doi.org/10.3133/sim3143 and https://doi.org/10.5066/P9YWXT41
 library(zplot)
 library(sf)
@@ -35,22 +35,32 @@ land <- island("land")
 seabed <- zgis(depth, aspect = "equal", missing = "#F8F0DA") |>
   zdepth_bands(c(250, 750, 1500, 2500, 3500, 4500, 5250),
     datum = "EGM2008", positive = "down",
-    colours = c("#E2F6D6", "#B3E5C9", "#75D0BD", "#4BB7B5",
-                "#268FAD", "#22668C", "#244565", "#152C4C"),
+    colours = c(
+      "#E2F6D6", "#B3E5C9", "#75D0BD", "#4BB7B5",
+      "#268FAD", "#22668C", "#244565", "#152C4C"
+    ),
     contours = seq(500, 5500, 500), index = c(1000, 2000, 3000, 4000, 5000)
   )
-lit <- zrelief(seabed, shade = "tint", azimuth = c(265, 305, 345),
+lit <- zrelief(seabed,
+  shade = "tint", azimuth = c(265, 305, 345),
   minor_max_scale = 1200000, altitude = 35, exaggeration = 6, strength = .94,
-  curved = TRUE, halo = "#EDF9F0", label_colour = "#102E44", repeat_mm = 125)
+  curved = TRUE, halo = "#EDF9F0", label_colour = "#102E44", repeat_mm = 125
+)
 stopifnot(identical(lit$z, seabed$z), identical(lit$bands, seabed$bands))
 
 map <- lit |>
-  zlayer(land, fill = "#F8F0DA", colour = "#334F51", width_mm = .21,
-         generalise_mm = .1) |>
-  znames(245000, 2170000, "Hawaiʻi", kind = "relief", size = 22,
-         offset = matrix(c(0, 0), 1), colour = "#866847", halo = "#F8F0DA") |>
-  znames(150000, 2308000, "Maui", kind = "relief", size = 14,
-         offset = matrix(c(0, 0), 1), colour = "#866847", halo = "#F8F0DA")
+  zlayer(land,
+    fill = "#F8F0DA", colour = "#334F51", width_mm = .21,
+    generalise_mm = .1
+  ) |>
+  znames(245000, 2170000, "Hawaiʻi",
+    kind = "relief", size = 22,
+    offset = matrix(c(0, 0), 1), colour = "#866847", halo = "#F8F0DA"
+  ) |>
+  znames(150000, 2308000, "Maui",
+    kind = "relief", size = 14,
+    offset = matrix(c(0, 0), 1), colour = "#866847", halo = "#F8F0DA"
+  )
 sheet <- zsheet(map, "Seafloor relief around Hawaiʻi",
   subtitle = "06     /     NORTH PACIFIC     •     ISOBATHS EVERY 500 m",
   accent = "#126B74", ticks = 50000, scale = 1000000, key = "auto",

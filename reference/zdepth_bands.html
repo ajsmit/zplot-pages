@@ -24,8 +24,9 @@ the shoreline is known. A datum alone cannot identify inland basins.
   datum,
   positive,
   colours = NULL,
-  index = breaks,
-  render = c("vector", "raster")
+  index = contours,
+  render = c("vector", "raster"),
+  contours = breaks
 )
 </code></pre>
 
@@ -56,12 +57,18 @@ the deeper band. The deepest band includes all greater depths.</p>
 </td></tr>
 <tr><td><code id="index">index</code></td>
 <td>
-<p>Depths to emphasise and label, selected from breaks. Supply
+<p>Depths to emphasise and label, selected from contours. Supply
 NULL to omit labels. Use <code>zrelief()</code> to adjust label placement.</p>
 </td></tr>
 <tr><td><code id="render">render</code></td>
 <td>
 <p>Band output as in <code>zbands()</code>.</p>
+</td></tr>
+<tr><td><code id="contours">contours</code></td>
+<td>
+<p>Increasing positive isobaths in metres, independent of
+the band breaks. Use NULL to omit all lines. Add <code>zrelief()</code> with
+shade = &quot;tint&quot; to illuminate the continuous depth grid.</p>
 </td></tr>
 </table>
 
@@ -82,6 +89,6 @@ stepped legend. For scientific illustration only.
 </code></pre>
 
 </article></main>
-<footer><span>zplot 2.1.0.9009 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9010 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

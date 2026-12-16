@@ -25,7 +25,8 @@ Geometry remains unchanged. For polygon simplification see <code>zgeneralise()</
   min_mm = 0,
   min_mm2 = 0,
   protect = NULL,
-  id = "id"
+  id = "id",
+  max_scale = NULL
 )
 </code></pre>
 
@@ -61,6 +62,13 @@ Geometry remains unchanged. For polygon simplification see <code>zgeneralise()</
 <td>
 <p>Column giving stable feature identifiers.</p>
 </td></tr>
+<tr><td><code id="max_scale">max_scale</code></td>
+<td>
+<p>Optional largest scale denominator at which each feature
+appears. Supply a numeric column name or a positive number per row.
+Use Inf for a feature to retain at all scales. Protection overrides
+size and scale thresholds inside the frame.</p>
+</td></tr>
 </table>
 
 
@@ -70,6 +78,6 @@ Geometry remains unchanged. For polygon simplification see <code>zgeneralise()</
 </p>
 
 </article></main>
-<footer><span>zplot 2.1.0.9009 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9010 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

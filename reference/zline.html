@@ -19,7 +19,8 @@
   x,
   y,
   type = c("road", "rail", "stream", "seasonal", "boundary", "fault", "contact", "cold",
-    "warm", "transect", "habitat", "coast", "ridge", "submarine"),
+    "warm", "transect", "habitat", "coast", "ridge", "submarine", "anticline",
+    "syncline"),
   colour = "#253B47",
   width = 0.35,
   spacing = 4,
@@ -29,7 +30,9 @@
   dip_direction = NULL,
   key = NULL,
   label_size = 8,
-  halo = "white"
+  halo = "white",
+  repeat_mm = NULL,
+  location = c("accurate", "approximate", "inferred", "concealed")
 )
 </code></pre>
 
@@ -48,7 +51,9 @@ sf line geometry as x and omit y. Use one call per named feature.</p>
 </td></tr>
 <tr><td><code id="type">type</code></td>
 <td>
-<p>Line symbol. Teeth and front marks lie to the left of the path.</p>
+<p>Line symbol. Teeth and front marks lie to the left by default.
+For anticlines the paired arrows point away from the axis. For
+synclines the arrows point towards the axis.</p>
 </td></tr>
 <tr><td><code id="colour">colour</code>, <code id="width">width</code>, <code id="spacing">spacing</code></td>
 <td>
@@ -77,7 +82,7 @@ Split a trace where the bearing changes. Supply an explicit fault style.</p>
 </td></tr>
 <tr><td><code id="key">key</code></td>
 <td>
-<p>Optional text for a matching fault swatch. The sample shows
+<p>Optional text for a matching fault, contact or fold swatch. The sample shows
 the symbol, independent of the compass bearing on the map.</p>
 </td></tr>
 <tr><td><code id="label_size">label_size</code>, <code id="halo">halo</code></td>
@@ -85,6 +90,18 @@ the symbol, independent of the compass bearing on the map.</p>
 <p>Point size and halo colour for curved names. The
 label report records omissions. Use a ridge or submarine line to follow
 an interpreted axis. The line and name share the same ink.</p>
+</td></tr>
+<tr><td><code id="repeat_mm">repeat_mm</code></td>
+<td>
+<p>Optional repeat distance in millimetres. By default
+one label is placed per call. When supplied, each continuous reach
+receives at least one placement attempt. Check omissions in the report.</p>
+</td></tr>
+<tr><td><code id="location">location</code></td>
+<td>
+<p>Location confidence for contacts, faults and fold axes.
+Accurate traces are solid, approximate traces have long dashes,
+inferred traces have short dashes and concealed traces are dotted.</p>
 </td></tr>
 </table>
 
@@ -104,6 +121,6 @@ an interpreted axis. The line and name share the same ink.</p>
 </code></pre>
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e070.html">A fault crossing a survey</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9009 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9010 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>
