@@ -40,7 +40,8 @@ only. Use <code>zsection()</code> for measured intervals along a borehole.
   datum = NULL,
   exaggeration = 1,
   ends = c("A", "B"),
-  clearance_mm = 0.5
+  clearance_mm = 0.5,
+  visible_only = TRUE
 )
 </code></pre>
 
@@ -56,7 +57,8 @@ the profile uses the positive-down grid and its stated datum.</p>
 </td></tr>
 <tr><td><code id="x">x</code>, <code id="y">y</code></td>
 <td>
-<p>Eastings and northings of successive route vertices in metres.</p>
+<p>Eastings and northings of successive route vertices in metres.
+Alternatively supply one referenced sf line as x and omit y.</p>
 </td></tr>
 <tr><td><code id="spacing">spacing</code></td>
 <td>
@@ -65,9 +67,9 @@ smaller median grid interval. Finer spacing interpolates the same grid.</p>
 </td></tr>
 <tr><td><code id="layers">layers</code></td>
 <td>
-<p>Labels of the visible layers to intersect with the route.
-Polygon fills identify surface intervals. Line colours and patterns
-identify intersections, including touches. Avoid routes along boundaries.</p>
+<p>Labels or stable identifiers of the visible layers to intersect.
+For selected features use a named list, e.g. <code>list(rock=c("A","B"))</code>.
+Use NULL inside the list for all features in one layer.</p>
 </td></tr>
 <tr><td><code id="positive">positive</code></td>
 <td>
@@ -92,6 +94,12 @@ The profile always shows elevation relative to the stated datum.</p>
 clear space between adjacent line marks in a <code>zsave()</code> layout report.
 The default 0.5 mm is a drawing preference. Adjust for the intended
 reproduction size. Use <code>zenlarge()</code> to test a detail in kilometres.</p>
+</td></tr>
+<tr><td><code id="visible_only">visible_only</code></td>
+<td>
+<p>Use FALSE to include selected hidden layers.
+Polygon fills identify surface intervals. Ticks mark line crossings and
+open circles distinguish patterned lines. Avoid routes along boundaries.</p>
 </td></tr>
 </table>
 
@@ -119,7 +127,7 @@ of the profile indicate missing heights.
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9008 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9009 ]</div></main>
 
 </div>
 </body></html>

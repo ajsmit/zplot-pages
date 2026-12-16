@@ -51,7 +51,8 @@ A missing coordinate splits a line.
   pitch_mm = NULL,
   bend = 0,
   control = NULL,
-  pattern = NULL
+  pattern = NULL,
+  below_layers = FALSE
 )
 </code></pre>
 
@@ -115,7 +116,7 @@ scales with shaft width. Short arrows fit the head within the segment.</p>
 </td></tr>
 <tr><td><code id="scale">scale</code></td>
 <td>
-<p>Optional field defining a shared colour scale.</p>
+<p>Supply the field or <code>"field"</code> to confirm a shared quantity.</p>
 </td></tr>
 <tr><td><code id="units">units</code></td>
 <td>
@@ -181,6 +182,10 @@ point or rectangle. Use one pattern for a polygon. A patterned shape
 defaults to a white fill. Use closed point symbols 0 to 2, 5, 6 or
 15 to 25. The default patterned symbol size is 6 mm.</p>
 </td></tr>
+<tr><td><code id="below_layers">below_layers</code></td>
+<td>
+<p>Draw the mark beneath spatial layers.</p>
+</td></tr>
 </table>
 
 
@@ -201,6 +206,6 @@ zmark(zplot(volcano), 10, 40, "segments", 50, 55, decoration = "wave")
 </code></pre>
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e011.html">Nearest station domains</a></li><li><a href="../examples/e020.html">Survey tracks with gaps</a></li><li><a href="../examples/e032.html">A curved temperature response</a></li><li><a href="../gallery/bezier-links.html">Join symbols with Bézier paths</a></li><li><a href="../gallery/latex-maths.html">Write LaTeX maths in a tidal graph</a></li><li><a href="../gallery/texture-fills.html">Compare patterned symbols, bars and boxes</a></li><li><a href="../gallery/math-labels.html">Set scientific labels and units</a></li><li><a href="../strokes.html">Try arrowheads, direction marks and stroke weights</a></li><li><a href="../gallery/arrow-shapes.html">Compare four arrowhead shapes</a></li><li><a href="../gallery/connections.html">Draw a fish track, an acoustic signal and a coiled lead</a></li><li><a href="../gallery/stroke-profiles.html">Compare stroke weights on a series and a map</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9008 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9009 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

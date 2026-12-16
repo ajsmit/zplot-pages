@@ -447,7 +447,7 @@
     "key": "e025",
     "group": "Distributions",
     "title": "Violin and individual records",
-    "note": "A violin plot shows the shape of a distribution, but its smooth outline does not show the number of observations. So, we add the individual measurements. Petal lengths were recorded to the nearest millimetre, and many flowers share the same value."
+    "note": "A violin plot shows the shape of a distribution, but its smooth outline does not show the number of observations. We limit each density to the observed range for the species and add the individual measurements. Petal lengths were recorded to the nearest millimetre, and many flowers share the same value."
   },
   {
     "key": "e026",

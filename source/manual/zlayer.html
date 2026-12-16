@@ -61,7 +61,9 @@ between consecutive vertices. Split pole-enclosing polygons in advance.
   units = NULL,
   linetype = "solid",
   formation = NULL,
-  generalise_mm = NULL
+  generalise_mm = NULL,
+  id = NULL,
+  feature = NULL
 )
 </code></pre>
 
@@ -144,7 +146,8 @@ in the same layer. A warning reports labels that do not fit.</p>
 </td></tr>
 <tr><td><code id="scale">scale</code></td>
 <td>
-<p>Optional field panel defining the colours and key.</p>
+<p>Supply the field panel or <code>"field"</code> to confirm the same
+quantity. A named vector of colours defines independent classes.</p>
 </td></tr>
 <tr><td><code id="units">units</code></td>
 <td>
@@ -167,6 +170,14 @@ the pattern ink. Give a label for a matching swatch.</p>
 for a projected coastline in metres. Use an sf line or polygon layer
 with disjoint polygons. For shared contacts use <code>zgeneralise()</code>.</p>
 </td></tr>
+<tr><td><code id="id">id</code></td>
+<td>
+<p>Stable identifier for editing and profile selection.</p>
+</td></tr>
+<tr><td><code id="feature">feature</code></td>
+<td>
+<p>Column of distinct feature identifiers, one per track or feature.</p>
+</td></tr>
 </table>
 
 
@@ -186,7 +197,7 @@ with disjoint polygons. For shared contacts use <code>zgeneralise()</code>.</p>
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9008 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9009 ]</div></main>
 
 </div>
 </body></html>

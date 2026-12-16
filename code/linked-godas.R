@@ -1,15 +1,17 @@
-# zplot version 2.1.0.9008
+# zplot version 2.1.0.9009
 # Ocean temperature by map, time and depth
 # The same views as in the field explorer, with data from a NetCDF file. We
 # select one position and a line off southern Africa.
 
 library(zplot)
 file <- rzarr::zarr_example_netcdf("profiles")
-field <- zplot(file, variable = "temperature", index = list(depth = 1, time = 1),
+field <- zplot(file,
+  variable = "temperature", index = list(depth = 1, time = 1),
   cmap = "thermal", label = "Temperature (K)", title = "January 2020 at 5 m"
 )
 map <- zmap(field, projection = "mercator", coast = FALSE)
-session <- zexplore(map, data = file, source = "NetCDF",
+session <- zexplore(map,
+  data = file, source = "NetCDF",
   attribution = "NOAA GODAS via rzarr"
 ) |>
   zaction("vertex", x = 12.5, y = -33) |>

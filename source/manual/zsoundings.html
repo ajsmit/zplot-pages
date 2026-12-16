@@ -42,7 +42,8 @@ Selection is for scientific illustration only. Never use for navigation.
   digits = 1,
   size = 8,
   colour = "#102F45",
-  halo = "#FFFFFFE0"
+  halo = "#FFFFFFE0",
+  source_crs = NULL
 )
 </code></pre>
 
@@ -91,6 +92,11 @@ sf point table as x, omit y and name the depth column.</p>
 <td>
 <p>Ink and outline colours.</p>
 </td></tr>
+<tr><td><code id="source_crs">source_crs</code></td>
+<td>
+<p>Reference system of numeric positions. Omit for map
+coordinates or spatial objects with a recorded reference.</p>
+</td></tr>
 </table>
 
 
@@ -108,7 +114,7 @@ millimetres and reasons for omission. Use <code>zenlarge()</code> to compare are
 zsoundings(p, c(2, 3), c(2, 4), c(9.1, 12.6), datum="Mean sea level")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9008 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9009 ]</div></main>
 
 </div>
 </body></html>

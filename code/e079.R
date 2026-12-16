@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9008
+# zplot version 2.1.0.9009
 # Density of ternary observations
 # With 1,000 samples in a ternary diagram, the points overlap and we can no
 # longer judge how many there are. We count them in small areas instead. The

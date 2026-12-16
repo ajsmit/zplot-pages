@@ -40,7 +40,8 @@ labels. Check fixed placements on the final figure.
   leader = NULL,
   id = NULL,
   colour = NULL,
-  halo = "white"
+  halo = "white",
+  source_crs = NULL
 )
 </code></pre>
 
@@ -100,6 +101,11 @@ Name the rows of <code>offset</code> by identifier to adjust selected labels.</p
 <td>
 <p>Optional text and outline colours for the group of names.</p>
 </td></tr>
+<tr><td><code id="source_crs">source_crs</code></td>
+<td>
+<p>Reference system of numeric positions. Omit for map
+coordinates or spatial objects with a recorded reference.</p>
+</td></tr>
 </table>
 
 
@@ -118,7 +124,7 @@ Name the rows of <code>offset</code> by identifier to adjust selected labels.</p
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9008 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9009 ]</div></main>
 
 </div>
 </body></html>

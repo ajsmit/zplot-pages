@@ -105,7 +105,8 @@ above the horizon, in degrees.</p>
 <tr><td><code id="positive">positive</code></td>
 <td>
 <p>Direction of increasing values. Use <code>"down"</code> for depth.
-Changes the illumination and slope ticks only.</p>
+Profiles inherit the direction recorded with a tint. With no contours,
+the default shading is a tint. A later call retains earlier tint settings.</p>
 </td></tr>
 <tr><td><code id="exaggeration">exaggeration</code></td>
 <td>
@@ -131,7 +132,7 @@ p &lt;- zplot(volcano, contours = seq(100, 190, 5), index_contours = seq(100, 18
 zrelief(p, curved = TRUE, label_colour = "black", halo = "white")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9008 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9009 ]</div></main>
 
 </div>
 </body></html>

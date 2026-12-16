@@ -38,7 +38,10 @@ the stored value must then be corrected at the source.
   local = NULL,
   role = NULL,
   id = NULL,
-  convention = NULL
+  convention = NULL,
+  units = NULL,
+  positive = NULL,
+  datum = NULL
 )
 </code></pre>
 
@@ -81,6 +84,11 @@ or a <code>local</code> reference.</p>
 <code>list(interval = "credible", level = 0.95)</code>. Entries fill gaps marked
 <code>"unknown"</code> by a recipe and cannot replace a recorded value.</p>
 </td></tr>
+<tr><td><code id="units">units</code>, <code id="positive">positive</code>, <code id="datum">datum</code></td>
+<td>
+<p>Field units when absent, vertical direction
+(<code>"up"</code> or <code>"down"</code>) and name of the vertical reference.</p>
+</td></tr>
 </table>
 
 
@@ -102,7 +110,7 @@ bounds &lt;- zdeclare(bounds, convention = list(interval = "credible", level = 0
 zdescribe(bounds)$views[[1]]$convention$level
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9008 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9009 ]</div></main>
 
 </div>
 </body></html>

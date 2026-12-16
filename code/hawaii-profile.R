@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9008
+# zplot version 2.1.0.9009
 # Sherrod et al., USGS. https://doi.org/10.3133/sim3143 and https://doi.org/10.5066/P9YWXT41
 library(zplot)
 library(sf)
@@ -53,7 +53,8 @@ map <- zgis(height,
   interpolate = "bilinear", aspect = "equal"
 ) |>
   zrelief(shade = "tint", exaggeration = 4, strength = .9)
-map <- zlayer(map, regions, id = "volcanoes", feature = "name",
+map <- zlayer(map, regions,
+  id = "volcanoes", feature = "name",
   fill_by = "name", scale = cols, alpha = .68,
   colour = "#503932", width_mm = .14
 )

@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9008", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9009", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
@@ -21,6 +21,77 @@ sites
 If you supply a data frame, **zplot** draws a scatter plot. Use `type = "line"` to join the observations in the order of the rows. The line is broken wherever a measurement is missing.
 
 ![Iris dimensions by species and a daily ozone series with gaps](img/observations.png)
+
+## Four views of ocean temperature
+
+Select a coordinate with `at` or a position with `index`. In the monthly Global Ocean Data Assimilation System (GODAS) example, each selection leaves one or two axes to draw. The example requires **rzarr** and **ncdf4**.
+
+```r
+file <- rzarr::zarr_example_netcdf("profiles")
+temperature <- function(...) zplot(file, variable = "temperature", index = list(...))
+map <- temperature(time = 1, depth = 1)
+section <- temperature(time = 1, lon = 2)
+profile <- temperature(time = 1, lon = 2, lat = 3)
+series <- temperature(depth = 1, lon = 2, lat = 3)
+
+february <- temperature(time = 2, depth = 2)
+station <- temperature(depth = 2, lon = 3, lat = 4)
+celsius <- function(p) zconvert(p, "degC", function(k) k - 273.15)
+zfigure(celsius(map), celsius(february), share = TRUE)
+zdescribe(celsius(station))
+```
+
+For an oblique section, give the longitude and latitude of each station in travel order. Keep the same date across depth levels. For longitude and latitude the distances follow great circles between successive stations. Supply `bottom` in depth units to mask observations below the seabed. A missing bottom depth excludes the column.
+
+```r
+route <- ztransect(file, c(12.5, 13.5, 14.5), c(-34, -33, -32),
+                   variable = "temperature", index = list(time = 1))
+route$transect
+s <- zexplore(map, data = file) |> zaction("select", x = 13.5, y = -33)
+zviews(s)
+```
+
+![January temperature at 5 m, a section along the white line, a depth profile and monthly means in 2020. The circle marks Argo float 3901903. Orange points show observations from cycle 112 on 2 January. Grey cells indicate missing values.](img/grammar.png)
+
+The [complete example](data/ocean.R) compares the Argo cast with the GODAS cell containing the station. The script converts the adjusted float measurements to potential temperature at zero sea pressure. The model values represent a month and an area. The float sampled one water column on one day. Data assimilation may include observations from the float, so the comparison cannot establish independent model accuracy. The [Argo data programme](https://doi.org/10.17882/42182) provides the float observations.
+
+## Add data, edit and compare
+
+| Task | Choice |
+| --- | --- |
+| Add georeferenced data | Use `zlayer()` for a table with `source_crs` or a spatial object. Use `zmark()` for panel coordinates. |
+| Share a measurement | Confirm the same quantity with `scale = "field"`. Supply units for comparison. For independent classes pass a named colour vector as `scale`. |
+| Draw a water column or terrain | Select one horizontal position with `zplot()` for a water column. Use `zprofile()` for elevation along a map route and `zsection()` for boreholes. |
+| Choose a panel | `zfigure()` combines main panels. `zmosaic()` preserves nested layouts. Use `ztarget()` before changing one view. `zlink()` matches present axis limits once. |
+| Inspect the result | `zinspect()` describes a selection before plotting. `zdescribe()` records panel choices. Use `zsave(layout_report = "check")` with the intended file name and page dimensions. |
+
+Within each group, drawing follows call order. Flow marks precede reference geography and spatial layers. Other marks follow spatial layers. Use `below_layers = TRUE` on a line to keep station symbols visible above the route. Labels and keys have separate placement rules. Inspect `zdescribe(map)$views[[1]]$drawing` for the order of marks and layers.
+
+Use `zdeclare(positive = "down", datum = "MSL")` for positive depths below mean sea level. The datum applies to profiles and soundings. In a profile the horizontal axis shows kilometres and the intersection table reports metres. Give an independent survey its own vertical reference and use `zsheet(..., independent = TRUE)` to distinguish the profile from a sample of the map.
+
+On a geological map, one layer can represent all the rock units. Give each feature a stable identifier and use the unit names for the colour key.
+
+```r
+# With a metric terrain map, mapped polygons and a named vector of colours
+map <- zlayer(map, regions, id = "rocks", feature = "code",
+              fill_by = "unit", scale = colours)
+map <- zedit(map, layer = "rocks", width_mm = 0.2)
+section <- zprofile(map, route_line, layers = "rocks")
+section$intersections
+```
+
+## Find a plotting task
+
+| Search term | How to express the task in zplot |
+| --- | --- |
+| Slice, subset, nearest neighbour | Use `at` for a coordinate, `index` for a position and `znear` for a tolerated distance. |
+| Facets, small multiples, subplots | Repeat one selection with `panels_at` or `panels_index`. Use `locations` for paired station coordinates. |
+| Overlay, groups, series | Compare groups with `group` and identify the lines or symbols in a legend with `zgroups()`. |
+| Scatter plot, points, line graph | Supply two numeric vectors or two quoted column names. Use `type = "line"` for a path in observation order. |
+| Axis title, tick labels | In `zaxes()`, `xlab` describes the horizontal coordinate. `xticks` locates ticks and `xlabels` gives their text. |
+| Colour scale, colour bar, colorbar | A colour bar relates colour to a measured value. Set the quantity and units with `label` and the range with `limits`. |
+| Multi-panel figure, mosaic | Use `zfigure()` for a regular grid or `zmosaic()` to retain nested arrangements. |
+| Save, export, print, label overlap | Use `zsave()` with `page = zpage()`. Request `layout_report = "check"` to test the print size or `TRUE` to save the figure with a report. |
 
 ## Publication widths
 
@@ -266,9 +337,9 @@ zplot(hour, temp, type = "line", group = rep("Surface", length(hour)),
 
 Use `marker_gap_mm = 0` to join the line to the outline of a closed symbol. A positive value leaves a gap in millimetres along the curve. The [85 mm version](img/marker-joins-85.png) uses a gap of 0.35 mm. To apply outline joins to new panels, set `options(zplot.strokes = zplot::zstrokes(marker_gap = 0))` in your `.Rprofile`. Use `marker_gap_mm = "through"` for a panel with lines through the centres.
 
-## What changed in 2.0.0
+## Describe the views and their sources
 
-Every figure now describes itself. Ask `zdescribe()` what a panel shows and the answer includes the selection, the units, the reference system and the role of each view. The sections below introduce the functions added since 1.5.0. They use small simulated fields, so you can run every example without a download. If you have scripts from an earlier version, start with [moving scripts to version 2.0](#moving-scripts-to-version-20).
+Use `zdescribe()` to check the selected coordinates, units and reference system of each panel. For earlier scripts see [moving scripts to version 2.0](#moving-scripts-to-version-20).
 
 ```r
 library(zplot)
@@ -337,8 +408,6 @@ both <- zfigure(map, day20, ncol = 2, share = TRUE)
 
 ### Ordinations and trees
 
-![Four panels with temperature and height isolines, a principal component analysis of iris flowers with arrows for the four measurements, a clustering of eight cars by merge height and a small phylogeny with a scale bar](img/grammar.png)
-
 Pass the fitted object to `zordination()`. The axis titles then state each percentage and the total on which the percentage is based. For non-metric scaling the first axis title gives the stress. The method has no variance per axis, so percentages are refused.
 
 A clustering and a phylogeny both look like trees, but the axes differ. The joins of a clustering lie at the dissimilarity where two groups merge. Branches of a phylogram have lengths in units that you state, for example substitutions per site.
@@ -351,7 +420,7 @@ abc <- list(edge = rbind(c(4, 5), c(4, 3), c(5, 1), c(5, 2)),
             tip.label = c("Species A", "Species B", "Species C"),
             edge.length = c(1, 3, 2, 1.5))
 phylogeny <- ztree(abc, units = "% sequence divergence", title = "Phylogram")
-zsave(ztags(zmosaic(chart, flowers, cars8, phylogeny)), "grammar.png", 190, 170)
+ztags(zmosaic(chart, flowers, cars8, phylogeny))
 ```
 
 In scaling 1, the distances between sites approximate the distances in the analysis. Choose `scaling = 2` when the correlations between variables are the subject. The arrows share one multiplier, which you can find with `zdescribe()` and report in the caption. To place the trees beside a reordered matrix, use `zcluster(x, margins = TRUE)`.
@@ -367,9 +436,7 @@ session$inspection$value
 zviews(session)
 ```
 
-## What changed in 1.5.0
-
-Use `zplot(a, panels_at = list(time = dates))` in place of `zpanels(a, "time", dates)`. Use `panels_index` to select positions. You can combine the resulting panels with a time series in `zfigure()`. On a logarithmic depth axis, zplot now interpolates contour crossings in metres before transforming the coordinates.
+## Statistical and spatial examples
 
 See the [design notes](design.html) for a comparison with other plotting packages.
 

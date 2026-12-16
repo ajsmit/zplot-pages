@@ -26,7 +26,10 @@ the stored value must then be corrected at the source.
   local = NULL,
   role = NULL,
   id = NULL,
-  convention = NULL
+  convention = NULL,
+  units = NULL,
+  positive = NULL,
+  datum = NULL
 )
 </code></pre>
 
@@ -69,6 +72,11 @@ or a <code>local</code> reference.</p>
 <code>list(interval = "credible", level = 0.95)</code>. Entries fill gaps marked
 <code>"unknown"</code> by a recipe and cannot replace a recorded value.</p>
 </td></tr>
+<tr><td><code id="units">units</code>, <code id="positive">positive</code>, <code id="datum">datum</code></td>
+<td>
+<p>Field units when absent, vertical direction
+(<code>"up"</code> or <code>"down"</code>) and name of the vertical reference.</p>
+</td></tr>
 </table>
 
 
@@ -91,6 +99,6 @@ zdescribe(bounds)$views[[1]]$convention$level
 </code></pre>
 
 </article></main>
-<footer><span>zplot 2.1.0.9008 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9009 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

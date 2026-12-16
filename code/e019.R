@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9008
+# zplot version 2.1.0.9009
 # A densely sampled curve
 # A scatter plot of 40,000 points produces a very large PDF file. We save the
 # points as an image but keep the axes, labels and reference curve as lines and

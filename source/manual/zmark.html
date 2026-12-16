@@ -63,7 +63,8 @@ A missing coordinate splits a line.
   pitch_mm = NULL,
   bend = 0,
   control = NULL,
-  pattern = NULL
+  pattern = NULL,
+  below_layers = FALSE
 )
 </code></pre>
 
@@ -127,7 +128,7 @@ scales with shaft width. Short arrows fit the head within the segment.</p>
 </td></tr>
 <tr><td><code id="scale">scale</code></td>
 <td>
-<p>Optional field defining a shared colour scale.</p>
+<p>Supply the field or <code>"field"</code> to confirm a shared quantity.</p>
 </td></tr>
 <tr><td><code id="units">units</code></td>
 <td>
@@ -193,6 +194,10 @@ point or rectangle. Use one pattern for a polygon. A patterned shape
 defaults to a white fill. Use closed point symbols 0 to 2, 5, 6 or
 15 to 25. The default patterned symbol size is 6 mm.</p>
 </td></tr>
+<tr><td><code id="below_layers">below_layers</code></td>
+<td>
+<p>Draw the mark beneath spatial layers.</p>
+</td></tr>
 </table>
 
 
@@ -212,7 +217,7 @@ zmark(zplot(volcano), c(10, 25, 40), c(15, 60, 70), "line",
 zmark(zplot(volcano), 10, 40, "segments", 50, 55, decoration = "wave")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9008 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9009 ]</div></main>
 
 </div>
 </body></html>

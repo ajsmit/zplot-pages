@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9008
+# zplot version 2.1.0.9009
 # Compare the arrowheads on the same path at each stroke weight.
 library(zplot)
 shapes <- c("stealth", "triangle", "open", "curved")

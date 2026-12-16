@@ -10,7 +10,7 @@
 
 <p>Supply arrays in panel order, i.e. increasing y, increasing x and then
 time or depth. Numeric spatial dimnames, when supplied, must match the
-panel centres. With unnamed dimensions the match is positional.
+panel centres. Unlabelled reversed axes require an explicit order.
 A selection reports the cell containing the position, even on a
 display with interpolation. Longitude wraps at the grid boundary.
 </p>
@@ -29,7 +29,11 @@ display with interpolation. Longitude wraps at the grid boundary.
   raw = NULL,
   reasons = NULL,
   layers = NULL,
-  weights = NULL
+  weights = NULL,
+  data = NULL,
+  coords = NULL,
+  variable = NULL,
+  order = NULL
 )
 
 zaction(
@@ -96,6 +100,17 @@ Defaults to sample numbers. Depth increases downwards.</p>
 <p>Optional finite non-negative matrix in panel order. A brush
 includes cell centres within both limits. Each mean uses finite observations
 with positive weight. The session region records counts and weight sums.</p>
+</td></tr>
+<tr><td><code id="data">data</code>, <code id="coords">coords</code>, <code id="variable">variable</code></td>
+<td>
+<p>Optional labelled source used for the map.
+On selection, obtain the time series and depth profile by source index.
+Supply original data before filtering or unit conversion.</p>
+</td></tr>
+<tr><td><code id="order">order</code></td>
+<td>
+<p>Use <code>"panel"</code> to confirm the order of unlabelled arrays when
+source rows or columns were reversed, or <code>"source"</code> for source y, x order.</p>
 </td></tr>
 <tr><td><code id="session">session</code></td>
 <td>
@@ -183,6 +198,6 @@ zexport(s, tempfile())
 </code></pre>
 
 </article></main>
-<footer><span>zplot 2.1.0.9008 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9009 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

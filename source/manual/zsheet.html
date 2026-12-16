@@ -47,7 +47,8 @@ For A3 portrait use <code>zsave(sheet, "map.pdf", 297, 420)</code>.
   scale = NULL,
   ticks = NULL,
   profile = NULL,
-  profile_mm = NULL
+  profile_mm = NULL,
+  independent = FALSE
 )
 </code></pre>
 
@@ -119,6 +120,11 @@ system. Recreate the profile after changing the source data or layers.</p>
 <p>Height reserved for the profile, including axes, in mm.
 The default reserves a quarter of the available map height.</p>
 </td></tr>
+<tr><td><code id="independent">independent</code></td>
+<td>
+<p>Set TRUE for a separate profile survey. The caption
+identifies the independent source. Both panels must share a projected CRS.</p>
+</td></tr>
 </table>
 
 
@@ -145,7 +151,7 @@ page, including any enlargement or reduction requested at export.
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9008 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9009 ]</div></main>
 
 </div>
 </body></html>

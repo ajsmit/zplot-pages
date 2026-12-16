@@ -23,7 +23,8 @@ function processMathHTML() {
 <p>Fields in different units cannot share a colour bar or an axis. <code>zconvert()</code>
 applies a stated conversion to the measurements, the colour limits and the
 contour levels, and records the change. <code>zdescribe()</code> then lists the original
-units with the other processing steps.
+units with the other processing steps. Measured colours and axis-aligned
+references follow the conversion. Add fitted curves after conversion.
 </p>
 
 
@@ -70,7 +71,7 @@ celsius &lt;- zconvert(kelvin, "degC", function(k) k - 273.15)
 zdescribe(celsius)$views[[1]]$units
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9008 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9009 ]</div></main>
 
 </div>
 </body></html>

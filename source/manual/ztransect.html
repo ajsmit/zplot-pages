@@ -26,7 +26,19 @@ function processMathHTML() {
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>ztransect(plot, x, y, method = c("native", "bilinear"), spacing = NULL)
+<pre><code class='language-R'>ztransect(
+  plot,
+  x,
+  y,
+  method = c("native", "bilinear"),
+  spacing = NULL,
+  coords = NULL,
+  variable = NULL,
+  at = list(),
+  index = list(),
+  depth = "depth",
+  bottom = NULL
+)
 </code></pre>
 
 
@@ -35,7 +47,8 @@ function processMathHTML() {
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
 <td>
-<p>Source field.</p>
+<p>Source field, or a labelled array, NetCDF or Zarr source for a
+depth section. Supply at least two stations in order along the route.</p>
 </td></tr>
 <tr><td><code id="x">x</code>, <code id="y">y</code></td>
 <td>
@@ -50,13 +63,29 @@ function processMathHTML() {
 <p>Optional maximum step in planar coordinate units. Each
 leg retains both endpoints. Use <code>zprofile()</code> to link a metric route to a map.</p>
 </td></tr>
+<tr><td><code id="coords">coords</code>, <code id="variable">variable</code>, <code id="at">at</code>, <code id="index">index</code></td>
+<td>
+<p>As for <code>zplot()</code>. Select a single time when
+the source has a time axis. The horizontal coordinates can be oblique.</p>
+</td></tr>
+<tr><td><code id="depth">depth</code></td>
+<td>
+<p>Name of the vertical dimension, increasing downwards.</p>
+</td></tr>
+<tr><td><code id="bottom">bottom</code></td>
+<td>
+<p>Optional positive-down bottom depth at each station, in the
+depth coordinate units. Missing bottom depths mask the entire column.</p>
+</td></tr>
 </table>
 
 
 <h3>Value</h3>
 
 <p>Table with cumulative great-circle distance in km for longitude
-and latitude, or planar distance in coordinate units, and native values.
+and latitude, or planar distance in coordinate units. A multidimensional
+source returns a section panel with stations in <code>transect</code> and a matrix
+of sampling support in <code>coverage</code>. Both procedures retain gaps.
 </p>
 
 
@@ -65,7 +94,7 @@ and latitude, or planar distance in coordinate units, and native values.
 <pre><code class='language-R'>ztransect(zplot(volcano), 2:6, 3:7, method = "bilinear")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9008 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9009 ]</div></main>
 
 </div>
 </body></html>

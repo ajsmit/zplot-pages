@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9008
+# zplot version 2.1.0.9009
 # Earthquakes beneath the Fiji region
 # Do deep and shallow earthquakes occur in the same places? We divide the events
 # in the quakes dataset into three depth classes and draw them on maps with the

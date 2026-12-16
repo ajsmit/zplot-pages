@@ -16,7 +16,7 @@ Single-band raster export uses the source grid before display projection.
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zgis(data, band = 1, crs = NULL, nodata = NULL, ...)
+<pre><code class='language-R'>zgis(data, band = 1, crs = NULL, nodata = NULL, ..., units = NULL)
 
 zwrite_gis(
   plot,
@@ -49,6 +49,10 @@ zwrite_gis(
 <tr><td><code id="...">...</code></td>
 <td>
 <p>Arguments to <code>zplot()</code>.</p>
+</td></tr>
+<tr><td><code id="units">units</code></td>
+<td>
+<p>Measurement units when absent from the raster.</p>
 </td></tr>
 <tr><td><code id="plot">plot</code></td>
 <td>
@@ -87,6 +91,6 @@ zwrite_gis(
 </code></pre>
 
 </article></main>
-<footer><span>zplot 2.1.0.9008 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9009 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>
