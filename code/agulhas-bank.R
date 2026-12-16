@@ -54,9 +54,16 @@ map <- zbasemap(
   ) |>
   zlayer(
     towns,
-    site = "nameascii",
     fill = "#803619", colour = "white",
     size_mm = 1.9
+  ) |>
+  znames(
+    towns$longitude, towns$latitude, towns$nameascii,
+    offset = cbind(
+      ifelse(towns$nameascii == "Saldanha", -11, 0),
+      ifelse(towns$nameascii == "Saldanha", 0, 5)
+    ),
+    leader = TRUE, size = 9
   ) |>
   zframe(interval = 1, label_interval = 2, width_mm = 1)
 

@@ -82,10 +82,18 @@ map <- zmap(
   ) |>
   zlayer(
     cities,
-    site = "id",
     fill = "#11191E", colour = "white",
     size_mm = 2.1, width_mm = 0.17,
     label = "Selected cities"
+  ) |>
+  # Position each number beside its city, in the order of the caption.
+  znames(
+    cities$longitude, cities$latitude, as.character(cities$id),
+    offset = rbind(
+      c(-4, -3), c(4, -2), c(-4, 3), c(-4, -3), c(-4, -2),
+      c(3, 3), c(-3, 3), c(-3, 3), c(4, -2), c(3, -3)
+    ),
+    leader = TRUE, size = 9
   )
 
 # List the cities below the map, five on each line
