@@ -31,6 +31,7 @@ are stored. Omitted settings keep their usual plotting defaults.
   ...,
   mode = NULL,
   ncol = NULL,
+  nrow = NULL,
   share = NULL,
   inner = NULL,
   locator = NULL,
@@ -54,6 +55,11 @@ on shared axes (<code>"overlay"</code>). The direct form is <code>layout = "over
 <tr><td><code id="ncol">ncol</code></td>
 <td>
 <p>Number of columns for comparisons (default 2).</p>
+</td></tr>
+<tr><td><code id="nrow">nrow</code></td>
+<td>
+<p>Occupied rows for a single panel dimension or paired locations.
+Use instead of <code>ncol</code>.</p>
 </td></tr>
 <tr><td><code id="share">share</code></td>
 <td>
@@ -94,7 +100,7 @@ zplot(matrix(1:10, 5), coords = list(day = 1:5, site = 1:2),
       panels_at = list(site = 1:2), layout = rows)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9001 ]</div></main>
 
 </div>
 </body></html>

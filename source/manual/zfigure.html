@@ -38,7 +38,8 @@ set by <code>zplot()</code> or <code>zmap()</code>, including panels with a shar
   font = 10,
   family = NULL,
   assume_same_units = FALSE,
-  strokes = NULL
+  strokes = NULL,
+  nrow = NULL
 )
 </code></pre>
 
@@ -100,6 +101,11 @@ unit metadata use the same units. Known conflicting units always fail.</p>
 <p>Optional weight name or <code>zstrokes()</code> settings for all panels.
 By default each panel retains its stroke settings.</p>
 </td></tr>
+<tr><td><code id="nrow">nrow</code></td>
+<td>
+<p>Optional number of occupied rows in a regular grid. Omit
+<code>ncol</code> when setting <code>nrow</code>. Each row fills from left to right.</p>
+</td></tr>
 </table>
 
 
@@ -148,7 +154,7 @@ q &lt;- zplot(signal, coords = axes, at = list(x = 2, y = 2))
 zfigure(maps, q, ncol = 2, font = 9)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9001 ]</div></main>
 
 </div>
 </body></html>

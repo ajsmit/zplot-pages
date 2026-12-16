@@ -23,6 +23,9 @@ for file in "$@"; do
     for extra in "$work"/"$key"*.pdf "$work"/"$key"*.svg; do
       if test -f "$extra"; then mv "$extra" print/; fi
     done
+    if test "$key" = marker-joins; then
+      mv "$work"/marker-joins-85.png img/
+    fi
     if test "$key" = label-placement; then
       mv "$work"/label-placement*.csv code/
       mv "$work"/label-placement-85.png img/

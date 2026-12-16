@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "v2.1.0", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9001", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
@@ -72,6 +72,40 @@ proof$guides
 Use `share = "auto"` to keep each panel’s range and collect matching guides. For maps, a shared colour bar requires the same quantity, units, colour limits and colour rules. To combine compatible field ranges deliberately, use `share = TRUE`. The [NetCDF and Zarr example](gallery/depth-records.html) compares monthly records at two depths and maps temperature in January and July.
 
 When you combine panels with `zfigure(..., share = "auto")`, zplot checks colour bars and group legends separately within each grid. If a panel differs, the guides of that type stay separate. Look in `proof$guides$reason` for the first difference. Recheck the figure after changing a scale or editing a symbol.
+
+## Choose a height at export
+
+A fixed map scale can leave space above and below a row of maps. At a given width, `height = "auto"` first tests the normal height. Where a shorter page could preserve the plotting area, zplot measures a second proof on the same device. The report includes rejected options. A numeric height fixes the page size.
+
+```r
+maps <- zplot(volcano, aspect = "equal", units = "m", label = "Elevation")
+pair <- zfigure(maps, maps, nrow = 1, share = "auto")
+proof <- zsave(pair, "elevation.pdf", width = 85, height = "auto",
+               layout_report = "check")
+proof$heights
+```
+
+Use `ncol = "auto"` for a free grid, or specify either the number of columns or the number of occupied rows. The last row can be incomplete. Each trial uses the destination fonts. If two panels in a narrow row leave too little space for coordinate labels, check the same figure at two columns on the page. A shorter export cannot increase the horizontal space for labels.
+
+## Check crowded ordinations
+
+Call `zenlarge(p)` for a labelled ordination. Each row of `candidates` gives an extent in score coordinates and the number of names recovered, lost or still missing. The index lists all named scores, including observations outside the overview. A site and a species must have distinct labels. The comparison uses an overview at half the requested height and a pair at the full height.
+
+```r
+set.seed(16)
+scores <- cbind(Axis1 = c(rnorm(18, -.5, .06), .7, .9, .5, -.8),
+                Axis2 = c(rnorm(18, .1, .06), -.7, .4, .9, -.5))
+p <- zordination(scores, labels = sprintf("S%02d", 1:22))
+check <- zenlarge(p, width = 105, height = 178)
+check$candidates
+```
+
+Choose the extent in relation to the scientific question. For the simulated scores, the following limits include the cluster on the left.
+
+```r
+pair <- zenlarge(p, x = c(-.74, -.29), y = c(-.12, .32), approve = TRUE)
+zsave(pair, "sites.pdf", 105, 178, layout_report = TRUE)
+```
 
 ## Reuse plot settings
 

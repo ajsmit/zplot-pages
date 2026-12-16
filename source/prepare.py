@@ -31,7 +31,7 @@ for src in sorted(Path('source').glob('*.Rmd')):
         code += f'\nzsave(fig, "{key}.png", {width}, {height}, dpi = {dpi})\n'
         if atlas:
             code += f'zsave(fig, "{key}.pdf", {width}, {height}, dpi = 600)\n'
-        Path(f'code/{key}.R').write_text(code)
+        Path(f'code/{key}.R').write_text(f"# zplot version {version}\n" + code)
         entries.append(dict(key=key, group=group, title=title, note=note))
 assert len(set(e['key'] for e in entries)) == len(entries)
 Path('source/index.json').write_text(json.dumps(entries,indent=2,ensure_ascii=False)+'\n')
@@ -54,4 +54,4 @@ for i, lesson in enumerate(json.loads(Path("source/lessons.json").read_text()), 
                         '\n} else {\n  message("For ' + name + ' install ' + ', '.join(packages) + '.")\n}')
             code += textwrap.indent('\n# ' + section['heading'] + '\n' + body + '\n', '  ')
         code += '} else {\n  message("For the extra comparisons, use zplot ' + version + ' linked in Lesson 3.")\n}\n'
-    Path(f"code/{key}.R").write_text(code)
+    Path(f"code/{key}.R").write_text(f"# zplot version {version}\n" + code)

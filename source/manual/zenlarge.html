@@ -1,0 +1,97 @@
+<!DOCTYPE html><html><head><title>R: Test an enlargement of a crowded ordination</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zenlarge {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Test an enlargement of a crowded ordination</h2>
+
+<h3>Description</h3>
+
+<p>Each candidate retains the original scores. The overview shows a box
+around the detail. Names inside the box appear only in the detail.
+The index includes names outside the original extent. Unlabelled scores
+remain in both panels and are clipped to the respective extents.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zenlarge(
+  plot,
+  width = 85,
+  height = 148,
+  format = c("pdf", "png", "svg"),
+  dpi = 300,
+  x = NULL,
+  y = NULL,
+  approve = FALSE,
+  page = getOption("zplot.page")
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>One linear, equal-scale <code>zordination()</code> panel with distinct
+site and variable names.</p>
+</td></tr>
+<tr><td><code id="width">width</code>, <code id="height">height</code></td>
+<td>
+<p>Width and total height of the pair in millimetres.</p>
+</td></tr>
+<tr><td><code id="format">format</code>, <code id="dpi">dpi</code></td>
+<td>
+<p>Destination graphics format and resolution.</p>
+</td></tr>
+<tr><td><code id="x">x</code>, <code id="y">y</code></td>
+<td>
+<p>Optional increasing limits in score coordinates. Omit both to
+test boxes around omitted names. Supply both to test a chosen extent.</p>
+</td></tr>
+<tr><td><code id="approve">approve</code></td>
+<td>
+<p>Set to <code>TRUE</code> with explicit limits to construct the pair.
+Inspect the proposal at the intended size before choosing the limits.</p>
+</td></tr>
+<tr><td><code id="page">page</code></td>
+<td>
+<p>Publication settings as for <code>zsave()</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A list with an index of named coordinates and proposed bounds,
+recovered names, losses and unresolved counts for each tested pair.
+With approval, a two-panel figure. Use the same dimensions for export.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>p &lt;- zordination(cmdscale(eurodist), labels = labels(eurodist))
+proposals &lt;- zenlarge(p, width = 85)
+proposals$candidates
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9001 ]</div></main>
+
+</div>
+</body></html>

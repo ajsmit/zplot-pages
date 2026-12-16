@@ -66,7 +66,7 @@ These examples use **zplot 2.1.0.9001**, the development build. The [stable exam
 
 ```r
 install.packages(c("remotes", "Rcpp"))
-remotes::install_github("ajsmit/zplot", ref = "v2.1.0", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9001", upgrade = "never")
 library(zplot)
 stopifnot("zpage" %in% getNamespaceExports("zplot"),
           all(c("panels_at", "panels_index") %in% names(formals(zplot))))
@@ -86,7 +86,7 @@ install.packages(c("ragg", "png", "ncdf4", "sf", "maps", "digest",
                    "tidyverse"))
 ```
 
-The [optional station comparisons in Lesson 3](tutorials/t03.html#comparisons) use **zplot** 2.1.0. The ocean examples in Lesson 3 and the exercises in Lessons 6, 7 and 15 use the example datasets in [**rzarr**](https://ajsmit.github.io/rzarr-pages/). The tutorials and worked examples were tested on macOS with **rzarr** 3.1.2.9008. Some of the scripts in the gallery need additional packages, including **heatwaveR**, **terra**, **rnaturalearth** and **rnaturalearthhires**. The page of each figure lists the packages that the script loads.
+The [optional station comparisons in Lesson 3](tutorials/t03.html#comparisons) use **zplot** 2.1.0.9001. The ocean examples in Lesson 3 and the exercises in Lessons 6, 7 and 15 use the example datasets in [**rzarr**](https://ajsmit.github.io/rzarr-pages/). The tutorials and worked examples were tested on macOS with **rzarr** 3.1.2.9008. Some of the scripts in the gallery need additional packages, including **heatwaveR**, **terra**, **rnaturalearth** and **rnaturalearthhires**. The page of each figure lists the packages that the script loads.
 
 ## Sources
 
@@ -98,4 +98,4 @@ The course follows the teaching approach of BCB744 on [The Tangled Bank](https:/
 
 ### Review status
 
-We ran the tutorials, examples and atlas scripts with zplot 2.1.0. The checks included numerical comparisons and inspection of digital proofs. The atlas maps were prepared with AI assistance. User studies, independent comparisons with other graphics systems, reproduction by scientists and the review of printed maps by practising cartographers remain deferred.
+We ran the tutorials, examples and atlas scripts with zplot 2.1.0.9001. The checks included numerical comparisons and inspection of digital proofs. The atlas maps were prepared with AI assistance. User studies, independent comparisons with other graphics systems, reproduction by scientists and the review of printed maps by practising cartographers remain deferred.

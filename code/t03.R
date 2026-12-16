@@ -1,4 +1,4 @@
-# zplot version 2.1.0
+# zplot version 2.1.0.9001
 # Maps and time series from one array
 library(zplot)
 
@@ -52,7 +52,7 @@ stopifnot(p$z[11, 12] == q$y[6], q$y[6] == a[11, 12, 6])
 # The day of the maximum, two columns farther east
 print(which.max(a[11, 14, ]))
 
-# Use zplot 2.1.0 for the comparisons below.
+# Use zplot 2.1.0.9001 for the comparisons below.
 if (all(c("panels_at", "panels_index") %in% names(formals(zplot)))) {
   # Where was the patch on three different days?
   signal_scale <- zplot_scales(cmap = "tide", limits = c(0, 1))
@@ -95,7 +95,7 @@ if (all(c("panels_at", "panels_index") %in% names(formals(zplot)))) {
   tracks <- zplot(
     a,
     coords = xy, at = list(x = c(10, 12)),
-    panels_at = list(y = c(8, 10)), group = "x", ncol = 1,
+    panels_at = list(y = c(8, 10)), group = "x", nrow = 2,
     titles = c("8 km north", "10 km north"), xlab = "Day", ylab = "Signal"
   ) |>
     zgroups(c("10" = "#166D99", "11" = "#C3542F", "12" = "#17816D"),
@@ -250,5 +250,5 @@ if (all(c("panels_at", "panels_index") %in% names(formals(zplot)))) {
     message("For lesson03-region.png install rzarr, sf, maps.")
   }
 } else {
-  message("For the extra comparisons, use zplot 2.1.0 linked in Lesson 3.")
+  message("For the extra comparisons, use zplot 2.1.0.9001 linked in Lesson 3.")
 }

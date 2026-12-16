@@ -35,8 +35,15 @@ for name in ("design.html", "guide.html", "tutorials/t03.html"):
     for line in Path(name).read_text().splitlines():
         if "ref" in line and "upgrade" in line and "never" in line:
             assert package["revision"] in line, (name, line)
-for name in ("course", "examples", "atlas", "gallery"):
-    assert Path(name + ".zip").is_file(), name
+for name, expected in {
+    "course": {f"t{i:02}.R" for i in range(1, 16)},
+    "examples": {f"e{i:03}.R" for i in range(1, 101)},
+    "atlas": {f"m{i:02}.R" for i in range(1, 11)} | {"posters.sh"},
+    "gallery": {row[0]+".R" for row in json.loads(Path("source/gallery.json").read_text())}
+               | {"eddy_tracks.py"},
+}.items():
+    with ZipFile(name + ".zip") as archive:
+        assert sorted(archive.namelist()) == sorted(expected), name
 statement = Path('source/statement.txt').read_text().strip()
 assert statement and statement in Path('README.md').read_text()
 for name in ('index.html', 'guide.html', 'design.html'):

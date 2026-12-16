@@ -37,6 +37,7 @@ zearth_data
 zedit
 zeditable
 zempirical
+zenlarge
 zensemble
 zestimates
 zevent_view
