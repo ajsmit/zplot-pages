@@ -325,7 +325,7 @@ guide=guide.replace('<img ','<img loading="lazy" ')
 page('guide.html','Package guide','<article class="paper"><h1>Package guide</h1>'+statement_html+'<details class="toc"><summary>Go to a section</summary><ul>'+toc+'</ul></details>'+guide+'</article>','Reference')
 page('design.html','Design and engineering','<article class="paper">'+markdown(Path('source/design.md').read_text()).replace('</h1>', '</h1>'+statement_html, 1)+'</article>','Design')
 home=f'''<section class="hero"><div>
-<span class="tag">R package &nbsp; / &nbsp; Version {package["version"]}</span>
+<span class="tag">R package &nbsp; / &nbsp; {'Development' if package['version'].count('.') == 3 else 'Version'} {package["version"]}</span>
 <h1>Scientific figures<br><i>from arrays</i></h1>
 {statement_html}
 <div class="row"><a class="button primary" href="tutorials/t01.html">Start the course →</a><a class="button" href="examples/index.html">Explore 100 examples</a></div></div>

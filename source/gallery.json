@@ -5,6 +5,21 @@
     "Compare monthly temperature records directly from a Zarr array. Both panels use one legend."
   ],
   [
+    "seasonal-maps",
+    "Two months on one temperature scale",
+    "Compare January and July in a NetCDF field. Test a shorter export at the same map scale."
+  ],
+  [
+    "score-detail",
+    "When ordination labels overlap",
+    "Check which site names an enlargement recovers, then choose the region to show."
+  ],
+  [
+    "plant-fit",
+    "Carbon dioxide uptake in one plant",
+    "Add a local polynomial fit and pointwise confidence interval to observations of one plant."
+  ],
+  [
     "scenes",
     "Terrain and volumes",
     "Draped surfaces, volume slices, blocks, an isosurface and boreholes"

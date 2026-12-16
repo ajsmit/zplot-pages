@@ -62,7 +62,7 @@ A data line in the standard profile is 0.32 mm wide, twice the width of a coastl
 
 ## Installation
 
-The current release is **zplot 2.1.0**. If you have access to the private package repository, the following commands install the release. Run the commands in a fresh R session.
+These examples use **zplot 2.1.0.9001**, the development build. The [stable examples](https://github.com/ajsmit/zplot-pages/tree/v2.1.0) and [stable package](https://github.com/ajsmit/zplot/releases/tag/v2.1.0) share a version tag. If you have access to the private package repository, the following commands install the release. Run the commands in a fresh R session.
 
 ```r
 install.packages(c("remotes", "Rcpp"))

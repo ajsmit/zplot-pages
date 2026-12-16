@@ -92,7 +92,7 @@
         "key": "grouped",
         "heading": "Compare three tracks at two northings",
         "lead": "Does the patch reach the same easting on the same day at both northings? Keep the day axis free. Select a range along x and give each easting a colour. The two y coordinates determine the panels.",
-        "code": "tracks <- zplot(\n  a, coords = xy, at = list(x = c(10, 12)),\n  panels_at = list(y = c(8, 10)), group = \"x\", ncol = 1,\n  titles = c(\"8 km north\", \"10 km north\"), xlab = \"Day\", ylab = \"Signal\"\n) |>\n  zgroups(c(\"10\" = \"#166D99\", \"11\" = \"#C3542F\", \"12\" = \"#17816D\"),\n          labels = c(\"10 km east\", \"11 km east\", \"12 km east\"))\nprint(tracks)\nstopifnot(all(tracks$panels[[1]]$y[tracks$panels[[1]]$group == \"11\"] == a[9, 12, ]))",
+        "code": "tracks <- zplot(\n  a, coords = xy, at = list(x = c(10, 12)),\n  panels_at = list(y = c(8, 10)), group = \"x\", nrow = 2,\n  titles = c(\"8 km north\", \"10 km north\"), xlab = \"Day\", ylab = \"Signal\"\n) |>\n  zgroups(c(\"10\" = \"#166D99\", \"11\" = \"#C3542F\", \"12\" = \"#17816D\"),\n          labels = c(\"10 km east\", \"11 km east\", \"12 km east\"))\nprint(tracks)\nstopifnot(all(tracks$panels[[1]]$y[tracks$panels[[1]]$group == \"11\"] == a[9, 12, ]))",
         "caption": "Daily signal at three eastings, with one panel per northing and a shared legend.",
         "after": "The centre of the simulated patch follows the row at 10 km north. At 8 km north the signal is weaker, but the peak at a given easting occurs on the same day. Try `share = \"auto\"` and check how the vertical ranges affect the comparison.",
         "width": 150,
