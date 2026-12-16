@@ -24,6 +24,11 @@ class Check(HTMLParser):
                 self.links.append(row[k])
 
 pages={f.resolve():Check(f) for f in Path('.').rglob('*.html') if 'source' not in f.parts}
+statement = Path('source/statement.txt').read_text().strip()
+assert statement and statement in Path('README.md').read_text()
+for name in ('index.html', 'guide.html', 'design.html'):
+    introduction = Path(name).read_text().split('</h1>', 1)[1].lstrip()
+    assert introduction.startswith(f'<p class="lead">{statement}</p>'), name
 errors=[]
 for path,c in pages.items():
     for link in c.links:

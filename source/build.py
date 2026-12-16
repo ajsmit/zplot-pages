@@ -10,6 +10,8 @@ entries = sorted(load('index'),key=lambda e:e['key'])
 lessons = load('lessons')
 library = load('gallery')
 package = load('package')
+statement = esc(Path('source/statement.txt').read_text().strip())
+statement_html = f'<p class="lead">{statement}</p>'
 exports = Path('source/exports.txt').read_text().split()
 groups = ['Beginners','Building analyses','Applied analyses']
 nav = [('tutorials/','Tutorials'),('examples/','Examples'),('atlas/','Atlas'),('gallery/','Gallery'),('reference/','Reference'),('design.html','Design')]
@@ -19,9 +21,10 @@ def page(file,title,body,active=''):
     for url,label in nav:
         state = ' aria-current="page"' if active==label else ''
         links += f'<a href="{root}{url}index.html"{state}>{label}</a>' if url.endswith('/') else f'<a href="{root}{url}"{state}>{label}</a>'
+    description = f'<meta name="description" content="{statement}">\n' if file == 'index.html' else ''
     doc = f'''<!doctype html>
 <html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{esc(title)} · zplot</title><link rel="icon" href="{root}mark.svg" type="image/svg+xml">
+{description}<title>{esc(title)} · zplot</title><link rel="icon" href="{root}mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{root}style.css"><script defer src="{root}site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="{root}index.html"><img src="{root}mark.svg" alt="">zplot</a>
 <div class="links">{links}</div></nav></header>
@@ -318,12 +321,12 @@ guide=markdown(Path('source/guide.md').read_text())
 guide=guide.replace('<h3 id="fonts-and-tick-marks">','<p><a href="strokes.html">Compare arrowheads and stroke weights, then copy the R code for your selection.</a></p><h3 id="fonts-and-tick-marks">')
 toc=''.join(f'<li><a href="#{target}">{name}</a></li>' for target,name in re.findall('<h2 id="(.*?)">(.*?)</h2>',guide))
 guide=guide.replace('<img ','<img loading="lazy" ')
-page('guide.html','Package guide','<article class="paper"><h1>Package guide</h1><details class="toc"><summary>Go to a section</summary><ul>'+toc+'</ul></details>'+guide+'</article>','Reference')
-page('design.html','Design and engineering','<article class="paper">'+markdown(Path('source/design.md').read_text())+'</article>','Design')
+page('guide.html','Package guide','<article class="paper"><h1>Package guide</h1>'+statement_html+'<details class="toc"><summary>Go to a section</summary><ul>'+toc+'</ul></details>'+guide+'</article>','Reference')
+page('design.html','Design and engineering','<article class="paper">'+markdown(Path('source/design.md').read_text()).replace('</h1>', '</h1>'+statement_html, 1)+'</article>','Design')
 home=f'''<section class="hero"><div>
 <span class="tag">R package &nbsp; / &nbsp; Version {package["version"]}</span>
 <h1>Scientific figures<br><i>from arrays</i></h1>
-<p class="lead">With zplot you can follow an ocean front through time, map a mountain or compare field surveys. It draws directly from R arrays, NetCDF files and Zarr stores.</p>
+{statement_html}
 <div class="row"><a class="button primary" href="tutorials/t01.html">Start the course →</a><a class="button" href="examples/index.html">Explore 100 examples</a></div></div>
 <a class="hero-art" href="atlas/m02.html"><div class="crop"><img src="thumb/m02.png" alt="Detail of the depth bands surrounding Cuba and Hispaniola"></div><div class="heading"><span><span class="badge">Atlas &nbsp; 02</span> &nbsp; The margins of the Caribbean</span><b>↗</b></div></a>
 </section><section class="block"><div class="heading"><h2>Learn with field data</h2><a href="tutorials/index.html">All 15 lessons →</a></div><div class="grid">'''
@@ -333,7 +336,7 @@ home+='''</div></section><section class="block"><div class="heading"><h2>From th
 for e in [entries[100],entries[103],entries[108]]:
     home+=card(e['key'],'atlas',e['group'],e['title'])
 home+='''</div></section><section class="full"><span class="tag">Working in R</span><h2>Keep the coordinates with the data</h2>
-<p class="lead">To draw a useful figure, we must know where each measurement was made and in which units. Read how zplot keeps this information with the data, and when ggplot2 or Matplotlib may be a better choice.</p>
+<p class="lead">Draw a map and a station record from the same R array, NetCDF file or Zarr store. See how zplot uses coordinates and units, and when ggplot2 or Matplotlib may suit your analysis.</p>
 <div class="row"><a class="button primary" href="design.html">Why zplot?</a><a href="design.html#installation">Installation</a><a href="guide.html">Package guide</a><a href="strokes.html">Strokes, arrows and symbols</a></div></section>'''
 page('index.html','Scientific figures from arrays',home)
 

@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="style.css"><script defer src="site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="index.html"><img src="mark.svg" alt="">zplot</a>
 <div class="links"><a href="tutorials/index.html">Tutorials</a><a href="examples/index.html">Examples</a><a href="atlas/index.html">Atlas</a><a href="gallery/index.html">Gallery</a><a href="reference/index.html">Reference</a><a href="design.html" aria-current="page">Design</a></div></nav></header>
-<main><article class="paper"><h1 id="why-zplot">Why zplot?</h1>
+<main><article class="paper"><h1 id="why-zplot">Why zplot?</h1><p class="lead">zplot is a scientific graphics system for exploring and publishing multidimensional data through maps, fields, sections, profiles and time series, while preserving the coordinates and scientific meaning of the underlying observations.</p>
 <p>Suppose that we have a year of ocean temperatures on a grid. If we select one day, we have a map. If we select one longitude, we have a section of latitude against time, and if we select one station, we have a time series. All three come from the same observations, and they must show the same temperature wherever they share a place and a date.</p>
 <p><strong>zplot</strong> is designed around this idea. The measurements remain in an array with their coordinates and units, and we choose which part of the array to draw. The selection is written in the R script, so you (and anybody who reviews your work) can check which values were used.</p>
 <p><img src="img/t07.png" alt="An OSTIA map and the corresponding section along a meridian" /></p>

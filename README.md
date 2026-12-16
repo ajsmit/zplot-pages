@@ -1,5 +1,7 @@
 # zplot for scientific figures
 
+zplot is a scientific graphics system for exploring and publishing multidimensional data through maps, fields, sections, profiles and time series, while preserving the coordinates and scientific meaning of the underlying observations.
+
 [Open the website](https://ajsmit.github.io/zplot-pages/) · [Course](https://ajsmit.github.io/zplot-pages/tutorials/) · [Examples](https://ajsmit.github.io/zplot-pages/examples/) · [Atlas](https://ajsmit.github.io/zplot-pages/atlas/)
 
 This repository contains the public documentation for zplot 2.0.0 and three [worked examples](https://ajsmit.github.io/zplot-pages/strokes.html#latex-maths) for mathematical labels, patterned fills and lines that end at symbol outlines. The [stroke comparison](https://ajsmit.github.io/zplot-pages/gallery/stroke-profiles.html) shows the same time series and map under all three profiles. Read the [design notes](source/design.md) to learn about the plotting approach, how to obtain the package and where the data come from. The source code of the R package is in a separate private repository.
