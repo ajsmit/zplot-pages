@@ -20,6 +20,21 @@
     "A single transect links seafloor relief, volcanic terrain and mapped faults on an A3 map and elevation profile."
   ],
   [
+    "tybee",
+    "Soundings across Tybee Roads",
+    "Measured depths from the 1974 NOAA survey over an interpolated depth grid. The box outlines the enlarged area."
+  ],
+  [
+    "field-section",
+    "From outcrop to borehole",
+    "Bedding and foliation in a simulated field survey. The section follows the dashed line from west to east and shows lithology and apparent dip at three boreholes."
+  ],
+  [
+    "machiasport",
+    "Fractures beneath Machiasport",
+    "Four fracture observations from the USGS acoustic televiewer log for borehole C-501 in Maine. Labels give distance down the hole from the top of the casing."
+  ],
+  [
     "landmarks",
     "Cartographic symbols for landmarks and transport",
     "Compare the same twelve vector symbols at two print sizes. Use the names below each pair with zsymbol()."
