@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9005
+# zplot version 2.1.0.9006
 # Steep slopes on Maunga Whau
 # To calculate a slope, we need horizontal distances and elevations in the same
 # unit. Both are in metres here. We reverse the columns of volcano to place west

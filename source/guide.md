@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9005", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9006", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
@@ -978,6 +978,22 @@ zsheet(terrain, "A bent transect", profile = section)
 The small example uses an illustrative grid reference. For a survey, use the source coordinate system and state the vertical datum. For depths increasing downwards, set `positive = "down"`. The plot shows elevation and `section$transect$value` retains the original depth values.
 
 To indicate surface units, supply the labels of filled polygon layers in `layers`. Include labelled lines to mark intersections. Inspect `section$intersections` for distances in metres. You can use `ztransect()` with `spacing` to extract samples without drawing the profile.
+
+### Check a profile at publication size
+
+How much space separates two mapped faults on paper? When you request a layout report for a map sheet or a profile, zplot measures the horizontal gap between the edges of the printed strokes. For a surface unit, the report gives its horizontal length. A negative gap indicates overlapping strokes.
+
+Try the following calls after creating `section` and `art` in the [Hawaiʻi example](https://ajsmit.github.io/zplot-pages/gallery/hawaii-profile.html).
+
+```r
+proof <- zsave(art, "check.pdf", 297, 420, layout_report = "check")
+subset(proof$profiles, crowded)
+zenlarge(section, 210, 180)$candidates
+pair <- zenlarge(section, x = c(119, 130), approve = TRUE)
+zsave(pair, "faults.pdf", 210, 180)
+```
+
+Use `clearance_mm` in `zprofile()` to change the default of 0.5 mm. The check covers complete visible intervals and consecutive line marks. A polygon that touches the route at one point appears in the intersections table as a contact. The enlarged view retains the original distance from A in kilometres, including travel around bends. The input grid still limits the detail in the elevation profile.
 
 ## Detailed maps on A4
 

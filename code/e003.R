@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9005
+# zplot version 2.1.0.9006
 # Local departure from a smooth surface
 # Which parts of the hill are higher than their surroundings? We calculate a
 # Gaussian local mean and subtract it from the measured elevations. Positive

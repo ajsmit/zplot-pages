@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9005
+# zplot version 2.1.0.9006
 # Slices and surfaces in three dimensions
 library(zplot)
 

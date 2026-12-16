@@ -52,3 +52,63 @@ for sheet, x, y in (("depth", 1080, 2290), ("geology", 1420, 1940)):
         "-W", "1940", "-H", "1310", "-png", "-singlefile",
         f"print/hawaii-{sheet}.pdf", f"img/hawaii-{sheet}-detail"
     ], check=True)
+
+# Check each detail independently of the measurements returned by zsave().
+# Tick centres give the scale on paper. Extract the paths drawn by Cairo
+# to check the short colour segments and the gap between fault strokes.
+def profile_detail(side, low, high, expected_interval):
+    from tempfile import TemporaryDirectory
+    path = f"print/hawaii-profile-{side}.pdf"
+    page, = ElementTree.fromstring(subprocess.check_output(
+        ["pdftotext", "-bbox", path, "-"])).findall(".//{*}page")
+    mm = 25.4 / 72
+    assert abs(float(page.get("width")) * mm - 210) < mm
+    assert abs(float(page.get("height")) * mm - 180) < mm
+    ticks = {"x": {}, "y": {}}
+    for word in page.findall(".//{*}word"):
+        if not word.text.replace(".", "").isdigit():
+            continue
+        value = float(word.text)
+        if float(word.get("yMin")) > 425 and low <= value <= high:
+            axis = "x"
+        elif float(word.get("yMin")) > 270 and float(word.get("xMax")) < 48 and value >= 1000:
+            axis = "y"
+            value /= 1000
+        else:
+            continue
+        ticks[axis][value] = (float(word.get(axis+"Min")) + float(word.get(axis+"Max"))) / 2
+
+    def scale(points):
+        a, b = min(points), max(points)
+        return abs(points[b] - points[a]) / (b - a)
+
+    ratio = scale(ticks["y"]) / scale(ticks["x"])
+    assert abs(ratio - 5) < .01, ratio
+    assert (min(ticks["x"]), max(ticks["x"])) == (low, high)
+    with TemporaryDirectory() as tmp:
+        subprocess.run(["pdftocairo", "-svg", path, tmp+"/page.svg"], check=True)
+        paths = ElementTree.parse(tmp+"/page.svg").findall(".//{*}path")
+    intervals, faults = [], []
+    for line in paths:
+        width = float(line.get("stroke-width", 0)) * mm
+        coords = line.get("d", "").split()
+        if not width or len(coords) < 6 or coords[0] != "M" or coords[-3] != "L":
+            continue
+        x, y, end = float(coords[1]), float(coords[2]), float(coords[-2])
+        if y < 265 or x < 0 or end > 595:
+            continue
+        if abs(width - 1.8) < .001:
+            intervals.append((end - x) * mm)
+        if abs(width - .32) < .001 and x == end:
+            faults.append((x * mm, width))
+    assert abs(min(intervals) - expected_interval) < .02, intervals
+    print(side, "vertical exaggeration %.4f, shortest complete interval %.3f mm" %
+          (ratio, min(intervals)))
+    if side == "east":
+        assert len(faults) == 6
+        gap = min(b - a - (wa + wb) / 2 for (a, wa), (b, wb) in zip(faults, faults[1:]))
+        assert abs(gap - 5.80) < .02, gap
+        print("Closest fault strokes separated by %.3f mm" % gap)
+
+profile_detail("east", 119, 130, 1.44)
+profile_detail("west", 65, 73, 2.12)

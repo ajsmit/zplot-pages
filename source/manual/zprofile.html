@@ -39,7 +39,8 @@ only. Use <code>zsection()</code> for measured intervals along a borehole.
   positive = c("up", "down"),
   datum = NULL,
   exaggeration = 1,
-  ends = c("A", "B")
+  ends = c("A", "B"),
+  clearance_mm = 0.5
 )
 </code></pre>
 
@@ -84,6 +85,13 @@ The profile always shows elevation relative to the stated datum.</p>
 <td>
 <p>Two brief endpoint labels shared with <code>zsheet()</code>.</p>
 </td></tr>
+<tr><td><code id="clearance_mm">clearance_mm</code></td>
+<td>
+<p>Minimum horizontal length of a mapped interval or
+clear space between adjacent line marks in a <code>zsave()</code> layout report.
+The default 0.5 mm is a drawing preference. Adjust for the intended
+reproduction size. Use <code>zenlarge()</code> to test a detail in kilometres.</p>
+</td></tr>
 </table>
 
 
@@ -92,7 +100,9 @@ The profile always shows elevation relative to the stated datum.</p>
 <p>A plot for independent use or the profile argument of <code>zsheet()</code>.
 The transect table gives coordinates, cumulative grid distance and
 original values in metres. The intersections table gives the start and
-end distances in metres. Equal distances indicate a point. Blank parts
+end distances in metres. The kind column distinguishes traversed
+intervals, line intersections and polygon contacts. A point contact
+with a polygon has no length and appears only in the table. Blank parts
 of the profile indicate missing heights.
 </p>
 
@@ -108,7 +118,7 @@ of the profile indicate missing heights.
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9005 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9006 ]</div></main>
 
 </div>
 </body></html>

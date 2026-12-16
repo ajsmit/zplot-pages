@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9005
+# zplot version 2.1.0.9006
 # A moving front on a map and through time
 library(zplot)
 

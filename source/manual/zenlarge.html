@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><title>R: Test an enlargement of a crowded ordination</title>
+<!DOCTYPE html><html><head><title>R: Test an enlargement of an ordination or surface profile</title>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
@@ -16,14 +16,17 @@ function processMathHTML() {
 
 <table style="width: 100%;"><tr><td>zenlarge {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
 
-<h2>Test an enlargement of a crowded ordination</h2>
+<h2>Test an enlargement of an ordination or surface profile</h2>
 
 <h3>Description</h3>
 
-<p>Each candidate retains the original scores. The overview shows a box
-around the detail. Names inside the box appear only in the detail.
-The index includes names outside the original extent. Unlabelled scores
-remain in both panels and are clipped to the respective extents.
+<p>For a <code>zprofile()</code> panel the index lists complete visible intervals and
+adjacent line marks. Distances are in kilometres from the original start.
+The gap excludes the line widths. Omit x to test up to five groups of
+crowded features. Supply x to test a particular range, then set approve
+to draw the pair. Both panels retain the same vertical exaggeration.
+Zooming interpolates the existing surface between samples and preserves
+gaps. No enlargement can separate coincident lines.
 </p>
 
 
@@ -49,7 +52,7 @@ remain in both panels and are clipped to the respective extents.
 <tr><td><code id="plot">plot</code></td>
 <td>
 <p>One linear, equal-scale <code>zordination()</code> panel with distinct
-site and variable names.</p>
+site and variable names, or one <code>zprofile()</code> panel.</p>
 </td></tr>
 <tr><td><code id="width">width</code>, <code id="height">height</code></td>
 <td>
@@ -62,7 +65,9 @@ site and variable names.</p>
 <tr><td><code id="x">x</code>, <code id="y">y</code></td>
 <td>
 <p>Optional increasing limits in score coordinates. Omit both to
-test boxes around omitted names. Supply both to test a chosen extent.</p>
+test boxes around omitted names. Supply both to test a chosen extent.
+For a profile, supply only x in kilometres. The detail uses the elevation
+range of the selected section within the original panel.</p>
 </td></tr>
 <tr><td><code id="approve">approve</code></td>
 <td>
@@ -76,10 +81,21 @@ Inspect the proposal at the intended size before choosing the limits.</p>
 </table>
 
 
+<h3>Details</h3>
+
+<p>For ordinations, each candidate retains the original scores. The overview shows a box
+around the detail. Names inside the box appear only in the detail.
+The index includes names outside the original extent. Unlabelled scores
+remain in both panels and are clipped to the respective extents.
+</p>
+
+
 <h3>Value</h3>
 
 <p>A list with an index of named coordinates and proposed bounds,
 recovered names, losses and unresolved counts for each tested pair.
+For profiles, counts refer to horizontal clearances below the threshold.
+The unresolved count includes problems outside the detail.
 With approval, a two-panel figure. Use the same dimensions for export.
 </p>
 
@@ -91,7 +107,7 @@ proposals &lt;- zenlarge(p, width = 85)
 proposals$candidates
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9005 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9006 ]</div></main>
 
 </div>
 </body></html>
