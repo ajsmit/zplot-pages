@@ -32,7 +32,7 @@ and custom compositions retain their separate layout rules.
 <h3>Usage</h3>
 
 <pre><code class='language-R'>zpage(
-  paper = c("A4", "Letter"),
+  paper = c("A4", "Letter", "A3"),
   columns = 2,
   span = 1,
   margin = 17,
@@ -50,7 +50,7 @@ and custom compositions retain their separate layout rules.
 <table role = "presentation">
 <tr><td><code id="paper">paper</code></td>
 <td>
-<p>Paper format, either <code>"A4"</code> or <code>"Letter"</code>, in portrait orientation.</p>
+<p>Paper format, <code>"A4"</code>, <code>"A3"</code> or <code>"Letter"</code>, in portrait orientation.</p>
 </td></tr>
 <tr><td><code id="columns">columns</code></td>
 <td>
@@ -132,7 +132,7 @@ zsave(p, tempfile(fileext = ".pdf"), page = zpage("Letter", span = 2))
 options(old)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9001 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9002 ]</div></main>
 
 </div>
 </body></html>

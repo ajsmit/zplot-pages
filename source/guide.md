@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9001", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9002", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
@@ -927,6 +927,32 @@ zmap(z, coords = list(lat = lat, lon = lon), projection = "mercator",
 The input data are defined in the scripts for the [survey](gallery/layers.html) and [Australia](gallery/frame.html). For the map of Australia, use `zframe(interval = 2, label_interval = 10, width_mm = 1.65)`. The divisions of the frame follow longitude and latitude on geographic, Mercator and equidistant cylindrical maps. Use `style = "plain"` for a single line. A polygon that surrounds one of the poles must be split before you add it to the map.
 
 ![January sea surface temperature around Australia with two-degree frame divisions](img/frame.png)
+
+## Topographic sheets
+
+On the [Cape Town sheet](https://ajsmit.github.io/zplot-pages/gallery/peninsula.html), the contours show elevation in metres. The grey tones show illumination from the north-west. Both come from the same smoothed grid. The coloured bands along the coast indicate distance from the shore and give no information about water depth.
+
+For a street plan, supply the map limits in metres from west to east and south to north. The following example uses two fictional streets in Universal Transverse Mercator zone 34 south.
+
+```r
+roads <- sf::st_as_sf(data.frame(
+  highway = c("primary", "secondary"),
+  name = c("Main Road", "Park Street"),
+  wkt = c("LINESTRING(250000 6200200, 251000 6200600)",
+          "LINESTRING(250600 6200000, 250600 6200800)")
+), wkt = "wkt", crs = 32734)
+
+plan <- zbasemap(bounds = c(250000, 251000, 6200000, 6200800),
+                 crs = 32734, background = "ivory") |>
+  znetwork(roads, labels = c("Main Road" = .3, "Park Street" = .73)) |>
+  zsymbol(250300, 6200550, "museum", size = 5)
+
+sheet <- zsheet(plan, "Street plan", scale = 5000, ticks = 200,
+                key = c(road = "Main road", museum = "Museum"))
+zsave(sheet, "streets.pdf", 297, 420)
+```
+
+The number beside each street name places the label along the longest visible section. For Main Road, 0.3 places the name 30% of the way from the western end. Check junctions and neighbouring labels at print size. A kilometre on the grid spans 200 mm at 1:5,000. Print at 100% to preserve the scale.
 
 ## Detailed maps on A4
 

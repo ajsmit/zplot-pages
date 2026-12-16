@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9001
+# zplot version 2.1.0.9002
 # Monthly temperature at three longitudes and two depths
 # The NOAA GODAS example supplied with rzarr includes all twelve months of 2020.
 library(zplot)

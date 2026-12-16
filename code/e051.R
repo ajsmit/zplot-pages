@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9001
+# zplot version 2.1.0.9002
 # Bearings across north
 # Bearings of 359° and 1° are only 2° apart, although the numbers are far from
 # each other. In this wind rose the first sector is centred on north, so both

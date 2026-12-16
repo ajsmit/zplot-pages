@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9001
+# zplot version 2.1.0.9002
 # Carbon dioxide uptake by one Quebec plant in the CO2 experiment
 # These observations describe one plant. The fitted curve is descriptive.
 library(zplot)

@@ -31,7 +31,10 @@ retain vector paths at any page size.
   ...,
   title = NULL,
   strokes = getOption("zplot.strokes", "standard"),
-  family = getOption("zplot.family", "sans")
+  family = getOption("zplot.family", "sans"),
+  bounds = NULL,
+  crs = NULL,
+  background = NULL
 )
 </code></pre>
 
@@ -59,6 +62,20 @@ use the zplot.strokes option by default.</p>
 an installed font name. Set <code>options(zplot.family = "serif")</code> in your
 .Rprofile for a personal default. The package default is <code>"sans"</code>.</p>
 </td></tr>
+<tr><td><code id="bounds">bounds</code></td>
+<td>
+<p>Optional projected map limits in metres, ordered west, east,
+south, north. Supply a metric CRS and add features with <code>zlayer()</code> or
+<code>znetwork()</code>. This form has no automatic coastline or graticule.</p>
+</td></tr>
+<tr><td><code id="crs">crs</code></td>
+<td>
+<p>Projected coordinate reference system for bounds.</p>
+</td></tr>
+<tr><td><code id="background">background</code></td>
+<td>
+<p>Optional background colour inside the projected bounds.</p>
+</td></tr>
 </table>
 
 
@@ -76,7 +93,7 @@ an installed font name. Set <code>options(zplot.family = "serif")</code> in your
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9001 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9002 ]</div></main>
 
 </div>
 </body></html>

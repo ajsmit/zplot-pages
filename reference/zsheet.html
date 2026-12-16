@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zsheet() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zsheet()</h1><p class="lead">Print a topographic map with a metric scale and optional detail</p>
+
+<h3>Description</h3>
+
+<p>Use a projected field with equal horizontal and vertical scale and
+coordinates in metres. The scale refers to grid distances on the page.
+Grid north points up. Print the exported file at its original size.
+The sheet fits the map inside the page margins without changing its extent.
+For A3 portrait use <code>zsave(sheet, "map.pdf", 297, 420)</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zsheet(
+  plot,
+  title,
+  subtitle = "",
+  caption = "",
+  key = NULL,
+  inset = NULL,
+  box = c(10, 10, 80, 60),
+  inset_title = "",
+  accent = "#B4472C",
+  family = "sans",
+  title_family = "serif",
+  scale = NULL,
+  ticks = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>A projected field panel with a metric CRS.</p>
+</td></tr>
+<tr><td><code id="title">title</code>, <code id="subtitle">subtitle</code></td>
+<td>
+<p>Heading and optional regional description.</p>
+</td></tr>
+<tr><td><code id="caption">caption</code></td>
+<td>
+<p>Source or projection notes below the map.</p>
+</td></tr>
+<tr><td><code id="key">key</code></td>
+<td>
+<p>Named character vector. Names are <code>zsymbol()</code> pictograms or
+road, rail and path. Values give their descriptions.</p>
+</td></tr>
+<tr><td><code id="inset">inset</code></td>
+<td>
+<p>Optional second projected field panel.</p>
+</td></tr>
+<tr><td><code id="box">box</code></td>
+<td>
+<p>Left, bottom, width and height of the inset map, in mm from the
+lower left corner of the main map. Allow a further 9 mm for the heading.</p>
+</td></tr>
+<tr><td><code id="inset_title">inset_title</code></td>
+<td>
+<p>Heading for the inset.</p>
+</td></tr>
+<tr><td><code id="accent">accent</code></td>
+<td>
+<p>Colour of the rule and subtitle.</p>
+</td></tr>
+<tr><td><code id="family">family</code>, <code id="title_family">title_family</code></td>
+<td>
+<p>Typefaces for annotations and title.</p>
+</td></tr>
+<tr><td><code id="scale">scale</code></td>
+<td>
+<p>Optional scale denominator, e.g. 75000. The exported sheet
+must accommodate the requested map size. Without a denominator the
+map fits the available space.</p>
+</td></tr>
+<tr><td><code id="ticks">ticks</code></td>
+<td>
+<p>Optional spacing in metres for marginal grid references.
+Labels give eastings and northings in kilometres.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A composition for <code>zsave()</code>. Numeric scales refer to the exported
+page, including any enlargement or reduction requested at export.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
+    grid &lt;- list(
+        northing = 6200000 + 100 * seq_len(nrow(volcano)),
+        easting = 250000 + 100 * seq_len(ncol(volcano))
+    )
+    p &lt;- zplot(volcano,
+        coords = grid, x = "easting", units = "m",
+        contours = seq(100, 190, 10)
+    ) |&gt; zdeclare(crs = 32734)
+    sheet &lt;- zsheet(zrelief(p, shade = TRUE), "Elevation example")
+    zsave(sheet, tempfile(fileext = ".pdf"), 210, 297)
+}
+</code></pre>
+
+</article></main>
+<footer><span>zplot 2.1.0.9002 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

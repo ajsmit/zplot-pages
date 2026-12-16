@@ -1,3 +1,4 @@
+# zplot version 2.1.0.9002
 # Cape Town and Table Mountain. Use the A3 PDF at actual size.
 # Global terrain data courtesy of USGS via Mapzen Terrain Tiles.
 # Vector data © OpenStreetMap contributors, ODbL, via BBBike.
@@ -85,8 +86,8 @@ name_at <- function(p, label, x, y, size = 8.6, face = 1, angle = 0,
         face = face, angle = angle, colour = colour, halo = halo)
 }
 p <- p |>
-  name_at("C A P E   T O W N", 165, 246, 13.7, 2) |>
-  name_at("T A B L E   M O U N T A I N", 145, 179, 11, 2, 9) |>
+  name_at("C A P E   T O W N", 157, 246, 12.4, 2) |>
+  name_at("T A B L E   M O U N T A I N", 145, 179, 10.4, 2, 9) |>
   name_at("T a b l e    B a y", 174, 309, 18, 3, 0, blue, NULL) |>
   name_at("A T L A N T I C     O C E A N", 46, 179, 17, 3, 64, blue, NULL) |>
   name_at("H o u t   B a y", 83, 40, 10, 3, 0, blue, NULL) |>
@@ -99,8 +100,8 @@ p <- p |>
           c(257, 241, 230, 209, 194, 124, 105, 81, 289, 273), 9.3, 2) |>
   name_at(c("Woodstock", "Observatory", "Rondebosch", "Newlands", "Claremont",
             "Wynberg", "Constantia", "Tokai", "Green Point", "Plumstead", "Bergvliet"),
-          c(196, 216, 243, 211, 211, 217, 163, 194, 144, 239, 207),
-          c(242, 229, 188, 173, 161, 132, 95, 47, 277, 109, 71), 9, 2) |>
+          c(196, 215, 243, 211, 211, 217, 163, 194, 143, 239, 207),
+          c(242, 230, 188, 173, 161, 132, 97, 47, 276, 109, 71), 9, 2) |>
   name_at(c("Salt River", "Mowbray", "Rosebank", "Vredehoek", "Gardens", "Bo-Kaap",
             "District Six", "Oranjezicht", "Waterfront", "Paarden Eiland", "Maitland",
             "Milnerton", "Kenilworth", "Bishopscourt", "Meadowridge", "Retreat",
@@ -108,7 +109,7 @@ p <- p |>
             "Ottery", "Diep River", "Imizamo Yethu"),
           c(217, 240, 239, 173, 149, 159, 183, 155, 170, 224, 253, 256, 218, 201, 202,
             239, 236, 237, 195, 207, 211, 252, 253, 216, 84),
-          c(238, 216, 206, 223, 234, 256, 234, 218, 281, 267, 257, 324, 146, 152, 87,
+          c(238, 216, 208, 223, 234, 256, 234, 218, 281, 267, 257, 324, 146, 152, 87,
             56, 66, 28, 20, 33, 8, 229, 119, 81, 93), 8) |>
   name_at(c("Lion’s Head", "Signal Hill", "Maclear’s Beacon", "Devil’s Peak",
             "The Sentinel", "Karbonkelberg", "Grootkop", "Constantiaberg",
@@ -118,9 +119,21 @@ p <- p |>
 p <- p |>
   zsymbol(249300 + 75*c(187, 78, 178), 6224625 + 75*c(271, 59, 159),
           c("harbour", "harbour", "park"), size = 3.8, colour = "#24464A") |>
-  name_at("Port of Cape Town", 201, 279, 8.5, 3, 0, blue, NULL) |>
-  name_at("Groot Constantia", 164, 81, 8, 3, 20, "#38563A") |>
+  name_at("Port of Cape Town", 202, 285, 8.5, 3, 0, blue, NULL) |>
+  name_at("Groot Constantia", 164, 86, 8, 3, 11, "#38563A") |>
   name_at("Silvermine", 146, 24, 9, 3, 29, "#38563A")
+
+# OpenStreetMap landmarks. Large sites use a point within or near the site.
+p <- p |>
+  zsymbol(c(259580, 267623), c(6245730, 6248155), "lighthouse", size = 3.7) |>
+  zsymbol(c(265479, 267876, 261099), c(6241459, 6240047, 6245364),
+          "hospital", size = 3, colour = "#913F30") |>
+  zsymbol(c(261048, 261684), c(6242719, 6231382), "museum", size = 3.3) |>
+  zsymbol(265177, 6240218, "viewpoint", size = 3.4) |>
+  name_at("Rhodes Memorial", 207, 212, 7.3, 3) |>
+  name_at("University of Cape Town", 213, 199, 7.4, 3, 0) |>
+  name_at("Groote Schuur", 209, 220, 7.1, 3) |>
+  name_at("Astronomical Observatory", 240, 235, 7.1, 3)
 # A larger scale reveals individual buildings around the Company's Garden.
 detail <- zbasemap(bounds = c(260950, 261800, 6242600, 6243250),
                     crs = 32734, background = "#F4F0E8") |>
@@ -133,11 +146,12 @@ detail <- zbasemap(bounds = c(260950, 261800, 6242600, 6243250),
       "Government Avenue" = .46, "Roeland Street" = .6, "Plein Street" = .46,
       "Parliament Street" = .58, "Barrack Street" = .52, "Loop Street" = .43,
       "Saint Johns Road" = .45))
+detail <- zsymbol(detail, 261048, 6242719, "museum", size = 4)
 sheet <- function(p, detail, heading = "City Bowl    /    Company’s Garden") {
   zsheet(p, "Cape Town & Table Mountain",
     scale = 75000, ticks = 5000, subtitle = "S O U T H   A F R I C A     /     W E S T E R N   C A P E",
     key = c(road = "Main road", rail = "Railway", rail_stop = "Station",
-            path = "Trail", summit = "Summit", cableway = "Cableway", pass = "Pass"),
+            path = "Trail", summit = "Summit", cableway = "Cableway", pass = "Pass", hospital = "Hospital", museum = "Museum"),
     inset = detail, box = c(9, 255, 85, 65), inset_title = heading,
     caption = "WGS 84   /   UTM 34S (km)        •        Contours 20 m   /   Index 100 m        •        Relief   USGS via Mapzen        •        © OpenStreetMap contributors   /   ODbL        •        December 2026")
 }

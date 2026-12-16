@@ -79,6 +79,7 @@ zmosaic
 zmovie
 znames
 znear
+znetwork
 znorm
 zobjects
 zordination
@@ -109,6 +110,7 @@ zroute
 zsave
 zscale
 zsection
+zsheet
 zskewt
 zsmooth
 zspectrum

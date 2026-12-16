@@ -1,0 +1,132 @@
+<!DOCTYPE html><html><head><title>R: Print a topographic map with a metric scale and optional...</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zsheet {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Print a topographic map with a metric scale and optional detail</h2>
+
+<h3>Description</h3>
+
+<p>Use a projected field with equal horizontal and vertical scale and
+coordinates in metres. The scale refers to grid distances on the page.
+Grid north points up. Print the exported file at its original size.
+The sheet fits the map inside the page margins without changing its extent.
+For A3 portrait use <code>zsave(sheet, "map.pdf", 297, 420)</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zsheet(
+  plot,
+  title,
+  subtitle = "",
+  caption = "",
+  key = NULL,
+  inset = NULL,
+  box = c(10, 10, 80, 60),
+  inset_title = "",
+  accent = "#B4472C",
+  family = "sans",
+  title_family = "serif",
+  scale = NULL,
+  ticks = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>A projected field panel with a metric CRS.</p>
+</td></tr>
+<tr><td><code id="title">title</code>, <code id="subtitle">subtitle</code></td>
+<td>
+<p>Heading and optional regional description.</p>
+</td></tr>
+<tr><td><code id="caption">caption</code></td>
+<td>
+<p>Source or projection notes below the map.</p>
+</td></tr>
+<tr><td><code id="key">key</code></td>
+<td>
+<p>Named character vector. Names are <code>zsymbol()</code> pictograms or
+road, rail and path. Values give their descriptions.</p>
+</td></tr>
+<tr><td><code id="inset">inset</code></td>
+<td>
+<p>Optional second projected field panel.</p>
+</td></tr>
+<tr><td><code id="box">box</code></td>
+<td>
+<p>Left, bottom, width and height of the inset map, in mm from the
+lower left corner of the main map. Allow a further 9 mm for the heading.</p>
+</td></tr>
+<tr><td><code id="inset_title">inset_title</code></td>
+<td>
+<p>Heading for the inset.</p>
+</td></tr>
+<tr><td><code id="accent">accent</code></td>
+<td>
+<p>Colour of the rule and subtitle.</p>
+</td></tr>
+<tr><td><code id="family">family</code>, <code id="title_family">title_family</code></td>
+<td>
+<p>Typefaces for annotations and title.</p>
+</td></tr>
+<tr><td><code id="scale">scale</code></td>
+<td>
+<p>Optional scale denominator, e.g. 75000. The exported sheet
+must accommodate the requested map size. Without a denominator the
+map fits the available space.</p>
+</td></tr>
+<tr><td><code id="ticks">ticks</code></td>
+<td>
+<p>Optional spacing in metres for marginal grid references.
+Labels give eastings and northings in kilometres.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A composition for <code>zsave()</code>. Numeric scales refer to the exported
+page, including any enlargement or reduction requested at export.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
+    grid &lt;- list(
+        northing = 6200000 + 100 * seq_len(nrow(volcano)),
+        easting = 250000 + 100 * seq_len(ncol(volcano))
+    )
+    p &lt;- zplot(volcano,
+        coords = grid, x = "easting", units = "m",
+        contours = seq(100, 190, 10)
+    ) |&gt; zdeclare(crs = 32734)
+    sheet &lt;- zsheet(zrelief(p, shade = TRUE), "Elevation example")
+    zsave(sheet, tempfile(fileext = ".pdf"), 210, 297)
+}
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9002 ]</div></main>
+
+</div>
+</body></html>

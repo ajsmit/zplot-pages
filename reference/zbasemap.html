@@ -19,7 +19,10 @@ retain vector paths at any page size.
   ...,
   title = NULL,
   strokes = getOption("zplot.strokes", "standard"),
-  family = getOption("zplot.family", "sans")
+  family = getOption("zplot.family", "sans"),
+  bounds = NULL,
+  crs = NULL,
+  background = NULL
 )
 </code></pre>
 
@@ -47,6 +50,20 @@ use the zplot.strokes option by default.</p>
 an installed font name. Set <code>options(zplot.family = "serif")</code> in your
 .Rprofile for a personal default. The package default is <code>"sans"</code>.</p>
 </td></tr>
+<tr><td><code id="bounds">bounds</code></td>
+<td>
+<p>Optional projected map limits in metres, ordered west, east,
+south, north. Supply a metric CRS and add features with <code>zlayer()</code> or
+<code>znetwork()</code>. This form has no automatic coastline or graticule.</p>
+</td></tr>
+<tr><td><code id="crs">crs</code></td>
+<td>
+<p>Projected coordinate reference system for bounds.</p>
+</td></tr>
+<tr><td><code id="background">background</code></td>
+<td>
+<p>Optional background colour inside the projected bounds.</p>
+</td></tr>
 </table>
 
 
@@ -65,6 +82,6 @@ an installed font name. Set <code>options(zplot.family = "serif")</code> in your
 </code></pre>
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e095.html">A geodesic over the Pacific</a></li><li><a href="../examples/e096.html">Equal radii at different latitudes</a></li><li><a href="../atlas/m02.html">The margins of the Caribbean</a></li><li><a href="../atlas/m04.html">Earthquakes beneath the Fiji region</a></li><li><a href="../atlas/m05.html">Waterways of the lower Amazon</a></li><li><a href="../atlas/m08.html">A thousand kilometres from shore</a></li><li><a href="../atlas/m09.html">The submarine relief of Japan</a></li><li><a href="../gallery/stroke-profiles.html">Compare stroke weights on a series and a map</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9001 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9002 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

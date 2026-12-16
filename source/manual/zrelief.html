@@ -37,7 +37,10 @@ Flat neighbourhoods and edges receive no ticks.
   curved = FALSE,
   label_colour = NULL,
   halo = NULL,
-  label_face = c("plain", "bold", "italic", "bold.italic")
+  label_face = c("plain", "bold", "italic", "bold.italic"),
+  shade = FALSE,
+  azimuth = 315,
+  altitude = 44
 )
 </code></pre>
 
@@ -83,6 +86,17 @@ allows labels to overlap fine, unlabelled contours on closely spaced slopes.</p>
 <td>
 <p>Font face for contour labels.</p>
 </td></tr>
+<tr><td><code id="shade">shade</code></td>
+<td>
+<p>Draw hillshade behind the contours of a planar field in metres.
+The returned field contains illumination. The isolines retain the source
+elevations and their units. Use <code>zplot()</code> with equal aspect.</p>
+</td></tr>
+<tr><td><code id="azimuth">azimuth</code>, <code id="altitude">altitude</code></td>
+<td>
+<p>Light bearing clockwise from grid north and elevation
+above the horizon, in degrees.</p>
+</td></tr>
 </table>
 
 
@@ -99,7 +113,7 @@ p &lt;- zplot(volcano, contours = seq(100, 190, 5), index_contours = seq(100, 18
 zrelief(p, curved = TRUE, label_colour = "black", halo = "white")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9001 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9002 ]</div></main>
 
 </div>
 </body></html>
