@@ -23,3 +23,5 @@ At 1:600,000 each millimetre on paper represents 600 m on the grid. The script u
 ## Reproduce the sheet
 
 Install zplot, sf and digest. The plotting script downloads a verified copy of the prepared data. For a local reconstruction, install terra as well and run the preparation script in an empty directory. Run `Sys.setenv(ZPLOT_HAWAII = getwd())` before plotting. Print at actual size on A3 paper. Compare the [submarine flanks](hawaii-depth.html) at the smaller scale of 1 to 1,000,000.
+
+Explore both datasets along [a surface profile across Hawaiʻi](hawaii-profile.html).

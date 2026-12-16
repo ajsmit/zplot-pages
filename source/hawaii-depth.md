@@ -23,3 +23,5 @@ The land outlines come from the [USGS geological database](https://doi.org/10.50
 ## Reproduce the sheet
 
 Install zplot, sf, terra and digest. Run the R script in a writable folder. The script checks the SHA-256 digest of the prepared archive before extraction. To repeat the spatial processing, run the preparation script in an empty folder, then run `Sys.setenv(ZPLOT_HAWAII = getwd())` in the same R session before plotting. Print the PDF at actual size on A3 paper.
+
+Explore both datasets along [a surface profile across Hawaiʻi](hawaii-profile.html).

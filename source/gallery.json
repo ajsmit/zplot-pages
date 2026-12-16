@@ -15,6 +15,11 @@
     "USGS map units grouped by volcano, with contacts and normal faults. Dashed lines mark concealed parts of the fault traces. A3 at 1:600,000."
   ],
   [
+    "hawaii-profile",
+    "Across the island of Hawaiʻi",
+    "A single transect links seafloor relief, volcanic terrain and mapped faults on an A3 map and elevation profile."
+  ],
+  [
     "landmarks",
     "Cartographic symbols for landmarks and transport",
     "Compare the same twelve vector symbols at two print sizes. Use the names below each pair with zsymbol()."
