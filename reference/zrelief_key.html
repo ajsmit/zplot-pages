@@ -60,7 +60,8 @@ The first terrain light determines the shadow direction on the page.
 </td></tr>
 <tr><td><code id="depth_mm">depth_mm</code></td>
 <td>
-<p>Projected length of the shadow in millimetres. Zero
+<p>Base shadow length in millimetres. The ramp adds a projected
+shadow up to 65 percent of the bar length at low light angles. Zero
 gives a flat bar.</p>
 </td></tr>
 <tr><td><code id="font">font</code></td>
@@ -74,7 +75,7 @@ gives a flat bar.</p>
 <tr><td><code id="map_width_mm">map_width_mm</code></td>
 <td>
 <p>Actual width of the rendered terrain in millimetres.
-For a continuous height scale, draw the side profile to the same
+For a continuous height scale, project the shadow of a ramp at the same
 vertical scale as the terrain at the centre of projection, before
 foreshortening. The lowest anchor defines the base. Leave unset for
 an independent colour variable or a constant edge.</p>
