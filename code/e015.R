@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9007
+# zplot version 2.1.0.9008
 # Residuals at withheld stations
 # To test an interpolation, we keep some of the observations aside. We withhold
 # every fifth station, predict its value from the remaining stations, and plot

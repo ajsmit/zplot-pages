@@ -59,7 +59,9 @@ between consecutive vertices. Split pole-enclosing polygons in advance.
   fill_by = NULL,
   scale = NULL,
   units = NULL,
-  linetype = "solid"
+  linetype = "solid",
+  formation = NULL,
+  generalise_mm = NULL
 )
 </code></pre>
 
@@ -153,6 +155,18 @@ in the same layer. A warning reports labels that do not fit.</p>
 <p>Stroke pattern for line features. Choose solid, dashed,
 dotted, dotdash, longdash or twodash.</p>
 </td></tr>
+<tr><td><code id="formation">formation</code></td>
+<td>
+<p>Optional lithology pattern for polygons. Choose sandstone,
+shale, limestone, granite or conglomerate. The outline colour supplies
+the pattern ink. Give a label for a matching swatch.</p>
+</td></tr>
+<tr><td><code id="generalise_mm">generalise_mm</code></td>
+<td>
+<p>Optional positive simplification tolerance on paper
+for a projected coastline in metres. Use an sf line or polygon layer
+with disjoint polygons. For shared contacts use <code>zgeneralise()</code>.</p>
+</td></tr>
 </table>
 
 
@@ -172,7 +186,7 @@ dotted, dotdash, longdash or twodash.</p>
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9007 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9008 ]</div></main>
 
 </div>
 </body></html>

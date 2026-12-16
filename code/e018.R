@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9007
+# zplot version 2.1.0.9008
 # Concentration of samples
 # When many points overlap, we can count them in bins. Here we compare
 # rectangles with hexagons for the same simulated observations. The number of

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fractures beneath Howard Mountain · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="paper wide"><span class="tag">Gallery   /   02</span><h1>Fractures beneath Howard Mountain</h1><p class="lead">An A3 map of terrain near Machiasport, Maine, at 1:1,000. The section follows the line from A to B and shows fracture orientations in two boreholes.</p><figure><a href="../img/howard.png"><img src="../img/howard.png" alt="Fractures beneath Howard Mountain. An A3 map of terrain near Machiasport, Maine, at 1:1,000. The section follows the line from A to B and shows fracture orientations in two boreholes."></a></figure><div class="tools"><a class="button" href="../print/howard.pdf" download>Publication PDF ↓</a><a class="button" href="../print/howard-logs.pdf" download>Enlarged logs ↓</a><a class="button" href="../code/howard.csv" download>Projected observations ↓</a><a class="button" href="../data/howard.tif" download>Elevation grid ↓</a><a class="button" href="../data/howard-build.R" download>Prepare the grid ↓</a></div><h2 id="where-does-the-terrain-intersect-each-borehole">Where does the terrain intersect each borehole?</h2>
+<p>Follow the line from A towards B. The collar of C-501 lies near the southern end of the route. C-114 lies farther north, on higher ground. Each red stroke in the section shows the apparent dip of a fracture in the vertical plane through the two collars. The section uses equal horizontal and vertical scales.</p>
+<p>The <a href="https://pubs.usgs.gov/sir/2009/5120/pdf/report-app_combined/sir2009-5120_text-cvrs-app_508.pdf#page=16">US Geological Survey (USGS) report, Table 1</a> gives the coordinates and elevations of the two collars. We retained all entries classified as “Fracture” in the acoustic televiewer logs in <a href="https://pubs.usgs.gov/sir/2009/5120/pdf/Appendixes%201-6_individual/sir2009-5120_apx05.pdf#page=35">Tables 5F–1 and 5G–1</a>. There are 15 for C-114 and four for C-501. The tables distinguish minor and partial fractures from this category. The drawing represents a selection of the logged structures.</p>
+<h2 id="establish-the-grid-and-the-two-north-references">Establish the grid and the two north references</h2>
+<p>Run the R script below with <strong>sf</strong>, <strong>terra</strong> and <strong>digest</strong> installed. The script downloads a checked, 240 by 220 cell window of <a href="https://www.sciencebase.gov/catalog/item/6402def7d34e69298812c372">USGS 3D Elevation Program terrain</a>. The source is the Maine MidCoast 2021 survey. Each cell spans 1 m. You can also <a href="../data/howard-build.R">prepare the window from the original tile</a>. That operation selects the original cells without resampling. Compression and file metadata can differ between versions of the geospatial libraries, so the checksum in the example applies to the supplied file.</p>
+<p>The published borehole coordinates use the North American Datum of 1983 (NAD83). Project the positions into Universal Transverse Mercator zone 19N, the coordinate system of the terrain grid. The fracture directions refer to true north. To express a bearing relative to grid north, project a second point slightly north of each collar and compute the direction of that short segment on the grid. Add the resulting signed angle to both the borehole azimuth and the fracture dip direction.</p>
+<h2 id="use-one-route">Use one route</h2>
+<p>We extend the line through both collars by 35 m at the southern end and 42 m at the northern end. Check the coordinates before sampling. The terrain and survey elevations refer to the North American Vertical Datum of 1988 (NAVD 88).</p>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>terrain <span class="ot">&lt;-</span> <span class="fu">zprofile</span>(map, route[, <span class="dv">1</span>], route[, <span class="dv">2</span>], <span class="at">spacing =</span> <span class="dv">1</span>, <span class="at">datum =</span> <span class="st">&quot;NAVD 88&quot;</span>)</span>
+<span><span class="fu">head</span>(terrain<span class="sc">$</span>transect)</span></code></pre></div>
+<p>Pass this profile to <a href="../reference/zborehole.html">zborehole()</a> as the section. Both surveys then use the same direction and distance origin. The section shows the measured elevation of each collar separately from the interpolated terrain. The logs date from 2006, and the terrain survey is more recent.</p>
+<h2 id="account-for-the-casing-height">Account for the casing height</h2>
+<p>The table of borehole locations gives the elevation of the top of each casing and a correction to ground level. We subtract the correction and convert feet to metres. For C-501, Table 1 gives a correction of 2.70 feet, while the acoustic log gives a casing height of 3.3 feet. We use Table 1 for ground elevation and the appendix for distances measured from the casing during logging. The difference of 0.60 feet (about 0.18 m) introduces uncertainty in the absolute position of the casing.</p>
+<p>The appendix gives true vertical depth below ground for every fracture. We use those depths to calculate fracture elevations directly. The script checks all 19 elevations. Horizontal positions depend on the straight segments we assume between observations and the published borehole bearings. The paths stop at the last selected observations.</p>
+<h2 id="inspect-the-closely-spaced-fractures">Inspect the closely spaced fractures</h2>
+<figure><a href="../print/howard-logs.pdf"><img src="../img/howard-logs.png" alt="Enlarged sections through the two boreholes at equal horizontal and vertical scales."></a><figcaption>Sections at C-501 and C-114. Distance is measured from A. Red marks show apparent dips with a common drawing length of 1.6 m.</figcaption></figure>
+
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>section <span class="ot">&lt;-</span> <span class="fu">zsection</span>(holes, <span class="at">structures =</span> obs, <span class="at">surface =</span> terrain, <span class="at">trace_m =</span> <span class="dv">4</span>)</span>
+<span>section<span class="sc">$</span>structures[, <span class="fu">c</span>(<span class="st">&quot;hole&quot;</span>, <span class="st">&quot;depth&quot;</span>, <span class="st">&quot;chainage&quot;</span>, <span class="st">&quot;offset&quot;</span>, <span class="st">&quot;apparent_dip&quot;</span>)]</span></code></pre></div>
+<p>The offset is the horizontal distance from a measurement to the section line. The script checks that every observation lies within 12 m of the route. Try reducing the corridor to 5 m and inspect the <code>inside</code> column before drawing. Closely spaced measurements can still overlap in the enlarged views. Consult the <a href="../code/howard.csv">projected observations</a> for the separate angles. A short stroke describes local orientation only. Inferring continuity between the holes would require further evidence.</p>
+<div class="tools"><a class="button" href="../code/howard.R" download>Download R script ↓</a><a class="button" href="../img/howard.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0.9008</span></span>
+<span><span class="co"># USGS 3DEP, ME MidCoast 2021, and USGS SIR 2009-5120, Tables 1, 5F-1 and 5G-1.</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span><span class="fu">library</span>(sf)</span>
+<span>file <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="fu">Sys.getenv</span>(<span class="st">&quot;ROOT&quot;</span>, <span class="st">&quot;.&quot;</span>), <span class="st">&quot;data&quot;</span>, <span class="st">&quot;howard.tif&quot;</span>)</span>
+<span><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(file)) {</span>
+<span>  file <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.tif&quot;</span>)</span>
+<span>  <span class="fu">download.file</span>(<span class="st">&quot;https://ajsmit.github.io/zplot-pages/data/howard.tif&quot;</span>, file, <span class="at">mode =</span> <span class="st">&quot;wb&quot;</span>)</span>
+<span>}</span>
+<span><span class="fu">stopifnot</span>(digest<span class="sc">::</span><span class="fu">digest</span>(<span class="at">file =</span> file, <span class="at">algo =</span> <span class="st">&quot;sha256&quot;</span>) <span class="sc">==</span> <span class="st">&quot;ec9e2d1d0eee57906dde61f93942c7e63122ec6d01aabd905e0e648dbe11d80a&quot;</span>)</span>
+<span>grid <span class="ot">&lt;-</span> <span class="fu">zmap_data</span>(file, <span class="at">crs =</span> <span class="dv">26919</span>, <span class="at">units =</span> <span class="st">&quot;m&quot;</span>, <span class="at">attribution =</span> <span class="st">&quot;USGS 3DEP, ME MidCoast 2021&quot;</span>)</span>
+<span>map <span class="ot">&lt;-</span> <span class="fu">zgis</span>(grid,</span>
+<span>  <span class="at">aspect =</span> <span class="st">&quot;equal&quot;</span>, <span class="at">label =</span> <span class="st">&quot;Elevation above NAVD 88 (m)&quot;</span>,</span>
+<span>  <span class="at">cmap =</span> <span class="fu">c</span>(<span class="st">&quot;#4E877F&quot;</span>, <span class="st">&quot;#9BC7AC&quot;</span>, <span class="st">&quot;#D5DBAC&quot;</span>, <span class="st">&quot;#F0DFAC&quot;</span>, <span class="st">&quot;#BF875A&quot;</span>, <span class="st">&quot;#E7CBA6&quot;</span>),</span>
+<span>  <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">85</span>), <span class="at">contours =</span> <span class="fu">seq</span>(<span class="dv">15</span>, <span class="dv">80</span>, <span class="dv">5</span>), <span class="at">index_contours =</span> <span class="fu">seq</span>(<span class="dv">20</span>, <span class="dv">80</span>, <span class="dv">10</span>),</span>
+<span>  <span class="at">contour_colour =</span> <span class="st">&quot;#44372197&quot;</span>, <span class="at">contour_width =</span> <span class="fl">.19</span>, <span class="at">index_width =</span> <span class="fl">.39</span>,</span>
+<span>  <span class="at">contour_labels =</span> <span class="cn">TRUE</span>, <span class="at">contour_size =</span> <span class="dv">8</span></span>
+<span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zrelief</span>(</span>
+<span>    <span class="at">shade =</span> <span class="st">&quot;tint&quot;</span>, <span class="at">strength =</span> <span class="fl">.75</span>, <span class="at">curved =</span> <span class="cn">TRUE</span>,</span>
+<span>    <span class="at">halo =</span> <span class="st">&quot;#FFF5DB&quot;</span>, <span class="at">repeat_mm =</span> <span class="dv">100</span>, <span class="at">label_colour =</span> <span class="st">&quot;#312F25&quot;</span></span>
+<span>  )</span>
+<span></span>
+<span><span class="co"># Convert the published NAD83 positions and true bearings to the grid.</span></span>
+<span>geo <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span>  <span class="at">lon =</span> <span class="sc">-</span><span class="dv">67</span> <span class="sc">-</span> <span class="dv">23</span> <span class="sc">/</span> <span class="dv">60</span> <span class="sc">-</span> <span class="fu">c</span>(<span class="fl">41.24</span>, <span class="fl">42.42</span>) <span class="sc">/</span> <span class="dv">3600</span>,</span>
+<span>  <span class="at">lat =</span> <span class="dv">44</span> <span class="sc">+</span> <span class="dv">37</span> <span class="sc">/</span> <span class="dv">60</span> <span class="sc">+</span> <span class="fu">c</span>(<span class="fl">43.38</span>, <span class="fl">40.87</span>) <span class="sc">/</span> <span class="dv">3600</span></span>
+<span>)</span>
+<span>project <span class="ot">&lt;-</span> <span class="cf">function</span>(d) <span class="fu">st_coordinates</span>(<span class="fu">st_transform</span>(<span class="fu">st_as_sf</span>(d, <span class="at">coords =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>, <span class="at">crs =</span> <span class="dv">4269</span>), <span class="dv">26919</span>))</span>
+<span>xy <span class="ot">&lt;-</span> <span class="fu">project</span>(geo)</span>
+<span>north <span class="ot">&lt;-</span> <span class="fu">project</span>(<span class="fu">transform</span>(geo, <span class="at">lat =</span> lat <span class="sc">+</span> <span class="fl">.001</span>)) <span class="sc">-</span> xy</span>
+<span>angle <span class="ot">&lt;-</span> <span class="fu">atan2</span>(north[, <span class="dv">1</span>], north[, <span class="dv">2</span>]) <span class="sc">*</span> <span class="dv">180</span> <span class="sc">/</span> pi</span>
+<span>axis <span class="ot">&lt;-</span> xy[<span class="dv">1</span>, ] <span class="sc">-</span> xy[<span class="dv">2</span>, ]</span>
+<span>axis <span class="ot">&lt;-</span> axis <span class="sc">/</span> <span class="fu">sqrt</span>(<span class="fu">sum</span>(axis<span class="sc">^</span><span class="dv">2</span>))</span>
+<span>route <span class="ot">&lt;-</span> <span class="fu">rbind</span>(xy[<span class="dv">2</span>, ] <span class="sc">-</span> <span class="dv">35</span> <span class="sc">*</span> axis, xy[<span class="dv">1</span>, ] <span class="sc">+</span> <span class="dv">42</span> <span class="sc">*</span> axis)</span>
+<span>terrain <span class="ot">&lt;-</span> <span class="fu">zprofile</span>(map, route[, <span class="dv">1</span>], route[, <span class="dv">2</span>], <span class="at">spacing =</span> <span class="dv">1</span>, <span class="at">datum =</span> <span class="st">&quot;NAVD 88&quot;</span>)</span>
+<span></span>
+<span><span class="co"># Acoustic logs. Retain rows classified as Fracture.</span></span>
+<span>obs <span class="ot">&lt;-</span> <span class="fu">read.table</span>(<span class="at">text =</span> <span class="st">&quot;hole depth below_ft direction dip</span></span>
+<span><span class="st">C-114 6.17 12.90 237 65</span></span>
+<span><span class="st">C-114 6.21 12.99 234 64</span></span>
+<span><span class="st">C-114 8.83 19.18 185 11</span></span>
+<span><span class="st">C-114 10.43 22.97 262 34</span></span>
+<span><span class="st">C-114 10.49 23.11 353 87</span></span>
+<span><span class="st">C-114 12.66 28.22 355 86</span></span>
+<span><span class="st">C-114 13.46 30.12 197 78</span></span>
+<span><span class="st">C-114 13.49 30.19 161 14</span></span>
+<span><span class="st">C-114 14.17 31.79 66 86</span></span>
+<span><span class="st">C-114 14.75 33.15 251 86</span></span>
+<span><span class="st">C-114 14.79 33.24 240 77</span></span>
+<span><span class="st">C-114 14.98 33.71 102 20</span></span>
+<span><span class="st">C-114 16.62 37.56 279 66</span></span>
+<span><span class="st">C-114 21.51 49.12 233 52</span></span>
+<span><span class="st">C-114 21.88 49.99 144 25</span></span>
+<span><span class="st">C-501 5.30 11.10 184 23</span></span>
+<span><span class="st">C-501 10.43 24.37 137 83</span></span>
+<span><span class="st">C-501 13.55 32.43 313 86</span></span>
+<span><span class="st">C-501 13.84 33.19 114 26&quot;</span>, <span class="at">header =</span> <span class="cn">TRUE</span>)</span>
+<span>ids <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;C-114&quot;</span>, <span class="st">&quot;C-501&quot;</span>)</span>
+<span>ground <span class="ot">&lt;-</span> (<span class="fu">c</span>(<span class="fl">237.30</span>, <span class="fl">221.60</span>) <span class="sc">-</span> <span class="fu">c</span>(<span class="fl">2.30</span>, <span class="fl">2.70</span>)) <span class="sc">*</span> <span class="fl">.3048</span></span>
+<span>casing <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">2.30</span>, <span class="fl">3.30</span>) <span class="sc">*</span> <span class="fl">.3048</span></span>
+<span>holes <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">seq_along</span>(ids), <span class="cf">function</span>(i) {</span>
+<span>  a <span class="ot">&lt;-</span> obs[obs<span class="sc">$</span>hole <span class="sc">==</span> ids[i], ]</span>
+<span>  <span class="fu">zborehole</span>(<span class="fu">c</span>(xy[i, ], ground[i] <span class="sc">+</span> casing[i]),</span>
+<span>    <span class="at">depth =</span> <span class="fu">c</span>(<span class="dv">0</span>, a<span class="sc">$</span>depth),</span>
+<span>    <span class="at">azimuth =</span> <span class="fu">c</span>(<span class="dv">25</span>, <span class="dv">77</span>)[i] <span class="sc">+</span> angle[i], <span class="at">section =</span> terrain, <span class="at">corridor =</span> <span class="dv">12</span>,</span>
+<span>    <span class="at">tvd =</span> <span class="fu">c</span>(<span class="dv">0</span>, casing[i] <span class="sc">+</span> a<span class="sc">$</span>below_ft <span class="sc">*</span> <span class="fl">.3048</span>)</span>
+<span>  )</span>
+<span>})</span>
+<span><span class="fu">names</span>(holes) <span class="ot">&lt;-</span> ids</span>
+<span>obs<span class="sc">$</span>dip_direction <span class="ot">&lt;-</span> (obs<span class="sc">$</span>direction <span class="sc">+</span> angle[<span class="fu">match</span>(obs<span class="sc">$</span>hole, ids)]) <span class="sc">%%</span> <span class="dv">360</span></span>
+<span>section <span class="ot">&lt;-</span> <span class="fu">zsection</span>(holes, <span class="at">structures =</span> obs, <span class="at">surface =</span> terrain, <span class="at">trace_m =</span> <span class="dv">4</span>)</span>
+<span><span class="fu">stopifnot</span>(</span>
+<span>  <span class="fu">all</span>(section<span class="sc">$</span>structures<span class="sc">$</span>inside),</span>
+<span>  <span class="fu">max</span>(<span class="fu">abs</span>(section<span class="sc">$</span>structures<span class="sc">$</span>elevation <span class="sc">-</span> (ground[<span class="fu">match</span>(obs<span class="sc">$</span>hole, ids)] <span class="sc">-</span> obs<span class="sc">$</span>below_ft <span class="sc">*</span> <span class="fl">.3048</span>))) <span class="sc">&lt;</span> <span class="dv">1</span>e<span class="sc">-</span><span class="dv">6</span></span>
+<span>)</span>
+<span><span class="fu">print</span>(section<span class="sc">$</span>structures[, <span class="fu">c</span>(<span class="st">&quot;hole&quot;</span>, <span class="st">&quot;depth&quot;</span>, <span class="st">&quot;offset&quot;</span>, <span class="st">&quot;apparent_dip&quot;</span>)])</span>
+<span>sheet <span class="ot">&lt;-</span> <span class="fu">zsheet</span>(map, <span class="st">&quot;Fractures beneath Howard Mountain&quot;</span>,</span>
+<span>  <span class="at">subtitle =</span> <span class="st">&quot;03     /     MACHIASPORT, MAINE     •     5 m CONTOURS&quot;</span>,</span>
+<span>  <span class="at">profile =</span> section, <span class="at">profile_mm =</span> <span class="dv">116</span>, <span class="at">key =</span> <span class="st">&quot;auto&quot;</span>, <span class="at">ticks =</span> <span class="dv">40</span>, <span class="at">scale =</span> <span class="dv">1000</span>,</span>
+<span>  <span class="at">caption =</span> <span class="st">&quot;USGS 3DEP   /   1 m terrain   •   USGS SIR 2009-5120   /   Acoustic logs, 2006   •   NAD83 / UTM 19N   •   Elevations relative to NAVD 88&quot;</span></span>
+<span>)</span>
+<span><span class="fu">zsave</span>(sheet, <span class="st">&quot;howard.pdf&quot;</span>, <span class="dv">297</span>, <span class="dv">420</span>)</span>
+<span><span class="fu">zsave</span>(sheet, <span class="st">&quot;howard.png&quot;</span>, <span class="dv">297</span>, <span class="dv">420</span>, <span class="at">dpi =</span> <span class="dv">155</span>)</span>
+<span></span>
+<span><span class="co"># Enlarge the two logs. A shorter orientation mark separates nearby observations.</span></span>
+<span>close <span class="ot">&lt;-</span> <span class="fu">zsection</span>(holes, <span class="at">structures =</span> obs, <span class="at">surface =</span> terrain, <span class="at">trace_m =</span> <span class="fl">1.6</span>)</span>
+<span>a <span class="ot">&lt;-</span> <span class="fu">zaxes</span>(close, <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">29</span>, <span class="dv">51</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">53</span>, <span class="dv">75</span>))</span>
+<span>b <span class="ot">&lt;-</span> <span class="fu">zaxes</span>(close, <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">111</span>, <span class="dv">133</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">53</span>, <span class="dv">75</span>))</span>
+<span>details <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(a, b, <span class="at">ncol =</span> <span class="dv">2</span>)</span>
+<span><span class="fu">zsave</span>(details, <span class="st">&quot;howard-logs.pdf&quot;</span>, <span class="dv">297</span>, <span class="dv">161</span>)</span>
+<span><span class="fu">zsave</span>(details, <span class="st">&quot;howard-logs.png&quot;</span>, <span class="dv">297</span>, <span class="dv">161</span>, <span class="at">dpi =</span> <span class="dv">170</span>)</span>
+<span><span class="fu">write.csv</span>(section<span class="sc">$</span>structures, <span class="st">&quot;howard.csv&quot;</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
+</details>
+<p class="fine">You will also need digest, sf. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zaxes.html"><code>zaxes()</code></a> &nbsp; <a href="../reference/zborehole.html"><code>zborehole()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zgis.html"><code>zgis()</code></a> &nbsp; <a href="../reference/zmap_data.html"><code>zmap_data()</code></a> &nbsp; <a href="../reference/zprofile.html"><code>zprofile()</code></a> &nbsp; <a href="../reference/zrelief.html"><code>zrelief()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zsection.html"><code>zsection()</code></a> &nbsp; <a href="../reference/zsheet.html"><code>zsheet()</code></a></div><div class="pager"><a href="peninsula.html">← Cape Town and Table Mountain</a><a href="isobaths.html">Depth around Hawaiʻi →</a></div></div></main>
+<footer><span>zplot 2.1.0.9008 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

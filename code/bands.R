@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9007
+# zplot version 2.1.0.9008
 # Temperature in bands of one degree
 # Discrete bands make it easier to find the temperature on the colour scale. The
 # front off Angola and Namibia is shown at the start and the end of November 2019.

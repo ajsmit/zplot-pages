@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9007
+# zplot version 2.1.0.9008
 # Gaps in a time series of temperature
 # What happens to a figure when some days are missing? We remove three days from
 # a complete record, and delete the measurements of another day.

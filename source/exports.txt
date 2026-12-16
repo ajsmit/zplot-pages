@@ -26,6 +26,7 @@ zcyclic
 zdaily
 zdeclare
 zdense
+zdepth_bands
 zdescribe
 zdetail
 zdiagnostics

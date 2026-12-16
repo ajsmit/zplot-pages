@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9007
+# zplot version 2.1.0.9008
 # Sherrod et al., USGS. https://doi.org/10.3133/sim3143 and https://doi.org/10.5066/P9YWXT41
 library(zplot)
 library(sf)
@@ -33,17 +33,23 @@ depth <- zmap_data(file.path(folder, "depth.tif"),
 land <- island("land")
 map <- zgis(depth, aspect = "equal", missing = "#F4ECD7") |>
   zdepth_bands(c(200, 500, 1000, 2000, 3000, 4000, 5000),
-    datum = "EGM2008", positive = "down", index = c(1000, 3000, 5000)) |>
+    datum = "EGM2008", positive = "down", index = c(1000, 3000, 5000)
+  ) |>
   zrelief(curved = TRUE, label_colour = "#143954", halo = "#EFF9F2", repeat_mm = 125) |>
   zlayer(land, fill = "#F4ECD7", colour = "#244F57", width_mm = .22, generalise_mm = .14) |>
-  znames(245000, 2170000, "Hawaiʻi", kind = "relief", size = 21,
-         offset = matrix(c(0,0),1), colour = "#89684D", halo = "#F4ECD7") |>
-  znames(150000, 2308000, "Maui", kind = "relief", size = 14,
-         offset = matrix(c(0,0),1), colour = "#89684D", halo = "#F4ECD7")
+  znames(245000, 2170000, "Hawaiʻi",
+    kind = "relief", size = 21,
+    offset = matrix(c(0, 0), 1), colour = "#89684D", halo = "#F4ECD7"
+  ) |>
+  znames(150000, 2308000, "Maui",
+    kind = "relief", size = 14,
+    offset = matrix(c(0, 0), 1), colour = "#89684D", halo = "#F4ECD7"
+  )
 sheet <- zsheet(map, "Depth around Hawaiʻi",
   subtitle = "04     /     NORTH PACIFIC     •     DEPTH INTERVALS",
   accent = "#157D83", ticks = 50000, scale = 1000000, key = "auto",
-  caption = "NOAA ETOPO 2022   /   500 m grid   •   Land from Sherrod et al., USGS   •   WGS 84 / UTM 5N   •   For regional study only")
+  caption = "NOAA ETOPO 2022   /   500 m grid   •   Land from Sherrod et al., USGS   •   WGS 84 / UTM 5N   •   For regional study only"
+)
 proof <- zsave(sheet, "isobaths.pdf", 297, 420, layout_report = TRUE)
 print(proof$coastlines)
 zsave(sheet, "isobaths.png", 297, 420, dpi = 155)
@@ -52,8 +58,11 @@ zsave(sheet, "isobaths.png", 297, 420, dpi = 155)
 small <- zsheet(map, "Depth around Hawaiʻi",
   subtitle = "04     /     NORTH PACIFIC", accent = "#157D83",
   ticks = 50000, scale = 1600000, key = "auto",
-  caption = "NOAA ETOPO 2022   •   Sherrod et al., USGS   •   WGS 84 / UTM 5N   •   For regional study only")
+  caption = "NOAA ETOPO 2022   •   Sherrod et al., USGS   •   WGS 84 / UTM 5N   •   For regional study only"
+)
 second <- zsave(small, "isobaths-A4.pdf", 210, 297, layout_report = TRUE)
 print(second$coastlines)
-stopifnot(second$coastlines$original == proof$coastlines$original,
-          second$coastlines$drawn < proof$coastlines$drawn)
+stopifnot(
+  second$coastlines$original == proof$coastlines$original,
+  second$coastlines$drawn < proof$coastlines$drawn
+)

@@ -1,3 +1,4 @@
+# zplot version 2.1.0.9008
 # USGS 3DEP, ME MidCoast 2021, and USGS SIR 2009-5120, Tables 1, 5F-1 and 5G-1.
 library(zplot)
 library(sf)
@@ -8,25 +9,31 @@ if (!file.exists(file)) {
 }
 stopifnot(digest::digest(file = file, algo = "sha256") == "ec9e2d1d0eee57906dde61f93942c7e63122ec6d01aabd905e0e648dbe11d80a")
 grid <- zmap_data(file, crs = 26919, units = "m", attribution = "USGS 3DEP, ME MidCoast 2021")
-map <- zgis(grid, aspect = "equal", label = "Elevation above NAVD 88 (m)",
+map <- zgis(grid,
+  aspect = "equal", label = "Elevation above NAVD 88 (m)",
   cmap = c("#4E877F", "#9BC7AC", "#D5DBAC", "#F0DFAC", "#BF875A", "#E7CBA6"),
-  limits = c(10,85), contours = seq(15,80,5), index_contours = seq(20,80,10),
+  limits = c(10, 85), contours = seq(15, 80, 5), index_contours = seq(20, 80, 10),
   contour_colour = "#44372197", contour_width = .19, index_width = .39,
-  contour_labels = TRUE, contour_size = 8) |>
-  zrelief(shade = "tint", strength = .75, curved = TRUE,
-          halo = "#FFF5DB", repeat_mm = 100, label_colour = "#312F25")
+  contour_labels = TRUE, contour_size = 8
+) |>
+  zrelief(
+    shade = "tint", strength = .75, curved = TRUE,
+    halo = "#FFF5DB", repeat_mm = 100, label_colour = "#312F25"
+  )
 
 # Convert the published NAD83 positions and true bearings to the grid.
-geo <- data.frame(lon = -67 - 23/60 - c(41.24,42.42)/3600,
-                  lat = 44 + 37/60 + c(43.38,40.87)/3600)
+geo <- data.frame(
+  lon = -67 - 23 / 60 - c(41.24, 42.42) / 3600,
+  lat = 44 + 37 / 60 + c(43.38, 40.87) / 3600
+)
 project <- function(d) st_coordinates(st_transform(st_as_sf(d, coords = 1:2, crs = 4269), 26919))
 xy <- project(geo)
 north <- project(transform(geo, lat = lat + .001)) - xy
-angle <- atan2(north[,1], north[,2])*180/pi
-axis <- xy[1,] - xy[2,]
+angle <- atan2(north[, 1], north[, 2]) * 180 / pi
+axis <- xy[1, ] - xy[2, ]
 axis <- axis / sqrt(sum(axis^2))
-route <- rbind(xy[2,] - 35 * axis, xy[1,] + 42 * axis)
-terrain <- zprofile(map, route[,1], route[,2], spacing = 1, datum = "NAVD 88")
+route <- rbind(xy[2, ] - 35 * axis, xy[1, ] + 42 * axis)
+terrain <- zprofile(map, route[, 1], route[, 2], spacing = 1, datum = "NAVD 88")
 
 # Acoustic logs. Retain rows classified as Fracture.
 obs <- read.table(text = "hole depth below_ft direction dip
@@ -54,20 +61,25 @@ ground <- (c(237.30, 221.60) - c(2.30, 2.70)) * .3048
 casing <- c(2.30, 3.30) * .3048
 holes <- lapply(seq_along(ids), function(i) {
   a <- obs[obs$hole == ids[i], ]
-  zborehole(c(xy[i,], ground[i] + casing[i]), depth = c(0, a$depth),
-    azimuth = c(25,77)[i] + angle[i], section = terrain, corridor = 12,
-    tvd = c(0, casing[i] + a$below_ft*.3048))
+  zborehole(c(xy[i, ], ground[i] + casing[i]),
+    depth = c(0, a$depth),
+    azimuth = c(25, 77)[i] + angle[i], section = terrain, corridor = 12,
+    tvd = c(0, casing[i] + a$below_ft * .3048)
+  )
 })
 names(holes) <- ids
 obs$dip_direction <- (obs$direction + angle[match(obs$hole, ids)]) %% 360
 section <- zsection(holes, structures = obs, surface = terrain, trace_m = 4)
-stopifnot(all(section$structures$inside),
-  max(abs(section$structures$elevation - (ground[match(obs$hole,ids)] - obs$below_ft*.3048))) < 1e-6)
+stopifnot(
+  all(section$structures$inside),
+  max(abs(section$structures$elevation - (ground[match(obs$hole, ids)] - obs$below_ft * .3048))) < 1e-6
+)
 print(section$structures[, c("hole", "depth", "offset", "apparent_dip")])
 sheet <- zsheet(map, "Fractures beneath Howard Mountain",
   subtitle = "03     /     MACHIASPORT, MAINE     •     5 m CONTOURS",
   profile = section, profile_mm = 116, key = "auto", ticks = 40, scale = 1000,
-  caption = "USGS 3DEP   /   1 m terrain   •   USGS SIR 2009-5120   /   Acoustic logs, 2006   •   NAD83 / UTM 19N   •   Elevations relative to NAVD 88")
+  caption = "USGS 3DEP   /   1 m terrain   •   USGS SIR 2009-5120   /   Acoustic logs, 2006   •   NAD83 / UTM 19N   •   Elevations relative to NAVD 88"
+)
 zsave(sheet, "howard.pdf", 297, 420)
 zsave(sheet, "howard.png", 297, 420, dpi = 155)
 

@@ -1,0 +1,99 @@
+<!DOCTYPE html><html><head><title>R: Draw bathymetric bands and isobaths from one grid</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zdepth_bands {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Draw bathymetric bands and isobaths from one grid</h2>
+
+<h3>Description</h3>
+
+<p>Supply metres and a vertical reference. Depth increases downwards.
+With positive = &quot;up&quot;, elevations above zero become missing in the
+depth panel. The source panel stays unchanged. A zero elevation
+belongs to the shallowest interval. Use a separate land layer where
+the shoreline is known. A datum alone cannot identify inland basins.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zdepth_bands(
+  plot,
+  breaks,
+  datum,
+  positive,
+  colours = NULL,
+  index = breaks,
+  render = c("vector", "raster")
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>A continuous map field in metres before shading or contouring.</p>
+</td></tr>
+<tr><td><code id="breaks">breaks</code></td>
+<td>
+<p>Increasing positive depths in metres. Equality belongs to
+the deeper band. The deepest band includes all greater depths.</p>
+</td></tr>
+<tr><td><code id="datum">datum</code></td>
+<td>
+<p>Name of the zero reference for the depths.</p>
+</td></tr>
+<tr><td><code id="positive">positive</code></td>
+<td>
+<p>Direction of increasing source values. Supply explicitly.</p>
+</td></tr>
+<tr><td><code id="colours">colours</code></td>
+<td>
+<p>Optional opaque colours from shallow to deep.</p>
+</td></tr>
+<tr><td><code id="index">index</code></td>
+<td>
+<p>Depths to emphasise and label, selected from breaks. Supply
+NULL to omit labels. Use <code>zrelief()</code> to adjust label placement.</p>
+</td></tr>
+<tr><td><code id="render">render</code></td>
+<td>
+<p>Band output as in <code>zbands()</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A positive-down map. Use <code>zsheet()</code> with key = &quot;auto&quot; for a
+stepped legend. For scientific illustration only.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>if (requireNamespace("isoband", quietly=TRUE)) {
+    p &lt;- zplot(matrix(1:25,5), coords=list(lat=1:5,lon=1:5), units="m")
+    zdepth_bands(p, c(5,10,20), "Mean sea level", positive="down")
+}
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9008 ]</div></main>
+
+</div>
+</body></html>

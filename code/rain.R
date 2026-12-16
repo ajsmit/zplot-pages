@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9007
+# zplot version 2.1.0.9008
 # An animation of a rainstorm
 # A simulated storm moves east during 12 days. Dots mark more than 60 mm of rain.
 

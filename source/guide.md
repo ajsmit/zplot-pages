@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9007", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9008", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
@@ -1085,6 +1085,32 @@ Can we interpolate groundwater levels across a fault? The [simulated groundwater
 `zgis()` reads a **terra** raster, a **stars** object or the path to a raster file that GDAL supports. To use your grid in other software, save it as a GeoTIFF with `zwrite_gis()`. Polygons and contour lines can be saved as a GeoPackage. Surfer grids often do not include a CRS, so you may have to supply one. When you want a finished page with axes and a legend, use `zsave()` instead.
 
 `zgrid()` interpolates from scattered samples, and needs projected coordinates. For ordinary kriging, supply a variogram, and the result will include the kriging variance. To keep the two sides of a fault apart, give the samples and the new grid the same region codes. Drawing a fault with `zline()` adds it to the map but does not affect the interpolation.
+
+### One route for a map and a geological section
+
+In the [Howard Mountain workshop](https://ajsmit.github.io/zplot-pages/gallery/howard.html) we project two inclined boreholes onto the same line used to sample terrain. The terrain grid and both collar elevations refer to the North American Vertical Datum of 1988 (NAVD 88). A grid cell represents a finite area. Its elevation can differ from the survey measurement at the collar. Keep both elevations.
+
+```r
+terrain <- zprofile(map, route[, 1], route[, 2], spacing = 1, datum = "NAVD 88")
+section <- zsection(holes, structures = obs, surface = terrain, trace_m = 4)
+zsheet(map, "Fractures beneath Howard Mountain", profile = section, profile_mm = 116)
+```
+
+The workshop script creates `holes` with `zborehole(section = terrain)`. Both axes of the geological section use metres. The horizontal axis of a separate `zprofile()` drawing uses kilometres. Inspect `section$structures` for along-route distances, lateral offsets and apparent dips. The short strokes describe local orientation. Correlating fractures between boreholes requires additional evidence.
+
+### Coastlines, depth bands and geological map units
+
+Use [depth bands](https://ajsmit.github.io/zplot-pages/gallery/isobaths.html) to distinguish intervals of scientific interest. Positive-down measurements and signed elevations require different treatment. For signed elevations, `positive = "up"` masks values above the reference and converts the rest to positive depths. Supply a water mask where inland depressions occur below that reference.
+
+```r
+sea <- zdepth_bands(map, c(200, 500, 1000, 2000),
+                    datum = "EGM2008", positive = "down")
+sea <- zlayer(sea, land, fill = "ivory", generalise_mm = 0.14)
+```
+
+Use `generalise_mm` for disjoint shoreline polygons or lines on a projected metric grid. The geographic tolerance changes with the final panel size. Check the vertex counts in the `coastlines` table returned by `zsave(layout_report = TRUE)`. For adjacent formations, retain common contacts or simplify the whole coverage together with `zgeneralise()`.
+
+The [simulated coast](https://ajsmit.github.io/zplot-pages/gallery/formations.html) shows how to combine patterned rock units with faults. Give the dip bearing in degrees clockwise from grid north. A line reversal then leaves the teeth or balls on the same geological block. Use `zline()` with one named river, ridge or submarine feature at a time. A label needs a continuous length of visible line with room for the text. Check the rows of type `path` in the label report after resizing the figure.
 
 ### Measured depths and structural observations
 
