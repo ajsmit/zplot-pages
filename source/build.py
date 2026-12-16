@@ -258,7 +258,7 @@ for section,(title,note) in meta.items():
         if k == 'boundaries':
             extra += '<p>Use <a href="../reference/zcartography.html">zcartography()</a> to set the spacing in degrees or metres. The first run downloads and caches the 1:10 million layers from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>'
         if k == 'africa':
-            links = download('print/africa.pdf','A3 print PDF') + download('data/africa-relief.tif','Elevation grid') + download('data/africa-relief.R','Prepare the grid')
+            links = download('print/africa.pdf','A3 land and sea') + download('print/africa-land.pdf','A3 land with cast shadows') + download('data/africa-land.tif','Land grid') + download('data/africa-relief.tif','Elevation grid') + download('data/africa-relief.R','Prepare the grid')
             extra += '<div class="tools">'+links+'</div>'+markdown(Path('source/africa.md').read_text())
         if k in ('howard', 'isobaths', 'formations', 'seabed', 'folds'):
             links = download('print/'+k+'.pdf','Publication PDF')

@@ -50,3 +50,41 @@ plate <- zcompose(list(view, bar), function(objects, dpi) {
 })
 zsave(plate, "africa.pdf", 420, 297, dpi = 320)
 zsave(plate, "africa.png", 420, 297, dpi = 130)
+
+# Remove the sea and project the mountain shadows onto a horizontal sheet.
+land <- file.path(Sys.getenv("ROOT", "."), "data", "africa-land.tif")
+if (!file.exists(land)) {
+  land <- tempfile(fileext = ".tif")
+  download.file("https://ajsmit.github.io/zplot-pages/data/africa-land.tif", land, mode = "wb")
+}
+stopifnot(digest::digest(file = land, algo = "sha256") ==
+  "bb35a49267cccb74d50d7d0f2b761104b1a05e0c191133312e4393fe553de963")
+sun$elevation[1] <- 24
+sun$azimuth[1] <- 298
+mountains <- zlandscape(
+  land, width = 4000, lights = sun, exaggeration = 141, shading = 22,
+  perspective = 0, altitude = 82, ambient = .38, shadow = .009,
+  breaks = c(-500, 0, 350, 850, 1500, 2800, 4000, 5500),
+  colours = c("#325654", "#628B70", "#B6BB72", "#F1CF86",
+              "#DB8650", "#923C2D", "#693837", "#FFF3DE")
+)
+scale <- zrelief_key(mountains, map_width_mm = 300, at = seq(0, 5000, 500),
+                     labels = function(x) format(x, big.mark = ","), width_mm = 8)
+sheet <- zcompose(list(mountains, scale), function(objects, dpi) {
+  grid.rect(gp = gpar(fill = "#F5EDDC", col = NA))
+  pushViewport(viewport(.39, .51, width = unit(300, "mm"), height = unit(297, "mm")))
+  zdraw(objects[[1]], dpi)
+  popViewport()
+  grid.text("Africa", .843, .88, gp = gpar(fontfamily = "serif", fontsize = 46))
+  grid.text("Height above EGM2008 (m)", .843, .78, gp = gpar(fontsize = 12))
+  pushViewport(viewport(.814, .505, width = .16, height = .45))
+  zdraw(objects[[2]], dpi)
+  popViewport()
+  grid.text("The shadow of the escarpment", .843, .222,
+            gp = gpar(fontfamily = "serif", fontface = 3, fontsize = 17))
+  grid.text("Light from 298° at 24° elevation\nVertical exaggeration 141×   /   Shading 22×\nSide profile at the model’s vertical scale",
+            .843, .147, gp = gpar(fontsize = 10.5))
+  grid.text("NOAA ETOPO 2022   ·   Natural Earth mask\nLambert azimuthal equal-area grid at 3 km",
+            .843, .064, gp = gpar(fontsize = 9.5))
+})
+zsave(sheet, "africa-land.pdf", 420, 297, dpi = 320)
