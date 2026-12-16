@@ -1,0 +1,114 @@
+<!DOCTYPE html><html><head><title>R: Draw an elevation profile from a map</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zprofile {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Draw an elevation profile from a map</h2>
+
+<h3>Description</h3>
+
+<p>Supply a projected field in metres and a route in grid coordinates.
+Each leg retains its endpoints. Distance follows the legs in order.
+Colour the surface by the polygons encountered along the route and
+mark intersections with mapped lines. The marks describe the surface
+only. Use <code>zsection()</code> for measured intervals along a borehole.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zprofile(
+  plot,
+  x,
+  y,
+  spacing = NULL,
+  layers = NULL,
+  positive = c("up", "down"),
+  datum = NULL,
+  exaggeration = 1,
+  ends = c("A", "B")
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>A projected elevation or depth field in metres, optionally
+with labelled <code>zlayer()</code> polygons or lines.</p>
+</td></tr>
+<tr><td><code id="x">x</code>, <code id="y">y</code></td>
+<td>
+<p>Eastings and northings of successive route vertices in metres.</p>
+</td></tr>
+<tr><td><code id="spacing">spacing</code></td>
+<td>
+<p>Maximum sampling interval in metres. Defaults to the
+smaller median grid interval. Finer spacing interpolates the same grid.</p>
+</td></tr>
+<tr><td><code id="layers">layers</code></td>
+<td>
+<p>Labels of the visible layers to intersect with the route.
+Polygon fills identify surface intervals. Line colours and patterns
+identify intersections, including touches. Avoid routes along boundaries.</p>
+</td></tr>
+<tr><td><code id="positive">positive</code></td>
+<td>
+<p>Increasing values point up for elevation and down for depth.
+The profile always shows elevation relative to the stated datum.</p>
+</td></tr>
+<tr><td><code id="datum">datum</code></td>
+<td>
+<p>Optional vertical reference for the axis label.</p>
+</td></tr>
+<tr><td><code id="exaggeration">exaggeration</code></td>
+<td>
+<p>Vertical scale relative to horizontal scale.</p>
+</td></tr>
+<tr><td><code id="ends">ends</code></td>
+<td>
+<p>Two brief endpoint labels shared with <code>zsheet()</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A plot for independent use or the profile argument of <code>zsheet()</code>.
+The transect table gives coordinates, cumulative grid distance and
+original values in metres. The intersections table gives the start and
+end distances in metres. Equal distances indicate a point. Blank parts
+of the profile indicate missing heights.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
+    xy &lt;- list(northing=1:87 * 10, easting=1:61 * 10)
+    p &lt;- zplot(volcano, coords=xy, x="easting", units="m") |&gt;
+        zdeclare(crs=32734)
+    section &lt;- zprofile(p, c(40,550), c(100,710), exaggeration=3)
+    zsheet(p, "Volcano", profile=section)
+}
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9005 ]</div></main>
+
+</div>
+</body></html>

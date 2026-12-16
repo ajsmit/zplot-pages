@@ -35,6 +35,22 @@ The interval is about 91 m long. In the profile, several narrow intervals can oc
 
 A row with equal start and end distances marks a point intersection. Concealment describes the mapped fault trace. The fault depth and dip remain unknown along this route, so the profile shows only the intersections at the surface. Use borehole surveys and measured lithological intervals with [zsection()](../reference/zsection.html) to examine subsurface observations.
 
+## What if you have only bathymetry?
+
+Use the depth grid from the same archive. In that file, depth increases downwards and the land cells are missing. Keep the route unchanged.
+
+```r
+sea <- zgis(file.path(folder, "depth.tif"), aspect = "equal")
+offshore <- zprofile(sea,
+  x = c(145000, 340000), y = c(2200000, 2110000),
+  positive = "down", datum = "EGM2008", exaggeration = 5
+)
+table(is.finite(offshore$transect$value))
+zsave(offshore, "offshore.png", 220, 76, dpi = 135)
+```
+
+Compare the resulting gap with the section across the island. The offshore samples still have positive depths in the table. On the plot we show the seabed below zero elevation. Replacing a missing depth with zero would draw an artificial flat surface across the island.
+
 ## Try a different route
 
 Insert an intermediate vertex at an easting of 241,250 m and a northing of 2,193,750 m. Use the same starting and ending positions. Rebuild the sheet with the revised profile and compare the maximum sampled elevations and lengths of the two routes.

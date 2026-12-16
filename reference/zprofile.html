@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zprofile() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zprofile()</h1><p class="lead">Draw an elevation profile from a map</p>
+
+<h3>Description</h3>
+
+<p>Supply a projected field in metres and a route in grid coordinates.
+Each leg retains its endpoints. Distance follows the legs in order.
+Colour the surface by the polygons encountered along the route and
+mark intersections with mapped lines. The marks describe the surface
+only. Use <code>zsection()</code> for measured intervals along a borehole.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zprofile(
+  plot,
+  x,
+  y,
+  spacing = NULL,
+  layers = NULL,
+  positive = c("up", "down"),
+  datum = NULL,
+  exaggeration = 1,
+  ends = c("A", "B")
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>A projected elevation or depth field in metres, optionally
+with labelled <code>zlayer()</code> polygons or lines.</p>
+</td></tr>
+<tr><td><code id="x">x</code>, <code id="y">y</code></td>
+<td>
+<p>Eastings and northings of successive route vertices in metres.</p>
+</td></tr>
+<tr><td><code id="spacing">spacing</code></td>
+<td>
+<p>Maximum sampling interval in metres. Defaults to the
+smaller median grid interval. Finer spacing interpolates the same grid.</p>
+</td></tr>
+<tr><td><code id="layers">layers</code></td>
+<td>
+<p>Labels of the visible layers to intersect with the route.
+Polygon fills identify surface intervals. Line colours and patterns
+identify intersections, including touches. Avoid routes along boundaries.</p>
+</td></tr>
+<tr><td><code id="positive">positive</code></td>
+<td>
+<p>Increasing values point up for elevation and down for depth.
+The profile always shows elevation relative to the stated datum.</p>
+</td></tr>
+<tr><td><code id="datum">datum</code></td>
+<td>
+<p>Optional vertical reference for the axis label.</p>
+</td></tr>
+<tr><td><code id="exaggeration">exaggeration</code></td>
+<td>
+<p>Vertical scale relative to horizontal scale.</p>
+</td></tr>
+<tr><td><code id="ends">ends</code></td>
+<td>
+<p>Two brief endpoint labels shared with <code>zsheet()</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A plot for independent use or the profile argument of <code>zsheet()</code>.
+The transect table gives coordinates, cumulative grid distance and
+original values in metres. The intersections table gives the start and
+end distances in metres. Equal distances indicate a point. Blank parts
+of the profile indicate missing heights.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
+    xy &lt;- list(northing=1:87 * 10, easting=1:61 * 10)
+    p &lt;- zplot(volcano, coords=xy, x="easting", units="m") |&gt;
+        zdeclare(crs=32734)
+    section &lt;- zprofile(p, c(40,550), c(100,710), exaggeration=3)
+    zsheet(p, "Volcano", profile=section)
+}
+</code></pre>
+
+</article></main>
+<footer><span>zplot 2.1.0.9005 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

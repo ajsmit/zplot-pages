@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Across the island of Hawaiʻi · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="paper wide"><span class="tag">Gallery   /   04</span><h1>Across the island of Hawaiʻi</h1><p class="lead">A single transect links seafloor relief, volcanic terrain and mapped faults on an A3 map and elevation profile.</p><figure><a href="../img/hawaii-profile.png"><img src="../img/hawaii-profile.png" alt="Across the island of Hawaiʻi. A single transect links seafloor relief, volcanic terrain and mapped faults on an A3 map and elevation profile."></a></figure><div class="tools"><a class="button" href="../print/hawaii-profile.pdf" download>A3 print PDF ↓</a><a class="button" href="../data/hawaii-maps.zip" download>Prepared data ↓</a><a class="button" href="../data/hawaii-build.R" download>Prepare the data in R ↓</a></div><div class="tools"><a class="button" href="../data/hawaii-height.tif" download>Elevation grid ↓</a><a class="button" href="../data/hawaii-height.R" download>Prepare the grid in R ↓</a></div><h2 id="follow-a-transect-from-ocean-floor-to-island">Follow a transect from ocean floor to island</h2>
+<p>Start at A and follow the line towards B. The first change in the colour of the profile marks the coast. Farther east, the line passes through terrain attributed to Hualālai, Mauna Loa and Kīlauea. Compare the gradient on either side of the highest point. Where is the steepest descent relative to the coast?</p>
+<p>We combine signed elevations from <a href="https://www.ncei.noaa.gov/products/etopo-global-relief-model">NOAA ETOPO 2022</a> with polygons and fault traces from the <a href="https://doi.org/10.5066/P9YWXT41">USGS geological database</a> accompanying <a href="https://doi.org/10.3133/sim3143">Sherrod and colleagues' map</a>. On the <a href="hawaii-depth.html">depth sheet</a> we masked the land. Here we retain both sides of the shoreline and use the EGM2008 geoid as the common vertical reference. The dashed horizontal line marks zero elevation.</p>
+<h2 id="use-the-same-route-for-both-panels">Use the same route for both panels</h2>
+<p>The map uses Universal Transverse Mercator (UTM) zone 5N. Supply eastings and northings in metres, in the order you want to travel. The route begins at the first pair of coordinates. Each additional pair extends the route from the previous vertex. A bend increases the distance relative to the straight line between the endpoints.</p>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>section <span class="ot">&lt;-</span> <span class="fu">zprofile</span>(map,</span>
+<span>  <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">145000</span>, <span class="dv">340000</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">2200000</span>, <span class="dv">2110000</span>),</span>
+<span>  <span class="at">spacing =</span> <span class="dv">500</span>, <span class="at">datum =</span> <span class="st">&quot;EGM2008&quot;</span>, <span class="at">exaggeration =</span> <span class="dv">5</span>,</span>
+<span>  <span class="at">layers =</span> <span class="fu">c</span>(<span class="fu">names</span>(cols), <span class="st">&quot;Normal fault&quot;</span>, <span class="st">&quot;Concealed fault&quot;</span>)</span>
+<span>)</span>
+<span><span class="fu">head</span>(section<span class="sc">$</span>transect)</span>
+<span>section<span class="sc">$</span>intersections</span></code></pre></div>
+<p>Use the complete script below to prepare <code>map</code> and <code>cols</code>. We sample each leg by bilinear interpolation at intervals of at most 500 m. The horizontal axis gives cumulative distance in kilometres. Fivefold vertical exaggeration makes a 1 km change in elevation five times as long on paper as 1 km along the route. Try setting <code>exaggeration = 1</code> and compare the apparent slopes.</p>
+<figure><a href="../img/hawaii-profile-detail.png"><img src="../img/hawaii-profile-detail.png" alt="Signed elevation along the transect, with surface units and intersections with mapped faults."></a><figcaption>Elevation from A to B relative to the EGM2008 geoid. The short strokes indicate intersections with mapped normal faults.</figcaption></figure>
+
+<h2 id="how-narrow-a-unit-can-we-distinguish">How narrow a unit can we distinguish?</h2>
+<p>Look near 69 km in <code>section$intersections</code>. A short interval attributed to Mauna Loa lies between two intervals attributed to Hualālai. We calculate its length directly from the intersected polygons.</p>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>units <span class="ot">&lt;-</span> <span class="fu">subset</span>(section<span class="sc">$</span>intersections, to <span class="sc">&gt;</span> from)</span>
+<span><span class="fu">transform</span>(units, <span class="at">length_m =</span> <span class="fu">round</span>(to <span class="sc">-</span> from))</span></code></pre></div>
+<p>The interval is about 91 m long. In the profile, several narrow intervals can occupy less than a millimetre on paper. The table helps us identify boundaries that are difficult to distinguish at A3. A finer sampling interval cannot recover terrain detail absent from the elevation grid. The precision of a computed intersection also depends on the accuracy of the mapped boundary.</p>
+<p>A row with equal start and end distances marks a point intersection. Concealment describes the mapped fault trace. The fault depth and dip remain unknown along this route, so the profile shows only the intersections at the surface. Use borehole surveys and measured lithological intervals with <a href="../reference/zsection.html">zsection()</a> to examine subsurface observations.</p>
+<h2 id="what-if-you-have-only-bathymetry">What if you have only bathymetry?</h2>
+<p>Use the depth grid from the same archive. In that file, depth increases downwards and the land cells are missing. Keep the route unchanged.</p>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>sea <span class="ot">&lt;-</span> <span class="fu">zgis</span>(<span class="fu">file.path</span>(folder, <span class="st">&quot;depth.tif&quot;</span>), <span class="at">aspect =</span> <span class="st">&quot;equal&quot;</span>)</span>
+<span>offshore <span class="ot">&lt;-</span> <span class="fu">zprofile</span>(sea,</span>
+<span>  <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">145000</span>, <span class="dv">340000</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">2200000</span>, <span class="dv">2110000</span>),</span>
+<span>  <span class="at">positive =</span> <span class="st">&quot;down&quot;</span>, <span class="at">datum =</span> <span class="st">&quot;EGM2008&quot;</span>, <span class="at">exaggeration =</span> <span class="dv">5</span></span>
+<span>)</span>
+<span><span class="fu">table</span>(<span class="fu">is.finite</span>(offshore<span class="sc">$</span>transect<span class="sc">$</span>value))</span>
+<span><span class="fu">zsave</span>(offshore, <span class="st">&quot;offshore.png&quot;</span>, <span class="dv">220</span>, <span class="dv">76</span>, <span class="at">dpi =</span> <span class="dv">135</span>)</span></code></pre></div>
+<p>Compare the resulting gap with the section across the island. The offshore samples still have positive depths in the table. On the plot we show the seabed below zero elevation. Replacing a missing depth with zero would draw an artificial flat surface across the island.</p>
+<h2 id="try-a-different-route">Try a different route</h2>
+<p>Insert an intermediate vertex at an easting of 241,250 m and a northing of 2,193,750 m. Use the same starting and ending positions. Rebuild the sheet with the revised profile and compare the maximum sampled elevations and lengths of the two routes.</p>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>bent <span class="ot">&lt;-</span> <span class="fu">zprofile</span>(map,</span>
+<span>  <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">145000</span>, <span class="dv">241250</span>, <span class="dv">340000</span>),</span>
+<span>  <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">2200000</span>, <span class="dv">2193750</span>, <span class="dv">2110000</span>),</span>
+<span>  <span class="at">spacing =</span> <span class="dv">500</span>, <span class="at">datum =</span> <span class="st">&quot;EGM2008&quot;</span>, <span class="at">exaggeration =</span> <span class="dv">5</span>,</span>
+<span>  <span class="at">layers =</span> <span class="fu">c</span>(<span class="fu">names</span>(cols), <span class="st">&quot;Normal fault&quot;</span>, <span class="st">&quot;Concealed fault&quot;</span>)</span>
+<span>)</span>
+<span>compare <span class="ot">&lt;-</span> <span class="cf">function</span>(p) {</span>
+<span>  <span class="fu">c</span>(<span class="at">length_km =</span> <span class="fu">max</span>(p<span class="sc">$</span>transect<span class="sc">$</span>distance) <span class="sc">/</span> <span class="dv">1000</span>,</span>
+<span>    <span class="at">highest_m =</span> <span class="fu">max</span>(p<span class="sc">$</span>transect<span class="sc">$</span>value, <span class="at">na.rm =</span> <span class="cn">TRUE</span>))</span>
+<span>}</span>
+<span><span class="fu">rbind</span>(<span class="at">straight =</span> <span class="fu">compare</span>(section), <span class="at">bent =</span> <span class="fu">compare</span>(bent))</span>
+<span>sheet <span class="ot">&lt;-</span> <span class="fu">zsheet</span>(map, <span class="st">&quot;A bent transect&quot;</span>, <span class="at">profile =</span> bent, <span class="at">key =</span> <span class="st">&quot;auto&quot;</span>)</span>
+<span><span class="fu">zsave</span>(sheet, <span class="st">&quot;bent.pdf&quot;</span>, <span class="dv">297</span>, <span class="dv">420</span>)</span></code></pre></div>
+<h2 id="reproduce-the-a3-sheet">Reproduce the A3 sheet</h2>
+<p>Install zplot, sf, terra and digest. Run the complete script in a writable folder. It downloads the prepared layers and checks both files. To repeat the spatial processing, run both preparation scripts in an empty directory and set <code>Sys.setenv(ZPLOT_HAWAII = getwd())</code> before running the plotting script. Print at actual size for the stated map scale of 1:800,000.</p>
+<div class="tools"><a class="button" href="../code/hawaii-profile.R" download>Download R script ↓</a><a class="button" href="../img/hawaii-profile.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0.9005</span></span>
+<span><span class="co"># Sherrod et al., USGS. https://doi.org/10.3133/sim3143 and https://doi.org/10.5066/P9YWXT41</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span><span class="fu">library</span>(sf)</span>
+<span></span>
+<span><span class="co"># To use a local rebuild, set ZPLOT_HAWAII to the output of hawaii-build.R.</span></span>
+<span>folder <span class="ot">&lt;-</span> <span class="fu">Sys.getenv</span>(<span class="st">&quot;ZPLOT_HAWAII&quot;</span>)</span>
+<span><span class="cf">if</span> (<span class="sc">!</span><span class="fu">nzchar</span>(folder)) {</span>
+<span>  bundle <span class="ot">&lt;-</span> <span class="st">&quot;hawaii-maps.zip&quot;</span></span>
+<span>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(bundle)) bundle <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="fu">Sys.getenv</span>(<span class="st">&quot;ROOT&quot;</span>), <span class="st">&quot;data&quot;</span>, <span class="fu">basename</span>(bundle))</span>
+<span>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(bundle)) {</span>
+<span>    bundle <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.zip&quot;</span>)</span>
+<span>    <span class="fu">download.file</span>(<span class="st">&quot;https://ajsmit.github.io/zplot-pages/data/hawaii-maps.zip&quot;</span>, bundle, <span class="at">mode =</span> <span class="st">&quot;wb&quot;</span>)</span>
+<span>  }</span>
+<span>  <span class="fu">stopifnot</span>(digest<span class="sc">::</span><span class="fu">digest</span>(<span class="at">file =</span> bundle, <span class="at">algo =</span> <span class="st">&quot;sha256&quot;</span>) <span class="sc">==</span></span>
+<span>    <span class="st">&quot;a2bd4766fd1a5b944cc398b92c01116058f64652bb2860dd284b8c3c01a5baf5&quot;</span>)</span>
+<span>  folder <span class="ot">&lt;-</span> <span class="fu">tempfile</span>()</span>
+<span>  <span class="fu">unzip</span>(bundle, <span class="at">exdir =</span> folder)</span>
+<span>}</span>
+<span>island <span class="ot">&lt;-</span> <span class="cf">function</span>(layer) {</span>
+<span>  <span class="fu">zmap_data</span>(<span class="fu">file.path</span>(folder, <span class="st">&quot;island.gpkg&quot;</span>), layer,</span>
+<span>    <span class="at">crs =</span> <span class="dv">32605</span>,</span>
+<span>    <span class="at">attribution =</span> <span class="st">&quot;Sherrod et al., USGS, doi:10.5066/P9YWXT41&quot;</span></span>
+<span>  )</span>
+<span>}</span>
+<span></span>
+<span><span class="co"># Retain the original attribution to a volcano, including the spelling.</span></span>
+<span>regions <span class="ot">&lt;-</span> <span class="fu">island</span>(<span class="st">&quot;regions&quot;</span>)</span>
+<span>lines <span class="ot">&lt;-</span> <span class="fu">island</span>(<span class="st">&quot;lines&quot;</span>)</span>
+<span>cols <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span>  <span class="st">&quot;Kohala&quot;</span> <span class="ot">=</span> <span class="st">&quot;#8FC0AE&quot;</span>, <span class="st">&quot;Mauna Kea&quot;</span> <span class="ot">=</span> <span class="st">&quot;#ECCB81&quot;</span>, <span class="st">&quot;Hualālai&quot;</span> <span class="ot">=</span> <span class="st">&quot;#B5A7C9&quot;</span>,</span>
+<span>  <span class="st">&quot;Mauna Loa&quot;</span> <span class="ot">=</span> <span class="st">&quot;#D98869&quot;</span>, <span class="st">&quot;Kīlauea&quot;</span> <span class="ot">=</span> <span class="st">&quot;#93B8D1&quot;</span></span>
+<span>)</span>
+<span></span>
+<span><span class="co"># Keep elevations above and below the geoid in a single grid.</span></span>
+<span>file <span class="ot">&lt;-</span> <span class="fu">file.path</span>(folder, <span class="st">&quot;hawaii-height.tif&quot;</span>)</span>
+<span><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(file)) {</span>
+<span>  file <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="fu">Sys.getenv</span>(<span class="st">&quot;ROOT&quot;</span>), <span class="st">&quot;data&quot;</span>, <span class="st">&quot;hawaii-height.tif&quot;</span>)</span>
+<span>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(file)) {</span>
+<span>    file <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.tif&quot;</span>)</span>
+<span>    <span class="fu">download.file</span>(<span class="st">&quot;https://ajsmit.github.io/zplot-pages/data/hawaii-height.tif&quot;</span>, file, <span class="at">mode =</span> <span class="st">&quot;wb&quot;</span>)</span>
+<span>  }</span>
+<span>  <span class="fu">stopifnot</span>(digest<span class="sc">::</span><span class="fu">digest</span>(<span class="at">file =</span> file, <span class="at">algo =</span> <span class="st">&quot;sha256&quot;</span>) <span class="sc">==</span></span>
+<span>    <span class="st">&quot;69c6140cd23480dd22b17acd996ba1eda4fc14e064ab6955dabcee7c437ae2e0&quot;</span>)</span>
+<span>}</span>
+<span>height <span class="ot">&lt;-</span> <span class="fu">zmap_data</span>(file, <span class="at">crs =</span> <span class="dv">32605</span>, <span class="at">units =</span> <span class="st">&quot;m&quot;</span>, <span class="at">attribution =</span> <span class="st">&quot;NOAA ETOPO 2022&quot;</span>)</span>
+<span>ramp <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span>  <span class="fu">colorRampPalette</span>(<span class="fu">c</span>(<span class="st">&quot;#1D4968&quot;</span>, <span class="st">&quot;#558E9F&quot;</span>, <span class="st">&quot;#BEDCD8&quot;</span>, <span class="st">&quot;#F0EDCE&quot;</span>))(<span class="dv">128</span>),</span>
+<span>  <span class="fu">rep</span>(<span class="st">&quot;#F3EFE2&quot;</span>, <span class="dv">128</span>)</span>
+<span>)</span>
+<span>map <span class="ot">&lt;-</span> <span class="fu">zgis</span>(height,</span>
+<span>  <span class="at">cmap =</span> ramp, <span class="at">limits =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">6000</span>, <span class="dv">6000</span>),</span>
+<span>  <span class="at">interpolate =</span> <span class="st">&quot;bilinear&quot;</span>, <span class="at">aspect =</span> <span class="st">&quot;equal&quot;</span></span>
+<span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zrelief</span>(<span class="at">shade =</span> <span class="st">&quot;tint&quot;</span>, <span class="at">exaggeration =</span> <span class="dv">4</span>, <span class="at">strength =</span> <span class="fl">.9</span>)</span>
+<span><span class="cf">for</span> (name <span class="cf">in</span> <span class="fu">names</span>(cols)) {</span>
+<span>  map <span class="ot">&lt;-</span> <span class="fu">zlayer</span>(map, regions[regions<span class="sc">$</span>name <span class="sc">==</span> name, ],</span>
+<span>    <span class="at">fill =</span> cols[[name]], <span class="at">alpha =</span> <span class="fl">.68</span>,</span>
+<span>    <span class="at">colour =</span> <span class="st">&quot;#503932&quot;</span>, <span class="at">width_mm =</span> <span class="fl">.14</span>, <span class="at">label =</span> name</span>
+<span>  )</span>
+<span>}</span>
+<span>fault <span class="ot">&lt;-</span> lines<span class="sc">$</span>Type <span class="sc">==</span> <span class="st">&quot;normal fault&quot;</span></span>
+<span>map <span class="ot">&lt;-</span> map <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zlayer</span>(lines[lines<span class="sc">$</span>Type <span class="sc">==</span> <span class="st">&quot;shoreline&quot;</span>, ], <span class="at">colour =</span> <span class="st">&quot;#283C3C&quot;</span>, <span class="at">width_mm =</span> <span class="fl">.24</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zlayer</span>(lines[fault <span class="sc">&amp;</span> lines<span class="sc">$</span>IsCon <span class="sc">==</span> <span class="st">&quot;N&quot;</span>, ],</span>
+<span>    <span class="at">colour =</span> <span class="st">&quot;#652034&quot;</span>, <span class="at">width_mm =</span> <span class="fl">.32</span>,</span>
+<span>    <span class="at">label =</span> <span class="st">&quot;Normal fault&quot;</span></span>
+<span>  ) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zlayer</span>(lines[fault <span class="sc">&amp;</span> lines<span class="sc">$</span>IsCon <span class="sc">==</span> <span class="st">&quot;Y&quot;</span>, ],</span>
+<span>    <span class="at">colour =</span> <span class="st">&quot;#652034&quot;</span>, <span class="at">width_mm =</span> <span class="fl">.32</span>,</span>
+<span>    <span class="at">label =</span> <span class="st">&quot;Concealed fault&quot;</span>, <span class="at">linetype =</span> <span class="st">&quot;dashed&quot;</span></span>
+<span>  ) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">znames</span>(regions,</span>
+<span>    <span class="at">labels =</span> <span class="st">&quot;name&quot;</span>, <span class="at">id =</span> <span class="st">&quot;name&quot;</span>, <span class="at">kind =</span> <span class="st">&quot;relief&quot;</span>, <span class="at">size =</span> <span class="dv">11</span>,</span>
+<span>    <span class="at">colour =</span> <span class="st">&quot;#302526&quot;</span>, <span class="at">halo =</span> <span class="st">&quot;#FAF2DE&quot;</span>, <span class="at">leader =</span> <span class="cn">FALSE</span></span>
+<span>  )</span>
+<span></span>
+<span><span class="co"># Describe the route once. The profile and printed map use the same vertices.</span></span>
+<span>section <span class="ot">&lt;-</span> <span class="fu">zprofile</span>(map,</span>
+<span>  <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">145000</span>, <span class="dv">340000</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">2200000</span>, <span class="dv">2110000</span>),</span>
+<span>  <span class="at">spacing =</span> <span class="dv">500</span>, <span class="at">datum =</span> <span class="st">&quot;EGM2008&quot;</span>, <span class="at">exaggeration =</span> <span class="dv">5</span>,</span>
+<span>  <span class="at">layers =</span> <span class="fu">c</span>(<span class="fu">names</span>(cols), <span class="st">&quot;Normal fault&quot;</span>, <span class="st">&quot;Concealed fault&quot;</span>)</span>
+<span>)</span>
+<span><span class="fu">print</span>(section<span class="sc">$</span>intersections)</span>
+<span><span class="fu">print</span>(<span class="fu">range</span>(section<span class="sc">$</span>transect<span class="sc">$</span>value))</span>
+<span></span>
+<span>art <span class="ot">&lt;-</span> <span class="fu">zsheet</span>(map, <span class="st">&quot;Across the island of Hawaiʻi&quot;</span>,</span>
+<span>  <span class="at">profile =</span> section,</span>
+<span>  <span class="at">subtitle =</span> <span class="st">&quot;03     /     VOLCANIC TERRAIN      •      SURFACE PROFILE AND FAULT TRACES&quot;</span>,</span>
+<span>  <span class="at">ticks =</span> <span class="dv">25000</span>, <span class="at">key =</span> <span class="st">&quot;auto&quot;</span>, <span class="at">scale =</span> <span class="dv">800000</span>, <span class="at">profile_mm =</span> <span class="dv">94</span>,</span>
+<span>  <span class="at">accent =</span> <span class="st">&quot;#9A4326&quot;</span>,</span>
+<span>  <span class="at">caption =</span> <span class="st">&quot;NOAA ETOPO 2022   /   500 m grid    •    Sherrod et al., USGS SIM 3143    •    WGS 84 / UTM 5N    •    Surface colours indicate volcanoes. Short strokes mark intersections with faults.&quot;</span></span>
+<span>)</span>
+<span><span class="fu">zsave</span>(art, <span class="st">&quot;hawaii-profile.png&quot;</span>, <span class="dv">297</span>, <span class="dv">420</span>, <span class="at">dpi =</span> <span class="dv">155</span>)</span>
+<span><span class="fu">zsave</span>(art, <span class="st">&quot;hawaii-profile.pdf&quot;</span>, <span class="dv">297</span>, <span class="dv">420</span>, <span class="at">dpi =</span> <span class="dv">400</span>)</span></code></pre></div>
+</details>
+<p class="fine">You will also need digest, sf. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zgis.html"><code>zgis()</code></a> &nbsp; <a href="../reference/zlayer.html"><code>zlayer()</code></a> &nbsp; <a href="../reference/zmap_data.html"><code>zmap_data()</code></a> &nbsp; <a href="../reference/znames.html"><code>znames()</code></a> &nbsp; <a href="../reference/zprofile.html"><code>zprofile()</code></a> &nbsp; <a href="../reference/zrelief.html"><code>zrelief()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zsheet.html"><code>zsheet()</code></a></div><div class="pager"><a href="hawaii-geology.html">← Volcanic terrains of Hawaiʻi</a><a href="landmarks.html">Cartographic symbols for landmarks and transport →</a></div></div></main>
+<footer><span>zplot 2.1.0.9005 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

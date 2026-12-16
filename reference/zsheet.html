@@ -33,7 +33,9 @@ For A3 portrait use <code>zsave(sheet, "map.pdf", 297, 420)</code>.
   family = "sans",
   title_family = "serif",
   scale = NULL,
-  ticks = NULL
+  ticks = NULL,
+  profile = NULL,
+  profile_mm = NULL
 )
 </code></pre>
 
@@ -92,6 +94,18 @@ map fits the available space.</p>
 <p>Optional spacing in metres for marginal grid references.
 Labels give eastings and northings in kilometres.</p>
 </td></tr>
+<tr><td><code id="profile">profile</code></td>
+<td>
+<p>Optional panel from <code>zprofile()</code>. Draw its route and
+endpoint labels on the map and the profile below the map key. Edit the
+two panels by the paths <code>map</code> and <code>profile</code>. Use the same grid reference
+system. Recreate the profile after changing the source data or layers.</p>
+</td></tr>
+<tr><td><code id="profile_mm">profile_mm</code></td>
+<td>
+<p>Height reserved for the profile, including axes, in mm.
+The default reserves a quarter of the available map height.</p>
+</td></tr>
 </table>
 
 
@@ -119,6 +133,6 @@ page, including any enlargement or reduction requested at export.
 </code></pre>
 
 </article></main>
-<footer><span>zplot 2.1.0.9004 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9005 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

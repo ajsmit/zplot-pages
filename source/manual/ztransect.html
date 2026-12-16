@@ -26,7 +26,7 @@ function processMathHTML() {
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>ztransect(plot, x, y, method = c("native", "bilinear"))
+<pre><code class='language-R'>ztransect(plot, x, y, method = c("native", "bilinear"), spacing = NULL)
 </code></pre>
 
 
@@ -45,6 +45,11 @@ function processMathHTML() {
 <td>
 <p>Use the containing cell or bilinear interpolation between centres.</p>
 </td></tr>
+<tr><td><code id="spacing">spacing</code></td>
+<td>
+<p>Optional maximum step in planar coordinate units. Each
+leg retains both endpoints. Use <code>zprofile()</code> to link a metric route to a map.</p>
+</td></tr>
 </table>
 
 
@@ -60,7 +65,7 @@ and latitude, or planar distance in coordinate units, and native values.
 <pre><code class='language-R'>ztransect(zplot(volcano), 2:6, 3:7, method = "bilinear")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9004 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9005 ]</div></main>
 
 </div>
 </body></html>

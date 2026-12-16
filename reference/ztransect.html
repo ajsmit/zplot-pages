@@ -14,7 +14,7 @@
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>ztransect(plot, x, y, method = c("native", "bilinear"))
+<pre><code class='language-R'>ztransect(plot, x, y, method = c("native", "bilinear"), spacing = NULL)
 </code></pre>
 
 
@@ -33,6 +33,11 @@
 <td>
 <p>Use the containing cell or bilinear interpolation between centres.</p>
 </td></tr>
+<tr><td><code id="spacing">spacing</code></td>
+<td>
+<p>Optional maximum step in planar coordinate units. Each
+leg retains both endpoints. Use <code>zprofile()</code> to link a metric route to a map.</p>
+</td></tr>
 </table>
 
 
@@ -49,6 +54,6 @@ and latitude, or planar distance in coordinate units, and native values.
 </code></pre>
 
 </article></main>
-<footer><span>zplot 2.1.0.9004 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9005 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

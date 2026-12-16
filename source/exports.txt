@@ -101,6 +101,7 @@ zplot_sampling
 zplot_scales
 zpolar
 zpolygon_hatch
+zprofile
 zproject
 zrecipe
 zreduce

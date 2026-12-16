@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9004
+# zplot version 2.1.0.9005
 # Diagnostics for an additive regression
 # We add wind speed to the ozone model and examine the diagnostic plots. Look
 # for a trend in the residuals, unequal variation, and single observations with

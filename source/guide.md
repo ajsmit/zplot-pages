@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9004", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9005", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
@@ -961,6 +961,23 @@ In the [cartography workshop](https://ajsmit.github.io/zplot-pages/tutorials/cap
 For a street plan, import a regional OpenStreetMap file with `zosm()`. A 100 m path occupies 10 mm at 1:10,000 and about 1.33 mm at 1:75,000. Use `zfeatures()` to set a minimum printed length, then inspect the selection before drawing. The choice depends on the purpose of the map. Retain a short path by identifier when the path connects two important routes.
 
 `zwater()` uses a known point to identify the water side of a shoreline. Check the result near islands and harbour walls before adding the coastal tints with `zshore()`. The same procedure works for a lake.
+
+### Link a map to a surface profile
+
+On the [Hawaiʻi sheet](https://ajsmit.github.io/zplot-pages/gallery/hawaii-profile.html), a line from A to B crosses the ocean floor and the island. Use `zprofile()` with a projected elevation field in metres. Each pair of coordinates gives a vertex. The distance axis follows the route, including any bends.
+
+```r
+xy <- list(northing = 1:87 * 10, easting = 1:61 * 10)
+terrain <- zplot(volcano, coords = xy, x = "easting", units = "m") |>
+  zdeclare(crs = 32734)
+section <- zprofile(terrain, c(40, 300, 550), c(100, 400, 710),
+                    spacing = 10, exaggeration = 3)
+zsheet(terrain, "A bent transect", profile = section)
+```
+
+The small example uses an illustrative grid reference. For a survey, use the source coordinate system and state the vertical datum. For depths increasing downwards, set `positive = "down"`. The plot shows elevation and `section$transect$value` retains the original depth values.
+
+To indicate surface units, supply the labels of filled polygon layers in `layers`. Include labelled lines to mark intersections. Inspect `section$intersections` for distances in metres. You can use `ztransect()` with `spacing` to extract samples without drawing the profile.
 
 ## Detailed maps on A4
 

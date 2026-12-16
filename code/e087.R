@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9004
+# zplot version 2.1.0.9005
 # Warm days per observed day
 # What fraction of the days was warmer than 20 °C? For each cell, we divide the
 # number of warm days by the number of days with data. Cells with fewer than 20

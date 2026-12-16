@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9004
+# zplot version 2.1.0.9005
 # A simulated excavation
 # How much soil would we remove if we lowered a circular area by 2 m? We compare
 # the new surface with the original one, cell by cell, and calculate the volume.

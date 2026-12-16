@@ -1,3 +1,4 @@
+# zplot version 2.1.0.9005
 # Sherrod et al., USGS. https://doi.org/10.3133/sim3143 and https://doi.org/10.5066/P9YWXT41
 library(zplot)
 library(sf)
@@ -43,36 +44,52 @@ if (!file.exists(file)) {
     "69c6140cd23480dd22b17acd996ba1eda4fc14e064ab6955dabcee7c437ae2e0")
 }
 height <- zmap_data(file, crs = 32605, units = "m", attribution = "NOAA ETOPO 2022")
-ramp <- c(colorRampPalette(c("#1D4968", "#558E9F", "#BEDCD8", "#F0EDCE"))(128),
-          rep("#F3EFE2", 128))
-map <- zgis(height, cmap = ramp, limits = c(-6000, 6000),
-            interpolate = "bilinear", aspect = "equal") |>
+ramp <- c(
+  colorRampPalette(c("#1D4968", "#558E9F", "#BEDCD8", "#F0EDCE"))(128),
+  rep("#F3EFE2", 128)
+)
+map <- zgis(height,
+  cmap = ramp, limits = c(-6000, 6000),
+  interpolate = "bilinear", aspect = "equal"
+) |>
   zrelief(shade = "tint", exaggeration = 4, strength = .9)
 for (name in names(cols)) {
-  map <- zlayer(map, regions[regions$name == name, ], fill = cols[[name]], alpha = .68,
-                colour = "#503932", width_mm = .14, label = name)
+  map <- zlayer(map, regions[regions$name == name, ],
+    fill = cols[[name]], alpha = .68,
+    colour = "#503932", width_mm = .14, label = name
+  )
 }
 fault <- lines$Type == "normal fault"
 map <- map |>
   zlayer(lines[lines$Type == "shoreline", ], colour = "#283C3C", width_mm = .24) |>
-  zlayer(lines[fault & lines$IsCon == "N", ], colour = "#652034", width_mm = .32,
-         label = "Normal fault") |>
-  zlayer(lines[fault & lines$IsCon == "Y", ], colour = "#652034", width_mm = .32,
-         label = "Concealed fault", linetype = "dashed") |>
-  znames(regions, labels = "name", id = "name", kind = "relief", size = 11,
-         colour = "#302526", halo = "#FAF2DE", leader = FALSE)
+  zlayer(lines[fault & lines$IsCon == "N", ],
+    colour = "#652034", width_mm = .32,
+    label = "Normal fault"
+  ) |>
+  zlayer(lines[fault & lines$IsCon == "Y", ],
+    colour = "#652034", width_mm = .32,
+    label = "Concealed fault", linetype = "dashed"
+  ) |>
+  znames(regions,
+    labels = "name", id = "name", kind = "relief", size = 11,
+    colour = "#302526", halo = "#FAF2DE", leader = FALSE
+  )
 
 # Describe the route once. The profile and printed map use the same vertices.
-section <- zprofile(map, x = c(145000, 340000), y = c(2200000, 2110000),
-                    spacing = 500, datum = "EGM2008", exaggeration = 5,
-                    layers = c(names(cols), "Normal fault", "Concealed fault"))
+section <- zprofile(map,
+  x = c(145000, 340000), y = c(2200000, 2110000),
+  spacing = 500, datum = "EGM2008", exaggeration = 5,
+  layers = c(names(cols), "Normal fault", "Concealed fault")
+)
 print(section$intersections)
 print(range(section$transect$value))
 
-art <- zsheet(map, "Across the island of Hawaiʻi", profile = section,
-              subtitle = "03     /     VOLCANIC TERRAIN      •      SURFACE PROFILE AND FAULT TRACES",
-              ticks = 25000, key = "auto", scale = 800000, profile_mm = 94,
-              accent = "#9A4326",
-              caption = "NOAA ETOPO 2022   /   500 m grid    •    Sherrod et al., USGS SIM 3143    •    WGS 84 / UTM 5N    •    Surface colours indicate volcanoes. Short strokes mark intersections with faults.")
+art <- zsheet(map, "Across the island of Hawaiʻi",
+  profile = section,
+  subtitle = "03     /     VOLCANIC TERRAIN      •      SURFACE PROFILE AND FAULT TRACES",
+  ticks = 25000, key = "auto", scale = 800000, profile_mm = 94,
+  accent = "#9A4326",
+  caption = "NOAA ETOPO 2022   /   500 m grid    •    Sherrod et al., USGS SIM 3143    •    WGS 84 / UTM 5N    •    Surface colours indicate volcanoes. Short strokes mark intersections with faults."
+)
 zsave(art, "hawaii-profile.png", 297, 420, dpi = 155)
 zsave(art, "hawaii-profile.pdf", 297, 420, dpi = 400)
