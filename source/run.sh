@@ -15,7 +15,7 @@ for file in "$@"; do
     cmd=("$ROOT/source/thumb.R" "$ROOT/$file")
   fi
   if test "$key" = peninsula; then
-    cmd=(-e 'source(file.path(Sys.getenv("ROOT"), "code", "peninsula.R")); source(file.path(Sys.getenv("ROOT"), "source", "peninsula-proofs.R"))')
+    cmd=(-e 'source(file.path(Sys.getenv("ROOT"), "code", "peninsula.R")); source(file.path(Sys.getenv("ROOT"), "source", "peninsula-proofs.R")); source(file.path(Sys.getenv("ROOT"), "source", "peninsula-scale.R"))')
   fi
   if (cd "$work" && Rscript --vanilla "${cmd[@]}"); then
     if test -f "$work/$key-thumb.png"; then mv "$work/$key-thumb.png" "thumb/$key.png"; fi

@@ -231,7 +231,7 @@ I compared the R reconstruction with the original GeoTIFF and GeoPackage using t
 | Regional network | 18,715 | 18,715 |
 | Selected trails | 238 | 238 |
 
-Equal counts can conceal differences in geometry or attributes. The combined regional line lengths differed by less than a millimetre. The R import assigned six more sections to the underground level because the import recognises additional tunnel tags. Inspect the `tunnel` and `layer` columns before using the network to interpret crossings.
+Equal counts can conceal differences in geometry or attributes. The combined regional line lengths differed by less than a millimetre. Six sections tagged as passages through buildings (`tunnel=building_passage`) draw one level below the surrounding roads in the R edition. The drawing order describes the crossing. A passage through a building can lie at ground level. Inspect the `tunnel` and `layer` columns before using the network to interpret crossings.
 
 The polygon differences deserve a closer look. A minimum area applied after clipping can remove small pieces along the frame. An OpenStreetMap way can also have its own tags and form part of a larger polygon. The stadium at Green Point illustrates the problem. Its outer way has a stadium tag and also belongs to a building relation. The reconstructed land layer lacks the separate stadium feature present in the archive. GDAL reported 11 unclosed rings in the wider city extract. All retained geometries passed the validity check, but that check cannot establish whether every feature survived conversion.
 
