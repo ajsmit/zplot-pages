@@ -132,12 +132,13 @@ with ZipFile("data/cape-preparation.zip") as archive:
         assert archive.read(filename) == Path("data/prepare", filename).read_bytes()
 assert all(f"../img/{k}.png" in text and f"../print/{k}.pdf" in text for k in ("cyclades", "reservoirs"))
 assert len(pages) == 10 + len(exports) + len(json.loads(Path("source/gallery.json").read_text())) + 125
-for k in ("tybee", "field-section", "machiasport", "howard", "isobaths", "formations"):
+for k in ("tybee", "field-section", "machiasport", "howard", "isobaths", "formations", "seabed", "folds"):
     text = Path(f"gallery/{k}.html").read_text()
     for name in (f"print/{k}.pdf", f"code/{k}.R", f"img/{k}.png"):
         assert "../" + name in text and Path(name).is_file(), name
 for k, files in {"howard": ["print/howard-logs.pdf","img/howard-logs.png","code/howard.csv",
                               "data/howard.tif","data/howard-build.R"],
+                 "seabed": ["print/seabed-A4.pdf","data/hawaii-maps.zip"],
                  "isobaths": ["print/isobaths-A4.pdf","data/hawaii-maps.zip"]}.items():
     text = Path(f"gallery/{k}.html").read_text()
     assert all("../"+name in text and Path(name).is_file() for name in files)
