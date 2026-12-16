@@ -1,0 +1,13 @@
+## Where does the continent end?
+
+Follow the pale band from the Gulf of Guinea to the southern tip of Africa. The water off the Cape deepens over a different distance from the water off Namibia. To compare shelf widths, measure across the shelf on the source grid. The oblique view shortens distances towards the northern edge.
+
+The signed heights come from the [NOAA ETOPO 2022 surface model](https://doi.org/10.25921/fd45-gt74). The preparation script resamples the one arc minute grid to 3 km cells using bilinear interpolation. The heights remain relative to the EGM2008 geoid. Low land below the geoid can share a colour with shallow water. The colour change at zero gives an elevation reference, and a separate shoreline is needed to identify land.
+
+## How does the light change the view?
+
+Keep the camera fixed and set `rays = 0` to remove cast shadows. Compare the Ethiopian Highlands and the continental slope west of southern Africa. The terrain retains the same height in both views. The warm north-western light and the cooler fill light affect the colour of inclined surfaces. The front of the raised key shows each colour under neutral light.
+
+Try `altitude = 90`, `perspective = 0` and `exaggeration = 1` for a plan view. Retain `shading = 19` to compare the same illumination. For measured heights, sample the elevation array directly.
+
+The script uses portable C++. On Macs with an OpenCL graphics device, `engine = "gpu"` in `zlandscape()` runs the shadow calculation on the graphics processor. Both methods use the same ray search. The first run includes compilation time.

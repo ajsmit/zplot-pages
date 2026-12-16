@@ -257,6 +257,9 @@ for section,(title,note) in meta.items():
             extra += '<p>Compare the <a href="../img/label-placement-85.png">85 mm map</a> and its <a href="../code/label-placement-85.csv">label report</a> with the 180 mm version above. Both PNG files were drawn on macOS. Font metrics vary across systems, so check the report for the file you plan to publish.</p>'
         if k == 'boundaries':
             extra += '<p>Use <a href="../reference/zcartography.html">zcartography()</a> to set the spacing in degrees or metres. The first run downloads and caches the 1:10 million layers from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>'
+        if k == 'africa':
+            links = download('print/africa.pdf','A3 print PDF') + download('data/africa-relief.tif','Elevation grid') + download('data/africa-relief.R','Prepare the grid')
+            extra += '<div class="tools">'+links+'</div>'+markdown(Path('source/africa.md').read_text())
         if k in ('howard', 'isobaths', 'formations', 'seabed', 'folds'):
             links = download('print/'+k+'.pdf','Publication PDF')
             if k == 'howard':
