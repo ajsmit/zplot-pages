@@ -184,7 +184,7 @@ for section,(title,note) in meta.items():
             extra='<div class="tools">'+download('print/'+k+'.pdf','Publication PDF')+download('print/'+k+'-A2.pdf','A2 poster PDF')+'</div><p class="fine">The first time that you run the script, it may download public data files. <a href="../design.html#sources">Data and projection notes</a></p>'
         if k == 'projections':
             extra += markdown(Path('source/projections.md').read_text())
-        if k in ('type-ticks','cape-relief','boundaries','arrow-shapes','connections'):
+        if k in ('type-ticks','cape-relief','peninsula','landmarks','boundaries','arrow-shapes','connections'):
             extra += '<div class="tools">'+download('print/'+k+'.pdf','Publication PDF')+'</div>'
         if k in ('latex-maths','texture-fills','marker-joins'):
             anchor = {'latex-maths':'latex-maths', 'texture-fills':'patterned-fills',
@@ -214,6 +214,10 @@ for section,(title,note) in meta.items():
             extra += '<p>Compare the <a href="../img/label-placement-85.png">85 mm map</a> and its <a href="../code/label-placement-85.csv">label report</a> with the 180 mm version above. Both PNG files were drawn on macOS. Font metrics vary across systems, so check the report for the file you plan to publish.</p>'
         if k == 'boundaries':
             extra += '<p>Use <a href="../reference/zcartography.html">zcartography()</a> to set the spacing in degrees or metres. The first run downloads and caches the 1:10 million layers from <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</p>'
+        if k == 'peninsula':
+            extra += '<p>Print the PDF at actual size on A3 paper. The marginal numbers give grid coordinates in kilometres. Pale bands follow distance from the shore and convey no water depths. Railways show track locations, irrespective of service.</p>'
+            extra += '<p><a href="../data/peninsula.zip">Download the elevation grid and street data</a> or run the script with <strong>sf</strong>, <strong>terra</strong> and <strong>digest</strong>. See the <a href="../gallery/landmarks.html">symbol sheet</a> for the available landmarks.</p>'
+            extra += '<p>Vector data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> via <a href="https://download.bbbike.org/osm/bbbike/CapeTown/">BBBike</a>. The derived GeoPackage is available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database Licence</a>. Global terrain data courtesy of the US Geological Survey via <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a>.</p>'
         if k == 'cape-relief':
             extra += '<p>North is at the top. The <a href="../reference/zrelief.html">contour labels</a> follow the smoothed elevation contours. The script downloads one <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen terrain tile</a> and requires the R packages <strong>png</strong> and <strong>digest</strong>. Global terrain data courtesy of the U.S. Geological Survey.</p>'
         if k == 'stroke-profiles':
