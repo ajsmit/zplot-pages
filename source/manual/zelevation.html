@@ -1,0 +1,103 @@
+<!DOCTYPE html><html><head><title>R: Assemble a projected elevation field from Mapzen Terrarium...</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zelevation {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Assemble a projected elevation field from Mapzen Terrarium tiles</h2>
+
+<h3>Description</h3>
+
+<p>Decode and join complete 256 by 256 tiles before cubic resampling.
+The target resolution is the spacing of display cells in metres.
+The source may resolve much less detail. To inspect the input files,
+use <code>zmap_sources()</code>. Pass the result to <code>zgis()</code> to draw the field.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zelevation(
+  bounds,
+  crs,
+  resolution,
+  zoom,
+  cache = tools::R_user_dir("zplot", "cache"),
+  download = FALSE,
+  sha256 = NULL,
+  date = NA_character_,
+  max_tiles = 64L
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="bounds">bounds</code></td>
+<td>
+<p>West, east, south and north grid edges in metres.</p>
+</td></tr>
+<tr><td><code id="crs">crs</code></td>
+<td>
+<p>Projected reference system of the target grid.</p>
+</td></tr>
+<tr><td><code id="resolution">resolution</code></td>
+<td>
+<p>Cell size in metres. Both spans must contain whole cells.</p>
+</td></tr>
+<tr><td><code id="zoom">zoom</code></td>
+<td>
+<p>Integer tile zoom from 0 to 15.</p>
+</td></tr>
+<tr><td><code id="cache">cache</code></td>
+<td>
+<p>Directory containing zoom/x/y.png files.</p>
+</td></tr>
+<tr><td><code id="download">download</code></td>
+<td>
+<p>Allow downloads of missing tiles from the Mapzen archive.
+The default uses only local files.</p>
+</td></tr>
+<tr><td><code id="sha256">sha256</code></td>
+<td>
+<p>Optional named vector of expected hashes. Names use zoom/x/y.png.</p>
+</td></tr>
+<tr><td><code id="date">date</code></td>
+<td>
+<p>Source date as text, if known.</p>
+</td></tr>
+<tr><td><code id="max_tiles">max_tiles</code></td>
+<td>
+<p>Upper limit on the number of tiles, checked before download.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A terra SpatRaster with elevations in metres and source records.
+</p>
+
+
+<h3>References</h3>
+
+<p><a href="https://registry.opendata.aws/terrain-tiles/">https://registry.opendata.aws/terrain-tiles/</a>
+</p>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9003 ]</div></main>
+
+</div>
+</body></html>

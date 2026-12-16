@@ -36,6 +36,7 @@ zearth
 zearth_data
 zedit
 zeditable
+zelevation
 zempirical
 zenlarge
 zensemble
@@ -46,6 +47,7 @@ zevents
 zexplore
 zexport
 zfacet
+zfeatures
 zfigure
 zfit
 zflame
@@ -71,6 +73,7 @@ zline
 zlink
 zlolli
 zmap
+zmap_data
 zmap_sources
 zmark
 zmesh
@@ -83,6 +86,7 @@ znetwork
 znorm
 zobjects
 zordination
+zosm
 zoverlap
 zpage
 zpairs
@@ -111,6 +115,7 @@ zsave
 zscale
 zsection
 zsheet
+zshore
 zskewt
 zsmooth
 zspectrum
@@ -126,6 +131,7 @@ zsurface
 zsymbol
 ztags
 ztarget
+zterminals
 zternary
 zterrain
 ztex
@@ -137,4 +143,5 @@ zupgrade
 zvectors
 zviews
 zvolume
+zwater
 zwrite_gis

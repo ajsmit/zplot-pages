@@ -238,3 +238,23 @@ The polygon differences deserve a closer look. A minimum area applied after clip
 On one Mac the R preparation took 58 seconds including the downloads and 14 seconds with the same files available locally. These are single runs, excluding the drawing step. The map remains reproducible from the prepared archive if the online sources change.
 
 The same procedure transfers to a mountain catchment or an estuary. Choose the terrain source and horizontal reference system for the new region. Set the scale before choosing the features. A map of flood exposure needs different information from a street plan, even when both use the same relief.
+
+## What happens when the water is inside the shoreline?
+
+[Download the two shoreline exercises](../data/prepare/water.R) and run `source("water.R")` in a directory with [peninsula.zip](../data/peninsula.zip). The first run may download the Natural Earth coastline. Once the coastline is cached, you can set `download = FALSE` in the script. Both sheets use the same physical frame of 272 by 168 mm.
+
+### The Cyclades
+
+{{figure:cyclades|Paros, Antiparos and Naxos in the Aegean Sea. Successive coastal tints extend from 120 m to 4.4 km from the Natural Earth shoreline.}}
+
+The point between Paros and Naxos lies in the sea. With this point as the seed, `zwater()` returns the connected water around the islands. The code checks three inland points against the resulting polygon. Move the seed into Paros and repeat the test. Which point now falls inside the selected polygon?
+
+The [Cyclades sheet](../print/cyclades.pdf) enlarges a generalised coastline from Natural Earth. Small bays and islets can be absent at this source scale. Choose a regional shoreline survey for detailed coastal analysis.
+
+### The reservoirs on Table Mountain
+
+{{figure:reservoirs|Woodhead and Hely-Hutchinson reservoirs. The blue bands extend from 6 to 80 m inside each shoreline. Brown lines show land elevation at 20 m intervals.}}
+
+Each reservoir needs a point of its own. A polygon centroid can fall outside a concave shoreline, so the script uses `st_point_on_surface()` to obtain an interior point. It then reconstructs each water polygon from the bank and checks its area against the original to within 0.01 m². The tolerance describes the calculation. The mapped shoreline can differ from the water margin on a particular day.
+
+Compare the [reservoir sheet](../print/reservoirs.pdf) with the map of the Cyclades. In both cases, colour changes with distance from the mapped edge. Estimating water depth would require bathymetric measurements. Bilinear interpolation softens the relief on the enlarged reservoir map, while the elevation data retain the spatial detail of the original grid.

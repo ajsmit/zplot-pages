@@ -1,0 +1,118 @@
+<!DOCTYPE html><html><head><title>R: Construct water polygons and tint the water side of a...</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zwater {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Construct water polygons and tint the water side of a shoreline</h2>
+
+<h3>Description</h3>
+
+<p><code>zwater()</code> joins projected shorelines to a rectangular frame and keeps
+the face containing a known water point. A line may end at the frame or
+continue beyond the edge. Interior gaps, branches and seeds on a boundary
+cause an error. Islands remain holes. Select a separate seed for each
+disconnected water body. Check the result against known land and water.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zwater(coast, bounds, seed)
+
+zshore(
+  plot,
+  coast,
+  water,
+  distances = c(780, 520, 330, 195, 105, 50),
+  fill = "#DAE9EA",
+  tint = "#FFFFFF2D",
+  tolerance = 0
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="coast">coast</code></td>
+<td>
+<p>Projected sf or sfc lines in metres.</p>
+</td></tr>
+<tr><td><code id="bounds">bounds</code></td>
+<td>
+<p>West, east, south and north grid edges in metres.</p>
+</td></tr>
+<tr><td><code id="seed">seed</code></td>
+<td>
+<p>Easting and northing of a known point in water.</p>
+</td></tr>
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>A projected map with the same reference system.</p>
+</td></tr>
+<tr><td><code id="water">water</code></td>
+<td>
+<p>Projected water polygons, e.g. the result of <code>zwater()</code>.</p>
+</td></tr>
+<tr><td><code id="distances">distances</code></td>
+<td>
+<p>Positive band widths from shore in metres, widest first.</p>
+</td></tr>
+<tr><td><code id="fill">fill</code>, <code id="tint">tint</code></td>
+<td>
+<p>Water fill and translucent overprint.</p>
+</td></tr>
+<tr><td><code id="tolerance">tolerance</code></td>
+<td>
+<p>Optional simplification tolerance in metres. A final
+intersection keeps the tints inside the water polygons.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p><code>zshore()</code> adds a water fill and successively narrower translucent tints.
+Distance means projected distance to the supplied shoreline in metres.
+The colours convey proximity to shore and imply no depth measurements.
+Draw the coastline separately with <code>zlayer()</code> to control drawing order.
+</p>
+
+
+<h3>Value</h3>
+
+<p>A water polygon as an sf table, or a map with the tints added.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
+  edge &lt;- sf::st_sfc(sf::st_linestring(rbind(
+    c(0, 400), c(500, 700),
+    c(1000, 300)
+  )), crs = 3857)
+  frame &lt;- c(0, 1000, 0, 1000)
+  bay &lt;- zwater(edge, frame, seed = c(300, 100))
+  zbasemap(bounds = frame, crs = 3857) |&gt;
+    zshore(edge, bay, distances = c(180, 90, 45))
+}
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9003 ]</div></main>
+
+</div>
+</body></html>

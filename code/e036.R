@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9002
+# zplot version 2.1.0.9003
 # A log response
 # Ozone concentrations are positive and their variation increases with the mean,
 # so we fit the model to their logarithms. When we convert the fitted line back

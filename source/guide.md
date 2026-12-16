@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9002", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9003", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
@@ -953,6 +953,14 @@ zsave(sheet, "streets.pdf", 297, 420)
 ```
 
 The number beside each street name places the label along the longest visible section. For Main Road, 0.3 places the name 30% of the way from the western end. Check junctions and neighbouring labels at print size. A kilometre on the grid spans 200 mm at 1:5,000. Print at 100% to preserve the scale.
+
+### Building the geographic layers in R
+
+In the [cartography workshop](https://ajsmit.github.io/zplot-pages/tutorials/cape-town.html), the shaded relief begins with twenty elevation tiles. `zelevation()` joins adjacent tiles before calculating elevations on a projected grid. For an existing GeoTIFF, import a band with `zmap_data()` and draw the result with `zgis()`. Use `zmap_sources()` to check the units and input files.
+
+For a street plan, import a regional OpenStreetMap file with `zosm()`. A 100 m path occupies 10 mm at 1:10,000 and about 1.33 mm at 1:75,000. Use `zfeatures()` to set a minimum printed length, then inspect the selection before drawing. The choice depends on the purpose of the map. Retain a short path by identifier when the path connects two important routes.
+
+`zwater()` uses a known point to identify the water side of a shoreline. Check the result near islands and harbour walls before adding the coastal tints with `zshore()`. The same procedure works for a lake.
 
 ## Detailed maps on A4
 

@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9002
+# zplot version 2.1.0.9003
 # Visibility from a lookout
 # Which parts of the hill can you see from one position? We place an observer 2
 # m above the ground and test the line of sight to every cell. The calculation

@@ -4,18 +4,18 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html" aria-current="page">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="book"><aside><span class="tag">Cape Town</span><a href="#why-two-scales">Why two scales?</a><a href="#work-from-a-clean-directory">Work from a clean directory</a><a href="#check-the-elevations-and-coordinates">Check the elevations and coordinates</a><a href="#draw-light-and-height-from-one-field">Draw light and height from one field</a><a href="#separate-the-sea-rivers-and-land-cover">Separate the sea, rivers and land cover</a><a href="#draw-roads-that-join-and-railways-that-cross">Draw roads that join and railways that cross</a><a href="#locate-summits-stations-and-cableway-terminals">Locate summits, stations and cableway terminals</a><a href="#place-names-without-moving-the-features">Place names without moving the features</a><a href="#give-the-city-bowl-a-separate-scale">Give the City Bowl a separate scale</a><a href="#mark-a-site-locally">Mark a site locally</a><a href="#assemble-the-a3-sheet">Assemble the A3 sheet</a><a href="#export-and-check-a-paper-proof">Export and check a paper proof</a><a href="#rebuild-the-input-layers-from-source">Rebuild the input layers from source</a></aside><article><span class="tag">Cartography   /   zplot 2.1.0.9002</span><h1>Map Cape Town and Table Mountain</h1><p class="lead">How do we show the relief of a mountain and the streets at its foot on one A3 sheet? Start with a grid of elevations, add the transport network and draw a larger plan of the City Bowl.</p><div class="tools"><a class="button" href="../code/peninsula.R" download>Download R script ↓</a><a class="button" href="../data/peninsula.zip" download>Map data ↓</a><a class="button" href="../print/peninsula.pdf" download>A3 print ↓</a></div><h2 id="why-two-scales">Why two scales?</h2>
+<main><div class="book"><aside><span class="tag">Cape Town</span><a href="#why-two-scales">Why two scales?</a><a href="#work-from-a-clean-directory">Work from a clean directory</a><a href="#check-the-elevations-and-coordinates">Check the elevations and coordinates</a><a href="#draw-light-and-height-from-one-field">Draw light and height from one field</a><a href="#separate-the-sea-rivers-and-land-cover">Separate the sea, rivers and land cover</a><a href="#draw-roads-that-join-and-railways-that-cross">Draw roads that join and railways that cross</a><a href="#locate-summits-stations-and-cableway-terminals">Locate summits, stations and cableway terminals</a><a href="#place-names-without-moving-the-features">Place names without moving the features</a><a href="#give-the-city-bowl-a-separate-scale">Give the City Bowl a separate scale</a><a href="#which-buildings-fit-on-paper">Which buildings fit on paper?</a><a href="#mark-a-site-locally">Mark a site locally</a><a href="#assemble-the-a3-sheet">Assemble the A3 sheet</a><a href="#export-and-check-a-paper-proof">Export and check a paper proof</a><a href="#rebuild-the-input-layers-from-source">Rebuild the input layers from source</a><a href="#compare-the-two-editions">Compare the two editions</a><a href="#what-happens-when-the-water-is-inside-the-shoreline">What happens when the water is inside the shoreline?</a></aside><article><span class="tag">Cartography   /   zplot 2.1.0.9003</span><h1>Map Cape Town and Table Mountain</h1><p class="lead">How do we show the relief of a mountain and the streets at its foot on one A3 sheet? Start with a grid of elevations, add the transport network and draw a larger plan of the City Bowl.</p><div class="tools"><a class="button" href="../code/peninsula.R" download>Download R script ↓</a><a class="button" href="../data/peninsula.zip" download>Map data ↓</a><a class="button" href="../print/peninsula.pdf" download>A3 print ↓</a><a class="button" href="../data/cape-preparation.zip" download>Rebuild in R ↓</a></div><h2 id="why-two-scales">Why two scales?</h2>
 <p>Try to follow the railway from Cape Town station to the southern suburbs. Now pick out the buildings on either side of Government Avenue. Those tasks need different amounts of detail. At 1:75,000 a building 10 m across occupies just 0.13 mm on paper. At 1:10,000 the same building occupies 1 mm.</p>
 <p>On the regional map I want you to see how the mountains constrain the routes between the coast and the suburbs. In the City Bowl inset I want you to distinguish streets from individual buildings. We can make both maps from the same sources, with different selections and symbols for each scale. Compare the <a href="https://www.swisstopo.admin.ch/en/map-content">national maps from swisstopo</a> to see how cartographers vary detail with scale.</p>
 <figure><a href="../img/peninsula.png"><img src="../img/peninsula.png" alt="Cape Town and Table Mountain at 1:75,000 with a 1:10,000 plan of the Company’s Garden. The stated scales apply to the A3 PDF at actual size."></a><figcaption>Figure 1: Cape Town and Table Mountain at 1:75,000 with a 1:10,000 plan of the Company’s Garden. The stated scales apply to the A3 PDF at actual size.</figcaption></figure>
 <p>The main frame measures 273 by 339 mm. Multiply by 75 m per millimetre to obtain a ground grid of 20,475 by 25,425 m. We’ll give the street plan 85 by 65 mm in the open water of Table Bay. Before using a similar arrangement for an oceanographic map, check which observations the inset would cover.</p>
 <h2 id="work-from-a-clean-directory">Work from a clean directory</h2>
 <p><a href="../design.html#installation">Install the development version of zplot</a>, then install the supporting packages once.</p>
-<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">&quot;sf&quot;</span>, <span class="st">&quot;terra&quot;</span>, <span class="st">&quot;digest&quot;</span>))</span></code></pre></div>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">&quot;sf&quot;</span>, <span class="st">&quot;terra&quot;</span>, <span class="st">&quot;digest&quot;</span>, <span class="st">&quot;png&quot;</span>))</span></code></pre></div>
 <p>Download the <a href="../code/peninsula.R">R script</a> and the <a href="../data/peninsula.zip">prepared data</a> to an empty directory. Set your R working directory to that location. Keep the archive compressed. If you have an internet connection, the script can download the archive when you first run the example. After you save the archive alongside the script, the drawing works offline.</p>
 <p>To draw the complete sheet now, run the following line. For a guided exercise, work through the code blocks in order instead. The blocks come from the downloadable script. An existing PDF or PNG with the same name may be replaced on export.</p>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">source</span>(<span class="st">&quot;peninsula.R&quot;</span>)</span></code></pre></div>
-<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0.9002</span></span>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0.9003</span></span>
 <span><span class="co"># Cape Town and Table Mountain. Use the A3 PDF at actual size.</span></span>
 <span><span class="co"># Global terrain data courtesy of USGS via Mapzen Terrain Tiles.</span></span>
 <span><span class="co"># Vector data © OpenStreetMap contributors, ODbL, via BBBike.</span></span>
@@ -24,17 +24,23 @@
 <span><span class="fu">library</span>(sf)</span>
 <span></span>
 <span><span class="co"># Use the local copy when available. Verify the source archive before extraction.</span></span>
-<span>bundle <span class="ot">&lt;-</span> <span class="st">&quot;peninsula.zip&quot;</span></span>
-<span><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(bundle)) bundle <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="fu">Sys.getenv</span>(<span class="st">&quot;ROOT&quot;</span>), <span class="st">&quot;data&quot;</span>, <span class="st">&quot;peninsula.zip&quot;</span>)</span>
-<span><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(bundle)) {</span>
-<span>  bundle <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.zip&quot;</span>)</span>
-<span>  <span class="fu">download.file</span>(<span class="st">&quot;https://ajsmit.github.io/zplot-pages/data/peninsula.zip&quot;</span>, bundle, <span class="at">mode =</span> <span class="st">&quot;wb&quot;</span>)</span>
+<span>folder <span class="ot">&lt;-</span> <span class="fu">Sys.getenv</span>(<span class="st">&quot;ZPLOT_CAPE_DATA&quot;</span>)</span>
+<span><span class="cf">if</span> (<span class="sc">!</span><span class="fu">nzchar</span>(folder)) {</span>
+<span>  bundle <span class="ot">&lt;-</span> <span class="st">&quot;peninsula.zip&quot;</span></span>
+<span>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(bundle)) bundle <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="fu">Sys.getenv</span>(<span class="st">&quot;ROOT&quot;</span>), <span class="st">&quot;data&quot;</span>, <span class="st">&quot;peninsula.zip&quot;</span>)</span>
+<span>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(bundle)) {</span>
+<span>    bundle <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.zip&quot;</span>)</span>
+<span>    <span class="fu">download.file</span>(<span class="st">&quot;https://ajsmit.github.io/zplot-pages/data/peninsula.zip&quot;</span>, bundle, <span class="at">mode =</span> <span class="st">&quot;wb&quot;</span>)</span>
+<span>  }</span>
+<span>  <span class="fu">stopifnot</span>(digest<span class="sc">::</span><span class="fu">digest</span>(<span class="at">file =</span> bundle, <span class="at">algo =</span> <span class="st">&quot;sha256&quot;</span>) <span class="sc">==</span></span>
+<span>    <span class="st">&quot;b87060e12db2ab07a6b552a6a47ed90b8080b1ba79eb94f07397f80597e7ffc4&quot;</span>)</span>
+<span>  folder <span class="ot">&lt;-</span> <span class="fu">tempfile</span>()</span>
+<span>  <span class="fu">unzip</span>(bundle, <span class="at">exdir =</span> folder)</span>
 <span>}</span>
-<span><span class="fu">stopifnot</span>(digest<span class="sc">::</span><span class="fu">digest</span>(<span class="at">file =</span> bundle, <span class="at">algo =</span> <span class="st">&quot;sha256&quot;</span>) <span class="sc">==</span></span>
-<span>  <span class="st">&quot;b87060e12db2ab07a6b552a6a47ed90b8080b1ba79eb94f07397f80597e7ffc4&quot;</span>)</span>
-<span>folder <span class="ot">&lt;-</span> <span class="fu">tempfile</span>()</span>
-<span><span class="fu">unzip</span>(bundle, <span class="at">exdir =</span> folder)</span>
-<span>read_map <span class="ot">&lt;-</span> <span class="cf">function</span>(layer) <span class="fu">st_read</span>(<span class="fu">file.path</span>(folder, <span class="st">&quot;layers.gpkg&quot;</span>), <span class="at">layer =</span> layer, <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span>
+<span>read_map <span class="ot">&lt;-</span> <span class="cf">function</span>(layer) {</span>
+<span>  <span class="fu">zmap_data</span>(<span class="fu">file.path</span>(folder, <span class="st">&quot;layers.gpkg&quot;</span>), layer, <span class="at">crs =</span> <span class="dv">32734</span>,</span>
+<span>            <span class="at">attribution =</span> <span class="st">&quot;OpenStreetMap contributors, ODbL 1.0&quot;</span>)</span>
+<span>}</span>
 <span>sea <span class="ot">&lt;-</span> <span class="fu">read_map</span>(<span class="st">&quot;ocean&quot;</span>)</span>
 <span>coast <span class="ot">&lt;-</span> <span class="fu">read_map</span>(<span class="st">&quot;coast&quot;</span>)</span>
 <span>land <span class="ot">&lt;-</span> <span class="fu">read_map</span>(<span class="st">&quot;land&quot;</span>)</span>
@@ -48,8 +54,8 @@
 <p>The regional network includes 18,715 line features, including streams. A street can comprise many segments. The 320 building polygons in the inset may include several parts of one building. Neither row count estimates the number of streets or buildings in Cape Town.</p>
 <h2 id="check-the-elevations-and-coordinates">Check the elevations and coordinates</h2>
 <p>Both axes use metres in the World Geodetic System 1984 (WGS 84), Universal Transverse Mercator (UTM) zone 34 south. Its coordinate reference system (CRS) has the identifier EPSG:32734. A measured square of grid coordinates should remain square on the page. Grid north differs from true north by an angle that varies with position.</p>
-<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>r <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">rast</span>(<span class="fu">file.path</span>(folder, <span class="st">&quot;height.tif&quot;</span>))</span>
-<span>terra<span class="sc">::</span><span class="fu">units</span>(r) <span class="ot">&lt;-</span> <span class="st">&quot;m&quot;</span></span>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>r <span class="ot">&lt;-</span> <span class="fu">zmap_data</span>(<span class="fu">file.path</span>(folder, <span class="st">&quot;height.tif&quot;</span>), <span class="at">crs =</span> <span class="dv">32734</span>, <span class="at">units =</span> <span class="st">&quot;m&quot;</span>,</span>
+<span>               <span class="at">attribution =</span> <span class="st">&quot;USGS via Mapzen Terrain Tiles&quot;</span>)</span>
 <span><span class="fu">stopifnot</span>(terra<span class="sc">::</span><span class="fu">same.crs</span>(r, <span class="st">&quot;EPSG:32734&quot;</span>), <span class="fu">st_crs</span>(roads) <span class="sc">==</span> <span class="fu">st_crs</span>(<span class="dv">32734</span>),</span>
 <span>          <span class="fu">all</span>(<span class="fu">dim</span>(r)[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>] <span class="sc">==</span> <span class="fu">c</span>(<span class="dv">1017</span>, <span class="dv">819</span>)))</span></code></pre></div>
 <p>The vertical units come from the <a href="https://github.com/tilezen/joerd/blob/master/docs/formats.md">Mapzen elevation format</a>. Assigning the unit marks the existing elevations as metres. A grid supplied in feet would need a numerical conversion before shading. Likewise, changing the CRS label of a layer leaves its coordinates unchanged. Use <code>st_transform()</code> for an actual change of vector coordinates.</p>
@@ -82,14 +88,9 @@
 <p><strong>Try a different light direction.</strong> In the call to <code>zrelief()</code>, add <code>azimuth = 135</code> and plot the result. Which mountain slopes become lighter? Trace the same 500 m contour in both drawings. The contour stays in place because its vertices come from elevation. Restore the north-west light for the next drawing.</p>
 <h2 id="separate-the-sea-rivers-and-land-cover">Separate the sea, rivers and land cover</h2>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Coastal tints follow distance from the shoreline, independent of depth.</span></span>
-<span>p <span class="ot">&lt;-</span> <span class="fu">zlayer</span>(relief, sea, <span class="at">fill =</span> <span class="st">&quot;#DAE9EA&quot;</span>, <span class="at">colour =</span> <span class="cn">NA</span>)</span>
-<span>shore <span class="ot">&lt;-</span> <span class="fu">st_union</span>(<span class="fu">st_geometry</span>(coast))</span>
-<span><span class="cf">for</span> (radius <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">780</span>, <span class="dv">520</span>, <span class="dv">330</span>, <span class="dv">195</span>, <span class="dv">105</span>, <span class="dv">50</span>)) {</span>
-<span>  zone <span class="ot">&lt;-</span> <span class="fu">st_intersection</span>(<span class="fu">st_geometry</span>(sea), <span class="fu">st_buffer</span>(shore, radius, <span class="at">nQuadSegs =</span> <span class="dv">6</span>))</span>
-<span>  p <span class="ot">&lt;-</span> <span class="fu">zlayer</span>(p, <span class="fu">st_simplify</span>(zone, <span class="at">dTolerance =</span> <span class="dv">2</span>), <span class="at">fill =</span> <span class="st">&quot;#FFFFFF2D&quot;</span>, <span class="at">colour =</span> <span class="cn">NA</span>)</span>
-<span>}</span>
+<span>p <span class="ot">&lt;-</span> <span class="fu">zshore</span>(relief, coast, sea, <span class="at">tolerance =</span> <span class="dv">2</span>)</span>
 <span>p <span class="ot">&lt;-</span> p <span class="sc">|&gt;</span></span>
-<span>  <span class="fu">zlayer</span>(<span class="fu">subset</span>(land, kind <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;wood&quot;</span>, <span class="st">&quot;forest&quot;</span>, <span class="st">&quot;garden&quot;</span>)), <span class="at">fill =</span> <span class="st">&quot;#73997757&quot;</span>, <span class="at">colour =</span> <span class="cn">NA</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zlayer</span>(land[land<span class="sc">$</span>kind <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;wood&quot;</span>, <span class="st">&quot;forest&quot;</span>, <span class="st">&quot;garden&quot;</span>), ], <span class="at">fill =</span> <span class="st">&quot;#73997757&quot;</span>, <span class="at">colour =</span> <span class="cn">NA</span>) <span class="sc">|&gt;</span></span>
 <span>  <span class="fu">zlayer</span>(<span class="fu">subset</span>(land, kind <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;park&quot;</span>, <span class="st">&quot;golf_course&quot;</span>, <span class="st">&quot;pitch&quot;</span>, <span class="st">&quot;recreation_ground&quot;</span>)),</span>
 <span>    <span class="at">fill =</span> <span class="st">&quot;#99BA825E&quot;</span>, <span class="at">colour =</span> <span class="cn">NA</span>) <span class="sc">|&gt;</span></span>
 <span>  <span class="fu">zlayer</span>(<span class="fu">subset</span>(land, kind <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;orchard&quot;</span>, <span class="st">&quot;vineyard&quot;</span>)), <span class="at">fill =</span> <span class="st">&quot;#B0B97169&quot;</span>, <span class="at">colour =</span> <span class="cn">NA</span>) <span class="sc">|&gt;</span></span>
@@ -99,6 +100,7 @@
 <span>  <span class="fu">zlayer</span>(<span class="fu">subset</span>(roads, kind <span class="sc">==</span> <span class="st">&quot;stream&quot;</span>), <span class="at">colour =</span> <span class="st">&quot;#5699A9B5&quot;</span>, <span class="at">width_mm =</span> <span class="fl">.095</span>) <span class="sc">|&gt;</span></span>
 <span>  <span class="fu">zlayer</span>(coast, <span class="at">colour =</span> <span class="st">&quot;#46656B&quot;</span>, <span class="at">width_mm =</span> <span class="fl">.17</span>) <span class="sc">|&gt;</span></span>
 <span>  <span class="fu">zlayer</span>(<span class="fu">read_map</span>(<span class="st">&quot;large&quot;</span>), <span class="at">colour =</span> <span class="cn">NA</span>, <span class="at">fill =</span> <span class="st">&quot;#8D797054&quot;</span>)</span></code></pre></div>
+<p>The shoreline and water polygon serve different purposes. With <code>zshore()</code>, each buffer follows the line and the colour stays within the water polygon. Reversing the direction of a line leaves the result unchanged. The map retains the separate coastline stroke, so you can place the stroke above land cover.</p>
 <p>The pale coastal bands show distance from shore. The widest buffer extends 780 m into the sea. Intersecting each buffer with the ocean polygon confines the tint to the water. Each successive band adds a little white. For a map of measured water depths, omit the bands and use a depth scale with its units and vertical datum.</p>
 <p>The last two digits of an eight-digit hexadecimal colour set opacity. In <code>#73997757</code>, the final <code>57</code> corresponds to 87/255, or about 34% opacity. The slope shading remains visible beneath the woodland tint. Compare the parks in the City Bowl with the forested slopes to the east.</p>
 <figure><a href="../img/cape-coast.png"><img src="../img/cape-coast.png" alt="Mapped coastline, coastal tints, land cover, reservoirs, streams and large buildings over the same relief."></a><figcaption>Figure 3: Mapped coastline, coastal tints, land cover, reservoirs, streams and large buildings over the same relief.</figcaption></figure>
@@ -107,7 +109,7 @@
 <span>base_map <span class="ot">&lt;-</span> p</span>
 <span>p <span class="ot">&lt;-</span> base_map <span class="sc">|&gt;</span></span>
 <span>  <span class="fu">znetwork</span>(<span class="fu">read_map</span>(<span class="st">&quot;trails&quot;</span>), <span class="st">&quot;kind&quot;</span>, <span class="at">width_mm =</span> <span class="fl">.7</span>, <span class="at">path =</span> <span class="st">&quot;#894929AB&quot;</span>) <span class="sc">|&gt;</span></span>
-<span>  <span class="fu">znetwork</span>(<span class="fu">subset</span>(roads, kind <span class="sc">!=</span> <span class="st">&quot;stream&quot;</span>), <span class="st">&quot;kind&quot;</span>, <span class="st">&quot;zlevel&quot;</span>, <span class="at">width_mm =</span> <span class="fl">.65</span>,</span>
+<span>  <span class="fu">znetwork</span>(roads[roads<span class="sc">$</span>kind <span class="sc">!=</span> <span class="st">&quot;stream&quot;</span>, ], <span class="st">&quot;kind&quot;</span>, <span class="st">&quot;zlevel&quot;</span>, <span class="at">width_mm =</span> <span class="fl">.65</span>,</span>
 <span>    <span class="at">colour =</span> <span class="st">&quot;#726A62&quot;</span>, <span class="at">major =</span> <span class="st">&quot;#F4C37C&quot;</span>, <span class="at">rail =</span> <span class="st">&quot;#273238&quot;</span>)</span></code></pre></div>
 <p><code>kind</code> identifies the class of route. <code>zlevel</code> gives its drawing order relative to the neighbouring lines. A bridge can cross a street without forming a junction. Where source data omit the level, the drawing alone cannot establish connectivity.</p>
 <p>For each level, <code>znetwork()</code> first draws the outer road strokes. The narrower interiors then cover the seams at intersections. Motorways are 0.65 mm wide on the regional map. At the printed scale that width would correspond to 48.75 m on the grid. You cannot estimate carriageway width from the symbol. Cross-strokes distinguish rails from roads. The railway layer shows infrastructure, irrespective of current passenger services.</p>
@@ -121,13 +123,13 @@
 <span>  <span class="st">&quot;Karbonkelberg&quot;</span>, <span class="st">&quot;Grootkop&quot;</span>, <span class="st">&quot;Constantiaberg&quot;</span>, <span class="st">&quot;Chapman&#39;s Peak&quot;</span>, <span class="st">&quot;Noordhoek Peak&quot;</span>))</span>
 <span>xy <span class="ot">&lt;-</span> <span class="fu">st_coordinates</span>(peaks)</span>
 <span>p <span class="ot">&lt;-</span> <span class="fu">zsymbol</span>(p, xy[,<span class="dv">1</span>], xy[,<span class="dv">2</span>], <span class="st">&quot;summit&quot;</span>, <span class="at">size =</span> <span class="fl">2.9</span>, <span class="at">colour =</span> ink)</span>
-<span>xy <span class="ot">&lt;-</span> <span class="fu">st_coordinates</span>(<span class="fu">subset</span>(roads, kind <span class="sc">==</span> <span class="st">&quot;cable&quot;</span>))</span>
-<span>p <span class="ot">&lt;-</span> <span class="fu">zsymbol</span>(p, xy[<span class="fu">c</span>(<span class="dv">1</span>,<span class="fu">nrow</span>(xy)),<span class="dv">1</span>], xy[<span class="fu">c</span>(<span class="dv">1</span>,<span class="fu">nrow</span>(xy)),<span class="dv">2</span>], <span class="st">&quot;cableway&quot;</span>, <span class="at">size =</span> <span class="fl">3.4</span>)</span>
+<span>xy <span class="ot">&lt;-</span> <span class="fu">st_coordinates</span>(<span class="fu">zterminals</span>(roads[roads<span class="sc">$</span>kind <span class="sc">==</span> <span class="st">&quot;cable&quot;</span>, ]))</span>
+<span>p <span class="ot">&lt;-</span> <span class="fu">zsymbol</span>(p, xy[,<span class="dv">1</span>], xy[,<span class="dv">2</span>], <span class="st">&quot;cableway&quot;</span>, <span class="at">size =</span> <span class="fl">3.4</span>)</span>
 <span>xy <span class="ot">&lt;-</span> <span class="fu">st_coordinates</span>(<span class="fu">subset</span>(sites, name <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;Kloof Nek&quot;</span>, <span class="st">&quot;Constantianek&quot;</span>)))</span>
 <span>p <span class="ot">&lt;-</span> <span class="fu">zsymbol</span>(p, xy[,<span class="dv">1</span>], xy[,<span class="dv">2</span>], <span class="st">&quot;pass&quot;</span>, <span class="at">size =</span> <span class="fl">2.9</span>)</span>
 <span></span>
 <span>transport <span class="ot">&lt;-</span> p</span></code></pre></div>
-<p>Use the feature coordinates for the summit symbol. You can move a crowded name to one side without changing the location of the summit. The terminal selection assumes the cableway features follow a single ordered route. Check the endpoints if you substitute a new network.</p>
+<p>Use the feature coordinates for the summit symbol. You can move a crowded name to one side without changing the location of the summit. Use <code>zterminals()</code> on the complete cable route. It joins segments even when the rows are out of sequence or the coordinates run in opposite directions. A disconnected route, a loop or a branch has no unique pair of terminals. A clipped route can end at the frame, so locate the stations before cropping.</p>
 <figure><a href="../img/cape-city.png"><img src="../img/cape-city.png" alt="Selected roads, railways and trails with summit and station symbols. The bounds match the preceding relief and coastal maps."></a><figcaption>Figure 4: Selected roads, railways and trails with summit and station symbols. The bounds match the preceding relief and coastal maps.</figcaption></figure>
 <figure><a href="../img/landmarks.png"><img src="../img/landmarks.png" alt="The twelve additional zsymbol() pictograms at two sizes. Symbol names appear below each pair."></a><figcaption>Figure 5: The twelve additional zsymbol() pictograms at two sizes. Symbol names appear below each pair.</figcaption></figure>
 <h2 id="place-names-without-moving-the-features">Place names without moving the features</h2>
@@ -222,6 +224,31 @@
 <span><span class="fu">zsave</span>(<span class="fu">window</span>(base_map), <span class="st">&quot;cape-coast.png&quot;</span>, <span class="dv">186</span>, <span class="dv">148</span>, <span class="at">dpi =</span> <span class="dv">205</span>)</span>
 <span><span class="fu">zsave</span>(<span class="fu">window</span>(transport), <span class="st">&quot;cape-city.png&quot;</span>, <span class="dv">186</span>, <span class="dv">148</span>, <span class="at">dpi =</span> <span class="dv">205</span>)</span>
 <span><span class="fu">zsave</span>(detail, <span class="st">&quot;cape-plan.png&quot;</span>, <span class="dv">148</span>, <span class="dv">125</span>, <span class="at">dpi =</span> <span class="dv">205</span>)</span></code></pre></div>
+<h2 id="which-buildings-fit-on-paper">Which buildings fit on paper?</h2>
+<p>Imagine printing the same neighbourhood on two maps. A building covering 100 m² occupies 1 mm² at 1:10,000. At 1:75,000 a building must cover 5,625 m² to occupy the same area on paper. We can inspect the consequences of that choice before removing a single building from the original dataset.</p>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Compare two selection rules over the same area at the same magnification.</span></span>
+<span>blocks <span class="ot">&lt;-</span> <span class="fu">read_map</span>(<span class="st">&quot;blocks&quot;</span>)</span>
+<span>street <span class="ot">&lt;-</span> <span class="fu">read_map</span>(<span class="st">&quot;streets&quot;</span>)</span>
+<span>compare <span class="ot">&lt;-</span> <span class="cf">function</span>(scale) {</span>
+<span>  kept <span class="ot">&lt;-</span> <span class="fu">zfeatures</span>(blocks, scale, <span class="at">min_mm2 =</span> <span class="dv">1</span>)</span>
+<span>  <span class="fu">print</span>(<span class="fu">table</span>(<span class="fu">attr</span>(kept, <span class="st">&quot;selection&quot;</span>)<span class="sc">$</span>reason))</span>
+<span>  heading <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(<span class="st">&quot;Rule for 1:%s    /    %d retained&quot;</span>, <span class="fu">format</span>(scale, <span class="at">big.mark =</span> <span class="st">&quot;,&quot;</span>), <span class="fu">nrow</span>(kept))</span>
+<span>  <span class="fu">zbasemap</span>(<span class="at">bounds =</span> <span class="fu">c</span>(<span class="dv">260950</span>, <span class="dv">261800</span>, <span class="dv">6242600</span>, <span class="dv">6243250</span>), <span class="at">crs =</span> <span class="dv">32734</span>,</span>
+<span>           <span class="at">title =</span> heading, <span class="at">background =</span> <span class="st">&quot;#F6F3ED&quot;</span>) <span class="sc">|&gt;</span></span>
+<span>    <span class="fu">zlayer</span>(land[land<span class="sc">$</span>name <span class="sc">%in%</span> <span class="st">&quot;Company&#39;s Garden&quot;</span>, ], <span class="at">colour =</span> <span class="cn">NA</span>, <span class="at">fill =</span> <span class="st">&quot;#C4DDB3&quot;</span>) <span class="sc">|&gt;</span></span>
+<span>    <span class="fu">zlayer</span>(kept, <span class="at">colour =</span> <span class="st">&quot;#244859&quot;</span>, <span class="at">fill =</span> <span class="st">&quot;#557383&quot;</span>, <span class="at">width_mm =</span> <span class="fl">.07</span>) <span class="sc">|&gt;</span></span>
+<span>    <span class="fu">znetwork</span>(street, <span class="st">&quot;kind&quot;</span>, <span class="st">&quot;zlevel&quot;</span>, <span class="at">width_mm =</span> <span class="fl">1.65</span>, <span class="at">colour =</span> <span class="st">&quot;#AC9778&quot;</span>,</span>
+<span>             <span class="at">fill =</span> <span class="st">&quot;#FFFDF7&quot;</span>, <span class="at">major =</span> <span class="st">&quot;#EBB153&quot;</span>) <span class="sc">|&gt;</span></span>
+<span>    <span class="fu">zaxes</span>(<span class="at">xticks =</span> <span class="fu">c</span>(<span class="dv">261100</span>, <span class="dv">261400</span>, <span class="dv">261700</span>), <span class="at">yticks =</span> <span class="fu">c</span>(<span class="dv">6242700</span>, <span class="dv">6243000</span>, <span class="dv">6243200</span>),</span>
+<span>          <span class="at">xlabels =</span> <span class="fu">c</span>(<span class="st">&quot;261.1&quot;</span>, <span class="st">&quot;261.4&quot;</span>, <span class="st">&quot;261.7&quot;</span>), <span class="at">ylabels =</span> <span class="fu">c</span>(<span class="st">&quot;6242.7&quot;</span>, <span class="st">&quot;6243.0&quot;</span>, <span class="st">&quot;6243.2&quot;</span>),</span>
+<span>          <span class="at">xlab =</span> <span class="st">&quot;Easting (km)&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Northing (km)&quot;</span>, <span class="at">fixed =</span> <span class="cn">TRUE</span>)</span>
+<span>}</span>
+<span>selection <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(<span class="fu">compare</span>(<span class="dv">10000</span>), <span class="fu">compare</span>(<span class="dv">75000</span>), <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">font =</span> <span class="dv">9</span>)</span>
+<span><span class="fu">zsave</span>(selection, <span class="st">&quot;cape-scale.png&quot;</span>, <span class="dv">204</span>, <span class="dv">96</span>, <span class="at">dpi =</span> <span class="dv">230</span>)</span></code></pre></div>
+<figure><a href="../img/cape-scale.png"><img src="../img/cape-scale.png" alt="The same City Bowl extent with a minimum building area of 1 mm² at the two stated scales. Both views are enlarged to the same size for comparison."></a><figcaption>Figure 7: The same City Bowl extent with a minimum building area of 1 mm² at the two stated scales. Both views are enlarged to the same size for comparison.</figcaption></figure>
+<p>At the larger scale, 288 of the 320 buildings qualify. Only three meet the regional threshold. We keep all 320 in the published inset because the pattern of small buildings along each street helps to distinguish individual blocks.</p>
+<p>The column <code>reason</code> in <code>attr(kept, "selection")</code> distinguishes small features from features beyond the frame. The area test uses the complete geometry supplied to the function. If you crop the polygons first, the remaining area can be much smaller. To retain an important small building, supply its identifier in <code>protect</code> and specify the identifier column with <code>id</code>. The original OpenStreetMap identifiers are available in the R reconstruction below.</p>
+<p><strong>Try another area threshold.</strong> Set <code>min_mm2 = 0.25</code> and compare the two drawings. A long narrow building may pass an area test even when its short side is too narrow to draw at the chosen line width. Examine the result at the final print scale.</p>
 <h2 id="mark-a-site-locally">Mark a site locally</h2>
 <p>Use a public landmark to practise the coordinate check. The demonstration below marks the museum on a separate copy of the overview. Replace the easting and northing with your verified site coordinates for a personal copy.</p>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>site <span class="ot">&lt;-</span> <span class="fu">st_as_sf</span>(<span class="fu">data.frame</span>(<span class="at">E =</span> <span class="dv">261048</span>, <span class="at">N =</span> <span class="dv">6242719</span>),</span>
@@ -285,15 +312,151 @@
 </table>
 <p><strong>Exercise.</strong> How much room would the same region need at 1:100,000? Divide both grid dimensions by 100 m per millimetre. The frame becomes 204.75 by 254.25 mm. The original inset would start above the upper edge. Choose a new position and consider whether a separate street plan would preserve more of the regional map.</p>
 <h2 id="rebuild-the-input-layers-from-source">Rebuild the input layers from source</h2>
-<p>You can complete the map in R with the prepared data. To investigate how each layer was selected, download the <a href="../data/cape-preparation.zip">optional preparation scripts and original checksums</a>. Run the commands in the enclosed README in an empty directory. This step uses Python for geographic data preparation. All drawing takes place in zplot.</p>
+<p>The <a href="../data/cape-preparation.zip">R reconstruction and checksums</a> reproduce the terrain and prepare a second edition of the vector layers. Use a fresh directory with <code>rebuild.R</code>, <code>snapshot.sha256</code> and <a href="../code/peninsula.R">peninsula.R</a>. The regional import requires the OpenStreetMap driver in GDAL, the geographic data library used by sf. You can check availability with <code>"OSM" %in% sf::st_drivers()$name</code>.</p>
+<p>Run <code>source("rebuild.R")</code> once. The first run retrieves all missing source files. A file with a different checksum stops the calculation. This is likely when BBBike publishes a newer street extract. Keep the original downloads for later work. To redraw from the prepared archive at the top of the lesson, leave the environment variable <code>ZPLOT_CAPE_DATA</code> unset.</p>
+<details>
+<summary>Show the complete R reconstruction</summary>
+
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Run in an empty directory with snapshot.sha256 beside this script.</span></span>
+<span><span class="co"># Place the original city.osm.pbf here for the December 2026 edition.</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span><span class="fu">library</span>(sf)</span>
+<span><span class="fu">options</span>(<span class="at">timeout =</span> <span class="fu">max</span>(<span class="dv">300</span>, <span class="fu">getOption</span>(<span class="st">&quot;timeout&quot;</span>)))</span>
+<span></span>
+<span>bounds <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">249300</span>, <span class="dv">269775</span>, <span class="dv">6224625</span>, <span class="dv">6250050</span>)</span>
+<span>detail <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">260950</span>, <span class="dv">261800</span>, <span class="dv">6242600</span>, <span class="dv">6243250</span>)</span>
+<span>margin <span class="ot">&lt;-</span> <span class="dv">500</span></span>
+<span>snapshot <span class="ot">&lt;-</span> <span class="fu">read.table</span>(<span class="st">&quot;snapshot.sha256&quot;</span>, <span class="at">col.names =</span> <span class="fu">c</span>(<span class="st">&quot;hash&quot;</span>, <span class="st">&quot;file&quot;</span>))</span>
+<span>keys <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">&quot;12/&quot;</span>, <span class="fu">sub</span>(<span class="st">&quot;_&quot;</span>, <span class="st">&quot;/&quot;</span>, snapshot<span class="sc">$</span>file[<span class="sc">-</span><span class="dv">1</span>]))</span>
+<span>hashes <span class="ot">&lt;-</span> <span class="fu">setNames</span>(snapshot<span class="sc">$</span>hash[<span class="sc">-</span><span class="dv">1</span>], keys)</span>
+<span>height <span class="ot">&lt;-</span> <span class="fu">zelevation</span>(bounds, <span class="dv">32734</span>, <span class="at">resolution =</span> <span class="dv">25</span>, <span class="at">zoom =</span> <span class="dv">12</span>, <span class="at">cache =</span> <span class="st">&quot;tiles&quot;</span>,</span>
+<span>                     <span class="at">download =</span> <span class="cn">TRUE</span>, <span class="at">sha256 =</span> hashes)</span>
+<span>city <span class="ot">&lt;-</span> <span class="st">&quot;city.osm.pbf&quot;</span></span>
+<span><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(city)) {</span>
+<span>  <span class="fu">download.file</span>(<span class="st">&quot;https://download.bbbike.org/osm/bbbike/CapeTown/CapeTown.osm.pbf&quot;</span>,</span>
+<span>                city, <span class="at">mode =</span> <span class="st">&quot;wb&quot;</span>)</span>
+<span>}</span>
+<span><span class="co"># Keep a changed edition separate. Inspect the new source before changing its expected digest.</span></span>
+<span>raw <span class="ot">&lt;-</span> <span class="fu">zosm</span>(city, bounds, <span class="dv">32734</span>, <span class="at">buffer =</span> margin, <span class="at">sha256 =</span> snapshot<span class="sc">$</span>hash[<span class="dv">1</span>], <span class="at">date =</span> <span class="st">&quot;2026-12-12&quot;</span>)</span>
+<span>sea <span class="ot">&lt;-</span> <span class="fu">zwater</span>(raw<span class="sc">$</span>coast, bounds <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">1</span>) <span class="sc">*</span> margin, <span class="at">seed =</span> <span class="fu">c</span>(<span class="dv">250000</span>, <span class="dv">6240000</span>))</span>
+<span></span>
+<span><span class="co"># Select original features at two scales. Apply the size rules before simplification.</span></span>
+<span>n <span class="ot">&lt;-</span> raw<span class="sc">$</span>network</span>
+<span>rail_yard <span class="ot">&lt;-</span> n<span class="sc">$</span>kind <span class="sc">==</span> <span class="st">&quot;rail&quot;</span> <span class="sc">&amp;</span> n<span class="sc">$</span>name <span class="sc">==</span> <span class="st">&quot;&quot;</span> <span class="sc">&amp;</span> <span class="fu">as.numeric</span>(<span class="fu">st_length</span>(n)) <span class="sc">&lt;</span> <span class="dv">45</span></span>
+<span>walks <span class="ot">&lt;-</span> raw<span class="sc">$</span>paths</span>
+<span>walks <span class="ot">&lt;-</span> walks[walks<span class="sc">$</span>kind <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;footway&quot;</span>, <span class="st">&quot;path&quot;</span>) <span class="sc">&amp;</span> walks<span class="sc">$</span>name <span class="sc">!=</span> <span class="st">&quot;&quot;</span> <span class="sc">&amp;</span></span>
+<span>               <span class="sc">!</span>walks<span class="sc">$</span>footway <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">&quot;sidewalk&quot;</span>, <span class="st">&quot;crossing&quot;</span>) <span class="sc">&amp;</span> walks<span class="sc">$</span>zlevel <span class="sc">==</span> <span class="dv">0</span>, ]</span>
+<span>simplify <span class="ot">&lt;-</span> <span class="cf">function</span>(x, metres) <span class="fu">st_simplify</span>(x, <span class="at">preserveTopology =</span> <span class="cn">TRUE</span>, <span class="at">dTolerance =</span> metres)</span>
+<span>layers <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span>  <span class="at">ocean =</span> <span class="fu">simplify</span>(sea, <span class="dv">1</span>),</span>
+<span>  <span class="at">coast =</span> <span class="fu">simplify</span>(raw<span class="sc">$</span>coast, <span class="dv">1</span>),</span>
+<span>  <span class="at">sites =</span> <span class="fu">zfeatures</span>(raw<span class="sc">$</span>sites, <span class="dv">75000</span>, bounds),</span>
+<span>  <span class="at">land =</span> <span class="fu">simplify</span>(<span class="fu">zfeatures</span>(raw<span class="sc">$</span>land, <span class="dv">75000</span>, <span class="at">min_mm2 =</span> <span class="dv">750</span> <span class="sc">/</span> <span class="dv">75</span><span class="sc">^</span><span class="dv">2</span>), <span class="dv">1</span>),</span>
+<span>  <span class="at">blocks =</span> <span class="fu">zfeatures</span>(raw<span class="sc">$</span>buildings, <span class="dv">10000</span>, detail),</span>
+<span>  <span class="at">large =</span> <span class="fu">zfeatures</span>(raw<span class="sc">$</span>buildings, <span class="dv">75000</span>, <span class="at">min_mm2 =</span> <span class="dv">6000</span> <span class="sc">/</span> <span class="dv">75</span><span class="sc">^</span><span class="dv">2</span>),</span>
+<span>  <span class="at">streets =</span> <span class="fu">zfeatures</span>(n, <span class="dv">10000</span>, detail),</span>
+<span>  <span class="at">network =</span> <span class="fu">simplify</span>(n[n<span class="sc">$</span>kind <span class="sc">!=</span> <span class="st">&quot;service&quot;</span> <span class="sc">&amp;</span> <span class="sc">!</span>rail_yard, ], <span class="dv">2</span>),</span>
+<span>  <span class="at">trails =</span> <span class="fu">simplify</span>(<span class="fu">zfeatures</span>(walks, <span class="dv">75000</span>, <span class="at">min_mm =</span> <span class="dv">200</span> <span class="sc">/</span> <span class="dv">75</span>), <span class="dv">2</span>)</span>
+<span>)</span>
+<span><span class="fu">print</span>(<span class="fu">vapply</span>(layers, nrow, <span class="fu">integer</span>(<span class="dv">1</span>)))</span>
+<span><span class="fu">print</span>(<span class="fu">table</span>(<span class="fu">attr</span>(layers<span class="sc">$</span>large, <span class="st">&quot;selection&quot;</span>)<span class="sc">$</span>reason))</span>
+<span><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">vapply</span>(layers, <span class="cf">function</span>(x) <span class="fu">all</span>(<span class="fu">st_is_valid</span>(x)), <span class="fu">logical</span>(<span class="dv">1</span>))))</span>
+<span><span class="cf">if</span> (<span class="sc">!</span><span class="fu">dir.create</span>(<span class="st">&quot;cape-r&quot;</span>)) <span class="fu">stop</span>(<span class="st">&quot;Choose a new directory before rebuilding.&quot;</span>)</span>
+<span>terra<span class="sc">::</span><span class="fu">writeRaster</span>(height, <span class="st">&quot;cape-r/height.tif&quot;</span>, <span class="at">datatype =</span> <span class="st">&quot;FLT4S&quot;</span>)</span>
+<span><span class="cf">for</span> (key <span class="cf">in</span> <span class="fu">names</span>(layers)) {</span>
+<span>  x <span class="ot">&lt;-</span> layers[[key]]</span>
+<span>  x <span class="ot">&lt;-</span> x[, <span class="fu">intersect</span>(<span class="fu">c</span>(<span class="st">&quot;id&quot;</span>, <span class="st">&quot;kind&quot;</span>, <span class="st">&quot;name&quot;</span>, <span class="st">&quot;zlevel&quot;</span>), <span class="fu">names</span>(x))]</span>
+<span>  <span class="fu">st_write</span>(x, <span class="st">&quot;cape-r/layers.gpkg&quot;</span>, <span class="at">layer =</span> key, <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span>
+<span>}</span>
+<span><span class="fu">write.csv</span>(<span class="fu">zmap_sources</span>(height), <span class="st">&quot;cape-r/tiles.csv&quot;</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span><span class="fu">write.csv</span>(<span class="fu">zmap_sources</span>(raw), <span class="st">&quot;cape-r/features.csv&quot;</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div>
+</details>
+
+<p>For the reconstructed edition, run the following in the same directory. Save the earlier PDF and PNG elsewhere if you intend to compare both editions.</p>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">Sys.setenv</span>(<span class="at">ZPLOT_CAPE_DATA =</span> <span class="fu">normalizePath</span>(<span class="st">&quot;cape-r&quot;</span>))</span>
+<span><span class="fu">source</span>(<span class="st">&quot;peninsula.R&quot;</span>)</span>
+<span><span class="fu">Sys.unsetenv</span>(<span class="st">&quot;ZPLOT_CAPE_DATA&quot;</span>)</span>
+<span><span class="fu">zmap_sources</span>(art)[, <span class="fu">c</span>(<span class="st">&quot;view&quot;</span>, <span class="st">&quot;layer&quot;</span>, <span class="st">&quot;file&quot;</span>, <span class="st">&quot;crs&quot;</span>)]</span></code></pre></div>
+<p>The source records distinguish the main map from the inset. Each record describes an input file used by the field or a recorded layer. A manually placed symbol has no file record. Check the feature identifiers in the underlying data when working with individual sites. Preserve the input files and the metadata alongside your figure.</p>
 <ul>
 <li><strong>Terrain.</strong> The twenty <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a> span columns 2255–2258 and rows 2457–2461 at zoom 12. Each Terrarium pixel encodes metres as <code>256 * red + green + blue / 256 - 32768</code>. Join the tiles in row order before reprojection to avoid interpolating independently along tile edges. Cubic resampling gives 25 m display cells. This spacing does not increase the resolution of the source survey. Global terrain data courtesy of the US Geological Survey.</li>
 <li><strong>Shoreline.</strong> The <a href="https://download.bbbike.org/osm/bbbike/CapeTown/">BBBike Cape Town extract</a> records an OpenStreetMap snapshot from 12 December 2026. Project the source lines, clip with a 500 m margin, close the coast against the outer boundary and select the polygon containing an offshore point. Check the harbour, islands and enclosed reservoirs. A gap in the coastline can join water to land.</li>
 <li><strong>Generalisation.</strong> The main map uses a 2 m simplification tolerance for the road and railway lines. It retains buildings larger than 6,000 m² and named trails longer than 200 m. The City Bowl uses the original street geometry and individual buildings. These choices depend on the scale and the purpose of the map.</li>
 <li><strong>Reproducibility.</strong> Compare the 21 input checksums before interpreting any changes. A newer extract can change a road, a building or the available labels. For the published edition, use the archived GeoTIFF and GeoPackage. The vector data are © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. The derived database is available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database Licence</a>.</li>
 </ul>
+<h2 id="compare-the-two-editions">Compare the two editions</h2>
+<p>I compared the R reconstruction with the original GeoTIFF and GeoPackage using the same 21 input files. The largest absolute elevation difference across the 819 by 1,017 grid was less than 0.000008 m. This measures numerical agreement between two calculations. It gives no estimate of the accuracy of elevations on Table Mountain.</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th style="text-align: right;">Archived features</th>
+<th style="text-align: right;">R reconstruction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ocean</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Shoreline</td>
+<td style="text-align: right;">94</td>
+<td style="text-align: right;">94</td>
+</tr>
+<tr>
+<td>Named sites</td>
+<td style="text-align: right;">225</td>
+<td style="text-align: right;">225</td>
+</tr>
+<tr>
+<td>Land cover</td>
+<td style="text-align: right;">1,520</td>
+<td style="text-align: right;">1,513</td>
+</tr>
+<tr>
+<td>Inset buildings</td>
+<td style="text-align: right;">320</td>
+<td style="text-align: right;">320</td>
+</tr>
+<tr>
+<td>Regional buildings</td>
+<td style="text-align: right;">178</td>
+<td style="text-align: right;">177</td>
+</tr>
+<tr>
+<td>Inset streets</td>
+<td style="text-align: right;">177</td>
+<td style="text-align: right;">177</td>
+</tr>
+<tr>
+<td>Regional network</td>
+<td style="text-align: right;">18,715</td>
+<td style="text-align: right;">18,715</td>
+</tr>
+<tr>
+<td>Selected trails</td>
+<td style="text-align: right;">238</td>
+<td style="text-align: right;">238</td>
+</tr>
+</tbody>
+</table>
+<p>Equal counts can conceal differences in geometry or attributes. The combined regional line lengths differed by less than a millimetre. Six sections tagged as passages through buildings (<code>tunnel=building_passage</code>) draw one level below the surrounding roads in the R edition. The drawing order describes the crossing. A passage through a building can lie at ground level. Inspect the <code>tunnel</code> and <code>layer</code> columns before using the network to interpret crossings.</p>
+<p>The polygon differences deserve a closer look. A minimum area applied after clipping can remove small pieces along the frame. An OpenStreetMap way can also have its own tags and form part of a larger polygon. The stadium at Green Point illustrates the problem. Its outer way has a stadium tag and also belongs to a building relation. The reconstructed land layer lacks the separate stadium feature present in the archive. GDAL reported 11 unclosed rings in the wider city extract. All retained geometries passed the validity check, but that check cannot establish whether every feature survived conversion.</p>
+<p>On one Mac the R preparation took 58 seconds including the downloads and 14 seconds with the same files available locally. These are single runs, excluding the drawing step. The map remains reproducible from the prepared archive if the online sources change.</p>
 <p>The same procedure transfers to a mountain catchment or an estuary. Choose the terrain source and horizontal reference system for the new region. Set the scale before choosing the features. A map of flood exposure needs different information from a street plan, even when both use the same relief.</p>
-<div class="tools"><a class="button" href="../code/peninsula.R" download>Download R script ↓</a><a class="button" href="../data/peninsula.zip" download>Map data ↓</a><a class="button" href="../print/peninsula.pdf" download>A3 print ↓</a></div><div class="row"><a href="../reference/zbasemap.html"><code>zbasemap()</code></a> &nbsp; <a href="../reference/zdescribe.html"><code>zdescribe()</code></a> &nbsp; <a href="../reference/zgis.html"><code>zgis()</code></a> &nbsp; <a href="../reference/zlayer.html"><code>zlayer()</code></a> &nbsp; <a href="../reference/zmark.html"><code>zmark()</code></a> &nbsp; <a href="../reference/znetwork.html"><code>znetwork()</code></a> &nbsp; <a href="../reference/zrelief.html"><code>zrelief()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zsheet.html"><code>zsheet()</code></a> &nbsp; <a href="../reference/zsmooth.html"><code>zsmooth()</code></a> &nbsp; <a href="../reference/zsymbol.html"><code>zsymbol()</code></a></div></article></div></main>
-<footer><span>zplot 2.1.0.9002 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<h2 id="what-happens-when-the-water-is-inside-the-shoreline">What happens when the water is inside the shoreline?</h2>
+<p><a href="../data/prepare/water.R">Download the two shoreline exercises</a> and run <code>source("water.R")</code> in a directory with <a href="../data/peninsula.zip">peninsula.zip</a>. The first run may download the Natural Earth coastline. Once the coastline is cached, you can set <code>download = FALSE</code> in the script. Both sheets use the same physical frame of 272 by 168 mm.</p>
+<h3 id="the-cyclades">The Cyclades</h3>
+<figure><a href="../img/cyclades.png"><img src="../img/cyclades.png" alt="Paros, Antiparos and Naxos in the Aegean Sea. Successive coastal tints extend from 120 m to 4.4 km from the Natural Earth shoreline."></a><figcaption>Figure 8: Paros, Antiparos and Naxos in the Aegean Sea. Successive coastal tints extend from 120 m to 4.4 km from the Natural Earth shoreline.</figcaption></figure>
+<p>The point between Paros and Naxos lies in the sea. With this point as the seed, <code>zwater()</code> returns the connected water around the islands. The code checks three inland points against the resulting polygon. Move the seed into Paros and repeat the test. Which point now falls inside the selected polygon?</p>
+<p>The <a href="../print/cyclades.pdf">Cyclades sheet</a> enlarges a generalised coastline from Natural Earth. Small bays and islets can be absent at this source scale. Choose a regional shoreline survey for detailed coastal analysis.</p>
+<h3 id="the-reservoirs-on-table-mountain">The reservoirs on Table Mountain</h3>
+<figure><a href="../img/reservoirs.png"><img src="../img/reservoirs.png" alt="Woodhead and Hely-Hutchinson reservoirs. The blue bands extend from 6 to 80 m inside each shoreline. Brown lines show land elevation at 20 m intervals."></a><figcaption>Figure 9: Woodhead and Hely-Hutchinson reservoirs. The blue bands extend from 6 to 80 m inside each shoreline. Brown lines show land elevation at 20 m intervals.</figcaption></figure>
+<p>Each reservoir needs a point of its own. A polygon centroid can fall outside a concave shoreline, so the script uses <code>st_point_on_surface()</code> to obtain an interior point. It then reconstructs each water polygon from the bank and checks its area against the original to within 0.01 m². The tolerance describes the calculation. The mapped shoreline can differ from the water margin on a particular day.</p>
+<p>Compare the <a href="../print/reservoirs.pdf">reservoir sheet</a> with the map of the Cyclades. In both cases, colour changes with distance from the mapped edge. Estimating water depth would require bathymetric measurements. Bilinear interpolation softens the relief on the enlarged reservoir map, while the elevation data retain the spatial detail of the original grid.</p>
+<div class="tools"><a class="button" href="../code/peninsula.R" download>Download R script ↓</a><a class="button" href="../data/peninsula.zip" download>Map data ↓</a><a class="button" href="../print/peninsula.pdf" download>A3 print ↓</a><a class="button" href="../data/cape-preparation.zip" download>Rebuild in R ↓</a></div><div class="row"><a href="../reference/zbasemap.html"><code>zbasemap()</code></a> &nbsp; <a href="../reference/zdescribe.html"><code>zdescribe()</code></a> &nbsp; <a href="../reference/zgis.html"><code>zgis()</code></a> &nbsp; <a href="../reference/zlayer.html"><code>zlayer()</code></a> &nbsp; <a href="../reference/zmap_data.html"><code>zmap_data()</code></a> &nbsp; <a href="../reference/zmark.html"><code>zmark()</code></a> &nbsp; <a href="../reference/znetwork.html"><code>znetwork()</code></a> &nbsp; <a href="../reference/zrelief.html"><code>zrelief()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zsheet.html"><code>zsheet()</code></a> &nbsp; <a href="../reference/zshore.html"><code>zshore()</code></a> &nbsp; <a href="../reference/zsmooth.html"><code>zsmooth()</code></a> &nbsp; <a href="../reference/zsymbol.html"><code>zsymbol()</code></a> &nbsp; <a href="../reference/zterminals.html"><code>zterminals()</code></a></div></article></div></main>
+<footer><span>zplot 2.1.0.9003 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zwater() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zwater()</h1><p class="lead">Construct water polygons and tint the water side of a shoreline</p>
+
+<h3>Description</h3>
+
+<p><code>zwater()</code> joins projected shorelines to a rectangular frame and keeps
+the face containing a known water point. A line may end at the frame or
+continue beyond the edge. Interior gaps, branches and seeds on a boundary
+cause an error. Islands remain holes. Select a separate seed for each
+disconnected water body. Check the result against known land and water.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zwater(coast, bounds, seed)
+
+zshore(
+  plot,
+  coast,
+  water,
+  distances = c(780, 520, 330, 195, 105, 50),
+  fill = "#DAE9EA",
+  tint = "#FFFFFF2D",
+  tolerance = 0
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="coast">coast</code></td>
+<td>
+<p>Projected sf or sfc lines in metres.</p>
+</td></tr>
+<tr><td><code id="bounds">bounds</code></td>
+<td>
+<p>West, east, south and north grid edges in metres.</p>
+</td></tr>
+<tr><td><code id="seed">seed</code></td>
+<td>
+<p>Easting and northing of a known point in water.</p>
+</td></tr>
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>A projected map with the same reference system.</p>
+</td></tr>
+<tr><td><code id="water">water</code></td>
+<td>
+<p>Projected water polygons, e.g. the result of <code>zwater()</code>.</p>
+</td></tr>
+<tr><td><code id="distances">distances</code></td>
+<td>
+<p>Positive band widths from shore in metres, widest first.</p>
+</td></tr>
+<tr><td><code id="fill">fill</code>, <code id="tint">tint</code></td>
+<td>
+<p>Water fill and translucent overprint.</p>
+</td></tr>
+<tr><td><code id="tolerance">tolerance</code></td>
+<td>
+<p>Optional simplification tolerance in metres. A final
+intersection keeps the tints inside the water polygons.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p><code>zshore()</code> adds a water fill and successively narrower translucent tints.
+Distance means projected distance to the supplied shoreline in metres.
+The colours convey proximity to shore and imply no depth measurements.
+Draw the coastline separately with <code>zlayer()</code> to control drawing order.
+</p>
+
+
+<h3>Value</h3>
+
+<p>A water polygon as an sf table, or a map with the tints added.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
+  edge &lt;- sf::st_sfc(sf::st_linestring(rbind(
+    c(0, 400), c(500, 700),
+    c(1000, 300)
+  )), crs = 3857)
+  frame &lt;- c(0, 1000, 0, 1000)
+  bay &lt;- zwater(edge, frame, seed = c(300, 100))
+  zbasemap(bounds = frame, crs = 3857) |&gt;
+    zshore(edge, bay, distances = c(180, 90, 45))
+}
+</code></pre>
+
+</article></main>
+<footer><span>zplot 2.1.0.9003 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

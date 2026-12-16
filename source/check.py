@@ -129,5 +129,6 @@ with ZipFile("data/cape-preparation.zip") as archive:
     assert archive.testzip() is None
     for filename in ("README.md", "snapshot.sha256", "rebuild.R"):
         assert archive.read(filename) == Path("data/prepare", filename).read_bytes()
+assert all(f"../img/{k}.png" in text and f"../print/{k}.pdf" in text for k in ("cyclades", "reservoirs"))
 assert len(pages) == 10 + len(exports) + len(json.loads(Path("source/gallery.json").read_text())) + 125
 print(len(pages),'pages and',sum(len(c.links) for c in pages.values()),'links and asset references checked locally.')

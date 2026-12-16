@@ -117,7 +117,7 @@ def cape_lesson():
         lesson = lesson.replace('{{code:'+k+'}}', snippet)
     body = markdown(lesson)
     figures = re.findall(r'<p>{{figure:([\w-]+)\|(.+?)}}</p>', body)
-    assert len(figures) == 7, figures
+    assert len(figures) == 9, figures
     for n,(k,caption) in enumerate(figures, 1):
         body = body.replace('<p>{{figure:'+k+'|'+caption+'}}</p>', picture(k, html.unescape(caption), html.unescape(caption), n))
     headings = re.findall('<h2 id="([^"]+)">([^<]+)</h2>', body)
