@@ -6,7 +6,7 @@ The signed heights come from the [NOAA ETOPO 2022 surface model](https://doi.org
 
 ## How does the light change the view?
 
-Keep the camera fixed and set `rays = 0` to remove cast shadows. Compare the Ethiopian Highlands and the continental slope west of southern Africa. The terrain retains the same height in both views. The warm north-western light and the cooler fill light affect the colour of inclined surfaces. The front of the raised key shows each colour under neutral light.
+Keep the camera fixed and set `rays = 0` to remove shadows on the terrain. The [Horn of Africa](rift.html) shows how to cast shadows from two lights and reduce skylight in valleys. Compare the Ethiopian Highlands and the continental slope west of southern Africa. The terrain retains the same height in both views. The warm north-western light and the cooler fill light affect the colour of inclined surfaces. The front of the raised key shows each colour under neutral light.
 
 Try `altitude = 90`, `perspective = 0` and `exaggeration = 1` for a plan view. Retain `shading = 19` to compare the same illumination. For measured heights, sample the elevation array directly.
 
