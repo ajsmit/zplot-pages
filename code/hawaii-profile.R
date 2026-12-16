@@ -53,12 +53,10 @@ map <- zgis(height,
   interpolate = "bilinear", aspect = "equal"
 ) |>
   zrelief(shade = "tint", exaggeration = 4, strength = .9)
-for (name in names(cols)) {
-  map <- zlayer(map, regions[regions$name == name, ],
-    fill = cols[[name]], alpha = .68,
-    colour = "#503932", width_mm = .14, label = name
-  )
-}
+map <- zlayer(map, regions, id = "volcanoes", feature = "name",
+  fill_by = "name", scale = cols, alpha = .68,
+  colour = "#503932", width_mm = .14
+)
 fault <- lines$Type == "normal fault"
 map <- map |>
   zlayer(lines[lines$Type == "shoreline", ], colour = "#283C3C", width_mm = .24) |>
@@ -72,6 +70,7 @@ map <- map |>
   ) |>
   znames(regions,
     labels = "name", id = "name", kind = "relief", size = 11,
+    offset = rbind(Kohala = c(-2, 5)),
     colour = "#302526", halo = "#FAF2DE", leader = FALSE
   )
 
@@ -79,7 +78,7 @@ map <- map |>
 section <- zprofile(map,
   x = c(145000, 340000), y = c(2200000, 2110000),
   spacing = 500, datum = "EGM2008", exaggeration = 5,
-  layers = c(names(cols), "Normal fault", "Concealed fault")
+  layers = c("volcanoes", "Normal fault", "Concealed fault")
 )
 print(section$intersections)
 print(range(section$transect$value))
@@ -89,7 +88,7 @@ art <- zsheet(map, "Across the island of Hawaiʻi",
   subtitle = "03     /     VOLCANIC TERRAIN      •      SURFACE PROFILE AND FAULT TRACES",
   ticks = 25000, key = "auto", scale = 800000, profile_mm = 94,
   accent = "#9A4326",
-  caption = "NOAA ETOPO 2022   /   500 m grid    •    Sherrod et al., USGS SIM 3143    •    WGS 84 / UTM 5N    •    Surface colours indicate volcanoes. Short strokes mark intersections with faults."
+  caption = "NOAA ETOPO 2022   /   500 m grid    •    Sherrod et al., USGS SIM 3143    •    WGS 84 / UTM 5N    •    Fault crossings have solid ticks. Open circles mark concealed faults."
 )
 zsave(art, "hawaii-profile.png", 297, 420, dpi = 155)
 proof <- zsave(art, "hawaii-profile.pdf", 297, 420, dpi = 400, layout_report = TRUE)

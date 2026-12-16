@@ -41,7 +41,7 @@ LINKS=[
  ('To reproduce the seven figures, first download the map layers with `zearth_data(10, layers = c("land", "rivers", "coast"), cache = "CACHE", download = TRUE)`. Then run `Rscript code/gallery05.R CACHE`, `Rscript code/geology05.R` and `Rscript code/symbols.R`. You will need **heatwaveR**, **heatwave3** and **vegan**, as well as the optional packages for maps and graphics.','Every figure in the [gallery](gallery/index.html) has its own R script. You will need **heatwaveR** for the heatwaves and **vegan** for the dune meadows, as well as the optional packages for maps and graphics.'),
 ]
 text=(pkg/'GUIDE.md').read_text()
-text=Path('source/start.md').read_text()+'\n'+text[text.index('## Publication widths'):text.index('## Reproduce the gallery')]
+text=Path('source/start.md').read_text()+'\n'+text[text.index('## Four views of ocean temperature'):text.index('## Reproduce the gallery')]
 text=re.sub(r'The \[comparison with other plotting libraries\].+','See the [design notes](design.html) for a comparison with other plotting packages.',text)
 text=text.split(' See the [five-current figure]')[0]+('\n\n## Climate classes and sites'+text.split('## Climate classes and sites')[1])
 text=text.replace('tools/review/guides21.R','gallery/depth-records.html').replace('tools/review/','code/').replace('man/figures/','img/')
@@ -54,6 +54,8 @@ text=text.replace('[worked example](code/projections.R)','[worked example](galle
 for old,new in LINKS:
     assert text.count(old)==1,old
     text=text.replace(old,new)
+text=text.replace("code/ocean.R","data/ocean.R")
+Path("data/ocean.R").write_bytes((pkg/"tools/review/ocean.R").read_bytes())
 Path("img/grammar.png").write_bytes((pkg/"man/figures/grammar.png").read_bytes())
 Path('source/guide.md').write_text(text.rstrip()+"\n")
 subprocess.run(['Rscript','--vanilla','source/import.R'],check=True)
