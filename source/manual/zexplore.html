@@ -74,7 +74,9 @@ zexport(session, directory)
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
 <td>
-<p>Rectangular field or map from <code>zplot()</code> or <code>zmap()</code>.</p>
+<p>Rectangular field or map from <code>zplot()</code> or <code>zmap()</code>. For a field
+inside a figure, mosaic or layout, choose the view with <code>ztarget()</code>. A
+figure with a single main field needs no target.</p>
 </td></tr>
 <tr><td><code id="series">series</code>, <code id="profiles">profiles</code></td>
 <td>
@@ -171,7 +173,9 @@ list of commands. Apply each with do.call(zaction, c(list(s), command)).</p>
 <h3>Value</h3>
 
 <p>A session with the current panel, inspection and edit history.
-<code>zviews()</code> returns a printable mosaic. <code>zrecipe()</code> returns reusable
+<code>zviews()</code> returns a printable mosaic. For a field inside a figure,
+<code>zviews()</code> returns the whole figure with the edits and selections, followed by any linked
+series, profile or transect. <code>zrecipe()</code> returns reusable
 edits and <code>zexport()</code> writes an offline copy of the supplied arrays
 with an R script. Share the directory only when redistribution is permitted.
 </p>
@@ -184,11 +188,13 @@ s &lt;- zexplore(zplot(a[,,1]),series=a,source="Five sample grids")
 s &lt;- zaction(s,"select",x=2,y=1)
 s$inspection
 zviews(s)
+fig &lt;- zfigure(zplot(a[,,1]),zplot(a[,,5]),ncol=2)
+zviews(zaction(zexplore(ztarget(fig,"2")),"select",x=2,y=1))
 zrecipe(s, selections = TRUE)
 zexport(s, tempfile())
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.5.0.9001 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.0.0 ]</div></main>
 
 </div>
 </body></html>

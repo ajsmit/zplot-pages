@@ -34,7 +34,8 @@ and apply the same order to both axes.
   columns = TRUE,
   symmetric = FALSE,
   method = "complete",
-  ...
+  ...,
+  margins = FALSE
 )
 </code></pre>
 
@@ -62,21 +63,29 @@ and apply the same order to both axes.
 <td>
 <p>Options for <code>zplot()</code>.</p>
 </td></tr>
+<tr><td><code id="margins">margins</code></td>
+<td>
+<p>Draw the trees beside the matrix. Each leaf is level with the
+centre of its row or column. The margins have no height scale, so draw the
+tree with <code>ztree()</code> when the merge heights need an axis.</p>
+</td></tr>
 </table>
 
 
 <h3>Value</h3>
 
-<p>A field with source permutations in order and trees in trees.
+<p>A field with source permutations in order and trees in trees. With
+<code>margins = TRUE</code>, a layout with the field as its main view.
 </p>
 
 
 <h3>Examples</h3>
 
 <pre><code class='language-R'>zcluster(as.matrix(mtcars[1:6,1:5]))
+zcluster(as.matrix(scale(mtcars[1:12, 1:5])), margins = TRUE)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.5.0.9001 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.0.0 ]</div></main>
 
 </div>
 </body></html>

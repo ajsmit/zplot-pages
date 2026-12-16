@@ -108,7 +108,7 @@ for i,l in enumerate(lessons):
     sections = l[13] if len(l) > 13 else []
     extra = ''
     if sections:
-        setup = ('<p class="fine"><a href="../design.html#installation">Install zplot 1.5.0</a> to run the full lesson. '
+        setup = ('<p class="fine"><a href="../design.html#installation">Install zplot 2.0.0</a> to run the full lesson. '
                  'Jump to <a href="#comparisons">choosing panels</a> or <a href="#meridian">the OSTIA time series</a>.</p>')
         extra = '<h2 id="comparisons">Compare stations, maps and profiles</h2>'
         extra += markdown('''How would you choose stations to measure the speed of the patch? We can keep the same dates for each station and draw all the records with one call to `zplot()`.
@@ -126,7 +126,7 @@ for i,l in enumerate(lessons):
 Use `zfigure()` to arrange plots you made separately, as we did with the map and the time series above.
 
 Run the examples in order with the array `a` and coordinates `xy` from above. For the [Angola–Benguela front](#meridian), you can start with `library(zplot)` and the **rzarr** package. The two locator maps also need **sf** and **maps**.''')
-        extra += '<details><summary>Install zplot 1.5.0 for these comparisons</summary>'
+        extra += '<details><summary>Install zplot 2.0.0 for these comparisons</summary>'
         extra += markdown("With access to the private repository, run the following code in a fresh R session. The [setup instructions](../design.html#installation) explain how to install **remotes** and **Rcpp**.")
         extra += code(f'''remotes::install_github(
   "ajsmit/zplot", ref = "{package["revision"]}", upgrade = "never"
@@ -185,7 +185,7 @@ for section,(title,note) in meta.items():
         if k in ('latex-maths','texture-fills','marker-joins'):
             anchor = {'latex-maths':'latex-maths', 'texture-fills':'patterned-fills',
                       'marker-joins':'join-lines-to-symbols'}[k]
-            extra += '<p>Use the <a href="../design.html#development-version">development version of zplot</a>. See the <a href="../strokes.html#'+anchor+'">settings and examples</a>.</p>'
+            extra += '<p>See the <a href="../strokes.html#'+anchor+'">settings and examples</a>.</p>'
             extra += '<div class="tools">'+download('print/'+k+'.pdf','Publication PDF')+download('print/'+k+'.svg','SVG')+'</div>'
         if k in ('bezier-links','math-labels'):
             extra += '<div class="tools">'+download('print/'+k+'.pdf','Publication PDF')+download('print/'+k+'.svg','SVG')+'</div>'
@@ -235,7 +235,7 @@ for path in Path('source/manual').glob('*.html'):
         if name in exports: aliases[name]=(title,content)
 assert set(aliases)==set(exports),set(exports)-set(aliases)
 ref=intro('Reference   /   '+package['version'],'R functions','Use these pages when you know the name of a function and want to check its arguments, default settings or the object that it returns. The package guide explains how the functions work together, with longer examples.')
-ref+='<p>The <a href="../design.html#development-version">development version</a> adds <a href="ztex.html">LaTeX maths</a>, <a href="ztexture.html">patterned fills</a> and <a href="../gallery/marker-joins.html">symbol joins</a>.</p>'
+ref+='<p>See <a href="zpage.html">publication sizes</a>, <a href="ztex.html">LaTeX maths</a>, <a href="ztexture.html">patterned fills</a> and <a href="../gallery/marker-joins.html">symbol joins</a>.</p>'
 ref+='<a class="button" href="../guide.html">Open the package guide →</a>'+search([],f'Search all {len(exports)} functions')
 for name in exports:
     title,content=aliases[name]
@@ -247,12 +247,8 @@ for name in exports:
             related+=f'<li><a href="../{sub}/{key}.html">{esc(e["title"])}</a></li>'
     if name in ('zmark', 'zstrokes', 'zdraw'):
         related += '<li><a href="../gallery/bezier-links.html">Join symbols with Bézier paths</a></li>'
-    if name in ('ztex','ztexture','zaxes','zclasses','zdistribution','zmark','znames'):
-        content = '<p class="callout">LaTeX maths and patterned fills require the <a href="../design.html#development-version">development version</a>.</p>' + content
     if name in ('zstrokes','zgroups','zstyle'):
         related += '<li><a href="../gallery/marker-joins.html">Join lines to symbol outlines at two print widths</a></li>'
-    if name in ('zstrokes','zgroups'):
-        content = '<p class="callout">Use the <a href="../design.html#development-version">development version</a> for marker spacing and outline joins.</p>' + content
     if name in ('ztex','zlabel','zaxes','zclasses','zfigure','zgroups','zmark','znames'):
         related += '<li><a href="../gallery/latex-maths.html">Write LaTeX maths in a tidal graph</a></li>'
     if name in ('ztexture','zdistribution','zgroups','zmark'):
@@ -283,7 +279,7 @@ for name in exports:
                     '<li><a href="../guide.html#reuse-plot-settings">Reuse plot settings</a></li>'
                     '<li><a href="../tutorials/t03.html#comparisons">Compare stations in Lesson 3</a></li>')
     if name == 'zplot':
-        related += '<li><a href="../tutorials/t03.html#comparisons">Compare station records and profiles in Lesson 3 (1.5.0)</a></li>'
+        related += '<li><a href="../tutorials/t03.html#comparisons">Compare station records and profiles in Lesson 3 (2.0.0)</a></li>'
     if related: related='<h3>Worked examples</h3><ul>'+related+'</ul>'
     page(f'reference/{name}.html',name+'()',f'<article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>{name}()</h1><p class="lead">{title}</p>{content}{related}</article>','Reference')
     ref+=f'<a class="refrow" data-search="{esc((name+" "+title).lower())}" href="{name}.html"><code>{name}()</code><span>{title}</span></a>'

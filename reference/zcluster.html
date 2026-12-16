@@ -22,7 +22,8 @@ and apply the same order to both axes.
   columns = TRUE,
   symmetric = FALSE,
   method = "complete",
-  ...
+  ...,
+  margins = FALSE
 )
 </code></pre>
 
@@ -50,21 +51,29 @@ and apply the same order to both axes.
 <td>
 <p>Options for <code>zplot()</code>.</p>
 </td></tr>
+<tr><td><code id="margins">margins</code></td>
+<td>
+<p>Draw the trees beside the matrix. Each leaf is level with the
+centre of its row or column. The margins have no height scale, so draw the
+tree with <code>ztree()</code> when the merge heights need an axis.</p>
+</td></tr>
 </table>
 
 
 <h3>Value</h3>
 
-<p>A field with source permutations in order and trees in trees.
+<p>A field with source permutations in order and trees in trees. With
+<code>margins = TRUE</code>, a layout with the field as its main view.
 </p>
 
 
 <h3>Examples</h3>
 
 <pre><code class='language-R'>zcluster(as.matrix(mtcars[1:6,1:5]))
+zcluster(as.matrix(scale(mtcars[1:12, 1:5])), margins = TRUE)
 </code></pre>
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e040.html">Grouping correlated variables</a></li></ul></article></main>
-<footer><span>zplot 1.5.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><title>R: Add a spatial layer to a geographic field</title>
+<!DOCTYPE html><html><head><title>R: Add a spatial layer to a map</title>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
@@ -16,12 +16,17 @@ function processMathHTML() {
 
 <table style="width: 100%;"><tr><td>zlayer {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
 
-<h2>Add a spatial layer to a geographic field</h2>
+<h2>Add a spatial layer to a map</h2>
 
 <h3>Description</h3>
 
-<p>Add stations, survey tracks or filled polygons over a longitude and
-latitude field. Layers appear in call order above the field and its
+<p>Add stations, survey tracks or filled polygons over a map. The map may be a
+field or a set of stations in longitude and latitude, a projected grid with a
+<code>crs</code>, or a survey grid described with <code>zdeclare()</code>. Coordinates are
+transformed to the reference system of the map. A local survey grid has no
+relation to Earth coordinates, so its layers must use the survey coordinates.
+A vertical section has no second horizontal axis and accepts no spatial
+layers. Layers appear in call order above the field and its
 contours. A polygon can cover missing-data hatching over land while
 leaving water visible through holes. Use <code>coast = FALSE</code> in <code>zmap()</code>
 when supplying a coastline of your choice. Points use the location of
@@ -63,7 +68,7 @@ between consecutive vertices. Split pole-enclosing polygons in advance.
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
 <td>
-<p>A longitude and latitude field from <code>zplot()</code> or <code>zmap()</code>.</p>
+<p>A map from <code>zplot()</code> or <code>zmap()</code>.</p>
 </td></tr>
 <tr><td><code id="data">data</code></td>
 <td>
@@ -87,7 +92,8 @@ Rows retain their order. Missing coordinate pairs interrupt a track.</p>
 <tr><td><code id="source_crs">source_crs</code></td>
 <td>
 <p>Coordinate reference system of the added layer, required
-for tables and geometry without a declared reference system.</p>
+for tables and geometry without a declared reference system. Omit for a
+local survey grid.</p>
 </td></tr>
 <tr><td><code id="label">label</code></td>
 <td>
@@ -146,7 +152,7 @@ in the same layer. A warning reports labels that do not fit.</p>
 
 <h3>Value</h3>
 
-<p>A field panel with a list of spatial layers in <code>layers</code>.
+<p>A panel with a list of spatial layers in <code>layers</code>.
 </p>
 
 
@@ -160,7 +166,7 @@ in the same layer. A warning reports labels that do not fit.</p>
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.5.0.9001 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.0.0 ]</div></main>
 
 </div>
 </body></html>

@@ -31,7 +31,7 @@ panels selected from NetCDF or Zarr with <code>zplot()</code>. Use Gregorian dat
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zevents(events, daily = NULL, cold = FALSE, units = "°C")
+<pre><code class='language-R'>zevents(events, daily = NULL, cold = FALSE, units = "°C", method = NULL)
 </code></pre>
 
 
@@ -54,6 +54,12 @@ panels selected from NetCDF or Zarr with <code>zplot()</code>. Use Gregorian dat
 <td>
 <p>Temperature units.</p>
 </td></tr>
+<tr><td><code id="method">method</code></td>
+<td>
+<p>Optional named list describing the detection with any of
+<code>climatology</code>, <code>threshold</code>, <code>minimum_duration</code>, <code>gap_rule</code> and <code>detection</code>.
+<code>zdescribe()</code> reports each missing entry as unknown.</p>
+</td></tr>
 </table>
 
 
@@ -72,7 +78,7 @@ e &lt;- data.frame(site = "A", depth = 5, event_no = 1, lon = 2, lat = 2,
 events &lt;- zevents(e, d, cold = TRUE)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.5.0.9001 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.0.0 ]</div></main>
 
 </div>
 </body></html>

@@ -21,7 +21,8 @@ function processMathHTML() {
 <h3>Description</h3>
 
 <p>Components always describe motion towards the destination. Bearings are
-clockwise from north and describe the origin when from is TRUE. Barbs
+clockwise from north. State with <code>bearing_type</code> whether they describe the
+origin or the destination. Bearings in <code>zbarbs()</code> describe the origin. Barbs
 point into the wind. One pennant represents 50 knots, a full barb 10 and
 a short barb 5. Rounding uses the nearest five knots with ties upwards.
 </p>
@@ -37,7 +38,7 @@ a short barb 5. Rounding uses the nearest five knots with ties upwards.
   y = NULL,
   speed = NULL,
   bearing = NULL,
-  from = FALSE,
+  bearing_type = NULL,
   angle = 0,
   stagger = c("centres", "faces"),
   reference = 1,
@@ -46,8 +47,7 @@ a short barb 5. Rounding uses the nearest five knots with ties upwards.
   colour = "#183D50",
   units = "m/s",
   constant = FALSE,
-  key = TRUE,
-  bearing_type = NULL
+  key = TRUE
 )
 
 zbarbs(
@@ -90,9 +90,11 @@ zbarbs(
 <td>
 <p>Alternative speeds and directions in degrees.</p>
 </td></tr>
-<tr><td><code id="from">from</code></td>
+<tr><td><code id="bearing_type">bearing_type</code></td>
 <td>
-<p>Interpret supplied bearings as origins and draw towards origins.</p>
+<p>Use &quot;from&quot; for wind origins and &quot;to&quot; for destinations.
+Arrows show motion in either case. Without this argument, bearings
+in <code>zvectors()</code> describe the destination.</p>
 </td></tr>
 <tr><td><code id="angle">angle</code></td>
 <td>
@@ -126,11 +128,6 @@ zbarbs(
 <td>
 <p>Draw the reference arrow.</p>
 </td></tr>
-<tr><td><code id="bearing_type">bearing_type</code></td>
-<td>
-<p>Use &quot;from&quot; for wind origins and &quot;to&quot; for destinations.
-Arrows show motion in either case. Omit for the legacy convention.</p>
-</td></tr>
 <tr><td><code id="hemisphere">hemisphere</code></td>
 <td>
 <p>Feather side for winds on a non-geographic diagram.</p>
@@ -161,7 +158,7 @@ zvectors(p, u, v, units = "m/s")
 zbarbs(p, u, v, units = "m/s")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.5.0.9001 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.0.0 ]</div></main>
 
 </div>
 </body></html>

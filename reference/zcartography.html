@@ -49,17 +49,23 @@ the lobes of <code>zinterrupt()</code>.</p>
 </td></tr>
 <tr><td><code id="north">north</code></td>
 <td>
-<p>True north, grid north or no arrow.</p>
+<p>True north, grid north or no arrow. The arrow of true north is
+omitted where this direction turns by more than 30 degrees across the map,
+unless you state <code>at</code>. Magnetic north is not calculated.</p>
 </td></tr>
 <tr><td><code id="scale_km">scale_km</code></td>
 <td>
-<p>Length of the scale bar in kilometres. A warning indicates
-more than 10 percent variation in local horizontal scale across sampled
-positions in the visible map.</p>
+<p>Length of the scale bar in kilometres, measured along the
+horizontal direction of the page from <code>at</code>. Where the local scale varies by
+more than 10 percent across the visible map, a warning appears and the label
+gives the latitude and longitude of the bar. Where the scale varies by more
+than 25 percent, as on most world maps, the bar is omitted unless you state <code>at</code>.</p>
 </td></tr>
 <tr><td><code id="at">at</code></td>
 <td>
-<p>Longitude and latitude of the scale origin.</p>
+<p>Longitude and latitude of the scale origin and north arrow. In a
+figure with several maps, the guides appear on the maps that contain this
+location. A map inset at a different scale needs guides of its own.</p>
 </td></tr>
 <tr><td><code id="frame">frame</code></td>
 <td>
@@ -122,6 +128,6 @@ metric grid alone.</p>
 </code></pre>
 
 <h3>Worked examples</h3><ul><li><a href="../gallery/boundaries.html">Draw geographic and metric grids along the Cape coast</a></li></ul></article></main>
-<footer><span>zplot 1.5.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

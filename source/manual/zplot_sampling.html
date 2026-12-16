@@ -35,7 +35,8 @@ are stored. Omitted settings keep their usual plotting defaults.
   time_step = NULL,
   tolerance = NULL,
   max_cells = NULL,
-  block_cells = NULL
+  block_cells = NULL,
+  reduce = NULL
 )
 </code></pre>
 
@@ -98,6 +99,17 @@ Returning FALSE cancels before fetching the block.
 Coordinate vectors, storage chunks and calculations inside the source
 can require additional memory. The retained panel must fit in memory.</p>
 </td></tr>
+<tr><td><code id="reduce">reduce</code></td>
+<td>
+<p>Combine one dimension before plotting, as in
+<code>list(time = "mean")</code>. Choose <code>"mean"</code>, <code>"sum"</code>, <code>"min"</code> or <code>"max"</code>. A longer
+form adds weights and a minimum fraction of valid weight, for example
+<code>list(time = list("mean", weights = "bounds", support = 0.8))</code>. Supply one
+weight per selected position, or <code>"bounds"</code> to weight by the recorded
+interval of each position. The default support is 0.5. A weighted mean
+divides by the weights of finite values. The source is read in blocks.
+Counts, coverage and the coordinates remain in <code>reduction</code>.</p>
+</td></tr>
 </table>
 
 
@@ -109,11 +121,14 @@ can require additional memory. The retained panel must fit in memory.</p>
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>preview &lt;- zplot_sampling(sample = c(y = 40, x = 30), summary = "mean")
+<pre><code class='language-R'>monthly &lt;- array(1:24, c(3, 4, 2))
+zplot(monthly, coords = list(lat = 1:3, lon = 10:13, month = 1:2),
+      reduce = list(month = "mean"))
+preview &lt;- zplot_sampling(sample = c(y = 40, x = 30), summary = "mean")
 zplot(volcano, sampling = preview)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.5.0.9001 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.0.0 ]</div></main>
 
 </div>
 </body></html>

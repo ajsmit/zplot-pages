@@ -1,0 +1,86 @@
+<!DOCTYPE html><html><head><title>R: Describe the views in a figure</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zdescribe {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Describe the views in a figure</h2>
+
+<h3>Description</h3>
+
+<p><code>zdescribe()</code> reports what each view in a figure shows. The description gives
+the kind of view (a map or a plot), the meaning of both axes, the spatial
+reference, the area or interval represented by each value, and any
+transformation. Every classification names its basis. A <code>declared</code> fact was
+supplied by you or fixed by a recipe such as <code>zrose()</code>. A <code>stored</code> fact comes
+from coordinate metadata. An <code>inferred</code> fact rests only on names such as
+<code>lon</code> and <code>lat</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zdescribe(x)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="x">x</code></td>
+<td>
+<p>Panel, figure, layout, scene, movie or exploration session.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>Drawing code from other packages, added with <code>zcompose()</code>, remains
+<code>unclassified</code>. Any figure containing such a view reports the gap until you
+classify the view with <code>zdeclare()</code>.
+</p>
+
+
+<h3>Value</h3>
+
+<p>A <code>zdescription</code> with the figure <code>body</code> (map, plot, mosaic or
+unclassified), the logical value <code>unclassified</code>, and <code>views</code>, a list named
+by the path of each view. Printing shows one line per view. Use
+<code>as.data.frame()</code> for a table. Each view records the source indices in
+<code>provenance$index</code>, in the order displayed, counting from one.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code>zdeclare()</code> to supply missing facts and <code>zinspect()</code> to examine a
+source before plotting.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>sst &lt;- matrix(1:12, 3)
+m &lt;- zplot(sst, coords = list(lat = c(-14, -16, -18), lon = 11:14))
+zdescribe(m)
+zdescribe(m)$views[[1]]$provenance$index$lat
+zdescribe(zfigure(m, zplot(1:5), ncol = 2))
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.0.0 ]</div></main>
+
+</div>
+</body></html>

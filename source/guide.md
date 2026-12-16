@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "v1.5.0", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "v2.0.0", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
@@ -21,6 +21,24 @@ sites
 If you supply a data frame, **zplot** draws a scatter plot. Use `type = "line"` to join the observations in the order of the rows. The line is broken wherever a measurement is missing.
 
 ![Iris dimensions by species and a daily ozone series with gaps](img/observations.png)
+
+## Publication widths
+
+The two station records below share an axis title. Matching scales allow the upper panel to omit the repeated day labels. Try changing `span` to 2 to see the effect of a full page width.
+
+```r
+temperature <- cbind(Bay = c(17, 18, 19, 21, 20), Cape = c(16, 17, 18, 19, 21))
+dimnames(temperature) <- list(day = 1:5, site = c("Bay", "Cape"))
+p <- zplot(temperature, panels_at = list(site = c("Bay", "Cape")),
+           ncol = 1, ylab = "Temperature (°C)") |> zreference(20)
+zsave(p, "stations.png", page = zpage("A4", span = 1), dpi = 300)
+```
+
+For a whole session, use `options(zplot.page = zpage("A4", columns = 2))`. With 17 mm margins and a 6 mm gutter, one column measures 85 mm on A4 or 87.95 mm on Letter paper. Across both columns the available widths are 176 and 181.9 mm respectively. Explicit dimensions take precedence.
+
+For ordinary Cartesian plots, type size varies with panel width. Ordinary points respond to local crowding and the number of visible observations. Measured symbol sizes and explicit choices keep their assigned values. The default gap of 1.8 mm in regular grids excludes space for axes, legends and alignment. Use `options(zplot.adaptive = FALSE)` for fixed defaults. Maps and mixed layouts have separate spacing rules.
+
+For crowded ordinations, save with `label_report = TRUE` to locate omitted names. Try a wider page or prepare an enlarged view of the affected scores. Check the exported figure at publication size.
 
 ## Reuse plot settings
 
@@ -134,13 +152,6 @@ For a Greek letter or a fraction, use an R mathematical expression, e.g. `zlabel
 
 ## LaTeX maths, patterned fills and symbol outlines
 
-The following examples use the development version of zplot. If you have access to the package repository, run this command in a fresh R session.
-
-```r
-remotes::install_github("ajsmit/zplot", ref = "13d6bfebd0b17395d999af11c2f084417abc37ae", upgrade = "never")
-library(zplot)
-```
-
 ### Write equations in labels
 
 The [tidal example](gallery/latex-maths.html) shows two simulated tides with a phase difference of one sixth of a cycle. Use `ztex()` to place an equation in the title, give each station a legend label and mark the phase difference on the graph. Each fraction on the horizontal axis has a separate tick position.
@@ -187,6 +198,107 @@ zplot(hour, temp, group = rep("Surface", length(hour)),
 ```
 
 Use `marker_gap_mm = 0` to join the line to the outline of a closed symbol. A positive value leaves a gap in millimetres along the curve. The [85 mm version](img/marker-joins-85.png) uses a gap of 0.35 mm. To apply outline joins to new panels, set `options(zplot.strokes = zplot::zstrokes(marker_gap = 0))` in your `.Rprofile`. Use `marker_gap_mm = "through"` for a panel with lines through the centres.
+
+## What changed in 2.0.0
+
+Every figure now describes itself. Ask `zdescribe()` what a panel shows and the answer includes the selection, the units, the reference system and the role of each view. The sections below introduce the functions added since 1.5.0. They use small simulated fields, so you can run every example without a download. If you have scripts from an earlier version, start with [moving scripts to version 2.0](#moving-scripts-to-version-20).
+
+```r
+library(zplot)
+lat <- seq(-40, -20, 2)
+lon <- seq(5, 25, 2)
+day <- 1:30
+warming <- function(i, j, k) 28 - abs(lat[i]) / 3 + lon[j] / 10 + sin(k / 5)
+sst <- array(0, c(11, 11, 30), list(lat = lat, lon = lon, day = day))
+sst[] <- warming(slice.index(sst, 1), slice.index(sst, 2), slice.index(sst, 3))
+map <- zplot(sst, at = list(day = 10), units = "degC", label = "Temperature (°C)",
+             title = "Day 10")
+record <- zplot(sst, at = list(lat = -30, lon = 15), xlab = "Day",
+                ylab = "Temperature (°C)", title = "30°S, 15°E")
+fig <- zfigure(map, record, ncol = 2)
+zdescribe(fig)
+```
+
+The printed table has one line per view. The first view is a map, because its axes are latitude and longitude, and the second is a plot. Where zplot has no evidence for a fact, the description contains the word unknown. Supply the missing information with `zdeclare()`, for example `zdeclare(p, crs = "EPSG:32734")` for a grid in metres.
+
+### Draw isolines of a second field
+
+Height contours over temperature are a familiar sight on weather charts. Give `zisolines()` the panel and a second field. The two fields can have different grids, and each keeps its units and levels.
+
+```r
+height <- outer(lat, lon, function(a, b) 1450 + 3 * a + 25 * sin(b / 6))
+height <- zplot(height, coords = list(lat = lat, lon = lon), units = "m",
+                label = "Height")
+chart <- zisolines(map, height, levels = seq(1320, 1420, 20))
+```
+
+Isolines join places with equal values of a continuous quantity. Habitat classes have no intermediate values, so zplot refuses to contour the codes.
+
+### Average before plotting
+
+Use `reduce` to combine days, depths or ensemble members. Here the first ten days become one mean map. The result records how many days contributed to each cell.
+
+```r
+early <- zplot(sst, at = list(day = c(1, 10)), reduce = list(day = "mean"),
+               units = "degC", label = "Mean temperature (°C)",
+               title = "Days 1 to 10")
+```
+
+Months differ in length. When the time axis has recorded bounds, `reduce = list(time = list("mean", weights = "bounds"))` weights each month by its number of days.
+
+### Edit and letter the panels you choose
+
+Each view has a path. In a mosaic, `"1/2"` is the second panel of the first group. `ztarget()` directs later edits to the views you name, and `ztags()` letters the main results in page order. A locator map or a marginal histogram supports another view and receives no letter.
+
+```r
+page <- zmosaic(fig, zjoint(cars$speed, cars$dist, xlab = "Speed", ylab = "Distance"),
+                ncol = 1)
+page <- zreference(ztarget(page, "1/2"), 20, lty = 2)
+page <- ztags(ztarget(page, NULL))
+```
+
+### Compare fields in different units
+
+Two maps can share a colour bar only when the quantity and the units agree. Convert one of the fields first. zplot changes the units in the title and records the conversion in the description of the panel.
+
+```r
+kelvin <- zplot(sst[, , 20] + 273.15, coords = list(lat = lat, lon = lon),
+                units = "K", label = "Temperature (K)", title = "Day 20")
+day20 <- zconvert(kelvin, "degC", function(k) k - 273.15)
+both <- zfigure(map, day20, ncol = 2, share = TRUE)
+```
+
+### Ordinations and trees
+
+![Four panels with temperature and height isolines, a principal component analysis of iris flowers with arrows for the four measurements, a clustering of eight cars by merge height and a small phylogeny with a scale bar](img/grammar.png)
+
+Pass the fitted object to `zordination()`. The axis titles then state each percentage and the total on which the percentage is based. For non-metric scaling the first axis title gives the stress. The method has no variance per axis, so percentages are refused.
+
+A clustering and a phylogeny both look like trees, but the axes differ. The joins of a clustering lie at the dissimilarity where two groups merge. Branches of a phylogram have lengths in units that you state, for example substitutions per site.
+
+```r
+flowers <- zordination(prcomp(iris[1:4], scale. = TRUE), iris$Species,
+                       variables = TRUE, title = "Iris flowers")
+cars8 <- ztree(hclust(dist(scale(mtcars[1:8, 1:4]))), title = "Eight cars")
+abc <- list(edge = rbind(c(4, 5), c(4, 3), c(5, 1), c(5, 2)),
+            tip.label = c("Species A", "Species B", "Species C"),
+            edge.length = c(1, 3, 2, 1.5))
+phylogeny <- ztree(abc, units = "% sequence divergence", title = "Phylogram")
+zsave(ztags(zmosaic(chart, flowers, cars8, phylogeny)), "grammar.png", 190, 170)
+```
+
+In scaling 1, the distances between sites approximate the distances in the analysis. Choose `scaling = 2` when the correlations between variables are the subject. The arrows share one multiplier, which you can find with `zdescribe()` and report in the caption. To place the trees beside a reordered matrix, use `zcluster(x, margins = TRUE)`.
+
+### Inspect one panel of a figure
+
+Select a cell in one map and see the result in the full figure. Choose the field with `ztarget()` and start a session. The marked position appears in that map. When you supply the series, the record for the selected cell appears below the figure.
+
+```r
+session <- zexplore(ztarget(both, "1"), series = sst, time = day)
+session <- zaction(session, "select", x = 15, y = -30)
+session$inspection$value
+zviews(session)
+```
 
 ## What changed in 1.5.0
 
@@ -824,7 +936,7 @@ zmap(speed, projection = "mercator", coast = FALSE) |>
     zframe(interval = 1, label_interval = 2)
 ```
 
-Velocity components show where the water or air is going. Winds are usually reported by the direction from which they come. Supply these bearings to `zbarbs()`, or set `from = TRUE` in `zvectors()`. If the axes of your grid do not point east and north, provide the `angle` between the two directions. Streamlines show the flow at a single moment, so they are not the paths of particles in a changing flow. Their accuracy depends on the integration step, which is in coordinate units or degrees of latitude. Halve the step and see whether the lines change, and use short steps near narrow barriers. The default starting points form a regular grid, so the same streamline may be drawn more than once.
+Velocity components show where the water or air is going. Winds are usually reported by the direction from which they come. Supply these bearings to `zbarbs()`, or set `bearing_type = "from"` in `zvectors()`. If the axes of your grid do not point east and north, provide the `angle` between the two directions. Streamlines show the flow at a single moment, so they are not the paths of particles in a changing flow. Their accuracy depends on the integration step, which is in coordinate units or degrees of latitude. Halve the step and see whether the lines change, and use short steps near narrow barriers. The default starting points form a regular grid, so the same streamline may be drawn more than once.
 
 ![Wind barbs, streamlines, wind rose and sounding](img/weather.png)
 
@@ -880,3 +992,33 @@ zfigure(zflame(events, as.Date(c("2010-11-01", "2011-05-01"))),
 The remaining functions adjust a figure. Add observations and intervals with `zmark()`, change the limits of the axes with `zaxes()`, and edit a panel or layer with `zedit()`. `zgroups()` sets the colour of each group. `zguide()` combines matching keys and `zlink()` gives panels the same range. For a complicated layout, `zmosaic()` accepts figures within figures, unequal widths and empty positions, and `zinset()` adds a small locator map. If you want to edit a small field in an SVG file, use `zeditable()` before saving, and add a `description` for people who use a screen reader.
 
 Every figure in the [gallery](gallery/index.html) has its own R script. You will need **heatwaveR** for the heatwaves and **vegan** for the dune meadows, as well as the optional packages for maps and graphics.
+
+## Moving scripts to version 2.0
+
+Most scripts written for versions 1.0 to 1.5 run without a change. The table below lists every earlier form with a newer equivalent. Where both work, you may keep the earlier form. Version 2.0.0 removes one argument, namely `from` in `zvectors()`, because the same setting reversed velocity components and left bearings unchanged.
+
+Four corrections change the appearance of some maps. A projected grid now has equal units on both axes, so a kilometre east is as long as a kilometre north. A map keeps the correct shape when you change the limits with `zaxes()`. Scale bars and north arrows without a stated location no longer appear on maps where the scale or the direction of north varies widely.
+
+Version 2.0.0 makes two further corrections to existing figures. Contours now pass exactly through data values that equal the level, and a tree without units fills the panel.
+
+| Earlier form | Current form | Since | Status | Note |
+|---|---|---|---|---|
+| `zpanels(a, "time", dates)` | `zplot(a, panels_at = list(time = dates))` | 1.5.0 | Removed | The function was removed in 1.5.0. |
+| `zfigure(zplot(...), zplot(...))` | `zplot(a, panels_at = ) for repeated selections` | 1.5.0 | Both work | Both calls remain. The figure keeps its panels in display order. |
+| `zmark(p, 0, 0, "arrows", ...) over zordination(scores)` | `zordination(fit, variables = TRUE)` | 1.9.0 | Both work | A fitted object adds the percentages and the scaling. |
+| `ztree(ape::as.phylo(hclust(d)))` | `ztree(hclust(d))` | 1.9.0 | Both work | A clustering now has an axis of merge heights. |
+| `zsave(p, file, width = , height = )` | `zsave(p, file, width_mm = , height_mm = )` | 1.5.0 | Both work | Both names are in mm. Supplying both raises an error. |
+| `zmark(size = , width = )` | `zmark(size_mm = , width_mm = )` | 1.5.0 | Both work | Use size in points for text. |
+| `zplot(data, limits = , contours = , ...)` | `zplot(data, scales = zplot_scales(limits = ), appearance = zplot_appearance(contours = ))` | 1.5.0 | Both work | Direct options and grouped settings give the same panel. |
+| `zvectors(u = , v = , from = TRUE)` | `zvectors(u = -u, v = -v)` | 2.0.0 | Removed | Version 1.9 gave a warning before the removal in 2.0.0. |
+| `zvectors(speed = , bearing = , from = TRUE)` | `zvectors(speed = , bearing = , bearing_type = "to")` | 2.0.0 | Removed | The old argument had no effect on bearings. For reported wind origins use bearing_type = "from", which reverses these arrows. |
+| `zfacet(...)$items` | `zfacet(...)$panels` | 1.6.0 | New result | The result is a zfigure. |
+| `readRDS(old_file)` | `zupgrade(readRDS(old_file))` | 1.6.0 | Both work | Saved panels from 1.0 onwards can be drawn. zupgrade() adds the current description. |
+| `figure$panels[[2]]` | `ztarget(figure, "2") and zdescribe(figure)` | 1.8.0 | Both work | Paths also reach views within nested layouts. |
+| `zplot(projected_grid) stretched to the panel` | `zplot(projected_grid) with equal grid units` | 1.9.0 | New result | Use zaxes(p, fixed = FALSE) for the earlier shape. |
+| `zaxes(map, x = , y = ) released the map scale` | `zaxes(map, x = , y = ) keeps the map scale` | 1.9.0 | New result | The latitude correction follows the crop. |
+| `zcartography(world, scale_km = )` | `zcartography(world, scale_km = , at = c(lon, lat))` | 1.9.0 | New result | A scale bar without a location is omitted where the scale varies by more than 25 percent. |
+| `zcartography(polar, north = "true")` | `zcartography(polar, north = "true", at = c(lon, lat))` | 1.9.0 | New result | An arrow without a location is omitted where true north turns by more than 30 degrees. |
+| `zfigure(kelvin, celsius, assume_same_units = TRUE)` | `zfigure(zconvert(kelvin, "degC", f), celsius, share = TRUE)` | 1.8.0 | Both work | Assume equal units only where the metadata are missing. |
+
+The same table is installed with the package, with one runnable example per row. Open it with `read.csv(system.file("policy", "migration.csv", package = "zplot"))`. Figures saved by an earlier version can still be drawn. Apply `zupgrade()` to a copy before you edit the figure, and keep the original file.

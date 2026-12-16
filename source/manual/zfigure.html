@@ -89,6 +89,25 @@ By default each panel retains its stroke settings.</p>
 
 <h3>Details</h3>
 
+<p>Regular Cartesian grids allow 1.8 mm of clear space between panels,
+plus space for axes and legends. Maps allow 3 mm by default. See <code>zpage()</code>
+for print settings and the option to keep fixed sizes. With matching scales,
+only the outer panels show tick labels. The gap from tick ends to labels is 1.3 mm.
+Axis titles are 1.5 mm beyond the space reserved for tick labels.
+Panels with the same vertical axis title share this space if their tick
+labels differ in width by at most 2 mm. A legend starts 2 mm from
+the frame, with 1.5 mm between the sample and its label. The panel title
+sits 1.8 mm above the legend or frame. Distances refer to text boxes
+measured on the output device. <code>zstrokes()</code> can change the tick clearance.
+In a regular grid, unused space around fixed scales goes to the outside
+of the group wherever row and column alignment permits.
+</p>
+<p>Use the same pipe to modify one panel or all panels of a figure.
+<code>zaxes()</code>, <code>zmark()</code>, <code>zreference()</code> and <code>zgroups()</code> apply the supplied
+arguments to every panel. For maps, use <code>zmap()</code>, <code>zlayer()</code> and
+<code>zcartography()</code> in the same way. For a change specific to one panel,
+modify the panel before combining plots or use <code>zedit()</code>.
+</p>
 <p>Each figure contributes its panels in order. The new page uses the supplied
 headings, font and column count. Use <code>zmosaic()</code> to retain the original
 layouts and their figure headings.
@@ -113,7 +132,7 @@ q &lt;- zplot(signal, coords = axes, at = list(x = 2, y = 2))
 zfigure(maps, q, ncol = 2, font = 9)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.5.0.9001 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.0.0 ]</div></main>
 
 </div>
 </body></html>

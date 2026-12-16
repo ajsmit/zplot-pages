@@ -4,11 +4,15 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zreference()</h1><p class="lead">Add a reference line or sampled function to Cartesian axes</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zreference()</h1><p class="lead">Add a reference line or sampled function to Cartesian axes
+Sample in display space across the visible range. Functions and reference
+values use the original data units, even after zooming or transforming axes.</p>
 
 <h3>Description</h3>
 
 <p>Add a reference line or sampled function to Cartesian axes
+Sample in display space across the visible range. Functions and reference
+values use the original data units, even after zooming or transforming axes.
 </p>
 
 
@@ -25,7 +29,7 @@ zreference(plot, intercept = 0, slope = 0, vertical = NULL, ...)
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
 <td>
-<p>Panel with linear Cartesian axes.</p>
+<p>Cartesian panel or figure of Cartesian panels.</p>
 </td></tr>
 <tr><td><code id="fun">fun</code></td>
 <td>
@@ -63,6 +67,6 @@ zreference(p, slope = 1)
 </code></pre>
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e015.html">Residuals at withheld stations</a></li><li><a href="../examples/e028.html">Paired differences</a></li><li><a href="../examples/e029.html">A normal quantile comparison</a></li><li><a href="../examples/e033.html">Residual dependence on wind</a></li></ul></article></main>
-<footer><span>zplot 1.5.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

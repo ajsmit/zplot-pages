@@ -18,12 +18,15 @@ zcluster
 zcoast_labels
 zcompose
 zcontrol
+zconvert
 zcoord
 zcorrelation
 zcurve
 zcyclic
 zdaily
+zdeclare
 zdense
+zdescribe
 zdetail
 zdiagnostics
 zdistribution
@@ -58,6 +61,7 @@ zinset
 zinspect
 zinterrupt
 zinterval
+zisolines
 zjoint
 zlabel
 zlayer
@@ -78,6 +82,7 @@ znorm
 zobjects
 zordination
 zoverlap
+zpage
 zpairs
 zpeaks
 zphase
@@ -116,6 +121,8 @@ zstudio
 zstyle
 zsurface
 zsymbol
+ztags
+ztarget
 zternary
 zterrain
 ztex
@@ -123,6 +130,7 @@ ztexture
 ztransect
 ztree
 zts
+zupgrade
 zvectors
 zviews
 zvolume

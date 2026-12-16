@@ -9,7 +9,8 @@
 <h3>Description</h3>
 
 <p>Components always describe motion towards the destination. Bearings are
-clockwise from north and describe the origin when from is TRUE. Barbs
+clockwise from north. State with <code>bearing_type</code> whether they describe the
+origin or the destination. Bearings in <code>zbarbs()</code> describe the origin. Barbs
 point into the wind. One pennant represents 50 knots, a full barb 10 and
 a short barb 5. Rounding uses the nearest five knots with ties upwards.
 </p>
@@ -25,7 +26,7 @@ a short barb 5. Rounding uses the nearest five knots with ties upwards.
   y = NULL,
   speed = NULL,
   bearing = NULL,
-  from = FALSE,
+  bearing_type = NULL,
   angle = 0,
   stagger = c("centres", "faces"),
   reference = 1,
@@ -34,8 +35,7 @@ a short barb 5. Rounding uses the nearest five knots with ties upwards.
   colour = "#183D50",
   units = "m/s",
   constant = FALSE,
-  key = TRUE,
-  bearing_type = NULL
+  key = TRUE
 )
 
 zbarbs(
@@ -78,9 +78,11 @@ zbarbs(
 <td>
 <p>Alternative speeds and directions in degrees.</p>
 </td></tr>
-<tr><td><code id="from">from</code></td>
+<tr><td><code id="bearing_type">bearing_type</code></td>
 <td>
-<p>Interpret supplied bearings as origins and draw towards origins.</p>
+<p>Use &quot;from&quot; for wind origins and &quot;to&quot; for destinations.
+Arrows show motion in either case. Without this argument, bearings
+in <code>zvectors()</code> describe the destination.</p>
 </td></tr>
 <tr><td><code id="angle">angle</code></td>
 <td>
@@ -114,11 +116,6 @@ zbarbs(
 <td>
 <p>Draw the reference arrow.</p>
 </td></tr>
-<tr><td><code id="bearing_type">bearing_type</code></td>
-<td>
-<p>Use &quot;from&quot; for wind origins and &quot;to&quot; for destinations.
-Arrows show motion in either case. Omit for the legacy convention.</p>
-</td></tr>
 <tr><td><code id="hemisphere">hemisphere</code></td>
 <td>
 <p>Feather side for winds on a non-geographic diagram.</p>
@@ -150,6 +147,6 @@ zbarbs(p, u, v, units = "m/s")
 </code></pre>
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e060.html">Reporting gusts and calm winds</a></li><li><a href="../gallery/label-placement.html">Inspect label placement on a weather map of Iceland</a></li></ul></article></main>
-<footer><span>zplot 1.5.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

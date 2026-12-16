@@ -40,8 +40,8 @@ LINKS=[
  ('The [Western Australian example](code/gallery07.R) compares the event with the results of both packages. Its right column shows','The right column of the [Western Australian example](gallery/linked-scientific.html) shows'),
  ('To reproduce the seven figures, first download the map layers with `zearth_data(10, layers = c("land", "rivers", "coast"), cache = "CACHE", download = TRUE)`. Then run `Rscript code/gallery05.R CACHE`, `Rscript code/geology05.R` and `Rscript code/symbols.R`. You will need **heatwaveR**, **heatwave3** and **vegan**, as well as the optional packages for maps and graphics.','Every figure in the [gallery](gallery/index.html) has its own R script. You will need **heatwaveR** for the heatwaves and **vegan** for the dune meadows, as well as the optional packages for maps and graphics.'),
 ]
-text=(pkg/'README.md').read_text()
-text=text[text.index('## Start with R'):text.index('## Reproduce the gallery')]
+text=(pkg/'GUIDE.md').read_text()
+text=Path('source/start.md').read_text()+'\n'+text[text.index('## Publication widths'):text.index('## Reproduce the gallery')]
 text=re.sub(r'The \[comparison with other plotting libraries\].+','See the [design notes](design.html) for a comparison with other plotting packages.',text)
 text=text.split(' See the [five-current figure]')[0]+('\n\n## Climate classes and sites'+text.split('## Climate classes and sites')[1])
 text=text.replace('tools/review/','code/').replace('man/figures/','img/')
@@ -49,11 +49,11 @@ text=text.replace('https://github.com/ajsmit/rzarr','https://ajsmit.github.io/rz
 text=text.replace('Install **sf** and **Shiny**, and run `source("code/explorer.R")` from the checkout.', 'Install **sf** and **Shiny**, run `source("code/explorer.R")` in your copy of the website repository, and then run `print(zstudio(example_session))`.')
 package=json.loads(Path("source/package.json").read_text())
 revision=package["revision"]
-text=text.replace('ref = "stroke-profiles"',f'ref = "{package["development"]}"')
-text=text.replace('remotes::install_github("ajsmit/zplot", upgrade',f'remotes::install_github("ajsmit/zplot", ref = "{revision}", upgrade')
+text=text.replace('@revision',revision)
 text=text.replace('[worked example](code/projections.R)','[worked example](gallery/projections.html)')
 for old,new in LINKS:
     assert text.count(old)==1,old
     text=text.replace(old,new)
+Path("img/grammar.png").write_bytes((pkg/"man/figures/grammar.png").read_bytes())
 Path('source/guide.md').write_text(text.rstrip()+"\n")
 subprocess.run(['Rscript','--vanilla','source/import.R'],check=True)

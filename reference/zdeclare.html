@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zdeclare() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zdeclare()</h1><p class="lead">Declare facts that the data cannot supply</p>
+
+<h3>Description</h3>
+
+<p>Coordinates and names often leave the meaning of a figure open. Use
+<code>zdeclare()</code> to state whether a view is a map or a plot, to supply a
+coordinate reference system, to describe a local survey grid, or to record
+how a supplied interval was calculated. A declaration takes priority over
+inference. A declaration that contradicts stored metadata is rejected, and
+the stored value must then be corrected at the source.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zdeclare(
+  plot,
+  kind = NULL,
+  crs = NULL,
+  local = NULL,
+  role = NULL,
+  id = NULL,
+  convention = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>Panel or scene. <code>role</code> and <code>id</code> also accept figures and layouts.</p>
+</td></tr>
+<tr><td><code id="kind">kind</code></td>
+<td>
+<p><code>"map"</code> or <code>"plot"</code>. A map needs longitude and latitude, a <code>crs</code>
+or a <code>local</code> reference.</p>
+</td></tr>
+<tr><td><code id="crs">crs</code></td>
+<td>
+<p>Coordinate reference system understood by sf, for example
+<code>"EPSG:32734"</code>. The sf package is required.</p>
+</td></tr>
+<tr><td><code id="local">local</code></td>
+<td>
+<p>Named list describing a survey grid, with <code>origin</code> (text),
+<code>bearing</code> (degrees clockwise from north for the positive y axis) and
+<code>units</code>.</p>
+</td></tr>
+<tr><td><code id="role">role</code></td>
+<td>
+<p>Role of the view within a figure, one of <code>"main"</code>, <code>"locator"</code>,
+<code>"detail"</code>, <code>"marginal"</code> or <code>"auxiliary"</code>.</p>
+</td></tr>
+<tr><td><code id="id">id</code></td>
+<td>
+<p>Short identifier that remains with the view after rearrangement.</p>
+</td></tr>
+<tr><td><code id="convention">convention</code></td>
+<td>
+<p>Named list of statistical conventions, for example
+<code>list(interval = "credible", level = 0.95)</code>. Entries fill gaps marked
+<code>"unknown"</code> by a recipe and cannot replace a recorded value.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>The object with the declared facts. <code>zdescribe()</code> reports each fact.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>quadrat &lt;- zplot(matrix(1:12, 3), coords = list(y = 1:3, x = 1:4))
+zdescribe(quadrat)$body
+quadrat &lt;- zdeclare(quadrat, local = list(origin = "South-west peg",
+                                          bearing = 12, units = "m"))
+zdescribe(quadrat)$body
+bounds &lt;- zribbon(1:5, 2:6, 1:5, 3:7)
+bounds &lt;- zdeclare(bounds, convention = list(interval = "credible", level = 0.9))
+zdescribe(bounds)$views[[1]]$convention$level
+</code></pre>
+
+</article></main>
+<footer><span>zplot 2.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

@@ -138,7 +138,7 @@ For Greek letters, italic variables or fractions you can supply an R mathematica
 
 [PDF](print/latex-maths.pdf) · [SVG](print/latex-maths.svg) · [R script](code/latex-maths.R)
 
-For this example and the patterned fills below, install the [development version](design.html#development-version). The optional **latex2exp** package converts LaTeX notation to R mathematical expressions. You can use fractions and Greek letters without installing TeX. Run `latex2exp::latex2exp_supported()` to check which commands are available.
+For this example and the patterned fills below, install the [release](design.html#installation). The optional **latex2exp** package converts LaTeX notation to R mathematical expressions. You can use fractions and Greek letters without installing TeX. Run `latex2exp::latex2exp_supported()` to check which commands are available.
 
 Use [ztex()](reference/ztex.html) to mix ordinary text and maths. Enclose the maths in dollar signs. R raw strings preserve the backslashes in commands such as `\eta` and `\frac`.
 
@@ -165,7 +165,7 @@ For a station label with an automatic position, use [znames()](reference/znames.
 
 [PDF](print/texture-fills.pdf) · [SVG](print/texture-fills.svg) · [R script](code/texture-fills.R)
 
-The [development version](design.html#development-version) includes [ztexture()](reference/ztexture.html). Use the same texture for a group wherever the group appears. In the kelp example, dots identify blades from 5 m depth in all three panels. The symbols in the legend have the same size and pattern as the points in the graph.
+[zplot 2.0.0](design.html#installation) includes [ztexture()](reference/ztexture.html). Use the same texture for a group wherever the group appears. In the kelp example, dots identify blades from 5 m depth in all three panels. The symbols in the legend have the same size and pattern as the points in the graph.
 
 ```r
 library(zplot)
@@ -186,7 +186,7 @@ Spacing and line width refer to millimetres on the page. For dots, `size_mm` set
 
 [180 mm PDF](print/marker-joins.pdf) · [SVG](print/marker-joins.svg) · [R script for both widths](code/marker-joins.R)
 
-The [development version](design.html#development-version) lets you choose where a line ends at each symbol. Look at the hatched diamonds. On the left, the line crosses the hatching. On the right, the line ends at the diamond outline. The grid remains visible through the transparent centres in both panels.
+[zplot 2.0.0](design.html#installation) lets you choose where a line ends at each symbol. Look at the hatched diamonds. On the left, the line crosses the hatching. On the right, the line ends at the diamond outline. The grid remains visible through the transparent centres in both panels.
 
 For a dense record, choose how frequently to draw a symbol with [zgroups()](reference/zgroups.html). In the [temperature example](gallery/marker-joins.html) the line follows simulated measurements at 15-minute intervals. With `marker_every = 12`, the symbols appear three hours apart. After a missing value or a time break, the count starts again. The first and last observations of each continuous run always have a symbol.
 
@@ -214,7 +214,7 @@ To use outline joins in new panels, add `marker_gap = 0` to your [zstrokes()](re
 
 ## Set personal defaults
 
-Use [zplot 1.5.0](design.html#installation) for these examples. After installation, add the following lines to your `.Rprofile` to use serif lettering, lighter ticks on all four sides and curved arrowheads in new panels.
+Use [zplot 2.0.0](design.html#installation) for these examples. After installation, add the following lines to your `.Rprofile` to use serif lettering, lighter ticks on all four sides and curved arrowheads in new panels.
 
 ```r
 options(

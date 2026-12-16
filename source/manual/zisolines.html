@@ -1,0 +1,147 @@
+<!DOCTYPE html><html><head><title>R: Add isolines of a second field</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zisolines {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Add isolines of a second field</h2>
+
+<h3>Description</h3>
+
+<p>Draw lines of equal value from an independent field over a map, section or
+plot. The second field keeps its coordinates, units, levels and key, and may
+use a different grid. Contour levels of the displayed field remain available
+through <code>contours</code> in <code>zplot()</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zisolines(
+  plot,
+  field,
+  levels = NULL,
+  label = NULL,
+  units = NULL,
+  index = NULL,
+  labels = TRUE,
+  colour = "#263843",
+  line = c("solid", "dashed", "dotted"),
+  width = NULL,
+  index_width = NULL,
+  size = 7,
+  interpolate = c("source", "display"),
+  source_crs = NULL,
+  key = TRUE
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>A map, section, scatter plot, ordination or other panel with
+ordinary axes.</p>
+</td></tr>
+<tr><td><code id="field">field</code></td>
+<td>
+<p>A two-dimensional field from <code>zplot()</code>, or a data frame of
+supplied paths with numeric columns <code>level</code>, <code>x</code> and <code>y</code>. An optional <code>id</code>
+column separates lines of the same level.</p>
+</td></tr>
+<tr><td><code id="levels">levels</code></td>
+<td>
+<p>Distinct levels in the units of <code>field</code>. Optional for paths.</p>
+</td></tr>
+<tr><td><code id="label">label</code></td>
+<td>
+<p>Quantity shown in the key. Defaults to the label of <code>field</code>.</p>
+</td></tr>
+<tr><td><code id="units">units</code></td>
+<td>
+<p>Units of the levels. Defaults to the units of <code>field</code>.</p>
+</td></tr>
+<tr><td><code id="index">index</code></td>
+<td>
+<p>Levels drawn with heavier lines and labels.</p>
+</td></tr>
+<tr><td><code id="labels">labels</code></td>
+<td>
+<p>Use <code>TRUE</code> for numeric labels, <code>FALSE</code> for none, a character
+vector with one label per level or a function of the levels.</p>
+</td></tr>
+<tr><td><code id="colour">colour</code></td>
+<td>
+<p>One line colour, or one per level.</p>
+</td></tr>
+<tr><td><code id="line">line</code></td>
+<td>
+<p>Line type, namely <code>"solid"</code>, <code>"dashed"</code> or <code>"dotted"</code>.</p>
+</td></tr>
+<tr><td><code id="width">width</code>, <code id="index_width">index_width</code></td>
+<td>
+<p>Line widths in points of 1/96 inch, as in
+<code>zplot_appearance()</code>. The defaults follow the stroke profile.</p>
+</td></tr>
+<tr><td><code id="size">size</code></td>
+<td>
+<p>Label size in points.</p>
+</td></tr>
+<tr><td><code id="interpolate">interpolate</code></td>
+<td>
+<p>Calculate crossings in the <code>"source"</code> coordinates or
+along the transformed <code>"display"</code> axes.</p>
+</td></tr>
+<tr><td><code id="source_crs">source_crs</code></td>
+<td>
+<p>Coordinate reference system of <code>field</code>, required when a map
+receives supplied paths or projected coordinates without a recorded system.</p>
+</td></tr>
+<tr><td><code id="key">key</code></td>
+<td>
+<p>Draw a key with the quantity and units.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>Crossings are interpolated linearly along the grid of the second field. The
+vertices are then transformed to the axes or projection of the plot. On a
+logarithmic pressure axis, <code>interpolate = "display"</code> calculates the crossings
+in log pressure instead. The two choices give different positions between
+widely spaced levels. Lines stop at missing cells and at gaps in an axis.
+</p>
+
+
+<h3>Value</h3>
+
+<p>A panel with the second field and its levels in <code>isolines</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>sst &lt;- zplot(volcano, label = "Temperature")
+height &lt;- zplot(t(apply(volcano, 1, rev)), label = "Height", units = "m")
+zisolines(sst, height, seq(100, 180, 20))
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.0.0 ]</div></main>
+
+</div>
+</body></html>

@@ -38,7 +38,8 @@ Cairo. Use <code>zeditable()</code> to retain native cell fills and hatching as 
   ...,
   width_mm = NULL,
   height_mm = NULL,
-  label_report = FALSE
+  label_report = FALSE,
+  page = getOption("zplot.page")
 )
 </code></pre>
 
@@ -60,7 +61,10 @@ Cairo. Use <code>zeditable()</code> to retain native cell fills and hatching as 
 </td></tr>
 <tr><td><code id="dpi">dpi</code></td>
 <td>
-<p>Pixels per inch for raster fields and bitmap devices.</p>
+<p>Pixels per inch for raster fields and bitmap devices. Letters below
+about eight pixels can disappear from a bitmap, depending on the font. At
+the default type size use at least 100 dpi for labels with subscripts. A
+warning appears when the tick labels fall below eight pixels.</p>
 </td></tr>
 <tr><td><code id="description">description</code></td>
 <td>
@@ -78,9 +82,16 @@ Cairo. Use <code>zeditable()</code> to retain native cell fills and hatching as 
 <td>
 <p>Set to <code>TRUE</code> to return a data frame of place names, sites,
 contour labels and projected coordinate labels from the export. Panels
-follow drawing order, including insets. Positions are label centres in
+follow drawing order, including insets, and <code>view</code> gives the path listed by
+<code>zdescribe()</code>. Positions are label centres in
 millimetres from the lower left of each plotting area. For skipped labels
 the reason column lists constraints encountered at candidate positions.</p>
+</td></tr>
+<tr><td><code id="page">page</code></td>
+<td>
+<p>Optional <code>zpage()</code> settings for print dimensions and layout.
+The default follows <code>options(zplot.page = ...)</code>. Explicit dimensions
+override the corresponding page dimensions.</p>
 </td></tr>
 </table>
 
@@ -98,7 +109,7 @@ Both results are returned invisibly.
 zsave(zplot(1:5), output)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.5.0.9001 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.0.0 ]</div></main>
 
 </div>
 </body></html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html><html><head><title>R: Convert the units of a panel</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zconvert {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Convert the units of a panel</h2>
+
+<h3>Description</h3>
+
+<p>Fields in different units cannot share a colour bar or an axis. <code>zconvert()</code>
+applies a stated conversion to the measurements, the colour limits and the
+contour levels, and records the change. <code>zdescribe()</code> then lists the original
+units with the other processing steps.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zconvert(plot, units, convert, label = NULL)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>Field, line or scatter panel with measurements on one axis.</p>
+</td></tr>
+<tr><td><code id="units">units</code></td>
+<td>
+<p>New units, for example <code>"degC"</code>.</p>
+</td></tr>
+<tr><td><code id="convert">convert</code></td>
+<td>
+<p>Increasing function of the original values, such as
+<code>function(k) k - 273.15</code>.</p>
+</td></tr>
+<tr><td><code id="label">label</code></td>
+<td>
+<p>Optional new title for the colour bar or measurement axis. By
+default the new units replace the original units in the current title.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A panel in the new units.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>kelvin &lt;- zplot(volcano + 100, label = "Temperature", units = "K")
+celsius &lt;- zconvert(kelvin, "degC", function(k) k - 273.15)
+zdescribe(celsius)$views[[1]]$units
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.0.0 ]</div></main>
+
+</div>
+</body></html>

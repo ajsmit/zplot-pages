@@ -4,17 +4,27 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>ztree()</h1><p class="lead">Draw a rooted phylogenetic tree</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>ztree()</h1><p class="lead">Draw a dendrogram or a phylogenetic tree</p>
 
 <h3>Description</h3>
 
-<p>Draw a rooted phylogenetic tree
+<p>A clustering and a phylogeny state different relations. In a dendrogram, the
+position of a join is the dissimilarity at which two groups merge, so the
+axis shows the merge height. Some linkage methods, such as centroid linkage,
+produce a join below an earlier join. These inversions stay in the drawing,
+and <code>zdescribe()</code> gives their number.
 </p>
 
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>ztree(tree, title = NULL)
+<pre><code class='language-R'>ztree(
+  tree,
+  title = NULL,
+  units = NULL,
+  type = c("auto", "cladogram", "phylogram", "chronogram"),
+  calibration = NULL
+)
 </code></pre>
 
 
@@ -23,27 +33,65 @@
 <table role = "presentation">
 <tr><td><code id="tree">tree</code></td>
 <td>
-<p>List with edge, tip.label and optional edge.length as in phylo.</p>
+<p>Result of <code>stats::hclust()</code> or <code>stats::as.dendrogram()</code>, or a
+rooted tree with <code>edge</code>, <code>tip.label</code> and optional <code>edge.length</code>, as in the
+<code>phylo</code> objects of ape.</p>
 </td></tr>
 <tr><td><code id="title">title</code></td>
 <td>
 <p>Panel title.</p>
 </td></tr>
+<tr><td><code id="units">units</code></td>
+<td>
+<p>Units of the branch lengths, the time axis or the merge height,
+for example <code>"substitutions per site"</code> or <code>"Ma"</code>.</p>
+</td></tr>
+<tr><td><code id="type">type</code></td>
+<td>
+<p>Type of phylogeny. <code>"auto"</code> draws a phylogram when the tree has
+branch lengths. Choose <code>"cladogram"</code> to ignore the lengths.</p>
+</td></tr>
+<tr><td><code id="calibration">calibration</code></td>
+<td>
+<p>Source of the dates of a chronogram.</p>
+</td></tr>
 </table>
+
+
+<h3>Details</h3>
+
+<p>In a phylogeny the branch lengths need a meaning. Without lengths the drawing
+is a cladogram, in which only the branching order is informative. With
+lengths the drawing is a phylogram. Supply the <code>units</code> to add a scale bar. A
+chronogram has a time axis and needs the time units and the calibration,
+because branch lengths alone cannot establish ages.
+</p>
+<p>Rotating two sister branches changes the order of the leaves and leaves the
+relations unchanged. The leaves keep the order of the supplied object.
+</p>
+<p>The height axis names the distance recorded by <code>stats::dist()</code>. Centroid,
+median and <code>ward.D</code> linkages usually take squared distances, which the fitted
+object does not record. State the measure with <code>units</code> for those linkages.
+</p>
 
 
 <h3>Value</h3>
 
-<p>Panel recording branch distances and terminal order.
+<p>Panel recording the node positions and terminal order in <code>tree</code>. A
+warning appears when the leaf names need a taller or wider figure.
 </p>
 
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>ztree(list(edge = rbind(c(3, 1), c(3, 2)), tip.label = c("A", "B")))
+<pre><code class='language-R'>ztree(hclust(dist(scale(mtcars[1:8, 1:4]))))
+tree &lt;- list(edge = rbind(c(4, 5), c(4, 3), c(5, 1), c(5, 2)),
+             tip.label = c("A", "B", "C"), edge.length = c(1, 3, 2, 2))
+ztree(tree, units = "changes per 100 sites")
+ztree(tree, type = "chronogram", units = "Ma", calibration = "Simulated ages")
 </code></pre>
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e076.html">A similarity tree</a></li></ul></article></main>
-<footer><span>zplot 1.5.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

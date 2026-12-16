@@ -4,17 +4,31 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zordination()</h1><p class="lead">Plot site scores with equal ordination distances</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zordination()</h1><p class="lead">Plot an ordination with equal distances on both axes</p>
 
 <h3>Description</h3>
 
-<p>Plot site scores with equal ordination distances
+<p>Supply the fitted object whenever one exists. The panel then takes the axis
+names, the percentages and the stress from the fit, and <code>zdescribe()</code> lists
+the conventions. A plain matrix of scores has no such information, so its
+percentages remain unknown until you state them with <code>explained</code> and <code>basis</code>.
 </p>
 
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zordination(scores, group = NULL, labels = NULL, title = NULL)
+<pre><code class='language-R'>zordination(
+  scores,
+  group = NULL,
+  labels = NULL,
+  title = NULL,
+  axes = 1:2,
+  scaling = 1,
+  variables = FALSE,
+  multiplier = NULL,
+  explained = NULL,
+  basis = NULL
+)
 </code></pre>
 
 
@@ -23,7 +37,9 @@
 <table role = "presentation">
 <tr><td><code id="scores">scores</code></td>
 <td>
-<p>Two-column site score matrix or an object with a points matrix.</p>
+<p>Object from <code>stats::prcomp()</code>, <code>stats::princomp()</code> or
+<code>stats::cmdscale()</code>, a <code>metaMDS</code>, <code>rda</code>, <code>cca</code>, <code>capscale</code> or <code>dbrda</code>
+object from vegan, a list with a <code>points</code> matrix, or a matrix of site scores.</p>
 </td></tr>
 <tr><td><code id="group">group</code></td>
 <td>
@@ -31,27 +47,77 @@
 </td></tr>
 <tr><td><code id="labels">labels</code></td>
 <td>
-<p>Optional site labels.</p>
+<p>Optional site labels. Site and species names share the available
+space. A warning lists labels that cannot fit without overlap. Use
+<code>zsave()</code> with <code>label_report = TRUE</code> to check individual labels, or
+enlarge a crowded region with <code>zaxes()</code> and <code>fixed = TRUE</code>.</p>
 </td></tr>
 <tr><td><code id="title">title</code></td>
 <td>
 <p>Panel title.</p>
 </td></tr>
+<tr><td><code id="axes">axes</code></td>
+<td>
+<p>Two axes to display.</p>
+</td></tr>
+<tr><td><code id="scaling">scaling</code></td>
+<td>
+<p>Scaling 1 or 2 for principal components, redundancy and
+correspondence analyses. Other methods have a single set of site scores.</p>
+</td></tr>
+<tr><td><code id="variables">variables</code></td>
+<td>
+<p><code>TRUE</code> adds the measured variables or species, and
+<code>"constraints"</code> adds the explanatory variables of a constrained analysis.
+A matrix with two columns and row names adds other fitted arrows. Species in
+a correspondence analysis appear as labelled points. Where names are
+crowded, the longest arrows are named first and a warning lists the omissions.</p>
+</td></tr>
+<tr><td><code id="multiplier">multiplier</code></td>
+<td>
+<p>Length of the arrows relative to their scores. By default
+the arrows extend to 80% of the site scores.</p>
+</td></tr>
+<tr><td><code id="explained">explained</code>, <code id="basis">basis</code></td>
+<td>
+<p>Two percentages for supplied scores and the total on
+which the percentages are based, for example <code>"total variance"</code>.</p>
+</td></tr>
 </table>
+
+
+<h3>Details</h3>
+
+<p>Each percentage names its basis. Principal components use the total variance.
+Principal coordinates use the sum of the positive eigenvalues, and
+<code>zdescribe()</code> gives the number and sum of the negative eigenvalues. Redundancy and
+correspondence analyses use the total inertia and identify constrained axes.
+For distance-based analyses the basis follows <code>capscale()</code> or <code>dbrda()</code>.
+Non-metric multidimensional scaling has no variance per axis. The first axis
+title shows the stress and the number of dimensions, and percentages are refused.
+</p>
+<p>In scaling 1, distances between sites approximate the distances in the
+analysis. In scaling 2, angles between variable arrows approximate the
+correlations, and distances between sites are no longer preserved. The
+arrows share one multiplier on both axes. State that multiplier in the
+caption, because the arrow lengths have no scale on the axes.
+</p>
 
 
 <h3>Value</h3>
 
-<p>A scatter panel with equal horizontal and vertical scales.
+<p>A scatter panel with equal horizontal and vertical scales. The scores,
+arrows and multiplier are stored in <code>ordination</code>.
 </p>
 
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zordination(as.matrix(iris[1:20, 1:2]))
+<pre><code class='language-R'>zordination(prcomp(iris[1:4], scale. = TRUE), iris$Species, variables = TRUE)
+zordination(cmdscale(eurodist, eig = TRUE), labels = labels(eurodist))
 </code></pre>
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e038.html">Ordination with group identity</a></li><li><a href="../examples/e071.html">Community composition by management</a></li></ul></article></main>
-<footer><span>zplot 1.5.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

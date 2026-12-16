@@ -14,7 +14,7 @@
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zinset(plot, inset, box = c(0.02, 0.02, 0.35, 0.35))
+<pre><code class='language-R'>zinset(plot, inset, box = c(0.02, 0.02, 0.35, 0.35), role = "auxiliary")
 </code></pre>
 
 
@@ -33,6 +33,12 @@
 <td>
 <p>Left, bottom, width and height as fractions of the panel.</p>
 </td></tr>
+<tr><td><code id="role">role</code></td>
+<td>
+<p>Scientific role of the inset. An <code>"auxiliary"</code> inset supports the
+host. Use <code>"locator"</code> for a map of the study area, <code>"detail"</code> for an
+enlargement or <code>"main"</code> for a separate result.</p>
+</td></tr>
 </table>
 
 
@@ -48,6 +54,6 @@
 </code></pre>
 
 <h3>Worked examples</h3><ul><li><a href="../gallery/aligned.html">Align two global maps with a depth section</a></li></ul></article></main>
-<footer><span>zplot 1.5.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

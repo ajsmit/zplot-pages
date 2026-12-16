@@ -14,7 +14,15 @@
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zlayout(design, ..., widths = NULL, heights = NULL, align = FALSE)
+<pre><code class='language-R'>zlayout(
+  design,
+  ...,
+  widths = NULL,
+  heights = NULL,
+  align = FALSE,
+  roles = NULL,
+  hosts = NULL
+)
 </code></pre>
 
 
@@ -43,6 +51,12 @@ compositions retain their allocated space. Alignment uses the device
 font and preserves map aspect ratios. Allow enough width for labels.
 Supply a complete <code>zfigure()</code> for a row with one shared colour bar.</p>
 </td></tr>
+<tr><td><code id="roles">roles</code>, <code id="hosts">hosts</code></td>
+<td>
+<p>Optional named vectors. <code>roles = c(B = "locator")</code> states
+that B supports another view, and <code>hosts = c(B = "A")</code> names that view. See
+<code>zdeclare()</code> for the roles. Views are main results by default.</p>
+</td></tr>
 </table>
 
 
@@ -61,6 +75,6 @@ zlayout(c("A", "B"), A = pair, B = zplot(colMeans(volcano)), align = TRUE)
 </code></pre>
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e098.html">Two measures of spread</a></li><li><a href="../gallery/aligned.html">Align two global maps with a depth section</a></li></ul></article></main>
-<footer><span>zplot 1.5.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

@@ -19,7 +19,7 @@ panels selected from NetCDF or Zarr with <code>zplot()</code>. Use Gregorian dat
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zevents(events, daily = NULL, cold = FALSE, units = "°C")
+<pre><code class='language-R'>zevents(events, daily = NULL, cold = FALSE, units = "°C", method = NULL)
 </code></pre>
 
 
@@ -42,6 +42,12 @@ panels selected from NetCDF or Zarr with <code>zplot()</code>. Use Gregorian dat
 <td>
 <p>Temperature units.</p>
 </td></tr>
+<tr><td><code id="method">method</code></td>
+<td>
+<p>Optional named list describing the detection with any of
+<code>climatology</code>, <code>threshold</code>, <code>minimum_duration</code>, <code>gap_rule</code> and <code>detection</code>.
+<code>zdescribe()</code> reports each missing entry as unknown.</p>
+</td></tr>
 </table>
 
 
@@ -61,6 +67,6 @@ events &lt;- zevents(e, d, cold = TRUE)
 </code></pre>
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e048.html">An externally supplied warm episode</a></li><li><a href="../examples/e049.html">A cold spell across leap day</a></li><li><a href="../examples/e050.html">Ranking supplied events</a></li></ul></article></main>
-<footer><span>zplot 1.5.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

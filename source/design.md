@@ -62,26 +62,21 @@ A data line in the standard profile is 0.32 mm wide, twice the width of a coastl
 
 ## Installation
 
-The tutorials, atlas and worked examples use zplot 1.5.0. Three gallery examples use the [development version](#development-version). If you have access to the private package repository, the following commands install the release. Run the commands in a fresh R session.
+The current release is **zplot 2.0.0**. If you have access to the private package repository, the following commands install the release. Run the commands in a fresh R session.
 
 ```r
 install.packages(c("remotes", "Rcpp"))
-remotes::install_github("ajsmit/zplot", ref = "v1.5.0", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "v2.0.0", upgrade = "never")
 library(zplot)
-stopifnot("zstrokes" %in% getNamespaceExports("zplot"),
+stopifnot("zpage" %in% getNamespaceExports("zplot"),
           all(c("panels_at", "panels_index") %in% names(formals(zplot))))
 ```
 
-### Development version
+### Publication size
 
-The [tidal graph](gallery/latex-maths.html), [kelp blade lengths](gallery/texture-fills.html) and [temperature curves](gallery/marker-joins.html) use zplot 1.5.0.9001. To reproduce the figures, install the following revision in a fresh R session. Only the tidal graph requires **latex2exp**.
+Use [zpage()](reference/zpage.html) to select one or both columns on A4 or US Letter paper. For regular Cartesian grids, zplot measures the space for labels and legends before adding a clear gap of 1.8 mm. Type size varies with panel width. The size of ordinary points depends on the number and distribution of observations. See the [station example](guide.html#publication-widths) for a one-column export.
 
-```r
-install.packages(c("remotes", "Rcpp", "latex2exp"))
-remotes::install_github("ajsmit/zplot", ref = "13d6bfebd0b17395d999af11c2f084417abc37ae", upgrade = "never")
-library(zplot)
-```
-
+Some illustrations retain the typography and spacing of earlier releases. Use `options(zplot.adaptive = FALSE)` for fixed sizes. The [tidal graph](gallery/latex-maths.html) requires **latex2exp**. The [kelp blade lengths](gallery/texture-fills.html) and [temperature curves](gallery/marker-joins.html) illustrate patterned fills and symbol outlines.
 
 The other packages are optional, and you only need those that your example uses. The following packages are enough for the atlas and most of the exercises.
 
@@ -91,7 +86,7 @@ install.packages(c("ragg", "png", "ncdf4", "sf", "maps", "digest",
                    "tidyverse"))
 ```
 
-The [optional station comparisons in Lesson 3](tutorials/t03.html#comparisons) use **zplot** 1.5.0. The ocean examples in Lesson 3 and the exercises in Lessons 6, 7 and 15 use the example datasets in [**rzarr**](https://ajsmit.github.io/rzarr-pages/). The tutorials and worked examples were tested on macOS with **rzarr** 3.1.2.9008. Some of the scripts in the gallery need additional packages, including **heatwaveR**, **terra**, **rnaturalearth** and **rnaturalearthhires**. The page of each figure lists the packages that the script loads.
+The [optional station comparisons in Lesson 3](tutorials/t03.html#comparisons) use **zplot** 2.0.0. The ocean examples in Lesson 3 and the exercises in Lessons 6, 7 and 15 use the example datasets in [**rzarr**](https://ajsmit.github.io/rzarr-pages/). The tutorials and worked examples were tested on macOS with **rzarr** 3.1.2.9008. Some of the scripts in the gallery need additional packages, including **heatwaveR**, **terra**, **rnaturalearth** and **rnaturalearthhires**. The page of each figure lists the packages that the script loads.
 
 ## Sources
 
@@ -103,4 +98,4 @@ The course follows the teaching approach of BCB744 on [The Tangled Bank](https:/
 
 ### Review status
 
-We ran the tutorials, examples and atlas scripts with the zplot 1.5.0 source archive. The checks included numerical comparisons and inspection of digital proofs. The atlas maps were prepared with AI assistance. Independent reproduction by scientists and the review of printed maps by practising cartographers remain deferred.
+We ran the tutorials, examples and atlas scripts with the zplot 2.0.0 candidate archive. The checks included numerical comparisons and inspection of digital proofs. The atlas maps were prepared with AI assistance. Independent reproduction by scientists and the review of printed maps by practising cartographers remain deferred.

@@ -1,0 +1,86 @@
+<!DOCTYPE html><html><head><title>R: Label the main views of a figure</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>ztags {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Label the main views of a figure</h2>
+
+<h3>Description</h3>
+
+<p>Letters follow the display order, from left to right and from top to bottom.
+Each main result receives one letter. A locator, a marginal histogram and an
+ordinary inset share the letter of their host and receive none. Set the role
+<code>"main"</code> in <code>zinset()</code> or <code>zdeclare()</code> to give an inset a separate letter. A
+figure with a single main view needs no letter and is returned unchanged.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>ztags(x, tags = "a", by = c("view", "group"), format = "(%s)")
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="x">x</code></td>
+<td>
+<p>Figure, mosaic or layout.</p>
+</td></tr>
+<tr><td><code id="tags">tags</code></td>
+<td>
+<p><code>"a"</code>, <code>"A"</code> or <code>"1"</code> for automatic labels, or a character
+vector of labels. Name the labels by path or identifier to label selected
+views. Unnamed labels follow the display order. Use <code>NULL</code> to remove tags.</p>
+</td></tr>
+<tr><td><code id="by">by</code></td>
+<td>
+<p>Label each main <code>"view"</code>, or give one label to each <code>"group"</code>,
+namely each figure supplied to <code>zfigure()</code>, <code>zmosaic()</code> or <code>zlayout()</code>.</p>
+</td></tr>
+<tr><td><code id="format">format</code></td>
+<td>
+<p>Pattern containing <code style="white-space: pre;">&#8288;%s&#8288;</code>, such as <code>"(%s)"</code> or <code>"%s."</code>.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>Letters stay with their views when the figure is rearranged. Call <code>ztags()</code>
+again to assign new letters. Labels that you supply by name are retained,
+and automatic letters skip any label already in use.
+</p>
+
+
+<h3>Value</h3>
+
+<p>The figure with a <code>tag</code> in each labelled view or group.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>fig &lt;- zmosaic(zplot(1:10), zjoint(cars$speed, cars$dist))
+ztags(fig)
+ztags(fig, c("2" = "B"), format = "%s")
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.0.0 ]</div></main>
+
+</div>
+</body></html>

@@ -26,7 +26,7 @@ function processMathHTML() {
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zinset(plot, inset, box = c(0.02, 0.02, 0.35, 0.35))
+<pre><code class='language-R'>zinset(plot, inset, box = c(0.02, 0.02, 0.35, 0.35), role = "auxiliary")
 </code></pre>
 
 
@@ -45,6 +45,12 @@ function processMathHTML() {
 <td>
 <p>Left, bottom, width and height as fractions of the panel.</p>
 </td></tr>
+<tr><td><code id="role">role</code></td>
+<td>
+<p>Scientific role of the inset. An <code>"auxiliary"</code> inset supports the
+host. Use <code>"locator"</code> for a map of the study area, <code>"detail"</code> for an
+enlargement or <code>"main"</code> for a separate result.</p>
+</td></tr>
 </table>
 
 
@@ -59,7 +65,7 @@ function processMathHTML() {
 <pre><code class='language-R'>zinset(zplot(volcano), zplot(1:10))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 1.5.0.9001 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.0.0 ]</div></main>
 
 </div>
 </body></html>

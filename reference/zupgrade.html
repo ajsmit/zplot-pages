@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zupgrade() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zupgrade()</h1><p class="lead">Upgrade a saved figure</p>
+
+<h3>Description</h3>
+
+<p>Figures saved with <code>saveRDS()</code> keep the structure of the zplot version in use
+at the time. <code>zupgrade()</code> returns a copy with the present structure. Facts
+that an older version never recorded, such as the source index of a cell,
+remain unknown. The original object and file stay unchanged, and upgrading a
+current object returns the same object.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zupgrade(x, file = NULL)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="x">x</code></td>
+<td>
+<p>Saved panel, figure, layout, movie or session, or the name of an
+RDS file containing one.</p>
+</td></tr>
+<tr><td><code id="file">file</code></td>
+<td>
+<p>Optional new RDS file for the upgraded copy.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>Read files only from sources that you trust. An R data file can contain code.
+</p>
+
+
+<h3>Value</h3>
+
+<p>The upgraded object, invisibly when <code>file</code> is given. Objects from
+zplot 1.0.0 onwards are supported. A format newer than the installed
+package is rejected.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>old &lt;- zplot(volcano)
+old$saved_format &lt;- NULL
+zdescribe(zupgrade(old))
+</code></pre>
+
+</article></main>
+<footer><span>zplot 2.0.0 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>
