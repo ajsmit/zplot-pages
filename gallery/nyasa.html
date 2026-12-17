@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beneath the water surface · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="paper wide"><span class="tag">Gallery   /   03</span><h1>Beneath the water surface</h1><p class="lead">Seismic survey tracks, lake-floor contours and mapped fault traces beneath a translucent surface on Lake Malawi.</p><figure><a href="../img/nyasa.png"><img src="../img/nyasa.png" alt="Beneath the water surface. Seismic survey tracks, lake-floor contours and mapped fault traces beneath a translucent surface on Lake Malawi."></a></figure><div class="tools"><a class="button" href="../print/nyasa.pdf" download>A3 sheet ↓</a><a class="button" href="../data/nyasa.zip" download>Source data and credits ↓</a></div><p>East African Rift &nbsp; <a href="rift-valley.html">1</a> &nbsp; / &nbsp; <a href="afar-light.html">2</a> &nbsp; / &nbsp; <strong>3</strong> &nbsp; / &nbsp; <a href="rift-depths.html">4</a> &nbsp; / &nbsp; <a href="afar-crust.html">5</a></p><p>Where did the survey vessels collect seismic profiles? The plan view on the left shows 500 m cells with positive depth picks. The continuous surface in the centre includes interpolated areas. The oblique view shows the <a href="https://doi.org/10.1029/2022GC010425">Malawi Active Fault Database</a> traces projected onto the lake floor beneath a translucent plane. A mapped fault trace gives no indication of the fault plane at depth.</p>
+<p>Check the sign before converting the <a href="https://doi.org/10.26022/IEDA/330928">gridded bathymetry</a> to depth. We compared the grid with <a href="https://doi.org/10.26022/IEDA/330929">lake floor horizon picks</a> from Scholz and Lyons (2022), Marine Geoscience Data System (MGDS). For the 589,202 positive-depth picks with a grid value, the median difference between the grid and the reported floor elevation was zero metres. Elevation plus depth gives 474 m. We therefore subtract floor elevation from 474 m to obtain depth. The key shows the colours before illumination and water tint.</p>
+<p>The Lake Malawi sheet adapts the two MGDS datasets under <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/us/">CC BY-NC-SA 3.0 US</a>. See <a href="https://doi.org/10.1016/j.palaeo.2009.04.014">Lyons et al. (2011)</a> for seismic interpretation. <a href="https://doi.org/10.5281/zenodo.5507190">Fault geometry</a> from Williams et al. (2022) retains <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The archive includes the original credits. The sheet is unsuitable for navigation.</p>
+<h3 id="separate-the-water-colour-from-the-depth-scale">Separate the water colour from the depth scale</h3>
+<p>After running the full script, keep the camera fixed and change only the opacity of the water. The last two hexadecimal digits give the alpha channel. The floor stays at the same elevation in both views.</p>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>lake <span class="ot">&lt;-</span> <span class="cf">function</span>(tint) {</span>
+<span>  <span class="fu">zlandscape</span>(z, <span class="at">values =</span> <span class="dv">474</span> <span class="sc">-</span> z, <span class="at">breaks =</span> bands, <span class="at">colours =</span> sea,</span>
+<span>             <span class="at">exaggeration =</span> <span class="dv">62</span>, <span class="at">shading =</span> <span class="dv">31</span>, <span class="at">altitude =</span> <span class="dv">34</span>, <span class="at">bearing =</span> <span class="dv">23</span>,</span>
+<span>             <span class="at">water =</span> <span class="fu">list</span>(<span class="at">level =</span> <span class="dv">474</span>, <span class="at">colour =</span> tint))</span>
+<span>}</span>
+<span><span class="fu">print</span>(<span class="fu">lake</span>(<span class="st">&quot;#37BCDF00&quot;</span>))</span>
+<span><span class="fu">print</span>(<span class="fu">lake</span>(<span class="st">&quot;#37BCDF47&quot;</span>))</span></code></pre></div>
+<div class="tools"><a class="button" href="../code/nyasa.R" download>Download R script ↓</a><a class="button" href="../img/nyasa.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0.9014</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span><span class="fu">library</span>(terra)</span>
+<span><span class="fu">library</span>(grid)</span>
+<span>eq <span class="ot">&lt;-</span> <span class="st">&quot;+proj=eqearth +lon_0=17 +datum=WGS84 +units=m&quot;</span></span>
+<span>archive <span class="ot">&lt;-</span> <span class="cf">function</span>(name, sha) {</span>
+<span>  f <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="fu">Sys.getenv</span>(<span class="st">&quot;ROOT&quot;</span>, <span class="st">&quot;.&quot;</span>), <span class="st">&quot;data&quot;</span>, name)</span>
+<span>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(f)) {</span>
+<span>    f <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.zip&quot;</span>)</span>
+<span>    <span class="fu">download.file</span>(<span class="fu">paste0</span>(<span class="st">&quot;https://ajsmit.github.io/zplot-pages/data/&quot;</span>, name), f, <span class="at">mode =</span> <span class="st">&quot;wb&quot;</span>)</span>
+<span>  }</span>
+<span>  <span class="fu">stopifnot</span>(digest<span class="sc">::</span><span class="fu">digest</span>(<span class="at">file =</span> f, <span class="at">algo =</span> <span class="st">&quot;sha256&quot;</span>) <span class="sc">==</span> sha)</span>
+<span>  path <span class="ot">&lt;-</span> <span class="fu">tempfile</span>()</span>
+<span>  <span class="fu">unzip</span>(f, <span class="at">exdir =</span> path)</span>
+<span>  <span class="cf">function</span>(name) <span class="fu">file.path</span>(path, name)</span>
+<span>}</span>
+<span>input <span class="ot">&lt;-</span> <span class="fu">archive</span>(<span class="st">&quot;nyasa.zip&quot;</span>, <span class="st">&quot;2dbbe3ee600fb076dda8a0f9a05049724411ba9c6180388f535311685634cd88&quot;</span>)</span>
+<span><span class="co"># Check the sign of the supplied raster against the original horizon picks.</span></span>
+<span>raw <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">input</span>(<span class="st">&quot;lake.tif&quot;</span>))</span>
+<span>f <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">gzfile</span>(<span class="fu">input</span>(<span class="st">&quot;trackshoremergeUPDATE.csv.gz&quot;</span>)))</span>
+<span>f <span class="ot">&lt;-</span> f[f[[<span class="dv">6</span>]] <span class="sc">&gt;</span> <span class="dv">0</span>, ]</span>
+<span>a <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(f[<span class="fu">c</span>(<span class="st">&quot;LONG&quot;</span>, <span class="st">&quot;LAT&quot;</span>)])</span>
+<span>e <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">extract</span>(raw, a)[, <span class="dv">1</span>]</span>
+<span><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">abs</span>(f[[<span class="dv">5</span>]] <span class="sc">+</span> f[[<span class="dv">6</span>]] <span class="sc">-</span> <span class="dv">474</span>) <span class="sc">&lt;</span> <span class="fl">.01</span>), <span class="fu">cor</span>(e, f[[<span class="dv">5</span>]], <span class="at">use =</span> <span class="st">&quot;complete.obs&quot;</span>) <span class="sc">&gt;</span> <span class="fl">.99</span>)</span>
+<span>z <span class="ot">&lt;-</span> <span class="fu">project</span>(raw, eq, <span class="at">res =</span> <span class="dv">500</span>)</span>
+<span>picks <span class="ot">&lt;-</span> <span class="fu">tabulate</span>(<span class="fu">cellFromXY</span>(z, <span class="fu">project</span>(a, <span class="st">&quot;EPSG:4326&quot;</span>, <span class="fu">crs</span>(z))), <span class="at">nbins =</span> <span class="fu">ncell</span>(z))</span>
+<span>track <span class="ot">&lt;-</span> <span class="fu">setValues</span>(<span class="fu">rast</span>(z), <span class="dv">1</span> <span class="sc">+</span> (picks <span class="sc">&gt;</span> <span class="dv">0</span>))</span>
+<span>fault <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_geometry</span>(sf<span class="sc">::</span><span class="fu">st_read</span>(<span class="fu">input</span>(<span class="st">&quot;MAFD.geojson&quot;</span>), <span class="at">quiet =</span> <span class="cn">TRUE</span>))</span>
+<span>sea <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;#F5E6B7&quot;</span>, <span class="st">&quot;#E1AD61&quot;</span>, <span class="st">&quot;#C3724F&quot;</span>, <span class="st">&quot;#835170&quot;</span>, <span class="st">&quot;#47447B&quot;</span>, <span class="st">&quot;#25486C&quot;</span>, <span class="st">&quot;#19375B&quot;</span>, <span class="st">&quot;#0D1F3F&quot;</span>, <span class="st">&quot;#091528&quot;</span>)</span>
+<span>bands <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">800</span>, <span class="dv">100</span>)</span>
+<span>traces <span class="ot">&lt;-</span> <span class="fu">zlandscape</span>(z,</span>
+<span>  <span class="at">values =</span> track, <span class="at">altitude =</span> <span class="dv">90</span>, <span class="at">perspective =</span> <span class="dv">0</span>, <span class="at">exaggeration =</span> <span class="dv">1</span>, <span class="at">shading =</span> <span class="dv">0</span>,</span>
+<span>  <span class="at">width =</span> <span class="dv">890</span>, <span class="at">breaks =</span> <span class="fu">c</span>(<span class="fl">.5</span>, <span class="fl">1.5</span>, <span class="fl">2.5</span>), <span class="at">colours =</span> <span class="fu">c</span>(<span class="st">&quot;#416573&quot;</span>, <span class="st">&quot;#FFE1A4&quot;</span>), <span class="at">ambient =</span> <span class="dv">1</span>, <span class="at">rays =</span> <span class="dv">0</span></span>
+<span>)</span>
+<span>dry <span class="ot">&lt;-</span> <span class="fu">zlandscape</span>(z,</span>
+<span>  <span class="at">values =</span> <span class="dv">474</span> <span class="sc">-</span> z, <span class="at">width =</span> <span class="dv">930</span>, <span class="at">altitude =</span> <span class="dv">90</span>, <span class="at">perspective =</span> <span class="dv">0</span>, <span class="at">exaggeration =</span> <span class="dv">1</span>,</span>
+<span>  <span class="at">shading =</span> <span class="dv">26</span>, <span class="at">breaks =</span> bands, <span class="at">colours =</span> sea, <span class="at">ambient =</span> <span class="fl">.53</span>, <span class="at">rays =</span> <span class="dv">28</span>,</span>
+<span>  <span class="at">lines =</span> <span class="fu">list</span>(<span class="fu">list</span>(<span class="at">levels =</span> <span class="dv">474</span> <span class="sc">-</span> <span class="fu">c</span>(<span class="dv">200</span>, <span class="dv">400</span>, <span class="dv">600</span>), <span class="at">width =</span> <span class="fl">1.6</span>, <span class="at">colour =</span> <span class="st">&quot;#FFF4DCBF&quot;</span>))</span>
+<span>)</span>
+<span>wet <span class="ot">&lt;-</span> <span class="fu">zlandscape</span>(z,</span>
+<span>  <span class="at">values =</span> <span class="dv">474</span> <span class="sc">-</span> z, <span class="at">width =</span> <span class="dv">2450</span>, <span class="at">altitude =</span> <span class="dv">34</span>, <span class="at">perspective =</span> <span class="fl">.17</span>, <span class="at">bearing =</span> <span class="dv">23</span>,</span>
+<span>  <span class="at">exaggeration =</span> <span class="dv">62</span>, <span class="at">shading =</span> <span class="dv">31</span>, <span class="at">breaks =</span> bands, <span class="at">colours =</span> sea, <span class="at">ambient =</span> <span class="fl">.56</span>, <span class="at">rays =</span> <span class="dv">26</span>,</span>
+<span>  <span class="at">lines =</span> <span class="fu">list</span>(<span class="fu">list</span>(<span class="at">geometry =</span> fault, <span class="at">width =</span> <span class="fl">5.6</span>, <span class="at">colour =</span> <span class="st">&quot;#FFEFAC&quot;</span>)),</span>
+<span>  <span class="at">water =</span> <span class="fu">list</span>(<span class="at">level =</span> <span class="dv">474</span>, <span class="at">colour =</span> <span class="st">&quot;#37BCDF47&quot;</span>)</span>
+<span>)</span>
+<span></span>
+<span><span class="co"># Specify the page in millimetres. The map keeps the camera aspect ratio.</span></span>
+<span>u <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">unit</span>(x, <span class="st">&quot;mm&quot;</span>)</span>
+<span>label <span class="ot">&lt;-</span> <span class="cf">function</span>(s, x, y, <span class="at">size =</span> <span class="dv">11</span>, <span class="at">face =</span> <span class="dv">1</span>, <span class="at">col =</span> ink, <span class="at">just =</span> <span class="st">&quot;left&quot;</span>, <span class="at">family =</span> <span class="st">&quot;sans&quot;</span>) {</span>
+<span>  <span class="fu">grid.text</span>(s, <span class="fu">u</span>(x), <span class="fu">u</span>(y), <span class="at">just =</span> just, <span class="at">gp =</span> <span class="fu">gpar</span>(<span class="at">fontsize =</span> size, <span class="at">fontface =</span> face, <span class="at">col =</span> col, <span class="at">fontfamily =</span> family))</span>
+<span>}</span>
+<span>box <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y, w, h, col) <span class="fu">grid.rect</span>(<span class="fu">u</span>(x), <span class="fu">u</span>(y), <span class="fu">u</span>(w), <span class="fu">u</span>(h), <span class="at">gp =</span> <span class="fu">gpar</span>(<span class="at">fill =</span> col, <span class="at">col =</span> <span class="cn">NA</span>))</span>
+<span>paint <span class="ot">&lt;-</span> <span class="cf">function</span>(p, x, y, w, h, dpi) {</span>
+<span>  <span class="fu">pushViewport</span>(<span class="fu">viewport</span>(<span class="fu">u</span>(x), <span class="fu">u</span>(y), <span class="fu">u</span>(w), <span class="fu">u</span>(h)))</span>
+<span>  <span class="fu">zdraw</span>(p, dpi)</span>
+<span>  <span class="fu">popViewport</span>()</span>
+<span>}</span>
+<span>heading <span class="ot">&lt;-</span> <span class="cf">function</span>(n, region, title, info) {</span>
+<span>  <span class="fu">grid.rect</span>(<span class="at">gp =</span> <span class="fu">gpar</span>(<span class="at">fill =</span> paper, <span class="at">col =</span> <span class="cn">NA</span>))</span>
+<span>  <span class="fu">label</span>(<span class="fu">paste</span>(<span class="st">&quot;A F R I C A      /     &quot;</span>, n, <span class="st">&quot;      +      &quot;</span>, region), <span class="dv">15</span>, <span class="dv">284</span>, <span class="dv">11</span>, <span class="dv">2</span>, accent)</span>
+<span>  <span class="fu">label</span>(title, <span class="dv">14</span>, <span class="dv">267</span>, <span class="dv">42</span>, <span class="dv">1</span>, ink, <span class="st">&quot;left&quot;</span>, <span class="st">&quot;serif&quot;</span>)</span>
+<span>  <span class="fu">label</span>(info, <span class="dv">405</span>, <span class="dv">282</span>, <span class="dv">11</span>, <span class="dv">2</span>, ink, <span class="st">&quot;right&quot;</span>)</span>
+<span>  <span class="fu">box</span>(<span class="dv">210</span>, <span class="dv">254</span>, <span class="dv">390</span>, <span class="fl">.22</span>, accent)</span>
+<span>}</span>
+<span>footer <span class="ot">&lt;-</span> <span class="cf">function</span>(a, b) {</span>
+<span>  <span class="fu">box</span>(<span class="dv">210</span>, <span class="dv">26</span>, <span class="dv">390</span>, <span class="fl">.22</span>, accent)</span>
+<span>  <span class="fu">label</span>(a, <span class="dv">15</span>, <span class="dv">19</span>, <span class="dv">11</span>, <span class="dv">2</span>)</span>
+<span>  <span class="fu">label</span>(b, <span class="dv">15</span>, <span class="dv">11</span>, <span class="fl">10.5</span>)</span>
+<span>  <span class="fu">label</span>(<span class="st">&quot;EQUAL EARTH     /     17°E&quot;</span>, <span class="dv">405</span>, <span class="dv">15</span>, <span class="dv">10</span>, <span class="dv">2</span>, accent, <span class="st">&quot;right&quot;</span>)</span>
+<span>}</span>
+<span>ink <span class="ot">&lt;-</span> <span class="st">&quot;#FAF1D8&quot;</span></span>
+<span>paper <span class="ot">&lt;-</span> <span class="st">&quot;#102535&quot;</span></span>
+<span>accent <span class="ot">&lt;-</span> <span class="st">&quot;#7ACDCA&quot;</span></span>
+<span>sheet <span class="ot">&lt;-</span> <span class="fu">zcompose</span>(<span class="fu">list</span>(traces, dry, wet), <span class="cf">function</span>(p, dpi) {</span>
+<span>  <span class="fu">heading</span>(<span class="st">&quot;03&quot;</span>, <span class="st">&quot;LAKE MALAWI&quot;</span>, <span class="st">&quot;Beneath the water surface&quot;</span>, <span class="st">&quot;LAKE NYASA     /     SEISMIC REFLECTION&quot;</span>)</span>
+<span>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) {</span>
+<span>    x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">52</span>, <span class="dv">139</span>, <span class="dv">274</span>)[i]</span>
+<span>    <span class="fu">paint</span>(p[[i]], x, <span class="dv">140</span>, <span class="fu">c</span>(<span class="dv">70</span>, <span class="dv">70</span>, <span class="dv">178</span>)[i], <span class="dv">194</span>, dpi)</span>
+<span>    <span class="fu">label</span>(<span class="fu">c</span>(<span class="st">&quot;Survey tracks&quot;</span>, <span class="st">&quot;Lake floor&quot;</span>, <span class="st">&quot;Submerged fault traces&quot;</span>)[i], x, <span class="dv">245</span>, <span class="dv">13</span>, <span class="dv">2</span>, ink, <span class="st">&quot;centre&quot;</span>)</span>
+<span>    <span class="fu">label</span>(<span class="fu">c</span>(<span class="st">&quot;Cells with seismic picks&quot;</span>, <span class="st">&quot;200, 400 and 600 m contours&quot;</span>, <span class="st">&quot;View from the south-west   /   Height ×62&quot;</span>)[i], x, <span class="dv">35</span>, <span class="dv">11</span>, <span class="dv">1</span>, ink, <span class="st">&quot;centre&quot;</span>)</span>
+<span>  }</span>
+<span>  <span class="fu">label</span>(<span class="st">&quot;Depth&quot;</span>, <span class="dv">379</span>, <span class="dv">211</span>, <span class="dv">13</span>, <span class="dv">2</span>, ink, <span class="st">&quot;centre&quot;</span>)</span>
+<span>  <span class="fu">label</span>(<span class="st">&quot;metres&quot;</span>, <span class="dv">379</span>, <span class="dv">204</span>, <span class="dv">10</span>, <span class="dv">1</span>, ink, <span class="st">&quot;centre&quot;</span>)</span>
+<span>  ramp <span class="ot">&lt;-</span> <span class="fu">colorRampPalette</span>(sea)(<span class="dv">1536</span>)</span>
+<span>  <span class="fu">grid.raster</span>(<span class="fu">matrix</span>(ramp, <span class="at">ncol =</span> <span class="dv">1</span>), <span class="fu">u</span>(<span class="dv">372</span>), <span class="fu">u</span>(<span class="dv">139</span>), <span class="at">width =</span> <span class="fu">u</span>(<span class="dv">7</span>), <span class="at">height =</span> <span class="fu">u</span>(<span class="dv">112</span>))</span>
+<span>  <span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">800</span>, <span class="dv">100</span>)) <span class="fu">label</span>(k, <span class="dv">379</span>, <span class="dv">195</span> <span class="sc">-</span> <span class="dv">112</span> <span class="sc">*</span> k <span class="sc">/</span> <span class="dv">800</span>, <span class="dv">10</span>)</span>
+<span>  <span class="fu">label</span>(<span class="st">&quot;Fault&quot;</span>, <span class="dv">380</span>, <span class="dv">65</span>, <span class="dv">11</span>, <span class="dv">2</span>, ink, <span class="st">&quot;centre&quot;</span>)</span>
+<span>  <span class="fu">box</span>(<span class="dv">380</span>, <span class="dv">59</span>, <span class="dv">12</span>, <span class="fl">.65</span>, <span class="st">&quot;#FFEFAC&quot;</span>)</span>
+<span>  <span class="fu">footer</span>(</span>
+<span>    <span class="st">&quot;Scholz &amp; Lyons (2022), MGDS 330928 and 330929   /   Malawi Active Fault Database, Williams et al. (2022)   /   CC BY-NC-SA 3.0 US&quot;</span>,</span>
+<span>    <span class="st">&quot;Depth below 474 m. North is up in the two plan views. The blue surface covers the shaded floor and pale fault lines. For education and research only.&quot;</span></span>
+<span>  )</span>
+<span>})</span>
+<span><span class="fu">zsave</span>(sheet, <span class="st">&quot;nyasa.pdf&quot;</span>, <span class="dv">420</span>, <span class="dv">297</span>, <span class="at">dpi =</span> <span class="dv">320</span>)</span>
+<span><span class="fu">zsave</span>(sheet, <span class="st">&quot;nyasa.png&quot;</span>, <span class="dv">420</span>, <span class="dv">297</span>, <span class="at">dpi =</span> <span class="dv">135</span>)</span></code></pre></div>
+</details>
+<p class="fine">You will also need digest, grid, sf, terra. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zcompose.html"><code>zcompose()</code></a> &nbsp; <a href="../reference/zdraw.html"><code>zdraw()</code></a> &nbsp; <a href="../reference/zlandscape.html"><code>zlandscape()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="afar-light.html">← Light on the volcanic margin</a><a href="rift-depths.html">Earthquakes beneath the rift →</a></div></div></main>
+<footer><span>zplot 2.1.0.9014 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where the crust thins · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="paper wide"><span class="tag">Gallery   /   05</span><h1>Where the crust thins</h1><p class="lead">Sections through CRUST1.0 and estimates of crustal thickness at 24 seismic stations along the western Afar margin.</p><figure><a href="../img/afar-crust.png"><img src="../img/afar-crust.png" alt="Where the crust thins. Sections through CRUST1.0 and estimates of crustal thickness at 24 seismic stations along the western Afar margin."></a></figure><div class="tools"><a class="button" href="../print/afar-crust.pdf" download>A3 sheet ↓</a><a class="button" href="../data/rift-fields.zip" download>Source data and credits ↓</a></div><p>East African Rift &nbsp; <a href="rift-valley.html">1</a> &nbsp; / &nbsp; <a href="afar-light.html">2</a> &nbsp; / &nbsp; <a href="nyasa.html">3</a> &nbsp; / &nbsp; <a href="rift-depths.html">4</a> &nbsp; / &nbsp; <strong>5</strong></p><p>How well does a one-degree model represent changes across the western Afar margin? The colours on the sides show interfaces from <a href="https://igppweb.ucsd.edu/~gabi/crust1.html">CRUST1.0</a> by Laske, Masters, Ma and Pasyanos (2013). We retain the original cell values when reprojecting the nine surfaces. The top shows model elevation. The stepped changes on the walls follow the model grid. Each face shows a section along the outer edge of the selected volume.</p>
+<p>Compare the squares below the block with the station estimates from <a href="https://doi.org/10.1016/j.jafrearsci.2022.104570">Ahmed et al. (2022), Table 1</a>. The authors estimated crustal thickness from seismic receiver functions. We subtract station elevation from thickness to express the depth of the Mohorovičić discontinuity (Moho) relative to sea level. Bars show the reported errors in thickness. The shaded sections interpolate between stations in longitude only. Neither section constrains the boundary beyond the sampled stations.</p>
+<p>The printed longitude and latitude headings appear reversed. The station locations in Ethiopia correspond to longitudes near 39 to 41°E and latitudes near 12 to 14°N. The downloadable table uses that geographical assignment. Check station coordinates before applying the comparison elsewhere.</p>
+<h3 id="cut-the-block-along-a-different-edge">Cut the block along a different edge</h3>
+<p>Run the full script below once. The array <code>r</code> contains heights in metres. Crop all nine bands together so that the surface and every contact retain the same grid. The first three sediment layers share one colour. Equal heights allow a unit to thin to zero.</p>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>cut <span class="ot">&lt;-</span> terra<span class="sc">::</span><span class="fu">crop</span>(r, terra<span class="sc">::</span><span class="fu">ext</span>(<span class="dv">1950000</span>, <span class="dv">2400000</span>, <span class="dv">1494000</span>, <span class="dv">1800000</span>))</span>
+<span>section <span class="ot">&lt;-</span> <span class="fu">zlandscape</span>(</span>
+<span>  cut[[<span class="dv">3</span>]], <span class="at">base =</span> <span class="sc">-</span><span class="dv">55000</span>, <span class="at">exaggeration =</span> <span class="dv">4</span>, <span class="at">altitude =</span> <span class="dv">23</span>,</span>
+<span>  <span class="at">strata =</span> <span class="fu">list</span>(<span class="at">contacts =</span> cut[[<span class="dv">6</span><span class="sc">:</span><span class="dv">9</span>]], <span class="at">colours =</span> pal)</span>
+<span>)</span>
+<span><span class="fu">print</span>(section)</span></code></pre></div>
+<p>Try changing the southern edge from 1,494,000 to 1,650,000 m. Which steps persist across both sections? The two profiles below the original map remain tied to the seismic stations.</p>
+<div class="tools"><a class="button" href="../code/afar-crust.R" download>Download R script ↓</a><a class="button" href="../img/afar-crust.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0.9014</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span><span class="fu">library</span>(terra)</span>
+<span><span class="fu">library</span>(grid)</span>
+<span>eq <span class="ot">&lt;-</span> <span class="st">&quot;+proj=eqearth +lon_0=17 +datum=WGS84 +units=m&quot;</span></span>
+<span>xy <span class="ot">&lt;-</span> <span class="cf">function</span>(lon, lat) <span class="fu">project</span>(<span class="fu">cbind</span>(lon, lat), <span class="st">&quot;EPSG:4326&quot;</span>, eq)</span>
+<span>places <span class="ot">&lt;-</span> <span class="cf">function</span>(lon, lat, label) {</span>
+<span>  a <span class="ot">&lt;-</span> <span class="fu">xy</span>(lon, lat)</span>
+<span>  <span class="fu">data.frame</span>(<span class="at">x =</span> a[, <span class="dv">1</span>], <span class="at">y =</span> a[, <span class="dv">2</span>], <span class="at">label =</span> label)</span>
+<span>}</span>
+<span>archive <span class="ot">&lt;-</span> <span class="cf">function</span>(name, sha) {</span>
+<span>  f <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="fu">Sys.getenv</span>(<span class="st">&quot;ROOT&quot;</span>, <span class="st">&quot;.&quot;</span>), <span class="st">&quot;data&quot;</span>, name)</span>
+<span>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(f)) {</span>
+<span>    f <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.zip&quot;</span>)</span>
+<span>    <span class="fu">download.file</span>(<span class="fu">paste0</span>(<span class="st">&quot;https://ajsmit.github.io/zplot-pages/data/&quot;</span>, name), f, <span class="at">mode =</span> <span class="st">&quot;wb&quot;</span>)</span>
+<span>  }</span>
+<span>  <span class="fu">stopifnot</span>(digest<span class="sc">::</span><span class="fu">digest</span>(<span class="at">file =</span> f, <span class="at">algo =</span> <span class="st">&quot;sha256&quot;</span>) <span class="sc">==</span> sha)</span>
+<span>  path <span class="ot">&lt;-</span> <span class="fu">tempfile</span>()</span>
+<span>  <span class="fu">unzip</span>(f, <span class="at">exdir =</span> path)</span>
+<span>  <span class="cf">function</span>(name) <span class="fu">file.path</span>(path, name)</span>
+<span>}</span>
+<span>input <span class="ot">&lt;-</span> <span class="fu">archive</span>(<span class="st">&quot;rift-fields.zip&quot;</span>, <span class="st">&quot;f3c88f3f2c7c1bf8b35df45f0de81af76791dfb08bd6c895fef5a4936e4055cb&quot;</span>)</span>
+<span>model <span class="ot">&lt;-</span> <span class="fu">rast</span>(<span class="fu">input</span>(<span class="st">&quot;crust.tif&quot;</span>))</span>
+<span><span class="co"># Reproject the nine surfaces together. The original cells are one degree wide.</span></span>
+<span>r <span class="ot">&lt;-</span> <span class="fu">project</span>(model, <span class="fu">rast</span>(<span class="fu">ext</span>(<span class="dv">1755000</span>, <span class="dv">2565000</span>, <span class="dv">1350000</span>, <span class="dv">1860000</span>), <span class="at">res =</span> <span class="dv">3000</span>, <span class="at">crs =</span> eq), <span class="at">method =</span> <span class="st">&quot;near&quot;</span>)</span>
+<span>s <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">input</span>(<span class="st">&quot;stations.csv&quot;</span>))</span>
+<span>s<span class="sc">$</span>observed <span class="ot">&lt;-</span> s<span class="sc">$</span>H <span class="sc">-</span> s<span class="sc">$</span>elevation <span class="sc">/</span> <span class="dv">1000</span></span>
+<span>s<span class="sc">$</span>model <span class="ot">&lt;-</span> <span class="sc">-</span>terra<span class="sc">::</span><span class="fu">extract</span>(model[[<span class="dv">9</span>]], <span class="fu">as.matrix</span>(s[<span class="fu">c</span>(<span class="st">&quot;lon&quot;</span>, <span class="st">&quot;lat&quot;</span>)]))[, <span class="dv">1</span>] <span class="sc">/</span> <span class="dv">1000</span></span>
+<span>s<span class="sc">$</span>group <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(<span class="fu">substr</span>(s<span class="sc">$</span>station, <span class="dv">1</span>, <span class="dv">1</span>) <span class="sc">==</span> <span class="st">&quot;N&quot;</span>, <span class="dv">1</span>, <span class="dv">2</span>)</span>
+<span>station <span class="ot">&lt;-</span> <span class="fu">places</span>(s<span class="sc">$</span>lon, s<span class="sc">$</span>lat, <span class="cn">NA_character_</span>)</span>
+<span>station<span class="sc">$</span>colour <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;#66F5FF&quot;</span>, <span class="st">&quot;#FFE66E&quot;</span>)[s<span class="sc">$</span>group]</span>
+<span>pal <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;#E8B86D&quot;</span>, <span class="st">&quot;#CB704D&quot;</span>, <span class="st">&quot;#914058&quot;</span>, <span class="st">&quot;#562F52&quot;</span>, <span class="st">&quot;#252641&quot;</span>)</span>
+<span>block <span class="ot">&lt;-</span> <span class="fu">zlandscape</span>(r[[<span class="dv">3</span>]],</span>
+<span>  <span class="at">width =</span> <span class="dv">3880</span>, <span class="at">altitude =</span> <span class="dv">22</span>, <span class="at">bearing =</span> <span class="dv">25</span>, <span class="at">perspective =</span> <span class="fl">.1</span>,</span>
+<span>  <span class="at">base =</span> <span class="sc">-</span><span class="dv">55000</span>, <span class="at">exaggeration =</span> <span class="dv">6</span>, <span class="at">shading =</span> <span class="dv">2</span>, <span class="at">rays =</span> <span class="dv">0</span>, <span class="at">sites =</span> station,</span>
+<span>  <span class="at">breaks =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">3000</span>, <span class="dv">0</span>, <span class="dv">100</span>, <span class="dv">1700</span>, <span class="dv">3200</span>), <span class="at">colours =</span> <span class="fu">c</span>(<span class="st">&quot;#284875&quot;</span>, <span class="st">&quot;#5097AB&quot;</span>, <span class="st">&quot;#AB866B&quot;</span>, <span class="st">&quot;#BDB297&quot;</span>, <span class="st">&quot;#F0E1C2&quot;</span>),</span>
+<span>  <span class="at">strata =</span> <span class="fu">list</span>(<span class="at">contacts =</span> r[[<span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">8</span>, <span class="dv">9</span>)]], <span class="at">colours =</span> pal)</span>
+<span>)</span>
+<span></span>
+<span><span class="co"># Specify the page in millimetres. The map keeps the camera aspect ratio.</span></span>
+<span>u <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">unit</span>(x, <span class="st">&quot;mm&quot;</span>)</span>
+<span>label <span class="ot">&lt;-</span> <span class="cf">function</span>(s, x, y, <span class="at">size =</span> <span class="dv">11</span>, <span class="at">face =</span> <span class="dv">1</span>, <span class="at">col =</span> ink, <span class="at">just =</span> <span class="st">&quot;left&quot;</span>, <span class="at">family =</span> <span class="st">&quot;sans&quot;</span>) {</span>
+<span>  <span class="fu">grid.text</span>(s, <span class="fu">u</span>(x), <span class="fu">u</span>(y), <span class="at">just =</span> just, <span class="at">gp =</span> <span class="fu">gpar</span>(<span class="at">fontsize =</span> size, <span class="at">fontface =</span> face, <span class="at">col =</span> col, <span class="at">fontfamily =</span> family))</span>
+<span>}</span>
+<span>box <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y, w, h, col) <span class="fu">grid.rect</span>(<span class="fu">u</span>(x), <span class="fu">u</span>(y), <span class="fu">u</span>(w), <span class="fu">u</span>(h), <span class="at">gp =</span> <span class="fu">gpar</span>(<span class="at">fill =</span> col, <span class="at">col =</span> <span class="cn">NA</span>))</span>
+<span>paint <span class="ot">&lt;-</span> <span class="cf">function</span>(p, x, y, w, h, dpi) {</span>
+<span>  <span class="fu">pushViewport</span>(<span class="fu">viewport</span>(<span class="fu">u</span>(x), <span class="fu">u</span>(y), <span class="fu">u</span>(w), <span class="fu">u</span>(h)))</span>
+<span>  <span class="fu">zdraw</span>(p, dpi)</span>
+<span>  <span class="fu">popViewport</span>()</span>
+<span>}</span>
+<span>heading <span class="ot">&lt;-</span> <span class="cf">function</span>(n, region, title, info) {</span>
+<span>  <span class="fu">grid.rect</span>(<span class="at">gp =</span> <span class="fu">gpar</span>(<span class="at">fill =</span> paper, <span class="at">col =</span> <span class="cn">NA</span>))</span>
+<span>  <span class="fu">label</span>(<span class="fu">paste</span>(<span class="st">&quot;A F R I C A      /     &quot;</span>, n, <span class="st">&quot;      +      &quot;</span>, region), <span class="dv">15</span>, <span class="dv">284</span>, <span class="dv">11</span>, <span class="dv">2</span>, accent)</span>
+<span>  <span class="fu">label</span>(title, <span class="dv">14</span>, <span class="dv">267</span>, <span class="dv">42</span>, <span class="dv">1</span>, ink, <span class="st">&quot;left&quot;</span>, <span class="st">&quot;serif&quot;</span>)</span>
+<span>  <span class="fu">label</span>(info, <span class="dv">405</span>, <span class="dv">282</span>, <span class="dv">11</span>, <span class="dv">2</span>, ink, <span class="st">&quot;right&quot;</span>)</span>
+<span>  <span class="fu">box</span>(<span class="dv">210</span>, <span class="dv">254</span>, <span class="dv">390</span>, <span class="fl">.22</span>, accent)</span>
+<span>}</span>
+<span>footer <span class="ot">&lt;-</span> <span class="cf">function</span>(a, b) {</span>
+<span>  <span class="fu">box</span>(<span class="dv">210</span>, <span class="dv">26</span>, <span class="dv">390</span>, <span class="fl">.22</span>, accent)</span>
+<span>  <span class="fu">label</span>(a, <span class="dv">15</span>, <span class="dv">19</span>, <span class="dv">11</span>, <span class="dv">2</span>)</span>
+<span>  <span class="fu">label</span>(b, <span class="dv">15</span>, <span class="dv">11</span>, <span class="fl">10.5</span>)</span>
+<span>  <span class="fu">label</span>(<span class="st">&quot;EQUAL EARTH     /     17°E&quot;</span>, <span class="dv">405</span>, <span class="dv">15</span>, <span class="dv">10</span>, <span class="dv">2</span>, accent, <span class="st">&quot;right&quot;</span>)</span>
+<span>}</span>
+<span>paper <span class="ot">&lt;-</span> <span class="st">&quot;#F9F2E4&quot;</span></span>
+<span>ink <span class="ot">&lt;-</span> <span class="st">&quot;#272539&quot;</span></span>
+<span>accent <span class="ot">&lt;-</span> <span class="st">&quot;#A3402B&quot;</span></span>
+<span>sheet <span class="ot">&lt;-</span> <span class="fu">zcompose</span>(block, <span class="cf">function</span>(p, dpi) {</span>
+<span>  <span class="fu">heading</span>(<span class="st">&quot;05&quot;</span>, <span class="st">&quot;WESTERN AFAR&quot;</span>, <span class="st">&quot;Where the crust thins&quot;</span>, <span class="st">&quot;CRUST1.0     /     RECEIVER FUNCTIONS AT 24 STATIONS&quot;</span>)</span>
+<span>  <span class="fu">paint</span>(p, <span class="dv">169</span>, <span class="dv">178</span>, <span class="dv">305</span>, <span class="dv">139</span>, dpi)</span>
+<span>  <span class="fu">label</span>(<span class="st">&quot;Regional model&quot;</span>, <span class="dv">324</span>, <span class="dv">233</span>, <span class="dv">17</span>, <span class="dv">2</span>)</span>
+<span>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>) {</span>
+<span>    y <span class="ot">&lt;-</span> <span class="dv">230</span> <span class="sc">-</span> <span class="dv">9</span> <span class="sc">*</span> i</span>
+<span>    <span class="fu">box</span>(<span class="dv">328</span>, y, <span class="dv">8</span>, <span class="dv">5</span>, pal[i])</span>
+<span>    <span class="fu">label</span>(<span class="fu">c</span>(<span class="st">&quot;Sediment&quot;</span>, <span class="st">&quot;Upper crust&quot;</span>, <span class="st">&quot;Middle crust&quot;</span>, <span class="st">&quot;Lower crust&quot;</span>, <span class="st">&quot;Mantle&quot;</span>)[i], <span class="dv">335</span>, y, <span class="dv">11</span>)</span>
+<span>  }</span>
+<span>  <span class="fu">label</span>(<span class="st">&quot;1° cells   /   Height ×6&quot;</span>, <span class="dv">324</span>, <span class="dv">172</span>, <span class="dv">11</span>, <span class="dv">2</span>)</span>
+<span>  <span class="fu">label</span>(<span class="st">&quot;Base at 55 km below sea level&quot;</span>, <span class="dv">324</span>, <span class="dv">164</span>, <span class="dv">10</span>)</span>
+<span>  <span class="fu">label</span>(<span class="st">&quot;View towards 025°&quot;</span>, <span class="dv">324</span>, <span class="dv">156</span>, <span class="dv">10</span>)</span>
+<span>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>) {</span>
+<span>    <span class="fu">grid.circle</span>(<span class="fu">u</span>(<span class="dv">326</span>), <span class="fu">u</span>(<span class="dv">145</span> <span class="sc">-</span> i <span class="sc">*</span> <span class="dv">9</span>), <span class="at">r =</span> <span class="fu">u</span>(<span class="fl">1.5</span>), <span class="at">gp =</span> <span class="fu">gpar</span>(<span class="at">fill =</span> <span class="fu">c</span>(<span class="st">&quot;#66F5FF&quot;</span>, <span class="st">&quot;#FFE66E&quot;</span>)[i], <span class="at">col =</span> ink))</span>
+<span>    <span class="fu">label</span>(<span class="fu">c</span>(<span class="st">&quot;Northern stations&quot;</span>, <span class="st">&quot;Southern stations&quot;</span>)[i], <span class="dv">331</span>, <span class="dv">145</span> <span class="sc">-</span> i <span class="sc">*</span> <span class="dv">9</span>, <span class="dv">11</span>)</span>
+<span>  }</span>
+<span>  <span class="fu">label</span>(<span class="st">&quot;Depth to the crust–mantle boundary below sea level  /  km&quot;</span>, <span class="dv">16</span>, <span class="dv">105</span>, <span class="dv">13</span>, <span class="dv">2</span>)</span>
+<span>  <span class="fu">label</span>(<span class="st">&quot;Dots and bars   /   Receiver functions and reported errors       Squares   /   CRUST1.0&quot;</span>, <span class="dv">404</span>, <span class="dv">105</span>, <span class="dv">10</span>, <span class="dv">2</span>, ink, <span class="st">&quot;right&quot;</span>)</span>
+<span>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>) {</span>
+<span>    d <span class="ot">&lt;-</span> s[s<span class="sc">$</span>group <span class="sc">==</span> i, ]</span>
+<span>    a <span class="ot">&lt;-</span> <span class="dv">24</span> <span class="sc">+</span> (i <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> <span class="dv">199</span></span>
+<span>    span <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="fu">c</span>(<span class="fl">39.25</span>, <span class="fl">40.05</span>), <span class="fu">c</span>(<span class="fl">38.9</span>, <span class="dv">41</span>))[[i]]</span>
+<span>    x <span class="ot">&lt;-</span> <span class="cf">function</span>(lon) a <span class="sc">+</span> <span class="dv">178</span> <span class="sc">*</span> (lon <span class="sc">-</span> span[<span class="dv">1</span>]) <span class="sc">/</span> <span class="fu">diff</span>(span)</span>
+<span>    y <span class="ot">&lt;-</span> <span class="cf">function</span>(km) <span class="dv">92</span> <span class="sc">-</span> <span class="fl">1.24</span> <span class="sc">*</span> (km <span class="sc">-</span> <span class="dv">10</span>)</span>
+<span>    <span class="co"># Interpolate only between adjacent station estimates along longitude.</span></span>
+<span>    <span class="cf">for</span> (edge <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">50</span>)) {</span>
+<span>      <span class="fu">grid.polygon</span>(<span class="fu">u</span>(<span class="fu">c</span>(<span class="fu">x</span>(d<span class="sc">$</span>lon), <span class="fu">rev</span>(<span class="fu">x</span>(d<span class="sc">$</span>lon)))),</span>
+<span>        <span class="fu">u</span>(<span class="fu">c</span>(<span class="fu">y</span>(d<span class="sc">$</span>observed), <span class="fu">rep</span>(<span class="fu">y</span>(edge), <span class="fu">nrow</span>(d)))),</span>
+<span>        <span class="at">gp =</span> <span class="fu">gpar</span>(<span class="at">fill =</span> <span class="cf">if</span> (edge <span class="sc">==</span> <span class="dv">10</span>) <span class="st">&quot;#F1D9C1&quot;</span> <span class="cf">else</span> <span class="st">&quot;#D7D2D3&quot;</span>, <span class="at">col =</span> <span class="cn">NA</span>)</span>
+<span>      )</span>
+<span>    }</span>
+<span>    <span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq</span>(<span class="dv">10</span>, <span class="dv">50</span>, <span class="dv">10</span>)) {</span>
+<span>      <span class="fu">box</span>(a <span class="sc">+</span> <span class="dv">89</span>, <span class="fu">y</span>(k), <span class="dv">178</span>, <span class="fl">.18</span>, <span class="st">&quot;#C2B9AE&quot;</span>)</span>
+<span>      <span class="fu">label</span>(k, a <span class="sc">-</span> <span class="dv">2</span>, <span class="fu">y</span>(k), <span class="dv">9</span>, <span class="dv">1</span>, ink, <span class="st">&quot;right&quot;</span>)</span>
+<span>    }</span>
+<span>    <span class="fu">label</span>(<span class="fu">c</span>(<span class="st">&quot;Northern profile&quot;</span>, <span class="st">&quot;Southern profile&quot;</span>)[i], a, <span class="dv">97</span>, <span class="dv">10</span>, <span class="dv">2</span>, accent)</span>
+<span>    <span class="cf">for</span> (l <span class="cf">in</span> <span class="fu">list</span>(<span class="fu">seq</span>(<span class="fl">39.3</span>, <span class="dv">40</span>, <span class="fl">.1</span>), <span class="fu">seq</span>(<span class="dv">39</span>, <span class="dv">41</span>, <span class="fl">.25</span>))[[i]]) <span class="fu">label</span>(<span class="fu">paste0</span>(l, <span class="st">&quot;°E&quot;</span>), <span class="fu">x</span>(l), <span class="dv">35</span>, <span class="dv">9</span>, <span class="dv">1</span>, ink, <span class="st">&quot;centre&quot;</span>)</span>
+<span>    xx <span class="ot">&lt;-</span> <span class="fu">u</span>(<span class="fu">x</span>(d<span class="sc">$</span>lon))</span>
+<span>    <span class="fu">grid.rect</span>(xx, <span class="fu">u</span>(<span class="fu">y</span>(d<span class="sc">$</span>model)), <span class="fu">u</span>(<span class="fl">2.6</span>), <span class="fu">u</span>(<span class="fl">2.6</span>), <span class="at">gp =</span> <span class="fu">gpar</span>(<span class="at">fill =</span> <span class="cn">NA</span>, <span class="at">col =</span> <span class="st">&quot;#237987&quot;</span>, <span class="at">lwd =</span> <span class="fl">1.5</span>))</span>
+<span>    <span class="fu">grid.segments</span>(xx, <span class="fu">u</span>(<span class="fu">y</span>(d<span class="sc">$</span>observed <span class="sc">-</span> d<span class="sc">$</span>error)), xx, <span class="fu">u</span>(<span class="fu">y</span>(d<span class="sc">$</span>observed <span class="sc">+</span> d<span class="sc">$</span>error)), <span class="at">gp =</span> <span class="fu">gpar</span>(<span class="at">col =</span> accent, <span class="at">lwd =</span> <span class="fl">1.3</span>))</span>
+<span>    <span class="fu">grid.circle</span>(xx, <span class="fu">u</span>(<span class="fu">y</span>(d<span class="sc">$</span>observed)), <span class="at">r =</span> <span class="fu">u</span>(<span class="fl">1.5</span>), <span class="at">gp =</span> <span class="fu">gpar</span>(<span class="at">fill =</span> accent, <span class="at">col =</span> paper, <span class="at">lwd =</span> <span class="fl">.5</span>))</span>
+<span>  }</span>
+<span>  <span class="fu">footer</span>(</span>
+<span>    <span class="st">&quot;Laske et al. (2013), CRUST1.0   /   Ahmed et al. (2022), Table 1   /   Station elevation subtracted from crustal thickness&quot;</span>,</span>
+<span>    <span class="st">&quot;The block shows model interfaces. The shaded boundary joins station estimates linearly by longitude. The profiles differ in extent. Station symbols can overlap.&quot;</span></span>
+<span>  )</span>
+<span>})</span>
+<span><span class="fu">zsave</span>(sheet, <span class="st">&quot;afar-crust.pdf&quot;</span>, <span class="dv">420</span>, <span class="dv">297</span>, <span class="at">dpi =</span> <span class="dv">320</span>)</span>
+<span><span class="fu">zsave</span>(sheet, <span class="st">&quot;afar-crust.png&quot;</span>, <span class="dv">420</span>, <span class="dv">297</span>, <span class="at">dpi =</span> <span class="dv">135</span>)</span></code></pre></div>
+</details>
+<p class="fine">You will also need digest, grid, terra. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zcompose.html"><code>zcompose()</code></a> &nbsp; <a href="../reference/zdraw.html"><code>zdraw()</code></a> &nbsp; <a href="../reference/zlandscape.html"><code>zlandscape()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="rift-depths.html">← Earthquakes beneath the rift</a><a href="karoo.html">The Karoo and the continental shelf →</a></div></div></main>
+<footer><span>zplot 2.1.0.9014 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9013
+# zplot version 2.1.0.9014
 # Survey effort and non-detection
 # Did we find no animals, or did we not look? This figure separates the two. A
 # zero at a surveyed station is an observation, whereas a station with zero

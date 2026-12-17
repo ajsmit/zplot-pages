@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From Afar to Lake Malawi · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="paper wide"><span class="tag">Gallery   /   01</span><h1>From Afar to Lake Malawi</h1><p class="lead">Relief, geological provinces and earthquake depths across East Africa. The section distinguishes events reported at 10 km.</p><figure><a href="../img/rift-valley.png"><img src="../img/rift-valley.png" alt="From Afar to Lake Malawi. Relief, geological provinces and earthquake depths across East Africa. The section distinguishes events reported at 10 km."></a></figure><div class="tools"><a class="button" href="../print/rift-valley.pdf" download>A3 sheet ↓</a><a class="button" href="../data/africa-relief.tif" download>Elevation grid ↓</a><a class="button" href="../data/africa-relief.R" download>Prepare elevations ↓</a><a class="button" href="../data/rift-fields.zip" download>Source data and credits ↓</a></div><p>East African Rift &nbsp; <strong>1</strong> &nbsp; / &nbsp; <a href="afar-light.html">2</a> &nbsp; / &nbsp; <a href="nyasa.html">3</a> &nbsp; / &nbsp; <a href="rift-depths.html">4</a> &nbsp; / &nbsp; <a href="afar-crust.html">5</a></p><p>The line of earthquakes at 10 km is unusually straight. Of the 1,895 events in the <a href="https://earthquake.usgs.gov/fdsnws/event/1/query?format=csv&amp;starttime=2000-01-01&amp;endtime=2026-01-01&amp;minlatitude=-15&amp;maxlatitude=16&amp;minlongitude=27&amp;maxlongitude=45&amp;minmagnitude=4&amp;eventtype=earthquake&amp;orderby=time-asc">USGS ComCat selection</a>, 1,711 have that reported depth. The <a href="https://www.usgs.gov/faqs/why-do-so-many-earthquakes-occur-a-depth-10km">USGS sometimes assigns 10 km</a> when observations give little information about depth. The figure distinguishes those records by colour. Individual records can still represent earthquakes located at 10 km.</p>
+<p>Compare the centre map with the section at the same latitude. We retain all events in the geographical window regardless of their distance from the rift. The section combines all longitudes. Symbol diameter increases with the reported magnitude, which can have different definitions between events.</p>
+<p>The map shows <a href="https://doi.org/10.3133/ofr97470A">USGS geological provinces</a> over <a href="https://doi.org/10.25921/fd45-gt74">NOAA ETOPO 2022</a>. Fine lines mark boundaries between provinces. To label a surface, supply projected coordinates and text in <code>sites</code>. Omit <code>z</code> so that zplot samples the terrain at each location.</p>
+<h3 id="distinguish-observation-depth-from-surface-position">Distinguish observation depth from surface position</h3>
+<p>Run the full script below to prepare the projected locations. Here we put the epicentres on the terrain by passing horizontal coordinates alone. Compare the resulting map with the section on the right of the sheet.</p>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>epicentres <span class="ot">&lt;-</span> <span class="fu">zlandscape</span>(</span>
+<span>  z, <span class="at">altitude =</span> <span class="dv">90</span>, <span class="at">perspective =</span> <span class="dv">0</span>, <span class="at">shading =</span> <span class="dv">11</span>,</span>
+<span>  <span class="at">sites =</span> q[<span class="fu">c</span>(<span class="st">&quot;x&quot;</span>, <span class="st">&quot;y&quot;</span>, <span class="st">&quot;size&quot;</span>, <span class="st">&quot;colour&quot;</span>)]</span>
+<span>)</span>
+<span><span class="fu">print</span>(epicentres)</span></code></pre></div>
+<div class="tools"><a class="button" href="../code/rift-valley.R" download>Download R script ↓</a><a class="button" href="../img/rift-valley.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0.9014</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span><span class="fu">library</span>(terra)</span>
+<span><span class="fu">library</span>(grid)</span>
+<span>read_grid <span class="ot">&lt;-</span> <span class="cf">function</span>(name, sha) {</span>
+<span>  f <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="fu">Sys.getenv</span>(<span class="st">&quot;ROOT&quot;</span>, <span class="st">&quot;.&quot;</span>), <span class="st">&quot;data&quot;</span>, <span class="fu">paste0</span>(name, <span class="st">&quot;.tif&quot;</span>))</span>
+<span>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(f)) {</span>
+<span>    f <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.tif&quot;</span>)</span>
+<span>    <span class="fu">download.file</span>(<span class="fu">paste0</span>(<span class="st">&quot;https://ajsmit.github.io/zplot-pages/data/&quot;</span>, name, <span class="st">&quot;.tif&quot;</span>), f, <span class="at">mode =</span> <span class="st">&quot;wb&quot;</span>)</span>
+<span>  }</span>
+<span>  <span class="fu">stopifnot</span>(digest<span class="sc">::</span><span class="fu">digest</span>(<span class="at">file =</span> f, <span class="at">algo =</span> <span class="st">&quot;sha256&quot;</span>) <span class="sc">==</span> sha)</span>
+<span>  r <span class="ot">&lt;-</span> <span class="fu">rast</span>(f, <span class="at">guessCRS =</span> <span class="cn">FALSE</span>)</span>
+<span>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">nzchar</span>(<span class="fu">crs</span>(r))) <span class="fu">crs</span>(r) <span class="ot">&lt;-</span> <span class="st">&quot;+proj=eqearth +lon_0=17 +datum=WGS84 +units=m&quot;</span></span>
+<span>  r</span>
+<span>}</span>
+<span>height <span class="ot">&lt;-</span> <span class="fu">read_grid</span>(<span class="st">&quot;africa-relief&quot;</span>, <span class="st">&quot;77c95262bb6a7e7ecb6dd75327a4179fa1dcf0a941563885e4c7259b8beb8db0&quot;</span>)</span>
+<span>xy <span class="ot">&lt;-</span> <span class="cf">function</span>(lon, lat) <span class="fu">project</span>(<span class="fu">cbind</span>(lon, lat), <span class="st">&quot;EPSG:4326&quot;</span>, <span class="fu">crs</span>(height))</span>
+<span>places <span class="ot">&lt;-</span> <span class="cf">function</span>(lon, lat, label) {</span>
+<span>  a <span class="ot">&lt;-</span> <span class="fu">xy</span>(lon, lat)</span>
+<span>  <span class="fu">data.frame</span>(<span class="at">x =</span> a[, <span class="dv">1</span>], <span class="at">y =</span> a[, <span class="dv">2</span>], <span class="at">label =</span> label)</span>
+<span>}</span>
+<span>archive <span class="ot">&lt;-</span> <span class="cf">function</span>(name, sha) {</span>
+<span>  f <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="fu">Sys.getenv</span>(<span class="st">&quot;ROOT&quot;</span>, <span class="st">&quot;.&quot;</span>), <span class="st">&quot;data&quot;</span>, name)</span>
+<span>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(f)) {</span>
+<span>    f <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.zip&quot;</span>)</span>
+<span>    <span class="fu">download.file</span>(<span class="fu">paste0</span>(<span class="st">&quot;https://ajsmit.github.io/zplot-pages/data/&quot;</span>, name), f, <span class="at">mode =</span> <span class="st">&quot;wb&quot;</span>)</span>
+<span>  }</span>
+<span>  <span class="fu">stopifnot</span>(digest<span class="sc">::</span><span class="fu">digest</span>(<span class="at">file =</span> f, <span class="at">algo =</span> <span class="st">&quot;sha256&quot;</span>) <span class="sc">==</span> sha)</span>
+<span>  path <span class="ot">&lt;-</span> <span class="fu">tempfile</span>()</span>
+<span>  <span class="fu">unzip</span>(f, <span class="at">exdir =</span> path)</span>
+<span>  <span class="cf">function</span>(name) <span class="fu">file.path</span>(path, name)</span>
+<span>}</span>
+<span>input <span class="ot">&lt;-</span> <span class="fu">archive</span>(<span class="st">&quot;rift-fields.zip&quot;</span>, <span class="st">&quot;f3c88f3f2c7c1bf8b35df45f0de81af76791dfb08bd6c895fef5a4936e4055cb&quot;</span>)</span>
+<span>q <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">input</span>(<span class="st">&quot;events.csv&quot;</span>))</span>
+<span>pos <span class="ot">&lt;-</span> <span class="fu">xy</span>(q<span class="sc">$</span>longitude, q<span class="sc">$</span>latitude)</span>
+<span>q<span class="sc">$</span>x <span class="ot">&lt;-</span> pos[, <span class="dv">1</span>]</span>
+<span>q<span class="sc">$</span>y <span class="ot">&lt;-</span> pos[, <span class="dv">2</span>]</span>
+<span>q <span class="ot">&lt;-</span> q[<span class="fu">order</span>(q<span class="sc">$</span>depth <span class="sc">!=</span> <span class="dv">10</span>, q<span class="sc">$</span>mag), ]</span>
+<span>q<span class="sc">$</span>colour <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(q<span class="sc">$</span>depth <span class="sc">==</span> <span class="dv">10</span>, <span class="st">&quot;#F4D286A0&quot;</span>, <span class="st">&quot;#FB5934EB&quot;</span>)</span>
+<span>q<span class="sc">$</span>size <span class="ot">&lt;-</span> <span class="fl">1.1</span> <span class="sc">+</span> <span class="fl">1.05</span> <span class="sc">*</span> (q<span class="sc">$</span>mag <span class="sc">-</span> <span class="dv">4</span>)</span>
+<span>z <span class="ot">&lt;-</span> <span class="fu">crop</span>(height, <span class="fu">ext</span>(<span class="dv">840000</span>, <span class="dv">2784000</span>, <span class="sc">-</span><span class="dv">1992000</span>, <span class="dv">2100000</span>))</span>
+<span>s <span class="ot">&lt;-</span> <span class="fu">places</span>(</span>
+<span>  <span class="fu">c</span>(<span class="fl">40.666</span>, <span class="fl">38.75</span>, <span class="fl">36.82</span>, <span class="fl">29.59</span>, <span class="fl">34.55</span>, <span class="fl">29.23</span>, <span class="fl">37.35</span>),</span>
+<span>  <span class="fu">c</span>(<span class="fl">13.601</span>, <span class="fl">9.03</span>, <span class="sc">-</span><span class="fl">1.29</span>, <span class="sc">-</span><span class="fl">1.51</span>, <span class="sc">-</span><span class="dv">12</span>, <span class="sc">-</span><span class="fl">6.1</span>, <span class="sc">-</span><span class="fl">3.07</span>),</span>
+<span>  <span class="fu">c</span>(<span class="st">&quot;Erta Ale&quot;</span>, <span class="st">&quot;Addis Ababa&quot;</span>, <span class="st">&quot;Nairobi&quot;</span>, <span class="st">&quot;Virunga&quot;</span>, <span class="st">&quot;Malawi&quot;</span>, <span class="st">&quot;Tanganyika&quot;</span>, <span class="st">&quot;Kilimanjaro&quot;</span>)</span>
+<span>)</span>
+<span>pr <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_read</span>(<span class="fu">input</span>(<span class="st">&quot;provinces.geojson&quot;</span>), <span class="at">quiet =</span> <span class="cn">TRUE</span>)</span>
+<span>edges <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_boundary</span>(sf<span class="sc">::</span><span class="fu">st_geometry</span>(pr))</span>
+<span>physical <span class="ot">&lt;-</span> <span class="fu">zlandscape</span>(z,</span>
+<span>  <span class="at">sites =</span> s, <span class="at">width =</span> <span class="dv">1410</span>, <span class="at">altitude =</span> <span class="dv">90</span>, <span class="at">perspective =</span> <span class="dv">0</span>,</span>
+<span>  <span class="at">breaks =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">4200</span>, <span class="sc">-</span><span class="dv">100</span>, <span class="dv">0</span>, <span class="dv">200</span>, <span class="dv">800</span>, <span class="dv">1600</span>, <span class="dv">2600</span>, <span class="dv">5000</span>),</span>
+<span>  <span class="at">colours =</span> <span class="fu">c</span>(<span class="st">&quot;#143054&quot;</span>, <span class="st">&quot;#6BACA7&quot;</span>, <span class="st">&quot;#97C6C8&quot;</span>, <span class="st">&quot;#D5B67B&quot;</span>, <span class="st">&quot;#C98755&quot;</span>, <span class="st">&quot;#844432&quot;</span>, <span class="st">&quot;#483147&quot;</span>, <span class="st">&quot;#FFF1CB&quot;</span>),</span>
+<span>  <span class="at">shading =</span> <span class="dv">17</span>, <span class="at">rays =</span> <span class="dv">22</span>, <span class="at">ambient =</span> <span class="fl">.55</span>, <span class="at">lines =</span> <span class="fu">list</span>(<span class="fu">list</span>(<span class="at">levels =</span> <span class="dv">0</span>, <span class="at">width =</span> <span class="fl">1.2</span>, <span class="at">colour =</span> <span class="st">&quot;#FFFFFF&quot;</span>))</span>
+<span>)</span>
+<span>events <span class="ot">&lt;-</span> <span class="fu">zlandscape</span>(z,</span>
+<span>  <span class="at">sites =</span> q, <span class="at">width =</span> <span class="dv">1410</span>, <span class="at">altitude =</span> <span class="dv">90</span>, <span class="at">perspective =</span> <span class="dv">0</span>,</span>
+<span>  <span class="at">colours =</span> <span class="fu">c</span>(<span class="st">&quot;#13223D&quot;</span>, <span class="st">&quot;#2B485D&quot;</span>, <span class="st">&quot;#284653&quot;</span>, <span class="st">&quot;#345C67&quot;</span>, <span class="st">&quot;#688E8D&quot;</span>),</span>
+<span>  <span class="at">breaks =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">3500</span>, <span class="sc">-</span><span class="dv">1</span>, <span class="dv">0</span>, <span class="dv">1000</span>, <span class="dv">4000</span>), <span class="at">shading =</span> <span class="dv">11</span>, <span class="at">ambient =</span> <span class="fl">.65</span>, <span class="at">rays =</span> <span class="dv">0</span>,</span>
+<span>  <span class="at">lines =</span> <span class="fu">list</span>(<span class="fu">list</span>(<span class="at">geometry =</span> edges, <span class="at">width =</span> <span class="fl">1.5</span>, <span class="at">colour =</span> <span class="st">&quot;#A7E4EFC0&quot;</span>))</span>
+<span>)</span>
+<span></span>
+<span><span class="co"># Specify the page in millimetres. The map keeps the camera aspect ratio.</span></span>
+<span>u <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">unit</span>(x, <span class="st">&quot;mm&quot;</span>)</span>
+<span>label <span class="ot">&lt;-</span> <span class="cf">function</span>(s, x, y, <span class="at">size =</span> <span class="dv">11</span>, <span class="at">face =</span> <span class="dv">1</span>, <span class="at">col =</span> ink, <span class="at">just =</span> <span class="st">&quot;left&quot;</span>, <span class="at">family =</span> <span class="st">&quot;sans&quot;</span>) {</span>
+<span>  <span class="fu">grid.text</span>(s, <span class="fu">u</span>(x), <span class="fu">u</span>(y), <span class="at">just =</span> just, <span class="at">gp =</span> <span class="fu">gpar</span>(<span class="at">fontsize =</span> size, <span class="at">fontface =</span> face, <span class="at">col =</span> col, <span class="at">fontfamily =</span> family))</span>
+<span>}</span>
+<span>box <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y, w, h, col) <span class="fu">grid.rect</span>(<span class="fu">u</span>(x), <span class="fu">u</span>(y), <span class="fu">u</span>(w), <span class="fu">u</span>(h), <span class="at">gp =</span> <span class="fu">gpar</span>(<span class="at">fill =</span> col, <span class="at">col =</span> <span class="cn">NA</span>))</span>
+<span>paint <span class="ot">&lt;-</span> <span class="cf">function</span>(p, x, y, w, h, dpi) {</span>
+<span>  <span class="fu">pushViewport</span>(<span class="fu">viewport</span>(<span class="fu">u</span>(x), <span class="fu">u</span>(y), <span class="fu">u</span>(w), <span class="fu">u</span>(h)))</span>
+<span>  <span class="fu">zdraw</span>(p, dpi)</span>
+<span>  <span class="fu">popViewport</span>()</span>
+<span>}</span>
+<span>heading <span class="ot">&lt;-</span> <span class="cf">function</span>(n, region, title, info) {</span>
+<span>  <span class="fu">grid.rect</span>(<span class="at">gp =</span> <span class="fu">gpar</span>(<span class="at">fill =</span> paper, <span class="at">col =</span> <span class="cn">NA</span>))</span>
+<span>  <span class="fu">label</span>(<span class="fu">paste</span>(<span class="st">&quot;A F R I C A      /     &quot;</span>, n, <span class="st">&quot;      +      &quot;</span>, region), <span class="dv">15</span>, <span class="dv">284</span>, <span class="dv">11</span>, <span class="dv">2</span>, accent)</span>
+<span>  <span class="fu">label</span>(title, <span class="dv">14</span>, <span class="dv">267</span>, <span class="dv">42</span>, <span class="dv">1</span>, ink, <span class="st">&quot;left&quot;</span>, <span class="st">&quot;serif&quot;</span>)</span>
+<span>  <span class="fu">label</span>(info, <span class="dv">405</span>, <span class="dv">282</span>, <span class="dv">11</span>, <span class="dv">2</span>, ink, <span class="st">&quot;right&quot;</span>)</span>
+<span>  <span class="fu">box</span>(<span class="dv">210</span>, <span class="dv">254</span>, <span class="dv">390</span>, <span class="fl">.22</span>, accent)</span>
+<span>}</span>
+<span>footer <span class="ot">&lt;-</span> <span class="cf">function</span>(a, b) {</span>
+<span>  <span class="fu">box</span>(<span class="dv">210</span>, <span class="dv">26</span>, <span class="dv">390</span>, <span class="fl">.22</span>, accent)</span>
+<span>  <span class="fu">label</span>(a, <span class="dv">15</span>, <span class="dv">19</span>, <span class="dv">11</span>, <span class="dv">2</span>)</span>
+<span>  <span class="fu">label</span>(b, <span class="dv">15</span>, <span class="dv">11</span>, <span class="fl">10.5</span>)</span>
+<span>  <span class="fu">label</span>(<span class="st">&quot;EQUAL EARTH     /     17°E&quot;</span>, <span class="dv">405</span>, <span class="dv">15</span>, <span class="dv">10</span>, <span class="dv">2</span>, accent, <span class="st">&quot;right&quot;</span>)</span>
+<span>}</span>
+<span>ink <span class="ot">&lt;-</span> <span class="st">&quot;#192F3D&quot;</span></span>
+<span>paper <span class="ot">&lt;-</span> <span class="st">&quot;#FAF7EE&quot;</span></span>
+<span>accent <span class="ot">&lt;-</span> <span class="st">&quot;#AB462C&quot;</span></span>
+<span>sheet <span class="ot">&lt;-</span> <span class="fu">zcompose</span>(<span class="fu">list</span>(physical, events), <span class="cf">function</span>(p, dpi) {</span>
+<span>  <span class="fu">heading</span>(<span class="st">&quot;01&quot;</span>, <span class="st">&quot;EAST AFRICAN RIFT&quot;</span>, <span class="st">&quot;From Afar to Lake Malawi&quot;</span>, <span class="st">&quot;2000 TO 2025     /     MAGNITUDE 4 AND ABOVE&quot;</span>)</span>
+<span>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>) {</span>
+<span>    x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">64</span>, <span class="dv">170</span>)[i]</span>
+<span>    <span class="fu">paint</span>(p[[i]], x, <span class="dv">141</span>, <span class="dv">98</span>, <span class="dv">210</span>, dpi)</span>
+<span>    <span class="fu">label</span>(<span class="fu">c</span>(<span class="st">&quot;Relief    /    North at top&quot;</span>, <span class="st">&quot;Epicentres    /    Geological provinces&quot;</span>)[i], x <span class="sc">-</span> <span class="dv">49</span>, <span class="dv">247</span>, <span class="dv">10</span>, <span class="dv">2</span>)</span>
+<span>  }</span>
+<span>  <span class="fu">label</span>(<span class="st">&quot;Reported depth  /  km&quot;</span>, <span class="dv">235</span>, <span class="dv">247</span>, <span class="dv">10</span>, <span class="dv">2</span>)</span>
+<span>  b <span class="ot">&lt;-</span> <span class="fu">ext</span>(z)</span>
+<span>  y <span class="ot">&lt;-</span> <span class="cf">function</span>(n) <span class="dv">141</span> <span class="sc">+</span> (n <span class="sc">-</span> <span class="fu">mean</span>(<span class="fu">c</span>(b[<span class="dv">3</span>], b[<span class="dv">4</span>]))) <span class="sc">*</span> <span class="dv">98</span> <span class="sc">/</span> (b[<span class="dv">2</span>] <span class="sc">-</span> b[<span class="dv">1</span>])</span>
+<span>  xx <span class="ot">&lt;-</span> <span class="cf">function</span>(k) <span class="dv">235</span> <span class="sc">+</span> <span class="fl">4.1</span> <span class="sc">*</span> k</span>
+<span>  <span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">40</span>, <span class="dv">10</span>)) {</span>
+<span>    <span class="fu">box</span>(<span class="fu">xx</span>(k), <span class="dv">141</span>, <span class="fl">.16</span>, <span class="dv">206</span>, <span class="st">&quot;#BBC5C6&quot;</span>)</span>
+<span>    <span class="fu">label</span>(k, <span class="fu">xx</span>(k), <span class="dv">33</span>, <span class="dv">10</span>, <span class="at">just =</span> <span class="st">&quot;centre&quot;</span>)</span>
+<span>  }</span>
+<span>  <span class="cf">for</span> (l <span class="cf">in</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">12</span>, <span class="dv">16</span>, <span class="dv">4</span>)) {</span>
+<span>    h <span class="ot">&lt;-</span> <span class="fu">y</span>(<span class="fu">xy</span>(<span class="dv">36</span>, l)[<span class="dv">1</span>, <span class="dv">2</span>])</span>
+<span>    <span class="fu">box</span>(<span class="dv">317</span>, h, <span class="dv">164</span>, <span class="fl">.14</span>, <span class="st">&quot;#B7C3BF&quot;</span>)</span>
+<span>    <span class="fu">label</span>(<span class="fu">paste0</span>(<span class="fu">abs</span>(l), <span class="st">&quot;°&quot;</span>, <span class="cf">if</span> (l <span class="sc">==</span> <span class="dv">0</span>) <span class="st">&quot;&quot;</span> <span class="cf">else</span> <span class="cf">if</span> (l <span class="sc">&lt;</span> <span class="dv">0</span>) <span class="st">&quot;S&quot;</span> <span class="cf">else</span> <span class="st">&quot;N&quot;</span>), <span class="dv">232</span>, h, <span class="dv">9</span>, <span class="at">just =</span> <span class="st">&quot;right&quot;</span>)</span>
+<span>  }</span>
+<span>  <span class="fu">grid.circle</span>(<span class="fu">u</span>(<span class="fu">xx</span>(q<span class="sc">$</span>depth)), <span class="fu">u</span>(<span class="fu">y</span>(q<span class="sc">$</span>y)),</span>
+<span>    <span class="at">r =</span> <span class="fu">u</span>(q<span class="sc">$</span>size <span class="sc">/</span> <span class="dv">2</span>),</span>
+<span>    <span class="at">gp =</span> <span class="fu">gpar</span>(<span class="at">fill =</span> <span class="fu">ifelse</span>(q<span class="sc">$</span>depth <span class="sc">==</span> <span class="dv">10</span>, <span class="st">&quot;#B9944080&quot;</span>, <span class="st">&quot;#BF4522A0&quot;</span>), <span class="at">col =</span> <span class="cn">NA</span>)</span>
+<span>  )</span>
+<span>  <span class="fu">label</span>(<span class="st">&quot;All longitudes combined&quot;</span>, <span class="dv">397</span>, <span class="dv">235</span>, <span class="dv">12</span>, <span class="dv">2</span>, <span class="at">just =</span> <span class="st">&quot;right&quot;</span>)</span>
+<span>  <span class="fu">label</span>(<span class="fu">sprintf</span>(<span class="st">&quot;%s records at 10 km&quot;</span>, <span class="fu">format</span>(<span class="fu">sum</span>(q<span class="sc">$</span>depth <span class="sc">==</span> <span class="dv">10</span>), <span class="at">big.mark =</span> <span class="st">&quot;,&quot;</span>)), <span class="dv">397</span>, <span class="dv">226</span>, <span class="dv">11</span>, <span class="dv">2</span>, <span class="st">&quot;#88631D&quot;</span>, <span class="st">&quot;right&quot;</span>)</span>
+<span>  <span class="fu">label</span>(<span class="fu">sprintf</span>(<span class="st">&quot;%s at other depths&quot;</span>, <span class="fu">sum</span>(q<span class="sc">$</span>depth <span class="sc">!=</span> <span class="dv">10</span>)), <span class="dv">397</span>, <span class="dv">220</span>, <span class="dv">11</span>, <span class="dv">2</span>, accent, <span class="st">&quot;right&quot;</span>)</span>
+<span>  <span class="fu">label</span>(<span class="st">&quot;Magnitude&quot;</span>, <span class="dv">397</span>, <span class="dv">209</span>, <span class="dv">10</span>, <span class="dv">2</span>, ink, <span class="st">&quot;right&quot;</span>)</span>
+<span>  <span class="cf">for</span> (k <span class="cf">in</span> <span class="dv">4</span><span class="sc">:</span><span class="dv">6</span>) {</span>
+<span>    x <span class="ot">&lt;-</span> <span class="dv">364</span> <span class="sc">+</span> (k <span class="sc">-</span> <span class="dv">4</span>) <span class="sc">*</span> <span class="dv">13</span></span>
+<span>    <span class="fu">grid.circle</span>(<span class="fu">u</span>(x), <span class="fu">u</span>(<span class="dv">202</span>), <span class="at">r =</span> <span class="fu">u</span>((<span class="fl">1.1</span> <span class="sc">+</span> <span class="fl">1.05</span> <span class="sc">*</span> (k <span class="sc">-</span> <span class="dv">4</span>)) <span class="sc">/</span> <span class="dv">2</span>), <span class="at">gp =</span> <span class="fu">gpar</span>(<span class="at">fill =</span> accent, <span class="at">col =</span> <span class="cn">NA</span>))</span>
+<span>    <span class="fu">label</span>(k, x <span class="sc">+</span> <span class="dv">3</span>, <span class="dv">202</span>, <span class="dv">10</span>)</span>
+<span>  }</span>
+<span>  <span class="fu">footer</span>(</span>
+<span>    <span class="st">&quot;NOAA ETOPO 2022   /   USGS geological provinces and ComCat   /   27° to 45°E, 15°S to 16°N   /   Mixed magnitude scales&quot;</span>,</span>
+<span>    <span class="st">&quot;Fine lines on the centre map show province boundaries. USGS may assign a depth of 10 km when observations poorly constrain depth. Symbols overlap.&quot;</span></span>
+<span>  )</span>
+<span>})</span>
+<span><span class="fu">zsave</span>(sheet, <span class="st">&quot;rift-valley.pdf&quot;</span>, <span class="dv">420</span>, <span class="dv">297</span>, <span class="at">dpi =</span> <span class="dv">320</span>)</span>
+<span><span class="fu">zsave</span>(sheet, <span class="st">&quot;rift-valley.png&quot;</span>, <span class="dv">420</span>, <span class="dv">297</span>, <span class="at">dpi =</span> <span class="dv">135</span>)</span></code></pre></div>
+</details>
+<p class="fine">You will also need digest, grid, sf, terra. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zcompose.html"><code>zcompose()</code></a> &nbsp; <a href="../reference/zdraw.html"><code>zdraw()</code></a> &nbsp; <a href="../reference/zlandscape.html"><code>zlandscape()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><span></span><a href="afar-light.html">Light on the volcanic margin →</a></div></div></main>
+<footer><span>zplot 2.1.0.9014 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

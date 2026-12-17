@@ -3,3 +3,15 @@ The line of earthquakes at 10 km is unusually straight. Of the 1,895 events in t
 Compare the centre map with the section at the same latitude. We retain all events in the geographical window regardless of their distance from the rift. The section combines all longitudes. Symbol diameter increases with the reported magnitude, which can have different definitions between events.
 
 The map shows [USGS geological provinces](https://doi.org/10.3133/ofr97470A) over [NOAA ETOPO 2022](https://doi.org/10.25921/fd45-gt74). Fine lines mark boundaries between provinces. To label a surface, supply projected coordinates and text in `sites`. Omit `z` so that zplot samples the terrain at each location.
+
+### Distinguish observation depth from surface position
+
+Run the full script below to prepare the projected locations. Here we put the epicentres on the terrain by passing horizontal coordinates alone. Compare the resulting map with the section on the right of the sheet.
+
+```r
+epicentres <- zlandscape(
+  z, altitude = 90, perspective = 0, shading = 11,
+  sites = q[c("x", "y", "size", "colour")]
+)
+print(epicentres)
+```

@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9013
+# zplot version 2.1.0.9014
 # Reporting gusts and calm winds
 # This figure is a guide to wind barbs. A short feather is 5 knots, a long
 # feather is 10 knots, and a flag is 50 knots. A circle represents calm

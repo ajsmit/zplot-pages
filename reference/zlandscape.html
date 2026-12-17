@@ -47,7 +47,13 @@ on the source grid.
   materials = NULL,
   bounce = 0,
   base = NULL,
-  wall = "#233448"
+  wall = "#233448",
+  strata = NULL,
+  water = NULL,
+  sites = NULL,
+  opacity = 1,
+  inset = NULL,
+  receiver = c("horizontal", "slope")
 )
 </code></pre>
 
@@ -201,7 +207,7 @@ These settings replace scalar reflection controls at the vertices.</p>
 <tr><td><code id="bounce">bounce</code></td>
 <td>
 <p>Fraction from zero to one for one diffuse reflection.
-Each horizontal receiver samples directly lit slopes above its horizon
+Each receiver samples directly lit slopes above its horizon
 in 16 directions within <code>rays</code> cells. A neutral reflector preserves
 the light colours. Ambient light and highlights contribute no bounce.
 Light from below is omitted. This is illustrative shading in display
@@ -216,6 +222,47 @@ open. Use positive exaggeration and disable the separate sheet shadow.</p>
 <tr><td><code id="wall">wall</code></td>
 <td>
 <p>Opaque colour for the outer faces of the relief block.</p>
+</td></tr>
+<tr><td><code id="strata">strata</code></td>
+<td>
+<p>Optional list with <code>contacts</code> and <code>colours</code>. Supply aligned
+contact elevations from top to bottom as a raster with multiple bands
+or an array (south to north, west to east, interface). Use one more
+colour than contacts. Equal heights allow pinch-outs. A missing contact
+interrupts the wall. Crop the grid to reveal a section at a chosen edge.
+Heights must lie between the surface and <code>base</code>.</p>
+</td></tr>
+<tr><td><code id="water">water</code></td>
+<td>
+<p>A list with <code>level</code> in height units and translucent <code>colour</code>.
+The horizontal surface extends over cells below the level. Use a
+separate basin grid to exclude unconnected depressions.</p>
+</td></tr>
+<tr><td><code id="sites">sites</code></td>
+<td>
+<p>A data frame of <code>x</code>, <code>y</code> in the same coordinates as lines.
+Optional <code>z</code> gives elevation, positive upwards. Otherwise the site
+follows the terrain. Optional <code>label</code>, <code>colour</code> and <code>size</code> (diameter
+in mm) control lettering and symbols. Labels have priority in row order.
+See <code>data$sites</code> for normalised page coordinates and visibility.</p>
+</td></tr>
+<tr><td><code id="opacity">opacity</code></td>
+<td>
+<p>Opacity of the nearest terrain surface. Values below
+one reveal hidden sites. The drawing shows one surface per pixel.</p>
+</td></tr>
+<tr><td><code id="inset">inset</code></td>
+<td>
+<p>List with <code>plot</code>, optional <code>size</code> as fractions of image
+width and height, and optional <code>corner</code> (NW, NE, SW or SE). The default
+minimises coverage of sites and detailed terrain across four corners.
+Inspect <code>data$inset$cost</code> before accepting an automatic placement.</p>
+</td></tr>
+<tr><td><code id="receiver">receiver</code></td>
+<td>
+<p>With <code>bounce</code>, choose horizontal receivers or orient
+each receiver along the local shaded slope. Both sample the visible
+part of neighbouring slopes above the horizontal plane.</p>
 </td></tr>
 </table>
 
@@ -236,6 +283,6 @@ print(hill)
 </code></pre>
 
 </article></main>
-<footer><span>zplot 2.1.0.9013 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9014 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>
