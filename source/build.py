@@ -260,6 +260,21 @@ for section,(title,note) in meta.items():
         if k == 'channel':
             links = download('print/channel.pdf','A3 relief map') + download('data/channel.tif','2 km grid') + download('data/channel-grid.R','Prepare the grid')
             extra += '<div class="tools">'+links+'</div>'+markdown(Path('source/channel.md').read_text())
+        sections = ['afar-fold', 'rift-dip', 'cape-speed', 'a10-section', 'a10-nutrients', 'benguela-water', 'nyasa-light', 'sofala', 'atlas-light', 'equator-cut']
+        if k in sections:
+            links = download('print/'+k+'.pdf','A3 study')
+            if k=='nyasa-light':
+                links += download('data/nyasa.zip','Lake grid and credits')
+            else:
+                links += download('data/channel.tif' if k=='sofala' else 'data/africa-relief.tif','Elevation grid')
+            if k in sections[:5] or k=='equator-cut':
+                links += download('data/sections.zip','Model and cruise data')
+            extra += '<div class="tools">'+links+'</div>'
+            extra += '<p>African sections &nbsp; ' + ' &nbsp; / &nbsp; '.join('<strong>'+str(i)+'</strong>' if a==k else '<a href="'+a+'.html">'+str(i)+'</a>' for i,a in enumerate(sections,1))+'</p>'
+            extra += markdown(Path('source/'+k+'.md').read_text())
+            extra += '<p>Use <a href="../reference/zplate.html">zplate()</a> for the layout, <a href="../reference/zslice.html">zslice()</a> for volume sections and <a href="../reference/zlandscape.html">zlandscape()</a> for relief. The examples use terra and digest. Referenced lines require sf.</p>'
+            if k != 'nyasa-light':
+                extra += '<p>Relief from <a href="https://doi.org/10.25921/fd45-gt74">NOAA ETOPO 2022</a> in Equal Earth centred on 17°E. Measure elevations on the source grid.</p>'
         rift_series = ['rift-valley','afar-light','nyasa','rift-depths','afar-crust']
         if k in rift_series:
             links = download('print/'+k+'.pdf','A3 sheet')

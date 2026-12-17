@@ -1,0 +1,3 @@
+Each pass redistributes the preceding contribution from illuminated slopes. The calculation weights each direction by the angle at which light reaches the receiving slope. The earliest reflections usually contribute the largest change. Compare the shaded slopes in the three details.
+
+The model uses a neutral reflector, a finite search radius and 16 directions above the local horizontal plane. It omits reflected light from below that plane. These colours illustrate topography under selected lighting. They provide no measurement of surface reflectance. The smaller panels use a separate crop, so their edges lack some of the neighbouring terrain present in the larger view.

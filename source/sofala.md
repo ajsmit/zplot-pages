@@ -1,0 +1,3 @@
+The shelf and the adjacent deep water differ in the distance light travels between the seabed and surface. The main panel uses red, green and blue absorption coefficients of 0.005, 0.0011 and 0.0006 per metre. These values illustrate the drawing procedure. A measured colour comparison would require local absorption, scattering, illumination and water surface conditions.
+
+The 2 km ETOPO grid remains unchanged. Compare the position and visibility of the 200 m contour across all three panels. In each view the ray tracer uses the first bed intersection and a refractive index ratio of 1.333. The flat surface omits waves and the calculation assumes a homogeneous water column.

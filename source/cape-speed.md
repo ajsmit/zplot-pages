@@ -1,0 +1,3 @@
+We construct a volume from the [CRUST1.0](https://igppweb.ucsd.edu/~gabi/crust1.html) interface and velocity tables. For each height we select the compressional wave speed for the model layer containing each cell. The water and ice layers remain blank. The original cells are one degree wide and the vertical sampling interval is 1 km.
+
+The colour key gives speeds in kilometres per second before blending with the relief. Nearest sampling preserves discontinuities in the model. If you try linear interpolation, examine where that choice introduces intermediate velocities along boundaries. The velocity volume contains model estimates, including an upper mantle velocity below the Moho.

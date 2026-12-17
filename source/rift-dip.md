@@ -1,0 +1,3 @@
+All three sections follow the same smoothed route from A to B at sea level. Look at the lower crust around a bend. When you incline the section, the sample position changes with both depth and local direction of travel. The inclination specifies the sampling geometry. It gives no estimate of geological dip.
+
+Use `s <- slice(45)` after running the script. The matrices `s$data$x` and `s$data$y` give the position of every sample. At a sharp turn, normals to the route can intersect at depth. Check the sampling coordinates before attributing a narrow feature to a change in geology. The original [CRUST1.0](https://igppweb.ucsd.edu/~gabi/crust1.html) interfaces have one-degree resolution.

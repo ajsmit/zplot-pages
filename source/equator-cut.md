@@ -1,0 +1,3 @@
+The surface uses ETOPO heights. The section follows [CRUST1.0](https://igppweb.ucsd.edu/~gabi/crust1.html) interfaces averaged over one-degree cells. The section begins in the west. Below sea level each successive sample shifts towards the right of the local direction of travel. This convention is independent of the viewing angle.
+
+The lower panel gives projected distance along the route and vertical height. The view uses a plane and omits Earth curvature. Equal Earth preserves area but changes distances. For estimates of distance on Earth, use the original geographical coordinates and a geodesic calculation.
