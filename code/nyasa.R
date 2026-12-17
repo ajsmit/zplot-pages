@@ -2,23 +2,7 @@
 library(zplot)
 library(terra)
 library(grid)
-read_grid <- function(name, sha) {
-  f <- file.path(Sys.getenv("ROOT","."),"data",paste0(name,".tif"))
-  if (!file.exists(f)) {
-    f <- tempfile(fileext=".tif")
-    download.file(paste0("https://ajsmit.github.io/zplot-pages/data/",name,".tif"),f,mode="wb")
-  }
-  stopifnot(digest::digest(file=f,algo="sha256")==sha)
-  r <- rast(f,guessCRS=FALSE)
-  if(!nzchar(crs(r))) crs(r) <- "+proj=eqearth +lon_0=17 +datum=WGS84 +units=m"
-  r
-}
-height <- rast(nrows=1,ncols=1,crs="+proj=eqearth +lon_0=17 +datum=WGS84 +units=m")
-xy <- function(lon,lat) project(cbind(lon,lat),"EPSG:4326",crs(height))
-places <- function(lon,lat,label) {
-  a <- xy(lon,lat)
-  data.frame(x=a[,1],y=a[,2],label=label)
-}
+eq <- "+proj=eqearth +lon_0=17 +datum=WGS84 +units=m"
 archive <- function(name,sha) {
   f <- file.path(Sys.getenv("ROOT","."),"data",name)
   if (!file.exists(f)) {
@@ -38,7 +22,7 @@ f <- f[f[[6]]>0,]
 a <- as.matrix(f[c("LONG","LAT")])
 e <- terra::extract(raw,a)[,1]
 stopifnot(all(abs(f[[5]]+f[[6]]-474)<.01),cor(e,f[[5]],use="complete.obs")>.99)
-z <- project(raw,crs(height),res=500)
+z <- project(raw,eq,res=500)
 picks <- tabulate(cellFromXY(z,project(a,"EPSG:4326",crs(z))),nbins=ncell(z))
 track <- setValues(rast(z),1+(picks>0))
 fault <- sf::st_geometry(sf::st_read(input("MAFD.geojson"),quiet=TRUE))

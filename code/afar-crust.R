@@ -2,19 +2,8 @@
 library(zplot)
 library(terra)
 library(grid)
-read_grid <- function(name, sha) {
-  f <- file.path(Sys.getenv("ROOT","."),"data",paste0(name,".tif"))
-  if (!file.exists(f)) {
-    f <- tempfile(fileext=".tif")
-    download.file(paste0("https://ajsmit.github.io/zplot-pages/data/",name,".tif"),f,mode="wb")
-  }
-  stopifnot(digest::digest(file=f,algo="sha256")==sha)
-  r <- rast(f,guessCRS=FALSE)
-  if(!nzchar(crs(r))) crs(r) <- "+proj=eqearth +lon_0=17 +datum=WGS84 +units=m"
-  r
-}
-height <- rast(nrows=1,ncols=1,crs="+proj=eqearth +lon_0=17 +datum=WGS84 +units=m")
-xy <- function(lon,lat) project(cbind(lon,lat),"EPSG:4326",crs(height))
+eq <- "+proj=eqearth +lon_0=17 +datum=WGS84 +units=m"
+xy <- function(lon,lat) project(cbind(lon,lat),"EPSG:4326",eq)
 places <- function(lon,lat,label) {
   a <- xy(lon,lat)
   data.frame(x=a[,1],y=a[,2],label=label)
@@ -33,7 +22,7 @@ archive <- function(name,sha) {
 input <- archive("rift-fields.zip","f3c88f3f2c7c1bf8b35df45f0de81af76791dfb08bd6c895fef5a4936e4055cb")
 model <- rast(input("crust.tif"))
 # Reproject the nine surfaces together. The original cells are one degree wide.
-r <- project(model,crop(height,ext(1755000,2565000,1350000,1860000)),method="near")
+r <- project(model,rast(ext(1755000,2565000,1350000,1860000),res=3000,crs=eq),method="near")
 s <- read.csv(input("stations.csv"))
 s$observed <- s$H-s$elevation/1000
 s$model <- -terra::extract(model[[9]],as.matrix(s[c("lon","lat")]))[,1]/1000
