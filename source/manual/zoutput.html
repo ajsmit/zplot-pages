@@ -44,8 +44,12 @@ Slides use 16, 20 and 25 pt. Posters use 20, 25 and 31 pt.</p>
 </td></tr>
 <tr><td><code id="colour">colour</code></td>
 <td>
-<p><code>"colour"</code> or <code>"monochrome"</code>. Monochrome converts panel
-colours to shades of grey. Check that groups remain distinguishable.</p>
+<p>Use <code>"colour"</code> for the original colours, <code>"monochrome"</code> for
+greys or <code>"accessible"</code> for an Okabe and Ito palette on automatic series.
+The last two options distinguish groups by point shape or line pattern.
+Explicit group symbols and dashes take precedence. A warning identifies
+repeated codes with less than 25 grey levels of separation out of 255.
+Check continuous scales and explicit colours separately.</p>
 </td></tr>
 <tr><td><code id="strokes">strokes</code></td>
 <td>
@@ -68,7 +72,7 @@ zsave(p, tempfile(fileext = ".pdf"), format = zformat("A4"),
       output = zoutput(typography = "compact", colour = "monochrome"))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9019 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
 
 </div>
 </body></html>

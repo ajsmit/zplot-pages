@@ -32,8 +32,12 @@ Slides use 16, 20 and 25 pt. Posters use 20, 25 and 31 pt.</p>
 </td></tr>
 <tr><td><code id="colour">colour</code></td>
 <td>
-<p><code>"colour"</code> or <code>"monochrome"</code>. Monochrome converts panel
-colours to shades of grey. Check that groups remain distinguishable.</p>
+<p>Use <code>"colour"</code> for the original colours, <code>"monochrome"</code> for
+greys or <code>"accessible"</code> for an Okabe and Ito palette on automatic series.
+The last two options distinguish groups by point shape or line pattern.
+Explicit group symbols and dashes take precedence. A warning identifies
+repeated codes with less than 25 grey levels of separation out of 255.
+Check continuous scales and explicit colours separately.</p>
 </td></tr>
 <tr><td><code id="strokes">strokes</code></td>
 <td>
@@ -57,6 +61,6 @@ zsave(p, tempfile(fileext = ".pdf"), format = zformat("A4"),
 </code></pre>
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e099.html">Lightness and contour position</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9019 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

@@ -78,7 +78,9 @@ A missing coordinate splits a line.
 </td></tr>
 <tr><td><code id="x">x</code>, <code id="y">y</code></td>
 <td>
-<p>Coordinates.</p>
+<p>Coordinates. With y omitted, x can be a two-column route, a
+profile or section with a route, or a series selected at one map position.
+Use <code>type = "line"</code> to trace a section on the parent map.</p>
 </td></tr>
 <tr><td><code id="type">type</code></td>
 <td>
@@ -90,7 +92,17 @@ A missing coordinate splits a line.
 </td></tr>
 <tr><td><code id="text">text</code></td>
 <td>
-<p>Labels for text marks, including expressions from <code>ztex()</code>.</p>
+<p>Labels for text marks, including expressions from <code>ztex()</code>.
+On a line, a string or expression follows the longest visible path from left to
+right or from bottom to top for a vertical line. A string can have one
+colour and face per character, including spaces. Use one colour and face
+for an expression. Join terms with <code>*</code> or <code>~</code> to follow a curve while
+keeping scripts and fractions together. Text beyond the path ends is omitted with a warning.
+Then <code>just</code> gives the place along the path (<code>"left"</code>, <code>"centre"</code> or
+<code>"right"</code>) and the side (<code>"bottom"</code> lifts descenders clear of the line,
+<code>"baseline"</code>, <code>"centre"</code> or <code>"top"</code>), and <code>offset</code> moves the text along
+and to the left of the path in mm. <code>size</code> defaults to 9 pt, and
+<code>lty = 0</code> hides the line.</p>
 </td></tr>
 <tr><td><code id="colour">colour</code>, <code id="fill">fill</code></td>
 <td>
@@ -217,7 +229,7 @@ zmark(zplot(volcano), c(10, 25, 40), c(15, 60, 70), "line",
 zmark(zplot(volcano), 10, 40, "segments", 50, 55, decoration = "wave")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9019 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
 
 </div>
 </body></html>

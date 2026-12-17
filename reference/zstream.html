@@ -27,7 +27,8 @@ streamline. Distances are measured on the page after projection or zoom.
   periodic = FALSE,
   colour = "#17394C",
   spacing_mm = 0,
-  units = NULL
+  units = NULL,
+  pole = NULL
 )
 </code></pre>
 
@@ -65,7 +66,8 @@ streamline. Distances are measured on the page after projection or zoom.
 </td></tr>
 <tr><td><code id="colour">colour</code></td>
 <td>
-<p>Stroke colour. Use NULL to colour by speed.</p>
+<p>Stroke colour. Use NULL to colour each segment by its mean
+endpoint speed. The arrow uses the local speed at its tip.</p>
 </td></tr>
 <tr><td><code id="spacing_mm">spacing_mm</code></td>
 <td>
@@ -74,6 +76,13 @@ streamline. Distances are measured on the page after projection or zoom.
 <tr><td><code id="units">units</code></td>
 <td>
 <p>Speed units for the streamline key.</p>
+</td></tr>
+<tr><td><code id="pole">pole</code></td>
+<td>
+<p>Geographic longitude and latitude of the rotated north pole.
+When supplied, <code>x</code>, <code>y</code> and <code>step</code> are in rotated degrees and <code>u</code>, <code>v</code>
+are components along rotated east and north. Tracing uses the rotated
+sphere, and the paths are stored in geographic longitude and latitude.</p>
 </td></tr>
 </table>
 
@@ -93,6 +102,6 @@ zstream(p, u, v)
 </code></pre>
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e058.html">Trajectories in steady flow</a></li><li><a href="../examples/e059.html">A gap in the velocity field</a></li><li><a href="../strokes.html">Try arrowheads, direction marks and stroke weights</a></li><li><a href="../gallery/arrow-shapes.html">Compare four arrowhead shapes</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9019 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

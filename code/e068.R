@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9019
+# zplot version 2.1.0.9020
 # Two views of one relief model
 # Part of a three-dimensional surface is always hidden from view. We draw the
 # hill from two opposite directions and keep the vertical scale the same. What

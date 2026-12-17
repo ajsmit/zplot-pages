@@ -30,7 +30,7 @@ estimated mapping error to <code>zmedium()</code> directly.
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zspread(values, n = NULL, minimum = 2L)
+<pre><code class='language-R'>zspread(values, n = NULL, minimum = 2L, assume_aligned = FALSE)
 </code></pre>
 
 
@@ -50,6 +50,11 @@ one integer returning one volume at a time on a common grid.</p>
 <td>
 <p>Minimum number of contributors for reporting spread.</p>
 </td></tr>
+<tr><td><code id="assume_aligned">assume_aligned</code></td>
+<td>
+<p>Confirm a common grid for streamed anonymous arrays.
+Known differences in coordinates or units always stop the calculation.</p>
+</td></tr>
 </table>
 
 
@@ -65,7 +70,7 @@ one integer returning one volume at a time on a common grid.</p>
 <pre><code class='language-R'>zspread(array(1:24, c(2, 2, 2, 3)))$sd
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9019 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
 
 </div>
 </body></html>

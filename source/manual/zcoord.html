@@ -62,7 +62,9 @@ stores can supply the same information through CF coordinate attributes.
 <td>
 <p>A vector of consecutive cell edges in coordinate order, or
 a matrix with two columns and one row per cell. Use the same units as
-the centres. Time intervals may have gaps. Other cells share edges.</p>
+the centres. Omit values to use the midpoints of consecutive numeric
+edges, as in <code>zcoord(bounds = c(0, 1, 3, 6))</code>. Time intervals with
+supplied centres may have gaps. Other cells share edges.</p>
 </td></tr>
 <tr><td><code id="calendar">calendar</code></td>
 <td>
@@ -84,7 +86,7 @@ CFtime. Supported names include <code style="white-space: pre;">&#8288;360_day&#
 zplot(matrix(1:12, 3), coords = list(level = level, lon = 10:13))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9019 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
 
 </div>
 </body></html>

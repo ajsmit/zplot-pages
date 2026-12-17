@@ -48,7 +48,10 @@ Supply point features or polygons. Each polygon label starts inside
 the largest part in the projected map plane. With GEOS 3.9 or later,
 zplot tries the centre of the largest inscribed circle first. With
 older libraries zplot uses a point on the surface. A long name can extend
-beyond a boundary. Use <code>offset</code> to refine the final position.</p>
+beyond a boundary. On a map made with <code>zmap()</code> or <code>zbasemap()</code>, split
+polygons at the projection cut before labelling. For automatic placement
+the label stays centred on the polygon unless you set <code>leader = TRUE</code>.
+Use <code>offset</code> to refine the final position.</p>
 </td></tr>
 <tr><td><code id="labels">labels</code></td>
 <td>
@@ -63,7 +66,9 @@ bars and north arrows. Inspect fixed labels and custom overlays visually.</p>
 </td></tr>
 <tr><td><code id="priority">priority</code></td>
 <td>
-<p>Numeric priorities or the name of a numeric sf column.</p>
+<p>Numeric priorities or the name of a numeric sf column.
+Higher values take precedence. Among equally ranked polygons with
+automatic leaders, crowded groups receive space first.</p>
 </td></tr>
 <tr><td><code id="offset">offset</code></td>
 <td>
@@ -113,6 +118,6 @@ coordinates or spatial objects with a recorded reference.</p>
 </code></pre>
 
 <h3>Worked examples</h3><ul><li><a href="../atlas/m02.html">The margins of the Caribbean</a></li><li><a href="../atlas/m05.html">Waterways of the lower Amazon</a></li><li><a href="../atlas/m08.html">A thousand kilometres from shore</a></li><li><a href="../atlas/m09.html">The submarine relief of Japan</a></li><li><a href="../gallery/latex-maths.html">Write LaTeX maths in a tidal graph</a></li><li><a href="../gallery/label-placement.html">Inspect label placement on a weather map of Iceland</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9019 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

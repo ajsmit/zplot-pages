@@ -54,12 +54,17 @@ vertical, and interpolation follows projected distance between casts.</p>
 </td></tr>
 <tr><td><code id="path">path</code></td>
 <td>
-<p>Two-column matrix of horizontal positions (x, y).</p>
+<p>Two-column matrix of horizontal positions (x, y), station
+table or prior section on this grid. Reuse the route with <code>zmark()</code>.</p>
 </td></tr>
 <tr><td><code id="x">x</code>, <code id="y">y</code>, <code id="z">z</code></td>
 <td>
 <p>Strictly monotone coordinates, all in the same length unit.
-Heights increase upwards. Raster inputs supply their horizontal axes.</p>
+Heights increase upwards. Raster inputs supply their horizontal axes.
+A <code>zslab()</code> supplies its coordinates, converting positive depths to
+negative heights. Geographic paths use great-circle distances in km.
+Use projected length coordinates for a dip. Anonymous arrays without
+coordinates show index axes and cannot take physical unit labels.</p>
 </td></tr>
 <tr><td><code id="levels">levels</code></td>
 <td>
@@ -93,7 +98,8 @@ blank. No interpolation takes place across the outer grid centres.</p>
 <tr><td><code id="limits">limits</code></td>
 <td>
 <p>Value limits of the continuous colour ramp. Values outside
-these limits take the endpoint colours.</p>
+the limits take the endpoint colours. Triangles mark the affected ends.
+Inspect counts with <code>zdescribe()</code> or <code>zsave()</code>.</p>
 </td></tr>
 <tr><td><code id="scale">scale</code></td>
 <td>
@@ -111,7 +117,7 @@ units, and optional colour and size (symbol diameter in mm).</p>
 </td></tr>
 <tr><td><code id="ink">ink</code></td>
 <td>
-<p>Colour of axis lettering.</p>
+<p>Colour of isolines and default observation symbols.</p>
 </td></tr>
 <tr><td><code id="contours">contours</code></td>
 <td>
@@ -124,7 +130,7 @@ lines use the axis ink and leave gaps in missing data.</p>
 
 <h3>Value</h3>
 
-<p>A printable <code>zcompose()</code> object. Its data include matrices of
+<p>An editable <code>zplot()</code> field. The sampling record in <code>data</code> includes matrices of
 sampled x, y and values with rows in ascending height order, the height
 vector, the path distance and the original route. Pass the result to
 <code>zlandscape()</code> as a three-dimensional section.
@@ -135,10 +141,11 @@ vector, the path distance and the original route. Pass the result to
 
 <pre><code class='language-R'>a &lt;- array(seq_len(120), c(4, 6, 5))
 s &lt;- zslice(a, rbind(c(1, 1), c(3, 3), c(6, 4)), n = 51)
-print(s)
+zreference(s, 3) |&gt; zmark(2, 4)
+zfigure(s, zstyle(s, "Graphite"), ncol = 2)
 </code></pre>
 
 </article></main>
-<footer><span>zplot 2.1.0.9019 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

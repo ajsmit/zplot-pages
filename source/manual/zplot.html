@@ -84,7 +84,10 @@ local NetCDF file or local Zarr directory.</p>
 pair of limits or a <code>znear()</code> request. Longitude ranges run eastwards
 across the seam when necessary. Other ranges accept either order.
 Use <code>index</code> for one position counted from one per dimension.
-Leave one or two dimensions free.</p>
+Leave one or two dimensions free. A scalar selection reports the matched
+coordinates. For model calendars, use dates valid in the source calendar.
+For unpacked 64-bit integers without missing codes, supply the store
+path and <code>variable</code> directly. Magnitudes must be below 2^53.</p>
 </td></tr>
 <tr><td><code id="type">type</code></td>
 <td>
@@ -99,7 +102,9 @@ points. Fields use colour. Set type explicitly to override the default.</p>
 the name of an array dimension. For an array, leave one other dimension
 varying. Each group coordinate labels one series or profile.
 Select another dimension with <code>panels_at</code> or <code>panels_index</code> to repeat
-the groups across panels. You can also group records within <code>locations</code>.</p>
+the groups across panels. You can also group records within <code>locations</code>.
+Automatic colours follow the sorted group labels or declared factor levels.
+Keep the same levels across subsets to reserve colours for absent groups.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
@@ -247,7 +252,7 @@ sites &lt;- data.frame(site = c("A", "B"), lat = c(1, 3), lon = c(12, 10))
 zplot(a, coords = axes, locations = sites, layout = "overlay")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9019 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
 
 </div>
 </body></html>

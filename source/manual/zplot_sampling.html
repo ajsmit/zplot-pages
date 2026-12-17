@@ -53,7 +53,14 @@ are stored. Omitted settings keep their usual plotting defaults.
 <p>Optional named maximum cell counts for a field preview,
 e.g. <code>c(lat = 400, lon = 800)</code>. Each consecutive group contributes its
 middle source cell (lower coordinate for even sizes). Limits and contours
-use sampled values. Narrow features and extrema may disappear.</p>
+use sampled values. Narrow features and extrema may disappear.
+A single unnamed number is a total cell budget for the two varying axes,
+e.g. <code>sample = 800 * 600</code> for a panel about 800 by 600 pixels. Both axes
+shrink by a common factor before rounding to whole cells. On narrow
+grids the aspect can change. Successive strides can differ by one cell.
+Selection still
+happens before reading, and <code>provenance$index</code> and <code>provenance$sample</code>
+record the retained source indices, sizes, budget and summary.</p>
 </td></tr>
 <tr><td><code id="summary">summary</code></td>
 <td>
@@ -126,9 +133,10 @@ zplot(monthly, coords = list(lat = 1:3, lon = 10:13, month = 1:2),
       reduce = list(month = "mean"))
 preview &lt;- zplot_sampling(sample = c(y = 40, x = 30), summary = "mean")
 zplot(volcano, sampling = preview)
+zplot(volcano, sample = 40 * 30, summary = "max")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9019 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
 
 </div>
 </body></html>

@@ -30,7 +30,18 @@ a browser. The offline archive includes the data and requires a zip utility.
 <table role = "presentation">
 <tr><td><code id="session">session</code></td>
 <td>
-<p>Session from <code>zexplore()</code>.</p>
+<p>Session from <code>zexplore()</code>, a numeric array in y, x, z
+order or a <code>zslab()</code> suitable for <code>zvolume()</code>. For volumes, move
+each slice by its original index and rotate the camera. The value at
+the intersection comes directly from the selected cell. A scene from
+<code>zobjects()</code>, <code>zsurface()</code> or <code>zvolume()</code> opens with camera controls.
+Perspective uses the stored camera distance or twice the orbit width.
+Magnification above one crops the view and hides the coordinate frame.
+For a local 8-bit RGB or RGBA file, drag to zoom or click for the native pixel
+and its centre in the file's coordinate system when georeferenced.
+Display requests use at most 1400 by 900 pixels. Use a tiled GeoTIFF
+with overviews to avoid decoding a large image at each zoom level.
+This option requires sf and png.</p>
 </td></tr>
 </table>
 
@@ -49,6 +60,6 @@ a browser. The offline archive includes the data and requires a zip utility.
 </code></pre>
 
 </article></main>
-<footer><span>zplot 2.1.0.9019 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

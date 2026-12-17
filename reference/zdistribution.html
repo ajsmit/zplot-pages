@@ -8,7 +8,8 @@
 
 <h3>Description</h3>
 
-<p>Histogram bins include the left edge and the last upper edge. Box
+<p>Histogram bins include the left edge and the last upper edge. Groups
+share bin boundaries and use step outlines to keep counts visible. Box
 hinges use the weighted empirical distribution. Whiskers extend to the
 most distant observations within 1.5 interquartile ranges.
 </p>
@@ -65,7 +66,8 @@ most distant observations within 1.5 interquartile ranges.
 </td></tr>
 <tr><td><code id="colour">colour</code>, <code id="title">title</code></td>
 <td>
-<p>Fill colour and panel title. Patterned shapes use
+<p>Fill colour and panel title. Groups use the same automatic
+colours as scatter plots. Named colours follow the group labels. Patterned shapes use
 the group colour for outlines and ink on white.</p>
 </td></tr>
 <tr><td><code id="trim">trim</code></td>
@@ -96,6 +98,6 @@ identify outliers beyond the whiskers and draw each once.
 </code></pre>
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e023.html">Bandwidth and apparent modes</a></li><li><a href="../examples/e024.html">Quantiles with unequal weights</a></li><li><a href="../examples/e025.html">Violin and individual records</a></li><li><a href="../examples/e072.html">Observed richness across sites</a></li><li><a href="../gallery/texture-fills.html">Compare patterned symbols, bars and boxes</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9019 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

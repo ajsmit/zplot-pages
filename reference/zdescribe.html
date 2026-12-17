@@ -48,7 +48,9 @@ classify the view with <code>zdeclare()</code>.
 unclassified), the logical value <code>unclassified</code>, and <code>views</code>, a list named
 by the path of each view. Printing shows one line per view. Use
 <code>as.data.frame()</code> for a table. Each view records the source indices in
-<code>provenance$index</code>, in the order displayed, counting from one.
+<code>provenance$index</code>, counting from one. Sections retain source indices
+and sampled positions separately. For continuous fields, <code>scale_counts</code>
+gives the finite range, limits and counts beyond each end.
 </p>
 
 
@@ -69,6 +71,6 @@ zdescribe(zfigure(m, zplot(1:5), ncol = 2))
 </code></pre>
 
 </article></main>
-<footer><span>zplot 2.1.0.9019 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

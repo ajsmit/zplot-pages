@@ -20,7 +20,8 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>Histogram bins include the left edge and the last upper edge. Box
+<p>Histogram bins include the left edge and the last upper edge. Groups
+share bin boundaries and use step outlines to keep counts visible. Box
 hinges use the weighted empirical distribution. Whiskers extend to the
 most distant observations within 1.5 interquartile ranges.
 </p>
@@ -77,7 +78,8 @@ most distant observations within 1.5 interquartile ranges.
 </td></tr>
 <tr><td><code id="colour">colour</code>, <code id="title">title</code></td>
 <td>
-<p>Fill colour and panel title. Patterned shapes use
+<p>Fill colour and panel title. Groups use the same automatic
+colours as scatter plots. Named colours follow the group labels. Patterned shapes use
 the group colour for outlines and ink on white.</p>
 </td></tr>
 <tr><td><code id="trim">trim</code></td>
@@ -107,7 +109,7 @@ identify outliers beyond the whiskers and draw each once.
 <pre><code class='language-R'>zdistribution(iris$Sepal.Width, "violin", iris$Species, trim = TRUE)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9019 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
 
 </div>
 </body></html>

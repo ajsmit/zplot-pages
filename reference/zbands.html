@@ -8,9 +8,9 @@
 
 <h3>Description</h3>
 
-<p>A value equal to a break belongs to the higher band. The first and last bands extend
-beyond the outer breaks, indicated by pointed ends on the colour key.
-Each interval has equal space on the key. With a shared key, automatic
+<p>A value equal to a break belongs to the higher band. A closed upper
+endpoint belongs to the last band. Pointed ends mark open intervals.
+With a shared key, automatic
 breaks use the combined colour limits of all panels.
 </p>
 
@@ -23,7 +23,10 @@ breaks use the combined colour limits of all panels.
   bins = NULL,
   binwidth = NULL,
   colours = NULL,
-  render = c("vector", "raster")
+  render = c("vector", "raster"),
+  spacing = c("uniform", "proportional"),
+  extend = c("both", "neither", "min", "max"),
+  ticks = NULL
 )
 </code></pre>
 
@@ -33,7 +36,7 @@ breaks use the combined colour limits of all panels.
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
 <td>
-<p>A field from <code>zplot()</code> or <code>zmap()</code>.</p>
+<p>A field from <code>zplot()</code>, <code>zmap()</code> or <code>zmesh()</code>.</p>
 </td></tr>
 <tr><td><code id="breaks">breaks</code></td>
 <td>
@@ -59,6 +62,21 @@ By default colours are sampled from the field palette.</p>
 <p>Draw vector paths or rasterise the same polygons with ragg
 at the export resolution. Contour lines and labels remain separate.</p>
 </td></tr>
+<tr><td><code id="spacing">spacing</code></td>
+<td>
+<p>Give bands equal widths (<code>"uniform"</code>) or scale finite
+intervals by their widths (<code>"proportional"</code>). Open ends have equal caps.</p>
+</td></tr>
+<tr><td><code id="extend">extend</code></td>
+<td>
+<p>With explicit breaks, extend the scale at <code>"both"</code> ends,
+<code>"min"</code>, <code>"max"</code> or <code>"neither"</code>. Closed ends must include all finite data.</p>
+</td></tr>
+<tr><td><code id="ticks">ticks</code></td>
+<td>
+<p>Optional increasing subset of breaks to label on the key.
+Name the values for custom labels. Every boundary retains a tick.</p>
+</td></tr>
 </table>
 
 
@@ -68,6 +86,9 @@ at the export resolution. Contour lines and labels remain separate.</p>
 Values extend from the outer centres to the cell edges. The surface stops
 where any corner of a grid rectangle is missing. Time gaps remain blank.
 The original matrix determines membership of hatching and stippling masks.
+</p>
+<p>On a mesh, node values give interpolated boundaries within each triangle.
+With cell values, each face keeps one colour and its original outline.
 </p>
 
 
@@ -88,6 +109,6 @@ with <code>zfigure(p)$panels[[1]]$band_scale</code>.
 </code></pre>
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e002.html">Hypsometric bands</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9019 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

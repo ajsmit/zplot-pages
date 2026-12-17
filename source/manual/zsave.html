@@ -41,7 +41,8 @@ Cairo. Use <code>zeditable()</code> to retain native cell fills and hatching as 
   label_report = FALSE,
   layout_report = FALSE,
   format = project_format(),
-  output = getOption("zplot.output")
+  output = getOption("zplot.output"),
+  page = NULL
 )
 </code></pre>
 
@@ -98,6 +99,19 @@ the reason column lists constraints encountered at candidate positions.</p>
 <p>Use <code>"check"</code> to render a temporary proof in the
 requested format and return measurements without creating or replacing
 <code>file</code>. Use <code>TRUE</code> to save the figure and return the same report.
+The status is checked, partly checked or unchecked. Check <code>unchecked</code>
+for unmeasured components. See <code>zcompose()</code> for the <code>components</code> table
+of bounds for simple grid drawings. The <code>issues</code> table
+includes these components, measured conflicts and reductions in title
+size. The <code>category</code> column distinguishes layout problems, annotations,
+absent contours and unchecked components. In <code>panels</code>, a relative aspect
+ratio of one means that the frame preserves the requested fixed scale.
+The <code>bands</code> table records interval limits, colours and width fractions.
+The <code>labels</code> table records path text, scene axes and slice labels.
+The <code>scales</code> table counts finite field samples or scene values below and
+above each colour range. Shared vertices can contribute more than once.
+Placement fractions describe figure area on the page and the summed
+frame area within the figure. Insets can overlap parent frames.
 Panel origins are relative to the lower left of the page. Frame gaps
 include any axes, headings and guides between neighbouring frames in
 the same grid. The legend gap measures the space from the upper frame
@@ -141,6 +155,10 @@ override the corresponding format dimensions. Use NULL to bypass both.</p>
 project option <code>zplot.output</code>. Use NULL for the destination defaults.
 For a <code>zproof()</code> object the saved dimensions include the whole sheet.</p>
 </td></tr>
+<tr><td><code id="page">page</code></td>
+<td>
+<p>Deprecated. Use <code>format</code> instead.</p>
+</td></tr>
 </table>
 
 
@@ -159,7 +177,7 @@ zsave(zplot(1:5), output, format = zformat("A4"))
 zsave(zplot(1:5), output, format = zformat("slide"), output = zoutput(colour = "monochrome"))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9019 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
 
 </div>
 </body></html>

@@ -39,7 +39,10 @@ function processMathHTML() {
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Named replacements for existing settings.</p>
+<p>Named replacements for existing settings. For continuous fields
+use the same <code>cmap</code> as <code>zplot()</code> or its alias <code>palette</code>. Supply <code>contours</code>
+and optional contour settings as in <code>zplot()</code> to redraw the levels.
+Use <code>contours = NULL</code> to remove the lines.</p>
 </td></tr>
 <tr><td><code id="panel">panel</code></td>
 <td>
@@ -63,7 +66,7 @@ function processMathHTML() {
 <pre><code class='language-R'>zedit(zplot(volcano), title = "Elevation")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9019 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
 
 </div>
 </body></html>

@@ -35,7 +35,8 @@ a short barb 5. Rounding uses the nearest five knots with ties upwards.
   colour = "#183D50",
   units = "m/s",
   constant = FALSE,
-  key = TRUE
+  key = TRUE,
+  pole = NULL
 )
 
 zbarbs(
@@ -54,7 +55,8 @@ zbarbs(
   colour = "#153448",
   hemisphere = NULL,
   variable = FALSE,
-  gust = NULL
+  gust = NULL,
+  pole = NULL
 )
 </code></pre>
 
@@ -116,6 +118,14 @@ in <code>zvectors()</code> describe the destination.</p>
 <td>
 <p>Draw the reference arrow.</p>
 </td></tr>
+<tr><td><code id="pole">pole</code></td>
+<td>
+<p>Geographic longitude and latitude of the rotated north pole
+(CF <code>grid_north_pole_longitude</code> and <code>grid_north_pole_latitude</code>). When
+supplied, <code>x</code> and <code>y</code> are rotated longitude and latitude and <code>u</code>, <code>v</code>
+are components along rotated east and north. Positions and components
+are converted to geographic east and north before projection.</p>
+</td></tr>
 <tr><td><code id="hemisphere">hemisphere</code></td>
 <td>
 <p>Feather side for winds on a non-geographic diagram.</p>
@@ -147,6 +157,6 @@ zbarbs(p, u, v, units = "m/s")
 </code></pre>
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e057.html">Rotating currents</a></li><li><a href="../strokes.html">Try arrowheads, direction marks and stroke weights</a></li><li><a href="../gallery/arrow-shapes.html">Compare four arrowhead shapes</a></li><li><a href="../gallery/stroke-profiles.html">Compare stroke weights on a series and a map</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9019 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

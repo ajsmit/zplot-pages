@@ -59,7 +59,9 @@ function processMathHTML() {
 </td></tr>
 <tr><td><code id="xscale">xscale</code>, <code id="yscale">yscale</code></td>
 <td>
-<p>Linear, log10, symlog or signed square root (sqrt).</p>
+<p>Linear, log10, symlog or signed square root (sqrt).
+Planar meshes support limits, reversed axes and ticks on linear scales.
+Cropping changes only the visible extent. Node coordinates stay intact.</p>
 </td></tr>
 <tr><td><code id="xticks">xticks</code>, <code id="yticks">yticks</code></td>
 <td>
@@ -107,7 +109,7 @@ in the original panel. Invalid logarithms interrupt paths.
 <pre><code class='language-R'>zaxes(zplot(1:100), yscale = "log10")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9019 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
 
 </div>
 </body></html>

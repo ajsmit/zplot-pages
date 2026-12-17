@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zvolume()</h1><p class="lead">Draw a terrain surface or a volume in an orthographic view</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zvolume()</h1><p class="lead">Draw a terrain surface or a volume in three dimensions</p>
 
 <h3>Description</h3>
 
@@ -39,7 +39,7 @@ zvolume(
   x = seq_len(dim(values)[2]),
   y = seq_len(dim(values)[1]),
   z = seq_len(dim(values)[3]),
-  type = c("slices", "blocks", "iso"),
+  type = c("slices", "blocks", "iso", "maximum", "absorption"),
   slices = list(z = ceiling(length(z)/2)),
   level = NULL,
   limits = NULL,
@@ -47,7 +47,11 @@ zvolume(
   title = NULL,
   label = "Value",
   down = TRUE,
-  lighting = FALSE
+  lighting = FALSE,
+  locate = FALSE,
+  absorption = 1,
+  texture = NULL,
+  uv = NULL
 )
 
 zobjects(
@@ -62,10 +66,22 @@ zobjects(
   title = NULL,
   label = "Value",
   down = FALSE,
-  lighting = FALSE
+  lighting = FALSE,
+  texture = NULL,
+  uv = NULL,
+  wrap = FALSE
 )
 
-zcamera(scene, azimuth = 145, elevation = 32, exaggeration = 1)
+zcamera(
+  scene,
+  azimuth = 145,
+  elevation = 32,
+  exaggeration = 1,
+  fit = NULL,
+  axes = FALSE,
+  distance = Inf,
+  target = NULL
+)
 
 zpick(scene, u, v, resolution = 501L, width = 100)
 </code></pre>
@@ -108,15 +124,61 @@ zpick(scene, u, v, resolution = 501L, width = 100)
 </td></tr>
 <tr><td><code id="type">type</code></td>
 <td>
-<p>Draw orthogonal slices, occupied blocks or one isosurface.</p>
+<p>Draw slices, blocks, an isosurface, a maximum intensity projection
+(<code>"maximum"</code>) or front-to-back volume absorption (<code>"absorption"</code>).
+A ray through each pixel samples every intersected cell. Values are
+constant within cells and missing cells are transparent. The two ray
+modes use cell edges and exclude lighting and additional geometry.
+For maxima, <code>zpick()</code> returns the midpoint of the nearest winning
+segment. An absorption image combines many cells and has no single pick.
+Blocks draw only faces that do not touch another drawn block. With
+blocks, a <code>texture</code> alone covers every face, and <code>uv</code> selects tiles
+as <code>list(grid = c(rows, columns), tiles = codes)</code>. The image splits
+into equal tiles numbered down columns, as in <code>matrix(1:(rows * columns), rows)</code>.
+Row i of the <code>tiles</code> matrix applies to cells with value i, and its one
+or six columns hold the tile for every face or for the -x, -y, -z, x, y
+and z faces. The top of each side tile points up on the screen and the
+top of each horizontal tile points towards larger y. <code>zpick()</code> returns
+the cell value.</p>
 </td></tr>
 <tr><td><code id="slices">slices</code></td>
 <td>
-<p>Named list of one-based indices along x, y or z.</p>
+<p>Named list of one-based indices along x, y or z.
+For <code>zslab()</code> inputs, source dimension names such as depth may
+replace x, y and z, and indices refer to the selected array before
+sorting. Coordinates and vertical direction follow the source.
+Project longitude and latitude into the same length unit as depth
+before drawing an orthographic scene. Use <code>zslice()</code> for a geographic cut.</p>
 </td></tr>
 <tr><td><code id="level">level</code></td>
 <td>
 <p>Scalar isovalue or lower inclusive threshold for blocks.</p>
+</td></tr>
+<tr><td><code id="locate">locate</code></td>
+<td>
+<p>Print the axis, coordinate and unit beside each slice plane.
+A label that would overlap another label or leave the image is omitted
+with a warning.</p>
+</td></tr>
+<tr><td><code id="absorption">absorption</code></td>
+<td>
+<p>Positive attenuation per coordinate unit at the upper
+colour limit. Local attenuation scales linearly from zero at the lower
+limit and is clamped outside the range. Opacity over distance d is
+<code>1 - exp(-attenuation * d)</code>. Distances use the original coordinates.
+This display mapping does not estimate optical properties.</p>
+</td></tr>
+<tr><td><code id="texture">texture</code>, <code id="uv">uv</code></td>
+<td>
+<p>A numeric RGB image in row, column, channel order with
+intensities from 0 to 1 and a two-column matrix of image coordinates
+per vertex. The lower left pixel centre is (0, 0) and the upper right
+is (1, 1). The first image row is at the top. Duplicate vertices along
+a wrap seam to assign different image coordinates to either side.
+With both arguments and a colour, the interpolated vertex colour
+multiplies the image channel by channel. White preserves the image.
+Colours interpolate within each triangle independently of the values
+returned by <code>zpick()</code>.</p>
 </td></tr>
 <tr><td><code id="scene">scene</code></td>
 <td>
@@ -134,7 +196,14 @@ indices per row. Two columns draw paths and three draw a triangular surface.</p>
 <tr><td><code id="colour">colour</code>, <code id="size">size</code></td>
 <td>
 <p>Opaque overlay colour and point diameter or line width in mm.
-Set colour to NULL to use the measurement palette.</p>
+Supply one colour or one per vertex. Without colours or a texture,
+the scene uses the measurement palette.</p>
+</td></tr>
+<tr><td><code id="wrap">wrap</code></td>
+<td>
+<p>Repeat the texture at integer intervals in both directions.
+With repetition, integer coordinates mark tile edges and interpolation
+continues across the seam. Negative coordinates are allowed.</p>
 </td></tr>
 <tr><td><code id="azimuth">azimuth</code>, <code id="elevation">elevation</code></td>
 <td>
@@ -144,6 +213,42 @@ above the horizontal in degrees.</p>
 <tr><td><code id="exaggeration">exaggeration</code></td>
 <td>
 <p>Positive multiplier of vertical distances.</p>
+</td></tr>
+<tr><td><code id="fit">fit</code></td>
+<td>
+<p>Image scale. &quot;view&quot; fills the frame for each angle, so
+apparent size changes as the camera rotates. &quot;orbit&quot; fits the sphere
+around the bounding box and keeps one scale at every angle. A positive
+number sets the image side in scene distance units, after exaggeration,
+and gives several scenes a common scale. The default NULL uses &quot;view&quot;
+for a single image and &quot;orbit&quot; in <code>zmovie()</code> frames. Later camera edits
+retain the earlier angles, exaggeration, fit and axes unless supplied again.</p>
+</td></tr>
+<tr><td><code id="axes">axes</code></td>
+<td>
+<p>Draw the three far faces of the bounding box with grid lines,
+tick values and axis names. TRUE names <code>zslab()</code> volumes by their source
+dimensions and units and other scenes by x, y and z. Three strings name
+the x, y and vertical axes, with units where needed. Ticks use the
+original coordinates, so exaggeration changes their spacing only. An
+arrow beside the vertical name points towards larger values when they
+represent greater depth. Overlapping tick values are thinned, and the
+image shrinks until every label fits the panel. <code>zpick()</code> positions
+refer to the image square, so picking does not depend on the axes.</p>
+</td></tr>
+<tr><td><code id="distance">distance</code></td>
+<td>
+<p>Distance from the camera to the target in scene units
+after exaggeration. The default Inf gives an orthographic view. A finite
+positive distance gives perspective. A numeric fit then specifies the
+width at the target. For a camera inside the scene, specify a numeric
+fit and omit the axes. Geometry behind the camera is clipped.</p>
+</td></tr>
+<tr><td><code id="target">target</code></td>
+<td>
+<p>Camera target in the original x, y and vertical coordinates.
+NULL centres the view on the data bounds. Both target and distance
+persist through later edits. Picking uses the original coordinates.</p>
 </td></tr>
 <tr><td><code id="u">u</code>, <code id="v">v</code></td>
 <td>
@@ -175,6 +280,6 @@ zobjects(section, points = matrix(c(3, 2, 1), nrow = 1), colour = "red")
 </code></pre>
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e091.html">Cross-sections through a volume</a></li><li><a href="../examples/e092.html">Threshold sensitivity in three dimensions</a></li><li><a href="../examples/e093.html">Occupied volume</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9019 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

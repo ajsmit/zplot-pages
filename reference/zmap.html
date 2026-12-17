@@ -13,6 +13,8 @@ crops the display. Use <code>at</code> or <code>index</code> in <code>zplot()</c
 Polar presets show the selected hemisphere poleward of 60 degrees by
 default on a global field. Supply an extent to change the latitude limit.
 A regional extent must fit between the cuts of the projection.
+A global orthographic view uses the visible hemisphere. At an oblique
+angle the horizon surrounds the full disc, including any unsampled latitudes.
 </p>
 
 
@@ -64,7 +66,8 @@ A regional extent must fit between the cuts of the projection.
 <tr><td><code id="extent">extent</code></td>
 <td>
 <p>West, east, south and north in source degrees. Use increasing
-longitudes, e.g. <code>c(150, 210, -40, 10)</code> for a Pacific region.</p>
+longitudes, e.g. <code>c(150, 210, -40, 10)</code> for a Pacific region. The extent
+must overlap the field. Beyond the source edges only map layers are drawn.</p>
 </td></tr>
 <tr><td><code id="source_crs">source_crs</code></td>
 <td>
@@ -115,6 +118,6 @@ on its right. Shared keys, class keys and contour bands appear below.</p>
 </code></pre>
 
 <h3>Worked examples</h3><ul><li><a href="../atlas/m01.html">The seasonal contrast at sea</a></li><li><a href="../atlas/m03.html">Winter air over Antarctica</a></li><li><a href="../atlas/m06.html">The reach of tropical surface water</a></li><li><a href="../atlas/m07.html">Between two pressure levels</a></li><li><a href="../atlas/m10.html">The thermal gradient across the Southern Ocean</a></li><li><a href="../gallery/boundaries.html">Draw geographic and metric grids along the Cape coast</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9019 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

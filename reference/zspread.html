@@ -18,7 +18,7 @@ estimated mapping error to <code>zmedium()</code> directly.
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zspread(values, n = NULL, minimum = 2L)
+<pre><code class='language-R'>zspread(values, n = NULL, minimum = 2L, assume_aligned = FALSE)
 </code></pre>
 
 
@@ -38,6 +38,11 @@ one integer returning one volume at a time on a common grid.</p>
 <td>
 <p>Minimum number of contributors for reporting spread.</p>
 </td></tr>
+<tr><td><code id="assume_aligned">assume_aligned</code></td>
+<td>
+<p>Confirm a common grid for streamed anonymous arrays.
+Known differences in coordinates or units always stop the calculation.</p>
+</td></tr>
 </table>
 
 
@@ -54,6 +59,6 @@ one integer returning one volume at a time on a common grid.</p>
 </code></pre>
 
 </article></main>
-<footer><span>zplot 2.1.0.9019 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

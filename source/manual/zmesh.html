@@ -23,7 +23,12 @@ function processMathHTML() {
 <p>Corner matrices have one more row and column than the field. Alternatively
 supply vectors of vertices and one face per row of a connectivity matrix.
 Node registration draws triangle means and interpolates contours along
-edges. A missing vertex blanks every incident triangle.
+edges. A missing vertex blanks every incident triangle. Invalid faces
+without any measurements are omitted with a warning. Only nodes on
+complete triangles contribute to the colour scale. All nodes retain
+their original coordinates, values and indices.
+For a physical section, supply horizontal position and height at every
+node. Use <code>zaxes()</code> to crop the view without changing the mesh.
 </p>
 
 
@@ -39,7 +44,10 @@ edges. A missing vertex blanks every incident triangle.
   projection = "equalearth",
   extent = NULL,
   coast = FALSE,
-  central_longitude = NULL
+  central_longitude = NULL,
+  x = NULL,
+  y = NULL,
+  interpolate = NULL
 )
 </code></pre>
 
@@ -53,7 +61,7 @@ edges. A missing vertex blanks every incident triangle.
 </td></tr>
 <tr><td><code id="lon">lon</code>, <code id="lat">lat</code></td>
 <td>
-<p>Corner coordinates in degrees, in matching order.</p>
+<p>Geographic coordinates in degrees, in matching order.</p>
 </td></tr>
 <tr><td><code id="faces">faces</code></td>
 <td>
@@ -71,12 +79,25 @@ edges. A missing vertex blanks every incident triangle.
 <td>
 <p>As in <code>zmap()</code>.</p>
 </td></tr>
+<tr><td><code id="x">x</code>, <code id="y">y</code></td>
+<td>
+<p>Cartesian coordinates in place of lon and lat. Omit map settings.
+For node measurements on a warped grid, supply matching matrices for x,
+y and z. Each quadrilateral splits along the first to third corner.
+Supply faces to specify a different triangulation.</p>
+</td></tr>
+<tr><td><code id="interpolate">interpolate</code></td>
+<td>
+<p>For node measurements, use <code>"linear"</code> to interpolate
+values within each triangle before applying the colour scale. The default
+draws face means as polygons. Both methods preserve the original mesh.</p>
+</td></tr>
 </table>
 
 
 <h3>Value</h3>
 
-<p>A projected panel with cell polygons and source values.
+<p>A panel with cell polygons and source values.
 </p>
 
 
@@ -89,7 +110,7 @@ edges. A missing vertex blanks every incident triangle.
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9019 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
 
 </div>
 </body></html>

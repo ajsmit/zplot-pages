@@ -30,6 +30,10 @@ frame fixes the camera, image bounds, lighting and colour scales. Use
 explicit breaks and limits. A section route can follow a feature at
 fixed length. A plate retains its title and displays the frame label
 beside its tag. Keep trace colours and widths consistent in the script.
+Scene frames from <code>zsurface()</code>, <code>zvolume()</code> or <code>zobjects()</code> may change
+camera angle but keep bounds, colour scale, exaggeration and fit. Without
+an explicit fit in <code>zcamera()</code>, scene frames use &quot;orbit&quot;, so a rotation
+keeps one image scale.
 </p>
 
 
@@ -48,7 +52,7 @@ zanimate(movie, file, fps = 5, width = 160, height = 115, dpi = 150, plays = 0)
 <table role = "presentation">
 <tr><td><code id="frames">frames</code></td>
 <td>
-<p>List of field panels, landscapes or landscape plates,
+<p>List of field panels, landscapes, scenes or plates,
 or a function returning one frame.</p>
 </td></tr>
 <tr><td><code id="labels">labels</code></td>
@@ -111,7 +115,7 @@ if (requireNamespace("ragg", quietly = TRUE) &amp;&amp;
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9019 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
 
 </div>
 </body></html>

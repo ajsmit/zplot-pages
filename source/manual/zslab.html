@@ -20,16 +20,22 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>Select one time or ensemble member before loading the field. Supply
-projected horizontal coordinates and heights separately to <code>zmedium()</code>
-or <code>zslice()</code>. Selection preserves axis direction and data units.
-For Zarr, use decoded numeric arrays. Convert packed storage first.
+<p>Select one time or ensemble member before loading the field. The
+coordinates, axis metadata, reference system and selection accompany
+the values into <code>zslice()</code>, <code>zvolume()</code>, <code>zmedium()</code> and <code>zspread()</code>. For Zarr,
+use decoded numeric arrays. Convert packed storage first.
 </p>
 
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zslab(data, variable = NULL, index = list(), axes = c("x", "y", "z"))
+<pre><code class='language-R'>zslab(
+  data,
+  variable = NULL,
+  index = list(),
+  axes = c("x", "y", "z"),
+  coords = NULL
+)
 </code></pre>
 
 
@@ -38,11 +44,11 @@ For Zarr, use decoded numeric arrays. Convert packed storage first.
 <table role = "presentation">
 <tr><td><code id="data">data</code></td>
 <td>
-<p>Array with named dimensions, NetCDF path or local Zarr directory.</p>
+<p>Named array, NetCDF path, Zarr directory or rzarr field.</p>
 </td></tr>
 <tr><td><code id="variable">variable</code></td>
 <td>
-<p>Variable name for files and stores.</p>
+<p>Variable name for files, stores and datasets.</p>
 </td></tr>
 <tr><td><code id="index">index</code></td>
 <td>
@@ -51,15 +57,20 @@ interval on spatial axes and one index for each other dimension.</p>
 </td></tr>
 <tr><td><code id="axes">axes</code></td>
 <td>
-<p>Names of the source dimensions in horizontal x, horizontal y
-and vertical order.</p>
+<p>Names of the horizontal x, horizontal y and vertical axes.</p>
+</td></tr>
+<tr><td><code id="coords">coords</code></td>
+<td>
+<p>Coordinates for an R array, as for <code>zplot()</code>.</p>
 </td></tr>
 </table>
 
 
 <h3>Value</h3>
 
-<p>Numeric array in y, x, z order.
+<p>Numeric array in y, x, z order. Inspect the source and coordinate
+record with <code>attr(v, "zplot_grid")</code>. Ordinary array subsetting can remove
+attributes. Select windows with <code>index</code> to retain the coordinates.
 </p>
 
 
@@ -69,7 +80,7 @@ and vertical order.</p>
 dim(zslab(a, index = list(time = 2)))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9019 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
 
 </div>
 </body></html>

@@ -57,7 +57,14 @@ selections to inspect the full shape of a multidimensional source.</p>
 <p>Optional named maximum cell counts for a field preview,
 e.g. <code>c(lat = 400, lon = 800)</code>. Each consecutive group contributes its
 middle source cell (lower coordinate for even sizes). Limits and contours
-use sampled values. Narrow features and extrema may disappear.</p>
+use sampled values. Narrow features and extrema may disappear.
+A single unnamed number is a total cell budget for the two varying axes,
+e.g. <code>sample = 800 * 600</code> for a panel about 800 by 600 pixels. Both axes
+shrink by a common factor before rounding to whole cells. On narrow
+grids the aspect can change. Successive strides can differ by one cell.
+Selection still
+happens before reading, and <code>provenance$index</code> and <code>provenance$sample</code>
+record the retained source indices, sizes, budget and summary.</p>
 </td></tr>
 <tr><td><code id="block_cells">block_cells</code></td>
 <td>
@@ -92,6 +99,6 @@ storage chunks and additional inputs to delayed calculations.
 </code></pre>
 
 </article></main>
-<footer><span>zplot 2.1.0.9019 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

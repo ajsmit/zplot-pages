@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9019
+# zplot version 2.1.0.9020
 library(zplot)
 library(terra)
 read_grid <- function(name, sha) {
@@ -58,7 +58,10 @@ at <- function(axis,shift) {
  i[i<1 | i>length(axis)] <- NA_integer_
  i
 }
-s <- zspread(function(i) a[at(y,offsets[i,2]),at(x,offsets[i,1]),],5,minimum=5)
+# Each output cell summarises the centre and its four neighbours on the centre grid.
+stopifnot(identical(dim(a), c(length(y), length(x), length(h))))
+s <- zspread(function(i) a[at(y,offsets[i,2]),at(x,offsets[i,1]),],
+             5, minimum = 5, assume_aligned = TRUE)
 dates_sd <- zspread(function(i) zslab(file,"thetao",list(time=i)),16,minimum=16)
 path <- cbind(centre[9,1]+c(-490000,490000),centre[9,2])
 pal <- c("#102752","#2466A3","#46C8C2","#FFDF8D","#F06251")

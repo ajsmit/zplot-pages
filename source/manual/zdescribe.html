@@ -60,7 +60,9 @@ classify the view with <code>zdeclare()</code>.
 unclassified), the logical value <code>unclassified</code>, and <code>views</code>, a list named
 by the path of each view. Printing shows one line per view. Use
 <code>as.data.frame()</code> for a table. Each view records the source indices in
-<code>provenance$index</code>, in the order displayed, counting from one.
+<code>provenance$index</code>, counting from one. Sections retain source indices
+and sampled positions separately. For continuous fields, <code>scale_counts</code>
+gives the finite range, limits and counts beyond each end.
 </p>
 
 
@@ -80,7 +82,7 @@ zdescribe(m)$views[[1]]$provenance$index$lat
 zdescribe(zfigure(m, zplot(1:5), ncol = 2))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9019 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
 
 </div>
 </body></html>

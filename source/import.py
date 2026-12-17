@@ -55,6 +55,9 @@ for old,new in LINKS:
     assert text.count(old)==1,old
     text=text.replace(old,new)
 text=text.replace("code/ocean.R","data/ocean.R")
+text=text.replace("Use the [Agulhas exercise](code/agulhas-section.R) to compare the camera view with the sampled field and its colour limits.",
+                  "Compare the surface and vertical sections in the [Agulhas ring example](gallery/agulhas-ring.html).")
+Path("code/first-netcdf.R").write_bytes((pkg/"tools/review/first-netcdf.R").read_bytes())
 Path("data/ocean.R").write_bytes((pkg/"tools/review/ocean.R").read_bytes())
 Path("img/grammar.png").write_bytes((pkg/"man/figures/grammar.png").read_bytes())
 Path('source/guide.md').write_text(text.rstrip()+"\n")

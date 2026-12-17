@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9019
+# zplot version 2.1.0.9020
 # A finite search radius
 # Should we estimate a value where there is no station nearby? In this example
 # we use only stations within a radius of 0.12, and we leave a cell empty if it

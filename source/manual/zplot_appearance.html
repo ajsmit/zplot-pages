@@ -84,6 +84,8 @@ lines and automatic labels. Intermediate contours stay unlabelled.</p>
 <td>
 <p>Use <code>TRUE</code> for numeric labels on index contours or
 all levels when no index levels are specified. Use <code>FALSE</code> to hide labels.
+Automatic labels use enough digits to distinguish adjacent levels.
+<code>zconvert()</code> recalculates automatic labels and preserves supplied text.
 To override the automatic selection, supply one
 string per level or a function that converts the levels to strings for
 custom labels. Use an empty string or <code>NA_character_</code> to skip a level.
@@ -125,7 +127,7 @@ ordinary contours and index contours, respectively.</p>
 zplot(volcano, appearance = lines)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9019 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
 
 </div>
 </body></html>

@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9019
+# zplot version 2.1.0.9020
 # A still from a changing field
 # An animation cannot be printed, so we sometimes need a single frame. We define
 # a simulated wave for 12 steps and draw step seven. The colour limits are

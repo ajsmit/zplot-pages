@@ -101,7 +101,9 @@ receives supplied paths or projected coordinates without a recorded system.</p>
 </td></tr>
 <tr><td><code id="key">key</code></td>
 <td>
-<p>Draw a key with the quantity and units.</p>
+<p>Draw a key for visible levels with the quantity and units.
+A crop can remove levels from the key. With several line
+colours, the key pairs each requested level with its line sample.</p>
 </td></tr>
 </table>
 
@@ -113,6 +115,9 @@ vertices are then transformed to the axes or projection of the plot. On a
 logarithmic pressure axis, <code>interpolate = "display"</code> calculates the crossings
 in log pressure instead. The two choices give different positions between
 widely spaced levels. Lines stop at missing cells and at gaps in an axis.
+The legend includes only visible levels. If no line crosses the panel,
+check the range of the second field and the spacing between observations.
+Combining different grids can leave isolated values surrounded by gaps.
 </p>
 
 
@@ -130,6 +135,6 @@ zisolines(sst, height, seq(100, 180, 20))
 </code></pre>
 
 </article></main>
-<footer><span>zplot 2.1.0.9019 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

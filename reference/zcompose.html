@@ -57,6 +57,20 @@ the clipped panel after data and layers. Use native grid coordinates.</p>
 </table>
 
 
+<h3>Details</h3>
+
+<p>With <code>layout_report = TRUE</code>, <code>zsave()</code> measures recorded grid shapes,
+lines, raster images and horizontal or vertical text. Nested, unrotated
+viewports use the same origin at the lower left of the composition.
+Bounds in <code>components</code> are in millimetres, excluding stroke thickness.
+For shapes, <code>clip_mm</code> gives the largest distance beyond an explicit clip
+and the bounds describe the visible extent of the bounding box. Text
+retains its full bounds so the report can flag clipped labels. Checks
+include all candidate labels before grid suppresses overlaps. Inspect
+image contents, unsupported shapes and graphics outside grid separately.
+</p>
+
+
 <h3>Value</h3>
 
 <p>A printable composition accepted by <code>zsave()</code>.
@@ -70,6 +84,6 @@ print(page)
 </code></pre>
 
 <h3>Worked examples</h3><ul><li><a href="../gallery/connections.html">Draw a fish track, an acoustic signal and a coiled lead</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9019 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>
