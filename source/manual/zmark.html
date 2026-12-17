@@ -64,7 +64,8 @@ A missing coordinate splits a line.
   bend = 0,
   control = NULL,
   pattern = NULL,
-  below_layers = FALSE
+  below_layers = FALSE,
+  offset_mm = NULL
 )
 </code></pre>
 
@@ -122,9 +123,12 @@ scales with shaft width. Short arrows fit the head within the segment.</p>
 <td>
 <p>Text rotation, face and justification.</p>
 </td></tr>
-<tr><td><code id="offset">offset</code></td>
+<tr><td><code id="offset">offset</code>, <code id="offset_mm">offset_mm</code></td>
 <td>
-<p>Text displacement in mm.</p>
+<p>Text displacement in millimetres from an anchor in data
+coordinates. Use horizontal and vertical displacements for point labels, or
+along-path and leftward displacements for line labels. Version 2.1.0.9021
+added the spelling <code>offset_mm</code>. Use one spelling per call.</p>
 </td></tr>
 <tr><td><code id="halo">halo</code></td>
 <td>

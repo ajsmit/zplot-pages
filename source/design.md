@@ -8,6 +8,12 @@ Suppose that we have a year of ocean temperatures on a grid. If we select one da
 
 [Reproduce the comparison in lesson 7](tutorials/t07.html)
 
+## What a figure preserves
+
+In a temperature map and a station record, the same cell on the same date should have the same value. Passing the selected record directly to a map mark preserves its location. Changing the scale on an axis changes the spacing of the values. Changing a text displacement changes the distance on paper. These operations answer different questions and require different units.
+
+A comparison also depends on what is held fixed. If identical temperatures are drawn first as native cells and then with bilinear interpolation, the front can appear to change between frames. The book development version checks that the interpolation method stays fixed. The labelled ruler and the hand-traced maze illustrate the limits of this approach. Grid can combine physical and data coordinates within a custom drawing. Recording mouse events additionally requires an application that defines how new observations are acquired.
+
 ## Who uses the same approach?
 
 Scientists in many fields work with measurements on grids. An oceanographer may want to know whether a temperature front crosses a survey route. An atmospheric scientist may count how many ensemble members predict a positive anomaly, and must allow for missing members. Geologists need to know whether an interpolation crossed a fault, and ecologists need to distinguish a site that was never surveyed from a quadrat in which a species was absent.

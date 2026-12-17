@@ -92,6 +92,15 @@ upper <- zaxes(section, y = c(-100, 0))
 
 Cropping leaves all node positions and measurements unchanged. Only nodes on complete triangles determine the colour limits. A node inside a masked hole can remain in the source array without affecting the colours of the surrounding field. For contours of another variable on a different grid, pass the second field to `zisolines()` on its original coordinates. Combining both grids can isolate each observation between missing neighbours, leaving no continuous path for a contour.
 
+## Choose what changes
+
+A coordinate selection identifies observations. A mark can reuse that selection, so `zmark(field, record)` locates the cell that supplied a time series. Use `zaxes()` to change how values are positioned on an axis. Changing from a linear to a logit axis leaves tick arguments in proportions. A colour key describes the relationship between a measurement and its colour. An axis title or a unit printed on a key does not perform a numerical conversion.
+
+A panel has its own drawing region. `panels_at` repeats a selection, `zfigure()` arranges panels and `zmosaic()` allocates unequal space. Use `zlayout()` when a panel spans named positions. For text, distinguish the anchor in data coordinates from displacement on paper. In the book development version (2.1.0.9021), `offset_mm = c(0, 3)` places a point label 3 mm above its anchor. Existing scripts can use `offset = c(0, 3)`. For labels on paths the two components denote distance along the path and distance to its left.
+
+For a movie, choose which coordinates or measurements vary and which display conventions stay fixed. A moving grid and an individual colour scale require explicit choices. The book development version also checks that field interpolation stays consistent when the frame is drawn again. `zcompose()` provides access to grid for drawings that need separate coordinate systems, including a ruler with data positions along one axis and physical arrow lengths.
+
+
 ## Add data, edit and compare
 
 | Task | Choice |

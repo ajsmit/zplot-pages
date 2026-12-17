@@ -59,7 +59,10 @@ function processMathHTML() {
 </td></tr>
 <tr><td><code id="xscale">xscale</code>, <code id="yscale">yscale</code></td>
 <td>
-<p>Linear, log10, symlog or signed square root (sqrt).
+<p>Linear, log10, logit, symlog or signed square root (sqrt).
+The logit scale (added in 2.1.0.9021) shows log odds for proportions strictly between zero
+and one. Supply limits and ticks as proportions. Values outside this
+open interval interrupt a line.
 Planar meshes support limits, reversed axes and ticks on linear scales.
 Cropping changes only the visible extent. Node coordinates stay intact.</p>
 </td></tr>

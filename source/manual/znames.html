@@ -41,7 +41,8 @@ labels. Check fixed placements on the final figure.
   id = NULL,
   colour = NULL,
   halo = "white",
-  source_crs = NULL
+  source_crs = NULL,
+  offset_mm = NULL
 )
 </code></pre>
 
@@ -86,6 +87,12 @@ automatic leaders, crowded groups receive space first.</p>
 <td>
 <p>Optional two-column matrix of x and y displacements in
 millimetres. Use missing pairs for automatic placement.</p>
+</td></tr>
+<tr><td><code id="offset_mm">offset_mm</code></td>
+<td>
+<p>Displacement in millimetres. A numeric pair applies to every
+name. A matrix follows the row and identifier rules for <code>offset</code>.
+Version 2.1.0.9021 added this argument. Use one spelling per call.</p>
 </td></tr>
 <tr><td><code id="size">size</code></td>
 <td>

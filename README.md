@@ -1,6 +1,6 @@
 # zplot for scientific figures
 
-zplot is a scientific graphics system for exploring and publishing multidimensional data through maps, fields, sections, profiles and time series, while preserving the coordinates and scientific meaning of the underlying observations.
+zplot draws scientific figures from labelled arrays and observations. Select a place, time or depth once, then use its coordinates and units to compare maps, sections, profiles and time series. Specify separately how the measurements appear on the page.
 
 [Open the website](https://ajsmit.github.io/zplot-pages/) · [Course](https://ajsmit.github.io/zplot-pages/tutorials/) · [Examples](https://ajsmit.github.io/zplot-pages/examples/) · [Atlas](https://ajsmit.github.io/zplot-pages/atlas/)
 
