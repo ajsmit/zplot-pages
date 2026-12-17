@@ -1,0 +1,5 @@
+This numerical experiment uses [CRUST1.0](https://igppweb.ucsd.edu/~gabi/crust1.html) layer boundaries beneath southern Africa. The fault and its displacement are hypothetical. The original model has one-degree cells. Each column in the example uses 500 m height intervals. We group the sediment layers and retain three crustal units above the mantle.
+
+The fault plane strikes 18° clockwise from grid north. Its dip is 65° towards the right when looking along strike. The eastern block moves down 10 km. The procedure uses vertical displacement and leaves the surface relief unchanged. Where the shifted sample would require values above the source volume, the model has a gap.
+
+Compare panels A and B along the same west to east route. The crossing section in the oblique view cuts the displaced volume. To reverse the movement, change the sign of the vertical offset and repeat the drawing. The colour changes at individual cells reflect the nearest sample in the model. No field evidence was used to position a fault or estimate slip.

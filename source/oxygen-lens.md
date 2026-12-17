@@ -1,0 +1,5 @@
+An isosurface joins positions where a scalar field has the same value. In A the two surfaces show annual mean oxygen concentrations of 60 and 100 µmol/kg. The additional shading accumulates along each viewing ray through water at or below 60 µmol/kg. These thresholds illustrate the distribution of oxygen. Biological effects depend on the organism and the duration of exposure.
+
+In B the camera looks from the opposite direction. At each pixel the nearest visible section or terrain determines the colour. Turn the view by changing the bearing in the script. Swap the two cuts in the list to check that their order leaves the visible intersection unchanged, except where depths coincide.
+
+The [World Ocean Atlas 2023](https://www.ncei.noaa.gov/access/world-ocean-atlas-2023/) oxygen field covers 1965 to 2022. We selected 50 m levels from the surface to 1,200 m on the one-degree grid. The oblique view exaggerates vertical distances. C and D use the original heights. The slight steps near the shelf reflect grid coverage and missing samples. Use the source field to assess spatial resolution.

@@ -260,6 +260,14 @@ for section,(title,note) in meta.items():
         if k == 'channel':
             links = download('print/channel.pdf','A3 relief map') + download('data/channel.tif','2 km grid') + download('data/channel-grid.R','Prepare the grid')
             extra += '<div class="tools">'+links+'</div>'+markdown(Path('source/channel.md').read_text())
+        volumes = ['benguela-volume','oxygen-lens','fault-block','a10-heat']
+        if k in volumes:
+            archive = 'sections' if k=='fault-block' else 'benguela'
+            links = download('print/'+k+'.pdf','A3 study') + download('data/'+archive+'.zip','Data and credits') + download('data/africa-relief.tif','Elevation grid')
+            extra += '<div class="tools">'+links+'</div>'
+            extra += '<p>African volumes   /   '+' · '.join('<strong>'+str(i)+'</strong>' if a==k else '<a href="'+a+'.html">'+str(i)+'</a>' for i,a in enumerate(volumes,1))+'</p>'
+            extra += markdown(Path('source/'+k+'.md').read_text())
+            extra += '<p>Use <a href="../reference/zmedium.html">zmedium()</a> for translucent volumes, <a href="../reference/zslice.html">zslice()</a> for survey sections and <a href="../reference/zfault.html">zfault()</a> for prescribed displacements. These examples use terra, digest and sf. Relief comes from <a href="https://doi.org/10.25921/fd45-gt74">NOAA ETOPO 2022</a>.</p>'
         sections = ['afar-fold', 'rift-dip', 'cape-speed', 'a10-section', 'a10-nutrients', 'benguela-water', 'nyasa-light', 'sofala', 'atlas-light', 'equator-cut']
         if k in sections:
             links = download('print/'+k+'.pdf','A3 study')

@@ -1,0 +1,5 @@
+The coloured vertical section follows [A10 stations 25 to 1](https://cchdo.ucsd.edu/cruise/33RO20110926). The two transparent surfaces mark annual mean temperatures of 7 and 14 °C in the [World Ocean Atlas 2023](https://www.ncei.noaa.gov/access/world-ocean-atlas-2023/). The oblique view omits the part of each surface south of the line and a 6 km margin to the north so that the station section remains visible. The white line traces the seabed beneath the stations.
+
+Compare A and B at the same distance from station 25. A uses flag 2 temperature profiles averaged in 5 m intervals with linear interpolation between stations. B samples the full annual mean field at 50 m depth intervals before interpolation. Both sections use the same temperature scale, route and vertical range.
+
+Season, sampling year and spatial resolution all differ between the survey and the climatology. Their difference alone cannot establish a trend. You can inspect the underlying samples in `measured$data$values` and `mean_field$data$values`.
