@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9018
+# zplot version 2.1.0.9019
 # Threshold sensitivity in three dimensions
 # The size of an object can depend on our choice of threshold. We draw the same
 # simulated body at concentrations of 0.2 and 0.6, with the same camera

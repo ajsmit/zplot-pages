@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9018
+# zplot version 2.1.0.9019
 # Irregular time intervals
 # Some quantities stay constant until the next reading arrives, and a sloping
 # line would be misleading. A step plot shows these changes correctly. The code

@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9018
+# zplot version 2.1.0.9019
 # Light over the Horn of Africa
 # Annual or seasonal sunlight would require solar positions and true slopes.
 library(zplot)

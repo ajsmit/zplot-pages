@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9018", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9019", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
@@ -236,10 +236,10 @@ Give each setting once. If you supply `limits` directly and in `scales`, the cal
 
 ## Drawing styles
 
-Navy is the default. Run `zstyles()` to list the twelve designs. To use Scarlet throughout a project, put `options(zplot.style = "Scarlet")` in the project’s `.Rprofile` or at the start of the analysis script. Each new panel stores the chosen design, so a later change to the option leaves existing figures unchanged.
+Navy is the default. Run `zstyles()` to list the twelve designs. To use Crimson throughout a project, put `options(zplot.style = "Crimson")` in the project’s `.Rprofile` or at the start of the analysis script. Each new panel stores the chosen design, so a later change to the option leaves existing figures unchanged.
 
 ```r
-old <- options(zplot.style = "Scarlet")
+old <- options(zplot.style = "Crimson")
 p <- zplot(lynx, type = "line")
 q <- zplot(lynx, type = "line", style = "Graphite")
 options(old)
@@ -248,7 +248,7 @@ fig <- zfigure(p, q, ncol = 2)
 zstyle(fig, "Navy", panel = 2)
 ```
 
-A drawing style sets the frame, ticks, major grid lines and default series colours. You can specify a different font, colour or stroke width, and keep the colour scale chosen for a map or section.
+Navy, Crimson and Graphite draw a single data line in black. The axes, ticks and scatter points retain the style colour. Grouped series use additional colours to distinguish the groups. You can specify a different font, colour or stroke width, and keep the colour scale chosen for a map or section.
 
 ## Output settings
 
@@ -280,7 +280,7 @@ Arrowheads grow with the shaft width and their points end at the supplied coordi
 
 ### Fonts and tick marks
 
-Navy, Scarlet and Graphite use sans serif lettering. Ticks extend 1.9 mm inwards on all four sides. On the bottom and left axes, ticks also extend outwards by a third of the inward length. For serif lettering and purely inward ticks on all four sides, add the following settings to your `.Rprofile` after installing **zplot**. New panels store both choices for later sessions.
+Navy, Crimson and Graphite use sans serif lettering. On paper, ticks extend 1.15 mm inwards on all four sides and 1.15 mm outwards on the bottom and left. Each length matches the ticks in Corners. For serif lettering and purely inward ticks on all four sides, add the following settings to your `.Rprofile` after installing **zplot**. New panels store both choices for later sessions.
 
 ```r
 options(

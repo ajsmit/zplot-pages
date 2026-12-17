@@ -82,9 +82,10 @@ All four shapes scale with shaft width.</p>
 <td>
 <p>Tick length and label clearance in mm on Cartesian
 axes. Labels sit outside the frame. The gap starts at the outer end of
-an outward tick or at the frame for an inward tick. Navy, Scarlet and
-Graphite extend the bottom and left ticks outwards by one third of
-their inward length. An explicit direction removes that extension.</p>
+an outward tick or at the frame for an inward tick. Navy, Crimson and
+Graphite use the Corners tick length of 1.15 mm on paper. The bottom
+and left ticks extend equally inwards and outwards. The top and right
+ticks point inwards. An explicit direction overrides this arrangement.</p>
 </td></tr>
 <tr><td><code id="tick_direction">tick_direction</code></td>
 <td>
@@ -122,7 +123,7 @@ zstyle(p, strokes = zstrokes(axis = 0.24, head = "triangle"))
 zfigure(p, family = "serif", strokes = zstrokes(tick_direction = "in", mirror_ticks = TRUE))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9018 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9019 ]</div></main>
 
 </div>
 </body></html>

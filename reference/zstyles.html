@@ -8,7 +8,9 @@
 
 <h3>Description</h3>
 
-<p>Navy is the default. Use <code>options(zplot.style = "Scarlet")</code> in a project
+<p>Navy is the default. Navy, Crimson and Graphite use a black data line.
+The axes, ticks and scatter points retain the style colour.
+Use <code>options(zplot.style = "Crimson")</code> in a project
 .Rprofile or at the start of a script. The setting affects new panels.
 Choose a different style for one plot with <code>zplot(..., style = "Graphite")</code>.
 Use <code>zstyle()</code> to change an existing figure. Choose the placement with
@@ -31,13 +33,13 @@ Use <code>zstyle()</code> to change an existing figure. Choose the placement wit
 <h3>Examples</h3>
 
 <pre><code class='language-R'>zstyles()
-old &lt;- options(zplot.style = "Scarlet")
+old &lt;- options(zplot.style = "Crimson")
 p &lt;- zplot(1:5)
 options(old)
 zstyle(p, "Graphite")
 </code></pre>
 
 </article></main>
-<footer><span>zplot 2.1.0.9018 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9019 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>
