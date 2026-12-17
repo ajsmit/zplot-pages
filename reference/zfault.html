@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zfault() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zfault()</h1><p class="lead">Offset a volume across a planar fault</p>
+
+<h3>Description</h3>
+
+<p>Specify a point on the plane and a strike clockwise from grid north.
+The plane dips to the right along strike. Apply vertical throw on that
+side by sampling the original column at height minus throw. Positive
+throw raises the displaced block. This geometric demonstration assumes
+vertical motion and makes no estimate of slip along the fault plane.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zfault(
+  values,
+  x,
+  y,
+  z,
+  point,
+  strike,
+  dip,
+  throw,
+  method = c("nearest", "linear")
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="values">values</code></td>
+<td>
+<p>Numeric array in y, x, z order.</p>
+</td></tr>
+<tr><td><code id="x">x</code>, <code id="y">y</code>, <code id="z">z</code></td>
+<td>
+<p>Regular coordinate vectors in either direction.</p>
+</td></tr>
+<tr><td><code id="point">point</code></td>
+<td>
+<p>A point on the plane in x, y, z order.</p>
+</td></tr>
+<tr><td><code id="strike">strike</code></td>
+<td>
+<p>Strike in degrees clockwise from grid north.</p>
+</td></tr>
+<tr><td><code id="dip">dip</code></td>
+<td>
+<p>Dip in degrees, greater than zero and at most 90.</p>
+</td></tr>
+<tr><td><code id="throw">throw</code></td>
+<td>
+<p>Vertical offset in the height unit.</p>
+</td></tr>
+<tr><td><code id="method">method</code></td>
+<td>
+<p>Nearest for classes or linear for continuous values.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>Array on the original grid. Samples beyond the volume are missing.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>a &lt;- array(1:60, c(3, 4, 5))
+displaced &lt;- zfault(a, 1:4, 1:3, 1:5, c(2, 2, 3), 0, 70, 1)
+</code></pre>
+
+</article></main>
+<footer><span>zplot 2.1.0.9016 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

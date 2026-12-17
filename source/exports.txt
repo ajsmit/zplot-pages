@@ -48,6 +48,7 @@ zevents
 zexplore
 zexport
 zfacet
+zfault
 zfeatures
 zfigure
 zfit
@@ -78,6 +79,7 @@ zmap
 zmap_data
 zmap_sources
 zmark
+zmedium
 zmesh
 zmissing
 zmosaic

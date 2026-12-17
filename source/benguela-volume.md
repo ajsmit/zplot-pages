@@ -5,3 +5,7 @@ The [University of Hawaii Currents Group](https://currents.soest.hawaii.edu/go-s
 The red volume shows annual mean oxygen concentrations at or below 100 µmol/kg. The turquoise surface follows the 11 °C isotherm. Both fields come from the [World Ocean Atlas 2023](https://www.ncei.noaa.gov/access/world-ocean-atlas-2023/). The atlas describes regional conditions over decades. The casts describe sampling from 28 September to 4 October in 2011. The oxygen threshold is a display choice. Change the band and repeat the drawing to see how the selected region changes.
 
 The upper view uses the original one-degree fields at 50 m intervals to 1,200 m. We project each level onto a 12 km grid and mask dry cells. Interpolation preserves the limits of the original coverage where the nearest source cell has missing data. Shading depends on the path length inside the band. Use the sections for numerical comparisons.
+
+## Where was oxygen lowest on A10?
+
+Run `b[which.min(b$o), ]` after drawing the figure. Among 98,088 retained oxygen measurements at stations 1 to 25, the minimum was 100.9 µmol/kg at station 4, about 489 m below sea level on 28 September 2011. The minimum after averaging into 5 m intervals was 101.84 µmol/kg. The red volume uses the annual mean field farther north. None of the retained profiles sampled water at or below the display threshold of 100 µmol/kg.

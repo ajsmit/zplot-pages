@@ -46,7 +46,10 @@ coordinates before interpreting a steeply curved section.
 <tr><td><code id="values">values</code></td>
 <td>
 <p>Numeric array in y, x, z order as in <code>zvolume()</code>, or a
-projected SpatRaster with one band per height or contact.</p>
+projected SpatRaster with one band per height or contact. For a line
+of measured profiles supply a height by station matrix, one column
+per path vertex, with heights in z. Leave x and y unset. Sampling is
+vertical, and interpolation follows projected distance between casts.</p>
 </td></tr>
 <tr><td><code id="path">path</code></td>
 <td>
@@ -129,6 +132,6 @@ print(s)
 </code></pre>
 
 </article></main>
-<footer><span>zplot 2.1.0.9015 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9016 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

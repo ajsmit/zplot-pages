@@ -58,7 +58,10 @@ coordinates before interpreting a steeply curved section.
 <tr><td><code id="values">values</code></td>
 <td>
 <p>Numeric array in y, x, z order as in <code>zvolume()</code>, or a
-projected SpatRaster with one band per height or contact.</p>
+projected SpatRaster with one band per height or contact. For a line
+of measured profiles supply a height by station matrix, one column
+per path vertex, with heights in z. Leave x and y unset. Sampling is
+vertical, and interpolation follows projected distance between casts.</p>
 </td></tr>
 <tr><td><code id="path">path</code></td>
 <td>
@@ -140,7 +143,7 @@ s &lt;- zslice(a, rbind(c(1, 1), c(3, 3), c(6, 4)), n = 51)
 print(s)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9015 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9016 ]</div></main>
 
 </div>
 </body></html>

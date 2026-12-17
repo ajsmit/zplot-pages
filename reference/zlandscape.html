@@ -55,7 +55,9 @@ on the source grid.
   inset = NULL,
   receiver = c("horizontal", "slope"),
   bounces = 1,
-  section = NULL
+  section = NULL,
+  medium = NULL,
+  traces = NULL
 )
 </code></pre>
 
@@ -282,10 +284,23 @@ Each pass receives only the previous increment. The default is one.</p>
 </td></tr>
 <tr><td><code id="section">section</code></td>
 <td>
-<p>Optional <code>zslice()</code> in the terrain coordinates. Matrix
+<p>Optional <code>zslice()</code> or list of intersecting sections.
+Only the nearest section or trace is visible at each pixel. Matrix
 terrain starts at (0, 0). Lower <code>opacity</code> to see the section through
 the terrain. The camera tests the nearest section and terrain surfaces
 separately. The section remains opaque and uses the original colours.</p>
+</td></tr>
+<tr><td><code id="medium">medium</code></td>
+<td>
+<p>One <code>zmedium()</code> or a list on a common grid. Volume rays
+stop at the nearest terrain, section or trace. Use opaque terrain,
+without a water plane or haze, for volume rendering.</p>
+</td></tr>
+<tr><td><code id="traces">traces</code></td>
+<td>
+<p>Data frame of segments with x, y, z, xend, yend, zend
+in terrain coordinates and optional colour, width in renderer pixels
+and logical arrow. Arrows point towards the projected end position.</p>
 </td></tr>
 </table>
 
@@ -306,6 +321,6 @@ print(hill)
 </code></pre>
 
 </article></main>
-<footer><span>zplot 2.1.0.9015 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9016 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

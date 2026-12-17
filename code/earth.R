@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9015
+# zplot version 2.1.0.9016
 # January sea surface temperature
 # A map of the whole ocean, drawn from a NetCDF file that we download from NOAA.
 
@@ -10,8 +10,8 @@ cache <- Sys.getenv("ZPLOT_CACHE", tools::R_user_dir("zplot", "cache"))
 candidate <- file.path(cache, "sst.nc")
 sha <- "b4f20ecfbf5e4c9276ff9e72adbf6205663e9efd64a3b1e74a0fcd2b3c72e99f"
 if (!file.exists("ersst.nc") && file.exists(candidate) &&
-    requireNamespace("digest", quietly = TRUE) &&
-    digest::digest(file = candidate, algo = "sha256") == sha) {
+  requireNamespace("digest", quietly = TRUE) &&
+  digest::digest(file = candidate, algo = "sha256") == sha) {
   file.copy(candidate, "ersst.nc")
 }
 if (!file.exists("ersst.nc")) {

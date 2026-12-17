@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9015
+# zplot version 2.1.0.9016
 # Cartographic symbols at two printed sizes.
 library(zplot)
 symbols <- c(
