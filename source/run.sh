@@ -11,6 +11,7 @@ for file in "$@"; do
   key=$(basename "$file" .R)
   echo "$key"
   cmd=("$ROOT/$file")
+  if test "$key" = agulhas-ring; then export ZPLOT_RING_MOVIE=yes; fi
   if [[ "$key" =~ ^[me][0-9]+$ ]]; then
     cmd=("$ROOT/source/thumb.R" "$ROOT/$file")
   fi
@@ -20,6 +21,10 @@ for file in "$@"; do
   if (cd "$work" && Rscript --vanilla "${cmd[@]}"); then
     if test -f "$work/$key-thumb.png"; then mv "$work/$key-thumb.png" "thumb/$key.png"; fi
     mv "$work/$key.png" img/
+    if test "$key" = agulhas-ring; then
+      mv "$work/agulhas-ring.apng" img/
+      unset ZPLOT_RING_MOVIE
+    fi
     if test "$key" = rift; then mv "$work"/rift-{A,B,C}.png img/; fi
     if test "$key" = peninsula; then mv "$work"/cape-{height,coast,city,plan,scale}.png img/; fi
     for extra in "$work"/lesson*.png; do

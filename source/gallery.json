@@ -1,5 +1,35 @@
 [
   [
+    "agulhas-ring",
+    "Following an Agulhas ring",
+    "Follow the satellite-derived ring centre over 60 days. Compare the temperature surface and saline core with two sections through the centre."
+  ],
+  [
+    "agulhas-paths",
+    "Currents around the ring",
+    "Compare the paths of six virtual particles with a ring track derived from altimetry."
+  ],
+  [
+    "agulhas-coverage",
+    "Where temperature was sampled",
+    "Compare observation counts and the standard error of the temperature analysis at different depths in the Cape Basin."
+  ],
+  [
+    "agulhas-spread",
+    "Temperature in space and time",
+    "Compare the effect of a 12 km change in sampling position with variation over 16 dates."
+  ],
+  [
+    "agulhas-rotation",
+    "Rising through a rotating flow",
+    "Test steady streamlines and time-dependent particle paths against an analytical solution."
+  ],
+  [
+    "cape-slip",
+    "Slip beneath the Cape",
+    "Compare hypothetical normal, reverse and strike-slip displacements through the same crustal model."
+  ],
+  [
     "benguela-volume",
     "Oxygen across the Benguela margin",
     "Follow 25 A10 oxygen profiles and shipboard currents across the shelf. The translucent volume shows the long-term distribution of low-oxygen water."
