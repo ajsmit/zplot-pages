@@ -1,5 +1,30 @@
 [
   [
+    "rift-valley",
+    "From Afar to Lake Malawi",
+    "Relief, geological provinces and earthquake depths across East Africa. The section distinguishes events reported at 10 km."
+  ],
+  [
+    "afar-light",
+    "Light on the volcanic margin",
+    "Warm and cool light over Afar. Terrain height determines which volcanoes remain visible from the south."
+  ],
+  [
+    "nyasa",
+    "Beneath the water surface",
+    "Seismic survey tracks, lake-floor contours and mapped fault traces beneath a translucent surface on Lake Malawi."
+  ],
+  [
+    "rift-depths",
+    "Earthquakes beneath the rift",
+    "Look east across the western branch and compare earthquake positions with a section at the same latitudes."
+  ],
+  [
+    "afar-crust",
+    "Where the crust thins",
+    "Sections through CRUST1.0 and estimates of crustal thickness at 24 seismic stations along the western Afar margin."
+  ],
+  [
     "karoo",
     "The Karoo and the continental shelf",
     "Rivers, geological boundaries and the 200 m depth contour follow the visible slopes of southern Africa. The colour classes distinguish groups of mapped units and depth intervals."

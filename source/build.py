@@ -260,6 +260,16 @@ for section,(title,note) in meta.items():
         if k == 'channel':
             links = download('print/channel.pdf','A3 relief map') + download('data/channel.tif','2 km grid') + download('data/channel-grid.R','Prepare the grid')
             extra += '<div class="tools">'+links+'</div>'+markdown(Path('source/channel.md').read_text())
+        rift_series = ['rift-valley','afar-light','nyasa','rift-depths','afar-crust']
+        if k in rift_series:
+            links = download('print/'+k+'.pdf','A3 sheet')
+            if k not in ('nyasa','afar-crust'):
+                links += download('data/africa-relief.tif','Elevation grid') + download('data/africa-relief.R','Prepare elevations')
+            if k != 'afar-light':
+                links += download('data/'+('nyasa' if k=='nyasa' else 'rift-fields')+'.zip','Source data and credits')
+            extra += '<div class="tools">'+links+'</div>'
+            extra += '<p>East African Rift &nbsp; ' + ' &nbsp; / &nbsp; '.join('<strong>'+str(i)+'</strong>' if a==k else '<a href="'+a+'.html">'+str(i)+'</a>' for i,a in enumerate(rift_series,1))+'</p>'
+            extra += markdown(Path('source/'+k+'.md').read_text())
         relief_series = ['karoo','atlas-scales','savanna','malagasy','ridge-light','crossing']
         if k in relief_series:
             links = download('print/'+k+'.pdf','A3 relief map') + download('data/africa-relief.tif','Elevation grid') + download('data/africa-relief.R','Prepare elevations')
