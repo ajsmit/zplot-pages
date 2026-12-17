@@ -12,7 +12,13 @@ Suppose that we have a year of ocean temperatures on a grid. If we select one da
 
 In a temperature map and a station record, the same cell on the same date should have the same value. Passing the selected record directly to a map mark preserves its location. Changing the scale on an axis changes the spacing of the values. Changing a text displacement changes the distance on paper. These operations answer different questions and require different units.
 
-A comparison also depends on what is held fixed. If identical temperatures are drawn first as native cells and then with bilinear interpolation, the front can appear to change between frames. The book development version checks that the interpolation method stays fixed. The labelled ruler and the hand-traced maze illustrate the limits of this approach. Grid can combine physical and data coordinates within a custom drawing. Recording mouse events additionally requires an application that defines how new observations are acquired.
+A comparison also depends on what is held fixed. If identical temperatures are drawn first as native cells and then with bilinear interpolation, the front can appear to change between frames. The book development version checks that the interpolation method stays fixed. In the book development version (2.1.0.9022), the observations in a line movie can change while both axis limits stay fixed. Minor tick positions retain their original measurement units across a change of scale. The labelled ruler and the hand-traced maze illustrate the limits of this approach. Grid can combine physical and data coordinates within a custom drawing. Recording mouse events additionally requires an application that defines how new observations are acquired.
+
+## Why do the tick and label sit there?
+
+In the Navy style, the bottom and left major ticks extend 1.15 mm beyond the frame on paper. Their labels start 1.3 mm from the frame. That leaves 0.15 mm between the tick endpoint and the measured text box. Choosing an explicit inward or outward direction gives a different construction. A physical dimension requires a reference point as well as a number.
+
+The same distinction applies to a mosaic. A cell includes its axes and headings. Its data frame can start further to the right when the vertical axis has longer labels. The layout chapter of the zplot book measures both positions on a PDF device. Sections 22 to 30 of the package design policy give the reasons, exceptions and regression checks for these and related drawing decisions.
 
 ## Who uses the same approach?
 

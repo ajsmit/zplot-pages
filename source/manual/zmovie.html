@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><title>R: Prepare and export a sequence of scientific fields</title>
+<!DOCTYPE html><html><head><title>R: Prepare and export a sequence of scientific figures</title>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
@@ -16,7 +16,7 @@ function processMathHTML() {
 
 <table style="width: 100%;"><tr><td>zmovie {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
 
-<h2>Prepare and export a sequence of scientific fields</h2>
+<h2>Prepare and export a sequence of scientific figures</h2>
 
 <h3>Description</h3>
 
@@ -26,6 +26,9 @@ Use a deterministic function and keep the source unchanged. Represent
 an unavailable date by a field of missing values on the intended grid.
 The labels determine playback order, including any repeated dates.
 Since version 2.1.0.9021, new field sequences retain the first frame's interpolation method even with moving grids or individual colour scales.
+Since 2.1.0.9022, line and scatter frames may change sample coordinates. Set both visible ranges
+with <code>zaxes()</code>. Keep axis units, transformations, group order and colours
+consistent. Moving grids and separate colour scales apply to fields.
 For a landscape or a <code>zplate()</code> of landscapes and sections, the first
 frame fixes the camera, image bounds, lighting and colour scales. Use
 explicit breaks and limits. A section route can follow a feature at
@@ -53,7 +56,7 @@ zanimate(movie, file, fps = 5, width = 160, height = 115, dpi = 150, plays = 0)
 <table role = "presentation">
 <tr><td><code id="frames">frames</code></td>
 <td>
-<p>List of field panels, landscapes, scenes or plates,
+<p>List of field, line or scatter panels, landscapes, scenes or plates,
 or a function returning one frame.</p>
 </td></tr>
 <tr><td><code id="labels">labels</code></td>

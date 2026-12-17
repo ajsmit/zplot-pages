@@ -41,7 +41,9 @@ function processMathHTML() {
   xlabels = NULL,
   ylabels = NULL,
   xlab = NULL,
-  ylab = NULL
+  ylab = NULL,
+  xminor = NULL,
+  yminor = NULL
 )
 </code></pre>
 
@@ -96,6 +98,12 @@ grDevices::plotmath, one per explicit tick position.</p>
 <td>
 <p>Axis titles. Use an empty string to remove a title.
 Changing a title leaves the tick labels in place.</p>
+</td></tr>
+<tr><td><code id="xminor">xminor</code>, <code id="yminor">yminor</code></td>
+<td>
+<p>Optional unlabelled tick positions in original axis units (since 2.1.0.9022).
+Short ticks follow the axis direction and exclude major tick positions.
+Supply NULL to remove previously specified positions.</p>
 </td></tr>
 </table>
 
