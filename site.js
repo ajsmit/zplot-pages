@@ -83,3 +83,16 @@ if (comparison) {
   position();
   comparison.hidden = false;
 }
+
+const ringFilm = document.getElementById("ring-film");
+if (ringFilm) {
+  const image = document.querySelector('figure img[src$="/agulhas-ring.png"]');
+  const still = image.src;
+  ringFilm.addEventListener("click", () => {
+    const play = ringFilm.getAttribute("aria-pressed") !== "true";
+    image.src = play ? still.replace(/\.png$/, ".apng") : still;
+    image.parentElement.href = image.src;
+    ringFilm.setAttribute("aria-pressed", String(play));
+    ringFilm.textContent = play ? "Return to 8 July" : "Play 60 days";
+  });
+}

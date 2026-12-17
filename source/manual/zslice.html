@@ -47,7 +47,8 @@ coordinates before interpreting a steeply curved section.
   scale = 1,
   unit = "",
   observations = NULL,
-  ink = "#223646"
+  ink = "#223646",
+  contours = NULL
 )
 </code></pre>
 
@@ -124,6 +125,12 @@ units, and optional colour and size (symbol diameter in mm).</p>
 <td>
 <p>Colour of axis lettering.</p>
 </td></tr>
+<tr><td><code id="contours">contours</code></td>
+<td>
+<p>Optional finite levels for isolines on the analytical
+section. Use linear interpolation with continuous variables. The
+lines use the axis ink and leave gaps in missing data.</p>
+</td></tr>
 </table>
 
 
@@ -143,7 +150,7 @@ s &lt;- zslice(a, rbind(c(1, 1), c(3, 3), c(6, 4)), n = 51)
 print(s)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9016 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9017 ]</div></main>
 
 </div>
 </body></html>

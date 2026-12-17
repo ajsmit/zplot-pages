@@ -1,0 +1,75 @@
+<!DOCTYPE html><html><head><title>R: Read a volume from a named array, NetCDF file or Zarr store</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zslab {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Read a volume from a named array, NetCDF file or Zarr store</h2>
+
+<h3>Description</h3>
+
+<p>Select one time or ensemble member before loading the field. Supply
+projected horizontal coordinates and heights separately to <code>zmedium()</code>
+or <code>zslice()</code>. Selection preserves axis direction and data units.
+For Zarr, use decoded numeric arrays. Convert packed storage first.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zslab(data, variable = NULL, index = list(), axes = c("x", "y", "z"))
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="data">data</code></td>
+<td>
+<p>Array with named dimensions, NetCDF path or local Zarr directory.</p>
+</td></tr>
+<tr><td><code id="variable">variable</code></td>
+<td>
+<p>Variable name for files and stores.</p>
+</td></tr>
+<tr><td><code id="index">index</code></td>
+<td>
+<p>Named list of one-based indices. Use a contiguous increasing
+interval on spatial axes and one index for each other dimension.</p>
+</td></tr>
+<tr><td><code id="axes">axes</code></td>
+<td>
+<p>Names of the source dimensions in horizontal x, horizontal y
+and vertical order.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>Numeric array in y, x, z order.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>a &lt;- array(1:120, c(3, 4, 5, 2), dimnames = list(x = NULL, y = NULL, z = NULL, time = NULL))
+dim(zslab(a, index = list(time = 2)))
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9017 ]</div></main>
+
+</div>
+</body></html>

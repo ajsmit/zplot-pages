@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9016", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9017", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
@@ -488,6 +488,29 @@ zpick(terrain, .5, .5)
 ```
 
 All three axes must use the same unit of distance, so convert longitude and latitude to projected coordinates first. `zsurface()` takes a matrix with the dimensions in *y*, *x* order, and the colours may show a different variable from the height. `zvolume()` takes an array in *y*, *x*, *z* order with increasing coordinates. The third coordinate is assumed to be depth and increases downwards. For elevations, set `down = FALSE`. If your dataset is large, select a region before you draw a surface. The block view accepts up to 200,000 occupied cells.
+
+### Follow a current through a volume
+
+Select a time before loading the field. With a NetCDF file or a local Zarr store, use
+`zslab(path, "thetao", index = list(time = 9))` for a variable with dimensions
+`x`, `y`, `z` and `time`. Use `axes` to specify other names. For a named R array,
+omit the variable name. The returned order is y, x, z.
+
+For `zmedium()` and `zslice()`, use projected metres horizontally and height
+in metres increasing upwards. Negate positive depths before drawing. The
+[Agulhas example](https://ajsmit.github.io/zplot-pages/gallery/agulhas-ring.html)
+uses one temperature field for the 12 °C surface and its section. The section
+moves with the ring. The camera and colour limits remain fixed.
+
+With `zflow3d()`, supply velocity components in the coordinates of the grid.
+A streamline uses one velocity field. A particle path uses velocities that
+vary with time. Start with a step short enough to cross only a fraction of
+a cell and repeat with half the step to check the path. Missing observations
+can shorten a path. For coverage and spread, pass `zspread()` a function
+that loads one member at a time and inspect the count alongside the standard
+deviation. Variation between dates and disagreement between models describe
+different sources of variation.
+
 
 When surfaces overlap, **zplot** draws the one that is nearest to the viewer at every pixel. `zpick()` returns the surface that you see at a position in the square image, where the position is measured from the lower left corner. Lighting makes some parts of a surface brighter than others, so leave it off if people need to match the colours to the key. The [gallery script](gallery/scenes.html) shows how to add boreholes to a set of sample points.
 

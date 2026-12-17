@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9016
+# zplot version 2.1.0.9017
 # Two estimates of neighbourhood height
 # What does one faulty value do to a smoothed surface? We add a spike of 500 m
 # and compare the local mean with the local median on the same colour scale. The

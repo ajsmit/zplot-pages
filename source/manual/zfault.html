@@ -21,10 +21,13 @@ function processMathHTML() {
 <h3>Description</h3>
 
 <p>Specify a point on the plane and a strike clockwise from grid north.
-The plane dips to the right along strike. Apply vertical throw on that
-side by sampling the original column at height minus throw. Positive
-throw raises the displaced block. This geometric demonstration assumes
-vertical motion and makes no estimate of slip along the fault plane.
+The plane dips to the right along strike. The moving side samples the
+source at each position minus the displacement. Positive throw raises
+the block. For slip along the plane, multiply down-dip distance by
+c(cos(strike)*cos(dip), -sin(strike)*cos(dip), -sin(dip)) in radians.
+Reverse the sign for up-dip slip. Along-strike motion has direction
+c(sin(strike), cos(strike), 0). Arbitrary offsets may cross the plane.
+The fixed output grid retains its original relief.
 </p>
 
 
@@ -38,8 +41,9 @@ vertical motion and makes no estimate of slip along the fault plane.
   point,
   strike,
   dip,
-  throw,
-  method = c("nearest", "linear")
+  throw = NULL,
+  method = c("nearest", "linear"),
+  displacement = NULL
 )
 </code></pre>
 
@@ -69,11 +73,15 @@ vertical motion and makes no estimate of slip along the fault plane.
 </td></tr>
 <tr><td><code id="throw">throw</code></td>
 <td>
-<p>Vertical offset in the height unit.</p>
+<p>Vertical offset in the height unit. Supply either throw or displacement.</p>
 </td></tr>
 <tr><td><code id="method">method</code></td>
 <td>
 <p>Nearest for classes or linear for continuous values.</p>
+</td></tr>
+<tr><td><code id="displacement">displacement</code></td>
+<td>
+<p>Translation in x, y, z order, in the corresponding axis units.</p>
 </td></tr>
 </table>
 
@@ -90,7 +98,7 @@ vertical motion and makes no estimate of slip along the fault plane.
 displaced &lt;- zfault(a, 1:4, 1:3, 1:5, c(2, 2, 3), 0, 70, 1)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9016 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9017 ]</div></main>
 
 </div>
 </body></html>

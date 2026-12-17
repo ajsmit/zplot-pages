@@ -4,7 +4,7 @@ zplot is a scientific graphics system for exploring and publishing multidimensio
 
 [Open the website](https://ajsmit.github.io/zplot-pages/) · [Course](https://ajsmit.github.io/zplot-pages/tutorials/) · [Examples](https://ajsmit.github.io/zplot-pages/examples/) · [Atlas](https://ajsmit.github.io/zplot-pages/atlas/)
 
-This repository contains the public documentation for zplot 2.1.0.9016 and three [worked examples](https://ajsmit.github.io/zplot-pages/strokes.html#latex-maths) for mathematical labels, patterned fills and lines that end at symbol outlines. The [stroke comparison](https://ajsmit.github.io/zplot-pages/gallery/stroke-profiles.html) shows the same time series and map under all three profiles. Read the [design notes](source/design.md) to learn about the plotting approach, how to obtain the package and where the data come from. The source code of the R package is in a separate private repository.
+This repository contains the public documentation for zplot 2.1.0.9017 and three [worked examples](https://ajsmit.github.io/zplot-pages/strokes.html#latex-maths) for mathematical labels, patterned fills and lines that end at symbol outlines. The [stroke comparison](https://ajsmit.github.io/zplot-pages/gallery/stroke-profiles.html) shows the same time series and map under all three profiles. Read the [design notes](source/design.md) to learn about the plotting approach, how to obtain the package and where the data come from. The source code of the R package is in a separate private repository.
 
 ## Rebuild the site
 
@@ -19,7 +19,7 @@ The second command checks the links between pages, the number of images, that no
 
 ## Regenerate Lesson 3
 
-The [additional comparisons](https://ajsmit.github.io/zplot-pages/tutorials/t03.html#comparisons) use zplot 2.1.0.9016 linked in the lesson. Install **rzarr**, **sf** and **maps** for the coastal examples. After preparing the scripts, run `bash source/run.sh code/t03.R`. Check that R writes the main figure and all 14 additional figures. With version 1.0.0 the script draws the original figure and skips the extra comparisons.
+The [additional comparisons](https://ajsmit.github.io/zplot-pages/tutorials/t03.html#comparisons) use zplot 2.1.0.9017 linked in the lesson. Install **rzarr**, **sf** and **maps** for the coastal examples. After preparing the scripts, run `bash source/run.sh code/t03.R`. Check that R writes the main figure and all 14 additional figures. With version 1.0.0 the script draws the original figure and skips the extra comparisons.
 
 ## Revise the worked examples
 

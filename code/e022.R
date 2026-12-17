@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9016
+# zplot version 2.1.0.9017
 # Contributions to a pooled sample
 # With pooled = TRUE, each curve ends at the share that the species contributes
 # to the total weight. We give setosa twice the weight of the other two species.

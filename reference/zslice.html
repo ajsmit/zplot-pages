@@ -35,7 +35,8 @@ coordinates before interpreting a steeply curved section.
   scale = 1,
   unit = "",
   observations = NULL,
-  ink = "#223646"
+  ink = "#223646",
+  contours = NULL
 )
 </code></pre>
 
@@ -112,6 +113,12 @@ units, and optional colour and size (symbol diameter in mm).</p>
 <td>
 <p>Colour of axis lettering.</p>
 </td></tr>
+<tr><td><code id="contours">contours</code></td>
+<td>
+<p>Optional finite levels for isolines on the analytical
+section. Use linear interpolation with continuous variables. The
+lines use the axis ink and leave gaps in missing data.</p>
+</td></tr>
 </table>
 
 
@@ -132,6 +139,6 @@ print(s)
 </code></pre>
 
 </article></main>
-<footer><span>zplot 2.1.0.9016 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9017 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

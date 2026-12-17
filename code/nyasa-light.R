@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9016
+# zplot version 2.1.0.9017
 library(zplot)
 library(terra)
 eq <- "+proj=eqearth +lon_0=17 +datum=WGS84 +units=m"

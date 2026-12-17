@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zspread() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zspread()</h1><p class="lead">Summarise coverage and disagreement in a volume</p>
+
+<h3>Description</h3>
+
+<p>Count finite contributions and estimate the sample standard deviation
+at each voxel. Interpret the spread according to the fourth dimension.
+Across ensemble members the spread describes disagreement. Across dates
+the spread describes temporal variability. Supply an independently
+estimated mapping error to <code>zmedium()</code> directly.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zspread(values, n = NULL, minimum = 2L)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="values">values</code></td>
+<td>
+<p>Numeric array in y, x, z, member order or a function of
+one integer returning one volume at a time on a common grid.</p>
+</td></tr>
+<tr><td><code id="n">n</code></td>
+<td>
+<p>Number of members when using a function.</p>
+</td></tr>
+<tr><td><code id="minimum">minimum</code></td>
+<td>
+<p>Minimum number of contributors for reporting spread.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A list of three-dimensional arrays named count, coverage
+(finite fraction), mean and sd. The mean uses all finite contributions.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>zspread(array(1:24, c(2, 2, 2, 3)))$sd
+</code></pre>
+
+</article></main>
+<footer><span>zplot 2.1.0.9017 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

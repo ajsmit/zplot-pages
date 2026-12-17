@@ -57,7 +57,8 @@ on the source grid.
   bounces = 1,
   section = NULL,
   medium = NULL,
-  traces = NULL
+  traces = NULL,
+  adaptive = TRUE
 )
 </code></pre>
 
@@ -135,7 +136,10 @@ Use <code>shadow = 0</code> to disable the separate sheet shadow.</p>
 </td></tr>
 <tr><td><code id="engine">engine</code></td>
 <td>
-<p>Use portable C++ or the optional macOS OpenCL GPU for rays.</p>
+<p>Use portable C++ or the optional macOS OpenCL GPU for
+lighting and volume rays. The GPU uses single precision and supports
+up to 16 simultaneous fields. Check threshold crossings on the CPU
+when values are close to the numerical precision of a field.</p>
 </td></tr>
 <tr><td><code id="width">width</code></td>
 <td>
@@ -302,6 +306,11 @@ without a water plane or haze, for volume rendering.</p>
 in terrain coordinates and optional colour, width in renderer pixels
 and logical arrow. Arrows point towards the projected end position.</p>
 </td></tr>
+<tr><td><code id="adaptive">adaptive</code></td>
+<td>
+<p>Skip blocks whose value range excludes every selected
+band and surface. Disable for comparison or dense fields.</p>
+</td></tr>
 </table>
 
 
@@ -321,6 +330,6 @@ print(hill)
 </code></pre>
 
 </article></main>
-<footer><span>zplot 2.1.0.9016 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9017 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

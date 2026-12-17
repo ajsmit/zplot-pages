@@ -53,6 +53,7 @@ zfeatures
 zfigure
 zfit
 zflame
+zflow3d
 zfraction
 zframe
 zgeneralise
@@ -124,10 +125,12 @@ zsection
 zsheet
 zshore
 zskewt
+zslab
 zslice
 zsmooth
 zsoundings
 zspectrum
+zspread
 zstack
 zstairs
 zstill

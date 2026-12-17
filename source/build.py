@@ -260,6 +260,20 @@ for section,(title,note) in meta.items():
         if k == 'channel':
             links = download('print/channel.pdf','A3 relief map') + download('data/channel.tif','2 km grid') + download('data/channel-grid.R','Prepare the grid')
             extra += '<div class="tools">'+links+'</div>'+markdown(Path('source/channel.md').read_text())
+        currents = ['agulhas-ring','agulhas-paths','agulhas-coverage','agulhas-spread','agulhas-rotation','cape-slip']
+        if k in currents:
+            links = download('print/'+k+'.pdf','A3 study')
+            if k == 'agulhas-ring':
+                links += download('img/agulhas-ring.apng','Animation')
+                extra += '<p><button id="ring-film" type="button" aria-pressed="false">Play 60 days</button> &nbsp; Four days per frame · 6 June to 5 August 1999</p>'
+            if k != 'agulhas-rotation':
+                archive = 'sections' if k=='cape-slip' else 'agulhas'
+                links += download('data/'+archive+'.zip','Data and credits') + download('data/africa-relief.tif','Elevation grid')
+            extra += '<div class="tools">'+links+'</div>'
+            extra += '<p>Cape studies   /   '+' · '.join('<strong>'+str(i)+'</strong>' if a==k else '<a href="'+a+'.html">'+str(i)+'</a>' for i,a in enumerate(currents,1))+'</p>'
+            extra += markdown(Path('source/'+k+'.md').read_text())
+            if k != 'agulhas-rotation':
+                extra += '<p>Relief comes from <a href="https://doi.org/10.25921/fd45-gt74">NOAA ETOPO 2022</a>. The archive contains preparation notes and source credits.</p>'
         volumes = ['benguela-volume','oxygen-lens','fault-block','a10-heat']
         if k in volumes:
             archive = 'sections' if k=='fault-block' else 'benguela'

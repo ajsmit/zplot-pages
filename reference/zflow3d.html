@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zflow3d() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zflow3d()</h1><p class="lead">Trace streamlines and particle paths in a three-dimensional current</p>
+
+<h3>Description</h3>
+
+<p>Use steady velocities for streamlines. For particle trajectories supply
+four-dimensional arrays with increasing times. Velocities must be in
+coordinate units per time unit. Positive vertical motion is upwards.
+Integration uses fourth-order Runge-Kutta steps and linear interpolation
+in each dimension. A missing interpolation neighbour with positive weight
+or an exit from the grid ends a path. Check convergence with smaller steps.
+The calculation interpolates between samples and cannot resolve barriers
+narrower than a step.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zflow3d(
+  u,
+  v,
+  w = NULL,
+  x,
+  y,
+  z,
+  seeds,
+  step,
+  steps,
+  time = NULL,
+  start = NULL,
+  colour = "#F9F4C2",
+  width = 2,
+  arrows = 0
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="u">u</code>, <code id="v">v</code>, <code id="w">w</code></td>
+<td>
+<p>Velocity components in y, x, z order with an optional last
+time dimension. Omit w for motion at constant height.</p>
+</td></tr>
+<tr><td><code id="x">x</code>, <code id="y">y</code>, <code id="z">z</code></td>
+<td>
+<p>Monotone coordinates, in the units of the corresponding
+velocity numerator. For surface flow set z to one height, omit w
+and supply y by x matrices or y by x by time arrays.</p>
+</td></tr>
+<tr><td><code id="seeds">seeds</code></td>
+<td>
+<p>Numeric matrix with one row per starting x, y, z position.</p>
+</td></tr>
+<tr><td><code id="step">step</code></td>
+<td>
+<p>Signed integration interval in time units.</p>
+</td></tr>
+<tr><td><code id="steps">steps</code></td>
+<td>
+<p>Number of integration steps.</p>
+</td></tr>
+<tr><td><code id="time">time</code></td>
+<td>
+<p>Optional numeric times matching the fourth dimension.</p>
+</td></tr>
+<tr><td><code id="start">start</code></td>
+<td>
+<p>Initial time. Defaults to the first time for forward
+integration and the last time for backward integration.</p>
+</td></tr>
+<tr><td><code id="colour">colour</code>, <code id="width">width</code></td>
+<td>
+<p>Trace colour and width in pixels.</p>
+</td></tr>
+<tr><td><code id="arrows">arrows</code></td>
+<td>
+<p>Mark every nth segment with an arrowhead. Zero omits arrows.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A data frame of segments for the traces argument of <code>zlandscape()</code>,
+including starting and ending times and the seed row number.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>u &lt;- array(1, c(3, 3, 3))
+zflow3d(u, u * 0, u / 2, 0:2, 0:2, 0:2, rbind(c(0, 1, 0)), .1, 10)
+</code></pre>
+
+</article></main>
+<footer><span>zplot 2.1.0.9017 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>
