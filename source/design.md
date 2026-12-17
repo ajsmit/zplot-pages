@@ -56,7 +56,7 @@ The table needs two additional columns for the coordinates. This is no problem f
 
 ## Line widths on the page
 
-The standard data line is 0.40 mm wide. Navy uses a 0.24 mm frame, 0.21 mm ticks and 0.14 mm dashed major grid lines on a time series. Using physical widths keeps the same hierarchy in a PDF and a raster export at the same page size. A short arrow keeps its tip at the specified endpoint. Its head becomes smaller when the space along the shaft is limited.
+The standard data line is 0.40 mm wide. Navy, Crimson and Graphite use a black line with coloured axes and ticks. Navy uses a 0.24 mm frame, 0.21 mm ticks and 0.14 mm dashed major grid lines on a time series. Using physical widths keeps the same hierarchy in a PDF and a raster export at the same page size. A short arrow keeps its tip at the specified endpoint. Its head becomes smaller when the space along the shaft is limited.
 
 [Compare the three profiles](gallery/stroke-profiles.html) or [choose personal defaults](guide.html#stroke-weights-for-figures-and-maps).
 

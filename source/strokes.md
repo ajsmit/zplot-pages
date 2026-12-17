@@ -232,7 +232,7 @@ options(
 
 [Fonts and ticks PDF](print/type-ticks.pdf) · [R script with matching symbols in the legend](code/type-ticks.R)
 
-Navy uses sans serif lettering. On paper, ticks extend 1.15 mm inwards on all four sides and 1.15 mm outwards on the bottom and left. Both lengths match the ticks in Corners. An explicit direction replaces the default tick arrangement. Labels stay outside the frame. Use `tick_length` and `tick_gap` for the tick length and the space before the labels, both in millimetres. Map borders and colour bars have separate controls.
+Navy uses sans serif lettering and a black data line. Crimson and Graphite use the same line and tick lengths with different axis colours. On paper, ticks extend 1.15 mm inwards on all four sides and 1.15 mm outwards on the bottom and left. Both lengths match the ticks in Corners. An explicit direction replaces the default tick arrangement. Labels stay outside the frame. Use `tick_length` and `tick_gap` for the tick length and the space before the labels, both in millimetres. Map borders and colour bars have separate controls.
 
 Each panel stores the settings in use when you create the panel. To change one figure while keeping your personal defaults, supply the font and stroke settings to [zfigure()](reference/zfigure.html).
 
