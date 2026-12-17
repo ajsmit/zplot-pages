@@ -1,0 +1,146 @@
+<!DOCTYPE html><html><head><title>R: Sample a vertical or inclined section through a volume</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zslice {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Sample a vertical or inclined section through a volume</h2>
+
+<h3>Description</h3>
+
+<p>Supply a polyline in the horizontal coordinates of the grid. Distances
+follow the polyline at the datum. Positive angles below 90 degrees tilt
+the lower edge to the right when travelling along the path. At a bend
+the normal follows the local tangent through adjacent samples. Closely
+spaced bends can produce intersecting sections. Inspect the sampled
+coordinates before interpreting a steeply curved section.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zslice(
+  values,
+  path,
+  x = NULL,
+  y = NULL,
+  z = NULL,
+  levels = NULL,
+  n = 600,
+  dip = 90,
+  datum = 0,
+  method = c("linear", "nearest", "contacts"),
+  colours = grDevices::hcl.colors(64, "Viridis"),
+  limits = NULL,
+  scale = 1,
+  unit = "",
+  observations = NULL,
+  ink = "#223646"
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="values">values</code></td>
+<td>
+<p>Numeric array in y, x, z order as in <code>zvolume()</code>, or a
+projected SpatRaster with one band per height or contact.</p>
+</td></tr>
+<tr><td><code id="path">path</code></td>
+<td>
+<p>Two-column matrix of horizontal positions (x, y).</p>
+</td></tr>
+<tr><td><code id="x">x</code>, <code id="y">y</code>, <code id="z">z</code></td>
+<td>
+<p>Strictly monotone coordinates, all in the same length unit.
+Heights increase upwards. Raster inputs supply their horizontal axes.</p>
+</td></tr>
+<tr><td><code id="levels">levels</code></td>
+<td>
+<p>Regularly spaced sampling heights from bottom to top.</p>
+</td></tr>
+<tr><td><code id="n">n</code></td>
+<td>
+<p>Number of equidistant samples along the path, including both ends.</p>
+</td></tr>
+<tr><td><code id="dip">dip</code></td>
+<td>
+<p>Angle in degrees from horizontal, between 0 and 180 exclusive.</p>
+</td></tr>
+<tr><td><code id="datum">datum</code></td>
+<td>
+<p>Height of the specified path.</p>
+</td></tr>
+<tr><td><code id="method">method</code></td>
+<td>
+<p>Trilinear interpolation, nearest sample, or ordered contacts.
+For contacts, supply the top surface followed by lower interfaces in
+descending order, without a z axis. The first unit lies below the top,
+the last below the deepest interface. Horizontal interpolation is bilinear.
+A missing contributing value leaves a gap. Samples outside the grid are
+blank. No interpolation takes place across the outer grid centres.</p>
+</td></tr>
+<tr><td><code id="colours">colours</code></td>
+<td>
+<p>One colour per contact or a continuous ramp.</p>
+</td></tr>
+<tr><td><code id="limits">limits</code></td>
+<td>
+<p>Value limits of the continuous colour ramp. Values outside
+these limits take the endpoint colours.</p>
+</td></tr>
+<tr><td><code id="scale">scale</code></td>
+<td>
+<p>Input units per display unit. Use 1000 to show metres as km,
+or c(1000, 1) for distance in km and height in metres.</p>
+</td></tr>
+<tr><td><code id="unit">unit</code></td>
+<td>
+<p>One display unit or separate labels for distance and height.</p>
+</td></tr>
+<tr><td><code id="observations">observations</code></td>
+<td>
+<p>Optional data frame with distance and height in input
+units, and optional colour and size (symbol diameter in mm).</p>
+</td></tr>
+<tr><td><code id="ink">ink</code></td>
+<td>
+<p>Colour of axis lettering.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A printable <code>zcompose()</code> object. Its data include matrices of
+sampled x, y and values with rows in ascending height order, the height
+vector, the path distance and the original route. Pass the result to
+<code>zlandscape()</code> as a three-dimensional section.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>a &lt;- array(seq_len(120), c(4, 6, 5))
+s &lt;- zslice(a, rbind(c(1, 1), c(3, 3), c(6, 4)), n = 51)
+print(s)
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9015 ]</div></main>
+
+</div>
+</body></html>

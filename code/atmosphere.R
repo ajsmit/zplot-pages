@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9014
+# zplot version 2.1.0.9015
 # A section through the atmosphere
 # How does the temperature of the air change with latitude and height? We follow
 # the 30°W meridian from pole to pole in January and in July.
@@ -6,7 +6,15 @@
 # Load the package
 library(zplot)
 
-# Download the monthly means for 1991–2020 (only the first time)
+# Reuse the atlas data when the local copy matches the published checksum.
+cache <- Sys.getenv("ZPLOT_CACHE", tools::R_user_dir("zplot", "cache"))
+candidate <- file.path(cache, "air.nc")
+sha <- "8fe6765d70e72bd99ff97dfb62c78cec69b274d3b0431f2dd8792b6bedd8496d"
+if (!file.exists("air.nc") && file.exists(candidate) &&
+    requireNamespace("digest", quietly = TRUE) &&
+    digest::digest(file = candidate, algo = "sha256") == sha) {
+  file.copy(candidate, "air.nc")
+}
 if (!file.exists("air.nc")) {
   download.file(
     "https://psl.noaa.gov/thredds/fileServer/Datasets/ncep.reanalysis.derived/pressure/air.mon.ltm.1991-2020.nc",

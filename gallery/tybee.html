@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><div class="paper wide"><span class="tag">Gallery   /   24</span><h1>Soundings across Tybee Roads</h1><p class="lead">Measured depths from the 1974 NOAA survey over an interpolated depth grid. The box outlines the enlarged area.</p><figure><a href="../img/tybee.png"><img src="../img/tybee.png" alt="Soundings across Tybee Roads. Measured depths from the 1974 NOAA survey over an interpolated depth grid. The box outlines the enlarged area."></a></figure><div class="tools"><a class="button" href="../print/tybee.pdf" download>Publication PDF ↓</a></div><h2 id="which-depths-did-the-surveyors-measure">Which depths did the surveyors measure?</h2>
+<main><div class="paper wide"><span class="tag">Gallery   /   34</span><h1>Soundings across Tybee Roads</h1><p class="lead">Measured depths from the 1974 NOAA survey over an interpolated depth grid. The box outlines the enlarged area.</p><figure><a href="../img/tybee.png"><img src="../img/tybee.png" alt="Soundings across Tybee Roads. Measured depths from the 1974 NOAA survey over an interpolated depth grid. The box outlines the enlarged area."></a></figure><div class="tools"><a class="button" href="../print/tybee.pdf" download>Publication PDF ↓</a></div><h2 id="which-depths-did-the-surveyors-measure">Which depths did the surveyors measure?</h2>
 <p>Look at the dark channel. The numbers mark individual soundings. The blue shading gives estimated depths between observations, and the thin lines follow the 2, 5, 8 and 11 m contours of the grid. Both use metres below mean low water. The survey dates from 1974. Use this historical example for scientific illustration only. Never use the map for navigation.</p>
 <p>The complete script downloads <a href="https://www.ngdc.noaa.gov/nos/H08001-H10000/H09459.html">NOAA survey H09459</a> and checks the file against its SHA-256 checksum. You'll need <strong>sf</strong> and <strong>digest</strong>. Keep the original line number as an identifier so you can trace any printed value to the survey file.</p>
 <h2 id="separate-the-observations-from-the-grid">Separate the observations from the grid</h2>
@@ -32,7 +32,7 @@
 <span><span class="fu">table</span>(shown<span class="sc">$</span>panel)</span>
 <span><span class="fu">length</span>(<span class="fu">unique</span>(shown<span class="sc">$</span>id))</span></code></pre></div>
 <div class="tools"><a class="button" href="../code/tybee.R" download>Download R script ↓</a><a class="button" href="../img/tybee.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0.9014</span></span>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0.9015</span></span>
 <span><span class="co"># Historical survey H09459 (1974). For research and illustration only.</span></span>
 <span><span class="fu">library</span>(zplot)</span>
 <span><span class="fu">library</span>(sf)</span>
@@ -82,6 +82,6 @@
 </details>
 <p class="fine">You will also need digest, sf. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zdeclare.html"><code>zdeclare()</code></a> &nbsp; <a href="../reference/zenlarge.html"><code>zenlarge()</code></a> &nbsp; <a href="../reference/zgrid.html"><code>zgrid()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zsoundings.html"><code>zsoundings()</code></a></div><div class="pager"><a href="hawaii-profile.html">← Across the island of Hawaiʻi</a><a href="field-section.html">From outcrop to borehole →</a></div></div></main>
-<footer><span>zplot 2.1.0.9014 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9015 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

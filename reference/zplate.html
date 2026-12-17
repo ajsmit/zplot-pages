@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zplate() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zplate()</h1><p class="lead">Compose a publication plate from maps, sections and other panels</p>
+
+<h3>Description</h3>
+
+<p>Arrange the panels in row order. Integer ids in the layout may span
+rectangular areas. Use zero for a space. The title, panel headings,
+colour key and source notes are separate from the graphics.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zplate(
+  ...,
+  title,
+  subtitle = "",
+  tag = "",
+  caption = NULL,
+  layout = NULL,
+  widths = NULL,
+  heights = NULL,
+  key = NULL,
+  paper = "#FAF7EF",
+  ink = "#172F41",
+  accent = "#9E412D"
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Panels in drawing order. Names become panel headings.</p>
+</td></tr>
+<tr><td><code id="title">title</code>, <code id="subtitle">subtitle</code>, <code id="tag">tag</code></td>
+<td>
+<p>Main heading, short regional heading and right label.</p>
+</td></tr>
+<tr><td><code id="caption">caption</code></td>
+<td>
+<p>Up to two lines of notes at the foot of the page.</p>
+</td></tr>
+<tr><td><code id="layout">layout</code></td>
+<td>
+<p>Matrix of panel ids. The default puts all panels in one row.</p>
+</td></tr>
+<tr><td><code id="widths">widths</code>, <code id="heights">heights</code></td>
+<td>
+<p>Relative column widths and row heights.</p>
+</td></tr>
+<tr><td><code id="key">key</code></td>
+<td>
+<p>Named vector of colours with swatch labels as names.</p>
+</td></tr>
+<tr><td><code id="paper">paper</code>, <code id="ink">ink</code>, <code id="accent">accent</code></td>
+<td>
+<p>Colours for the page, text and rules.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A printable composition. For landscape A3, save at 420 by 297 mm.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>page &lt;- zplate(
+  Relief = zlandscape(volcano, 10, width = 600),
+  title = "Elevation", subtitle = "Maungawhau"
+)
+</code></pre>
+
+</article></main>
+<footer><span>zplot 2.1.0.9015 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

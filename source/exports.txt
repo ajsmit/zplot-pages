@@ -95,6 +95,7 @@ zpairs
 zpeaks
 zphase
 zpick
+zplate
 zplot
 zplot_annotations
 zplot_appearance
@@ -121,6 +122,7 @@ zsection
 zsheet
 zshore
 zskewt
+zslice
 zsmooth
 zsoundings
 zspectrum

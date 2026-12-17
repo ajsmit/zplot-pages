@@ -53,7 +53,9 @@ on the source grid.
   sites = NULL,
   opacity = 1,
   inset = NULL,
-  receiver = c("horizontal", "slope")
+  receiver = c("horizontal", "slope"),
+  bounces = 1,
+  section = NULL
 )
 </code></pre>
 
@@ -206,7 +208,7 @@ These settings replace scalar reflection controls at the vertices.</p>
 </td></tr>
 <tr><td><code id="bounce">bounce</code></td>
 <td>
-<p>Fraction from zero to one for one diffuse reflection.
+<p>Fraction retained per diffuse reflection, from zero to one.
 Each receiver samples directly lit slopes above its horizon
 in 16 directions within <code>rays</code> cells. A neutral reflector preserves
 the light colours. Ambient light and highlights contribute no bounce.
@@ -236,7 +238,16 @@ Heights must lie between the surface and <code>base</code>.</p>
 <td>
 <p>A list with <code>level</code> in height units and translucent <code>colour</code>.
 The horizontal surface extends over cells below the level. Use a
-separate basin grid to exclude unconnected depressions.</p>
+separate basin grid to exclude unconnected depressions.
+For optical rendering set <code>ior</code> (water to air refractive index ratio,
+at least one) or <code>absorption</code> (one or three non-negative coefficients
+per height unit, in red, green, blue order). Defaults are 1.333 and zero.
+Supply an opaque <code>colour</code> for the limiting water radiance and optionally
+an opaque <code>sky</code> for the reflected colour. The flat interface uses Snell
+refraction, unpolarised Fresnel reflection and exponential attenuation
+along the return ray in linear RGB. Water path lengths use unexaggerated
+heights. Missing bottom intersections show reflection alone. Shading
+provides the incident bed colours. Sites remain camera annotations.</p>
 </td></tr>
 <tr><td><code id="sites">sites</code></td>
 <td>
@@ -264,6 +275,18 @@ Inspect <code>data$inset$cost</code> before accepting an automatic placement.</p
 each receiver along the local shaded slope. Both sample the visible
 part of neighbouring slopes above the horizontal plane.</p>
 </td></tr>
+<tr><td><code id="bounces">bounces</code></td>
+<td>
+<p>Number of successive diffuse reflections, from 1 to 16.
+Each pass receives only the previous increment. The default is one.</p>
+</td></tr>
+<tr><td><code id="section">section</code></td>
+<td>
+<p>Optional <code>zslice()</code> in the terrain coordinates. Matrix
+terrain starts at (0, 0). Lower <code>opacity</code> to see the section through
+the terrain. The camera tests the nearest section and terrain surfaces
+separately. The section remains opaque and uses the original colours.</p>
+</td></tr>
 </table>
 
 
@@ -283,6 +306,6 @@ print(hill)
 </code></pre>
 
 </article></main>
-<footer><span>zplot 2.1.0.9014 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9015 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

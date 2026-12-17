@@ -1,0 +1,99 @@
+<!DOCTYPE html><html><head><title>R: Compose a publication plate from maps, sections and other...</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zplate {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Compose a publication plate from maps, sections and other panels</h2>
+
+<h3>Description</h3>
+
+<p>Arrange the panels in row order. Integer ids in the layout may span
+rectangular areas. Use zero for a space. The title, panel headings,
+colour key and source notes are separate from the graphics.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zplate(
+  ...,
+  title,
+  subtitle = "",
+  tag = "",
+  caption = NULL,
+  layout = NULL,
+  widths = NULL,
+  heights = NULL,
+  key = NULL,
+  paper = "#FAF7EF",
+  ink = "#172F41",
+  accent = "#9E412D"
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Panels in drawing order. Names become panel headings.</p>
+</td></tr>
+<tr><td><code id="title">title</code>, <code id="subtitle">subtitle</code>, <code id="tag">tag</code></td>
+<td>
+<p>Main heading, short regional heading and right label.</p>
+</td></tr>
+<tr><td><code id="caption">caption</code></td>
+<td>
+<p>Up to two lines of notes at the foot of the page.</p>
+</td></tr>
+<tr><td><code id="layout">layout</code></td>
+<td>
+<p>Matrix of panel ids. The default puts all panels in one row.</p>
+</td></tr>
+<tr><td><code id="widths">widths</code>, <code id="heights">heights</code></td>
+<td>
+<p>Relative column widths and row heights.</p>
+</td></tr>
+<tr><td><code id="key">key</code></td>
+<td>
+<p>Named vector of colours with swatch labels as names.</p>
+</td></tr>
+<tr><td><code id="paper">paper</code>, <code id="ink">ink</code>, <code id="accent">accent</code></td>
+<td>
+<p>Colours for the page, text and rules.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A printable composition. For landscape A3, save at 420 by 297 mm.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>page &lt;- zplate(
+  Relief = zlandscape(volcano, 10, width = 600),
+  title = "Elevation", subtitle = "Maungawhau"
+)
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9015 ]</div></main>
+
+</div>
+</body></html>

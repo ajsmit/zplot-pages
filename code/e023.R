@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9014
+# zplot version 2.1.0.9015
 # Bandwidth and apparent modes
 # A density curve depends on the bandwidth that we choose. A narrow bandwidth
 # shows many small peaks, which a wide one joins into fewer, broader peaks. If a

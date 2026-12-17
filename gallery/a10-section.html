@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From the abyss to the Benguela shelf · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><div class="paper wide"><span class="tag">Gallery   /   04</span><h1>From the abyss to the Benguela shelf</h1><p class="lead">A single A10 route connects the water column, seafloor and crust beneath the eastern South Atlantic.</p><figure><a href="../img/a10-section.png"><img src="../img/a10-section.png" alt="From the abyss to the Benguela shelf. A single A10 route connects the water column, seafloor and crust beneath the eastern South Atlantic."></a></figure><div class="tools"><a class="button" href="../print/a10-section.pdf" download>A3 study ↓</a><a class="button" href="../data/africa-relief.tif" download>Elevation grid ↓</a><a class="button" href="../data/sections.zip" download>Model and cruise data ↓</a></div><p>African sections &nbsp; <a href="afar-fold.html">1</a> &nbsp; / &nbsp; <a href="rift-dip.html">2</a> &nbsp; / &nbsp; <a href="cape-speed.html">3</a> &nbsp; / &nbsp; <strong>4</strong> &nbsp; / &nbsp; <a href="a10-nutrients.html">5</a> &nbsp; / &nbsp; <a href="benguela-water.html">6</a> &nbsp; / &nbsp; <a href="nyasa-light.html">7</a> &nbsp; / &nbsp; <a href="sofala.html">8</a> &nbsp; / &nbsp; <a href="atlas-light.html">9</a> &nbsp; / &nbsp; <a href="equator-cut.html">10</a></p><p>Follow the survey from station 25 towards station 1. The distance along the route is the sum of successive straight segments on the projected grid. The points show bottle oxygen measurements from <a href="https://cchdo.ucsd.edu/cruise/33RO20110926">CCHDO cruise 33RO20110926</a>. The <a href="https://www.teos-10.org/pubs/gsw/v3_04/pdf/z_from_p.pdf">TEOS-10 calculation</a> uses station latitude and sea pressure to estimate height relative to sea level.</p>
+<p>The crustal section combines ETOPO bathymetry and the <a href="https://igppweb.ucsd.edu/~gabi/crust1.html">CRUST1.0</a> Moho. The lower panels share distance but differ in vertical scale. Stations were sampled in 2011. The model interfaces describe regional structure independently of the bottle measurements.</p>
+<p>A sample can lie below the gridded seabed where the ship position and the 3 km cell represent different bottom depths. The script retains the bottle heights. The archive includes pressure and station identifiers for checking individual samples.</p>
+<p>Use <a href="../reference/zplate.html">zplate()</a> for the layout, <a href="../reference/zslice.html">zslice()</a> for volume sections and <a href="../reference/zlandscape.html">zlandscape()</a> for relief. The examples use terra and digest. Referenced lines require sf.</p><p>Relief from <a href="https://doi.org/10.25921/fd45-gt74">NOAA ETOPO 2022</a> in Equal Earth centred on 17°E. Measure elevations on the source grid.</p><div class="tools"><a class="button" href="../code/a10-section.R" download>Download R script ↓</a><a class="button" href="../img/a10-section.png" download>PNG ↓</a></div>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0.9015</span></span>
+<span><span class="fu">library</span>(zplot)</span>
+<span><span class="fu">library</span>(terra)</span>
+<span>read_grid <span class="ot">&lt;-</span> <span class="cf">function</span>(name, sha) {</span>
+<span>  f <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="fu">Sys.getenv</span>(<span class="st">&quot;ROOT&quot;</span>, <span class="st">&quot;.&quot;</span>), <span class="st">&quot;data&quot;</span>, <span class="fu">paste0</span>(name, <span class="st">&quot;.tif&quot;</span>))</span>
+<span>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(f)) {</span>
+<span>    f <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.tif&quot;</span>)</span>
+<span>    <span class="fu">download.file</span>(<span class="fu">paste0</span>(<span class="st">&quot;https://ajsmit.github.io/zplot-pages/data/&quot;</span>, name, <span class="st">&quot;.tif&quot;</span>), f, <span class="at">mode =</span> <span class="st">&quot;wb&quot;</span>)</span>
+<span>  }</span>
+<span>  <span class="fu">stopifnot</span>(digest<span class="sc">::</span><span class="fu">digest</span>(<span class="at">file =</span> f, <span class="at">algo =</span> <span class="st">&quot;sha256&quot;</span>) <span class="sc">==</span> sha)</span>
+<span>  r <span class="ot">&lt;-</span> <span class="fu">rast</span>(f, <span class="at">guessCRS =</span> <span class="cn">FALSE</span>)</span>
+<span>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">nzchar</span>(<span class="fu">crs</span>(r))) <span class="fu">crs</span>(r) <span class="ot">&lt;-</span> <span class="st">&quot;+proj=eqearth +lon_0=17 +datum=WGS84 +units=m&quot;</span></span>
+<span>  r</span>
+<span>}</span>
+<span>height <span class="ot">&lt;-</span> <span class="fu">read_grid</span>(<span class="st">&quot;africa-relief&quot;</span>, <span class="st">&quot;77c95262bb6a7e7ecb6dd75327a4179fa1dcf0a941563885e4c7259b8beb8db0&quot;</span>)</span>
+<span>eq <span class="ot">&lt;-</span> <span class="fu">crs</span>(height)</span>
+<span>xy <span class="ot">&lt;-</span> <span class="cf">function</span>(lon, lat) <span class="fu">project</span>(<span class="fu">cbind</span>(lon, lat), <span class="st">&quot;EPSG:4326&quot;</span>, eq)</span>
+<span>route <span class="ot">&lt;-</span> <span class="cf">function</span>(p, <span class="at">colour =</span> <span class="st">&quot;#FFDB73&quot;</span>, <span class="at">width =</span> <span class="dv">5</span>) {</span>
+<span>  geom <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_sfc</span>(sf<span class="sc">::</span><span class="fu">st_linestring</span>(p), <span class="at">crs =</span> eq)</span>
+<span>  <span class="fu">list</span>(<span class="at">geometry =</span> geom, <span class="at">width =</span> width, <span class="at">colour =</span> colour)</span>
+<span>}</span>
+<span>archive <span class="ot">&lt;-</span> <span class="cf">function</span>(name, sha) {</span>
+<span>  f <span class="ot">&lt;-</span> <span class="fu">file.path</span>(<span class="fu">Sys.getenv</span>(<span class="st">&quot;ROOT&quot;</span>, <span class="st">&quot;.&quot;</span>), <span class="st">&quot;data&quot;</span>, name)</span>
+<span>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(f)) {</span>
+<span>    f <span class="ot">&lt;-</span> <span class="fu">tempfile</span>(<span class="at">fileext =</span> <span class="st">&quot;.zip&quot;</span>)</span>
+<span>    <span class="fu">download.file</span>(<span class="fu">paste0</span>(<span class="st">&quot;https://ajsmit.github.io/zplot-pages/data/&quot;</span>, name), f, <span class="at">mode =</span> <span class="st">&quot;wb&quot;</span>)</span>
+<span>  }</span>
+<span>  <span class="fu">stopifnot</span>(digest<span class="sc">::</span><span class="fu">digest</span>(<span class="at">file =</span> f, <span class="at">algo =</span> <span class="st">&quot;sha256&quot;</span>) <span class="sc">==</span> sha)</span>
+<span>  path <span class="ot">&lt;-</span> <span class="fu">tempfile</span>()</span>
+<span>  <span class="fu">unzip</span>(f, <span class="at">exdir =</span> path)</span>
+<span>  <span class="cf">function</span>(name) <span class="fu">file.path</span>(path, name)</span>
+<span>}</span>
+<span>input <span class="ot">&lt;-</span> <span class="fu">archive</span>(<span class="st">&quot;sections.zip&quot;</span>, <span class="st">&quot;ecb8650199f586748814b6829708f96f36c414fefe4e9bf5a26b8c9da6926bbe&quot;</span>)</span>
+<span>b <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">input</span>(<span class="st">&quot;stations.csv&quot;</span>))</span>
+<span>st <span class="ot">&lt;-</span> b[<span class="sc">!</span><span class="fu">duplicated</span>(b<span class="sc">$</span>STNNBR), ]</span>
+<span>st <span class="ot">&lt;-</span> st[<span class="fu">order</span>(st<span class="sc">$</span>STNNBR, <span class="at">decreasing =</span> <span class="cn">TRUE</span>), ]</span>
+<span>p <span class="ot">&lt;-</span> <span class="fu">xy</span>(st<span class="sc">$</span>LONGITUDE, st<span class="sc">$</span>LATITUDE)</span>
+<span>d <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">cumsum</span>(<span class="fu">sqrt</span>(<span class="fu">rowSums</span>(<span class="fu">diff</span>(p)<span class="sc">^</span><span class="dv">2</span>))))</span>
+<span>b<span class="sc">$</span>distance <span class="ot">&lt;-</span> d[<span class="fu">match</span>(b<span class="sc">$</span>STNNBR, st<span class="sc">$</span>STNNBR)]</span>
+<span>z <span class="ot">&lt;-</span> <span class="fu">crop</span>(height, <span class="fu">ext</span>(<span class="sc">-</span><span class="dv">1464000</span>, <span class="dv">228000</span>, <span class="sc">-</span><span class="dv">4101000</span>, <span class="sc">-</span><span class="dv">3237000</span>))</span>
+<span><span class="co"># The ETOPO surface and the model Moho share a horizontal grid.</span></span>
+<span>moho <span class="ot">&lt;-</span> <span class="fu">project</span>(<span class="fu">rast</span>(<span class="fu">input</span>(<span class="st">&quot;bnds.tif&quot;</span>))[[<span class="dv">9</span>]], z, <span class="at">method =</span> <span class="st">&quot;near&quot;</span>)</span>
+<span>contacts <span class="ot">&lt;-</span> <span class="fu">c</span>(z, moho)</span>
+<span>bed <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;Crust&quot;</span> <span class="ot">=</span> <span class="st">&quot;#B1684C&quot;</span>, <span class="st">&quot;Mantle&quot;</span> <span class="ot">=</span> <span class="st">&quot;#523651&quot;</span>)</span>
+<span>crossing <span class="ot">&lt;-</span> <span class="cf">function</span>(top, bottom, <span class="at">obs =</span> <span class="cn">NULL</span>, <span class="at">col =</span> bed, <span class="at">ink =</span> <span class="st">&quot;#213342&quot;</span>) {</span>
+<span>  <span class="fu">zslice</span>(contacts, p,</span>
+<span>    <span class="at">levels =</span> <span class="fu">seq</span>(bottom, top, <span class="at">length.out =</span> <span class="dv">421</span>), <span class="at">n =</span> <span class="dv">1200</span>,</span>
+<span>    <span class="at">scale =</span> <span class="dv">1000</span>, <span class="at">unit =</span> <span class="st">&quot;km&quot;</span>, <span class="at">method =</span> <span class="st">&quot;contacts&quot;</span>, <span class="at">colours =</span> col, <span class="at">observations =</span> obs, <span class="at">ink =</span> ink</span>
+<span>  )</span>
+<span>}</span>
+<span>oxygen <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;100&quot;</span> <span class="ot">=</span> <span class="st">&quot;#A92342&quot;</span>, <span class="st">&quot;140&quot;</span> <span class="ot">=</span> <span class="st">&quot;#D86E3B&quot;</span>, <span class="st">&quot;180&quot;</span> <span class="ot">=</span> <span class="st">&quot;#CE9C45&quot;</span>, <span class="st">&quot;220&quot;</span> <span class="ot">=</span> <span class="st">&quot;#138D99&quot;</span>, <span class="st">&quot;260 µmol/kg&quot;</span> <span class="ot">=</span> <span class="st">&quot;#1E4279&quot;</span>)</span>
+<span>o <span class="ot">&lt;-</span> <span class="fu">subset</span>(b, OXYGEN_FLAG_W <span class="sc">==</span> <span class="dv">2</span>)</span>
+<span>o<span class="sc">$</span>colour <span class="ot">&lt;-</span> <span class="fu">colorRampPalette</span>(oxygen)(<span class="dv">161</span>)[<span class="fu">pmax</span>(<span class="dv">1</span>, <span class="fu">pmin</span>(<span class="dv">161</span>, <span class="fu">round</span>(o<span class="sc">$</span>OXYGEN) <span class="sc">-</span> <span class="dv">99</span>))]</span>
+<span>o<span class="sc">$</span>size <span class="ot">&lt;-</span> <span class="fl">1.6</span></span>
+<span>full <span class="ot">&lt;-</span> <span class="fu">crossing</span>(<span class="dv">2400</span>, <span class="sc">-</span><span class="dv">42000</span>)</span>
+<span>water <span class="ot">&lt;-</span> <span class="fu">crossing</span>(<span class="dv">200</span>, <span class="sc">-</span><span class="dv">5800</span>, o)</span>
+<span><span class="co"># Show the terrain inland of the last station.</span></span>
+<span>scene <span class="ot">&lt;-</span> <span class="fu">zlandscape</span>(z,</span>
+<span>  <span class="at">width =</span> <span class="dv">4760</span>, <span class="at">bearing =</span> <span class="dv">0</span>, <span class="at">altitude =</span> <span class="dv">26</span>, <span class="at">perspective =</span> <span class="dv">0</span>, <span class="at">opacity =</span> <span class="fl">.6</span>,</span>
+<span>  <span class="at">section =</span> full, <span class="at">shading =</span> <span class="dv">13</span>, <span class="at">exaggeration =</span> <span class="dv">6</span>, <span class="at">rays =</span> <span class="dv">20</span>, <span class="at">lines =</span> <span class="fu">list</span>(<span class="fu">route</span>(p, <span class="st">&quot;#FFDC7C&quot;</span>, <span class="dv">6</span>)),</span>
+<span>  <span class="at">sites =</span> <span class="fu">data.frame</span>(</span>
+<span>    <span class="at">x =</span> p[, <span class="dv">1</span>], <span class="at">y =</span> p[, <span class="dv">2</span>], <span class="at">size =</span> <span class="fl">1.8</span>, <span class="at">colour =</span> <span class="st">&quot;#FFFBDB&quot;</span>,</span>
+<span>    <span class="at">label =</span> <span class="fu">ifelse</span>(st<span class="sc">$</span>STNNBR <span class="sc">%%</span> <span class="dv">6</span> <span class="sc">==</span> <span class="dv">1</span>, <span class="fu">paste</span>(<span class="st">&quot;Station&quot;</span>, st<span class="sc">$</span>STNNBR), <span class="st">&quot;&quot;</span>)</span>
+<span>  )</span>
+<span>)</span>
+<span>sheet <span class="ot">&lt;-</span> <span class="fu">zplate</span>(scene,</span>
+<span>  <span class="st">&quot;Dissolved oxygen   /   Bottles with quality flag 2&quot;</span> <span class="ot">=</span> water,</span>
+<span>  <span class="st">&quot;Crust and upper mantle   /   The same route at a different vertical scale&quot;</span> <span class="ot">=</span> full,</span>
+<span>  <span class="at">layout =</span> <span class="fu">matrix</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="dv">3</span>), <span class="at">heights =</span> <span class="fu">c</span>(<span class="fl">1.65</span>, <span class="dv">1</span>, <span class="dv">1</span>), <span class="at">key =</span> <span class="fu">c</span>(oxygen, bed),</span>
+<span>  <span class="at">title =</span> <span class="st">&quot;From the abyss to the Benguela shelf&quot;</span>, <span class="at">subtitle =</span> <span class="st">&quot;04    /    SOUTH ATLANTIC     +     A10&quot;</span>,</span>
+<span>  <span class="at">tag =</span> <span class="st">&quot;28 SEPTEMBER TO 4 OCTOBER 2011&quot;</span>,</span>
+<span>  <span class="at">caption =</span> <span class="fu">c</span>(</span>
+<span>    <span class="st">&quot;CCHDO 33RO20110926   /   Stations 25 to 1   /   NOAA ETOPO 2022 and CRUST1.0   /   Height ×6 in the upper view&quot;</span>,</span>
+<span>    <span class="st">&quot;The profile follows successive stations towards the African shelf. TEOS-10 converts pressure to height. Grid distances use Equal Earth centred on 17°E.&quot;</span></span>
+<span>  )</span>
+<span>)</span>
+<span><span class="fu">zsave</span>(sheet, <span class="st">&quot;a10-section.pdf&quot;</span>, <span class="dv">420</span>, <span class="dv">297</span>, <span class="at">dpi =</span> <span class="dv">320</span>)</span>
+<span><span class="fu">zsave</span>(sheet, <span class="st">&quot;a10-section.png&quot;</span>, <span class="dv">420</span>, <span class="dv">297</span>, <span class="at">dpi =</span> <span class="dv">135</span>)</span></code></pre></div>
+</details>
+<p class="fine">You will also need digest, sf, terra. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zlandscape.html"><code>zlandscape()</code></a> &nbsp; <a href="../reference/zplate.html"><code>zplate()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zslice.html"><code>zslice()</code></a></div><div class="pager"><a href="cape-speed.html">← P waves across southern Africa</a><a href="a10-nutrients.html">Water samples along the eastern A10 section →</a></div></div></main>
+<footer><span>zplot 2.1.0.9015 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>
