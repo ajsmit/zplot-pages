@@ -43,12 +43,8 @@ draw_event <- function(window = NULL) {
 event <- draw_event()
 no_data <- draw_event(as.Date(c("1979-01-01", "1979-02-28")))
 
-# Use the scientific style and place the two views side by side
-fig <- zmosaic(
-  zstyle(event, "scientific"),
-  zstyle(no_data, "scientific"),
-  ncol = 2
-)
+# Place the two views side by side.
+fig <- zmosaic(event, no_data, ncol = 2)
 
 # Save the figure (width and height in mm)
 zsave(fig, "linked-scientific.png", width = 170, height = 183, dpi = 210)

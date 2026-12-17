@@ -187,9 +187,11 @@ fig <- zfacet(d,"Sepal.Length","Petal.Length","site",group="Species",ncol=2)
 x <- faithful$eruptions
 y <- faithful$waiting
 fig <- zlayout(c("AB","AC"),A=zplot(x,y,type="scatter",xlab="Duration",ylab="Wait"),B=zempirical(x,xlab="Duration (min)"),C=zempirical(y,xlab="Wait (min)"))
-## e099 | Composition and space | Lightness and contour position | Will your figure still work if somebody prints it in black and white? We draw the same contours over a coloured and a monochrome background. Check that you can read the labels on the darkest and lightest parts of both panels.
+## e099 | Composition and space | Lightness and contour position | Compare the contour labels over a colour scale and its greyscale equivalent. Check the labels on the darkest and lightest parts of both panels. To convert the entire figure, pass output = zoutput(colour = "monochrome") to zsave().
 p <- zplot(volcano,contours=seq(110,180,10),contour_labels=TRUE,label="Elevation (m)")
-fig <- zmosaic(zstyle(p,"scientific"),zstyle(p,"monochrome"),ncol=2)
+rgb <- col2rgb(p$palette) / 255
+shades <- grey(drop(c(.2126, .7152, .0722) %*% rgb))
+fig <- zmosaic(p, zedit(p, palette = shades), ncol = 2)
 ## e100 | Composition and space | A still from a changing field | An animation cannot be printed, so we sometimes need a single frame. We define a simulated wave for 12 steps and draw step seven. The colour limits are fixed, so a colour has the same meaning in every frame.
 u <- seq(-pi,pi,length.out=80)
 frame <- function(k) zplot(outer(u,u,function(y,x) sin(x+.3*k)*cos(y)),limits=c(-1,1),cmap="anomaly")

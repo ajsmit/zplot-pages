@@ -3,7 +3,7 @@
 library(zplot)
 
 weights <- c("light", "standard", "heavy")
-series <- zplot(as.numeric(time(lynx)), as.numeric(lynx),
+series <- zplot(as.numeric(time(lynx)), as.numeric(lynx), type = "line",
   xlab = "Year", ylab = "Lynx pelts"
 )
 map <- zbasemap(

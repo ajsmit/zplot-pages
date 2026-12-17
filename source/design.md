@@ -56,7 +56,7 @@ The table needs two additional columns for the coordinates. This is no problem f
 
 ## Line widths on the page
 
-A data line in the standard profile is 0.32 mm wide, twice the width of a coastline. Axes use 0.20 mm and grid lines use 0.10 mm. Using physical widths keeps the same hierarchy in a PDF and a raster export at the same page size. A short arrow keeps its tip at the specified endpoint. Its head becomes smaller when the space along the shaft is limited.
+The standard data line is 0.40 mm wide. Navy uses a 0.24 mm frame, 0.21 mm ticks and 0.14 mm dashed major grid lines on a time series. Using physical widths keeps the same hierarchy in a PDF and a raster export at the same page size. A short arrow keeps its tip at the specified endpoint. Its head becomes smaller when the space along the shaft is limited.
 
 [Compare the three profiles](gallery/stroke-profiles.html) or [choose personal defaults](guide.html#stroke-weights-for-figures-and-maps).
 
@@ -68,13 +68,24 @@ These examples use **zplot 2.1.0.9017**, the development build. The [stable exam
 install.packages(c("remotes", "Rcpp"))
 remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9017", upgrade = "never")
 library(zplot)
-stopifnot("zpage" %in% getNamespaceExports("zplot"),
+stopifnot(all(c("zformat", "zproof", "zoutput", "zstyles") %in% getNamespaceExports("zplot")),
           all(c("panels_at", "panels_index") %in% names(formals(zplot))))
 ```
 
 ### Publication size
 
-Use [zpage()](reference/zpage.html) to select one or both columns on A4 or US Letter paper. For regular Cartesian grids, zplot measures the space for labels and legends before adding a clear gap of 1.8 mm. Type size varies with panel width. The size of ordinary points depends on the number and distribution of observations. See the [station example](guide.html#publication-widths) for a one-column export.
+Choose a destination with [zformat()](reference/zformat.html). On A4 paper a single column measures 85 mm with the default margins. Two columns together measure 176 mm. The wider placement gives the data more room at the same type size. A slide uses larger type and heavier lines for viewing at a distance.
+
+```r
+options(zplot.format = zformat("A4"), zplot.style = "Navy")
+p <- zplot(lynx, type = "line")
+zproof(p, caption = "Figure 1. Annual lynx records.")
+zsave(p, "lynx.pdf")
+zsave(p, "lynx-slide.png", format = zformat("slide"))
+zsave(p, "lynx-grey.pdf", output = zoutput(colour = "monochrome"))
+```
+
+Use [zproof()](reference/zproof.html) to compare the lettering with the surrounding text. [zstyles()](reference/zstyles.html) lists the twelve designs. [zoutput()](reference/zoutput.html) controls typography, colour reproduction and stroke weight. For regular Cartesian grids, zplot measures the space for labels and legends before adding a clear gap of 1.8 mm. Type size varies with panel width. The size of ordinary points depends on the number and distribution of observations. See the [station example](guide.html#publication-widths) for a one-column export.
 
 Some illustrations retain the typography and spacing of earlier releases. Use `options(zplot.adaptive = FALSE)` for fixed sizes. The [tidal graph](gallery/latex-maths.html) requires **latex2exp**. The [kelp blade lengths](gallery/texture-fills.html) and [temperature curves](gallery/marker-joins.html) illustrate patterned fills and symbol outlines.
 

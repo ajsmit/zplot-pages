@@ -32,8 +32,8 @@ wide <- zfigure(zedit(record("through"), title = "Through the centres"),
   zedit(record(0), title = "At the outlines"),
   ncol = 2, font = 9
 )
-narrow <- zstyle(record(.35), style = "monochrome", font = 9)
+narrow <- zfigure(record(.35), font = 9)
 for (ext in c("png", "pdf", "svg")) {
   zsave(wide, paste0("marker-joins.", ext), 180, 83, dpi = 220)
-  zsave(narrow, paste0("marker-joins-85.", ext), 85, 76, dpi = 220)
+  zsave(narrow, paste0("marker-joins-85.", ext), 85, 76, dpi = 220, output = zoutput(colour = "monochrome"))
 }

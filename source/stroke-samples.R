@@ -13,6 +13,10 @@ for (head in c("stealth", "triangle", "open", "curved")) {
 # Record widths from the same package build used to draw the examples.
 roles <- c("axis", "tick", "grid", "line", "coast", "flow")
 weights <- c("light", "standard", "heavy")
-widths <- sapply(weights, function(w) unlist(zstrokes(w)[roles]))
+guides <- getFromNamespace("guide_strokes", "zplot")
+widths <- sapply(weights, function(w) {
+    p <- zplot(1:3, style = "Navy", strokes = w)
+    unlist(guides(p)[roles])
+})
 write.table(widths, "source/stroke-widths.tsv", sep = "\t", col.names = NA,
             quote = FALSE)

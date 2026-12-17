@@ -370,7 +370,7 @@ for path in Path('source/manual').glob('*.html'):
         if name in exports: aliases[name]=(title,content)
 assert set(aliases)==set(exports),set(exports)-set(aliases)
 ref=intro('Reference   /   '+package['version'],'R functions','Use these pages when you know the name of a function and want to check its arguments, default settings or the object that it returns. The package guide explains how the functions work together, with longer examples.')
-ref+='<p>See <a href="zpage.html">publication sizes</a>, <a href="ztex.html">LaTeX maths</a>, <a href="ztexture.html">patterned fills</a> and <a href="../gallery/marker-joins.html">symbol joins</a>.</p>'
+ref+='<p>See <a href="zformat.html">page and slide sizes</a>, <a href="zproof.html">figure proofs</a>, <a href="zstyles.html">drawing styles</a>, <a href="zoutput.html">output settings</a>, <a href="ztex.html">LaTeX maths</a>, <a href="ztexture.html">patterned fills</a> and <a href="../gallery/marker-joins.html">symbol joins</a>.</p>'
 ref+='<a class="button" href="../guide.html">Open the package guide →</a>'+search([],f'Search all {len(exports)} functions')
 for name in exports:
     title,content=aliases[name]

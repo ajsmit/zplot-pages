@@ -96,6 +96,8 @@ Clearances apply to planar segments and arrows. Use waves and coils on planar se
 
 A fine grid keeps the measurements visible. If the data line needs more emphasis, change `line` alone. The other widths retain the selected weight. These widths are in millimetres on the exported page.
 
+Widths in the table apply to a Navy time series. Axis, tick and grid widths vary by design.
+
 <!-- widths -->
 
 ```r
@@ -103,7 +105,7 @@ library(zplot)
 
 pen <- zstrokes("light", line = "heavy", axis = .24,
                 cap = "round", join = "round")
-series <- zplot(as.numeric(time(lynx)), as.numeric(lynx),
+series <- zplot(as.numeric(time(lynx)), as.numeric(lynx), type = "line",
                 xlab = "Year", ylab = "Lynx pelts", strokes = pen)
 series
 ```
@@ -230,7 +232,7 @@ options(
 
 [Fonts and ticks PDF](print/type-ticks.pdf) · [R script with matching symbols in the legend](code/type-ticks.R)
 
-The package defaults are `"sans"`, `tick_direction = "out"` and `mirror_ticks = FALSE`. Labels stay outside the frame. Use `tick_length` and `tick_gap` for the tick length and the space before the labels, both in millimetres. Map borders and colour bars have separate controls.
+Navy uses sans serif lettering and inward ticks on all four sides. The ticks on the bottom and left extend outwards by one third of their inward length. An explicit direction replaces the default tick arrangement. Labels stay outside the frame. Use `tick_length` and `tick_gap` for the tick length and the space before the labels, both in millimetres. Map borders and colour bars have separate controls.
 
 Each panel stores the settings in use when you create the panel. To change one figure while keeping your personal defaults, supply the font and stroke settings to [zfigure()](reference/zfigure.html).
 
