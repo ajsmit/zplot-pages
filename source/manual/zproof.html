@@ -1,0 +1,92 @@
+<!DOCTYPE html><html><head><title>R: Preview a figure at its intended placement</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zproof {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Preview a figure at its intended placement</h2>
+
+<h3>Description</h3>
+
+<p>Compare the figure with the page margins, adjacent text and caption
+space, or with the heading and available space on a slide or poster.
+Grey lines represent surrounding text. A custom figure fills its canvas.
+Printing fits the entire proof to the current window, preserving proportions.
+Screen previews use the optional ragg and png packages. Save the proof
+with <code>zsave()</code> for a full-size sheet, or save the original plot alone
+with the same format and output settings. PDF retains vector text and paths.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zproof(
+  plot,
+  format = project_format(),
+  output = getOption("zplot.output"),
+  title = "Figure proof",
+  caption = NULL
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>A panel, figure, mosaic or composition.</p>
+</td></tr>
+<tr><td><code id="format">format</code></td>
+<td>
+<p>A <code>zformat()</code> specification. The default
+follows the project settings, then one column of a two-column A4 page.</p>
+</td></tr>
+<tr><td><code id="output">output</code></td>
+<td>
+<p>Optional <code>zoutput()</code> settings for this proof.</p>
+</td></tr>
+<tr><td><code id="title">title</code></td>
+<td>
+<p>Heading for slides and posters.</p>
+</td></tr>
+<tr><td><code id="caption">caption</code></td>
+<td>
+<p>Text below the figure on paper or a poster. Supply an
+empty string to leave out the caption. The caption uses available space
+below the figure and never reduces the requested figure dimensions.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A printable proof. The full canvas dimensions are in
+<code>data$page$sheet_mm</code> and the figure dimensions are in <code>data$size_mm</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>p &lt;- zplot(1:8, type = "line")
+proof &lt;- zproof(p, zformat("A4"), caption = "Figure 1. Observations by sample.")
+zsave(proof, tempfile(fileext = ".pdf"))
+slide &lt;- zproof(p, zformat("slide"), title = "Observations by sample")
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9018 ]</div></main>
+
+</div>
+</body></html>

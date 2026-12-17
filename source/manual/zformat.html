@@ -1,0 +1,142 @@
+<!DOCTYPE html><html><head><title>R: Choose the destination and placement of a figure</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zformat {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Choose the destination and placement of a figure</h2>
+
+<h3>Description</h3>
+
+<p>Choose the sheet or slide before setting the figure size. A figure spans
+one column by default. The available width excludes the outer margins,
+and a figure spanning several columns includes the intervening gutters.
+Use <code>zproof()</code> to see the result in context and <code>zsave()</code> to export the
+figure alone. Set <code>options(zplot.format = zformat("A4"))</code> for a project.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zformat(
+  paper = "A4",
+  columns = NULL,
+  span = 1,
+  orientation = NULL,
+  aspect = "16:9",
+  width = NULL,
+  height = NULL,
+  units = "mm",
+  margin = NULL,
+  gutter = NULL,
+  gap = NULL,
+  font = NULL,
+  point_mm = NULL,
+  share_axes = TRUE
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="paper">paper</code></td>
+<td>
+<p>One of <code>"A4"</code>, <code>"Letter"</code>, <code>"A3"</code>, <code>"A2"</code>, <code>"A1"</code>, <code>"A0"</code>,
+<code>"slide"</code> or <code>"custom"</code>. Omit the paper when giving exact dimensions.</p>
+</td></tr>
+<tr><td><code id="columns">columns</code>, <code id="span">span</code></td>
+<td>
+<p>Number of columns and number occupied by the figure.
+The defaults are two columns for paper, three for posters and one for
+slides. The default span is one.</p>
+</td></tr>
+<tr><td><code id="orientation">orientation</code></td>
+<td>
+<p><code>"portrait"</code> or <code>"landscape"</code>. Slides default to landscape.</p>
+</td></tr>
+<tr><td><code id="aspect">aspect</code></td>
+<td>
+<p>Slide width to height ratio in landscape orientation,
+<code>"16:9"</code> or <code>"4:3"</code>. The data axes retain their own scales.</p>
+</td></tr>
+<tr><td><code id="width">width</code>, <code id="height">height</code></td>
+<td>
+<p>Numeric figure dimensions in <code>units</code>, or <code>"full"</code> or
+<code>"half"</code> of the usable area. Half width leaves a gutter. Omit width to
+follow the column span. Omit height to fit the panels on paper or use
+the available slide height. Use <code>"auto"</code> to estimate height from panels.</p>
+</td></tr>
+<tr><td><code id="units">units</code></td>
+<td>
+<p>Units for numeric width and height, <code>"mm"</code>, <code>"cm"</code> or <code>"in"</code>.</p>
+</td></tr>
+<tr><td><code id="margin">margin</code>, <code id="gutter">gutter</code>, <code id="gap">gap</code></td>
+<td>
+<p>Outer margin, column gutter and gap between
+panels in mm. Defaults are 17, 6 and 1.8 for paper, 12, 8 and 4 for
+slides and 35, 18 and 6 for posters.</p>
+</td></tr>
+<tr><td><code id="font">font</code></td>
+<td>
+<p>Optional base type size in points. On paper the automatic
+size increases from 8 pt at a panel width of 42.5 mm to 10.5 pt at
+85 mm. Tick labels use 90 percent of the base size.</p>
+</td></tr>
+<tr><td><code id="point_mm">point_mm</code></td>
+<td>
+<p>Optional nominal size of ordinary points in mm.
+Automatic sizes depend on the visible observations and local crowding.
+Symbols encoding measurements keep their assigned sizes.</p>
+</td></tr>
+<tr><td><code id="share_axes">share_axes</code></td>
+<td>
+<p>Collect identical axis titles and omit repeated inner
+tick labels on matching Cartesian axes. Use FALSE for independent panels.</p>
+</td></tr>
+</table>
+
+
+<h3>Details</h3>
+
+<p>A0, A1 and A2 use
+poster defaults. Slides and posters allow more space between panels and
+use larger type, heavier strokes and fewer ticks per unit length.
+The slide canvas is 190.5 mm high in landscape orientation. Its width
+follows the aspect ratio. A heading occupies 23 mm above the slide
+content and 55 mm above poster content.
+</p>
+
+
+<h3>Value</h3>
+
+<p>A <code>zformat</code> specification. Dimensions
+are in mm. For automatic height, <code>height_mm</code> gives the upper limit.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>zformat("A4", columns = 2, span = 1)
+zformat("Letter", columns = 1, height = "half")
+zformat("slide", aspect = "16:9", width = "full")
+zformat("A0", orientation = "portrait", columns = 3)
+zformat(width = 89, height = 65, units = "mm")
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9018 ]</div></main>
+
+</div>
+</body></html>

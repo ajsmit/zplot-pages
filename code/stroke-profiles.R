@@ -1,9 +1,10 @@
-# zplot version 2.1.0.9017
+# zplot version 2.1.0.9018
 # Compare physical stroke weights on a time series and a map.
 library(zplot)
 
 weights <- c("light", "standard", "heavy")
-series <- zplot(as.numeric(time(lynx)), as.numeric(lynx), type = "line",
+series <- zplot(as.numeric(time(lynx)), as.numeric(lynx),
+  type = "line",
   xlab = "Year", ylab = "Lynx pelts"
 )
 map <- zbasemap(

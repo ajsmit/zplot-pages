@@ -20,9 +20,10 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>Explicit group colours and layer settings take precedence over the
-scientific and journal defaults. Monochrome converts field, group and mark
-colours to greyscale. Reapply after adding new panels.
+<p>Choose a design from <code>zstyles()</code> to replace the panel axes, grid and
+automatic series colours. Explicit series colours and fonts take precedence.
+Choose the placement with <code>zformat()</code> and reproduction settings with
+<code>zoutput()</code> when saving a figure.
 </p>
 
 
@@ -30,7 +31,7 @@ colours to greyscale. Reapply after adding new panels.
 
 <pre><code class='language-R'>zstyle(
   plot,
-  style = c("scientific", "journal", "monochrome"),
+  style = NULL,
   family = NULL,
   font = NULL,
   panel = NULL,
@@ -48,7 +49,7 @@ colours to greyscale. Reapply after adding new panels.
 </td></tr>
 <tr><td><code id="style">style</code></td>
 <td>
-<p>Figure preset.</p>
+<p>A name from <code>zstyles()</code>. Omit to keep the current design.</p>
 </td></tr>
 <tr><td><code id="family">family</code>, <code id="font">font</code></td>
 <td>
@@ -56,7 +57,7 @@ colours to greyscale. Reapply after adding new panels.
 </td></tr>
 <tr><td><code id="panel">panel</code></td>
 <td>
-<p>Optional panel index for local typography and stroke settings.</p>
+<p>Optional panel index for local style, typography and stroke settings.</p>
 </td></tr>
 <tr><td><code id="strokes">strokes</code></td>
 <td>
@@ -73,10 +74,13 @@ colours to greyscale. Reapply after adding new panels.
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zstyle(zplot(1:5), "journal")
+<pre><code class='language-R'>p &lt;- zplot(1:5, style = "Navy")
+zstyle(p, "Scarlet")
+zsave(p, tempfile(fileext = ".pdf"), format = zformat("A4"),
+      output = zoutput(typography = "compact", colour = "monochrome"))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9017 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9018 ]</div></main>
 
 </div>
 </body></html>

@@ -39,7 +39,8 @@ are stored. Omitted settings keep their usual plotting defaults.
   contour_colour = NULL,
   contour_size = NULL,
   contour_width = NULL,
-  index_width = NULL
+  index_width = NULL,
+  style = NULL
 )
 </code></pre>
 
@@ -68,7 +69,7 @@ use the zplot.strokes option by default.</p>
 <td>
 <p>Font family for a new panel. Use <code>"serif"</code> or <code>"sans"</code>, or
 an installed font name. Set <code>options(zplot.family = "serif")</code> in your
-.Rprofile for a personal default. The package default is <code>"sans"</code>.</p>
+.Rprofile for a personal default. Engraved uses serif type. The other designs use sans serif.</p>
 </td></tr>
 <tr><td><code id="contours">contours</code></td>
 <td>
@@ -104,6 +105,11 @@ colour per level in the order given by <code>contours</code>.</p>
 <p>Line widths in R graphics units for
 ordinary contours and index contours, respectively.</p>
 </td></tr>
+<tr><td><code id="style">style</code></td>
+<td>
+<p>Drawing style from <code>zstyles()</code>. New panels use the option
+<code>zplot.style</code>, which defaults to <code>"Navy"</code>.</p>
+</td></tr>
 </table>
 
 
@@ -119,7 +125,7 @@ ordinary contours and index contours, respectively.</p>
 zplot(volcano, appearance = lines)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9017 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9018 ]</div></main>
 
 </div>
 </body></html>

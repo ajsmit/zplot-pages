@@ -60,9 +60,10 @@ the standard widths. An explicit role width takes precedence.</p>
 <tr><td><code id="axis">axis</code>, <code id="tick">tick</code>, <code id="grid">grid</code>, <code id="line">line</code>, <code id="coast">coast</code>, <code id="flow">flow</code></td>
 <td>
 <p>Width in mm, or a weight name for
-that role. Standard widths are 0.20 mm for axes and frames, 0.15 for
-ticks, 0.10 for grid lines and graticules, 0.32 for data lines, 0.16 for
-coastlines and 0.20 for flow arrows. Explicit mark widths take precedence.</p>
+that role. Standard data lines measure 0.40 mm, coastlines 0.16 mm
+and flow arrows 0.20 mm. The selected drawing style sets
+axis, tick and grid widths. Navy uses 0.24, 0.21 and 0.14 mm on ordinary
+plots. Explicit widths take precedence over the style.</p>
 </td></tr>
 <tr><td><code id="cap">cap</code>, <code id="join">join</code></td>
 <td>
@@ -81,12 +82,15 @@ All four shapes scale with shaft width.</p>
 <td>
 <p>Tick length and label clearance in mm on Cartesian
 axes. Labels sit outside the frame. The gap starts at the outer end of
-an outward tick or at the frame for an inward tick.</p>
+an outward tick or at the frame for an inward tick. Navy, Scarlet and
+Graphite extend the bottom and left ticks outwards by one third of
+their inward length. An explicit direction removes that extension.</p>
 </td></tr>
 <tr><td><code id="tick_direction">tick_direction</code></td>
 <td>
 <p>Draw ticks into the plotting area (<code>"in"</code>) or towards
-the labels (<code>"out"</code>, the default). Set <code>tick_length = 0</code> to hide ticks.</p>
+the labels (<code>"out"</code>). Omitted settings follow the selected style.
+Set <code>tick_length = 0</code> to hide ticks.</p>
 </td></tr>
 <tr><td><code id="mirror_ticks">mirror_ticks</code></td>
 <td>
@@ -118,7 +122,7 @@ zstyle(p, strokes = zstrokes(axis = 0.24, head = "triangle"))
 zfigure(p, family = "serif", strokes = zstrokes(tick_direction = "in", mirror_ticks = TRUE))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9017 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9018 ]</div></main>
 
 </div>
 </body></html>

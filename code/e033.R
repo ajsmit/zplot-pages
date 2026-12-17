@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9017
+# zplot version 2.1.0.9018
 # Residual dependence on wind
 # Temperature explains part of the variation in ozone. Is there anything left
 # for wind to explain? We plot the residuals of the temperature model against

@@ -1,10 +1,12 @@
-# zplot version 2.1.0.9017
+# zplot version 2.1.0.9018
 # Lightness and contour position
-# Will your figure still work if somebody prints it in black and white? We draw
-# the same contours over a coloured and a monochrome background. Check that you
-# can read the labels on the darkest and lightest parts of both panels.
+# Compare the contour labels over a colour scale and its greyscale equivalent.
+# Check the labels on the darkest and lightest parts of both panels. To convert
+# the entire figure, pass output = zoutput(colour = "monochrome") to zsave().
 library(zplot)
 p <- zplot(volcano, contours = seq(110, 180, 10), contour_labels = TRUE, label = "Elevation (m)")
-fig <- zmosaic(zstyle(p, "scientific"), zstyle(p, "monochrome"), ncol = 2)
+rgb <- col2rgb(p$palette) / 255
+shades <- grey(drop(c(.2126, .7152, .0722) %*% rgb))
+fig <- zmosaic(p, zedit(p, palette = shades), ncol = 2)
 
 zsave(fig, "e099.png", 124, 96, dpi = 225)

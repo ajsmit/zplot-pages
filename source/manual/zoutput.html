@@ -1,0 +1,74 @@
+<!DOCTYPE html><html><head><title>R: Set typography, colour mode and stroke weight for...</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zoutput {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Set typography, colour mode and stroke weight for reproduction</h2>
+
+<h3>Description</h3>
+
+<p>Use <code>options(zplot.output = zoutput(colour = "monochrome"))</code> to apply
+settings to subsequent drawings or pass <code>output</code> to <code>zsave()</code> or <code>zproof()</code>.
+Omitted settings follow the destination. Each export uses a drawing copy.
+The original colours and measurements remain available for later exports.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zoutput(typography = NULL, colour = "colour", strokes = NULL)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="typography">typography</code></td>
+<td>
+<p><code>"compact"</code>, <code>"standard"</code> or <code>"large"</code>. On paper the
+base sizes are 8 pt, up to 10.5 pt depending on panel width, and 13 pt.
+Slides use 16, 20 and 25 pt. Posters use 20, 25 and 31 pt.</p>
+</td></tr>
+<tr><td><code id="colour">colour</code></td>
+<td>
+<p><code>"colour"</code> or <code>"monochrome"</code>. Monochrome converts panel
+colours to shades of grey. Check that groups remain distinguishable.</p>
+</td></tr>
+<tr><td><code id="strokes">strokes</code></td>
+<td>
+<p><code>"light"</code>, <code>"standard"</code> or <code>"heavy"</code>. Slides and posters
+default to heavy. Explicit widths in <code>zstrokes()</code> take precedence.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A <code>zoutput</code> specification.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>p &lt;- zplot(1:5)
+zsave(p, tempfile(fileext = ".pdf"), format = zformat("A4"),
+      output = zoutput(typography = "compact", colour = "monochrome"))
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9018 ]</div></main>
+
+</div>
+</body></html>

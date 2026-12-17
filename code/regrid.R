@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9017
+# zplot version 2.1.0.9018
 # Four versions of the same map
 # What do we gain or lose when we change the grid of our data? We compare the
 # original temperatures with a finer grid, a smoothed field and a coarser grid.

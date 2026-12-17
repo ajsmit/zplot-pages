@@ -34,12 +34,12 @@ Choose the region explicitly after checking the proposed bounds.
   plot,
   width = 85,
   height = 148,
-  format = c("pdf", "png", "svg"),
+  device = c("pdf", "png", "svg"),
   dpi = 300,
   x = NULL,
   y = NULL,
   approve = FALSE,
-  page = getOption("zplot.page")
+  format = project_format()
 )
 </code></pre>
 
@@ -56,9 +56,9 @@ site and variable names, one map or one <code>zprofile()</code> panel.</p>
 <td>
 <p>Width and total height of the pair in millimetres.</p>
 </td></tr>
-<tr><td><code id="format">format</code>, <code id="dpi">dpi</code></td>
+<tr><td><code id="device">device</code>, <code id="dpi">dpi</code></td>
 <td>
-<p>Destination graphics format and resolution.</p>
+<p>Graphics file type and resolution.</p>
 </td></tr>
 <tr><td><code id="x">x</code>, <code id="y">y</code></td>
 <td>
@@ -72,9 +72,9 @@ range of the selected section within the original panel.</p>
 <p>Set to <code>TRUE</code> with explicit limits to construct the pair.
 Inspect the proposal at the intended size before choosing the limits.</p>
 </td></tr>
-<tr><td><code id="page">page</code></td>
+<tr><td><code id="format">format</code></td>
 <td>
-<p>Publication settings as for <code>zsave()</code>.</p>
+<p>Destination and placement from <code>zformat()</code>.</p>
 </td></tr>
 </table>
 
@@ -113,7 +113,7 @@ proposals &lt;- zenlarge(p, width = 85)
 proposals$candidates
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9017 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9018 ]</div></main>
 
 </div>
 </body></html>

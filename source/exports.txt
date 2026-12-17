@@ -54,6 +54,7 @@ zfigure
 zfit
 zflame
 zflow3d
+zformat
 zfraction
 zframe
 zgeneralise
@@ -92,8 +93,8 @@ znorm
 zobjects
 zordination
 zosm
+zoutput
 zoverlap
-zpage
 zpairs
 zpeaks
 zphase
@@ -109,6 +110,7 @@ zpolar
 zpolygon_hatch
 zprofile
 zproject
+zproof
 zrecipe
 zreduce
 zreference
@@ -139,6 +141,7 @@ zstream
 zstrokes
 zstudio
 zstyle
+zstyles
 zsurface
 zsymbol
 ztags

@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9017", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9018", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
@@ -91,9 +91,40 @@ section$intersections
 | Axis title, tick labels | In `zaxes()`, `xlab` describes the horizontal coordinate. `xticks` locates ticks and `xlabels` gives their text. |
 | Colour scale, colour bar, colorbar | A colour bar relates colour to a measured value. Set the quantity and units with `label` and the range with `limits`. |
 | Multi-panel figure, mosaic | Use `zfigure()` for a regular grid or `zmosaic()` to retain nested arrangements. |
-| Save, export, print, label overlap | Use `zsave()` with `page = zpage()`. Request `layout_report = "check"` to test the print size or `TRUE` to save the figure with a report. |
+| Save, export, print, label overlap | Use `zproof()` to see a figure on the page and `zsave()` with `format = zformat()` for export. Request `layout_report = "check"` to test the print size or `TRUE` to save the figure with a report. |
 
 ## Publication widths
+
+Choose where the figure will appear. The **format** sets the dimensions of the page or slide and the space available for the figure. The **style** determines the appearance of the axes, grid and data. **Output settings** let you change the typography, colour mode or stroke weight for a particular use.
+
+```r
+old <- options(zplot.format = zformat("A4", columns = 2),
+               zplot.style = "Navy")
+p <- zplot(1:5, c(17, 18, 19, 21, 20), type = "line",
+           xlab = "Day", ylab = "Temperature (°C)")
+zproof(p, caption = "Figure 1. Simulated daily temperature.")
+zsave(p, "temperature.pdf")
+zsave(p, "temperature-slide.png", format = zformat("slide"))
+options(old)
+```
+
+With 17 mm margins and a 6 mm gutter, one column measures 85 mm on A4 or 87.95 mm on Letter paper. Across both columns the available widths are 176 and 181.9 mm respectively. The wider plot gives the data more room. The lettering stays at 10.5 pt for a single panel at either A4 width.
+
+| Intended placement | Format |
+| --- | --- |
+| One A4 column | `zformat("A4")` |
+| Both A4 columns | `zformat("A4", span = 2)` |
+| Half the usable height of a Letter page | `zformat("Letter", columns = 1, height = "half")` |
+| Widescreen slide below a heading | `zformat("slide", aspect = "16:9", width = "full")` |
+| Half the width of a slide | `zformat("slide", width = "half")` |
+| One column of a three-column poster | `zformat("A0", columns = 3)` |
+| Exact publisher dimensions | `zformat(width = 89, height = 65, units = "mm")` |
+
+Print a format to check the dimensions. Use `zsave(zproof(p, zformat("A4")), "page.pdf")` to inspect a complete sheet at print size. The on-screen proof fits the window. Grey lines represent the surrounding text, and a sample paragraph lets you compare the type sizes. A slide or poster reserves space for a heading. The `title` argument of `zproof()` sets the heading.
+
+A format supplied to `zsave()` overrides the project format. Explicit export dimensions in mm take precedence on each axis. With no format setting, `zsave()` retains the earlier 180 × 120 mm default and `zproof()` uses one A4 column. Raster resolution changes the number of pixels at the chosen size.
+
+### Compare panel arrangements
 
 The two station records below share an axis title. Matching scales allow the upper panel to omit the repeated day labels. Try changing `span` to 2 to see the effect of a full page width.
 
@@ -102,7 +133,7 @@ temperature <- cbind(Bay = c(17, 18, 19, 21, 20), Cape = c(16, 17, 18, 19, 21))
 dimnames(temperature) <- list(day = 1:5, site = c("Bay", "Cape"))
 p <- zplot(temperature, panels_at = list(site = c("Bay", "Cape")),
            ncol = 1, ylab = "Temperature (°C)") |> zreference(20)
-zsave(p, "stations.png", page = zpage("A4", span = 1), dpi = 300)
+zsave(p, "stations.png", format = zformat("A4", span = 1), dpi = 300)
 ```
 
 To compare arrangements at a given size, use `ncol = "auto"`. Check the selected row of `arrangements` to see how many panels fit across the page. The calculation uses the destination fonts and the space left for the data after placing headings, axes and guides.
@@ -116,8 +147,6 @@ proof$arrangements
 ```
 
 The comparison counts axes with overlapping ticks before comparing panel sizes. If a grid of maps leaves unused height, try the selected row’s `try_height_mm` and check the shorter proof. Check annotation placement in `proof$labels` after the grid has been selected. A numeric `ncol` fixes the arrangement across sizes and file formats. Use the same number for PDF and SVG when small differences in font metrics could change the chosen grid. With two panel dimensions, omit `ncol` to preserve the rows and columns of the comparison.
-
-For a whole session, use `options(zplot.page = zpage("A4", columns = 2))`. With 17 mm margins and a 6 mm gutter, one column measures 85 mm on A4 or 87.95 mm on Letter paper. Across both columns the available widths are 176 and 181.9 mm respectively. Explicit dimensions take precedence.
 
 For ordinary Cartesian plots, type size varies with panel width. Ordinary points respond to local crowding and the number of visible observations. Measured symbol sizes and explicit choices keep their assigned values. The default gap of 1.8 mm in regular grids excludes space for axes, legends and alignment. Use `options(zplot.adaptive = FALSE)` for fixed defaults. Maps and mixed layouts have separate spacing rules.
 
@@ -197,7 +226,7 @@ Type `zplot_` in an R editor with completion to find the settings for each group
 
 | To change | Use | Settings include |
 | --- | --- | --- |
-| Fonts, line weights, gridlines and contours | `appearance = zplot_appearance(...)` | `family`, `strokes`, `grid`, `contours`, `contour_labels` |
+| Fonts, line weights, gridlines and contours | `appearance = zplot_appearance(...)` | `style`, `family`, `strokes`, `grid`, `contours`, `contour_labels` |
 | Colours for measured values and symbol sizes | `scales = zplot_scales(...)` | `cmap`, `limits`, `colour_by`, `size_by` |
 | Titles, labels and reference lines | `annotations = zplot_annotations(...)` | `title`, `xlab`, `ylab`, `label`, `reference` |
 | Panel arrangement and shared axes | `layout = zplot_layout(...)` | `mode`, `ncol`, `share`, `locator`, `aspect` |
@@ -205,15 +234,53 @@ Type `zplot_` in an R editor with completion to find the settings for each group
 
 Give each setting once. If you supply `limits` directly and in `scales`, the call stops so that you can choose which limits to use. Omitted settings keep their usual defaults. You can reuse an appearance with different scales or apply the same annotations to several records.
 
+## Drawing styles
+
+Navy is the default. Run `zstyles()` to list the twelve designs. To use Scarlet throughout a project, put `options(zplot.style = "Scarlet")` in the project’s `.Rprofile` or at the start of the analysis script. Each new panel stores the chosen design, so a later change to the option leaves existing figures unchanged.
+
+```r
+old <- options(zplot.style = "Scarlet")
+p <- zplot(lynx, type = "line")
+q <- zplot(lynx, type = "line", style = "Graphite")
+options(old)
+
+fig <- zfigure(p, q, ncol = 2)
+zstyle(fig, "Navy", panel = 2)
+```
+
+A drawing style sets the frame, ticks, major grid lines and default series colours. You can specify a different font, colour or stroke width, and keep the colour scale chosen for a map or section.
+
+## Output settings
+
+Choose the viewing conditions with `zformat()`. The destination sets the default lettering, spacing and line weights. Slides and posters use fewer automatic ticks per unit length. Each panel retains any explicit tick positions and symbol sizes that represent measurements.
+
+| Destination | Compact type | Standard type | Large type | Default data line | Panel gap |
+| --- | --- | --- | --- | --- | --- |
+| Paper or exact dimensions | 8 pt | 8 to 10.5 pt | 13 pt | 0.40 mm | 1.8 mm |
+| Slide | 16 pt | 20 pt | 25 pt | 0.60 mm | 4 mm |
+| A0, A1 or A2 poster | 20 pt | 25 pt | 31 pt | 0.60 mm | 6 mm |
+
+Tick labels use 90% of the base size. To prepare a smaller greyscale version for a particular publication, use `zoutput()`. A later colour export uses the original colours.
+
+```r
+print_copy <- zoutput(typography = "compact", colour = "monochrome")
+zsave(p, "print.pdf", format = zformat("A4"), output = print_copy)
+zsave(p, "colour.pdf", format = zformat("A4"))
+```
+
+Set `options(zplot.output = print_copy)` to reuse the settings throughout a project. Use `output = NULL` for the destination defaults. Explicit type sizes and stroke widths take precedence. For a group comparison, check whether the lines remain distinguishable in greyscale. The layout report includes the base size (`font_pt`), tick label size (`tick_pt`) and data line width (`line_mm`) for each panel.
+
 ## Stroke weights for figures and maps
 
-Data lines, axes, ticks and grid lines have separate widths in millimetres. The standard profile uses 0.32 mm for a data line, 0.20 mm for an axis, 0.15 mm for a tick and 0.10 mm for a grid line. Arrowheads grow with the shaft width and their points end at the supplied coordinates. A dashed arrow has a solid head. Straight arrow tails use the selected line cap. On a curved map route, zplot measures the head length on the page after projection. Streamline direction markers sit halfway along the longest connected part of each drawn path, measured in millimetres.
+Data lines, axes, ticks and grid lines have separate widths in millimetres. Light, standard and heavy data lines measure 0.30, 0.40 and 0.60 mm respectively. A standard Navy line plot uses 0.24 mm for the frame, 0.21 mm for ticks and 0.14 mm for dashed major grid lines.
+
+Arrowheads grow with the shaft width and their points end at the supplied coordinates. A dashed arrow has a solid head. Straight arrow tails use the selected line cap. On a curved map route, zplot measures the head length on the page after projection. Streamline direction markers sit halfway along the longest connected part of each drawn path, measured in millimetres.
 
 ![Light, standard and heavy strokes applied to the same lynx series and map of southern Africa](img/stroke-profiles.png)
 
 ### Fonts and tick marks
 
-The default is sans serif with outward ticks on the bottom and left axes. For serif lettering and inward ticks on all four sides, add the following settings to your `.Rprofile` after installing **zplot**. New panels store both choices for later sessions.
+Navy, Scarlet and Graphite use sans serif lettering. Ticks extend 1.9 mm inwards on all four sides. On the bottom and left axes, ticks also extend outwards by a third of the inward length. For serif lettering and purely inward ticks on all four sides, add the following settings to your `.Rprofile` after installing **zplot**. New panels store both choices for later sessions.
 
 ```r
 options(

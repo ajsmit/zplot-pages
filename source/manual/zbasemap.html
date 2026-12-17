@@ -31,10 +31,11 @@ retain vector paths at any page size.
   ...,
   title = NULL,
   strokes = getOption("zplot.strokes", "standard"),
-  family = getOption("zplot.family", "sans"),
+  family = getOption("zplot.family"),
   bounds = NULL,
   crs = NULL,
-  background = NULL
+  background = NULL,
+  style = getOption("zplot.style", "Navy")
 )
 </code></pre>
 
@@ -60,7 +61,7 @@ use the zplot.strokes option by default.</p>
 <td>
 <p>Font family for a new panel. Use <code>"serif"</code> or <code>"sans"</code>, or
 an installed font name. Set <code>options(zplot.family = "serif")</code> in your
-.Rprofile for a personal default. The package default is <code>"sans"</code>.</p>
+.Rprofile for a personal default. Engraved uses serif type. The other designs use sans serif.</p>
 </td></tr>
 <tr><td><code id="bounds">bounds</code></td>
 <td>
@@ -75,6 +76,11 @@ south, north. Supply a metric CRS and add features with <code>zlayer()</code> or
 <tr><td><code id="background">background</code></td>
 <td>
 <p>Optional background colour inside the projected bounds.</p>
+</td></tr>
+<tr><td><code id="style">style</code></td>
+<td>
+<p>Drawing style from <code>zstyles()</code>. New panels use the option
+<code>zplot.style</code>, which defaults to <code>"Navy"</code>.</p>
 </td></tr>
 </table>
 
@@ -93,7 +99,7 @@ south, north. Supply a metric CRS and add features with <code>zlayer()</code> or
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9017 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9018 ]</div></main>
 
 </div>
 </body></html>

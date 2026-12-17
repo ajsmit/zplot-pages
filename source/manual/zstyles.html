@@ -1,0 +1,55 @@
+<!DOCTYPE html><html><head><title>R: List the drawing styles</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zstyles {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>List the drawing styles</h2>
+
+<h3>Description</h3>
+
+<p>Navy is the default. Use <code>options(zplot.style = "Scarlet")</code> in a project
+.Rprofile or at the start of a script. The setting affects new panels.
+Choose a different style for one plot with <code>zplot(..., style = "Graphite")</code>.
+Use <code>zstyle()</code> to change an existing figure. Choose the placement with
+<code>zformat()</code> and the typography and colour mode with <code>zoutput()</code>.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zstyles()
+</code></pre>
+
+
+<h3>Value</h3>
+
+<p>A character vector of style names.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>zstyles()
+old &lt;- options(zplot.style = "Scarlet")
+p &lt;- zplot(1:5)
+options(old)
+zstyle(p, "Graphite")
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9018 ]</div></main>
+
+</div>
+</body></html>

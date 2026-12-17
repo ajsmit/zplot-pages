@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9017
+# zplot version 2.1.0.9018
 # Enlarge a region of an ordination without changing site scores.
 # Here the points are simulated so you can check each name and position.
 library(zplot)
@@ -12,6 +12,6 @@ proposal <- zenlarge(p, width = 105, height = 178, device = "png", dpi = 225)
 print(proposal$candidates)
 
 # Inspect the proposed bounds. Here we select a region around the western sites.
-fig <- zenlarge(p, x = c(-.74, -.29), y = c(-.12, .32), approve = TRUE)
+fig <- zenlarge(p, x = c(-.73, -.27), y = c(-.14, .37), approve = TRUE)
 proof <- zsave(fig, "score-detail.png", 105, 178, dpi = 225, layout_report = TRUE)
 print(subset(proof$labels, status == "skipped" & reason != "outside panel"))

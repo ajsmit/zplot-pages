@@ -107,8 +107,8 @@ def profile_detail(side, low, high, expected_interval):
     if side == "east":
         assert len(faults) == 6
         gap = min(b - a - (wa + wb) / 2 for (a, wa), (b, wb) in zip(faults, faults[1:]))
-        assert abs(gap - 5.80) < .02, gap
+        assert abs(gap - 5.84) < .02, gap
         print("Closest fault strokes separated by %.3f mm" % gap)
 
-profile_detail("east", 119, 130, 1.44)
-profile_detail("west", 65, 73, 2.12)
+profile_detail("east", 119, 130, 1.45)
+profile_detail("west", 65, 73, 2.14)

@@ -27,7 +27,8 @@ are stored. Omitted settings keep their usual plotting defaults.
   contour_colour = NULL,
   contour_size = NULL,
   contour_width = NULL,
-  index_width = NULL
+  index_width = NULL,
+  style = NULL
 )
 </code></pre>
 
@@ -56,7 +57,7 @@ use the zplot.strokes option by default.</p>
 <td>
 <p>Font family for a new panel. Use <code>"serif"</code> or <code>"sans"</code>, or
 an installed font name. Set <code>options(zplot.family = "serif")</code> in your
-.Rprofile for a personal default. The package default is <code>"sans"</code>.</p>
+.Rprofile for a personal default. Engraved uses serif type. The other designs use sans serif.</p>
 </td></tr>
 <tr><td><code id="contours">contours</code></td>
 <td>
@@ -92,6 +93,11 @@ colour per level in the order given by <code>contours</code>.</p>
 <p>Line widths in R graphics units for
 ordinary contours and index contours, respectively.</p>
 </td></tr>
+<tr><td><code id="style">style</code></td>
+<td>
+<p>Drawing style from <code>zstyles()</code>. New panels use the option
+<code>zplot.style</code>, which defaults to <code>"Navy"</code>.</p>
+</td></tr>
 </table>
 
 
@@ -108,6 +114,6 @@ zplot(volcano, appearance = lines)
 </code></pre>
 
 <h3>Worked examples</h3><ul><li><a href="zplot.html">All zplot() arguments</a></li><li><a href="../guide.html#reuse-plot-settings">Reuse plot settings</a></li><li><a href="../tutorials/t03.html#comparisons">Compare stations in Lesson 3</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9017 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9018 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

@@ -16,7 +16,7 @@
 </div>
 <figure><img width="1680" height="440" src="img/stroke-curved-standard.png" alt="Straight and curved paths with curved arrowheads at standard weight">
 <figcaption><code><output for="stroke-weight stroke-head">zstrokes("standard", head = "curved")</output></code></figcaption></figure>
-<details><summary>Show R code for this sample</summary><pre><code># zplot version 2.1.0.9017
+<details><summary>Show R code for this sample</summary><pre><code># zplot version 2.1.0.9018
 library(zplot)
 
 pen &lt;- zstrokes(&quot;standard&quot;, head = &quot;curved&quot;)
@@ -90,13 +90,14 @@ zsave(fig, &quot;stroke-sample.png&quot;, 84, 22, dpi = 508)
 <p>Clearances apply to planar segments and arrows. Use waves and coils on planar segments without direction marks. On a projected map, you can put a direction mark on a geodesic line with <code>path = "geodesic"</code> and <code>arrow_at = .5</code>.</p>
 <h2 id="balance-stroke-weights">Balance stroke weights</h2>
 <p>A fine grid keeps the measurements visible. If the data line needs more emphasis, change <code>line</code> alone. The other widths retain the selected weight. These widths are in millimetres on the exported page.</p>
-<table><thead><tr><th>Setting</th><th>Light (mm)</th><th>Standard (mm)</th><th>Heavy (mm)</th></tr></thead><tbody><tr><th scope="row"><code>axis</code></th><td>0.15</td><td>0.2</td><td>0.3</td></tr><tr><th scope="row"><code>tick</code></th><td>0.1125</td><td>0.15</td><td>0.225</td></tr><tr><th scope="row"><code>grid</code></th><td>0.075</td><td>0.1</td><td>0.15</td></tr><tr><th scope="row"><code>line</code></th><td>0.24</td><td>0.32</td><td>0.48</td></tr><tr><th scope="row"><code>coast</code></th><td>0.12</td><td>0.16</td><td>0.24</td></tr><tr><th scope="row"><code>flow</code></th><td>0.15</td><td>0.2</td><td>0.3</td></tr></tbody></table>
+<p>Widths in the table apply to a Navy time series. Axis, tick and grid widths vary by design.</p>
+<table><thead><tr><th>Setting</th><th>Light (mm)</th><th>Standard (mm)</th><th>Heavy (mm)</th></tr></thead><tbody><tr><th scope="row"><code>axis</code></th><td>0.18</td><td>0.24</td><td>0.36</td></tr><tr><th scope="row"><code>tick</code></th><td>0.1575</td><td>0.21</td><td>0.315</td></tr><tr><th scope="row"><code>grid</code></th><td>0.105</td><td>0.14</td><td>0.21</td></tr><tr><th scope="row"><code>line</code></th><td>0.3</td><td>0.4</td><td>0.6</td></tr><tr><th scope="row"><code>coast</code></th><td>0.12</td><td>0.16</td><td>0.24</td></tr><tr><th scope="row"><code>flow</code></th><td>0.15</td><td>0.2</td><td>0.3</td></tr></tbody></table>
 
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">library</span>(zplot)</span>
 <span></span>
 <span>pen <span class="ot">&lt;-</span> <span class="fu">zstrokes</span>(<span class="st">&quot;light&quot;</span>, <span class="at">line =</span> <span class="st">&quot;heavy&quot;</span>, <span class="at">axis =</span> <span class="fl">.24</span>,</span>
 <span>                <span class="at">cap =</span> <span class="st">&quot;round&quot;</span>, <span class="at">join =</span> <span class="st">&quot;round&quot;</span>)</span>
-<span>series <span class="ot">&lt;-</span> <span class="fu">zplot</span>(<span class="fu">as.numeric</span>(<span class="fu">time</span>(lynx)), <span class="fu">as.numeric</span>(lynx),</span>
+<span>series <span class="ot">&lt;-</span> <span class="fu">zplot</span>(<span class="fu">as.numeric</span>(<span class="fu">time</span>(lynx)), <span class="fu">as.numeric</span>(lynx), <span class="at">type =</span> <span class="st">&quot;line&quot;</span>,</span>
 <span>                <span class="at">xlab =</span> <span class="st">&quot;Year&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Lynx pelts&quot;</span>, <span class="at">strokes =</span> pen)</span>
 <span>series</span></code></pre></div>
 <p><a href="gallery/stroke-profiles.html"><img loading="lazy" src="img/stroke-profiles.png" alt="Light, standard and heavy strokes on the same lynx series and map of southern Africa" /></a></p>
@@ -132,7 +133,7 @@ zsave(fig, &quot;stroke-sample.png&quot;, 84, 22, dpi = 508)
 <h2 id="patterned-fills">Patterned fills</h2>
 <p><a href="gallery/texture-fills.html"><img loading="lazy" src="img/texture-fills.png" alt="Hatched circles, dotted squares and cross-hatched diamonds for simulated kelp blade lengths, with corresponding bars and box plots" /></a></p>
 <p><a href="print/texture-fills.pdf">PDF</a> · <a href="print/texture-fills.svg">SVG</a> · <a href="code/texture-fills.R">R script</a></p>
-<p><a href="design.html#installation">zplot 2.1.0.9017</a> includes <a href="reference/ztexture.html">ztexture()</a>. Use the same texture for a group wherever the group appears. In the kelp example, dots identify blades from 5 m depth in all three panels. The symbols in the legend have the same size and pattern as the points in the graph.</p>
+<p><a href="design.html#installation">zplot 2.1.0.9018</a> includes <a href="reference/ztexture.html">ztexture()</a>. Use the same texture for a group wherever the group appears. In the kelp example, dots identify blades from 5 m depth in all three panels. The symbols in the legend have the same size and pattern as the points in the graph.</p>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">library</span>(zplot)</span>
 <span>patterns <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="fu">ztexture</span>(<span class="st">&quot;hatch&quot;</span>, <span class="at">angle =</span> <span class="dv">45</span>),</span>
 <span>                 <span class="fu">ztexture</span>(<span class="st">&quot;dots&quot;</span>, <span class="at">spacing_mm =</span> <span class="fl">1.25</span>, <span class="at">size_mm =</span> <span class="fl">.44</span>),</span>
@@ -144,7 +145,7 @@ zsave(fig, &quot;stroke-sample.png&quot;, 84, 22, dpi = 508)
 <h2 id="join-lines-to-symbols">Join lines to symbols</h2>
 <p><a href="gallery/marker-joins.html"><img loading="lazy" src="img/marker-joins.png" alt="The same simulated temperature curves with the lines crossing the centres on the left and ending at the symbol outlines on the right" /></a></p>
 <p><a href="print/marker-joins.pdf">180 mm PDF</a> · <a href="print/marker-joins.svg">SVG</a> · <a href="code/marker-joins.R">R script for both widths</a></p>
-<p><a href="design.html#installation">zplot 2.1.0.9017</a> lets you choose where a line ends at each symbol. Look at the hatched diamonds. On the left, the line crosses the hatching. On the right, the line ends at the diamond outline. The grid remains visible through the transparent centres in both panels.</p>
+<p><a href="design.html#installation">zplot 2.1.0.9018</a> lets you choose where a line ends at each symbol. Look at the hatched diamonds. On the left, the line crosses the hatching. On the right, the line ends at the diamond outline. The grid remains visible through the transparent centres in both panels.</p>
 <p>For a dense record, choose how frequently to draw a symbol with <a href="reference/zgroups.html">zgroups()</a>. In the <a href="gallery/marker-joins.html">temperature example</a> the line follows simulated measurements at 15-minute intervals. With <code>marker_every = 12</code>, the symbols appear three hours apart. After a missing value or a time break, the count starts again. The first and last observations of each continuous run always have a symbol.</p>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">library</span>(zplot)</span>
 <span>hour <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">24</span>, <span class="at">by =</span> <span class="fl">.25</span>)</span>
@@ -160,7 +161,7 @@ zsave(fig, &quot;stroke-sample.png&quot;, 84, 22, dpi = 508)
 <p>At 85 mm, the open circles and hatched diamonds distinguish depths in grey. The nominal symbol size stays at 4.7 mm. The 0.35 mm gap applies to the legend samples as well as the curves.</p>
 <p>To use outline joins in new panels, add <code>marker_gap = 0</code> to your <a href="reference/zstrokes.html">zstrokes()</a> settings in <code>.Rprofile</code>. A value supplied to <code>marker_gap_mm</code> in <code>zgroups()</code> takes precedence for that panel.</p>
 <h2 id="set-personal-defaults">Set personal defaults</h2>
-<p>Use <a href="design.html#installation">zplot 2.1.0.9017</a> for these examples. After installation, add the following lines to your <code>.Rprofile</code> to use serif lettering, lighter ticks on all four sides and curved arrowheads in new panels.</p>
+<p>Use <a href="design.html#installation">zplot 2.1.0.9018</a> for these examples. After installation, add the following lines to your <code>.Rprofile</code> to use serif lettering, lighter ticks on all four sides and curved arrowheads in new panels.</p>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">options</span>(</span>
 <span>  <span class="at">zplot.family =</span> <span class="st">&quot;serif&quot;</span>,</span>
 <span>  <span class="at">zplot.strokes =</span> zplot<span class="sc">::</span><span class="fu">zstrokes</span>(</span>
@@ -170,7 +171,7 @@ zsave(fig, &quot;stroke-sample.png&quot;, 84, 22, dpi = 508)
 <span>)</span></code></pre></div>
 <p><a href="gallery/type-ticks.html"><img loading="lazy" src="img/type-ticks.png" alt="The same three orange trees with sans serif lettering and outward ticks on the left, serif lettering and inward ticks on the right" /></a></p>
 <p><a href="print/type-ticks.pdf">Fonts and ticks PDF</a> · <a href="code/type-ticks.R">R script with matching symbols in the legend</a></p>
-<p>The package defaults are <code>"sans"</code>, <code>tick_direction = "out"</code> and <code>mirror_ticks = FALSE</code>. Labels stay outside the frame. Use <code>tick_length</code> and <code>tick_gap</code> for the tick length and the space before the labels, both in millimetres. Map borders and colour bars have separate controls.</p>
+<p>Navy uses sans serif lettering and inward ticks on all four sides. The ticks on the bottom and left extend outwards by one third of their inward length. An explicit direction replaces the default tick arrangement. Labels stay outside the frame. Use <code>tick_length</code> and <code>tick_gap</code> for the tick length and the space before the labels, both in millimetres. Map borders and colour bars have separate controls.</p>
 <p>Each panel stores the settings in use when you create the panel. To change one figure while keeping your personal defaults, supply the font and stroke settings to <a href="reference/zfigure.html">zfigure()</a>.</p>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">library</span>(zplot)</span>
 <span></span>
@@ -179,6 +180,6 @@ zsave(fig, &quot;stroke-sample.png&quot;, 84, 22, dpi = 508)
 <span>        <span class="at">strokes =</span> <span class="fu">zstrokes</span>(<span class="st">&quot;light&quot;</span>, <span class="at">tick_direction =</span> <span class="st">&quot;out&quot;</span>))</span></code></pre></div>
 <p>For more details, see <a href="reference/zstrokes.html">zstrokes()</a>, <a href="reference/zmark.html">zmark()</a> and <a href="reference/zstyle.html">zstyle()</a>. For lettering along a contour, see <a href="gallery/cape-relief.html">Table Mountain and Devil’s Peak</a>.</p>
 </article></main>
-<footer><span>zplot 2.1.0.9017 · Albertus J. Smit</span><div class="row"><a href="guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9018 · Albertus J. Smit</span><div class="row"><a href="guide.html">Package guide</a>
 <a href="strokes.html">Stroke settings</a><a href="design.html#installation">Installation</a><a href="design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

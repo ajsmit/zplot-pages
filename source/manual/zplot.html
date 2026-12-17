@@ -159,6 +159,10 @@ tolerance. See <code>zplot_sampling()</code>.</p>
 
 <h3>Details</h3>
 
+<p>The default drawing style is Navy. Use <code>zstyles()</code> to list the choices,
+<code>style = "Scarlet"</code> for a single panel or <code>options(zplot.style = "Scarlet")</code>
+for subsequent plots. Each panel retains its settings.
+</p>
 <p>Series, scatter plots and sections have major gridlines at the labelled
 ticks. Maps and other fields omit gridlines by default. Set <code>grid = FALSE</code>
 to hide gridlines or <code>grid = TRUE</code> to draw gridlines.
@@ -243,7 +247,7 @@ sites &lt;- data.frame(site = c("A", "B"), lat = c(1, 3), lon = c(12, 10))
 zplot(a, coords = axes, locations = sites, layout = "overlay")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9017 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9018 ]</div></main>
 
 </div>
 </body></html>

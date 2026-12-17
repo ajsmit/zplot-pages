@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9017
+# zplot version 2.1.0.9018
 # A heatwave in shades of grey
 # The same event as in the previous figure, for a journal that prints in black and
 # white. Only the colour mode changes.
@@ -47,5 +47,7 @@ no_data <- draw_event(as.Date(c("1979-01-01", "1979-02-28")))
 fig <- zmosaic(event, no_data, ncol = 2)
 
 # Save the figure (width and height in mm)
-zsave(fig, "linked-monochrome.png", width = 170, height = 183, dpi = 210,
-      output = zoutput(colour = "monochrome"))
+zsave(fig, "linked-monochrome.png",
+  width = 170, height = 183, dpi = 210,
+  output = zoutput(colour = "monochrome")
+)

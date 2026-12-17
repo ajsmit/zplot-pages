@@ -12,7 +12,7 @@ The map uses Universal Transverse Mercator (UTM) zone 5N. Supply eastings and no
 section <- zprofile(map,
   x = c(145000, 340000), y = c(2200000, 2110000),
   spacing = 500, datum = "EGM2008", exaggeration = 5,
-  layers = c(names(cols), "Normal fault", "Concealed fault")
+  layers = c("volcanoes", "Normal fault", "Concealed fault")
 )
 head(section$transect)
 section$intersections
@@ -44,9 +44,9 @@ proof <- zsave(art, "check.pdf", 297, 420, layout_report = "check")
 subset(proof$profiles, crowded)
 ```
 
-The check uses the dimensions of the profile inside the sheet. The horizontal length of the Mauna Loa interval is about 0.11 mm. For two successive fault marks, zplot subtracts half of each stroke width from the distance between their centres. A negative gap means the strokes overlap horizontally.
+The check uses the dimensions of the profile inside the sheet. The horizontal length of the Mauna Loa interval is about 0.11 mm. For two successive fault marks, zplot measures the horizontal gap between their outer edges. The measurement includes the open circles on concealed faults. A negative gap indicates horizontal overlap.
 
-The default clearance of 0.5 mm is a printing preference. Adjust `clearance_mm` in [zprofile()](../reference/zprofile.html) to suit the paper and the intended viewing distance. With the default setting, the A3 check flags five short intervals and one gap between fault marks. Only complete visible intervals contribute to the check. An isolated polygon contact has zero length and appears in `section$intersections` with `kind = "contact"`.
+The default clearance of 0.5 mm is a printing preference. Adjust `clearance_mm` in [zprofile()](../reference/zprofile.html) to suit the paper and the intended viewing distance. With the default setting, the A3 check flags five short intervals and four gaps between fault marks. Only complete visible intervals contribute to the check. An isolated polygon contact has zero length and appears in `section$intersections` with `kind = "contact"`.
 
 ## Compare the proposed enlargements
 
@@ -71,7 +71,7 @@ subset(report$profiles, panel == 2)
 
 <figure><a href="../print/hawaii-profile-east.pdf"><img src="../img/hawaii-profile-east.png" alt="Profile across Hawaiʻi with the 119 to 130 km section enlarged below the overview."></a><figcaption>Eastern detail. The blue and orange intervals show terrain attributed to Kīlauea and Mauna Loa. Dashed marks indicate concealed faults. <a href="../print/hawaii-profile-east.pdf">Download the eastern PDF</a>.</figcaption></figure>
 
-The short blue interval near 122.5 km occupies about 1.44 mm in the detail. The horizontal gap between the two concealed fault marks near 125 km increases to about 5.80 mm. Check the distances in the intersections table if two traces coincide. Enlarging the figure cannot separate marks at the same distance.
+The short blue interval near 122.5 km occupies about 1.45 mm in the detail. Near 125 km the two concealed fault strokes are 5.84 mm apart. The open circles extend beyond the strokes, leaving a gap of 4.80 mm in the layout report. Check the distances in the intersections table if two traces coincide. Enlarging the figure cannot separate marks at the same distance.
 
 What happened to the warning near 69 km? The eastern detail excludes that part of the route. Choose a second range on the western side.
 
@@ -80,7 +80,7 @@ west <- zenlarge(section, x = c(65, 73), approve = TRUE)
 zsave(west, "west.pdf", 210, 180)
 ```
 
-<figure><a href="../print/hawaii-profile-west.pdf"><img src="../img/hawaii-profile-west.png" alt="Western detail with the short Mauna Loa interval between two Hualālai intervals."></a><figcaption>Western detail from 65 to 73 km. The short orange interval near 69 km measures about 2.12 mm on the exported page. <a href="../print/hawaii-profile-west.pdf">Download the western PDF</a>.</figcaption></figure>
+<figure><a href="../print/hawaii-profile-west.pdf"><img src="../img/hawaii-profile-west.png" alt="Western detail with the short Mauna Loa interval between two Hualālai intervals."></a><figcaption>Western detail from 65 to 73 km. The short orange interval near 69 km measures about 2.14 mm on the exported page. <a href="../print/hawaii-profile-west.pdf">Download the western PDF</a>.</figcaption></figure>
 
 Both details retain fivefold vertical exaggeration and the EGM2008 datum. Try comparing `pair$panels[[2]]$transect` with `section$transect`. The enlargement uses the original samples. The extra detail in the coloured line comes from the polygon boundaries.
 
@@ -109,7 +109,7 @@ bent <- zprofile(map,
   x = c(145000, 241250, 340000),
   y = c(2200000, 2193750, 2110000),
   spacing = 500, datum = "EGM2008", exaggeration = 5,
-  layers = c(names(cols), "Normal fault", "Concealed fault")
+  layers = c("volcanoes", "Normal fault", "Concealed fault")
 )
 compare <- function(p) {
   c(length_km = max(p$transect$distance) / 1000,
