@@ -65,15 +65,15 @@ a <- zplot(
   north, x = "km", y = "signal", type = "line", colour = "blue",
   title = "Northern transect", xlab = "Distance (km)",
   ylab = "Fluorescence (relative units)"
-) |>
-  zmark(north$km, north$signal, "points", pattern = "hatch", size_mm = 3)
+)
 
 b <- zplot(
   south, x = "distance_km", y = "fluorescence", type = "line", colour = "blue",
   title = "Southern transect", xlab = "Distance (km)",
   ylab = "Fluorescence (relative units)"
-) |>
-  zmark(south$distance_km, south$fluorescence, "points", pattern = "hatch", size_mm = 3)
+)
 
-transects <- zfigure(a, b, ncol = 1)
+# Mark the observations in each panel (zplot 2.1.0.9029 or later)
+transects <- zfigure(a, b, ncol = 1) |>
+  zmark(pattern = "hatch", size_mm = 3)
 zsave(transects, "lesson02-panel-marks.png", 176, 135, dpi = 215)
