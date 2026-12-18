@@ -39,7 +39,7 @@ b <- zplot(
 )
 # Place the panels one above the other and mark every observation
 fig <- zfigure(a, b, ncol = 1) |>
-  zmark(d$km, d$signal, "points", pattern = "hatch")
+  zmark(d$km, d$signal, "points", pattern = "hatch", size_mm = 6)
 
 zsave(fig, "t02.png", 176, 115, dpi = 180)
 
@@ -75,5 +75,13 @@ b <- zplot(
 
 # Mark the observations in each panel (zplot 2.1.0.9029 or later)
 transects <- zfigure(a, b, ncol = 1) |>
-  zmark(pattern = "hatch", size_mm = 3)
+  zmark(pattern = "hatch", size_mm = 6)
 zsave(transects, "lesson02-panel-marks.png", 176, 135, dpi = 215)
+
+# Choose a point colour for each transect
+coloured_transects <- zfigure(
+  a |> zmark(pattern = "hatch", size_mm = 6, colour = "navy"),
+  b |> zmark(pattern = "hatch", size_mm = 6, colour = "darkorange3"),
+  ncol = 1
+)
+zsave(coloured_transects, "lesson02-panel-colours.png", 176, 135, dpi = 215)

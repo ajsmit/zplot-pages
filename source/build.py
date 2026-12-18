@@ -383,6 +383,8 @@ for name in exports:
         if name in functions(Path(f'code/{key}.R').read_text()):
             sub='atlas' if key.startswith('m') else 'examples'
             related+=f'<li><a href="../{sub}/{key}.html">{esc(e["title"])}</a></li>'
+    if name == 'zmark' and 'Point marks in a pipe' not in content:
+        content += markdown(Path('source/zmark-points.md').read_text())
     if name in ('zmark', 'zstrokes', 'zdraw'):
         related += '<li><a href="../gallery/bezier-links.html">Join symbols with Bézier paths</a></li>'
     if name in ('zstrokes','zgroups','zstyle'):
