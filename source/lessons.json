@@ -27,7 +27,20 @@
     "How far did the instrument travel along the transect? Compare the total distance travelled with the displacement between the first and last samples.",
     "d |>\n  summarise(\n    travelled = sum(abs(diff(km))),\n    displacement = last(km) - first(km)\n  )",
     "The instrument travelled 16 km, but it ended where it started, so the displacement is 0 km.\n\nWe take the absolute value of each step with `abs(diff(km))` before adding the steps together. Why is this necessary? The steps on the return leg are negative, and without `abs()` they would cancel the outward leg.",
-    "Simulated fluorescence along a transect. Lines join the observations in sampling order (top) and after sorting by distance (bottom)."
+    "Simulated fluorescence along a transect. Lines join the observations in sampling order (top) and after sorting by distance (bottom).",
+    [
+      {
+        "key": "panel-marks",
+        "heading": "Mark observations from two data frames",
+        "lead": "In the first figure, sorting changed the order of the rows, but both panels showed the same observations. A single call to `zmark()` after `zfigure()` could use the same coordinates in both panels.\n\nSuppose we sample two transects at different distances from shore and receive a separate data frame for each transect. In the simulated data below, the northern transect uses `km` and `signal`, while the southern transect uses `distance_km` and `fluorescence`. Give each `zplot()` call the column names from its table. Then pass the corresponding coordinate vectors to `zmark()` before combining the panels with `zfigure()`.",
+        "code": "north <- data.frame(\n  km = c(0, 2, 4, 6, 8),\n  signal = c(3, 5, 8, 6, 4)\n)\nsouth <- data.frame(\n  distance_km = c(0, 3, 5, 8),\n  fluorescence = c(4, 8, 5, 3)\n)\n\na <- zplot(\n  north, x = \"km\", y = \"signal\", type = \"line\", colour = \"blue\",\n  title = \"Northern transect\", xlab = \"Distance (km)\",\n  ylab = \"Fluorescence (relative units)\"\n) |>\n  zmark(north$km, north$signal, \"points\", pattern = \"hatch\", size_mm = 3)\n\nb <- zplot(\n  south, x = \"distance_km\", y = \"fluorescence\", type = \"line\", colour = \"blue\",\n  title = \"Southern transect\", xlab = \"Distance (km)\",\n  ylab = \"Fluorescence (relative units)\"\n) |>\n  zmark(south$distance_km, south$fluorescence, \"points\", pattern = \"hatch\", size_mm = 3)\n\ntransects <- zfigure(a, b, ncol = 1)\nprint(transects)",
+        "caption": "Simulated fluorescence along the northern (top) and southern (bottom) transects. Hatched circles mark the sampling positions.",
+        "after": "Look at 4 km. The northern panel has a circle because we sampled at 4 km. In the southern panel, the line connects samples at 3 and 5 km, so there is no circle at 4 km.",
+        "width": 176,
+        "height": 135,
+        "packages": []
+      }
+    ]
   ],
   [
     "Maps and time series from one array",

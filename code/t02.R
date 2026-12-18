@@ -50,3 +50,30 @@ d |>
     travelled = sum(abs(diff(km))),
     displacement = last(km) - first(km)
   )
+
+# Mark observations from two data frames
+north <- data.frame(
+  km = c(0, 2, 4, 6, 8),
+  signal = c(3, 5, 8, 6, 4)
+)
+south <- data.frame(
+  distance_km = c(0, 3, 5, 8),
+  fluorescence = c(4, 8, 5, 3)
+)
+
+a <- zplot(
+  north, x = "km", y = "signal", type = "line", colour = "blue",
+  title = "Northern transect", xlab = "Distance (km)",
+  ylab = "Fluorescence (relative units)"
+) |>
+  zmark(north$km, north$signal, "points", pattern = "hatch", size_mm = 3)
+
+b <- zplot(
+  south, x = "distance_km", y = "fluorescence", type = "line", colour = "blue",
+  title = "Southern transect", xlab = "Distance (km)",
+  ylab = "Fluorescence (relative units)"
+) |>
+  zmark(south$distance_km, south$fluorescence, "points", pattern = "hatch", size_mm = 3)
+
+transects <- zfigure(a, b, ncol = 1)
+zsave(transects, "lesson02-panel-marks.png", 176, 135, dpi = 215)

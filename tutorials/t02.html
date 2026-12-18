@@ -64,6 +64,34 @@
 <p>The instrument travelled 16 km, but it ended where it started, so the displacement is 0 km.</p>
 <p>We take the absolute value of each step with <code>abs(diff(km))</code> before adding the steps together. Why is this necessary? The steps on the return leg are negative, and without <code>abs()</code> they would cancel the outward leg.</p>
 </details></div>
+<h2 id="panel-marks">Mark observations from two data frames</h2><p>In the first figure, sorting changed the order of the rows, but both panels showed the same observations. A single call to <code>zmark()</code> after <code>zfigure()</code> could use the same coordinates in both panels.</p>
+<p>Suppose we sample two transects at different distances from shore and receive a separate data frame for each transect. In the simulated data below, the northern transect uses <code>km</code> and <code>signal</code>, while the southern transect uses <code>distance_km</code> and <code>fluorescence</code>. Give each <code>zplot()</code> call the column names from its table. Then pass the corresponding coordinate vectors to <code>zmark()</code> before combining the panels with <code>zfigure()</code>.</p>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>north <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span>  <span class="at">km =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">8</span>),</span>
+<span>  <span class="at">signal =</span> <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">8</span>, <span class="dv">6</span>, <span class="dv">4</span>)</span>
+<span>)</span>
+<span>south <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span>  <span class="at">distance_km =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">8</span>),</span>
+<span>  <span class="at">fluorescence =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">5</span>, <span class="dv">3</span>)</span>
+<span>)</span>
+<span></span>
+<span>a <span class="ot">&lt;-</span> <span class="fu">zplot</span>(</span>
+<span>  north, <span class="at">x =</span> <span class="st">&quot;km&quot;</span>, <span class="at">y =</span> <span class="st">&quot;signal&quot;</span>, <span class="at">type =</span> <span class="st">&quot;line&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;blue&quot;</span>,</span>
+<span>  <span class="at">title =</span> <span class="st">&quot;Northern transect&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;Distance (km)&quot;</span>,</span>
+<span>  <span class="at">ylab =</span> <span class="st">&quot;Fluorescence (relative units)&quot;</span></span>
+<span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zmark</span>(north<span class="sc">$</span>km, north<span class="sc">$</span>signal, <span class="st">&quot;points&quot;</span>, <span class="at">pattern =</span> <span class="st">&quot;hatch&quot;</span>, <span class="at">size_mm =</span> <span class="dv">3</span>)</span>
+<span></span>
+<span>b <span class="ot">&lt;-</span> <span class="fu">zplot</span>(</span>
+<span>  south, <span class="at">x =</span> <span class="st">&quot;distance_km&quot;</span>, <span class="at">y =</span> <span class="st">&quot;fluorescence&quot;</span>, <span class="at">type =</span> <span class="st">&quot;line&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;blue&quot;</span>,</span>
+<span>  <span class="at">title =</span> <span class="st">&quot;Southern transect&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;Distance (km)&quot;</span>,</span>
+<span>  <span class="at">ylab =</span> <span class="st">&quot;Fluorescence (relative units)&quot;</span></span>
+<span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zmark</span>(south<span class="sc">$</span>distance_km, south<span class="sc">$</span>fluorescence, <span class="st">&quot;points&quot;</span>, <span class="at">pattern =</span> <span class="st">&quot;hatch&quot;</span>, <span class="at">size_mm =</span> <span class="dv">3</span>)</span>
+<span></span>
+<span>transects <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(a, b, <span class="at">ncol =</span> <span class="dv">1</span>)</span>
+<span><span class="fu">print</span>(transects)</span></code></pre></div>
+<figure><a href="../img/lesson02-panel-marks.png"><img src="../img/lesson02-panel-marks.png" alt="Simulated fluorescence along the northern (top) and southern (bottom) transects. Hatched circles mark the sampling positions."></a><figcaption>Figure 2: Simulated fluorescence along the northern (top) and southern (bottom) transects. Hatched circles mark the sampling positions.</figcaption></figure><p>Look at 4 km. The northern panel has a circle because we sampled at 4 km. In the southern panel, the line connects samples at 3 and 5 km, so there is no circle at 4 km.</p>
 <a class="button" href="../code/t02.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/06-graphics.html">Tangled Bank · graphics</a></p>
 <div class="row"><a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zmark.html"><code>zmark()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a></div><div class="pager"><a href="t01.html">← Which way is north in a matrix?</a><a href="t03.html">Maps and time series from one array →</a></div></article></div></main>
 <footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>

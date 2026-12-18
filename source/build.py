@@ -153,7 +153,7 @@ for i,l in enumerate(lessons):
     setup=f'<p class="fine">For this lesson you need zplot{(" and the optional packages "+", ".join(deps)) if len(deps)>1 else " and "+deps[0] if deps else ""}. <a href="../design.html#installation">Setup instructions</a></p>'
     sections = l[13] if len(l) > 13 else []
     extra = ''
-    if sections:
+    if k == "t03":
         setup = (f'<p class="fine"><a href="../design.html#installation">Install zplot {package["version"]}</a> to run the full lesson. '
                  'Jump to <a href="#comparisons">choosing panels</a> or <a href="#meridian">the OSTIA time series</a>.</p>')
         extra = '<h2 id="comparisons">Compare stations, maps and profiles</h2>'
@@ -183,11 +183,11 @@ stopifnot(all(c("panels_at", "panels_index") %in% names(formals(zplot))))''')
         extra += '</details><details><summary>Choose a comparison</summary><ul>'
         extra += ''.join(f'<li><a href="#{s["key"]}">{esc(s["heading"])}</a></li>' for s in sections)
         extra += '</ul></details>'
-        for number, section in enumerate(sections, 2):
-            extra += f'<h2 id="{section["key"]}">{esc(section["heading"])}</h2>'
-            extra += markdown(section['lead']) + code(section['code'])
-            extra += picture(f'lesson{i+1:02}-{section["key"]}', section['caption'], section['caption'], number)
-            extra += markdown(section['after'])
+    for number, section in enumerate(sections, 2):
+        extra += f'<h2 id="{section["key"]}">{esc(section["heading"])}</h2>'
+        extra += markdown(section['lead']) + code(section['code'])
+        extra += picture(f'lesson{i+1:02}-{section["key"]}', section['caption'], section['caption'], number)
+        extra += markdown(section['after'])
     content=f'''<div class="book"><aside>{side}</aside><article>
 {intro(f'Lesson {i+1:02} of 15   /   '+groups[i//5],title,lead)}{markdown(opening)}{setup}
 <h2>{esc(l[2])}</h2>{markdown(l[3])}{code(l[4] if 'library(zplot)' in l[4] else 'library(zplot)' + chr(10) + l[4])}
