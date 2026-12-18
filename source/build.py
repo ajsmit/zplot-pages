@@ -190,7 +190,7 @@ stopifnot(all(c("panels_at", "panels_index") %in% names(formals(zplot))))''')
             extra += markdown(section['after'])
     content=f'''<div class="book"><aside>{side}</aside><article>
 {intro(f'Lesson {i+1:02} of 15   /   '+groups[i//5],title,lead)}{markdown(opening)}{setup}
-<h2>{esc(l[2])}</h2>{markdown(l[3])}{code('library(zplot)' + chr(10) + l[4])}
+<h2>{esc(l[2])}</h2>{markdown(l[3])}{code(l[4] if 'library(zplot)' in l[4] else 'library(zplot)' + chr(10) + l[4])}
 <h2>{esc(l[5])}</h2>{markdown(l[6])}{code(l[7]+chr(10)+'print(fig)')}
 {picture(k,l[12],l[12])}{markdown(l[8])}
 <div class="callout"><h3>Do this now</h3>{markdown(l[9])}

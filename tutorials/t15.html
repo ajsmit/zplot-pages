@@ -19,20 +19,31 @@
 <span>dates <span class="ot">&lt;-</span> <span class="fu">as.Date</span>(<span class="fu">c</span>(<span class="st">&quot;2019-11-05&quot;</span>, <span class="st">&quot;2019-11-25&quot;</span>))</span>
 <span>area <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">lon =</span> <span class="fu">c</span>(<span class="fl">10.5</span>, <span class="fl">13.5</span>), <span class="at">lat =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">18.5</span>, <span class="sc">-</span><span class="fl">15.5</span>))</span></code></pre></div>
 
-<h2>Draw the figure at its final width</h2><p>The function <code>panel()</code> draws one date. Dots mark the cells at 24 °C or warmer, and a contour marks 20 °C. Both are explained in the key or the caption, because people often see a figure without the surrounding text.</p>
+<h2>Draw the figure at its final width</h2><p>We draw each date with its own call to <code>zplot()</code>. Dots mark the cells at 24 °C or warmer, and a contour marks 20 °C. Both are explained in the key or the caption, because people often see a figure without the surrounding text.</p>
 <p><code>zsave()</code> takes the width and height in millimetres. At 180 mm the figure fits the full width of many journal pages, but check the requirements of your own journal. We save a PDF, in which the lines and text remain sharp at any size.</p>
 <p>Both panels use the standard stroke profile. To compare a lighter grid with the same data lines, change <code>strokes = "standard"</code> to <code>strokes = zstrokes(grid = "light")</code> in the figure below. The <a href="../gallery/stroke-profiles.html">stroke comparison</a> shows all three weights at the same page size.</p>
-<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Draw one date</span></span>
-<span>panel <span class="ot">&lt;-</span> <span class="cf">function</span>(i) {</span>
-<span>  p <span class="ot">&lt;-</span> <span class="fu">zplot</span>(v,</span>
-<span>    <span class="at">at =</span> <span class="fu">c</span>(area, <span class="fu">list</span>(<span class="at">time =</span> dates[i])), <span class="at">title =</span> <span class="fu">format</span>(dates[i], <span class="st">&quot;%d %B&quot;</span>),</span>
-<span>    <span class="at">cmap =</span> <span class="st">&quot;thermal&quot;</span>, <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">16</span>, <span class="dv">28</span>), <span class="at">contours =</span> <span class="dv">20</span>, <span class="at">label =</span> <span class="st">&quot;Sea surface temperature (°C)&quot;</span></span>
-<span>  )</span>
-<span>  <span class="fu">zstipple</span>(p, <span class="cf">function</span>(z) z <span class="sc">&gt;=</span> <span class="dv">24</span>, <span class="st">&quot;At least 24 °C&quot;</span>, <span class="at">spacing_mm =</span> <span class="dv">2</span>)</span>
-<span>}</span>
-<span><span class="co"># The same function for both dates</span></span>
-<span>a1 <span class="ot">&lt;-</span> <span class="fu">panel</span>(<span class="dv">1</span>)</span>
-<span>a2 <span class="ot">&lt;-</span> <span class="fu">panel</span>(<span class="dv">2</span>)</span>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># The first date, with dots on the cells at 24 °C or warmer</span></span>
+<span>a1 <span class="ot">&lt;-</span> <span class="fu">zplot</span>(</span>
+<span>  v,</span>
+<span>  <span class="at">at =</span> <span class="fu">c</span>(area, <span class="fu">list</span>(<span class="at">time =</span> dates[<span class="dv">1</span>])),</span>
+<span>  <span class="at">title =</span> <span class="fu">format</span>(dates[<span class="dv">1</span>], <span class="st">&quot;%d %B&quot;</span>),</span>
+<span>  <span class="at">cmap =</span> <span class="st">&quot;thermal&quot;</span>,</span>
+<span>  <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">16</span>, <span class="dv">28</span>),</span>
+<span>  <span class="at">contours =</span> <span class="dv">20</span>,</span>
+<span>  <span class="at">label =</span> <span class="st">&quot;Sea surface temperature (°C)&quot;</span></span>
+<span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zstipple</span>(<span class="cf">function</span>(z) z <span class="sc">&gt;=</span> <span class="dv">24</span>, <span class="st">&quot;At least 24 °C&quot;</span>, <span class="at">spacing_mm =</span> <span class="dv">2</span>)</span>
+<span><span class="co"># The second date, drawn in the same way</span></span>
+<span>a2 <span class="ot">&lt;-</span> <span class="fu">zplot</span>(</span>
+<span>  v,</span>
+<span>  <span class="at">at =</span> <span class="fu">c</span>(area, <span class="fu">list</span>(<span class="at">time =</span> dates[<span class="dv">2</span>])),</span>
+<span>  <span class="at">title =</span> <span class="fu">format</span>(dates[<span class="dv">2</span>], <span class="st">&quot;%d %B&quot;</span>),</span>
+<span>  <span class="at">cmap =</span> <span class="st">&quot;thermal&quot;</span>,</span>
+<span>  <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">16</span>, <span class="dv">28</span>),</span>
+<span>  <span class="at">contours =</span> <span class="dv">20</span>,</span>
+<span>  <span class="at">label =</span> <span class="st">&quot;Sea surface temperature (°C)&quot;</span></span>
+<span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zstipple</span>(<span class="cf">function</span>(z) z <span class="sc">&gt;=</span> <span class="dv">24</span>, <span class="st">&quot;At least 24 °C&quot;</span>, <span class="at">spacing_mm =</span> <span class="dv">2</span>)</span>
 <span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(a1, a2,</span>
 <span>  <span class="at">strokes =</span> <span class="st">&quot;standard&quot;</span>,</span>
 <span>  <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">share =</span> <span class="cn">TRUE</span>, <span class="at">title =</span> <span class="st">&quot;The Angola–Benguela front&quot;</span>,</span>

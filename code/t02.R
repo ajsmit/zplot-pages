@@ -1,8 +1,9 @@
 # zplot version 2.1.0.9020
 # The order of observations along a transect
-library(zplot)
-
 # Keep the return journey in the table
+remotes::install_github("ajsmit/zplot", upgrade = "never", force = TRUE)
+
+library(zplot)
 library(tidyverse)
 
 # Simulated observations in sampling order
@@ -14,16 +15,31 @@ d <- tibble(
 filter(d, km == 4)
 
 # Compare the two orderings
-# A function that draws one panel
-panel <- function(a, title) {
-  zplot(a, "km", "signal",
-    type = "line", title = title, xlab = "Distance (km)",
-    ylab = "Fluorescence (relative units)"
-  ) |>
-    zmark(a$km, a$signal, "points", fill = "#B84D2F")
-}
-# Draw the original table beside the sorted copy
-fig <- zfigure(panel(d, "Sampling order"), panel(arrange(d, km), "Sorted by distance"), ncol = 2, font = 9)
+# The table in sampling order
+a <- zplot(
+  d,
+  x = "km",
+  y = "signal",
+  type = "line",
+  colour = "blue",
+  title = "Sampling order",
+  xlab = "Distance (km)",
+  ylab = "Fluorescence (relative units)"
+)
+# A copy of the table sorted by distance
+b <- zplot(
+  arrange(d, km),
+  x = "km",
+  y = "signal",
+  type = "line",
+  colour = "blue",
+  title = "Sequential order",
+  xlab = "Distance (km)",
+  ylab = "Fluorescence (relative units)"
+)
+# Place the panels one above the other and mark every observation
+fig <- zfigure(a, b, ncol = 1) |>
+  zmark(d$km, d$signal, "points", pattern = "hatch")
 
 zsave(fig, "t02.png", 176, 115, dpi = 180)
 

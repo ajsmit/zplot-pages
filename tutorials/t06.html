@@ -21,19 +21,30 @@
 <span>lon <span class="ot">&lt;-</span> nc<span class="sc">$</span>dim<span class="sc">$</span>lon<span class="sc">$</span>vals[<span class="dv">2</span>]</span>
 <span>ncdf4<span class="sc">::</span><span class="fu">nc_close</span>(nc)</span></code></pre></div>
 
-<h2>Keep latitude and depth</h2><p>The function <code>section()</code> fixes the longitude and the month with <code>index = list(lon = 2, time = i)</code>. Latitude and depth remain, and they become the two axes.</p>
+<h2>Keep latitude and depth</h2><p>We draw the section twice. In each call, <code>index</code> fixes the longitude and the month, namely <code>list(lon = 2, time = 1)</code> for January and <code>list(lon = 2, time = 7)</code> for July. Latitude and depth remain, and they become the two axes.</p>
 <p>We also add three labelled contours. Each contour joins positions that have the same temperature, so we can compare its depth in January with its depth in July. Start with a single latitude, such as 34°S, before you compare the entire section.</p>
-<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Fix the longitude and the month</span></span>
-<span>section <span class="ot">&lt;-</span> <span class="cf">function</span>(i, name) {</span>
-<span>  <span class="fu">zplot</span>(f,</span>
-<span>    <span class="at">variable =</span> <span class="st">&quot;temperature&quot;</span>,</span>
-<span>    <span class="at">index =</span> <span class="fu">list</span>(<span class="at">lon =</span> <span class="dv">2</span>, <span class="at">time =</span> i), <span class="at">title =</span> name, <span class="at">contours =</span> <span class="fu">c</span>(<span class="dv">285</span>, <span class="dv">288</span>, <span class="dv">290</span>),</span>
-<span>    <span class="at">contour_labels =</span> <span class="cn">TRUE</span>, <span class="at">label =</span> <span class="st">&quot;Potential temperature (K)&quot;</span>, <span class="at">cmap =</span> <span class="st">&quot;tide&quot;</span></span>
-<span>  )</span>
-<span>}</span>
-<span><span class="co"># The first and seventh months</span></span>
-<span>jan <span class="ot">&lt;-</span> <span class="fu">section</span>(<span class="dv">1</span>, <span class="st">&quot;January 2020&quot;</span>)</span>
-<span>jul <span class="ot">&lt;-</span> <span class="fu">section</span>(<span class="dv">7</span>, <span class="st">&quot;July 2020&quot;</span>)</span>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># January: fix the longitude and the first month</span></span>
+<span>jan <span class="ot">&lt;-</span> <span class="fu">zplot</span>(</span>
+<span>  f,</span>
+<span>  <span class="at">variable =</span> <span class="st">&quot;temperature&quot;</span>,</span>
+<span>  <span class="at">index =</span> <span class="fu">list</span>(<span class="at">lon =</span> <span class="dv">2</span>, <span class="at">time =</span> <span class="dv">1</span>),</span>
+<span>  <span class="at">title =</span> <span class="st">&quot;January 2020&quot;</span>,</span>
+<span>  <span class="at">contours =</span> <span class="fu">c</span>(<span class="dv">285</span>, <span class="dv">288</span>, <span class="dv">290</span>),</span>
+<span>  <span class="at">contour_labels =</span> <span class="cn">TRUE</span>,</span>
+<span>  <span class="at">label =</span> <span class="st">&quot;Potential temperature (K)&quot;</span>,</span>
+<span>  <span class="at">cmap =</span> <span class="st">&quot;tide&quot;</span></span>
+<span>)</span>
+<span><span class="co"># July: the same longitude and the seventh month</span></span>
+<span>jul <span class="ot">&lt;-</span> <span class="fu">zplot</span>(</span>
+<span>  f,</span>
+<span>  <span class="at">variable =</span> <span class="st">&quot;temperature&quot;</span>,</span>
+<span>  <span class="at">index =</span> <span class="fu">list</span>(<span class="at">lon =</span> <span class="dv">2</span>, <span class="at">time =</span> <span class="dv">7</span>),</span>
+<span>  <span class="at">title =</span> <span class="st">&quot;July 2020&quot;</span>,</span>
+<span>  <span class="at">contours =</span> <span class="fu">c</span>(<span class="dv">285</span>, <span class="dv">288</span>, <span class="dv">290</span>),</span>
+<span>  <span class="at">contour_labels =</span> <span class="cn">TRUE</span>,</span>
+<span>  <span class="at">label =</span> <span class="st">&quot;Potential temperature (K)&quot;</span>,</span>
+<span>  <span class="at">cmap =</span> <span class="st">&quot;tide&quot;</span></span>
+<span>)</span>
 <span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(jan, jul, <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">share =</span> <span class="cn">TRUE</span>, <span class="at">font =</span> <span class="dv">9</span>)</span>
 <span><span class="fu">print</span>(fig)</span></code></pre></div>
 

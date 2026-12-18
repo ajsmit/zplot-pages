@@ -13,17 +13,28 @@ dates <- as.Date(c("2019-11-05", "2019-11-25"))
 area <- list(lon = c(10.5, 13.5), lat = c(-18.5, -15.5))
 
 # Draw the figure at its final width
-# Draw one date
-panel <- function(i) {
-  p <- zplot(v,
-    at = c(area, list(time = dates[i])), title = format(dates[i], "%d %B"),
-    cmap = "thermal", limits = c(16, 28), contours = 20, label = "Sea surface temperature (°C)"
-  )
-  zstipple(p, function(z) z >= 24, "At least 24 °C", spacing_mm = 2)
-}
-# The same function for both dates
-a1 <- panel(1)
-a2 <- panel(2)
+# The first date, with dots on the cells at 24 °C or warmer
+a1 <- zplot(
+  v,
+  at = c(area, list(time = dates[1])),
+  title = format(dates[1], "%d %B"),
+  cmap = "thermal",
+  limits = c(16, 28),
+  contours = 20,
+  label = "Sea surface temperature (°C)"
+) |>
+  zstipple(function(z) z >= 24, "At least 24 °C", spacing_mm = 2)
+# The second date, drawn in the same way
+a2 <- zplot(
+  v,
+  at = c(area, list(time = dates[2])),
+  title = format(dates[2], "%d %B"),
+  cmap = "thermal",
+  limits = c(16, 28),
+  contours = 20,
+  label = "Sea surface temperature (°C)"
+) |>
+  zstipple(function(z) z >= 24, "At least 24 °C", spacing_mm = 2)
 fig <- zfigure(a1, a2,
   strokes = "standard",
   ncol = 2, share = TRUE, title = "The Angola–Benguela front",

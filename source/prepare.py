@@ -37,7 +37,8 @@ assert len(set(e['key'] for e in entries)) == len(entries)
 Path('source/index.json').write_text(json.dumps(entries,indent=2,ensure_ascii=False)+'\n')
 for i, lesson in enumerate(json.loads(Path("source/lessons.json").read_text()), 1):
     key = f"t{i:02}"
-    code = f"# {lesson[0]}\nlibrary(zplot)\n\n# {lesson[2]}\n{lesson[4]}\n\n# {lesson[5]}\n{lesson[7]}\n"
+    load = "" if "library(zplot)" in lesson[4] else "library(zplot)\n\n"
+    code = f"# {lesson[0]}\n{load}# {lesson[2]}\n{lesson[4]}\n\n# {lesson[5]}\n{lesson[7]}\n"
     code += f'\nzsave(fig, "{key}.png", 176, 115, dpi = 180)\n\n{comment(lesson[9])}\n{lesson[10]}\n'
     if len(lesson) > 13:
         code += '\n# Use zplot ' + version + ' for the comparisons below.\n'

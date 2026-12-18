@@ -30,7 +30,10 @@ zsave(fig, "t14.png", 176, 115, dpi = 180)
 # Estimate the volume with a concentration above 0.3, and again above 0.6, by
 # counting cells. Which volume is larger? What have we assumed about cells at
 # the edge?
+# The volume of one cell
+cell <- diff(x)[1]^3
 # Number of cells multiplied by the volume of a cell
-volume <- function(k) sum(v >= k) * diff(x)[1]^3
-print(c(low = volume(.3), high = volume(.6)))
-stopifnot(volume(.3) >= volume(.6))
+low <- sum(v >= .3) * cell
+high <- sum(v >= .6) * cell
+print(c(low = low, high = high))
+stopifnot(low >= high)

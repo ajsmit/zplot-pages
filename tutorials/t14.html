@@ -39,10 +39,13 @@
 
 <div class="callout"><h3>Do this now</h3><p>Estimate the volume with a concentration above 0.3, and again above 0.6, by counting cells. Which volume is larger? What have we assumed about cells at the edge?</p>
 
-<details><summary>Compare your answer</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Number of cells multiplied by the volume of a cell</span></span>
-<span>volume <span class="ot">&lt;-</span> <span class="cf">function</span>(k) <span class="fu">sum</span>(v <span class="sc">&gt;=</span> k) <span class="sc">*</span> <span class="fu">diff</span>(x)[<span class="dv">1</span>]<span class="sc">^</span><span class="dv">3</span></span>
-<span><span class="fu">print</span>(<span class="fu">c</span>(<span class="at">low =</span> <span class="fu">volume</span>(<span class="fl">.3</span>), <span class="at">high =</span> <span class="fu">volume</span>(<span class="fl">.6</span>)))</span>
-<span><span class="fu">stopifnot</span>(<span class="fu">volume</span>(<span class="fl">.3</span>) <span class="sc">&gt;=</span> <span class="fu">volume</span>(<span class="fl">.6</span>))</span></code></pre></div>
+<details><summary>Compare your answer</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># The volume of one cell</span></span>
+<span>cell <span class="ot">&lt;-</span> <span class="fu">diff</span>(x)[<span class="dv">1</span>]<span class="sc">^</span><span class="dv">3</span></span>
+<span><span class="co"># Number of cells multiplied by the volume of a cell</span></span>
+<span>low <span class="ot">&lt;-</span> <span class="fu">sum</span>(v <span class="sc">&gt;=</span> <span class="fl">.3</span>) <span class="sc">*</span> cell</span>
+<span>high <span class="ot">&lt;-</span> <span class="fu">sum</span>(v <span class="sc">&gt;=</span> <span class="fl">.6</span>) <span class="sc">*</span> cell</span>
+<span><span class="fu">print</span>(<span class="fu">c</span>(<span class="at">low =</span> low, <span class="at">high =</span> high))</span>
+<span><span class="fu">stopifnot</span>(low <span class="sc">&gt;=</span> high)</span></code></pre></div>
 <p>The estimated volume is 1.955 cubic units at a threshold of 0.3 and 0.529 at 0.6. The lower threshold includes more of the lens, so its volume must be larger.</p>
 <p>We count a whole cell whenever its centre is above the threshold, and leave out the whole cell when it is not. The smooth edge of the lens is therefore approximated by blocks. Repeat the calculation on a finer grid to see how much this assumption affects your estimate.</p>
 </details></div>

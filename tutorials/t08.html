@@ -19,13 +19,30 @@
 <span><span class="fu">print</span>((<span class="fu">diff</span>(lon) <span class="sc">+</span> <span class="dv">180</span>) <span class="sc">%%</span> <span class="dv">360</span> <span class="sc">-</span> <span class="dv">180</span>)</span></code></pre></div>
 
 <h2>Change the central meridian</h2><p><code>zbasemap()</code> draws an empty world map, and <code>zroute()</code> adds the route. The route is a geodesic, i.e. the shortest path between two positions on the ellipsoid that represents the shape of the Earth.</p>
-<p>The function <code>route()</code> lets us draw the map twice. The only difference is the central meridian, which is 180° in the upper panel and 0° in the lower panel.</p>
-<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Draw the same route around any central meridian</span></span>
-<span>route <span class="ot">&lt;-</span> <span class="cf">function</span>(mid, title) {</span>
-<span>  <span class="fu">zbasemap</span>(<span class="at">central_longitude =</span> mid, <span class="at">title =</span> title) <span class="sc">|&gt;</span></span>
-<span>    <span class="fu">zroute</span>(lon, lat, <span class="at">colour =</span> <span class="st">&quot;#C84927&quot;</span>, <span class="at">width =</span> <span class="fl">.65</span>)</span>
-<span>}</span>
-<span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(<span class="fu">route</span>(<span class="dv">180</span>, <span class="st">&quot;Pacific centre&quot;</span>), <span class="fu">route</span>(<span class="dv">0</span>, <span class="st">&quot;Greenwich centre&quot;</span>), <span class="at">ncol =</span> <span class="dv">1</span>, <span class="at">font =</span> <span class="dv">8</span>)</span>
+<p>We draw the map twice. The only difference between the two calls is the central meridian, which is 180° in the upper panel and 0° in the lower panel.</p>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># The route on a map centred on the Pacific</span></span>
+<span>pacific <span class="ot">&lt;-</span> <span class="fu">zbasemap</span>(</span>
+<span>  <span class="at">central_longitude =</span> <span class="dv">180</span>,</span>
+<span>  <span class="at">title =</span> <span class="st">&quot;Pacific centre&quot;</span></span>
+<span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zroute</span>(</span>
+<span>    lon,</span>
+<span>    lat,</span>
+<span>    <span class="at">colour =</span> <span class="st">&quot;#C84927&quot;</span>,</span>
+<span>    <span class="at">width =</span> <span class="fl">.65</span></span>
+<span>  )</span>
+<span><span class="co"># The same route on a map centred on Greenwich</span></span>
+<span>greenwich <span class="ot">&lt;-</span> <span class="fu">zbasemap</span>(</span>
+<span>  <span class="at">central_longitude =</span> <span class="dv">0</span>,</span>
+<span>  <span class="at">title =</span> <span class="st">&quot;Greenwich centre&quot;</span></span>
+<span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zroute</span>(</span>
+<span>    lon,</span>
+<span>    lat,</span>
+<span>    <span class="at">colour =</span> <span class="st">&quot;#C84927&quot;</span>,</span>
+<span>    <span class="at">width =</span> <span class="fl">.65</span></span>
+<span>  )</span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(pacific, greenwich, <span class="at">ncol =</span> <span class="dv">1</span>, <span class="at">font =</span> <span class="dv">8</span>)</span>
 <span><span class="fu">print</span>(fig)</span></code></pre></div>
 
 <figure><a href="../img/t08.png"><img src="../img/t08.png" alt="The shortest path between 141°E, 37°N and 125°W, 45°N on maps centred on 180° (top) and Greenwich (bottom)."></a><figcaption>Figure 1: The shortest path between 141°E, 37°N and 125°W, 45°N on maps centred on 180° (top) and Greenwich (bottom).</figcaption></figure><p>The route is continuous on the map that is centred on the Pacific. On the map centred on Greenwich, <strong>zplot</strong> splits the line at the edge. If it did not, a false line would cross the entire map.</p>
