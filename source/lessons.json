@@ -43,10 +43,10 @@
       {
         "key": "panel-colours",
         "heading": "Choose a point colour for each transect",
-        "lead": "For different colours, add the marks before combining the panels. Here `a` and `b` are the line panels returned by `zplot()`, so piping `a` or `b` into `zmark()` works just as it would directly after `zplot()`. Each circle is 6 mm across. Only the point colour changes.",
-        "code": "coloured_transects <- zfigure(\n  a |> zmark(pattern = \"hatch\", size_mm = 6, colour = \"navy\"),\n  b |> zmark(pattern = \"hatch\", size_mm = 6, colour = \"darkorange3\"),\n  ncol = 1\n)\nprint(coloured_transects)",
+        "lead": "You can give each panel a different point colour before combining the panels. Pipe each line panel into `zmark()` as you would directly after `zplot()`. If you already have the marked figure `transects`, you can change just the colours with `zedit()`. Both approaches give the same figure.",
+        "code": "from_panels <- zfigure(\n  a |> zmark(pattern = \"hatch\", size_mm = 6, colour = \"navy\"),\n  b |> zmark(pattern = \"hatch\", size_mm = 6, colour = \"darkorange3\"),\n  ncol = 1\n)\n# Or edit the marks already drawn in the preceding example\ncoloured_transects <- transects |>\n  zedit(panel = 1, mark = 1, colour = \"navy\") |>\n  zedit(panel = 2, mark = 1, colour = \"darkorange3\")\nstopifnot(identical(from_panels, coloured_transects))\nprint(coloured_transects)",
         "caption": "Simulated fluorescence along two transects. Hatched circles mark the northern samples in navy and the southern samples in dark orange. All circles are 6 mm across.",
-        "after": "",
+        "after": "Each panel has one set of point marks, so `mark = 1` selects the circles. The marks retain their 6 mm diameter, hatch pattern and sampling positions throughout both colour changes.",
         "width": 176,
         "height": 135,
         "packages": []

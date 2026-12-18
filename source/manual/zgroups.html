@@ -58,7 +58,9 @@ values. Symbols and labels follow their group names if you change the order.
 <tr><td><code id="colours">colours</code></td>
 <td>
 <p>Omit to retain the group colours and order of the panel.
-Supply named colours to set a new palette and legend order. A group
+Supply a complete named palette to set the colours and legend order.
+After setting a named palette, supply just the groups to recolour.
+The remaining groups retain their colours and positions in the key. A group
 whose colour is <code>NA</code> is not drawn and has no entry in the key, and
 <code>zgroups()</code> warns and names each such group.</p>
 </td></tr>
@@ -137,11 +139,12 @@ An earlier name supplied together with its replacement stops.</p>
 
 <pre><code class='language-R'>p &lt;- zplot(1:4, group = rep(c("A", "B"), each = 2))
 p &lt;- zgroups(p, c(A = "navy", B = "gold"))
+p &lt;- zgroups(p, c(B = "darkorange3"))
 zgroups(p, markers = TRUE,
         symbols = c(21, 23), size_mm = 4, fill = NA, marker_gap_mm = 0)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9031 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

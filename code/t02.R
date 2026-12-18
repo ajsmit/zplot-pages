@@ -85,9 +85,14 @@ transects <- zfigure(a, b, ncol = 1) |>
 zsave(transects, "lesson02-panel-marks.png", 176, 135, dpi = 215)
 
 # Choose a point colour for each transect
-coloured_transects <- zfigure(
+from_panels <- zfigure(
   a |> zmark(pattern = "hatch", size_mm = 6, colour = "navy"),
   b |> zmark(pattern = "hatch", size_mm = 6, colour = "darkorange3"),
   ncol = 1
 )
+# Or edit the marks already drawn in the preceding example
+coloured_transects <- transects |>
+  zedit(panel = 1, mark = 1, colour = "navy") |>
+  zedit(panel = 2, mark = 1, colour = "darkorange3")
+stopifnot(identical(from_panels, coloured_transects))
 zsave(coloured_transects, "lesson02-panel-colours.png", 176, 135, dpi = 215)

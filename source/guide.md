@@ -103,6 +103,23 @@ For a movie, choose which coordinates or measurements vary and which display con
 
 ## Add data, edit and compare
 
+Define the coordinates when you create a panel. Each later function can use
+those coordinates, including after you combine panels into a figure. A setting
+belongs to the object you edit. For instance, set the size and pattern of a
+point mark once and then change its colour.
+
+```r
+p <- zplot(cars, "speed", "dist")
+marked <- p |> zmark(pattern = "hatch", size_mm = 6)
+marked |> zedit(mark = 1, colour = "navy")
+```
+
+Here `mark = 1` selects the points. Their size, pattern and positions carry
+through the colour change. In a figure, add `panel = 2` to change the points
+in the second panel. For a named group palette, zplot 2.1.0.9032 also lets
+you change a single group colour. If your grouped plot is called `survey`,
+use `survey |> zgroups(c(South = "darkorange3"))` to recolour the southern group.
+
 In zplot 2.1.0.9031, a line or scatter panel supplies the observations for
 later marks, labels and intervals. In a figure, each selected panel supplies
 its coordinates, even when the column names or number of observations differ.

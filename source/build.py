@@ -386,7 +386,8 @@ for name in exports:
             sub='atlas' if key.startswith('m') else 'examples'
             related+=f'<li><a href="../{sub}/{key}.html">{esc(e["title"])}</a></li>'
     if name in ('zbands', 'zclasses', 'zdetail', 'zedit', 'zframe', 'zgroups', 'zinterval', 'zisolines', 'zline', 'zmark', 'znames', 'zprofile', 'zproject', 'ztransect', 'zroute', 'zcircle', 'zsheet', 'zsoundings', 'zsymbol'):
-        content = '<p>For the inherited arguments described here, use zplot 2.1.0.9031 or later. Install the development version with <code>remotes::install_github("ajsmit/zplot")</code>.</p>' + content
+        minimum = "2.1.0.9032" if name == "zgroups" else "2.1.0.9031"
+        content = f'<p>For the inherited arguments described here, use zplot {minimum} or later. Install the development version with <code>remotes::install_github("ajsmit/zplot")</code>.</p>' + content
     if name == 'zmark' and 'Point marks in a pipe' in content:
         related += '<li><a href="../tutorials/t02.html#panel-colours">Choose a point colour for each transect in Lesson 2</a></li>'
     if name == 'zmark' and 'Point marks in a pipe' not in content:

@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zgroups()</h1><p class="lead">Set named group colours, symbols and line types</p><p>For the inherited arguments described here, use zplot 2.1.0.9031 or later. Install the development version with <code>remotes::install_github("ajsmit/zplot")</code>.</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zgroups()</h1><p class="lead">Set named group colours, symbols and line types</p><p>For the inherited arguments described here, use zplot 2.1.0.9032 or later. Install the development version with <code>remotes::install_github("ajsmit/zplot")</code>.</p>
 
 <h3>Description</h3>
 
@@ -46,7 +46,9 @@ values. Symbols and labels follow their group names if you change the order.
 <tr><td><code id="colours">colours</code></td>
 <td>
 <p>Omit to retain the group colours and order of the panel.
-Supply named colours to set a new palette and legend order. A group
+Supply a complete named palette to set the colours and legend order.
+After setting a named palette, supply just the groups to recolour.
+The remaining groups retain their colours and positions in the key. A group
 whose colour is <code>NA</code> is not drawn and has no entry in the key, and
 <code>zgroups()</code> warns and names each such group.</p>
 </td></tr>
@@ -125,6 +127,7 @@ An earlier name supplied together with its replacement stops.</p>
 
 <pre><code class='language-R'>p &lt;- zplot(1:4, group = rep(c("A", "B"), each = 2))
 p &lt;- zgroups(p, c(A = "navy", B = "gold"))
+p &lt;- zgroups(p, c(B = "darkorange3"))
 zgroups(p, markers = TRUE,
         symbols = c(21, 23), size_mm = 4, fill = NA, marker_gap_mm = 0)
 </code></pre>
