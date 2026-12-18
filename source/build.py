@@ -225,6 +225,9 @@ for section,(title,note) in meta.items():
         extra=''
         if section=='atlas':
             extra='<div class="tools">'+download('print/'+k+'.pdf','Publication PDF')+download('print/'+k+'-A2.pdf','A2 poster PDF')+'</div><p class="fine">The first time that you run the script, it may download public data files. <a href="../design.html#sources">Data and projection notes</a></p>'
+        if k == 'earth-relief':
+            links = download('print/earth-relief.pdf','A3 poster PDF') + download('img/earth-relief-panorama.png','Panorama PNG (6000 × 2340)')
+            extra += '<div class="tools">'+links+'</div>'+markdown(Path('source/earth-relief.md').read_text())
         if k == 'projections':
             extra += markdown(Path('source/projections.md').read_text())
         if k in ('type-ticks','cape-relief','peninsula','landmarks','boundaries','arrow-shapes','connections'):

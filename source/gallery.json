@@ -583,5 +583,10 @@
     "marker-joins",
     "Joining lines to symbols",
     "Simulated water temperatures at two depths, with a value every 15 minutes and a symbol every three hours"
+  ],
+  [
+    "earth-relief",
+    "Earth in relief",
+    "An A3 panorama of the continents and ocean floor with an elevation profile along 23.25°S"
   ]
 ]
