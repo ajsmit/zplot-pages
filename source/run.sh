@@ -25,6 +25,7 @@ for file in "$@"; do
       mv "$work/agulhas-ring.apng" img/
       unset ZPLOT_RING_MOVIE
     fi
+    if test "$key" = earth-relief; then mv "$work"/earth-relief-panorama.png img/; fi
     if test "$key" = rift; then mv "$work"/rift-{A,B,C}.png img/; fi
     if test "$key" = peninsula; then mv "$work"/cape-{height,coast,city,plan,scale}.png img/; fi
     for extra in "$work"/lesson*.png; do
