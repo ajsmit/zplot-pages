@@ -3,6 +3,9 @@
 library(zplot)
 
 # Make a tilted lens
+# zvolume() comes from the zplot3d package
+library(zplot3d)
+
 # Positions along each axis
 x <- seq(-2, 2, length.out = 33)
 # Squared distance from the centre, with a tilt along y
