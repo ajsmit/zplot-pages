@@ -4,14 +4,16 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zbands()</h1><p class="lead">Fill the intervals between contours</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zbands()</h1><p class="lead">Fill the intervals between contours</p><p>For the inherited arguments described here, use zplot 2.1.0.9031 or later. Install the development version with <code>remotes::install_github("ajsmit/zplot")</code>.</p>
 
 <h3>Description</h3>
 
 <p>A value equal to a break belongs to the higher band. A closed upper
 endpoint belongs to the last band. Pointed ends mark open intervals.
 With a shared key, automatic
-breaks use the combined colour limits of all panels.
+breaks use the combined colour limits of all panels. On a banded field,
+omit <code>breaks</code>, <code>bins</code> and <code>binwidth</code> to retain the existing intervals,
+colours and ticks while editing the key or its rendering.
 </p>
 
 
@@ -26,7 +28,8 @@ breaks use the combined colour limits of all panels.
   render = c("vector", "raster"),
   spacing = c("uniform", "proportional"),
   extend = c("both", "neither", "min", "max"),
-  ticks = NULL
+  ticks = NULL,
+  ...
 )
 </code></pre>
 
@@ -76,6 +79,10 @@ intervals by their widths (<code>"proportional"</code>). Open ends have equal ca
 <td>
 <p>Optional increasing subset of breaks to label on the key.
 Name the values for custom labels. Every boundary retains a tick.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 

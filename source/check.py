@@ -109,8 +109,11 @@ for archive in Path('.').glob('*.zip'):
         for item in z.namelist():
             assert Path('source' if item.endswith('.sh') else 'code',item).read_bytes()==z.read(item)
 exports = Path('source/exports.txt').read_text().splitlines()
+minimum_version = json.loads(Path("source/script-versions.json").read_text())
 for script in Path("code").glob("*.R"):
-    assert script.read_text().startswith(f"# zplot version {version}\n"), script
+    expected = (f"# Requires zplot {minimum_version[script.stem]} or later" if script.stem in minimum_version
+                else f"# zplot version {version}")
+    assert script.read_text().splitlines()[0] == expected, script
     assert "zpanels(" not in script.read_text(), script
 assert {p.stem for p in Path("reference").glob("*.html")} == set(exports) | {"index"}
 assert all(any(link.endswith("strokes.html") for link in page.links)

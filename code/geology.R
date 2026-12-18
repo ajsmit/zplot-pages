@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9020
+# Requires zplot 2.1.0.9031 or later
 # Groundwater on two sides of a fault
 # Can we interpolate water levels across a fault? We simulate a survey in which
 # the water level changes abruptly at the fault. One map ignores the fault, and
@@ -108,7 +108,7 @@ section <- zplot(
     c(x, rev(x)), c(ground(x), rep(30, length(x))), "polygon",
     colour = NA, fill = "#D9CBA866" # The last two digits make the fill transparent
   ) |>
-  zmark(x, ground(x), "line", colour = "#493D31", width = 0.48) |>
+  zmark(type = "line", colour = "#493D31", width = 0.48) |>
   # The fault
   zline(
     rep(fault(120), 2), c(30, ground(fault(120))), "boundary",

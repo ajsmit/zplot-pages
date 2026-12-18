@@ -43,7 +43,8 @@ Selection is for scientific illustration only. Never use for navigation.
   size = 8,
   colour = "#102F45",
   halo = "#FFFFFFE0",
-  source_crs = NULL
+  source_crs = NULL,
+  ...
 )
 </code></pre>
 
@@ -57,8 +58,9 @@ Selection is for scientific illustration only. Never use for navigation.
 </td></tr>
 <tr><td><code id="x">x</code>, <code id="y">y</code></td>
 <td>
-<p>Coordinates in the map input system. Alternatively supply an
-sf point table as x, omit y and name the depth column.</p>
+<p>Coordinates in the map input system. Omit both to use paired observations
+on a map or one set of plotted stations. For an sf point table, supply
+the table as <code>x</code>, omit <code>y</code> and name the depth column.</p>
 </td></tr>
 <tr><td><code id="depth">depth</code></td>
 <td>
@@ -97,6 +99,10 @@ sf point table as x, omit y and name the depth column.</p>
 <p>Reference system of numeric positions. Omit for map
 coordinates or spatial objects with a recorded reference.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -114,7 +120,7 @@ millimetres and reasons for omission. Use <code>zenlarge()</code> to compare are
 zsoundings(p, c(2, 3), c(2, 4), c(9.1, 12.6), datum="Mean sea level")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9031 ]</div></main>
 
 </div>
 </body></html>

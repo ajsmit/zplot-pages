@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9020
+# Requires zplot 2.1.0.9031 or later
 # USGS 3DEP, ME MidCoast 2021, and USGS SIR 2009-5120, Tables 1, 5F-1 and 5G-1.
 library(zplot)
 library(sf)
@@ -33,7 +33,7 @@ angle <- atan2(north[, 1], north[, 2]) * 180 / pi
 axis <- xy[1, ] - xy[2, ]
 axis <- axis / sqrt(sum(axis^2))
 route <- rbind(xy[2, ] - 35 * axis, xy[1, ] + 42 * axis)
-terrain <- zprofile(map, route[, 1], route[, 2], spacing = 1, datum = "NAVD 88")
+terrain <- zprofile(map, route, spacing = 1, datum = "NAVD 88")
 
 # Acoustic logs. Retain rows classified as Fracture.
 obs <- read.table(text = "hole depth below_ft direction dip

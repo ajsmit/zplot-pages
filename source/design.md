@@ -74,7 +74,7 @@ The standard data line is 0.40 mm wide. Navy, Crimson and Graphite use a black l
 
 ## Installation
 
-These examples use **zplot 2.1.0.9020**, the development build. The [stable examples](https://github.com/ajsmit/zplot-pages/tree/v2.1.0) and [stable package](https://github.com/ajsmit/zplot/releases/tag/v2.1.0) share a version tag. If you have access to the private package repository, the following commands install the release. Run the commands in a fresh R session.
+The site documents **zplot 2.1.0.9020**. Scripts that use newer features give their minimum version on the first line. For those scripts, install the current development version with `remotes::install_github("ajsmit/zplot")`. The [stable examples](https://github.com/ajsmit/zplot-pages/tree/v2.1.0) and [stable package](https://github.com/ajsmit/zplot/releases/tag/v2.1.0) share a version tag. If you have access to the private package repository, the following commands install the release. Run the commands in a fresh R session.
 
 ```r
 install.packages(c("remotes", "Rcpp"))

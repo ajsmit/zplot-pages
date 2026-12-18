@@ -4,13 +4,15 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zclasses()</h1><p class="lead">Give each field code a colour and a label</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zclasses()</h1><p class="lead">Give each field code a colour and a label</p><p>For the inherited arguments described here, use zplot 2.1.0.9031 or later. Install the development version with <code>remotes::install_github("ajsmit/zplot")</code>.</p>
 
 <h3>Description</h3>
 
 <p>Match numeric values to a fixed key in the supplied order. The same key
 can include classes absent from a regional view. Missing cells retain the
 missing colour from <code>zplot()</code>. Class codes remain available to mask functions.
+To edit an existing key, omit <code>colours</code> and name the settings to change.
+Colours, labels and groups follow their codes if you reorder <code>values</code>.
 </p>
 
 
@@ -21,7 +23,8 @@ missing colour from <code>zplot()</code>. Class codes remain available to mask f
   colours,
   values = seq_along(colours),
   labels = names(colours),
-  groups = NULL
+  groups = NULL,
+  ...
 )
 </code></pre>
 
@@ -49,6 +52,10 @@ missing colour from <code>zplot()</code>. Class codes remain available to mask f
 <td>
 <p>Optional group name for each code. Each run starts a new
 column in the key. Narrow figures wrap columns onto additional rows.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 

@@ -31,20 +31,25 @@ through <code>contours</code> in <code>zplot()</code>.
 
 <pre><code class='language-R'>zisolines(
   plot,
-  field,
+  field = plot,
   levels = NULL,
   label = NULL,
   units = NULL,
-  index = NULL,
+  index_contours = NULL,
   labels = TRUE,
   colour = "#263843",
-  line = c("solid", "dashed", "dotted"),
-  width = NULL,
-  index_width = NULL,
+  linetype = c("solid", "dashed", "dotted"),
+  width_mm = NULL,
+  index_width_mm = NULL,
   size = 7,
   interpolate = c("source", "display"),
   source_crs = NULL,
-  key = TRUE
+  key = TRUE,
+  line = NULL,
+  width = NULL,
+  index_width = NULL,
+  index = NULL,
+  ...
 )
 </code></pre>
 
@@ -61,11 +66,13 @@ ordinary axes.</p>
 <td>
 <p>A two-dimensional field from <code>zplot()</code>, or a data frame of
 supplied paths with numeric columns <code>level</code>, <code>x</code> and <code>y</code>. An optional <code>id</code>
-column separates lines of the same level.</p>
+column separates lines of the same level. Omit <code>field</code> to draw isolines
+of the displayed field. Each selected field supplies its values in a figure.</p>
 </td></tr>
 <tr><td><code id="levels">levels</code></td>
 <td>
-<p>Distinct levels in the units of <code>field</code>. Optional for paths.</p>
+<p>Distinct levels in the units of <code>field</code>. Omit to use the contour levels of a field
+or the levels present in a table of paths.</p>
 </td></tr>
 <tr><td><code id="label">label</code></td>
 <td>
@@ -75,9 +82,11 @@ column separates lines of the same level.</p>
 <td>
 <p>Units of the levels. Defaults to the units of <code>field</code>.</p>
 </td></tr>
-<tr><td><code id="index">index</code></td>
+<tr><td><code id="index_contours">index_contours</code></td>
 <td>
-<p>Levels drawn with heavier lines and labels.</p>
+<p>Levels drawn with heavier lines and labels, as
+<code>index_contours</code> in <code>zplot()</code>. The name <code>index</code> is kept for positions
+along an array dimension in <code>zplot()</code>.</p>
 </td></tr>
 <tr><td><code id="labels">labels</code></td>
 <td>
@@ -88,14 +97,14 @@ vector with one label per level or a function of the levels.</p>
 <td>
 <p>One line colour, or one per level.</p>
 </td></tr>
-<tr><td><code id="line">line</code></td>
+<tr><td><code id="linetype">linetype</code></td>
 <td>
-<p>Line type, namely <code>"solid"</code>, <code>"dashed"</code> or <code>"dotted"</code>.</p>
+<p>Line type, namely <code>"solid"</code>, <code>"dashed"</code> or <code>"dotted"</code>, or the
+R code 1, 2 or 3.</p>
 </td></tr>
-<tr><td><code id="width">width</code>, <code id="index_width">index_width</code></td>
+<tr><td><code id="width_mm">width_mm</code>, <code id="index_width_mm">index_width_mm</code></td>
 <td>
-<p>Line widths in points of 1/96 inch, as in
-<code>zplot_appearance()</code>. The defaults follow the stroke profile.</p>
+<p>Line widths in mm. The defaults follow the stroke profile.</p>
 </td></tr>
 <tr><td><code id="size">size</code></td>
 <td>
@@ -116,6 +125,17 @@ receives supplied paths or projected coordinates without a recorded system.</p>
 <p>Draw a key for visible levels with the quantity and units.
 A crop can remove levels from the key. With several line
 colours, the key pairs each requested level with its line sample.</p>
+</td></tr>
+<tr><td><code id="line">line</code>, <code id="width">width</code>, <code id="index_width">index_width</code>, <code id="index">index</code></td>
+<td>
+<p>Earlier names for <code>linetype</code>, <code>width_mm</code>,
+<code>index_width_mm</code> and <code>index_contours</code>. The earlier widths are in points of
+1/96 inch. They still work, with a warning. An earlier name supplied
+together with its replacement stops.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 
@@ -143,10 +163,11 @@ Combining different grids can leave isolated values surrounded by gaps.
 
 <pre><code class='language-R'>sst &lt;- zplot(volcano, label = "Temperature")
 height &lt;- zplot(t(apply(volcano, 1, rev)), label = "Height", units = "m")
+height |&gt; zisolines(levels = c(120, 140, 160))
 zisolines(sst, height, seq(100, 180, 20))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9031 ]</div></main>
 
 </div>
 </body></html>

@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9020
+# Requires zplot 2.1.0.9031 or later
 # Waterways of the lower Amazon
 # Trace the main channel from the confluence near Manaus to the Atlantic. All of
 # the rivers are drawn with the same line width, although the amount of water
@@ -14,8 +14,7 @@ p <- zbasemap(projection = "mercator", extent = c(-66, -46, -9, 4), coast = FALS
     width_mm = c(rivers = .37)
   ) |>
   zsymbol(c(-60.02, -54.71, -48.49, -51.07), c(-3.12, -2.44, -1.46, .03), "station", 2.4, fill = "#B94221") |>
-  znames(c(-60.02, -54.71, -48.49, -51.07), c(-3.12, -2.44, -1.46, .03),
-    c("Manaus", "Santarém", "Belém", "Macapá"),
+  znames(labels = c("Manaus", "Santarém", "Belém", "Macapá"),
     size = 11, offset = matrix(rep(c(0, 5), 4), ncol = 2, byrow = TRUE)
   ) |>
   zframe(interval = 1, label_interval = 4, width_mm = .8)

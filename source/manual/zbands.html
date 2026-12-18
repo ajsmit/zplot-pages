@@ -23,7 +23,9 @@ function processMathHTML() {
 <p>A value equal to a break belongs to the higher band. A closed upper
 endpoint belongs to the last band. Pointed ends mark open intervals.
 With a shared key, automatic
-breaks use the combined colour limits of all panels.
+breaks use the combined colour limits of all panels. On a banded field,
+omit <code>breaks</code>, <code>bins</code> and <code>binwidth</code> to retain the existing intervals,
+colours and ticks while editing the key or its rendering.
 </p>
 
 
@@ -38,7 +40,8 @@ breaks use the combined colour limits of all panels.
   render = c("vector", "raster"),
   spacing = c("uniform", "proportional"),
   extend = c("both", "neither", "min", "max"),
-  ticks = NULL
+  ticks = NULL,
+  ...
 )
 </code></pre>
 
@@ -89,6 +92,10 @@ intervals by their widths (<code>"proportional"</code>). Open ends have equal ca
 <p>Optional increasing subset of breaks to label on the key.
 Name the values for custom labels. Every boundary retains a tick.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -120,7 +127,7 @@ with <code>zfigure(p)$panels[[1]]$band_scale</code>.
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9031 ]</div></main>
 
 </div>
 </body></html>

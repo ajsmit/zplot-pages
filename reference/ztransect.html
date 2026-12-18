@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>ztransect()</h1><p class="lead">Sample a field along a transect</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>ztransect()</h1><p class="lead">Sample a field along a transect</p><p>For the inherited arguments described here, use zplot 2.1.0.9031 or later. Install the development version with <code>remotes::install_github("ajsmit/zplot")</code>.</p>
 
 <h3>Description</h3>
 
@@ -25,7 +25,8 @@
   at = list(),
   index = list(),
   depth = "depth",
-  bottom = NULL
+  bottom = NULL,
+  ...
 )
 </code></pre>
 
@@ -42,7 +43,9 @@ depth section. Supply at least two stations in order along the route.</p>
 <td>
 <p>Positions in traversal order. To reuse a route, supply a matrix,
 a table with x, y and optional station identifiers or a section as x.
-Omit y. Mark the resulting section on the map with <code>zmark()</code>.</p>
+Omit y. Mark the resulting section on the map with <code>zmark()</code>.
+Omit both to sample a single route drawn with <code>zroute()</code> or a transect
+drawn with <code>zline(type = "transect")</code> on the field.</p>
 </td></tr>
 <tr><td><code id="method">method</code></td>
 <td>
@@ -66,6 +69,10 @@ the source has a time axis. The horizontal coordinates can be oblique.</p>
 <td>
 <p>Optional positive-down bottom depth at each station, in the
 depth coordinate units. Missing bottom depths mask the entire column.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 

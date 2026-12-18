@@ -103,6 +103,20 @@ For a movie, choose which coordinates or measurements vary and which display con
 
 ## Add data, edit and compare
 
+In zplot 2.1.0.9031, a line or scatter panel supplies the observations for
+later marks, labels and intervals. In a figure, each selected panel supplies
+its coordinates, even when the column names or number of observations differ.
+
+```r
+p <- zplot(cars, "speed", "dist", type = "scatter")
+p |> zmark(pattern = "hatch", size_mm = 6)
+p |> znames(labels = rownames(cars))
+```
+
+On a field, supply the station positions once with `zsymbol()`. If the field
+has one set of point positions, `znames(labels = ...)` can label those
+stations. Supply coordinates for a subset or when several sets are present.
+
 | Task | Choice |
 | --- | --- |
 | Add georeferenced data | Use `zlayer()` for a table with `source_crs` or a spatial object. Use `zmark()` for panel coordinates. |
@@ -1355,7 +1369,7 @@ Can we interpolate groundwater levels across a fault? The [simulated groundwater
 In the [Howard Mountain workshop](https://ajsmit.github.io/zplot-pages/gallery/howard.html) we project two inclined boreholes onto the same line used to sample terrain. The terrain grid and both collar elevations refer to the North American Vertical Datum of 1988 (NAVD 88). A grid cell represents a finite area. Its elevation can differ from the survey measurement at the collar. Keep both elevations.
 
 ```r
-terrain <- zprofile(map, route[, 1], route[, 2], spacing = 1, datum = "NAVD 88")
+terrain <- zprofile(map, route, spacing = 1, datum = "NAVD 88")
 section <- zsection(holes, structures = obs, surface = terrain, trace_m = 4)
 zsheet(map, "Fractures beneath Howard Mountain", profile = section, profile_mm = 116)
 ```

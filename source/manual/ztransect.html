@@ -37,7 +37,8 @@ function processMathHTML() {
   at = list(),
   index = list(),
   depth = "depth",
-  bottom = NULL
+  bottom = NULL,
+  ...
 )
 </code></pre>
 
@@ -54,7 +55,9 @@ depth section. Supply at least two stations in order along the route.</p>
 <td>
 <p>Positions in traversal order. To reuse a route, supply a matrix,
 a table with x, y and optional station identifiers or a section as x.
-Omit y. Mark the resulting section on the map with <code>zmark()</code>.</p>
+Omit y. Mark the resulting section on the map with <code>zmark()</code>.
+Omit both to sample a single route drawn with <code>zroute()</code> or a transect
+drawn with <code>zline(type = "transect")</code> on the field.</p>
 </td></tr>
 <tr><td><code id="method">method</code></td>
 <td>
@@ -79,6 +82,10 @@ the source has a time axis. The horizontal coordinates can be oblique.</p>
 <p>Optional positive-down bottom depth at each station, in the
 depth coordinate units. Missing bottom depths mask the entire column.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -96,7 +103,7 @@ of sampling support in <code>coverage</code>. Both procedures retain gaps.
 <pre><code class='language-R'>ztransect(zplot(volcano), 2:6, 3:7, method = "bilinear")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9031 ]</div></main>
 
 </div>
 </body></html>

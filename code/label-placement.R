@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9020
+# Requires zplot 2.1.0.9031 or later
 # A simulated pressure low south-west of Iceland. All weather values are synthetic.
 library(zplot)
 
@@ -40,7 +40,7 @@ places <- subset(maps::world.cities, country.etc == "Iceland" &
 offset <- matrix(NA_real_, nrow(places), 2)
 offset[places$name == "Reykjavik", ] <- c(4, -12)
 p <- zsymbol(p, places$long, places$lat, "station", size = 2.6, fill = "#B23420") |>
-  znames(places$long, places$lat, places$name, offset = offset, size = 9, leader = TRUE)
+  znames(labels = places$name, offset = offset, size = 9, leader = TRUE)
 fig <- zfigure(p,
   title = "A low south-west of Iceland", font = 11,
   caption = "Simulated pressure and wind (knots). Coastline from Natural Earth. Towns from maps."

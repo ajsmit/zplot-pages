@@ -78,8 +78,7 @@ p <- zbasemap(projection="mercator", extent=c(-66,-46,-9,4), coast=FALSE, gratic
     colours=c(land="#F5F0DE",rivers="#076988",lakes="#57A8BC",ocean="#C2E6ED",coast="#3B7475"),
     width_mm=c(rivers=.37)) |>
   zsymbol(c(-60.02,-54.71,-48.49,-51.07),c(-3.12,-2.44,-1.46,.03),"station",2.4,fill="#B94221") |>
-  znames(c(-60.02,-54.71,-48.49,-51.07),c(-3.12,-2.44,-1.46,.03),
-         c("Manaus","Santarém","Belém","Macapá"),size=11,offset=matrix(rep(c(0,5),4),ncol=2,byrow=TRUE)) |>
+  znames(labels=c("Manaus","Santarém","Belém","Macapá"),size=11,offset=matrix(rep(c(0,5),4),ncol=2,byrow=TRUE)) |>
   zframe(interval=1,label_interval=4,width_mm=.8)
 fig <- zfigure(p,title="Waterways of the lower Amazon",font=12,
   subtitle="05    /    Channels, lakes and selected cities in northern Brazil",
@@ -125,7 +124,7 @@ p <- zbasemap(projection="robinson",extent=c(-95,47,-50,80),central_longitude=-2
 for (i in seq_along(lon))
   p <- zcircle(p,lon[i],lat[i],1000,colour="#B04024",width=.55)
 p <- zsymbol(p,lon,lat,"station",2.6,fill="white") |>
-  znames(lon,lat,town,size=9,offset=matrix(rep(c(0,4),6),ncol=2,byrow=TRUE))
+  znames(labels=town,size=9,offset=matrix(rep(c(0,4),6),ncol=2,byrow=TRUE))
 fig <- zfigure(p,title="A thousand kilometres from shore",font=12,
   subtitle="08    /    A common distance from six Atlantic cities",
   caption="Red circles mark 1,000 km from approximate city centres on WGS84. Natural Earth, 1:50 million. Robinson projection centred on 24°W.")

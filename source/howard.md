@@ -15,7 +15,7 @@ The published borehole coordinates use the North American Datum of 1983 (NAD83).
 We extend the line through both collars by 35 m at the southern end and 42 m at the northern end. Check the coordinates before sampling. The terrain and survey elevations refer to the North American Vertical Datum of 1988 (NAVD 88).
 
 ```r
-terrain <- zprofile(map, route[, 1], route[, 2], spacing = 1, datum = "NAVD 88")
+terrain <- zprofile(map, route, spacing = 1, datum = "NAVD 88")
 head(terrain$transect)
 ```
 

@@ -85,6 +85,8 @@ def scriptbox(k,script,alt,extra=''):
     deps=depends(text)
     if k == 'latex-maths': deps.append('latex2exp')
     req = 'You will also need '+esc(', '.join(deps))+'. ' if deps else ''
+    if text.startswith("# Requires zplot "):
+        req = esc(text.splitlines()[0][2:]) + '. Install the development version with <code>remotes::install_github("ajsmit/zplot")</code>. ' + req
     return picture(k,alt)+extra+f'''<div class="tools">{download(path)}{download('img/'+k+'.png','PNG')}</div>
 <details id="code"><summary>Show R code</summary>{code(text)}</details>
 <p class="fine">{req}The script saves the figure in your working directory. See <a href="@root/design.html#installation">installation and optional packages</a>.</p>
@@ -383,6 +385,10 @@ for name in exports:
         if name in functions(Path(f'code/{key}.R').read_text()):
             sub='atlas' if key.startswith('m') else 'examples'
             related+=f'<li><a href="../{sub}/{key}.html">{esc(e["title"])}</a></li>'
+    if name in ('zbands', 'zclasses', 'zdetail', 'zedit', 'zframe', 'zgroups', 'zinterval', 'zisolines', 'zline', 'zmark', 'znames', 'zprofile', 'zproject', 'ztransect', 'zroute', 'zcircle', 'zsheet', 'zsoundings', 'zsymbol'):
+        content = '<p>For the inherited arguments described here, use zplot 2.1.0.9031 or later. Install the development version with <code>remotes::install_github("ajsmit/zplot")</code>.</p>' + content
+    if name == 'zmark' and 'Point marks in a pipe' in content:
+        related += '<li><a href="../tutorials/t02.html#panel-colours">Choose a point colour for each transect in Lesson 2</a></li>'
     if name == 'zmark' and 'Point marks in a pipe' not in content:
         content += markdown(Path('source/zmark-points.md').read_text())
     if name in ('zmark', 'zstrokes', 'zdraw'):

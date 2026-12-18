@@ -26,7 +26,7 @@ function processMathHTML() {
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zedit(plot, ..., panel = 1, layer = NULL, mark = NULL)
+<pre><code class='language-R'>zedit(plot, ..., panel, layer = NULL, mark = NULL)
 </code></pre>
 
 
@@ -39,14 +39,28 @@ function processMathHTML() {
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Named replacements for existing settings. For continuous fields
+<p>Named replacements for existing settings. For a mark use the
+argument names of <code>zmark()</code>, such as <code>size_mm</code>, <code>width_mm</code>, <code>linetype</code> and
+<code>offset_mm</code>, and for a layer those of <code>zlayer()</code>. The line and arrow
+options of <code>zmark()</code> (<code>head</code>, <code>arrow_at</code>, <code>shorten_mm</code>, <code>decoration</code>,
+<code>amplitude_mm</code>, <code>pitch_mm</code> and <code>bend</code>) can be added to an existing mark;
+<code>path</code> and <code>control</code> need a new mark. New positions of a mark
+are in data units, namely angle and radius on a polar panel. An edited
+mark passes the checks of <code>zmark()</code>. For continuous fields
 use the same <code>cmap</code> as <code>zplot()</code> or its alias <code>palette</code>. Supply <code>contours</code>
-and optional contour settings as in <code>zplot()</code> to redraw the levels.
-Use <code>contours = NULL</code> to remove the lines.</p>
+and optional contour settings as in <code>zplot()</code> to redraw the levels. New
+levels keep the colour, widths, label size and automatic labels of the
+earlier lines. Omit <code>contours</code> to change the appearance of existing levels.
+When setting new levels, supply their index contours and labels.
+Use <code>contours = NULL</code> to remove the lines. A title is one string or
+expression. The title of the measured quantity shows the declared units.</p>
 </td></tr>
 <tr><td><code id="panel">panel</code></td>
 <td>
-<p>Panel number or path. A figure defaults to its main panels or active target.</p>
+<p>Panel number or path. Without <code>panel</code>, a single panel is
+edited directly, and a figure is edited in all of its main panels or in
+the views stored by <code>ztarget()</code>. <code>panel</code> applies to this call alone and
+stores no selection, whereas <code>ztarget()</code> stores the selection for later edits.</p>
 </td></tr>
 <tr><td><code id="layer">layer</code>, <code id="mark">mark</code></td>
 <td>
@@ -66,7 +80,7 @@ Use <code>contours = NULL</code> to remove the lines.</p>
 <pre><code class='language-R'>zedit(zplot(volcano), title = "Elevation")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9031 ]</div></main>
 
 </div>
 </body></html>

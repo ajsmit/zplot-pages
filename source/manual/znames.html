@@ -35,14 +35,14 @@ labels. Check fixed placements on the final figure.
   labels,
   kind = "settlement",
   priority = 1,
-  offset = NULL,
+  offset_mm = NULL,
   size = 8,
   leader = NULL,
   id = NULL,
   colour = NULL,
   halo = "white",
   source_crs = NULL,
-  offset_mm = NULL
+  ...
 )
 </code></pre>
 
@@ -56,7 +56,8 @@ labels. Check fixed placements on the final figure.
 </td></tr>
 <tr><td><code id="x">x</code>, <code id="y">y</code></td>
 <td>
-<p>Coordinates. For maps, supply an sf table as <code>x</code> and omit <code>y</code>.
+<p>Omit both to use the paired positions of a series or a single set of
+point marks on a field. For maps, supply an sf table as <code>x</code> and omit <code>y</code>.
 Supply point features or polygons. Each polygon label starts inside
 the largest part in the projected map plane. With GEOS 3.9 or later,
 zplot tries the centre of the largest inscribed circle first. With
@@ -64,7 +65,7 @@ older libraries zplot uses a point on the surface. A long name can extend
 beyond a boundary. On a map made with <code>zmap()</code> or <code>zbasemap()</code>, split
 polygons at the projection cut before labelling. For automatic placement
 the label stays centred on the polygon unless you set <code>leader = TRUE</code>.
-Use <code>offset</code> to refine the final position.</p>
+Use <code>offset_mm</code> to refine the final position.</p>
 </td></tr>
 <tr><td><code id="labels">labels</code></td>
 <td>
@@ -83,16 +84,11 @@ bars and north arrows. Inspect fixed labels and custom overlays visually.</p>
 Higher values take precedence. Among equally ranked polygons with
 automatic leaders, crowded groups receive space first.</p>
 </td></tr>
-<tr><td><code id="offset">offset</code></td>
-<td>
-<p>Optional two-column matrix of x and y displacements in
-millimetres. Use missing pairs for automatic placement.</p>
-</td></tr>
 <tr><td><code id="offset_mm">offset_mm</code></td>
 <td>
 <p>Displacement in millimetres. A numeric pair applies to every
-name. A matrix follows the row and identifier rules for <code>offset</code>.
-Version 2.1.0.9021 added this argument. Use one spelling per call.</p>
+name. A two-column matrix gives x and y displacements by row, with missing
+pairs for automatic placement. Earlier scripts with <code>offset</code> still run.</p>
 </td></tr>
 <tr><td><code id="size">size</code></td>
 <td>
@@ -102,12 +98,15 @@ Version 2.1.0.9021 added this argument. Use one spelling per call.</p>
 <td>
 <p>Draw a line from the position to the label. By default only
 fixed offsets have leaders. Set <code>TRUE</code> to try more distant positions
-for automatic labels. Supply one logical value or one per label.</p>
+for automatic labels. Supply one logical value or one per label.
+An automatic label without a leader is placed where its own position is
+nearer than every other plotted station. Where no such place is free, the
+label takes a leader to its position.</p>
 </td></tr>
 <tr><td><code id="id">id</code></td>
 <td>
 <p>Optional column of unique feature identifiers in an sf table.
-Name the rows of <code>offset</code> by identifier to adjust selected labels.</p>
+Name the rows of <code>offset_mm</code> by identifier to adjust selected labels.</p>
 </td></tr>
 <tr><td><code id="colour">colour</code>, <code id="halo">halo</code></td>
 <td>
@@ -117,6 +116,10 @@ Name the rows of <code>offset</code> by identifier to adjust selected labels.</p
 <td>
 <p>Reference system of numeric positions. Omit for map
 coordinates or spatial objects with a recorded reference.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 
@@ -136,7 +139,7 @@ coordinates or spatial objects with a recorded reference.</p>
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9031 ]</div></main>
 
 </div>
 </body></html>

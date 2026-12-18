@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9020
+# Requires zplot 2.1.0.9031 or later
 # A coastal survey
 # A chart with a survey route, four stations and a buoy on the Agulhas Bank. The
 # observations are simulated.
@@ -40,10 +40,10 @@ map <- zbasemap(
 # Add the observations
 map <- map |>
   zroute(stations$lon, stations$lat, colour = "#AA4727", width = 0.4) |>
-  zsymbol(stations$lon, stations$lat, "station", size = 2.6, fill = "#F9B351") |>
+  zsymbol(symbol = "station", size_mm = 2.6, fill = "#F9B351") |>
   # Place the letters 3.1 mm above the stations
   zmark(
-    stations$lon, stations$lat, "text",
+    type = "text",
     text = stations$name, size = 7, offset = c(0, 3.1)
   ) |>
   zsymbol(17.4, -32.4, "buoy", size = 3, fill = "white") |>

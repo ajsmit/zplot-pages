@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zsheet()</h1><p class="lead">Print a topographic map with a metric scale and optional detail</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zsheet()</h1><p class="lead">Print a topographic map with a metric scale and optional detail</p><p>For the inherited arguments described here, use zplot 2.1.0.9031 or later. Install the development version with <code>remotes::install_github("ajsmit/zplot")</code>.</p>
 
 <h3>Description</h3>
 
@@ -22,7 +22,7 @@ For A3 portrait use <code>zsave(sheet, "map.pdf", 297, 420)</code>.
 
 <pre><code class='language-R'>zsheet(
   plot,
-  title,
+  title = plot$title,
   subtitle = "",
   caption = "",
   key = NULL,
@@ -36,7 +36,8 @@ For A3 portrait use <code>zsave(sheet, "map.pdf", 297, 420)</code>.
   ticks = NULL,
   profile = NULL,
   profile_mm = NULL,
-  independent = FALSE
+  independent = FALSE,
+  ...
 )
 </code></pre>
 
@@ -50,7 +51,8 @@ For A3 portrait use <code>zsave(sheet, "map.pdf", 297, 420)</code>.
 </td></tr>
 <tr><td><code id="title">title</code>, <code id="subtitle">subtitle</code></td>
 <td>
-<p>Heading and optional regional description.</p>
+<p>Heading and optional regional description. The heading
+defaults to the title of the main map.</p>
 </td></tr>
 <tr><td><code id="caption">caption</code></td>
 <td>
@@ -70,7 +72,8 @@ layers the key shows the continuous field scale before shading.</p>
 <tr><td><code id="box">box</code></td>
 <td>
 <p>Left, bottom, width and height of the inset map, in mm from the
-lower left corner of the main map. Allow a further 9 mm for the heading.</p>
+lower left corner of the main map. Allow a further 9 mm for the heading.
+<code>zinset()</code> takes its <code>box</code> as fractions of the host panel.</p>
 </td></tr>
 <tr><td><code id="inset_title">inset_title</code></td>
 <td>
@@ -86,7 +89,9 @@ lower left corner of the main map. Allow a further 9 mm for the heading.</p>
 </td></tr>
 <tr><td><code id="scale">scale</code></td>
 <td>
-<p>Optional scale denominator, e.g. 75000. The exported sheet
+<p>Optional scale denominator in full, e.g. 75000 for 1:75 000.
+The Natural Earth editions of <code>zearth_data()</code> are stated in millions, and
+a value of 10, 50 or 110 here gives a warning. The exported sheet
 must accommodate the requested map size. Without a denominator the
 map fits the available space.</p>
 </td></tr>
@@ -112,6 +117,10 @@ The default reserves a quarter of the available map height.</p>
 <td>
 <p>Set TRUE for a separate profile survey. The caption
 identifies the independent source. Both panels must share a projected CRS.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 

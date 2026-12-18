@@ -41,11 +41,15 @@ the same edition and source data remain unchanged.
 </td></tr>
 <tr><td><code id="width_mm">width_mm</code></td>
 <td>
-<p>Intended map width.</p>
+<p>Intended width of the printed map in millimetres, from which
+the edition is chosen. Omit the width when you specify <code>scale</code>. In <code>zmark()</code> and <code>zlayer()</code> the same name is a
+stroke width.</p>
 </td></tr>
 <tr><td><code id="scale">scale</code></td>
 <td>
-<p>Optional 10, 50 or 110 million edition.</p>
+<p>Optional Natural Earth edition, namely the denominator of the
+map scale in millions (10, 50 or 110), as in <code>zearth_data()</code>. <code>zfeatures()</code>,
+<code>zgeneralise()</code> and <code>zsheet()</code> take the denominator in full.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
@@ -71,7 +75,7 @@ the same edition and source data remain unchanged.
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9031 ]</div></main>
 
 </div>
 </body></html>

@@ -31,16 +31,19 @@ values. Symbols and labels follow their group names if you change the order.
   plot,
   colours,
   symbols = 21,
-  lines = 1,
+  linetype = 1,
   unused = FALSE,
-  guide = TRUE,
+  key = TRUE,
   markers = FALSE,
   labels = NULL,
   pattern = NULL,
   size_mm = NULL,
   marker_every = 1,
   marker_gap_mm = NULL,
-  fill = NULL
+  fill = NULL,
+  lines = NULL,
+  guide = NULL,
+  ...
 )
 </code></pre>
 
@@ -54,17 +57,21 @@ values. Symbols and labels follow their group names if you change the order.
 </td></tr>
 <tr><td><code id="colours">colours</code></td>
 <td>
-<p>Named colours in legend order.</p>
+<p>Omit to retain the group colours and order of the panel.
+Supply named colours to set a new palette and legend order. A group
+whose colour is <code>NA</code> is not drawn and has no entry in the key, and
+<code>zgroups()</code> warns and names each such group.</p>
 </td></tr>
-<tr><td><code id="symbols">symbols</code>, <code id="lines">lines</code></td>
+<tr><td><code id="symbols">symbols</code>, <code id="linetype">linetype</code></td>
 <td>
-<p>Point or line codes in matching order.</p>
+<p>Point symbol codes and line types, as names such as
+<code>"dashed"</code> or R codes, in matching order.</p>
 </td></tr>
 <tr><td><code id="unused">unused</code></td>
 <td>
 <p>Include groups absent from the plotted observations.</p>
 </td></tr>
-<tr><td><code id="guide">guide</code></td>
+<tr><td><code id="key">key</code></td>
 <td>
 <p>Draw the group key.</p>
 </td></tr>
@@ -108,6 +115,15 @@ patterned symbols. Use one colour or one per group in colour order.
 Use <code>NA</code> for transparent centres and for open symbols. The group
 colour outlines the symbol.</p>
 </td></tr>
+<tr><td><code id="lines">lines</code>, <code id="guide">guide</code></td>
+<td>
+<p>Earlier names for <code>linetype</code> and <code>key</code>. They still work, with a warning.
+An earlier name supplied together with its replacement stops.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -121,11 +137,11 @@ colour outlines the symbol.</p>
 
 <pre><code class='language-R'>p &lt;- zplot(1:4, group = rep(c("A", "B"), each = 2))
 p &lt;- zgroups(p, c(A = "navy", B = "gold"))
-zgroups(p, c(A = "navy", B = "gold"), markers = TRUE,
+zgroups(p, markers = TRUE,
         symbols = c(21, 23), size_mm = 4, fill = NA, marker_gap_mm = 0)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9031 ]</div></main>
 
 </div>
 </body></html>

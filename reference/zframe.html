@@ -4,13 +4,14 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zframe()</h1><p class="lead">Add an alternating cartographic frame</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zframe()</h1><p class="lead">Add an alternating cartographic frame</p><p>For the inherited arguments described here, use zplot 2.1.0.9031 or later. Install the development version with <code>remotes::install_github("ajsmit/zplot")</code>.</p>
 
 <h3>Description</h3>
 
 <p>Place a segmented border outside the mapped field. Opposite edges share
 geographic divisions. The first colour fills the corners. Longitude labels
-appear below the frame and latitude labels on the left.
+appear below the frame and latitude labels on the left. Later calls retain
+earlier frame settings when you omit the corresponding arguments.
 </p>
 
 
@@ -25,7 +26,8 @@ appear below the frame and latitude labels on the left.
   border = "#242224",
   style = c("alternating", "plain"),
   grid = FALSE,
-  sides = c("bottom", "left")
+  sides = c("bottom", "left"),
+  ...
 )
 </code></pre>
 
@@ -49,7 +51,8 @@ Use a whole multiple of the corresponding division.</p>
 </td></tr>
 <tr><td><code id="width_mm">width_mm</code></td>
 <td>
-<p>Width of the frame in millimetres.</p>
+<p>Width of the frame band in millimetres, measured across
+the band. The lines of the frame take their widths from the stroke profile.</p>
 </td></tr>
 <tr><td><code id="colours">colours</code></td>
 <td>
@@ -70,6 +73,10 @@ Use a whole multiple of the corresponding division.</p>
 <tr><td><code id="sides">sides</code></td>
 <td>
 <p>Edges with degree labels. Use character(0) to omit labels.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 

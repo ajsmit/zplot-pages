@@ -41,7 +41,8 @@ only. Use <code>zsection()</code> for measured intervals along a borehole.
   exaggeration = 1,
   ends = c("A", "B"),
   clearance_mm = 0.5,
-  visible_only = TRUE
+  visible_only = TRUE,
+  ...
 )
 </code></pre>
 
@@ -59,7 +60,9 @@ the profile uses the positive-down grid and its stated datum.</p>
 <td>
 <p>Eastings and northings of successive route vertices in metres.
 Omit y to reuse a two-column route or a section on the same grid.
-Alternatively supply one referenced sf line as x and omit y.</p>
+Alternatively supply one referenced sf line as x and omit y.
+Omit both to sample a single route drawn with <code>zroute()</code> or a transect
+drawn with <code>zline(type = "transect")</code> on the field.</p>
 </td></tr>
 <tr><td><code id="spacing">spacing</code></td>
 <td>
@@ -102,6 +105,10 @@ reproduction size. Use <code>zenlarge()</code> to test a detail in kilometres.</
 Polygon fills identify surface intervals. Ticks mark line crossings and
 open circles distinguish patterned lines. Avoid routes along boundaries.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -128,7 +135,7 @@ of the profile indicate missing heights.
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9031 ]</div></main>
 
 </div>
 </body></html>

@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zsymbol()</h1><p class="lead">Add cartographic point and structural symbols</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zsymbol()</h1><p class="lead">Add cartographic point and structural symbols</p><p>For the inherited arguments described here, use zplot 2.1.0.9031 or later. Install the development version with <code>remotes::install_github("ajsmit/zplot")</code>.</p>
 
 <h3>Description</h3>
 
@@ -21,7 +21,7 @@ dip direction is converted to strike before projection.
   x,
   y,
   symbol = "station",
-  size = 3,
+  size_mm = 3,
   colour = "#183649",
   fill = "white",
   strike = NA_real_,
@@ -29,7 +29,9 @@ dip direction is converted to strike before projection.
   dip_direction = NULL,
   label = NULL,
   key = FALSE,
-  source_crs = NULL
+  source_crs = NULL,
+  size = NULL,
+  ...
 )
 </code></pre>
 
@@ -43,7 +45,8 @@ dip direction is converted to strike before projection.
 </td></tr>
 <tr><td><code id="x">x</code>, <code id="y">y</code></td>
 <td>
-<p>Positions.</p>
+<p>Omit both to use the paired positions of a series or a single set of
+point marks on a field.</p>
 </td></tr>
 <tr><td><code id="symbol">symbol</code></td>
 <td>
@@ -52,7 +55,7 @@ dip direction is converted to strike before projection.
 <code>hospital</code>, <code>church</code>, <code>home</code>, <code>viewpoint</code>, <code>park</code> and <code>museum</code>.
 These use vector strokes and require no icon font.</p>
 </td></tr>
-<tr><td><code id="size">size</code></td>
+<tr><td><code id="size_mm">size_mm</code></td>
 <td>
 <p>Diameter in millimetres.</p>
 </td></tr>
@@ -83,6 +86,15 @@ horizontal bedding and a circled bar indicates horizontal foliation.</p>
 <td>
 <p>Reference system of numeric positions. Omit for map
 coordinates or spatial objects with a recorded reference.</p>
+</td></tr>
+<tr><td><code id="size">size</code></td>
+<td>
+<p>Earlier name for <code>size_mm</code>. It still works, with a warning.
+<code>size</code> supplied together with <code>size_mm</code> stops.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 

@@ -22,7 +22,10 @@ function processMathHTML() {
 
 <p>Positions on a projected map use source longitude and latitude. Supply
 marks in original data units before or after transforming series axes.
-A missing coordinate splits a line.
+A missing coordinate splits a line. After <code>zconvert()</code>, supply the
+positions of later marks on the measurement axis in the new units. A
+position in the original units is drawn where that number falls on the
+converted axis, which can be outside the panel, and no message is given.
 </p>
 
 
@@ -38,14 +41,14 @@ A missing coordinate splits a line.
   text = NULL,
   colour = "#153448",
   fill = colour,
-  size = 2,
-  width = 0.3,
+  size = NULL,
+  width_mm = NULL,
   pch = 21,
-  lty = 1,
+  linetype = 1,
   angle = 0,
   face = 1,
   just = "centre",
-  offset = c(0, 0),
+  offset_mm = c(0, 0),
   halo = NULL,
   ...,
   colour_by = NULL,
@@ -53,19 +56,8 @@ A missing coordinate splits a line.
   scale = NULL,
   units = NULL,
   size_mm = NULL,
-  width_mm = NULL,
-  path = c("planar", "geodesic"),
-  head = NULL,
-  arrow_at = NULL,
-  shorten_mm = 0,
-  decoration = "plain",
-  amplitude_mm = 1,
-  pitch_mm = NULL,
-  bend = 0,
-  control = NULL,
   pattern = NULL,
-  below_layers = FALSE,
-  offset_mm = NULL
+  below_layers = FALSE
 )
 </code></pre>
 
@@ -75,11 +67,24 @@ A missing coordinate splits a line.
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
 <td>
-<p>Panel.</p>
+<p>Panel, figure or layout. On a figure or layout, the mark applies
+to each selected panel.</p>
 </td></tr>
 <tr><td><code id="x">x</code>, <code id="y">y</code></td>
 <td>
-<p>Coordinates. With y omitted, x can be a two-column route, a
+<p>Coordinates. For points or text, omit both arguments to inherit the
+paired coordinates from the line or scatter panel passed to <code>zmark()</code>.
+After <code>zfigure()</code>, each selected panel supplies its own pairs. Supply coordinates to
+mark a subset. On a field, both arguments can be omitted once a single
+set of point positions has been drawn. On a field with one <code>zroute()</code> or
+one <code>zline(type = "transect")</code> and no point marks, the vertices supply
+the positions. Lines can follow that path or a single series in observation order.
+Segments, arrows and rectangles can start at the inherited positions when
+you supply <code>xend</code> or <code>yend</code>. Supply vertices for polygons.
+You may also give the two plotted column names from a data frame.
+A pair of matching category labels still identifies one position.
+Since zplot 2.1.0.9030, <code>plot |&gt; zmark("points")</code> also marks all pairs.
+With only <code>x</code> supplied, <code>x</code> can be a two-column route, a
 profile or section with a route, or a series selected at one map position.
 Use <code>type = "line"</code> to trace a section on the parent map.</p>
 </td></tr>
@@ -101,34 +106,50 @@ for an expression. Join terms with <code>*</code> or <code>~</code> to follow a 
 keeping scripts and fractions together. Text beyond the path ends is omitted with a warning.
 Then <code>just</code> gives the place along the path (<code>"left"</code>, <code>"centre"</code> or
 <code>"right"</code>) and the side (<code>"bottom"</code> lifts descenders clear of the line,
-<code>"baseline"</code>, <code>"centre"</code> or <code>"top"</code>), and <code>offset</code> moves the text along
+<code>"baseline"</code>, <code>"centre"</code> or <code>"top"</code>), and <code>offset_mm</code> moves the text along
 and to the left of the path in mm. <code>size</code> defaults to 9 pt, and
-<code>lty = 0</code> hides the line.</p>
+<code>linetype = 0</code> hides the line.</p>
 </td></tr>
 <tr><td><code id="colour">colour</code>, <code id="fill">fill</code></td>
 <td>
 <p>Stroke and fill.</p>
 </td></tr>
-<tr><td><code id="size">size</code>, <code id="width">width</code></td>
+<tr><td><code id="size">size</code></td>
 <td>
-<p>Symbol diameter and stroke width in mm. Text size uses points.
-For arrows and direction marks, an explicit size gives the axial head length in mm. The default
-scales with shaft width. Short arrows fit the head within the segment.</p>
+<p>Text size in points, by default 8, or 9 for a line label.
+<code>size</code> is the text size of every mark, including the label of a line. In
+<code>zline()</code> the same setting for a path name is <code>label_size</code>.</p>
 </td></tr>
-<tr><td><code id="pch">pch</code>, <code id="lty">lty</code></td>
+<tr><td><code id="width_mm">width_mm</code></td>
 <td>
-<p>Point symbol and line type.</p>
+<p>Stroke width in mm. By default lines, segments and arrows
+take the line width of <code>zstrokes()</code>, which is 0.4 mm in the standard
+profile, and other marks take 0.3 mm. Both defaults scale with the stroke
+profile. A supplied width is drawn as given.</p>
+</td></tr>
+<tr><td><code id="pch">pch</code></td>
+<td>
+<p>Point symbol.</p>
+</td></tr>
+<tr><td><code id="linetype">linetype</code></td>
+<td>
+<p>Line type, as a name such as <code>"dashed"</code> or an R code such as 2.
+The names are blank, solid, dashed, dotted, dotdash, longdash and twodash,
+with the codes 0 to 6 in that order.
+Earlier scripts with <code>lty</code> still run with a warning. <code>lty</code> supplied
+together with <code>linetype</code> stops.</p>
 </td></tr>
 <tr><td><code id="angle">angle</code>, <code id="face">face</code>, <code id="just">just</code></td>
 <td>
-<p>Text rotation, face and justification.</p>
+<p>Text rotation in degrees anticlockwise from
+horizontal on the page, face and justification.</p>
 </td></tr>
-<tr><td><code id="offset">offset</code>, <code id="offset_mm">offset_mm</code></td>
+<tr><td><code id="offset_mm">offset_mm</code></td>
 <td>
 <p>Text displacement in millimetres from an anchor in data
 coordinates. Use horizontal and vertical displacements for point labels, or
-along-path and leftward displacements for line labels. Version 2.1.0.9021
-added the spelling <code>offset_mm</code>. Use one spelling per call.</p>
+along-path and leftward displacements for line labels. Earlier scripts with
+<code>width</code> or <code>offset</code> still run with a warning.</p>
 </td></tr>
 <tr><td><code id="halo">halo</code></td>
 <td>
@@ -136,7 +157,9 @@ added the spelling <code>offset_mm</code>. Use one spelling per call.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Reserved. Use full names for measurement and path options.</p>
+<p>Options for lines, segments and arrows, namely <code>path</code>, <code>head</code>,
+<code>arrow_at</code>, <code>shorten_mm</code>, <code>bend</code>, <code>control</code>, <code>decoration</code>, <code>amplitude_mm</code>
+and <code>pitch_mm</code>. The section below describes each option.</p>
 </td></tr>
 <tr><td><code id="colour_by">colour_by</code>, <code id="fill_by">fill_by</code></td>
 <td>
@@ -150,58 +173,15 @@ added the spelling <code>offset_mm</code>. Use one spelling per call.</p>
 <td>
 <p>Measurement units for comparison with the scale.</p>
 </td></tr>
-<tr><td><code id="size_mm">size_mm</code>, <code id="width_mm">width_mm</code></td>
+<tr><td><code id="size_mm">size_mm</code></td>
 <td>
-<p>Explicit millimetre aliases for symbols and strokes.</p>
-</td></tr>
-<tr><td><code id="path">path</code></td>
-<td>
-<p>Use &quot;geodesic&quot; to sample WGS84 segments or arrows across the date line.</p>
-</td></tr>
-<tr><td><code id="head">head</code></td>
-<td>
-<p>Override the <code>zstrokes()</code> arrowhead for this mark. Choose
-<code>"stealth"</code>, <code>"triangle"</code>, <code>"open"</code> or <code>"curved"</code>.</p>
-</td></tr>
-<tr><td><code id="arrow_at">arrow_at</code></td>
-<td>
-<p>Fractions strictly between zero and one for direction
-marks along a line or each plain segment. Distances follow the path
-on the page. A broken line uses the longest connected part.
-Use <code>type = "arrows"</code> for a terminal arrowhead.</p>
-</td></tr>
-<tr><td><code id="shorten_mm">shorten_mm</code></td>
-<td>
-<p>By default, planar segments and arrows end at the outlines
-of point marks at matching coordinates in the same panel. Both drawing
-orders work. Supported point symbols are 0 to 2, 5, 6 and 15 to 25.
-Set a clearance in mm to override both joins, or two distances for the
-start and end. Use zero to connect the centres. Overlapping clearances
-hide the connector.</p>
-</td></tr>
-<tr><td><code id="decoration">decoration</code></td>
-<td>
-<p>Use <code>"wave"</code> or <code>"coil"</code> on planar segments in a
-schematic. Short segments with too little space for a cycle stay straight.</p>
-</td></tr>
-<tr><td><code id="amplitude_mm">amplitude_mm</code>, <code id="pitch_mm">pitch_mm</code></td>
-<td>
-<p>Amplitude and target distance between
-successive peaks in mm. Waves default to a pitch of 5 mm and coils to
-3 mm. The pitch adjusts to fit a whole number of cycles.</p>
-</td></tr>
-<tr><td><code id="bend">bend</code></td>
-<td>
-<p>Departure angle in degrees for a cubic Bezier segment or
-arrow. Positive angles bend to the left looking from start to end.
-Supply one angle or one per connector, strictly between -90 and 90.</p>
-</td></tr>
-<tr><td><code id="control">control</code></td>
-<td>
-<p>Two rows of x and y control coordinates for one cubic
-Bezier segment or arrow, in the same units as the endpoints. On maps
-zplot projects the controls before drawing the curve. Use planar paths
-for schematic connections and geodesic paths for geographic distances.</p>
+<p>Symbol diameter in mm, by default 2. For arrows and direction
+marks, <code>size_mm</code> gives the axial head length in mm. The default head
+scales with shaft width. Short arrows fit the head within the segment.
+On a labelled line, <code>size_mm</code> sets the direction marks of <code>arrow_at</code> and
+<code>size</code> sets the label.
+Earlier scripts that give <code>size</code> for symbols still run with a warning.
+<code>size</code> for a symbol supplied together with <code>size_mm</code> stops.</p>
 </td></tr>
 <tr><td><code id="pattern">pattern</code></td>
 <td>
@@ -212,20 +192,104 @@ defaults to a white fill. Use closed point symbols 0 to 2, 5, 6 or
 </td></tr>
 <tr><td><code id="below_layers">below_layers</code></td>
 <td>
-<p>Draw the mark beneath spatial layers.</p>
+<p>Draw the mark beneath spatial layers added with <code>zlayer()</code>.
+Marks are always drawn above the data of the panel.</p>
 </td></tr>
 </table>
 
 
 <h3>Value</h3>
 
-<p>A copy of the panel with a new mark.
+<p>A copy of the panel, figure or layout with the mark added to each
+selected panel.
 </p>
+
+
+<h3>Point marks in a pipe</h3>
+
+<p>With zplot 2.1.0.9029 or later, pipe a line or scatter panel from <code>zplot()</code>
+into <code>zmark()</code> and omit <code>x</code> and <code>y</code> to mark every paired position. This also works with the site
+scores from <code>zordination()</code>, the temperature and salinity pairs from <code>zts()</code>,
+and the frequencies and spectral densities from <code>zspectrum()</code>. For a step
+line from <code>zstairs()</code>, the pairs are the vertices of the steps. For a density
+line from <code>zdistribution()</code>, the pairs are positions on the estimated curve.
+<code>zinterval()</code>, <code>zribbon()</code> and <code>zestimates()</code> supply the central estimates.
+<code>zfit()</code> supplies the observations used for the fit.
+</p>
+<p>Pipe a figure from <code>zfigure()</code>, <code>zmosaic()</code>, <code>zlayout()</code>, <code>zplate()</code> or
+<code>zguide()</code> into <code>zmark()</code> to apply the same point settings to each main
+panel. The same rule applies to the scatter panels from <code>zdiagnostics()</code>
+and the main scatter panel from <code>zjoint()</code>. Use <code>ztarget()</code> to select
+particular panels, including a scatter panel in a mixed layout such as
+<code>zpairs()</code>. A faceted series from <code>zplot()</code> or <code>zfacet()</code> also supplies
+coordinates for each populated panel. After <code>zinset()</code>, the host panel
+supplies the point coordinates. Every selected panel must have paired positions. On a gridded
+field, supply coordinates for the first set of points.
+</p>
+<p>Any intervening function that returns an eligible panel or figure can
+precede <code>zmark()</code>, including <code>zaxes()</code>, <code>zgroups()</code>, <code>zstyle()</code>, <code>zedit()</code>,
+<code>zlink()</code> and <code>zconvert()</code>. After <code>zpeaks()</code>, the points mark the retained
+line vertices. Marks use the coordinates in the returned panel, including
+converted measurement units. To vary the point settings between panels,
+pipe each panel into <code>zmark()</code> before combining the panels.
+</p>
+
+
+<h3>Options for lines, segments and arrows</h3>
+
+<p>Supply these options by their full names in <code>...</code>.
+</p>
+
+<dl>
+<dt><code>path</code></dt><dd><p>Use &quot;geodesic&quot; to sample WGS84 segments or arrows across the date line.</p>
+</dd>
+<dt><code>head</code></dt><dd><p>Override the <code>zstrokes()</code> arrowhead for this mark. Choose
+<code>"stealth"</code>, <code>"triangle"</code>, <code>"open"</code> or <code>"curved"</code>.</p>
+</dd>
+<dt><code>arrow_at</code></dt><dd><p>Fractions strictly between zero and one for direction
+marks along a line or each plain segment. Distances follow the path
+on the page. A broken line uses the longest connected part.
+Use <code>type = "arrows"</code> for a terminal arrowhead.</p>
+</dd>
+<dt><code>shorten_mm</code></dt><dd><p>By default, planar segments and arrows end at the outlines
+of point marks at matching coordinates in the same panel. Both drawing
+orders work. Supported point symbols are 0 to 2, 5, 6 and 15 to 25.
+Set a clearance in mm to override both joins, or two distances for the
+start and end. Use zero to connect the centres. Overlapping clearances
+hide the connector.</p>
+</dd>
+<dt><code>bend</code></dt><dd><p>Departure angle in degrees for a cubic Bezier segment or
+arrow. Positive angles bend to the left looking from start to end.
+Supply one angle or one per connector, strictly between -90 and 90.</p>
+</dd>
+<dt><code>control</code></dt><dd><p>Two rows of x and y control coordinates for one cubic
+Bezier segment or arrow, in the same units as the endpoints. On maps
+zplot projects the controls before drawing the curve. Use planar paths
+for schematic connections and geodesic paths for geographic distances.</p>
+</dd>
+<dt><code>decoration</code></dt><dd><p>Use <code>"wave"</code> or <code>"coil"</code> on planar segments in a
+schematic. Short segments with too little space for a cycle stay straight.</p>
+</dd>
+<dt><code>amplitude_mm</code>, <code>pitch_mm</code></dt><dd><p>Amplitude and target distance between
+successive peaks in mm. Waves default to a pitch of 5 mm and coils to
+3 mm. The pitch adjusts to fit a whole number of cycles.</p>
+</dd>
+</dl>
+
 
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zplot(volcano) |&gt;
+<pre><code class='language-R'>zplot(cars, "speed", "dist", type = "scatter") |&gt;
+    zmark(pattern = "hatch", size_mm = 6, colour = "navy")
+a &lt;- zplot(1:3, c(3, 5, 4), type = "line")
+b &lt;- zplot(1:2, c(6, 2), type = "line")
+zfigure(a, b) |&gt; zmark(pattern = "hatch", size_mm = 6)
+zfigure(
+    a |&gt; zmark(pattern = "hatch", size_mm = 6, colour = "navy"),
+    b |&gt; zmark(pattern = "hatch", size_mm = 6, colour = "darkorange3")
+)
+zplot(volcano) |&gt;
     zmark(c(10, 45), c(25, 65), pch = c(21, 23), size_mm = 6, fill = NA) |&gt;
     zmark(10, 25, "arrows", 45, 65, bend = 35)
 zmark(zplot(volcano), c(10, 25, 40), c(15, 60, 70), "line",
@@ -233,7 +297,7 @@ zmark(zplot(volcano), c(10, 25, 40), c(15, 60, 70), "line",
 zmark(zplot(volcano), 10, 40, "segments", 50, 55, decoration = "wave")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9031 ]</div></main>
 
 </div>
 </body></html>

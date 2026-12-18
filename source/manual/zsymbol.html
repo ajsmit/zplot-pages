@@ -33,7 +33,7 @@ dip direction is converted to strike before projection.
   x,
   y,
   symbol = "station",
-  size = 3,
+  size_mm = 3,
   colour = "#183649",
   fill = "white",
   strike = NA_real_,
@@ -41,7 +41,9 @@ dip direction is converted to strike before projection.
   dip_direction = NULL,
   label = NULL,
   key = FALSE,
-  source_crs = NULL
+  source_crs = NULL,
+  size = NULL,
+  ...
 )
 </code></pre>
 
@@ -55,7 +57,8 @@ dip direction is converted to strike before projection.
 </td></tr>
 <tr><td><code id="x">x</code>, <code id="y">y</code></td>
 <td>
-<p>Positions.</p>
+<p>Omit both to use the paired positions of a series or a single set of
+point marks on a field.</p>
 </td></tr>
 <tr><td><code id="symbol">symbol</code></td>
 <td>
@@ -64,7 +67,7 @@ dip direction is converted to strike before projection.
 <code>hospital</code>, <code>church</code>, <code>home</code>, <code>viewpoint</code>, <code>park</code> and <code>museum</code>.
 These use vector strokes and require no icon font.</p>
 </td></tr>
-<tr><td><code id="size">size</code></td>
+<tr><td><code id="size_mm">size_mm</code></td>
 <td>
 <p>Diameter in millimetres.</p>
 </td></tr>
@@ -96,6 +99,15 @@ horizontal bedding and a circled bar indicates horizontal foliation.</p>
 <p>Reference system of numeric positions. Omit for map
 coordinates or spatial objects with a recorded reference.</p>
 </td></tr>
+<tr><td><code id="size">size</code></td>
+<td>
+<p>Earlier name for <code>size_mm</code>. It still works, with a warning.
+<code>size</code> supplied together with <code>size_mm</code> stops.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -113,7 +125,7 @@ coordinates or spatial objects with a recorded reference.</p>
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9031 ]</div></main>
 
 </div>
 </body></html>

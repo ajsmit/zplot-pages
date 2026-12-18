@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9020
+# Requires zplot 2.1.0.9031 or later
 # A thousand kilometres from shore
 # Every circle has a radius of 1,000 km around one of six cities. Why do they
 # have different shapes and sizes on the page? The distances are equal on the
@@ -17,7 +17,7 @@ p <- zbasemap(projection="robinson",extent=c(-95,47,-50,80),central_longitude=-2
 for (i in seq_along(lon))
   p <- zcircle(p,lon[i],lat[i],1000,colour="#B04024",width=.55)
 p <- zsymbol(p,lon,lat,"station",2.6,fill="white") |>
-  znames(lon,lat,town,size=9,offset=matrix(rep(c(0,4),6),ncol=2,byrow=TRUE))
+  znames(labels=town,size=9,offset=matrix(rep(c(0,4),6),ncol=2,byrow=TRUE))
 fig <- zfigure(p,title="A thousand kilometres from shore",font=12,
   subtitle="08    /    A common distance from six Atlantic cities",
   caption="Red circles mark 1,000 km from approximate city centres on WGS84. Natural Earth, 1:50 million. Robinson projection centred on 24°W.")

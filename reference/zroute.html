@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zroute()</h1><p class="lead">Draw ellipsoidal routes and circles</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zroute()</h1><p class="lead">Draw ellipsoidal routes and circles</p><p>For the inherited arguments described here, use zplot 2.1.0.9031 or later. Install the development version with <code>remotes::install_github("ajsmit/zplot")</code>.</p>
 
 <h3>Description</h3>
 
@@ -32,7 +32,8 @@ zcircle(plot, lon, lat, radius, n = 180, ...)
 <tr><td><code id="lon">lon</code>, <code id="lat">lat</code></td>
 <td>
 <p>Vertices for a route or a single centre for a circle.
-Supply a two-column route as lon and omit lat to reuse the vertices.</p>
+Omit both to use one set of plotted stations in observation order.
+A circle needs a single station. Supply a two-column route as lon and omit lat to reuse the vertices.</p>
 </td></tr>
 <tr><td><code id="step">step</code></td>
 <td>

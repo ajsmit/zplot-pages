@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zproject()</h1><p class="lead">Convert geographic positions to and from map coordinates</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zproject()</h1><p class="lead">Convert geographic positions to and from map coordinates</p><p>For the inherited arguments described here, use zplot 2.1.0.9031 or later. Install the development version with <code>remotes::install_github("ajsmit/zplot")</code>.</p>
 
 <h3>Description</h3>
 
@@ -14,7 +14,7 @@
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zproject(plot, x, y, inverse = FALSE)
+<pre><code class='language-R'>zproject(plot, x, y, inverse = FALSE, ...)
 </code></pre>
 
 
@@ -27,11 +27,16 @@
 </td></tr>
 <tr><td><code id="x">x</code>, <code id="y">y</code></td>
 <td>
-<p>Matching vectors of longitude and latitude or projected coordinates.</p>
+<p>Matching vectors of longitude and latitude or projected coordinates.
+For forward projection, omit both to use one set of plotted stations.</p>
 </td></tr>
 <tr><td><code id="inverse">inverse</code></td>
 <td>
 <p>Convert back to geographic coordinates.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 

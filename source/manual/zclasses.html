@@ -23,6 +23,8 @@ function processMathHTML() {
 <p>Match numeric values to a fixed key in the supplied order. The same key
 can include classes absent from a regional view. Missing cells retain the
 missing colour from <code>zplot()</code>. Class codes remain available to mask functions.
+To edit an existing key, omit <code>colours</code> and name the settings to change.
+Colours, labels and groups follow their codes if you reorder <code>values</code>.
 </p>
 
 
@@ -33,7 +35,8 @@ missing colour from <code>zplot()</code>. Class codes remain available to mask f
   colours,
   values = seq_along(colours),
   labels = names(colours),
-  groups = NULL
+  groups = NULL,
+  ...
 )
 </code></pre>
 
@@ -62,6 +65,10 @@ missing colour from <code>zplot()</code>. Class codes remain available to mask f
 <p>Optional group name for each code. Each run starts a new
 column in the key. Narrow figures wrap columns onto additional rows.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -79,7 +86,7 @@ zplot(cover, label = "Land cover") |&gt;
              values = c(0, 2, 4))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9031 ]</div></main>
 
 </div>
 </body></html>

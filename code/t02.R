@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9020
+# Requires zplot 2.1.0.9030 or later
 # The order of observations along a transect
 # Keep the return journey in the table
 remotes::install_github("ajsmit/zplot", upgrade = "never", force = TRUE)
@@ -44,7 +44,7 @@ b <- zplot(
 )
 # Place the panels one above the other and mark every observation
 fig <- zfigure(a, b, ncol = 1) |>
-  zmark(d$km, d$signal, "points", pattern = "hatch", size_mm = 6)
+  zmark(pattern = "hatch", size_mm = 6)
 
 zsave(fig, "t02.png", 176, 115, dpi = 180)
 

@@ -90,7 +90,7 @@ fig <- zplot(x,y,type="scatter") |> zdense(alpha=.18,raster=TRUE) |> zcurve(func
 @obs
 i <- order(x)
 z[i[35:42]] <- NA
-fig <- zplot(x[i],z[i],type="line",xlab="Position",ylab="Simulated response") |> zmark(x[i],z[i],"points",size=1)
+fig <- zplot(x[i],z[i],type="line",xlab="Position",ylab="Simulated response") |> zmark(size_mm=1)
 ## +iris
 x <- iris$Petal.Length
 y <- iris$Petal.Width

@@ -6,6 +6,13 @@ def comment(text):
     return textwrap.fill(text, 80, initial_indent='# ', subsequent_indent='# ')
 
 version = json.loads(Path("source/package.json").read_text())["version"]
+minimum_version = json.loads(Path("source/script-versions.json").read_text())
+
+def version_header(key):
+    if key in minimum_version:
+        return f"# Requires zplot {minimum_version[key]} or later\n"
+    return f"# zplot version {version}\n"
+
 entries = []
 for src in sorted(Path('source').glob('*.Rmd')):
     common = {}
@@ -31,7 +38,7 @@ for src in sorted(Path('source').glob('*.Rmd')):
         code += f'\nzsave(fig, "{key}.png", {width}, {height}, dpi = {dpi})\n'
         if atlas:
             code += f'zsave(fig, "{key}.pdf", {width}, {height}, dpi = 600)\n'
-        Path(f'code/{key}.R').write_text(f"# zplot version {version}\n" + code)
+        Path(f'code/{key}.R').write_text(version_header(key) + code)
         entries.append(dict(key=key, group=group, title=title, note=note))
 assert len(set(e['key'] for e in entries)) == len(entries)
 Path('source/index.json').write_text(json.dumps(entries,indent=2,ensure_ascii=False)+'\n')
@@ -59,4 +66,4 @@ for i, lesson in enumerate(json.loads(Path("source/lessons.json").read_text()), 
             code += textwrap.indent(section_code, '  ') if comparisons else section_code
         if comparisons:
             code += '} else {\n  message("For the extra comparisons, use zplot ' + version + ' linked in Lesson 3.")\n}\n'
-    Path(f"code/{key}.R").write_text(f"# zplot version {version}\n" + code)
+    Path(f"code/{key}.R").write_text(version_header(key) + code)

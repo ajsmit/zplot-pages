@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zsoundings()</h1><p class="lead">Label surveyed depths at their observation positions</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zsoundings()</h1><p class="lead">Label surveyed depths at their observation positions</p><p>For the inherited arguments described here, use zplot 2.1.0.9031 or later. Install the development version with <code>remotes::install_github("ajsmit/zplot")</code>.</p>
 
 <h3>Description</h3>
 
@@ -31,7 +31,8 @@ Selection is for scientific illustration only. Never use for navigation.
   size = 8,
   colour = "#102F45",
   halo = "#FFFFFFE0",
-  source_crs = NULL
+  source_crs = NULL,
+  ...
 )
 </code></pre>
 
@@ -45,8 +46,9 @@ Selection is for scientific illustration only. Never use for navigation.
 </td></tr>
 <tr><td><code id="x">x</code>, <code id="y">y</code></td>
 <td>
-<p>Coordinates in the map input system. Alternatively supply an
-sf point table as x, omit y and name the depth column.</p>
+<p>Coordinates in the map input system. Omit both to use paired observations
+on a map or one set of plotted stations. For an sf point table, supply
+the table as <code>x</code>, omit <code>y</code> and name the depth column.</p>
 </td></tr>
 <tr><td><code id="depth">depth</code></td>
 <td>
@@ -84,6 +86,10 @@ sf point table as x, omit y and name the depth column.</p>
 <td>
 <p>Reference system of numeric positions. Omit for map
 coordinates or spatial objects with a recorded reference.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 
