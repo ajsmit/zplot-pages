@@ -92,10 +92,10 @@
 <span>  <span class="fu">zmark</span>(<span class="at">pattern =</span> <span class="st">&quot;hatch&quot;</span>, <span class="at">size_mm =</span> <span class="dv">3</span>)</span>
 <span><span class="fu">print</span>(transects)</span></code></pre></div>
 <figure><a href="../img/lesson02-panel-marks.png"><img src="../img/lesson02-panel-marks.png" alt="Simulated fluorescence along the northern (top) and southern (bottom) transects. Hatched circles mark the sampling positions."></a><figcaption>Figure 2: Simulated fluorescence along the northern (top) and southern (bottom) transects. Hatched circles mark the sampling positions.</figcaption></figure><p>Look at 4 km. The northern panel has a circle because we sampled at 4 km. In the southern panel, the line connects samples at 3 and 5 km, so there is no circle at 4 km.</p>
-<p>To mark selected samples, supply their coordinates. You can also use explicit coordinates to reproduce the full figure with the version used elsewhere in this course (2.1.0.9020).</p>
+<p>To give the two transects different symbol sizes, call <code>zmark()</code> on each panel before combining the panels with <code>zfigure()</code>. Each panel still supplies its coordinates. Here the northern circles are 3 mm across and the southern circles are 6 mm across.</p>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">zfigure</span>(</span>
-<span>  a <span class="sc">|&gt;</span> <span class="fu">zmark</span>(north<span class="sc">$</span>km, north<span class="sc">$</span>signal, <span class="at">pattern =</span> <span class="st">&quot;hatch&quot;</span>, <span class="at">size_mm =</span> <span class="dv">3</span>),</span>
-<span>  b <span class="sc">|&gt;</span> <span class="fu">zmark</span>(south<span class="sc">$</span>distance_km, south<span class="sc">$</span>fluorescence, <span class="at">pattern =</span> <span class="st">&quot;hatch&quot;</span>, <span class="at">size_mm =</span> <span class="dv">3</span>),</span>
+<span>  a <span class="sc">|&gt;</span> <span class="fu">zmark</span>(<span class="at">pattern =</span> <span class="st">&quot;hatch&quot;</span>, <span class="at">size_mm =</span> <span class="dv">3</span>),</span>
+<span>  b <span class="sc">|&gt;</span> <span class="fu">zmark</span>(<span class="at">pattern =</span> <span class="st">&quot;hatch&quot;</span>, <span class="at">size_mm =</span> <span class="dv">6</span>),</span>
 <span>  <span class="at">ncol =</span> <span class="dv">1</span></span>
 <span>)</span></code></pre></div>
 <a class="button" href="../code/t02.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/06-graphics.html">Tangled Bank · graphics</a></p>
