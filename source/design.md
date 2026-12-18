@@ -105,8 +105,7 @@ The other packages are optional, and you only need those that your example uses.
 
 ```r
 install.packages(c("ragg", "png", "ncdf4", "sf", "maps", "digest",
-                   "geosphere", "isoband", "geometry", "vegan", "ape",
-                   "tidyverse"))
+                   "geosphere", "isoband", "geometry", "vegan", "ape"))
 ```
 
 The [optional station comparisons in Lesson 3](tutorials/t03.html#comparisons) use **zplot** 2.1.0.9020. The ocean examples in Lesson 3 and the exercises in Lessons 6, 7 and 15 use the example datasets in [**rzarr**](https://ajsmit.github.io/rzarr-pages/). The tutorials and worked examples were tested on macOS with **rzarr** 3.1.2.9008. Some of the scripts in the gallery need additional packages, including **heatwaveR**, **terra**, **rnaturalearth** and **rnaturalearthhires**. The page of each figure lists the packages that the script loads.

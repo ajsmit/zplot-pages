@@ -3,8 +3,7 @@
 library(zplot)
 
 # Define the comparison
-library(tidyverse)
-
+# Prepare the data (base R)
 # Open the example store
 a <- rzarr::zarr_example(example = "ostia")
 v <- rzarr::zarr_lazy(a, "sea_surface_temperature")
@@ -13,6 +12,7 @@ dates <- as.Date(c("2019-11-05", "2019-11-25"))
 area <- list(lon = c(10.5, 13.5), lat = c(-18.5, -15.5))
 
 # Draw the figure at its final width
+# Draw the figure (zplot)
 # The first date, with dots on the cells at 24 °C or warmer
 a1 <- zplot(
   v,
@@ -50,12 +50,11 @@ zsave(fig, "t15.png", 176, 115, dpi = 180)
 # days?
 # The two panels have the same grid
 stopifnot(identical(a1$x, a2$x), identical(a1$y, a2$y))
-# One row per cell, for the cells with observations on both days
-common <- tibble(first = as.vector(a1$z), last = as.vector(a2$z)) |>
-  drop_na()
 # Percentage of all the valid cells on each day
 100 * mean(a1$z >= 24, na.rm = TRUE)
 100 * mean(a2$z >= 24, na.rm = TRUE)
+# The cells with observations on both days
+both <- !is.na(a1$z) & !is.na(a2$z)
 # Percentage of the cells in common
-common |>
-  summarise(across(everything(), \(x) 100 * mean(x >= 24)))
+100 * mean(a1$z[both] >= 24)
+100 * mean(a2$z[both] >= 24)

@@ -5,24 +5,26 @@
 # files, and place them in your working directory.
 
 # Load the packages
-library(tidyverse)
 library(rnaturalearth)
 library(zplot)
 
+# Prepare the data (base R)
+# One row for each day, with the number of the path
+cyclonic <- read.csv("cyclonic.csv.gz")
+anticyclonic <- read.csv("anticyclonic.csv.gz")
+
+# Draw the figure (zplot)
 # Download the coastline
 coastline <- ne_download(scale = 50, type = "coastline", category = "physical")
 
 # A function that draws the paths of one type of eddy
-draw_paths <- function(file, title, colour) {
-  # One row for each day, with the number of the path
-  paths <- read_csv(file, show_col_types = FALSE)
-
+draw_paths <- function(paths, title, colour) {
   zbasemap(
     # An equidistant map with the Pacific Ocean in the centre
     projection = "+proj=eqc +lon_0=180 +datum=WGS84 +units=m +type=crs",
     extent = c(0, 360, -80, 85), # West, east, south and north
     coast = FALSE,
-    title = paste0(title, " paths   /   n = ", n_distinct(paths$path))
+    title = paste0(title, " paths   /   n = ", length(unique(paths$path)))
   ) |>
     zlayer(
       paths,
@@ -42,8 +44,8 @@ draw_paths <- function(file, title, colour) {
 
 # Draw the two types of eddy side by side
 fig <- zfigure(
-  draw_paths("cyclonic.csv.gz", "(a)   Cyclonic", "#C12B25"),
-  draw_paths("anticyclonic.csv.gz", "(b)   Anticyclonic", "#1046AE"),
+  draw_paths(cyclonic, "(a)   Cyclonic", "#C12B25"),
+  draw_paths(anticyclonic, "(b)   Anticyclonic", "#1046AE"),
   ncol = 2,
   font = 8,
   title = "Long-lived mesoscale eddies",

@@ -3,9 +3,14 @@
 # zplot() also draws tables. Here we use two datasets that come with R.
 
 # Load the packages
-library(tidyverse)
 library(zplot)
 
+# Prepare the data (base R)
+# Combine the month and the day into a date
+ozone <- airquality
+ozone$date <- as.Date(ISOdate(1973, ozone$Month, ozone$Day))
+
+# Draw the figure (zplot)
 # A scatterplot with one colour for each species
 flowers <- zplot(
   iris,
@@ -16,10 +21,6 @@ flowers <- zplot(
   xlab = "Sepal length (cm)",
   ylab = "Petal length (cm)"
 )
-
-# Combine the month and the day into a date
-ozone <- airquality |>
-  mutate(date = make_date(1973, Month, Day))
 
 # A time series (the line is interrupted where measurements are missing)
 air <- zplot(

@@ -5,8 +5,11 @@
 # everywhere. One of the three panels is empty, because we have no observations
 # for that site.
 library(zplot)
+# Prepare the data (base R)
 d <- iris
 d$site <- factor(ifelse(d$Species == "setosa", "Upper", "Lower"), levels = c("Upper", "Lower", "Absent"))
+
+# Draw the figure (zplot)
 fig <- zfacet(d, "Sepal.Length", "Petal.Length", "site", group = "Species", ncol = 2)
 
 zsave(fig, "e097.png", 134, 116, dpi = 210)

@@ -4,17 +4,22 @@
 remotes::install_github("ajsmit/zplot", upgrade = "never", force = TRUE)
 
 library(zplot)
-library(tidyverse)
 
+# Prepare the data (base R)
 # Simulated observations in sampling order
-d <- tibble(
+d <- data.frame(
   km = c(0, 2, 4, 6, 8, 6, 4, 2, 0),
   signal = c(4, 6, 8, 5, 3, 4, 6, 5, 3)
 )
 # Show the two records at 4 km
-filter(d, km == 4)
+d[d$km == 4, ]
 
 # Compare the two orderings
+# Prepare the data (base R)
+# A copy of the table sorted by distance
+d_sorted <- d[order(d$km), ]
+
+# Draw the figure (zplot)
 # The table in sampling order
 a <- zplot(
   d,
@@ -26,9 +31,9 @@ a <- zplot(
   xlab = "Distance (km)",
   ylab = "Fluorescence (relative units)"
 )
-# A copy of the table sorted by distance
+# The copy sorted by distance
 b <- zplot(
-  arrange(d, km),
+  d_sorted,
   x = "km",
   y = "signal",
   type = "line",
@@ -45,13 +50,13 @@ zsave(fig, "t02.png", 176, 115, dpi = 180)
 
 # How far did the instrument travel along the transect? Compare the total
 # distance travelled with the displacement between the first and last samples.
-d |>
-  summarise(
-    travelled = sum(abs(diff(km))),
-    displacement = last(km) - first(km)
-  )
+# Total distance travelled
+sum(abs(diff(d$km)))
+# Displacement between the first and last samples
+d$km[nrow(d)] - d$km[1]
 
 # Mark observations from two data frames
+# Prepare the data (base R)
 north <- data.frame(
   km = c(0, 2, 4, 6, 8),
   signal = c(3, 5, 8, 6, 4)
@@ -61,6 +66,7 @@ south <- data.frame(
   fluorescence = c(4, 8, 5, 3)
 )
 
+# Draw the figure (zplot)
 a <- zplot(
   north, x = "km", y = "signal", type = "line", colour = "blue",
   title = "Northern transect", xlab = "Distance (km)",

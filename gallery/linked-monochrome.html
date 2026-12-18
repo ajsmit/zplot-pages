@@ -11,23 +11,28 @@
 <span><span class="co"># white. Only the colour mode changes.</span></span>
 <span></span>
 <span><span class="co"># Load the packages</span></span>
-<span><span class="fu">library</span>(tidyverse)</span>
 <span><span class="fu">library</span>(heatwaveR)</span>
 <span><span class="fu">library</span>(zplot)</span>
 <span></span>
+<span><span class="co"># Prepare the data (base R)</span></span>
 <span><span class="co"># Find the marine heatwaves off Western Australia</span></span>
 <span>climatology <span class="ot">&lt;-</span> <span class="fu">ts2clm</span>(sst_WA, <span class="at">climatologyPeriod =</span> <span class="fu">c</span>(<span class="st">&quot;1982-01-01&quot;</span>, <span class="st">&quot;2011-12-31&quot;</span>))</span>
 <span>heatwaves <span class="ot">&lt;-</span> <span class="fu">detect_event</span>(climatology)</span>
 <span></span>
 <span><span class="co"># Add the site to the table of events and to the daily temperatures</span></span>
-<span>events <span class="ot">&lt;-</span> heatwaves<span class="sc">$</span>event <span class="sc">|&gt;</span></span>
-<span>  <span class="fu">mutate</span>(<span class="at">site =</span> <span class="st">&quot;Western Australia&quot;</span>, <span class="at">depth =</span> <span class="dv">0</span>, <span class="at">lon =</span> <span class="fl">112.625</span>, <span class="at">lat =</span> <span class="sc">-</span><span class="fl">29.375</span>)</span>
-<span>daily <span class="ot">&lt;-</span> heatwaves<span class="sc">$</span>climatology <span class="sc">|&gt;</span></span>
-<span>  <span class="fu">mutate</span>(<span class="at">site =</span> <span class="st">&quot;Western Australia&quot;</span>, <span class="at">depth =</span> <span class="dv">0</span>)</span>
+<span>events <span class="ot">&lt;-</span> heatwaves<span class="sc">$</span>event</span>
+<span>events<span class="sc">$</span>site <span class="ot">&lt;-</span> <span class="st">&quot;Western Australia&quot;</span></span>
+<span>events<span class="sc">$</span>depth <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span>events<span class="sc">$</span>lon <span class="ot">&lt;-</span> <span class="fl">112.625</span></span>
+<span>events<span class="sc">$</span>lat <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fl">29.375</span></span>
+<span>daily <span class="ot">&lt;-</span> heatwaves<span class="sc">$</span>climatology</span>
+<span>daily<span class="sc">$</span>site <span class="ot">&lt;-</span> <span class="st">&quot;Western Australia&quot;</span></span>
+<span>daily<span class="sc">$</span>depth <span class="ot">&lt;-</span> <span class="dv">0</span></span>
 <span></span>
 <span><span class="co"># Find the event with the highest peak intensity</span></span>
-<span>strongest <span class="ot">&lt;-</span> <span class="fu">slice_max</span>(events, intensity_max)</span>
+<span>strongest <span class="ot">&lt;-</span> events[events<span class="sc">$</span>intensity_max <span class="sc">==</span> <span class="fu">max</span>(events<span class="sc">$</span>intensity_max), ]</span>
 <span></span>
+<span><span class="co"># Draw the figure (zplot)</span></span>
 <span><span class="co"># An empty map of the region (west, east, south and north)</span></span>
 <span>map <span class="ot">&lt;-</span> <span class="fu">zbasemap</span>(</span>
 <span>  <span class="at">projection =</span> <span class="st">&quot;mercator&quot;</span>,</span>
@@ -59,7 +64,7 @@
 <span>  <span class="at">output =</span> <span class="fu">zoutput</span>(<span class="at">colour =</span> <span class="st">&quot;monochrome&quot;</span>)</span>
 <span>)</span></code></pre></div>
 </details>
-<p class="fine">You will also need heatwaveR, tidyverse. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<p class="fine">You will also need heatwaveR. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zbasemap.html"><code>zbasemap()</code></a> &nbsp; <a href="../reference/zevent_view.html"><code>zevent_view()</code></a> &nbsp; <a href="../reference/zmosaic.html"><code>zmosaic()</code></a> &nbsp; <a href="../reference/zoutput.html"><code>zoutput()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="observations.html">← Observations</a><a href="diagnostics.html">Linear models →</a></div></div></main>
 <footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>

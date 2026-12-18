@@ -3,11 +3,11 @@
 # The same climate classes as on the world map, at their full resolution.
 
 # Load the packages
-library(tidyverse)
 library(terra)
 library(rnaturalearth)
 library(zplot)
 
+# Prepare the data (base R)
 # Download the climate classes of Beck et al. (2023) (only the first time)
 if (!file.exists("climate.tif")) {
   download.file(
@@ -44,17 +44,20 @@ region <- crop(climate, ext(11, 36, -36, -16))
 # Find the classes that occur in the region
 present <- sort(unique(values(region, na.rm = TRUE)))
 
-# Download the populated places and select nine cities
-cities <- ne_download(
+# Download the populated places
+places <- ne_download(
   scale = 10,
   type = "populated_places_simple",
   category = "cultural"
-) |>
-  filter(nameascii %in% c(
-    "Windhoek", "Upington", "Cape Town", "Johannesburg", "Gaborone",
-    "Maputo", "Durban", "Harare", "Bloemfontein"
-  ))
+)
 
+# Select nine cities
+cities <- places[places$nameascii %in% c(
+  "Windhoek", "Upington", "Cape Town", "Johannesburg", "Gaborone",
+  "Maputo", "Durban", "Harare", "Bloemfontein"
+), ]
+
+# Draw the figure (zplot)
 # Draw the climate classes, and then add the cities and a frame
 map <- zmap(
   as.matrix(region, wide = TRUE),

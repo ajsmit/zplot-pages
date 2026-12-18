@@ -4,10 +4,29 @@
 # show five intervals of depth.
 
 # Load the packages
-library(tidyverse)
 library(rnaturalearth)
 library(zplot)
 
+# Prepare the data (base R)
+# Download the populated places
+places <- ne_download(
+  scale = 10,
+  type = "populated_places_simple",
+  category = "cultural"
+)
+
+# Select five towns on this map
+named <- places$nameascii %in% c(
+  "Cape Town", "East London", "Port Elizabeth", "Mossel Bay", "Saldanha"
+)
+on_map <- places$longitude >= 14 & places$longitude <= 30 &
+  places$latitude >= -39 & places$latitude <= -29
+towns <- places[named & on_map, ]
+
+# Use the current name of the city
+towns$nameascii <- sub("Port Elizabeth", "Gqeberha", towns$nameascii)
+
+# Draw the figure (zplot)
 # The extent of the map (west, east, south and north)
 extent <- c(14, 30, -39, -29)
 
@@ -17,22 +36,6 @@ natural_earth <- zearth_data(
   depths = c(200, 1000, 3000, 5000), # In metres
   download = TRUE
 )
-
-# Download the populated places and select five towns on this map
-towns <- ne_download(
-  scale = 10,
-  type = "populated_places_simple",
-  category = "cultural"
-) |>
-  filter(
-    nameascii %in% c(
-      "Cape Town", "East London", "Port Elizabeth", "Mossel Bay", "Saldanha"
-    ),
-    between(longitude, 14, 30),
-    between(latitude, -39, -29)
-  ) |>
-  # Use the current name of the city
-  mutate(nameascii = str_replace(nameascii, "Port Elizabeth", "Gqeberha"))
 
 # Start with an empty map, and then add the depths, the towns and a frame
 map <- zbasemap(

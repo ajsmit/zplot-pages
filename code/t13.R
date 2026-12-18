@@ -3,21 +3,20 @@
 library(zplot)
 
 # Make one table of days and one of events
-library(tidyverse)
-
+# Prepare the data (base R)
 # Forty days with two warm periods
 anomaly <- c(rep(0, 5), 2:5, 4:2, rep(0, 10), 2:6, 5:2, rep(0, 9))
 # One missing day
 anomaly[17] <- NA
 # One row per day
-d <- tibble(
+d <- data.frame(
   t = as.Date("2024-02-10") + 0:39,
   temp = 16 + anomaly,
   seas = 16,
   thresh = 17.5
 )
 # One row per event
-e <- tibble(
+e <- data.frame(
   date_start = as.Date(c("2024-02-15", "2024-03-03")),
   date_peak = as.Date(c("2024-02-18", "2024-03-07")),
   date_end = as.Date(c("2024-02-21", "2024-03-11")),
@@ -25,6 +24,7 @@ e <- tibble(
 )
 
 # Draw the daily record and the event peaks
+# Draw the figure (zplot)
 # Combine the two tables
 events <- zevents(e, d)
 # Daily temperatures above the threshold
@@ -38,10 +38,9 @@ zsave(fig, "t13.png", 176, 115, dpi = 180)
 # Calculate the duration of each event, and include both the first and the last
 # day. Then check that the peak intensities in the event table agree with the
 # daily record.
-e |>
-  # Include the first and the last day
-  mutate(duration = as.integer(date_end - date_start) + 1) |>
-  # Add the daily observation at the peak of each event
-  left_join(d, by = join_by(date_peak == t)) |>
-  mutate(daily_anomaly = temp - seas) |>
-  select(date_peak, duration, intensity_max, daily_anomaly)
+# Include the first and the last day
+e$duration <- as.integer(e$date_end - e$date_start) + 1
+# Add the daily observation at the peak of each event
+peaks <- merge(e, d, by.x = "date_peak", by.y = "t")
+peaks$daily_anomaly <- peaks$temp - peaks$seas
+peaks[c("date_peak", "duration", "intensity_max", "daily_anomaly")]

@@ -4,23 +4,28 @@
 # white. Only the colour mode changes.
 
 # Load the packages
-library(tidyverse)
 library(heatwaveR)
 library(zplot)
 
+# Prepare the data (base R)
 # Find the marine heatwaves off Western Australia
 climatology <- ts2clm(sst_WA, climatologyPeriod = c("1982-01-01", "2011-12-31"))
 heatwaves <- detect_event(climatology)
 
 # Add the site to the table of events and to the daily temperatures
-events <- heatwaves$event |>
-  mutate(site = "Western Australia", depth = 0, lon = 112.625, lat = -29.375)
-daily <- heatwaves$climatology |>
-  mutate(site = "Western Australia", depth = 0)
+events <- heatwaves$event
+events$site <- "Western Australia"
+events$depth <- 0
+events$lon <- 112.625
+events$lat <- -29.375
+daily <- heatwaves$climatology
+daily$site <- "Western Australia"
+daily$depth <- 0
 
 # Find the event with the highest peak intensity
-strongest <- slice_max(events, intensity_max)
+strongest <- events[events$intensity_max == max(events$intensity_max), ]
 
+# Draw the figure (zplot)
 # An empty map of the region (west, east, south and north)
 map <- zbasemap(
   projection = "mercator",

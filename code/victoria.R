@@ -4,31 +4,33 @@
 # from Natural Earth data.
 
 # Load the packages
-library(tidyverse)
 library(rnaturalearth)
 library(zplot)
 
+# Prepare the data (base R)
+# Download the populated places
+places <- ne_download(
+  scale = 10,
+  type = "populated_places_simple",
+  category = "cultural"
+)
+
+# Select nine towns on this map
+named <- places$nameascii %in% c(
+  "Mwanza", "Kampala", "Kisumu", "Kigali", "Nairobi",
+  "Arusha", "Kigoma", "Bujumbura", "Bukoba"
+)
+on_map <- places$longitude >= 28 & places$longitude <= 39 &
+  places$latitude >= -6 & places$latitude <= 4
+towns <- places[named & on_map, ]
+
+# Draw the figure (zplot)
 # Download the map layers (only the first time)
 natural_earth <- zearth_data(
   scale = 10,
   layers = c("land", "coast", "lakes", "rivers", "borders"),
   download = TRUE
 )
-
-# Download the populated places and select nine towns on this map
-towns <- ne_download(
-  scale = 10,
-  type = "populated_places_simple",
-  category = "cultural"
-) |>
-  filter(
-    nameascii %in% c(
-      "Mwanza", "Kampala", "Kisumu", "Kigali", "Nairobi",
-      "Arusha", "Kigoma", "Bujumbura", "Bukoba"
-    ),
-    between(longitude, 28, 39),
-    between(latitude, -6, 4)
-  )
 
 # Start with an empty map, and then add the layers, the towns and a frame
 map <- zbasemap(

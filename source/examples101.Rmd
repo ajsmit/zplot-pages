@@ -180,8 +180,11 @@ fig <- zfigure(line(0),line(180),ncol=1,title="Greenwich and Pacific centres",fo
 fig <- zbasemap(projection="robinson")
 for(y in seq(-60,60,30)) fig <- zcircle(fig,-25,y,1100,colour="#BC3E24",width=.55)
 ## e097 | Composition and space | A shared legend with empty groups | If one panel has no setosa, the colours of the other species should not change. We keep all the species in the key and use the same colours everywhere. One of the three panels is empty, because we have no observations for that site.
+# Prepare the data (base R)
 d <- iris
 d$site <- factor(ifelse(d$Species=="setosa","Upper","Lower"),levels=c("Upper","Lower","Absent"))
+
+# Draw the figure (zplot)
 fig <- zfacet(d,"Sepal.Length","Petal.Length","site",group="Species",ncol=2)
 ## e098 | Composition and space | Two measures of spread | Old Faithful has short and long eruptions. The large panel shows how the waiting time is related to the duration of the eruption, and the two small panels show the distribution of each variable. We use zlayout() to give the main relationship more space.
 x <- faithful$eruptions

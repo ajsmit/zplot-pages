@@ -12,8 +12,11 @@
 <span><span class="co"># everywhere. One of the three panels is empty, because we have no observations</span></span>
 <span><span class="co"># for that site.</span></span>
 <span><span class="fu">library</span>(zplot)</span>
+<span><span class="co"># Prepare the data (base R)</span></span>
 <span>d <span class="ot">&lt;-</span> iris</span>
 <span>d<span class="sc">$</span>site <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">ifelse</span>(d<span class="sc">$</span>Species <span class="sc">==</span> <span class="st">&quot;setosa&quot;</span>, <span class="st">&quot;Upper&quot;</span>, <span class="st">&quot;Lower&quot;</span>), <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">&quot;Upper&quot;</span>, <span class="st">&quot;Lower&quot;</span>, <span class="st">&quot;Absent&quot;</span>))</span>
+<span></span>
+<span><span class="co"># Draw the figure (zplot)</span></span>
 <span>fig <span class="ot">&lt;-</span> <span class="fu">zfacet</span>(d, <span class="st">&quot;Sepal.Length&quot;</span>, <span class="st">&quot;Petal.Length&quot;</span>, <span class="st">&quot;site&quot;</span>, <span class="at">group =</span> <span class="st">&quot;Species&quot;</span>, <span class="at">ncol =</span> <span class="dv">2</span>)</span>
 <span></span>
 <span><span class="fu">zsave</span>(fig, <span class="st">&quot;e097.png&quot;</span>, <span class="dv">134</span>, <span class="dv">116</span>, <span class="at">dpi =</span> <span class="dv">210</span>)</span></code></pre></div>

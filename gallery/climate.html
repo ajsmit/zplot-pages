@@ -11,11 +11,11 @@
 <span><span class="co"># classes, the small dots show populated places and the numbers show ten cities.</span></span>
 <span></span>
 <span><span class="co"># Load the packages</span></span>
-<span><span class="fu">library</span>(tidyverse)</span>
 <span><span class="fu">library</span>(terra)</span>
 <span><span class="fu">library</span>(rnaturalearth)</span>
 <span><span class="fu">library</span>(zplot)</span>
 <span></span>
+<span><span class="co"># Prepare the data (base R)</span></span>
 <span><span class="co"># Download the climate classes of Beck et al. (2023) (only the first time)</span></span>
 <span><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(<span class="st">&quot;climate.tif&quot;</span>)) {</span>
 <span>  <span class="fu">download.file</span>(</span>
@@ -61,13 +61,15 @@
 <span>  <span class="st">&quot;Mexico City&quot;</span>, <span class="st">&quot;Buenos Aires&quot;</span>, <span class="st">&quot;London&quot;</span>, <span class="st">&quot;Lagos&quot;</span>, <span class="st">&quot;Cape Town&quot;</span>,</span>
 <span>  <span class="st">&quot;Cairo&quot;</span>, <span class="st">&quot;New Delhi&quot;</span>, <span class="st">&quot;Beijing&quot;</span>, <span class="st">&quot;Tokyo&quot;</span>, <span class="st">&quot;Melbourne&quot;</span></span>
 <span>)</span>
-<span>cities <span class="ot">&lt;-</span> places <span class="sc">|&gt;</span></span>
-<span>  <span class="fu">filter</span>(nameascii <span class="sc">%in%</span> city_names) <span class="sc">|&gt;</span></span>
-<span>  <span class="co"># Some names occur more than once, so keep the largest city</span></span>
-<span>  <span class="fu">slice_max</span>(pop_max, <span class="at">by =</span> nameascii) <span class="sc">|&gt;</span></span>
-<span>  <span class="fu">arrange</span>(<span class="fu">match</span>(nameascii, city_names)) <span class="sc">|&gt;</span></span>
-<span>  <span class="fu">mutate</span>(<span class="at">id =</span> <span class="fu">row_number</span>())</span>
+<span>cities <span class="ot">&lt;-</span> places[places<span class="sc">$</span>nameascii <span class="sc">%in%</span> city_names, ]</span>
+<span><span class="co"># Some names occur more than once, so keep the largest city</span></span>
+<span>largest <span class="ot">&lt;-</span> <span class="fu">ave</span>(cities<span class="sc">$</span>pop_max, cities<span class="sc">$</span>nameascii, <span class="at">FUN =</span> max)</span>
+<span>cities <span class="ot">&lt;-</span> cities[cities<span class="sc">$</span>pop_max <span class="sc">==</span> largest, ]</span>
+<span><span class="co"># Put the cities in the order of the caption and number them</span></span>
+<span>cities <span class="ot">&lt;-</span> cities[<span class="fu">order</span>(<span class="fu">match</span>(cities<span class="sc">$</span>nameascii, city_names)), ]</span>
+<span>cities<span class="sc">$</span>id <span class="ot">&lt;-</span> <span class="fu">seq_len</span>(<span class="fu">nrow</span>(cities))</span>
 <span></span>
+<span><span class="co"># Draw the figure (zplot)</span></span>
 <span><span class="co"># Draw the climate classes, and then add the places and the cities</span></span>
 <span>map <span class="ot">&lt;-</span> <span class="fu">zmap</span>(</span>
 <span>  <span class="fu">as.matrix</span>(world, <span class="at">wide =</span> <span class="cn">TRUE</span>),</span>
@@ -122,7 +124,7 @@
 <span><span class="co"># Save the figure (width and height in mm)</span></span>
 <span><span class="fu">zsave</span>(fig, <span class="st">&quot;climate.png&quot;</span>, <span class="at">width =</span> <span class="dv">196</span>, <span class="at">height =</span> <span class="dv">154</span>, <span class="at">dpi =</span> <span class="dv">240</span>)</span></code></pre></div>
 </details>
-<p class="fine">You will also need rnaturalearth, terra, tidyverse. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<p class="fine">You will also need rnaturalearth, terra. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zclasses.html"><code>zclasses()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zlayer.html"><code>zlayer()</code></a> &nbsp; <a href="../reference/zmap.html"><code>zmap()</code></a> &nbsp; <a href="../reference/znames.html"><code>znames()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="fiji.html">← Fiji</a><a href="southern-africa.html">Southern Africa →</a></div></div></main>
 <footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>

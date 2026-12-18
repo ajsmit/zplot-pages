@@ -4,16 +4,16 @@
 # both sources for 23 July 2021. The currents in panel (e) are simulated.
 
 # Load the packages
-library(tidyverse)
 library(ncdf4)
 library(sf)
 library(rnaturalearth)
 library(zplot)
 
+# Prepare the data (base R)
 # ---- The buoys ----
 
 # The positions of seven NDBC buoys
-buoys <- tibble(
+buoys <- data.frame(
   id = c(46012, 46013, 46014, 46022, 46026, 46028, 46042),
   lat = c(37.356, 38.235, 39.225, 40.716, 37.750, 35.763, 36.787),
   lon = -c(122.881, 123.317, 123.980, 124.540, 122.838, 121.900, 122.408)
@@ -22,34 +22,41 @@ buoys <- tibble(
 # A function that downloads the measurements of one buoy for 2021
 read_buoy <- function(id) {
   url <- paste0("https://www.ndbc.noaa.gov/data/historical/stdmet/", id, "h2021.txt.gz")
+  file <- tempfile(fileext = ".txt.gz")
+  download.file(url, destfile = file, mode = "wb")
   # Skip the two header lines and name the columns that we need
-  read_table(url, skip = 2, col_names = FALSE, col_types = cols(.default = "d")) |>
-    select(
-      month = X2, day = X3,
-      wind_from = X6, wind_speed = X7, temperature = X15
-    ) |>
-    mutate(id = id)
+  columns <- read.table(file, skip = 2)
+  data.frame(
+    id = id,
+    month = columns$V2, day = columns$V3,
+    wind_from = columns$V6, wind_speed = columns$V7, temperature = columns$V15
+  )
 }
 
-# Calculate the daily means
-daily <- map(buoys$id, read_buoy) |>
-  list_rbind() |>
-  filter(month == 7, day == 23) |>
-  mutate(
-    # The files use 99 and 999 for missing measurements
-    wind_from = na_if(wind_from, 999),
-    wind_speed = na_if(wind_speed, 99),
-    temperature = na_if(temperature, 999),
-    # Separate the wind into eastward (u) and northward (v) components
-    u = -wind_speed * sin(wind_from * pi / 180),
-    v = -wind_speed * cos(wind_from * pi / 180)
-  ) |>
-  summarise(across(c(temperature, u, v), \(x) mean(x, na.rm = TRUE)), .by = id)
+# Read all the buoys and keep the measurements of 23 July
+records <- do.call(rbind, lapply(buoys$id, read_buoy))
+records <- records[records$month == 7 & records$day == 23, ]
 
-# Add the daily means to the positions
-buoys <- buoys |>
-  left_join(daily, by = "id") |>
-  mutate(speed = sqrt(u^2 + v^2))
+# The files use 99 and 999 for missing measurements
+records$wind_from[records$wind_from == 999] <- NA
+records$wind_speed[records$wind_speed == 99] <- NA
+records$temperature[records$temperature == 999] <- NA
+
+# Separate the wind into eastward (u) and northward (v) components
+records$u <- -records$wind_speed * sin(records$wind_from * pi / 180)
+records$v <- -records$wind_speed * cos(records$wind_from * pi / 180)
+
+# Calculate the daily means
+daily <- aggregate(
+  records[c("temperature", "u", "v")],
+  by = list(id = records$id),
+  FUN = mean, na.rm = TRUE
+)
+
+# Add the daily means to the positions. merge() sorts the rows by id, and the
+# buoys are already in that order.
+buoys <- merge(buoys, daily, by = "id", all.x = TRUE)
+buoys$speed <- sqrt(buoys$u^2 + buoys$v^2)
 
 # ---- The satellite product ----
 
@@ -106,6 +113,7 @@ v <- outer(lat, lon, function(y, x) -0.22 - 0.18 * cos(2 * y) * sin(2 * x))
 u[is.na(sst)] <- NA
 v[is.na(sst)] <- NA
 
+# Draw the figure (zplot)
 # ---- The maps ----
 
 # Download the land, the coastline and the rivers (only the first time)

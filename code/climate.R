@@ -4,11 +4,11 @@
 # classes, the small dots show populated places and the numbers show ten cities.
 
 # Load the packages
-library(tidyverse)
 library(terra)
 library(rnaturalearth)
 library(zplot)
 
+# Prepare the data (base R)
 # Download the climate classes of Beck et al. (2023) (only the first time)
 if (!file.exists("climate.tif")) {
   download.file(
@@ -54,13 +54,15 @@ city_names <- c(
   "Mexico City", "Buenos Aires", "London", "Lagos", "Cape Town",
   "Cairo", "New Delhi", "Beijing", "Tokyo", "Melbourne"
 )
-cities <- places |>
-  filter(nameascii %in% city_names) |>
-  # Some names occur more than once, so keep the largest city
-  slice_max(pop_max, by = nameascii) |>
-  arrange(match(nameascii, city_names)) |>
-  mutate(id = row_number())
+cities <- places[places$nameascii %in% city_names, ]
+# Some names occur more than once, so keep the largest city
+largest <- ave(cities$pop_max, cities$nameascii, FUN = max)
+cities <- cities[cities$pop_max == largest, ]
+# Put the cities in the order of the caption and number them
+cities <- cities[order(match(cities$nameascii, city_names)), ]
+cities$id <- seq_len(nrow(cities))
 
+# Draw the figure (zplot)
 # Draw the climate classes, and then add the places and the cities
 map <- zmap(
   as.matrix(world, wide = TRUE),
