@@ -47,3 +47,10 @@ low <- sum(v >= .3) * cell
 high <- sum(v >= .6) * cell
 print(c(low = low, high = high))
 stopifnot(low >= high)
+
+# Where is the central section?
+across <- zplot(x, v[17, , 17], type = "line", xlab = "x", ylab = "Concentration")
+locator <- centre |>
+  zmark(range(x), c(0, 0), "line", colour = "white") |>
+  zinset(across)
+zsave(locator, "lesson14-locator.png", 154, 101, dpi = 215)

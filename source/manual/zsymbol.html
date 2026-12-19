@@ -137,8 +137,10 @@ printed detail with <code><a href="zenlarge.html">zenlarge()</a></code>. For sur
 <h3>Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
-    p &lt;- zbasemap(coast = FALSE)
-    zsymbol(p, 18.42, -33.92, "station")
+    p &lt;- zbasemap(coast = FALSE, extent = c(5, 30, -38, -17))
+    lon &lt;- 18.42
+    lat &lt;- -33.92
+    zsymbol(p, lon, lat, "station", size_mm = 3)
 }
 </code></pre>
 

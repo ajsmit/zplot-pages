@@ -20,7 +20,10 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>Rotate a projected map while retaining upright labels
+<p>Choose a projection with <code><a href="zmap.html">zmap()</a></code> before orienting a coastline on the page.
+Compare the same location in both views. The rotation angle describes the
+orientation of the map on paper. Keep station coordinates in their original
+reference system.
 </p>
 
 
@@ -65,8 +68,10 @@ function processMathHTML() {
 <h3>Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
-    p &lt;- zbasemap(coast = FALSE)
-    zrotate(p, 20)
+    p &lt;- zbasemap(coast = FALSE, extent = c(5, 30, -38, -17))
+    station &lt;- zsymbol(p, 18.42, -33.92, "station")
+    print(station)
+    zrotate(station, 20)
 }
 </code></pre>
 

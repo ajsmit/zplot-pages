@@ -142,8 +142,10 @@ depth labels. Use <code><a href="zenlarge.html">zenlarge()</a></code> to examine
 <h3>Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
-    p &lt;- zbasemap(coast = FALSE)
-    znames(p, 18.42, -33.92, "Cape Town")
+    p &lt;- zbasemap(coast = FALSE, extent = c(5, 30, -38, -17))
+    port &lt;- zsymbol(p, 18.42, -33.92, "station")
+    # Place the name at the same longitude and latitude.
+    znames(port, 18.42, -33.92, "Cape Town")
 }
 </code></pre>
 

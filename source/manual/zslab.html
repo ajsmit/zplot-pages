@@ -90,7 +90,11 @@ single plane.
 <h3>Examples</h3>
 
 <pre><code class='language-R'>a &lt;- array(1:120, c(3, 4, 5, 2), dimnames = list(x = NULL, y = NULL, z = NULL, time = NULL))
-dim(zslab(a, index = list(time = 2)))
+# Select the second time and inspect the resulting y, x, z order.
+volume &lt;- zslab(a, index = list(time = 2))
+dim(volume)
+# Check one off-centre value against the x, y, z, time source.
+c(volume[3, 2, 1], a[2, 3, 1, 2])
 </code></pre>
 
 <hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>

@@ -122,6 +122,8 @@ for a full figure preview.
 <h3>Examples</h3>
 
 <pre><code class='language-R'>p &lt;- zordination(cmdscale(eurodist), labels = labels(eurodist))
+# Inspect the full view before choosing a region to enlarge.
+p
 proposals &lt;- zenlarge(p, width = 85)
 proposals$candidates
 </code></pre>

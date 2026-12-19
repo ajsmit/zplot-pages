@@ -14,12 +14,24 @@ For heatwave3, select one location and convert date offsets to dates
 using the source calendar. Keep all source columns, including event_no.
 Daily data may also be a named list of temp, seas and thresh time series
 panels selected from NetCDF or Zarr with <code><a href="zplot.html">zplot()</a></code>. Use Gregorian dates.
+With only a daily record, supply <code>event_no</code> and <code>intensity</code>. Positive
+event numbers identify days assigned to each event by the source.
+The first maximum intensity (minimum for cold spells) marks the peak.
+Dates and durations cover only the supplied period. Supply the complete
+event table to include dates outside the daily record.
 </p>
 
 
 <h3 id="usage">Usage</h3>
 
-<pre><code class='language-R'>zevents(events, daily = NULL, cold = FALSE, units = "°C", method = NULL, ...)
+<pre><code class='language-R'>zevents(
+  events = NULL,
+  daily = NULL,
+  cold = FALSE,
+  units = "°C",
+  method = NULL,
+  ...
+)
 </code></pre>
 
 
@@ -28,7 +40,8 @@ panels selected from NetCDF or Zarr with <code><a href="zplot.html">zplot()</a><
 <table role = "presentation">
 <tr><td><code id="events">events</code></td>
 <td>
-<p>Event table or list containing event and climatology.</p>
+<p>Event table, list containing event and climatology, or a
+daily record with event numbers when supplied alone.</p>
 </td></tr>
 <tr><td><code id="daily">daily</code></td>
 <td>
@@ -63,8 +76,8 @@ panels selected from NetCDF or Zarr with <code><a href="zplot.html">zplot()</a><
 
 <h3 id="see-also">See also</h3>
 
-<p>Use <code><a href="zdaily.html">zdaily()</a></code> when the daily record contains the event information. Plot
-threshold crossings with <code><a href="zflame.html">zflame()</a></code>, rank events with <code><a href="zlolli.html">zlolli()</a></code> or combine
+<p>Draw the daily temperature series with <code><a href="zplot.html">zplot()</a></code>. Show threshold
+crossings with <code><a href="zflame.html">zflame()</a></code>, rank events with <code><a href="zlolli.html">zlolli()</a></code> or combine
 the map and records with <code><a href="zevent_view.html">zevent_view()</a></code>.
 </p>
 
@@ -76,34 +89,16 @@ d &lt;- data.frame(site = "A", depth = 5, t = t, temp = c(3, 2, 1, 2, 3), seas =
 e &lt;- data.frame(site = "A", depth = 5, event_no = 1, lon = 2, lat = 2,
                 date_start = t[2], date_peak = t[3], date_end = t[4], intensity_max = -3)
 events &lt;- zevents(e, d, cold = TRUE)
-
-events</code></pre>
-<pre class='output'><code>$events
-  site depth event_no lon lat date_start  date_peak   date_end intensity_max
-1    A     5        1   2   2 2000-02-28 2000-02-29 2000-03-01            -3
-
-$daily
-  site depth          t temp seas thresh
-1    A     5 2000-02-27    3    4      3
-2    A     5 2000-02-28    2    4      3
-3    A     5 2000-02-29    1    4      3
-4    A     5 2000-03-01    2    4      3
-5    A     5 2000-03-02    3    4      3
-
-$cold
-[1] TRUE
-
-$units
-[1] "°C"
-
-$method
-NULL
-
-attr(,"class")
-[1] "zevents"</code></pre>
+d$event_no &lt;- c(0, 1, 1, 1, 0)
+d$intensity &lt;- d$temp - d$seas
+zevents(daily = d, cold = TRUE)$events</code></pre>
+<pre class='output'><code>  event_no date_start   date_end  date_peak duration intensity_max
+1        1 2000-02-28 2000-03-01 2000-02-29        3            -3
+  intensity_cumulative
+1                   -7</code></pre>
 
 
-<h3>Worked examples</h3><ul><li><a href="../examples/e048.html">An externally supplied warm episode</a></li><li><a href="../examples/e049.html">A cold spell across leap day</a></li><li><a href="../examples/e050.html">Ranking supplied events</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<h3>Worked examples</h3><ul><li><a href="../tutorials/t13.html#step-1">Lesson 13 · Check the gap</a></li><li><a href="../examples/e048.html">An externally supplied warm episode</a></li><li><a href="../examples/e049.html">A cold spell across leap day</a></li><li><a href="../examples/e050.html">Ranking supplied events</a></li></ul></article></main>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

@@ -42,3 +42,12 @@ zsave(fig, "t01.png", 176, 115, dpi = 180)
 # North is the last row and west is the last column of the original
 stopifnot(p$z[nrow(h), 1] == h[nrow(h), ncol(h)])
 print(h[nrow(h), ncol(h)])
+
+# Which ticks bracket the summit?
+close <- p |>
+  zmark(x, y, fill = "white", size_mm = 3) |>
+  zaxes(
+    x = x + c(-100, 100), y = y + c(-100, 100),
+    xticks = x + c(-100, 0, 100), yticks = y + c(-100, 0, 100)
+  )
+zsave(close, "lesson01-summit.png", 154, 101, dpi = 215)

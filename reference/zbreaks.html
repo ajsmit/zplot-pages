@@ -8,7 +8,10 @@
 
 <h3>Description</h3>
 
-<p>Place separate ranges of a continuous series side by side
+<p>Choose a window on either side of a long interruption in sampling. The
+separation between panels denotes an omitted range. To preserve the elapsed
+time across a gap, keep one <code><a href="zplot.html">zplot()</a></code> panel and include missing
+observations at their dates.
 </p>
 
 
@@ -50,17 +53,22 @@
 
 <p>Use <code><a href="zaxes.html">zaxes()</a></code> to show one range, <code><a href="zpeaks.html">zpeaks()</a></code> to preserve extremes in long
 records and <code><a href="zreference.html">zreference()</a></code> to mark a threshold. Use <code><a href="zfigure.html">zfigure()</a></code> and <code><a href="zlink.html">zlink()</a></code>
-for comparisons across panels. Use <code><a href="zstairs.html">zstairs()</a></code> for a step series.
+for comparisons across panels. Use <code><a href="zplot.html">zplot()</a></code> for a step series.
 </p>
 
 
 <h3 id="examples">Examples</h3>
 
-<pre><code class='language-R'>zbreaks(zplot(1:20), list(c(1, 5), c(15, 20)))</code></pre>
+<pre><code class='language-R'>record &lt;- zplot(1:20)
+record</code></pre>
 <figure><a href="../img/reference/zbreaks-1.png"><img src="../img/reference/zbreaks-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zbreaks."></a></figure>
+<pre><code class='language-R'># Keep the beginning and end of the record.
+windows &lt;- list(c(1, 5), c(15, 20))
+zbreaks(record, windows)</code></pre>
+<figure><a href="../img/reference/zbreaks-2.png"><img src="../img/reference/zbreaks-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zbreaks."></a></figure>
 
 
 </article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

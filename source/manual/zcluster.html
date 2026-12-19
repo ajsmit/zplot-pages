@@ -98,8 +98,12 @@ a dendrogram and <code><a href="zordination.html">zordination()</a></code> to ex
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zcluster(as.matrix(mtcars[1:6,1:5]))
-zcluster(as.matrix(scale(mtcars[1:12, 1:5])), margins = TRUE)
+<pre><code class='language-R'># Variables in different units can have very different ranges.
+measures &lt;- as.matrix(mtcars[1:12, 1:5])
+apply(measures, 2, range)
+zcluster(measures)
+# Standardise each column before comparing the groupings.
+zcluster(scale(measures), margins = TRUE)
 </code></pre>
 
 <hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>

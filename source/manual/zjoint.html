@@ -73,8 +73,11 @@ matrix see <code><a href="zcorrelation.html">zcorrelation()</a></code>.
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zjoint(cars$speed,cars$dist)
-zpairs(iris[, 1:3])
+<pre><code class='language-R'># Examine one pair together with the distribution of each variable.
+measurements &lt;- iris[, 1:3]
+zjoint(measurements$Sepal.Length, measurements$Sepal.Width)
+# Compare the same pair with the other combinations of columns.
+zpairs(measurements)
 </code></pre>
 
 <hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>

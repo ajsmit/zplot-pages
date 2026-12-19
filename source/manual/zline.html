@@ -20,7 +20,9 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>Draw a cased or decorated line
+<p>Choose the symbol for the observed feature and give the vertices in survey
+order. Direction affects which side of a trace displays the decoration. Use
+<code><a href="zmark.html">zmark()</a></code> for a plain line and <code><a href="zsymbol.html">zsymbol()</a></code> for a symbol at one position.
 </p>
 
 
@@ -166,8 +168,10 @@ and <code><a href="zstrokes.html">zstrokes()</a></code> for line weights. For pa
 <h3>Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
-    p &lt;- zbasemap(coast = FALSE)
-    zline(p, 1:3, 1:3, "fault", fault = "normal")
+    p &lt;- zbasemap(coast = FALSE, extent = c(5, 30, -38, -17))
+    lon &lt;- c(10, 15, 25)
+    lat &lt;- c(-30, -25, -20)
+    zline(p, lon, lat, "fault", fault = "normal", side = 1)
 }
 </code></pre>
 

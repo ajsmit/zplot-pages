@@ -35,3 +35,15 @@ km <- geosphere::distGeo(a, b) / 1000
 print(km)
 # The reverse route has the same length
 stopifnot(abs(km - geosphere::distGeo(b, a) / 1000) < 1e-6)
+
+# Which end of the route is which?
+if (requireNamespace("sf", quietly = TRUE)) {
+  ports <- data.frame(lon = lon, lat = lat)
+  named <- trace_route(pacific) |>
+    zcartography(labels = "degrees") |>
+    zlayer(ports, source_crs = 4326) |>
+    znames(lon, lat, c("Start", "End"), halo = "white")
+  zsave(named, "lesson08-ports.png", 154, 101, dpi = 215)
+} else {
+  message("For lesson08-ports.png install sf.")
+}

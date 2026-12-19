@@ -49,3 +49,13 @@ sum(abs(fixed - f) > 1e-9)
 sum(keep)
 # No dots where there are too few runs
 stopifnot(!any(keep[n < 9]))
+
+# How much does the ensemble vary along a row?
+runs <- a[20, , ]
+lo <- apply(runs, 1, min)
+hi <- apply(runs, 1, max)
+centre <- rowMeans(runs)
+range_plot <- zribbon(u, centre, lo, hi)
+members <- zdistribution(runs[20, ], "empirical", rug = TRUE)
+comparison <- zfigure(range_plot, members, ncol = 2, font = 9)
+zsave(comparison, "lesson10-spread.png", 176, 101, dpi = 215)

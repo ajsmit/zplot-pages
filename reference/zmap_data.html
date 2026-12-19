@@ -11,7 +11,7 @@
 <p>Read a GeoTIFF band or GeoPackage vector layer. The source record uses the
 original extent and grid spacing in source coordinates. It includes the
 file name without its directory. Use <code><a href="zmap_sources.html">zmap_sources()</a></code> before or after
-drawing with <code><a href="zgis.html">zgis()</a></code> or <code><a href="zlayer.html">zlayer()</a></code>. Use row indexing to retain attributes
+drawing with <code><a href="zplot.html">zplot()</a></code> or <code><a href="zlayer.html">zlayer()</a></code>. Use row indexing to retain attributes
 when selecting features. External transformations can discard attributes.
 </p>
 
@@ -74,7 +74,7 @@ Conflicting declarations cause an error.</p>
 
 <h3 id="see-also">See also</h3>
 
-<p>Use <code><a href="zgis.html">zgis()</a></code> for a georeferenced field and <code><a href="zlayer.html">zlayer()</a></code> for vector features.
+<p>Use <code><a href="zplot.html">zplot()</a></code> for a georeferenced field and <code><a href="zlayer.html">zlayer()</a></code> for vector features.
 Compare <code><a href="zosm.html">zosm()</a></code> for OpenStreetMap extracts and <code><a href="zearth_data.html">zearth_data()</a></code> for Natural
 Earth data. Check attribution with <code><a href="zmap_sources.html">zmap_sources()</a></code>. Use <code><a href="zcontrol.html">zcontrol()</a></code> to
 check image control points.
@@ -98,11 +98,11 @@ depth &lt;- zmap_data(file, units = "m", date = "2025", attribution = "Simulated
 zmap_sources(depth)[, c("date", "attribution")]</code></pre>
 <pre class='output'><code>  date      attribution
 1 2025 Simulated survey</code></pre>
-<pre><code class='language-R'>zgis(depth)</code></pre>
+<pre><code class='language-R'>zplot(depth)</code></pre>
 <figure><a href="../img/reference/zmap_data-1.png"><img src="../img/reference/zmap_data-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zmap_data."></a></figure>
 
 
 </article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

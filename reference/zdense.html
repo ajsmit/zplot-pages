@@ -75,7 +75,7 @@ Supplied together with <code>size_mm</code>, the earlier name stops.</p>
 
 <h3 id="see-also">See also</h3>
 
-<p>Compare <code><a href="zbins.html">zbins()</a></code> for counts, <code><a href="zjoint.html">zjoint()</a></code> for marginal distributions and
+<p>Compare <code><a href="zreduce.html">zreduce()</a></code> for counts, <code><a href="zjoint.html">zjoint()</a></code> for marginal distributions and
 <code><a href="zpairs.html">zpairs()</a></code> for several variables. Add specific observations with <code><a href="zmark.html">zmark()</a></code> or
 group symbols with <code><a href="zgroups.html">zgroups()</a></code>.
 </p>
@@ -83,11 +83,17 @@ group symbols with <code><a href="zgroups.html">zgroups()</a></code>.
 
 <h3 id="examples">Examples</h3>
 
-<pre><code class='language-R'>zdense(zplot(iris, "Sepal.Width", "Petal.Width", type = "scatter"), raster = FALSE)</code></pre>
+<pre><code class='language-R'>p &lt;- zplot(iris, "Sepal.Width", "Petal.Width", type = "scatter")
+p</code></pre>
 <figure><a href="../img/reference/zdense-1.png"><img src="../img/reference/zdense-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zdense."></a></figure>
+<pre><code class='language-R'># Compare the same positions as vector and raster marks.
+zdense(p, raster = FALSE)</code></pre>
+<figure><a href="../img/reference/zdense-2.png"><img src="../img/reference/zdense-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zdense."></a></figure>
+<pre><code class='language-R'>zdense(p, raster = TRUE)</code></pre>
+<figure><a href="../img/reference/zdense-3.png"><img src="../img/reference/zdense-3.png" loading="lazy" alt="Figure 3 drawn by the example code for zdense."></a></figure>
 
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e019.html">A densely sampled curve</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

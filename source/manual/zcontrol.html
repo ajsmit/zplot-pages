@@ -20,7 +20,10 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>Fit an affine transformation to image control points
+<p>Match each image position to the ground position in the same row. Use at
+least three points that do not lie on one line. Extra points allow you to
+inspect the residuals in ground units. Check against an independent
+position before using the fitted coordinates.
 </p>
 
 
@@ -64,8 +67,13 @@ image with a spatial reference. Use <code><a href="zimage.html">zimage()</a></co
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>xy &lt;- rbind(c(0, 0), c(1, 0), c(0, 1))
-zcontrol(xy, xy * 10, matrix(c(.5, .1), 1))
+<pre><code class='language-R'># Image rows increase downwards while northing increases upwards.
+pixels &lt;- rbind(c(0, 0), c(10, 0), c(0, 10), c(10, 10))
+world &lt;- cbind(100 + 2 * pixels[, 1], 300 - 2 * pixels[, 2])
+centre &lt;- zcontrol(pixels, world, matrix(c(5, 5), nrow = 1))
+# Expect easting 110 and northing 290, with negligible residuals.
+centre[1, ]
+max(abs(attr(centre, "residuals")))
 </code></pre>
 
 <hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>

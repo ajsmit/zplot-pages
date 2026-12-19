@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zlabels() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zlabels()</h1><p class="lead">Set headings, axis titles, a caption and a source note</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
+
+<h3>Description</h3>
+
+<p>A plot made by <code><a href="zplot.html">zplot()</a></code> already has axes and the applicable guides.
+Change only the text you supply. An empty string or <code>NULL</code> clears a label.
+A measurement title retains the declared units. Use <code><a href="zconvert.html">zconvert()</a></code> to
+convert values. The printed source note leaves the recorded origin,
+coordinates and processing history unchanged.
+</p>
+
+
+<h3 id="usage">Usage</h3>
+
+<pre><code class='language-R'>zlabels(
+  plot,
+  ...,
+  title = NULL,
+  subtitle = NULL,
+  xlab = NULL,
+  ylab = NULL,
+  label = NULL,
+  caption = NULL,
+  source = NULL,
+  panel
+)
+</code></pre>
+
+
+<h3 id="arguments">Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>A panel, figure or selection made with <code><a href="ztarget.html">ztarget()</a></code>.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Reserved for checking argument names.</p>
+</td></tr>
+<tr><td><code id="title">title</code>, <code id="subtitle">subtitle</code></td>
+<td>
+<p>Heading and explanatory line above the plot.</p>
+</td></tr>
+<tr><td><code id="xlab">xlab</code>, <code id="ylab">ylab</code></td>
+<td>
+<p>Axis titles. For individual tick labels use <code><a href="zaxes.html">zaxes()</a></code>.</p>
+</td></tr>
+<tr><td><code id="label">label</code></td>
+<td>
+<p>Title of the colour key for a measured field.</p>
+</td></tr>
+<tr><td><code id="caption">caption</code></td>
+<td>
+<p>Description below the plot, aligned to the left.</p>
+</td></tr>
+<tr><td><code id="source">source</code></td>
+<td>
+<p>Short credit or data citation below the caption, aligned
+to the right. Include the provider, product and version where known.</p>
+</td></tr>
+<tr><td><code id="panel">panel</code></td>
+<td>
+<p>Optional view number or path for this call. Use <code><a href="ztarget.html">ztarget()</a></code>
+to retain a selection across several operations. On a <code><a href="zfigure.html">zfigure()</a></code> without
+a selection, headings and notes refer to the figure and axis and colour
+titles apply to its main panels.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A copy with the supplied text and the same observations.
+</p>
+
+
+<h3 id="see-also">See also</h3>
+
+<p><code><a href="zlabel.html">zlabel()</a></code> constructs one mathematical expression. <code><a href="ztags.html">ztags()</a></code> letters
+panels. <code><a href="znames.html">znames()</a></code> labels individual features. <code><a href="zmark.html">zmark()</a></code> places text at
+coordinates. <code><a href="zdescribe.html">zdescribe()</a></code> reports the source of the observations.
+</p>
+
+
+<h3 id="examples">Examples</h3>
+
+<pre><code class='language-R'>p &lt;- zplot(volcano, units = "m")
+p</code></pre>
+<figure><a href="../img/reference/zlabels-1.png"><img src="../img/reference/zlabels-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zlabels."></a></figure>
+<pre><code class='language-R'>hill &lt;- p |&gt; zlabels(title = "Elevation", subtitle = "Maunga Whau",
+    xlab = "Column", ylab = "Row", label = "Height",
+    caption = "Each cell represents a 10 m square.",
+    source = "Source: R datasets, volcano")
+hill</code></pre>
+<figure><a href="../img/reference/zlabels-2.png"><img src="../img/reference/zlabels-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zlabels."></a></figure>
+<pre><code class='language-R'>hill |&gt; zlabels(caption = NULL)</code></pre>
+<figure><a href="../img/reference/zlabels-3.png"><img src="../img/reference/zlabels-3.png" loading="lazy" alt="Figure 3 drawn by the example code for zlabels."></a></figure>
+<pre><code class='language-R'>pair &lt;- zfigure(p, hill, ncol = 2)
+pair |&gt; zlabels(title = "Two views of the same measurements")</code></pre>
+<figure><a href="../img/reference/zlabels-4.png"><img src="../img/reference/zlabels-4.png" loading="lazy" alt="Figure 4 drawn by the example code for zlabels."></a></figure>
+<pre><code class='language-R'>pair |&gt; ztarget("1") |&gt; zlabels(title = "Original field")</code></pre>
+<figure><a href="../img/reference/zlabels-5.png"><img src="../img/reference/zlabels-5.png" loading="lazy" alt="Figure 5 drawn by the example code for zlabels."></a></figure>
+
+
+<h3>Worked examples</h3><ul><li><a href="../tutorials/t01.html#step-2">Lesson 1 · Name the quantities</a></li><li><a href="../tutorials/t02.html#step-1">Lesson 2 · Follow the instrument</a></li><li><a href="../tutorials/t03.html#step-1">Lesson 3 · Fix the day</a></li><li><a href="../tutorials/t03.html#nearby">Lesson 3 · How close must a station be?</a></li><li><a href="../tutorials/t06.html#step-2">Lesson 6 · Draw a section at one longitude</a></li><li><a href="../tutorials/t07.html#step-2">Lesson 7 · Keep the whole month</a></li><li><a href="../tutorials/t09.html#step-3">Lesson 9 · Compare with direct calculation</a></li><li><a href="../tutorials/t09.html#ridge">Lesson 9 · How well does the interpolated ridge follow a transect?</a></li><li><a href="../tutorials/t11.html#step-3">Lesson 11 · Compare the wind convention</a></li><li><a href="../tutorials/t12.html#step-2">Lesson 12 · Select the third station</a></li><li><a href="../tutorials/t12.html#gradient">Lesson 12 · Is the temperature gradient constant?</a></li><li><a href="../tutorials/t13.html#units">Lesson 13 · How do we label the anomaly?</a></li><li><a href="../tutorials/t15.html#step-1">Lesson 15 · Define one daily map</a></li><li><a href="../gallery/math-labels.html">Set scientific labels and units</a></li></ul></article></main>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

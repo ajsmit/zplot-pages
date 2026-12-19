@@ -151,7 +151,10 @@ For paths on a data panel see <code><a href="zmark.html">zmark()</a></code>, for
 <h3>Examples</h3>
 
 <pre><code class='language-R'>p &lt;- zcanvas(c(0, 1), c(0, 1))
-p &lt;- zpaths(p, c(.1, .9, .5), c(.1, .1, .9), fill = "steelblue")
+# Give the vertices in clockwise or anticlockwise order.
+x &lt;- c(.1, .9, .5)
+y &lt;- c(.1, .1, .9)
+p &lt;- zpaths(p, x, y, fill = "steelblue")
 print(p)
 </code></pre>
 

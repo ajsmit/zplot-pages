@@ -118,7 +118,9 @@ or inspect a depth profile with <code><a href="zprofile.html">zprofile()</a></co
 
 <pre><code class='language-R'>if (requireNamespace("isoband", quietly=TRUE)) {
     p &lt;- zplot(matrix(1:25,5), coords=list(lat=1:5,lon=1:5), units="m")
-    zdepth_bands(p, c(5,10,20), "Mean sea level", positive="down")
+    # Values increase from shallow to deep water.
+    depths &lt;- c(5, 10, 20)
+    zdepth_bands(p, depths, "Mean sea level", positive = "down")
 }
 </code></pre>
 

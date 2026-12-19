@@ -1,6 +1,11 @@
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
     p &lt;- zbasemap(coast = FALSE)
-    zproject(p, 18.42, -33.92)
+    xy &lt;- zproject(p, 18.42, -33.92)
+    print(xy)
+    # Recover the longitude and latitude of Cape Town.
+    zproject(p, xy[, 1], xy[, 2], inverse = TRUE)
 }</code></pre>
 <pre class='output'><code>        [,1]     [,2]
 [1,] 1620376 -4226819</code></pre>
+<pre class='output'><code>      [,1]   [,2]
+[1,] 18.42 -33.92</code></pre>

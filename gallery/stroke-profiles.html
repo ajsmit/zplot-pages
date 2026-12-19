@@ -5,7 +5,7 @@
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
 <main><div class="paper wide"><span class="tag">Gallery   /   105</span><h1>Stroke weights for figures and maps</h1><p class="lead">The same lynx series and southern African coastline drawn with light, standard and heavy strokes.</p><figure><a href="../img/stroke-profiles.png"><img src="../img/stroke-profiles.png" alt="Stroke weights for figures and maps. The same lynx series and southern African coastline drawn with light, standard and heavy strokes"></a></figure><p><a href="../strokes.html#set-personal-defaults">Set personal defaults for new panels</a></p><p>The arrows in this <a href="../print/arrow-comparison.pdf">comparison with PGF/TikZ</a> have shaft widths of 0.15, 0.32 and 0.60 mm from top to bottom. A second <a href="../print/stroke-details.pdf">vector comparison of line caps and joins</a> shows both packages drawing the same corners and arrow tails with a 1 mm stroke.</p><div class="tools"><a class="button" href="../code/stroke-profiles.R" download>Download R script ↓</a><a class="button" href="../img/stroke-profiles.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0.9032</span></span>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0.9033</span></span>
 <span><span class="co"># Compare physical stroke weights on a time series and a map.</span></span>
 <span><span class="fu">library</span>(zplot)</span>
 <span></span>
@@ -26,11 +26,11 @@
 <span>  series<span class="sc">$</span>title <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="fu">toupper</span>(<span class="fu">substr</span>(w, <span class="dv">1</span>, <span class="dv">1</span>)), <span class="fu">substring</span>(w, <span class="dv">2</span>))</span>
 <span>  <span class="fu">zfigure</span>(series, map, <span class="at">strokes =</span> w, <span class="at">font =</span> <span class="dv">8</span>)</span>
 <span>})</span>
-<span>page <span class="ot">&lt;-</span> <span class="fu">do.call</span>(zmosaic, <span class="fu">c</span>(items, <span class="fu">list</span>(<span class="at">ncol =</span> <span class="dv">3</span>)))</span>
+<span>page <span class="ot">&lt;-</span> <span class="fu">do.call</span>(zlayout, <span class="fu">c</span>(items, <span class="fu">list</span>(<span class="at">ncol =</span> <span class="dv">3</span>)))</span>
 <span><span class="fu">zsave</span>(page, <span class="st">&quot;stroke-profiles.png&quot;</span>, <span class="at">width =</span> <span class="dv">225</span>, <span class="at">height =</span> <span class="dv">116</span>, <span class="at">dpi =</span> <span class="dv">160</span>)</span></code></pre></div>
 </details>
 <p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zbasemap.html"><code>zbasemap()</code></a> &nbsp; <a href="../reference/zearth.html"><code>zearth()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zframe.html"><code>zframe()</code></a> &nbsp; <a href="../reference/zmark.html"><code>zmark()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="weather-proof.html">← Weather chart</a><a href="aligned.html">Two global maps above a section →</a></div></div></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

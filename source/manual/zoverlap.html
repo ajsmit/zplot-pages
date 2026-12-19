@@ -20,7 +20,10 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>Transfer values by polygon intersection in a projected CRS
+<p>Choose a projected coordinate system suitable for measuring area over both
+grids. Use the area method for an intensive quantity such as temperature.
+Check the valid coverage before comparing the transferred values with
+observations on the reference grid.
 </p>
 
 
@@ -88,7 +91,9 @@ Retrieve cell polygons with <code><a href="zcells.html">zcells()</a></code>.
     lon &lt;- matrix(rep(1:4, each = 3), 3)
     lat &lt;- matrix(rep(1:3, 4), 3)
     p &lt;- zmesh(matrix(1:6, 2), lon, lat)
+    # Check the calculation on coincident cells in an equal-area projection.
     result &lt;- zoverlap(p, p, 6933)
+    print(max(abs(result$z - p$z)))
 }
 </code></pre>
 

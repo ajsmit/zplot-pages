@@ -4,23 +4,26 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zreference()</h1><p class="lead">Add a reference line or sampled function to Cartesian axes
-Sample in display space across the visible range. Functions and reference
-values use the original data units, even after zooming or transforming axes.</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zreference()</h1><p class="lead">Add a reference line or sampled function to Cartesian axes</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
-<p>Add a reference line or sampled function to Cartesian axes
-Sample in display space across the visible range. Functions and reference
+<p>Sample in display space across the visible range. Functions and reference
 values use the original data units, even after zooming or transforming axes.
 </p>
 
 
 <h3 id="usage">Usage</h3>
 
-<pre><code class='language-R'>zcurve(plot, fun, n = 301, ...)
-
-zreference(plot, intercept = 0, slope = 0, vertical = NULL, ...)
+<pre><code class='language-R'>zreference(
+  plot,
+  intercept = 0,
+  slope = 0,
+  vertical = NULL,
+  ...,
+  fun = NULL,
+  n = 301
+)
 </code></pre>
 
 
@@ -31,13 +34,13 @@ zreference(plot, intercept = 0, slope = 0, vertical = NULL, ...)
 <td>
 <p>Cartesian panel or figure of Cartesian panels.</p>
 </td></tr>
-<tr><td><code id="fun">fun</code></td>
+<tr><td><code id="intercept">intercept</code>, <code id="slope">slope</code></td>
 <td>
-<p>Vectorised function of x.</p>
+<p>Finite coefficients. Supply equal lengths or one common coefficient.</p>
 </td></tr>
-<tr><td><code id="n">n</code></td>
+<tr><td><code id="vertical">vertical</code></td>
 <td>
-<p>Number of samples.</p>
+<p>One or more x coordinates for vertical lines.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
@@ -47,13 +50,13 @@ the default ink of <code><a href="zmark.html">zmark()</a></code>. <code>referenc
 horizontal line dashed in <code>"#566B7C"</code>, which is
 <code>zreference(p, value, colour = "#566B7C", linetype = 2)</code>.</p>
 </td></tr>
-<tr><td><code id="intercept">intercept</code>, <code id="slope">slope</code></td>
+<tr><td><code id="fun">fun</code></td>
 <td>
-<p>Finite coefficients. Supply equal lengths or one common coefficient.</p>
+<p>Vectorised function of x in place of the line coefficients.</p>
 </td></tr>
-<tr><td><code id="vertical">vertical</code></td>
+<tr><td><code id="n">n</code></td>
 <td>
-<p>One or more x coordinates for vertical lines.</p>
+<p>Number of samples for <code>fun</code>.</p>
 </td></tr>
 </table>
 
@@ -64,7 +67,7 @@ horizontal line dashed in <code>"#566B7C"</code>, which is
 </p>
 
 
-<h3 id="see-also">See also</h3><p>Documented together with <a href="zcurve.html"><code>zcurve()</code></a></p>
+<h3 id="see-also">See also</h3>
 
 <p>Draw a series with <code><a href="zplot.html">zplot()</a></code>, add points or text with <code><a href="zmark.html">zmark()</a></code> and adjust
 the visible range with <code><a href="zaxes.html">zaxes()</a></code>. Use <code><a href="zfit.html">zfit()</a></code> for a curve estimated from
@@ -75,12 +78,20 @@ observations and <code><a href="zribbon.html">zribbon()</a></code> for an interv
 
 <h3 id="examples">Examples</h3>
 
-<pre><code class='language-R'>p &lt;- zcurve(zplot(1:10), sqrt)
-zreference(p, slope = 1)</code></pre>
-<figure><a href="../img/reference/zcurve-1.png"><img src="../img/reference/zcurve-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zcurve."></a></figure>
+<pre><code class='language-R'>p &lt;- zplot(1:6, c(3, 4, 2, 7, 5, 6), type = "line")
+p</code></pre>
+<figure><a href="../img/reference/zreference-1.png"><img src="../img/reference/zreference-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zreference."></a></figure>
+<pre><code class='language-R'>threshold &lt;- zreference(p, intercept = 5)
+threshold</code></pre>
+<figure><a href="../img/reference/zreference-2.png"><img src="../img/reference/zreference-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zreference."></a></figure>
+<pre><code class='language-R'># A vertical reference uses the horizontal coordinate.
+threshold |&gt; zreference(vertical = 4)</code></pre>
+<figure><a href="../img/reference/zreference-3.png"><img src="../img/reference/zreference-3.png" loading="lazy" alt="Figure 3 drawn by the example code for zreference."></a></figure>
+<pre><code class='language-R'>p |&gt; zreference(fun = sqrt)</code></pre>
+<figure><a href="../img/reference/zreference-4.png"><img src="../img/reference/zreference-4.png" loading="lazy" alt="Figure 4 drawn by the example code for zreference."></a></figure>
 
 
-<h3>Worked examples</h3><ul><li><a href="../examples/e015.html">Residuals at withheld stations</a></li><li><a href="../examples/e028.html">Paired differences</a></li><li><a href="../examples/e029.html">A normal quantile comparison</a></li><li><a href="../examples/e033.html">Residual dependence on wind</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<h3>Worked examples</h3><ul><li><a href="../tutorials/t03.html#step-3">Lesson 3 · Find the same observation twice</a></li><li><a href="../examples/e015.html">Residuals at withheld stations</a></li><li><a href="../examples/e019.html">A densely sampled curve</a></li><li><a href="../examples/e028.html">Paired differences</a></li><li><a href="../examples/e029.html">A normal quantile comparison</a></li><li><a href="../examples/e033.html">Residual dependence on wind</a></li></ul></article></main>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

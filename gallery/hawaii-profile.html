@@ -53,7 +53,7 @@
 <p>Both details retain fivefold vertical exaggeration and the EGM2008 datum. Try comparing <code>pair$panels[[2]]$transect</code> with <code>section$transect</code>. The enlargement uses the original samples. The extra detail in the coloured line comes from the polygon boundaries.</p>
 <h2 id="what-if-you-have-only-bathymetry">What if you have only bathymetry?</h2>
 <p>Use the depth grid from the same archive. In that file, depth increases downwards and the land cells are missing. Keep the route unchanged.</p>
-<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>sea <span class="ot">&lt;-</span> <span class="fu">zgis</span>(<span class="fu">file.path</span>(folder, <span class="st">&quot;depth.tif&quot;</span>), <span class="at">aspect =</span> <span class="st">&quot;equal&quot;</span>)</span>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>sea <span class="ot">&lt;-</span> <span class="fu">zplot</span>(<span class="fu">file.path</span>(folder, <span class="st">&quot;depth.tif&quot;</span>), <span class="at">aspect =</span> <span class="st">&quot;equal&quot;</span>)</span>
 <span>offshore <span class="ot">&lt;-</span> <span class="fu">zprofile</span>(sea,</span>
 <span>  <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">145000</span>, <span class="dv">340000</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">2200000</span>, <span class="dv">2110000</span>),</span>
 <span>  <span class="at">positive =</span> <span class="st">&quot;down&quot;</span>, <span class="at">datum =</span> <span class="st">&quot;EGM2008&quot;</span>, <span class="at">exaggeration =</span> <span class="dv">5</span></span>
@@ -79,7 +79,7 @@
 <h2 id="reproduce-the-a3-sheet">Reproduce the A3 sheet</h2>
 <p>Install zplot, sf, terra and digest. Run the complete script in a writable folder. It downloads the prepared layers and checks both files. To repeat the spatial processing, run both preparation scripts in an empty directory and set <code>Sys.setenv(ZPLOT_HAWAII = getwd())</code> before running the plotting script. Print at actual size for the stated map scale of 1:800,000.</p>
 <div class="tools"><a class="button" href="../code/hawaii-profile.R" download>Download R script ↓</a><a class="button" href="../img/hawaii-profile.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0.9032</span></span>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0.9033</span></span>
 <span><span class="co"># Sherrod et al., USGS. https://doi.org/10.3133/sim3143 and https://doi.org/10.5066/P9YWXT41</span></span>
 <span><span class="fu">library</span>(zplot)</span>
 <span><span class="fu">library</span>(sf)</span>
@@ -129,7 +129,7 @@
 <span>  <span class="fu">colorRampPalette</span>(<span class="fu">c</span>(<span class="st">&quot;#1D4968&quot;</span>, <span class="st">&quot;#558E9F&quot;</span>, <span class="st">&quot;#BEDCD8&quot;</span>, <span class="st">&quot;#F0EDCE&quot;</span>))(<span class="dv">128</span>),</span>
 <span>  <span class="fu">rep</span>(<span class="st">&quot;#F3EFE2&quot;</span>, <span class="dv">128</span>)</span>
 <span>)</span>
-<span>map <span class="ot">&lt;-</span> <span class="fu">zgis</span>(height,</span>
+<span>map <span class="ot">&lt;-</span> <span class="fu">zplot</span>(height,</span>
 <span>  <span class="at">cmap =</span> ramp, <span class="at">limits =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">6000</span>, <span class="dv">6000</span>),</span>
 <span>  <span class="at">interpolate =</span> <span class="st">&quot;bilinear&quot;</span>, <span class="at">aspect =</span> <span class="st">&quot;equal&quot;</span></span>
 <span>) <span class="sc">|&gt;</span></span>
@@ -192,7 +192,7 @@
 <span>}</span></code></pre></div>
 </details>
 <p class="fine">You will also need digest, sf. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
-<div class="row"><a href="../reference/zenlarge.html"><code>zenlarge()</code></a> &nbsp; <a href="../reference/zgis.html"><code>zgis()</code></a> &nbsp; <a href="../reference/zlayer.html"><code>zlayer()</code></a> &nbsp; <a href="../reference/zmap_data.html"><code>zmap_data()</code></a> &nbsp; <a href="../reference/znames.html"><code>znames()</code></a> &nbsp; <a href="../reference/zprofile.html"><code>zprofile()</code></a> &nbsp; <a href="../reference/zrelief.html"><code>zrelief()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zsheet.html"><code>zsheet()</code></a></div><div class="pager"><a href="hawaii-geology.html">← Volcanic terrains of Hawaiʻi</a><a href="tybee.html">Soundings across Tybee Roads →</a></div></div></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<div class="row"><a href="../reference/zenlarge.html"><code>zenlarge()</code></a> &nbsp; <a href="../reference/zlayer.html"><code>zlayer()</code></a> &nbsp; <a href="../reference/zmap_data.html"><code>zmap_data()</code></a> &nbsp; <a href="../reference/znames.html"><code>znames()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zprofile.html"><code>zprofile()</code></a> &nbsp; <a href="../reference/zrelief.html"><code>zrelief()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zsheet.html"><code>zsheet()</code></a></div><div class="pager"><a href="hawaii-geology.html">← Volcanic terrains of Hawaiʻi</a><a href="tybee.html">Soundings across Tybee Roads →</a></div></div></main>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

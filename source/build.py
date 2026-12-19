@@ -145,19 +145,19 @@ summary=intro('A practical course','Scientific graphics in 15 lessons','Start wi
 summary+='<div class="tools"><a class="button primary" href="t01.html">Start lesson 1 →</a>'+download('course.zip','All lesson scripts')+'<a href="../design.html#installation">Get set up</a></div>'
 study = [
     ("Give the field coordinates and label the result", "zplot zlabels zaxes zisolines"),
-    ("Draw observations in order and compare groups", "zmark zgroups zfigure"),
-    ("Inspect a station, select nearby coordinates or target one view", "zinspect znear zdescribe ztarget"),
+    ("Draw observations in order and compare the two panels", "zmark zfigure"),
+    ("Select a station, mark a date and compare records", "znear zdescribe ztarget zgroups zreference"),
     ("Describe the survey grid and its reference system", "zmesh zdeclare"),
     ("Compare intervals and convert measurements", "zbands zconvert"),
-    ("Describe the depth axis", "zcoord"),
-    ("Choose a projection or follow a reference value", "zmap zreference"),
+    ("Inspect dimensions before selecting a section", "zinspect"),
+    ("Project the temperature field", "zmap"),
     ("Draw a base map, add features and place names", "zbasemap zcartography zlayer znames"),
     ("Sample a transect or show a terrain profile", "ztransect zprofile"),
     ("Compare distributions and show uncertainty", "zdistribution zribbon"),
     ("Draw the velocity components", "zvectors"),
-    ("Fit a relationship between paired measurements", "zfit"),
+    ("Define depth and estimate the temperature gradient", "zcoord zfit"),
     ("Write a quantity with mathematical units", "zlabel"),
-    ("Arrange complete views and inset a locator", "zlayout zinset"),
+    ("Arrange complete views and add a profile as an inset", "zlayout zinset"),
     ("Choose a style, check the printed dimensions and save", "zstyles zstyle zformat zoutput zproof zsave"),
 ]
 with Path("data/functions.csv").open() as stream:
@@ -167,6 +167,9 @@ assert len(study) == len(lessons) and len(assigned) == len(set(assigned)) and se
 summary += f'<details id="core"><summary>Find a worked example for each of the {len(core)} core functions</summary>'
 summary += '<p>Choose a lesson by the question you want to answer. Each function link opens a worked example. Explore the related techniques as you need them for your data.</p>'
 for number, (aim, names) in enumerate(study, 1):
+    script = Path(f"code/t{number:02}.R").read_text()
+    missing = set(names.split()) - set(functions(script))
+    assert not missing, (number, missing)
     summary += f'<p><a href="t{number:02}.html">{number:02} · {esc(aim)}</a><br>' + see(" ".join(fn+"()" for fn in names.split())) + '</p>'
 summary += '</details>'
 summary += '<div class="callout"><h3><a href="cape-town.html">Cartography workshop · Cape Town and Table Mountain</a></h3><p>Work from a grid of elevations to an A3 sheet with labelled contours, railways and a street plan. Includes the R script and data.</p></div>'
@@ -211,6 +214,8 @@ stopifnot("zlabels" %in% getNamespaceExports("zplot"))''')
         extra += '</details><details><summary>Choose a comparison</summary><ul>'
         extra += ''.join(f'<li><a href="#{s["key"]}">{esc(s["heading"])}</a></li>' for s in sections)
         extra += '</ul></details>'
+    if sections and k != "t03":
+        extra += "<h2>Try a related question</h2><p>These examples use the objects you created above. You can continue to the next lesson after the main exercise.</p>"
     for number, section in enumerate(sections, 2):
         extra += f'<h2 id="{section["key"]}">{esc(section["heading"])}</h2>'
         extra += markdown(section['lead']) + code(section['code'])
@@ -218,12 +223,13 @@ stopifnot("zlabels" %in% getNamespaceExports("zplot"))''')
         extra += markdown(section['after'])
     aim, names = study[i]
     related_help = see(" ".join(fn+"()" for fn in names.split()))
+    other = set(functions(Path("code", k+".R").read_text())) - set(names.split())
+    other_help = see(" ".join(fn+"()" for fn in other))
     plot_steps = ""
     for j, (heading, explanation, body) in enumerate(l[7], 1):
-        if j == len(l[7]):
+        if j == len(l[7]) and "zsave(" not in body:
             body += "\nprint(fig)"
         plot_steps += f'<h3 id="step-{j}">{j}. {esc(heading)}</h3>' + markdown(explanation) + code(body)
-    plot_code = "\n".join(body for _, _, body in l[7])
     content=f'''<div class="book"><aside>{side}</aside><article>
 {intro(f'Lesson {i+1:02} of 15   /   '+groups[i//5],title,lead)}{markdown(opening)}{setup}
 <h2>{esc(l[2])}</h2><p class="fine">Data preparation in R</p>{markdown(l[3])}{code(l[4] if 'library(zplot)' in l[4] else 'library(zplot)' + chr(10) + l[4])}
@@ -233,7 +239,7 @@ stopifnot("zlabels" %in% getNamespaceExports("zplot"))''')
 <details><summary>Compare your answer</summary>{code(l[10])}{markdown(l[11])}</details></div>
 <h3>Related examples in the core reference</h3><p>{esc(aim)}</p><div class="row">{related_help}</div>
 {extra}{download('code/'+k+'.R')}<h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/{tb[i]}.html">Tangled Bank · {tb[i][3:].replace('-',' ').replace('_',' ')}</a></p>
-<div class="row">{see(plot_code+l[4]+''.join(s['code'] for s in sections))}</div>{pager(lesson_list,i)}</article></div>'''
+<div class="row">{other_help}</div>{pager(lesson_list,i)}</article></div>'''
     page('tutorials/'+k+'.html',title,content,'Tutorials')
 page('tutorials/index.html','Tutorials','<article>'+summary+'</article>','Tutorials')
 
@@ -438,6 +444,10 @@ for name in exports:
         for j, (heading, _, body) in enumerate(lesson[7], 1):
             if name in functions(body):
                 related += f'<li><a href="../tutorials/t{n:02}.html#step-{j}">Lesson {n} · {esc(heading)}</a></li>'
+                break
+        for section in lesson[13] if len(lesson) > 13 else []:
+            if name in functions(section["code"]):
+                related += f'<li><a href="../tutorials/t{n:02}.html#{section["key"]}">Lesson {n} · {esc(section["heading"])}</a></li>'
                 break
     for e in entries:
         key=e['key']

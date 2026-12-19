@@ -8,7 +8,10 @@
 
 <h3>Description</h3>
 
-<p>Rotate a projected map while retaining upright labels
+<p>Choose a projection with <code><a href="zmap.html">zmap()</a></code> before orienting a coastline on the page.
+Compare the same location in both views. The rotation angle describes the
+orientation of the map on paper. Keep station coordinates in their original
+reference system.
 </p>
 
 
@@ -53,13 +56,16 @@
 <h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
-    p &lt;- zbasemap(coast = FALSE)
-    zrotate(p, 20)
+    p &lt;- zbasemap(coast = FALSE, extent = c(5, 30, -38, -17))
+    station &lt;- zsymbol(p, 18.42, -33.92, "station")
+    print(station)
+    zrotate(station, 20)
 }</code></pre>
 <figure><a href="../img/reference/zrotate-1.png"><img src="../img/reference/zrotate-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zrotate."></a></figure>
+<figure><a href="../img/reference/zrotate-2.png"><img src="../img/reference/zrotate-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zrotate."></a></figure>
 
 
 <h3>Worked examples</h3><ul><li><a href="../gallery/boundaries.html">Draw geographic and metric grids along the Cape coast</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

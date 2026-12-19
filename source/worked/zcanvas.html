@@ -1,4 +1,7 @@
 <pre><code class='language-R'>p &lt;- zcanvas(c(0, 1), c(0, 1))
-p &lt;- zpaths(p, c(.1, .9, .5), c(.1, .1, .9), fill = "steelblue")
+# Give the vertices in clockwise or anticlockwise order.
+x &lt;- c(.1, .9, .5)
+y &lt;- c(.1, .1, .9)
+p &lt;- zpaths(p, x, y, fill = "steelblue")
 print(p)</code></pre>
 <figure><a href="../img/reference/zcanvas-1.png"><img src="../img/reference/zcanvas-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zcanvas."></a></figure>

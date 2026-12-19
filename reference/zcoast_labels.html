@@ -8,7 +8,9 @@
 
 <h3>Description</h3>
 
-<p>Label successive sections of a coastline
+<p>Supply one name for each section and a position for each label. Keep the
+paths, names and positions in the same order. For individual ports and
+other point features use <code><a href="znames.html">znames()</a></code>.
 </p>
 
 
@@ -77,13 +79,15 @@ shoreline.
 <h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
-    p &lt;- zbasemap(coast = FALSE)
-    zcoast_labels(p, list(cbind(12:13, -30)), "A", matrix(c(13, -31), 1))
+    p &lt;- zbasemap(coast = FALSE, extent = c(5, 30, -38, -17))
+    coast &lt;- list(cbind(12:15, -30), cbind(15:18, -30))
+    where &lt;- cbind(c(13, 17), c(-32, -32))
+    zcoast_labels(p, coast, c("A", "B"), where)
 }</code></pre>
 <figure><a href="../img/reference/zcoast_labels-1.png"><img src="../img/reference/zcoast_labels-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zcoast_labels."></a></figure>
 
 
 </article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

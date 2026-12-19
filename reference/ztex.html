@@ -56,7 +56,7 @@ labels in <code><a href="zaxes.html">zaxes()</a></code>, group names in <code><a
 <h3 id="see-also">See also</h3>
 
 <p>Use <code><a href="zlabel.html">zlabel()</a></code> for quantities and units. Place expressions with <code><a href="zmark.html">zmark()</a></code> or
-<code><a href="zplot_annotations.html">zplot_annotations()</a></code>, choose type with <code><a href="zstyle.html">zstyle()</a></code> and inspect the lettering
+<code><a href="zplot.html">zplot()</a></code>, choose type with <code><a href="zstyle.html">zstyle()</a></code> and inspect the lettering
 at publication size with <code><a href="zproof.html">zproof()</a></code>.
 </p>
 
@@ -64,13 +64,15 @@ at publication size with <code><a href="zproof.html">zproof()</a></code>.
 <h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("latex2exp", quietly = TRUE)) {
-    zplot(0:2, c(0, 1, 0), title = ztex(r"(Phase $\phi$)")) |&gt;
-        zaxes(xticks = 0:2, xlabels = ztex(c("0", r"($\pi$)", r"($2\pi$)")))
+    angles &lt;- ztex(c("0", r"($\pi$)", r"($2\pi$)"))
+    zplot(0:2, c(0, 1, 0)) |&gt;
+        zaxes(xticks = 0:2, xlabels = angles) |&gt;
+        zlabels(title = ztex(r"(Phase $\phi$)"))
 }</code></pre>
 <figure><a href="../img/reference/ztex-1.png"><img src="../img/reference/ztex-1.png" loading="lazy" alt="Figure 1 drawn by the example code for ztex."></a></figure>
 
 
 <h3>Worked examples</h3><ul><li><a href="../gallery/latex-maths.html">Write LaTeX maths in a tidal graph</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

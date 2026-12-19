@@ -53,3 +53,11 @@ both <- !is.na(a1$z) & !is.na(a2$z)
 # Percentage of the cells in common
 100 * mean(a1$z[both] >= 24)
 100 * mean(a2$z[both] >= 24)
+
+# Will the symbols remain visible in print?
+zstyles()
+copy <- zstyle(fig, "Graphite")
+ink <- zoutput(colour = "monochrome")
+proof <- zproof(copy, page, output = ink)
+zsave(proof, "proof.pdf")
+zsave(proof, "lesson15-proof.png", dpi = 215)

@@ -89,6 +89,7 @@ quantity with units.
 
 <pre><code class='language-R'>fig &lt;- zlayout(zplot(1:10), zjoint(cars$speed, cars$dist))
 ztags(fig)
+# Supply a tag for the second view by its path.
 ztags(fig, c("2" = "B"), format = "%s")
 </code></pre>
 

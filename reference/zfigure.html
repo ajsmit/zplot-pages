@@ -4,13 +4,14 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zfigure()</h1><p class="lead">Arrange panels on a page</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zfigure()</h1><p class="lead">Arrange panels in a regular grid</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
-<p>Labels wrap at word boundaries using the output device's font metrics.
-Use an R expression for mathematical notation. Each map retains the scale
-set by <code><a href="zplot.html">zplot()</a></code> or <code><a href="zmap.html">zmap()</a></code>, including panels with a shared colour bar.
+<p>Use <code><a href="zplot.html">zplot()</a></code> to compare selections from one source. Use <code>zfigure()</code>
+to arrange existing panels with aligned axes and optional shared keys.
+Use <code><a href="zlayout.html">zlayout()</a></code> for cells spanning several rows or to retain
+separate headings and keys within nested figures.
 </p>
 
 
@@ -27,7 +28,9 @@ set by <code><a href="zplot.html">zplot()</a></code> or <code><a href="zmap.html
   family = NULL,
   assume_same_units = FALSE,
   strokes = NULL,
-  nrow = NULL
+  nrow = NULL,
+  guide = NULL,
+  vertical = FALSE
 )
 </code></pre>
 
@@ -51,7 +54,8 @@ and custom map frames. Set a number to keep the same grid at every size.</p>
 </td></tr>
 <tr><td><code id="title">title</code>, <code id="subtitle">subtitle</code>, <code id="caption">caption</code></td>
 <td>
-<p>Optional figure heading, subheading and source line.
+<p>Optional figure heading, subheading and descriptive caption.
+Use <code><a href="zlabels.html">zlabels()</a></code> after assembly to add a separate right-aligned source credit.
 With <code>caption = TRUE</code>, include the fixed coordinates common to the panels.</p>
 </td></tr>
 <tr><td><code id="share">share</code></td>
@@ -72,8 +76,10 @@ Set identical explicit limits or leave all field limits automatic.
 Fields with matching pattern styles and labels share a pattern key.
 When one figure supplies all the colour scales, its shared colour bar
 is retained by default. Set <code>share = FALSE</code> to draw separate bars.
-<code>share</code> does not affect axes. Identical axis titles and repeated inner
-tick labels are collected in every figure; set <code>share_axes = FALSE</code> in
+For ordinary series <code>TRUE</code> links both axes. Use <code>"x"</code>, <code>"y"</code> or <code>"both"</code>
+to link the corresponding ranges with <code><a href="zlink.html">zlink()</a></code>, or <code>"none"</code> for separate ranges.
+Identical axis titles and repeated inner tick labels are collected
+in every figure. Set <code>share_axes = FALSE</code> in
 <code><a href="zformat.html">zformat()</a></code> to keep them on each panel.</p>
 </td></tr>
 <tr><td><code id="font">font</code>, <code id="family">family</code></td>
@@ -98,11 +104,27 @@ By default each panel retains its stroke settings.</p>
 <p>Optional number of occupied rows in a regular grid. Omit
 <code>ncol</code> when setting <code>nrow</code>. Each row fills from left to right.</p>
 </td></tr>
+<tr><td><code id="guide">guide</code></td>
+<td>
+<p>Use <code>FALSE</code> for separate legends. Use <code>TRUE</code> for one group legend across all series, or give
+the positions of the series that share a legend. The first selected
+series shows the key. Choose only groups with the same meaning.
+A difference in styles stops the call. After an edit, a series with
+different styles displays its own legend.</p>
+</td></tr>
+<tr><td><code id="vertical">vertical</code></td>
+<td>
+<p>Place each entry of the selected legend on its own line.</p>
+</td></tr>
 </table>
 
 
 <h3>Details</h3>
 
+<p>Labels wrap at word boundaries using the output device's font metrics.
+Use an R expression for mathematical notation. Each map retains the scale
+set by <code><a href="zplot.html">zplot()</a></code> or <code><a href="zmap.html">zmap()</a></code>, including panels with a shared colour bar.
+</p>
 <p>Regular Cartesian grids allow 1.8 mm of clear space between panels,
 plus space for axes and legends. Maps allow 3 mm by default. See <code><a href="zformat.html">zformat()</a></code>
 for print settings and the option to keep fixed sizes. With matching scales,
@@ -120,10 +142,10 @@ of the group wherever row and column alignment permits.
 <code><a href="zaxes.html">zaxes()</a></code>, <code><a href="zmark.html">zmark()</a></code>, <code><a href="zreference.html">zreference()</a></code> and <code><a href="zgroups.html">zgroups()</a></code> apply the supplied
 arguments to every panel. For maps, use <code><a href="zmap.html">zmap()</a></code>, <code><a href="zlayer.html">zlayer()</a></code> and
 <code><a href="zcartography.html">zcartography()</a></code> in the same way. For a change specific to one panel,
-modify the panel before combining plots or use <code><a href="zedit.html">zedit()</a></code>.
+modify the panel before combining plots or use <code><a href="zlabels.html">zlabels()</a></code>.
 </p>
 <p>Each figure contributes its panels in order. The new page uses the supplied
-headings, font and column count. Use <code><a href="zmosaic.html">zmosaic()</a></code> to retain the original
+headings, font and column count. Use <code><a href="zlayout.html">zlayout()</a></code> to retain the original
 layouts and their figure headings.
 </p>
 
@@ -131,15 +153,15 @@ layouts and their figure headings.
 <h3>Value</h3>
 
 <p>An editable zfigure object. Print the object to draw the figure.
-When an input is a 3D scene from zplot3d or a <code><a href="zmosaic.html">zmosaic()</a></code>, the result is a
+When an input is a 3D scene from zplot3d or a <code><a href="zlayout.html">zlayout()</a></code>, the result is a
 mosaic with the same columns and headings. Shared keys, strokes and fonts
-then apply within each input.
+must be set on the inputs before nesting.
 </p>
 
 
 <h3 id="see-also">See also</h3>
 
-<p>Use <code><a href="zlayout.html">zlayout()</a></code> for panels of different sizes, <code><a href="zmosaic.html">zmosaic()</a></code> to nest figures
+<p>Use <code><a href="zlayout.html">zlayout()</a></code> for panels of different sizes or nested figures
 and <code><a href="zinset.html">zinset()</a></code> for a view within a panel. Link axes with <code><a href="zlink.html">zlink()</a></code>, label
 panels with <code><a href="ztags.html">ztags()</a></code> and export with <code><a href="zsave.html">zsave()</a></code>. For successive frames see
 <code><a href="zmovie.html">zmovie()</a></code>.
@@ -150,7 +172,7 @@ panels with <code><a href="ztags.html">ztags()</a></code> and export with <code>
 
 <pre><code class='language-R'>a &lt;- zplot(iris, "Sepal.Length", "Petal.Length", group = "Species")
 b &lt;- zplot(iris, "Sepal.Width", "Petal.Width", group = "Species")
-zfigure(a, b, ncol = 2)</code></pre>
+zfigure(a, b, ncol = 2, guide = TRUE)</code></pre>
 <figure><a href="../img/reference/zfigure-1.png"><img src="../img/reference/zfigure-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zfigure."></a></figure>
 <pre><code class='language-R'>signal &lt;- array(1:72, c(3, 4, 6))
 axes &lt;- list(y = 1:3, x = 1:4, time = 1:6)
@@ -160,7 +182,7 @@ zfigure(maps, q, ncol = 2, font = 9)</code></pre>
 <figure><a href="../img/reference/zfigure-2.png"><img src="../img/reference/zfigure-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zfigure."></a></figure>
 
 
-<h3>Worked examples</h3><ul><li><a href="../examples/e006.html">Two estimates of neighbourhood height</a></li><li><a href="../examples/e009.html">Regions separated by a barrier</a></li><li><a href="../examples/e012.html">Distance weighting</a></li><li><a href="../examples/e014.html">Inside the sampling boundary</a></li><li><a href="../examples/e016.html">Occupancy and sampling effort</a></li><li><a href="../examples/e018.html">Concentration of samples</a></li><li><a href="../examples/e023.html">Bandwidth and apparent modes</a></li><li><a href="../examples/e024.html">Quantiles with unequal weights</a></li><li><a href="../examples/e026.html">Intervals after transformation</a></li><li><a href="../examples/e031.html">Mean or individual response</a></li><li><a href="../examples/e050.html">Ranking supplied events</a></li><li><a href="../examples/e052.html">Changing the denominator</a></li><li><a href="../examples/e063.html">Changing the illumination</a></li><li><a href="../examples/e095.html">A geodesic over the Pacific</a></li><li><a href="../atlas/m01.html">The seasonal contrast at sea</a></li><li><a href="../atlas/m02.html">The margins of the Caribbean</a></li><li><a href="../atlas/m03.html">Winter air over Antarctica</a></li><li><a href="../atlas/m04.html">Earthquakes beneath the Fiji region</a></li><li><a href="../atlas/m05.html">Waterways of the lower Amazon</a></li><li><a href="../atlas/m06.html">The reach of tropical surface water</a></li><li><a href="../atlas/m07.html">Between two pressure levels</a></li><li><a href="../atlas/m08.html">A thousand kilometres from shore</a></li><li><a href="../atlas/m09.html">The submarine relief of Japan</a></li><li><a href="../atlas/m10.html">The thermal gradient across the Southern Ocean</a></li><li><a href="../gallery/latex-maths.html">Write LaTeX maths in a tidal graph</a></li><li><a href="../gallery/math-labels.html">Set scientific labels and units</a></li><li><a href="../strokes.html">Try arrowheads, direction marks and stroke weights</a></li><li><a href="../gallery/aligned.html">Align two global maps with a depth section</a></li><li><a href="../gallery/stroke-profiles.html">Compare stroke weights on a series and a map</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<h3>Worked examples</h3><ul><li><a href="../tutorials/t02.html#step-3">Lesson 2 · Mark each observation</a></li><li><a href="../tutorials/t02.html#panel-marks">Lesson 2 · Mark observations from two data frames</a></li><li><a href="../tutorials/t03.html#step-3">Lesson 3 · Find the same observation twice</a></li><li><a href="../tutorials/t03.html#nearby">Lesson 3 · How close must a station be?</a></li><li><a href="../tutorials/t05.html#step-3">Lesson 5 · Draw one colour scale</a></li><li><a href="../tutorials/t05.html#kelvin">Lesson 5 · Do the same intervals survive a change of units?</a></li><li><a href="../tutorials/t06.html#step-3">Lesson 6 · Compare months</a></li><li><a href="../tutorials/t07.html#step-3">Lesson 7 · Locate the section on the map</a></li><li><a href="../tutorials/t08.html#step-2">Lesson 8 · Trace the same route twice</a></li><li><a href="../tutorials/t09.html#step-3">Lesson 9 · Compare with direct calculation</a></li><li><a href="../tutorials/t09.html#ridge">Lesson 9 · How well does the interpolated ridge follow a transect?</a></li><li><a href="../tutorials/t10.html#spread">Lesson 10 · How much does the ensemble vary along a row?</a></li><li><a href="../tutorials/t11.html#step-3">Lesson 11 · Compare the wind convention</a></li><li><a href="../tutorials/t12.html#step-3">Lesson 12 · Mark the station in the section</a></li><li><a href="../tutorials/t13.html#step-3">Lesson 13 · Compare peak anomalies</a></li><li><a href="../tutorials/t15.html#step-2">Lesson 15 · Credit the data once</a></li><li><a href="../examples/e006.html">Two estimates of neighbourhood height</a></li><li><a href="../examples/e009.html">Regions separated by a barrier</a></li><li><a href="../examples/e012.html">Distance weighting</a></li><li><a href="../examples/e014.html">Inside the sampling boundary</a></li><li><a href="../examples/e016.html">Occupancy and sampling effort</a></li><li><a href="../examples/e018.html">Concentration of samples</a></li><li><a href="../examples/e023.html">Bandwidth and apparent modes</a></li><li><a href="../examples/e024.html">Quantiles with unequal weights</a></li><li><a href="../examples/e026.html">Intervals after transformation</a></li><li><a href="../examples/e031.html">Mean or individual response</a></li><li><a href="../examples/e050.html">Ranking supplied events</a></li><li><a href="../examples/e052.html">Changing the denominator</a></li><li><a href="../examples/e063.html">Changing the illumination</a></li><li><a href="../examples/e095.html">A geodesic over the Pacific</a></li><li><a href="../atlas/m01.html">The seasonal contrast at sea</a></li><li><a href="../atlas/m02.html">The margins of the Caribbean</a></li><li><a href="../atlas/m03.html">Winter air over Antarctica</a></li><li><a href="../atlas/m04.html">Earthquakes beneath the Fiji region</a></li><li><a href="../atlas/m05.html">Waterways of the lower Amazon</a></li><li><a href="../atlas/m06.html">The reach of tropical surface water</a></li><li><a href="../atlas/m07.html">Between two pressure levels</a></li><li><a href="../atlas/m08.html">A thousand kilometres from shore</a></li><li><a href="../atlas/m09.html">The submarine relief of Japan</a></li><li><a href="../atlas/m10.html">The thermal gradient across the Southern Ocean</a></li><li><a href="../gallery/latex-maths.html">Write LaTeX maths in a tidal graph</a></li><li><a href="../gallery/math-labels.html">Set scientific labels and units</a></li><li><a href="../strokes.html">Try arrowheads, direction marks and stroke weights</a></li><li><a href="../gallery/aligned.html">Align two global maps with a depth section</a></li><li><a href="../gallery/stroke-profiles.html">Compare stroke weights on a series and a map</a></li></ul></article></main>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

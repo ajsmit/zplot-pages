@@ -1,3 +1,7 @@
 <pre><code class='language-R'>p &lt;- zplot(matrix(1:25, 5), coords=list(lat=1:5, lon=1:5))
-zsoundings(p, c(2, 3), c(2, 4), c(9.1, 12.6), datum="Mean sea level")</code></pre>
+lon &lt;- c(2, 3)
+lat &lt;- c(2, 4)
+depth &lt;- c(9.1, 12.6)
+# Both measurements refer to the same vertical datum.
+zsoundings(p, lon, lat, depth, datum = "Mean sea level")</code></pre>
 <figure><a href="../img/reference/zsoundings-1.png"><img src="../img/reference/zsoundings-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zsoundings."></a></figure>

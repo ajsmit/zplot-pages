@@ -1,5 +1,8 @@
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
-    p &lt;- zbasemap(coast = FALSE)
-    zrotate(p, 20)
+    p &lt;- zbasemap(coast = FALSE, extent = c(5, 30, -38, -17))
+    station &lt;- zsymbol(p, 18.42, -33.92, "station")
+    print(station)
+    zrotate(station, 20)
 }</code></pre>
 <figure><a href="../img/reference/zrotate-1.png"><img src="../img/reference/zrotate-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zrotate."></a></figure>
+<figure><a href="../img/reference/zrotate-2.png"><img src="../img/reference/zrotate-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zrotate."></a></figure>

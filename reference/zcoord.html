@@ -83,12 +83,19 @@ when cell corners vary in two dimensions.
 
 <h3 id="examples">Examples</h3>
 
-<pre><code class='language-R'>level &lt;- zcoord(c(5, 20, 60), "m", "depth", bounds = c(0, 10, 30, 90))
-zplot(matrix(1:12, 3), coords = list(level = level, lon = 10:13))</code></pre>
+<pre><code class='language-R'># The deepest sample represents a thicker interval than the shallowest.
+depth &lt;- zcoord(c(5, 20, 60), "m", "depth", bounds = c(0, 10, 30, 90))
+axes &lt;- list(level = depth, lon = 10:13)
+a &lt;- matrix(1:12, 3)
+zplot(a, coords = axes)</code></pre>
 <figure><a href="../img/reference/zcoord-1.png"><img src="../img/reference/zcoord-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zcoord."></a></figure>
+<pre><code class='language-R'>zplot(a, coords = axes, at = list(level = 20))</code></pre>
+<figure><a href="../img/reference/zcoord-2.png"><img src="../img/reference/zcoord-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zcoord."></a></figure>
+<pre><code class='language-R'>a[2, ]</code></pre>
+<pre class='output'><code>[1]  2  5  8 11</code></pre>
 
 
-</article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<h3>Worked examples</h3><ul><li><a href="../tutorials/t03.html#gaps">Lesson 3 · What happens if a station stops recording?</a></li><li><a href="../tutorials/t12.html#step-1">Lesson 12 · Describe the vertical coordinate</a></li></ul></article></main>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

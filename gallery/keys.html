@@ -5,7 +5,7 @@
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html" aria-current="page">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
 <main><div class="paper wide"><span class="tag">Gallery   /   96</span><h1>Colour limits</h1><p class="lead">Nonlinear colour keys with upper and lower extensions.</p><figure><a href="../img/keys.png"><img src="../img/keys.png" alt="Colour limits. Nonlinear colour keys with upper and lower extensions"></a></figure><div class="tools"><a class="button" href="../code/keys.R" download>Download R script ↓</a><a class="button" href="../img/keys.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0.9032</span></span>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0.9033</span></span>
 <span><span class="co"># Colour scales for values beyond the limits</span></span>
 <span><span class="co"># Most of this simulated rainfall is light. A nonlinear scale uses more colours</span></span>
 <span><span class="co"># for the low values, and the triangles show values beyond the two limits.</span></span>
@@ -37,7 +37,7 @@
 <span>  <span class="co"># Grey for values below the limits and red for values above the limits</span></span>
 <span>  <span class="fu">zscale</span>(<span class="at">under =</span> <span class="st">&quot;#333333&quot;</span>, <span class="at">over =</span> <span class="st">&quot;#B63F23&quot;</span>) <span class="sc">|&gt;</span></span>
 <span>  <span class="co"># Raise the values to a power of 0.4 before choosing the colours</span></span>
-<span>  <span class="fu">znorm</span>(<span class="st">&quot;power&quot;</span>, <span class="fl">0.4</span>)</span>
+<span>  <span class="fu">zscale</span>(<span class="at">method =</span> <span class="st">&quot;power&quot;</span>, <span class="at">parameter =</span> <span class="fl">0.4</span>)</span>
 <span></span>
 <span><span class="co"># The same map with the colour scale on the right</span></span>
 <span>map_right <span class="ot">&lt;-</span> map</span>
@@ -54,7 +54,7 @@
 <span><span class="fu">zsave</span>(fig, <span class="st">&quot;keys.png&quot;</span>, <span class="at">width =</span> <span class="dv">190</span>, <span class="at">height =</span> <span class="dv">115</span>, <span class="at">dpi =</span> <span class="dv">180</span>)</span></code></pre></div>
 </details>
 <p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
-<div class="row"><a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zlayout.html"><code>zlayout()</code></a> &nbsp; <a href="../reference/zmap.html"><code>zmap()</code></a> &nbsp; <a href="../reference/znorm.html"><code>znorm()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zscale.html"><code>zscale()</code></a> &nbsp; <a href="../reference/zstipple.html"><code>zstipple()</code></a></div><div class="pager"><a href="joint.html">← Joint distributions</a><a href="pairs.html">Pairs of measurements →</a></div></div></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<div class="row"><a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zlayout.html"><code>zlayout()</code></a> &nbsp; <a href="../reference/zmap.html"><code>zmap()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zscale.html"><code>zscale()</code></a> &nbsp; <a href="../reference/zstipple.html"><code>zstipple()</code></a></div><div class="pager"><a href="joint.html">← Joint distributions</a><a href="pairs.html">Pairs of measurements →</a></div></div></main>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

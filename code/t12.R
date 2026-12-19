@@ -42,3 +42,10 @@ stopifnot(identical(as.numeric(profile$x), as.numeric(observed)))
 cooling <- -diff(observed) / diff(depth)
 i <- which.max(cooling)
 print(c(top = depth[i], bottom = depth[i + 1], degrees_per_metre = cooling[i]))
+
+# Is the temperature gradient constant?
+at_station <- temperature[, 3]
+fit <- zfit(depth, at_station) |>
+  zlabels(xlab = "Depth (m)", ylab = "Temperature (°C)")
+coef(fit$model)
+zsave(fit, "lesson12-gradient.png", 154, 101, dpi = 215)

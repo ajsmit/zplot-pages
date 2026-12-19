@@ -8,7 +8,9 @@
 
 <h3>Description</h3>
 
-<p>Draw ternary compositions
+<p>Use one row per sample and one column per constituent. Name the columns so
+the corners identify the constituents. Check the row totals and use a
+common basis for all three fractions, such as dry sediment mass.
 </p>
 
 
@@ -74,18 +76,22 @@ components, so the counts do not depend on the order of the columns.</p>
 <h3 id="see-also">See also</h3>
 
 <p>Compare <code><a href="zpairs.html">zpairs()</a></code> for pairwise relationships, <code><a href="zordination.html">zordination()</a></code> for
-multivariate scores and <code><a href="zabundance.html">zabundance()</a></code> for a matrix of sample counts. Use
+multivariate scores and <code><a href="zplot.html">zplot()</a></code> for a matrix of prepared measurements. Use
 <code><a href="zgroups.html">zgroups()</a></code> to distinguish groups.
 </p>
 
 
 <h3 id="examples">Examples</h3>
 
-<pre><code class='language-R'>zternary(cbind(sand = .2, silt = .3, clay = .5))</code></pre>
+<pre><code class='language-R'>sediment &lt;- rbind(c(0.2, 0.3, 0.5), c(0.7, 0.2, 0.1))
+colnames(sediment) &lt;- c("sand", "silt", "clay")
+rowSums(sediment)</code></pre>
+<pre class='output'><code>[1] 1 1</code></pre>
+<pre><code class='language-R'>zternary(sediment)</code></pre>
 <figure><a href="../img/reference/zternary-1.png"><img src="../img/reference/zternary-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zternary."></a></figure>
 
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e073.html">Three abundant species</a></li><li><a href="../examples/e078.html">Mixing two sediment sources</a></li><li><a href="../examples/e079.html">Density of ternary observations</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

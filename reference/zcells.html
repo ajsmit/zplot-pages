@@ -8,7 +8,10 @@
 
 <h3>Description</h3>
 
-<p>Retrieve georeferenced cell polygons or contour paths
+<p>Use the polygons to check which part of a survey each value represents. A
+mesh with two rows and three columns of cells needs three rows and four
+columns of corner coordinates. Set <code>contours = TRUE</code> to retrieve lines at
+the levels drawn on the field.
 </p>
 
 
@@ -54,7 +57,7 @@ source, counted from one. Use these columns to join the cells to the source.
 <h3 id="see-also">See also</h3>
 
 <p>Compare <code><a href="zisolines.html">zisolines()</a></code> and <code><a href="zbands.html">zbands()</a></code> for drawing contours. Use <code><a href="zlayer.html">zlayer()</a></code> to
-add the extracted geometry to a map, <code><a href="zpolygon_hatch.html">zpolygon_hatch()</a></code> for polygon patterns
+add the extracted geometry to a map, <code><a href="zhatch.html">zhatch()</a></code> for polygon patterns
 and <code><a href="zwrite_gis.html">zwrite_gis()</a></code> for grid export.
 </p>
 
@@ -66,24 +69,16 @@ and <code><a href="zwrite_gis.html">zwrite_gis()</a></code> for grid export.
     lat &lt;- matrix(rep(1:3, 4), 3)
     p &lt;- zmesh(matrix(1:6, 2), lon, lat)
     cells &lt;- zcells(p)
-}
-
-cells</code></pre>
-<pre class='output'><code>Simple feature collection with 6 features and 1 field
-Geometry type: POLYGON
-Dimension:     XY
-Bounding box:  xmin: 1 ymin: 1 xmax: 4 ymax: 3
-Geodetic CRS:  WGS 84
-  value                       geometry
-1     1 POLYGON ((1 1, 2 1, 2 2, 1 ...
-2     2 POLYGON ((1 2, 2 2, 2 3, 1 ...
-3     3 POLYGON ((2 1, 3 1, 3 2, 2 ...
-4     4 POLYGON ((2 2, 3 2, 3 3, 2 ...
-5     5 POLYGON ((3 1, 4 1, 4 2, 3 ...
-6     6 POLYGON ((3 2, 4 2, 4 3, 3 ...</code></pre>
+    # Compare the number of polygons with the number of values.
+    print(nrow(cells))
+    print(sf::st_bbox(cells))
+}</code></pre>
+<pre class='output'><code>[1] 6
+xmin ymin xmax ymax
+   1    1    4    3</code></pre>
 
 
 </article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

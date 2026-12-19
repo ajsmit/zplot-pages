@@ -44,6 +44,18 @@ stopifnot(p$z[11, 12] == q$y[6], q$y[6] == a[11, 12, 6])
 # The day of the maximum, two columns farther east
 print(which.max(a[11, 14, ]))
 
+# How close must a station be?
+request <- list(x = znear(11.1, 0.2), y = 10)
+zinspect(a, coords = xy, at = request)
+nearby <- zplot(a, coords = xy, at = request, type = "line")
+stopifnot(identical(nearby$y, q$y))
+pair <- zfigure(map, nearby, ncol = 2) |>
+  ztarget("2") |>
+  zlabels(title = "Nearest station", xlab = "Day") |>
+  ztarget(NULL)
+zdescribe(pair)
+zsave(pair, "lesson03-nearby.png", 154, 101, dpi = 215)
+
 # Where was the patch on three different days?
 signal_scale <- list(cmap = "tide", limits = c(0, 1))
 maps <- zplot(

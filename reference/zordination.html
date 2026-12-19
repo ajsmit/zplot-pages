@@ -8,10 +8,9 @@
 
 <h3>Description</h3>
 
-<p>Supply the fitted object whenever one exists. The panel then takes the axis
-names, the percentages and the stress from the fit, and <code><a href="zdescribe.html">zdescribe()</a></code> lists
-the conventions. A plain matrix of scores has no such information, so its
-percentages remain unknown until you state them with <code>explained</code> and <code>basis</code>.
+<p>Fit the ordination in your analysis software. Supply the result or
+prepared scores here to keep equal distances on the two axes. For
+paired observations on ordinary axes use <code><a href="zplot.html">zplot()</a></code>.
 </p>
 
 
@@ -93,6 +92,11 @@ which the percentages are based, for example <code>"total variance"</code>.</p>
 
 <h3>Details</h3>
 
+<p>Supply the fitted object whenever one exists. The panel then takes the axis
+names, the percentages and the stress from the fit, and <code><a href="zdescribe.html">zdescribe()</a></code> lists
+the conventions. A plain matrix of scores has no such information, so its
+percentages remain unknown until you state them with <code>explained</code> and <code>basis</code>.
+</p>
 <p>Each percentage names its basis. Principal components use the total variance.
 Principal coordinates use the sum of the positive eigenvalues, and
 <code><a href="zdescribe.html">zdescribe()</a></code> gives the number and sum of the negative eigenvalues. Redundancy and
@@ -145,6 +149,6 @@ zordination(cities, labels = labels(eurodist))</code></pre>
 
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e038.html">Ordination with group identity</a></li><li><a href="../examples/e071.html">Community composition by management</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

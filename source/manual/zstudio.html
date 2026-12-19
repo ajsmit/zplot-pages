@@ -78,8 +78,11 @@ inspect the results with <code><a href="zviews.html">zviews()</a></code>. Use <c
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>if (interactive() &amp;&amp; requireNamespace("shiny", quietly=TRUE)) {
-    zstudio(zexplore(zplot(volcano), source="Maunga Whau"))
+<pre><code class='language-R'>field &lt;- zplot(volcano, units = "m")
+session &lt;- zexplore(field, source = "Maunga Whau")
+# Open the prepared session from an interactive R console.
+if (interactive() &amp;&amp; requireNamespace("shiny", quietly = TRUE)) {
+    zstudio(session)
 }
 </code></pre>
 

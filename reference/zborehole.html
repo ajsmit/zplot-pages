@@ -8,7 +8,10 @@
 
 <h3>Description</h3>
 
-<p>Locate a borehole survey along a bent section
+<p>Define the section line in order from the start of the distance axis.
+Supply the collar and section vertices in the same horizontal reference
+system. Inspect the projected positions before adding lithology or
+structures with <code><a href="zsection.html">zsection()</a></code>.
 </p>
 
 
@@ -81,18 +84,23 @@ section sampled from a volume.
 
 <h3 id="examples">Examples</h3>
 
-<pre><code class='language-R'>s &lt;- zborehole(c(1, 1, 100), 0:4, 0, 0, rbind(c(0, 0), c(0, 5)))
-
-s</code></pre>
+<pre><code class='language-R'>collar &lt;- c(1, 1, 100)
+along &lt;- rbind(c(0, 0), c(0, 5))
+# A vertical hole lies one metre from the section line.
+survey &lt;- zborehole(collar, 0:4, 0, 0, along)
+survey</code></pre>
 <pre class='output'><code>  depth x y tvd elevation chainage offset inside
 1     0 1 1   0       100        1      1   TRUE
 2     1 1 1   1        99        1      1   TRUE
 3     2 1 1   2        98        1      1   TRUE
 4     3 1 1   3        97        1      1   TRUE
 5     4 1 1   4        96        1      1   TRUE</code></pre>
+<pre><code class='language-R'>zsection(survey, c(0, 3), c(1, 4), c("sand", "clay"),
+         c(sand = "gold", clay = "grey50"))</code></pre>
+<figure><a href="../img/reference/zborehole-1.png"><img src="../img/reference/zborehole-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zborehole."></a></figure>
 
 
 </article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

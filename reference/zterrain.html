@@ -80,7 +80,7 @@ The slope is the arctangent of the length of the gradient and lies between
 
 <h3 id="see-also">See also</h3>
 
-<p>Obtain heights with <code><a href="zelevation.html">zelevation()</a></code> or <code><a href="zgis.html">zgis()</a></code>. Compare <code><a href="zrelief.html">zrelief()</a></code> for
+<p>Obtain heights with <code><a href="zelevation.html">zelevation()</a></code> or <code><a href="zplot.html">zplot()</a></code>. Compare <code><a href="zrelief.html">zrelief()</a></code> for
 shaded contours, <code><a href="zdrainage.html">zdrainage()</a></code> for catchments and <code><a href="zprofile.html">zprofile()</a></code> for heights
 along a route. Use <code><a href="zalign.html">zalign()</a></code> before comparing grids. For regional smoothing
 see <code><a href="zsmooth.html">zsmooth()</a></code>.
@@ -89,11 +89,17 @@ see <code><a href="zsmooth.html">zsmooth()</a></code>.
 
 <h3 id="examples">Examples</h3>
 
-<pre><code class='language-R'>zterrain(zplot(volcano, units = "m"), "slope")</code></pre>
+<pre><code class='language-R'># Use the 10 m spacing of the elevation grid.
+xy &lt;- list(y = 10 * seq_len(nrow(volcano)), x = 10 * seq_len(ncol(volcano)))
+hill &lt;- zplot(volcano, coords = xy, units = "m")
+hill</code></pre>
 <figure><a href="../img/reference/zterrain-1.png"><img src="../img/reference/zterrain-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zterrain."></a></figure>
+<pre><code class='language-R'>slope &lt;- zterrain(hill, "slope")
+slope</code></pre>
+<figure><a href="../img/reference/zterrain-2.png"><img src="../img/reference/zterrain-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zterrain."></a></figure>
 
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e061.html">Steep slopes on Maunga Whau</a></li><li><a href="../examples/e062.html">Direction of descent</a></li><li><a href="../examples/e063.html">Changing the illumination</a></li><li><a href="../examples/e064.html">A simulated excavation</a></li><li><a href="../examples/e065.html">Visibility from a lookout</a></li><li><a href="../examples/e067.html">A surface coloured by slope</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

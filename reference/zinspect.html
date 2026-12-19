@@ -37,7 +37,7 @@ underlying variable when available.
 <tr><td><code id="data">data</code></td>
 <td>
 <p>Numeric array, rzarr field or dataset, local NetCDF file or
-local Zarr directory.</p>
+local Zarr directory, raster file or grid object as in <code><a href="zplot.html">zplot()</a></code>.</p>
 </td></tr>
 <tr><td><code id="variable">variable</code></td>
 <td>
@@ -56,27 +56,11 @@ selections to inspect the full shape of a multidimensional source.</p>
 </td></tr>
 <tr><td><code id="sample">sample</code></td>
 <td>
-<p>Optional named maximum cell counts for a field preview,
-e.g. <code>c(lat = 400, lon = 800)</code>. Each consecutive group contributes its
-middle source cell (lower coordinate for even sizes). Limits and contours
-use sampled values. Narrow features and extrema may disappear.
-A single unnamed number is a total cell budget for the two varying axes,
-e.g. <code>sample = 800 * 600</code> for a panel about 800 by 600 pixels. Both axes
-shrink by a common factor before rounding to whole cells. On narrow
-grids the aspect can change. Successive strides can differ by one cell.
-Selection still
-happens before reading, and <code>provenance$index</code> and <code>provenance$sample</code>
-record the retained source indices, sizes, budget and summary.</p>
+<p>Named axis sizes or a total cell budget for the preview.</p>
 </td></tr>
 <tr><td><code id="block_cells">block_cells</code></td>
 <td>
-<p>Maximum number of field values per rectangular read,
-by default one million (<code>1e6</code>).
-For progress or cancellation set option zplot.progress to a function
-of the current block number, total block count and source indices.
-Returning FALSE cancels before fetching the block.
-Coordinate vectors, storage chunks and calculations inside the source
-can require additional memory. The retained panel must fit in memory.</p>
+<p>Maximum number of cells per read.</p>
 </td></tr>
 <tr><td><code id="summary">summary</code></td>
 <td>
@@ -104,22 +88,35 @@ storage chunks and additional inputs to delayed calculations.
 
 <p>Describe array dimensions with <code><a href="zcoord.html">zcoord()</a></code> and choose a coordinate within a
 tolerance with <code><a href="znear.html">znear()</a></code>. Apply the selection in <code><a href="zplot.html">zplot()</a></code> or <code><a href="zslab.html">zslab()</a></code> and
-check the resulting views with <code><a href="zdescribe.html">zdescribe()</a></code>. Adjust the sampling resolution
-with <code><a href="zplot_sampling.html">zplot_sampling()</a></code>.
+check the resulting views with <code><a href="zdescribe.html">zdescribe()</a></code>. Use <code><a href="zmap_data.html">zmap_data()</a></code> for a local map source.
 </p>
 
 
 <h3 id="examples">Examples</h3>
 
-<pre><code class='language-R'>zinspect(volcano, at = list(x = c(8, 30)), sample = c(y = 20))</code></pre>
+<pre><code class='language-R'>window &lt;- list(x = c(8, 30))
+zinspect(volcano, at = window)</code></pre>
+<pre class='output'><code>R array Value (float64) units unspecified
+Axis               Source   Selected   Retained   Coordinates and units
+y                      87         87         87   1 to 87
+x                      61         23         23   8 to 30
+Rectangular reads 1   Values requested 2001   Estimated uncompressed bytes 16008</code></pre>
+<pre><code class='language-R'># Keep the same columns and reduce the number of rows.
+preview &lt;- c(y = 20)
+zinspect(volcano, at = window, sample = preview)</code></pre>
 <pre class='output'><code>R array Value (float64) units unspecified
 Axis               Source   Selected   Retained   Coordinates and units
 y                      87         87         20   2 to 85
 x                      61         23         23   8 to 30
 Rectangular reads 1   Values requested 1932   Estimated uncompressed bytes 15456</code></pre>
+<pre><code class='language-R'>hill &lt;- zplot(volcano, at = window, sample = preview)
+hill</code></pre>
+<figure><a href="../img/reference/zinspect-1.png"><img src="../img/reference/zinspect-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zinspect."></a></figure>
+<pre><code class='language-R'>zdescribe(hill)$views[[1]]$provenance$index$x</code></pre>
+<pre class='output'><code> [1]  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30</code></pre>
 
 
-</article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<h3>Worked examples</h3><ul><li><a href="../tutorials/t03.html#nearby">Lesson 3 · How close must a station be?</a></li><li><a href="../tutorials/t06.html#step-1">Lesson 6 · Check the selection</a></li></ul></article></main>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

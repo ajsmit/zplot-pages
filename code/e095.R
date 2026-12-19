@@ -5,7 +5,7 @@
 # centre the map on 180°, it appears as one continuous line. Lesson 8 explains
 # why.
 library(zplot)
-line <- function(k) zbasemap(central_longitude = k) |> zroute(c(140, -122), c(35, 38), colour = "#BD4325", width = .65)
+line <- function(k) zbasemap(central_longitude = k) |> zroute(c(140, -122), c(35, 38), colour = "#BD4325", width_mm = .65)
 fig <- zfigure(line(0), line(180), ncol = 1, title = "Greenwich and Pacific centres", font = 8)
 
 zsave(fig, "e095.png", 124, 96, dpi = 225)

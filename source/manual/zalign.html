@@ -70,7 +70,11 @@ aligned fields with <code><a href="zisolines.html">zisolines()</a></code> or <co
 
 <pre><code class='language-R'>a &lt;- zplot(volcano)
 b &lt;- zplot(volcano, x = "y", y = "x")
+# The two views use the same source matrix with its axes exchanged.
+dim(b$z)
 aligned &lt;- zalign(a, b, assume_same_crs = TRUE)
+dim(aligned$z)
+identical(aligned$z, a$z)
 </code></pre>
 
 <hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>

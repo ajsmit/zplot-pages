@@ -97,8 +97,15 @@ existing grids.
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zreduce(iris$Sepal.Length, iris$Sepal.Width, hex = TRUE)
-zreduce(1:5, 1:5, 11:15, 0:3*2, 0:3*2)
+<pre><code class='language-R'>x &lt;- c(1, 1, 3, 4, 5)
+y &lt;- c(1, 1, 3, 3, 5)
+edges &lt;- c(0, 2, 4, 6)
+# Two observations fall in the first cell.
+p &lt;- zreduce(x, y, 11:15, xb = edges, yb = edges)
+p$count
+p$z
+# Count pairs in hexagons when no third variable is supplied.
+zreduce(iris$Sepal.Length, iris$Sepal.Width, hex = TRUE)
 </code></pre>
 
 <hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>

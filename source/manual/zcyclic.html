@@ -20,7 +20,9 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>Resolve a duplicate longitude endpoint
+<p>Some global grids include both 0 and 360 degrees. Compare the values at the
+two ends of every latitude row before dropping a column. A disagreement at
+the same meridian requires a check of the source grid.
 </p>
 
 

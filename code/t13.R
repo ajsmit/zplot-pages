@@ -48,3 +48,10 @@ e$duration <- as.integer(e$date_end - e$date_start) + 1
 peaks <- merge(e, d, by.x = "date_peak", by.y = "t")
 peaks$daily_anomaly <- peaks$temp - peaks$seas
 peaks[c("date_peak", "duration", "intensity_max", "daily_anomaly")]
+
+# How do we label the anomaly?
+difference <- d$temp - d$seas
+unit_label <- zlabel(expression(Delta * T), "degC")
+daily <- zplot(d$t, difference, type = "line") |>
+  zlabels(xlab = "Date", ylab = unit_label)
+zsave(daily, "lesson13-units.png", 154, 101, dpi = 215)

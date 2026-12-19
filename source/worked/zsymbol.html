@@ -1,5 +1,7 @@
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
-    p &lt;- zbasemap(coast = FALSE)
-    zsymbol(p, 18.42, -33.92, "station")
+    p &lt;- zbasemap(coast = FALSE, extent = c(5, 30, -38, -17))
+    lon &lt;- 18.42
+    lat &lt;- -33.92
+    zsymbol(p, lon, lat, "station", size_mm = 3)
 }</code></pre>
 <figure><a href="../img/reference/zsymbol-1.png"><img src="../img/reference/zsymbol-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zsymbol."></a></figure>

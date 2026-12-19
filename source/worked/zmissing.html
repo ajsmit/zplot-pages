@@ -1,4 +1,8 @@
 <pre><code class='language-R'>z &lt;- volcano
 z[30:42, 20:30] &lt;- NA
-zmissing(zplot(z, cmap = "forest"), label = "No elevation data")</code></pre>
+field &lt;- zplot(z, cmap = "forest")
+field</code></pre>
 <figure><a href="../img/reference/zmissing-1.png"><img src="../img/reference/zmissing-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zmissing."></a></figure>
+<pre><code class='language-R'># Distinguish the gap from the lowest measured elevation.
+zmissing(field, label = "No elevation data")</code></pre>
+<figure><a href="../img/reference/zmissing-2.png"><img src="../img/reference/zmissing-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zmissing."></a></figure>

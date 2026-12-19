@@ -131,7 +131,7 @@ Set NULL to remove an earlier threshold. Use without hachures.</p>
 
 <h3 id="see-also">See also</h3>
 
-<p>Prepare the elevation field with <code><a href="zgis.html">zgis()</a></code> or <code><a href="zelevation.html">zelevation()</a></code>. Use <code><a href="zterrain.html">zterrain()</a></code>
+<p>Prepare the elevation field with <code><a href="zplot.html">zplot()</a></code> or <code><a href="zelevation.html">zelevation()</a></code>. Use <code><a href="zterrain.html">zterrain()</a></code>
 for numerical derivatives, <code><a href="zisolines.html">zisolines()</a></code> for a second field and
 <code><a href="zdepth_bands.html">zdepth_bands()</a></code> for isobaths. Add an elevation profile with <code><a href="zprofile.html">zprofile()</a></code>.
 </p>
@@ -139,14 +139,19 @@ for numerical derivatives, <code><a href="zisolines.html">zisolines()</a></code>
 
 <h3 id="examples">Examples</h3>
 
-<pre><code class='language-R'>zrelief(zplot(volcano, contours = seq(100, 190, 10)), hachures = "down")</code></pre>
+<pre><code class='language-R'>hill &lt;- zplot(volcano, contours = seq(100, 190, 10))
+hill</code></pre>
 <figure><a href="../img/reference/zrelief-1.png"><img src="../img/reference/zrelief-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zrelief."></a></figure>
-<pre><code class='language-R'>p &lt;- zplot(volcano, contours = seq(100, 190, 5), index_contours = seq(100, 180, 20))
-zrelief(p, curved = TRUE, label_colour = "black", halo = "white")</code></pre>
+<pre><code class='language-R'># Show the downhill direction with short strokes.
+zrelief(hill, hachures = "down")</code></pre>
 <figure><a href="../img/reference/zrelief-2.png"><img src="../img/reference/zrelief-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zrelief."></a></figure>
+<pre><code class='language-R'># Label the heavier contours along their curves.
+p &lt;- zplot(volcano, contours = seq(100, 190, 5), index_contours = seq(100, 180, 20))
+zrelief(p, curved = TRUE, label_colour = "black", halo = "white")</code></pre>
+<figure><a href="../img/reference/zrelief-3.png"><img src="../img/reference/zrelief-3.png" loading="lazy" alt="Figure 3 drawn by the example code for zrelief."></a></figure>
 
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e066.html">Index contours and hachures</a></li><li><a href="../gallery/label-placement.html">Inspect label placement on a weather map of Iceland</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

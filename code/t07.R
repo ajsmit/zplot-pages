@@ -37,3 +37,14 @@ stopifnot(identical(p$z[, 30], q$z[, 15]))
 # Repeat for 30 November
 last <- zplot(a, index = list(time = 30))
 stopifnot(identical(last$z[, 30], q$z[, 30]))
+
+# How does a projected map locate the meridian?
+if (requireNamespace("sf", quietly = TRUE)) {
+  projected <- zmap(p, projection = "mercator", coast = FALSE)
+  route <- zmark(projected, rep(p$x[30], 2), range(p$y), "line",
+    colour = "white", linetype = "dashed"
+  )
+  zsave(route, "lesson07-project.png", 154, 101, dpi = 215)
+} else {
+  message("For lesson07-project.png install sf.")
+}

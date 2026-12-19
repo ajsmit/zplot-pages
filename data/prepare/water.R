@@ -42,9 +42,9 @@ stopifnot(nrow(lakes) == 2)
 box <- c(259650, 261350, 6236850, 6237900)
 r <- zmap_data(file.path(folder, "height.tif"), units = "m")
 r <- terra::crop(r, terra::ext(box))
-view <- zgis(r, aspect = "equal", interpolate = "bilinear", contours = seq(600, 1100, 20),
+view <- zplot(r, aspect = "equal", interpolate = "bilinear", contours = seq(600, 1100, 20),
              index_contours = seq(600, 1100, 100), contour_colour = "#58452C82",
-             contour_width = .36, index_width = .6, contour_size = 8,
+             contour_width_mm = .09525, index_width_mm = .15875, contour_size = 8,
              contour_labels = function(x) paste(x, "m")) |>
   zsmooth(width = .95) |>
   zrelief(shade = TRUE, curved = TRUE, repeat_mm = 95)

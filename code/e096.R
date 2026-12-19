@@ -5,6 +5,6 @@
 # distances on the Earth do not have equal lengths on the page.
 library(zplot)
 fig <- zbasemap(projection = "robinson")
-for (y in seq(-60, 60, 30)) fig <- zcircle(fig, -25, y, 1100, colour = "#BC3E24", width = .55)
+for (y in seq(-60, 60, 30)) fig <- zcircle(fig, -25, y, 1100, colour = "#BC3E24", width_mm = .55)
 
 zsave(fig, "e096.png", 124, 96, dpi = 225)

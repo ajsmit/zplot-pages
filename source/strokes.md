@@ -173,7 +173,7 @@ For a station label with an automatic position, use [znames()](reference/znames.
 library(zplot)
 patterns <- list(ztexture("hatch", angle = 45),
                  ztexture("dots", spacing_mm = 1.25, size_mm = .44),
-                 ztexture("cross", spacing_mm = 1.7, size_mm = .13))
+                 ztexture("cross", spacing_mm = 1.7, width_mm = .13))
 zdistribution(iris$Sepal.Length, "box", iris$Species,
               colour = "#183C46", pattern = patterns)
 ```

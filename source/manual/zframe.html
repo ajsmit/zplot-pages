@@ -110,6 +110,8 @@ printed map sheet.
 <h3>Examples</h3>
 
 <pre><code class='language-R'>p &lt;- zplot(matrix(1:40, 5), coords = list(lat = -5:-1, lon = 10:17))
+p
+# Draw half-degree divisions and label every two degrees.
 zframe(p, interval = .5, label_interval = 2)
 </code></pre>
 

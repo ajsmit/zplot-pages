@@ -42,14 +42,11 @@ central longitude, graticule and coastline.</p>
 </td></tr>
 <tr><td><code id="strokes">strokes</code></td>
 <td>
-<p>A weight name or a specification from <code><a href="zstrokes.html">zstrokes()</a></code>. New panels
-use the zplot.strokes option by default.</p>
+<p>Stroke weights from <code><a href="zstrokes.html">zstrokes()</a></code> or a weight name.</p>
 </td></tr>
 <tr><td><code id="family">family</code></td>
 <td>
-<p>Font family for a new panel. Use <code>"serif"</code> or <code>"sans"</code>, or
-an installed font name. Set <code>options(zplot.family = "serif")</code> in your
-.Rprofile for a personal default. Engraved uses serif type. The other designs use sans serif.</p>
+<p>Font family for labels.</p>
 </td></tr>
 <tr><td><code id="bounds">bounds</code></td>
 <td>
@@ -67,8 +64,7 @@ south, north. Supply a metric CRS and add features with <code><a href="zlayer.ht
 </td></tr>
 <tr><td><code id="style">style</code></td>
 <td>
-<p>Drawing style from <code><a href="zstyles.html">zstyles()</a></code>. New panels use the option
-<code>zplot.style</code>, which defaults to <code>"Navy"</code>.</p>
+<p>Drawing design from <code><a href="zstyles.html">zstyles()</a></code>.</p>
 </td></tr>
 </table>
 
@@ -90,13 +86,15 @@ with <code><a href="zlayer.html">zlayer()</a></code> and names with <code><a hre
 <h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
-    zbasemap(coast = FALSE) |&gt;
-        zlayer(data.frame(lon = 18.42, lat = -33.93), source_crs = 4326)
+    port &lt;- data.frame(lon = 18.42, lat = -33.93)
+    world &lt;- zbasemap(coast = FALSE)
+    # The table contains longitude and latitude in degrees.
+    world |&gt; zlayer(port, source_crs = 4326)
 }</code></pre>
 <figure><a href="../img/reference/zbasemap-1.png"><img src="../img/reference/zbasemap-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zbasemap."></a></figure>
 
 
-<h3>Worked examples</h3><ul><li><a href="../examples/e095.html">A geodesic over the Pacific</a></li><li><a href="../examples/e096.html">Equal radii at different latitudes</a></li><li><a href="../atlas/m02.html">The margins of the Caribbean</a></li><li><a href="../atlas/m04.html">Earthquakes beneath the Fiji region</a></li><li><a href="../atlas/m05.html">Waterways of the lower Amazon</a></li><li><a href="../atlas/m08.html">A thousand kilometres from shore</a></li><li><a href="../atlas/m09.html">The submarine relief of Japan</a></li><li><a href="../gallery/stroke-profiles.html">Compare stroke weights on a series and a map</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<h3>Worked examples</h3><ul><li><a href="../tutorials/t03.html#region">Lesson 3 · Give the stations a wider geographical context</a></li><li><a href="../tutorials/t08.html#step-1">Lesson 8 · Choose the central meridian</a></li><li><a href="../examples/e095.html">A geodesic over the Pacific</a></li><li><a href="../examples/e096.html">Equal radii at different latitudes</a></li><li><a href="../atlas/m02.html">The margins of the Caribbean</a></li><li><a href="../atlas/m04.html">Earthquakes beneath the Fiji region</a></li><li><a href="../atlas/m05.html">Waterways of the lower Amazon</a></li><li><a href="../atlas/m08.html">A thousand kilometres from shore</a></li><li><a href="../atlas/m09.html">The submarine relief of Japan</a></li><li><a href="../gallery/stroke-profiles.html">Compare stroke weights on a series and a map</a></li></ul></article></main>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

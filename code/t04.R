@@ -42,3 +42,19 @@ mean(!is.na(a[inside]))
 sum(a == 0, na.rm = TRUE)
 # The failed block has 11 rows and 5 columns
 stopifnot(sum(is.na(a[inside])) == 11 * 5)
+
+# What if the survey recorded cell corners?
+if (requireNamespace("sf", quietly = TRUE)) {
+  xe <- seq(0.5, ncol(a) + 0.5)
+  ye <- seq(0.5, nrow(a) + 0.5)
+  east <- outer(ye, xe, function(y, x) x)
+  north <- outer(ye, xe, function(y, x) y)
+  survey <- zmesh(a, x = east, y = north, label = "Count")
+  survey <- zdeclare(survey, local = list(
+    origin = "Survey peg", bearing = 0, units = "m"
+  ))
+  zdescribe(survey)
+  zsave(survey, "lesson04-corners.png", 154, 101, dpi = 215)
+} else {
+  message("For lesson04-corners.png install sf.")
+}

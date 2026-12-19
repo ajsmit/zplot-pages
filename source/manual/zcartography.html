@@ -162,6 +162,8 @@ for a complete map sheet and <code><a href="zproof.html">zproof()</a></code> for
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
     p &lt;- zbasemap(coast = FALSE)
+    print(p)
+    # Keep the projection and change the coordinate labels.
     zcartography(p, labels = "degrees")
 }
 </code></pre>

@@ -1,5 +1,7 @@
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
-    p &lt;- zbasemap(coast = FALSE)
-    zcoast_labels(p, list(cbind(12:13, -30)), "A", matrix(c(13, -31), 1))
+    p &lt;- zbasemap(coast = FALSE, extent = c(5, 30, -38, -17))
+    coast &lt;- list(cbind(12:15, -30), cbind(15:18, -30))
+    where &lt;- cbind(c(13, 17), c(-32, -32))
+    zcoast_labels(p, coast, c("A", "B"), where)
 }</code></pre>
 <figure><a href="../img/reference/zcoast_labels-1.png"><img src="../img/reference/zcoast_labels-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zcoast_labels."></a></figure>

@@ -8,7 +8,10 @@
 
 <h3>Description</h3>
 
-<p>Zoom or transform axes on series and unprojected sections
+<p>Set the positions of ticks with <code>xticks</code> and <code>yticks</code>. Use <code>xlabels</code> and
+<code>ylabels</code> for the text beside individual ticks. Use <code><a href="zlabels.html">zlabels()</a></code> for the
+axis titles <code>xlab</code> and <code>ylab</code>. Choose limits in the original units even
+when the axis is logarithmic.
 </p>
 
 
@@ -28,8 +31,6 @@
   minor = FALSE,
   xlabels = NULL,
   ylabels = NULL,
-  xlab = NULL,
-  ylab = NULL,
   xminor = NULL,
   yminor = NULL,
   ...
@@ -48,7 +49,9 @@
 <td>
 <p>Optional display limits in data units. The order given sets the
 direction of the axis, so <code>y = c(200, 0)</code> draws depth increasing downwards
-and <code>y = c(0, 200)</code> draws 0 at the bottom.</p>
+and <code>y = c(0, 200)</code> draws 0 at the bottom. Each axis keeps automatic
+limits until you set a range. Use <code>NULL</code> to restore the automatic range.
+Changing ticks or labels leaves the range free to include later intervals.</p>
 </td></tr>
 <tr><td><code id="xscale">xscale</code>, <code id="yscale">yscale</code></td>
 <td>
@@ -62,7 +65,9 @@ Cropping changes only the visible extent. Node coordinates stay intact.</p>
 <tr><td><code id="xticks">xticks</code>, <code id="yticks">yticks</code></td>
 <td>
 <p>Numeric positions, or Date or POSIXct values matching
-the axis. Name the positions to supply custom labels.</p>
+the axis. Name the positions to supply custom labels.
+Use <code><a href="zlabels.html">zlabels()</a></code> for axis titles. Tick text belongs to <code>xlabels</code> and <code>ylabels</code>.
+Changing a title leaves the tick labels in place.</p>
 </td></tr>
 <tr><td><code id="fixed">fixed</code></td>
 <td>
@@ -84,11 +89,6 @@ the axis. Name the positions to supply custom labels.</p>
 <td>
 <p>Strings or expressions from <code><a href="ztex.html">ztex()</a></code> or
 grDevices::plotmath, one per explicit tick position.</p>
-</td></tr>
-<tr><td><code id="xlab">xlab</code>, <code id="ylab">ylab</code></td>
-<td>
-<p>Axis titles. Use an empty string to remove a title.
-Changing a title leaves the tick labels in place.</p>
 </td></tr>
 <tr><td><code id="xminor">xminor</code>, <code id="yminor">yminor</code></td>
 <td>
@@ -120,11 +120,19 @@ different panels. Place a line with <code><a href="zreference.html">zreference()
 
 <h3 id="examples">Examples</h3>
 
-<pre><code class='language-R'>zaxes(zplot(1:100), yscale = "log10")</code></pre>
+<pre><code class='language-R'>p &lt;- zplot(1:4, c(1, 10, 100, 1000), type = "line")
+p</code></pre>
 <figure><a href="../img/reference/zaxes-1.png"><img src="../img/reference/zaxes-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zaxes."></a></figure>
+<pre><code class='language-R'># Choose a scale, then place ticks in the original units.
+q &lt;- zaxes(p, yscale = "log10")
+q</code></pre>
+<figure><a href="../img/reference/zaxes-2.png"><img src="../img/reference/zaxes-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zaxes."></a></figure>
+<pre><code class='language-R'>stations &lt;- q |&gt; zaxes(xticks = 1:4, xlabels = c("A", "B", "C", "D"))
+stations |&gt; zlabels(xlab = "Station", ylab = "Particle count")</code></pre>
+<figure><a href="../img/reference/zaxes-3.png"><img src="../img/reference/zaxes-3.png" loading="lazy" alt="Figure 3 drawn by the example code for zaxes."></a></figure>
 
 
-<h3>Worked examples</h3><ul><li><a href="../gallery/latex-maths.html">Write LaTeX maths in a tidal graph</a></li><li><a href="../gallery/math-labels.html">Set scientific labels and units</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<h3>Worked examples</h3><ul><li><a href="../tutorials/t01.html#summit">Lesson 1 · Which ticks bracket the summit?</a></li><li><a href="../gallery/latex-maths.html">Write LaTeX maths in a tidal graph</a></li><li><a href="../gallery/math-labels.html">Set scientific labels and units</a></li></ul></article></main>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

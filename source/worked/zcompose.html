@@ -1,3 +1,6 @@
-<pre><code class='language-R'>page &lt;- zcompose(zplot(volcano), function(data, dpi) zdraw(data, dpi))
+<pre><code class='language-R'>field &lt;- zplot(volcano)
+# Forward the requested resolution to the drawing function.
+draw_field &lt;- function(data, dpi) zdraw(data, dpi)
+page &lt;- zcompose(field, draw_field)
 print(page)</code></pre>
 <figure><a href="../img/reference/zcompose-1.png"><img src="../img/reference/zcompose-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zcompose."></a></figure>

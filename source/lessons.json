@@ -28,7 +28,20 @@
     "Find the elevation in the north-west corner of the plotted matrix. Which entry in the original matrix has the same value?",
     "# North is the last row and west is the last column of the original\nstopifnot(p$z[nrow(h), 1] == h[nrow(h), ncol(h)])\nprint(h[nrow(h), ncol(h)])",
     "The elevation in the north-west corner is 94 m, and the same value is in row 87, column 61 of the original matrix. The highest cell is 195 m, in row 20 and column 31. Its column number is the same in both matrices, because column 31 is in the middle of the 61 columns.\n\nNow change the grid spacing and try a different corner. The elevation should stay the same while the distances change.\n\nAlways confirm the orientation of a grid with its source before you interpret the direction of a slope. In the next lesson, the order of the rows has a different meaning.",
-    "Elevation of Maunga Whau with contours every 10 m. The heavier, labelled contour marks 140 m. The white point marks the highest cell."
+    "Elevation of Maunga Whau with contours every 10 m. The heavier, labelled contour marks 140 m. The white point marks the highest cell.",
+    [
+      {
+        "key": "summit",
+        "heading": "Which ticks bracket the summit?",
+        "lead": "Keep the field you drew above. Centre a 200 m window on the summit and mark the central coordinate on each axis.",
+        "code": "close <- p |>\n  zmark(x, y, fill = \"white\", size_mm = 3) |>\n  zaxes(x = x + c(-100, 100), y = y + c(-100, 100),\n        xticks = x + c(-100, 0, 100), yticks = y + c(-100, 0, 100))\nprint(close)",
+        "caption": "Elevation within 100 m of the summit along each grid axis.",
+        "after": "Compare the tick values with `x` and `y`. The zoom changes the visible area. The full field remains available in `hill`.",
+        "width": 154,
+        "height": 101,
+        "packages": []
+      }
+    ]
   ],
   [
     "The order of observations along a transect",
@@ -116,6 +129,17 @@
     "The second station has its maximum on day 8, which is two days after the maximum at the first station. This is what we expect from a patch that moves one kilometre per day.\n\nWe know the speed because we wrote the simulation. At real stations the patch may also strengthen or weaken as it moves, so a delay between two stations is insufficient evidence for the speed of transport.",
     "Simulated signal on day 6 (left) and through time at a station 11 km east and 10 km north (right).",
     [
+      {
+        "key": "nearby",
+        "heading": "How close must a station be?",
+        "lead": "Suppose a station was recorded at 11.1 km east and 10 km north. Accept a grid point within 0.2 km along the east axis. Run the main example first, including the definitions of `a` and `xy`.",
+        "code": "request <- list(x = znear(11.1, 0.2), y = 10)\nzinspect(a, coords = xy, at = request)\nnearby <- zplot(a, coords = xy, at = request, type = \"line\")\nstopifnot(identical(nearby$y, q$y))\npair <- zfigure(map, nearby, ncol = 2) |>\n  ztarget(\"2\") |>\n  zlabels(title = \"Nearest station\", xlab = \"Day\") |>\n  ztarget(NULL)\nzdescribe(pair)\nprint(pair)",
+        "caption": "Day 6 and the record at the nearest grid point.",
+        "after": "The selected station is 11 km east. Reducing the tolerance to 0.05 km excludes the station. The call to `ztarget(NULL)` clears the panel selection.",
+        "width": 154,
+        "height": 101,
+        "packages": []
+      },
       {
         "key": "days",
         "heading": "Where was the patch on three different days?",
@@ -308,7 +332,22 @@
     "Calculate the fraction of the survey area with valid counts. What would happen to this fraction if you divided by all the cells in the matrix instead?",
     "# Fraction of the survey area with valid counts\nmean(!is.na(a[inside]))\n# Number of cells with a count of zero\nsum(a == 0, na.rm = TRUE)\n# The failed block has 11 rows and 5 columns\nstopifnot(sum(is.na(a[inside])) == 11 * 5)",
     "The mean of a logical vector is the fraction of values that are `TRUE`, so `mean(!is.na(a[inside]))` gives us the coverage directly. Valid counts cover 96.03% of the survey area, and 42 cells have a count of zero. If we divided by every cell in the matrix, we would include places that were never part of the survey, and the coverage would appear too low.\n\nSave the survey area together with your data. Once both kinds of missing cells are stored as `NA` and the survey area is lost, the data alone cannot show you which cells had a failed instrument.",
-    "Simulated counts within a survey area. Cross-hatching marks the instrument failure and pale grey marks cells outside the survey."
+    "Simulated counts within a survey area. Cross-hatching marks the instrument failure and pale grey marks cells outside the survey.",
+    [
+      {
+        "key": "corners",
+        "heading": "What if the survey recorded cell corners?",
+        "lead": "Suppose the first cell extends from 0.5 to 1.5 m along both axes. The last row of corners closes the last row of cells. Construct the corner matrices in base R.",
+        "code": "xe <- seq(0.5, ncol(a) + 0.5)\nye <- seq(0.5, nrow(a) + 0.5)\neast <- outer(ye, xe, function(y, x) x)\nnorth <- outer(ye, xe, function(y, x) y)\nsurvey <- zmesh(a, x = east, y = north, label = \"Count\")\nsurvey <- zdeclare(survey, local = list(\n  origin = \"Survey peg\", bearing = 0, units = \"m\"\n))\nzdescribe(survey)\nprint(survey)",
+        "caption": "Counts on a local survey grid with explicit cell corners.",
+        "after": "Compare `dim(east)` with `dim(a)`. Both dimensions increase by one. The declared origin and bearing describe the survey grid.",
+        "width": 154,
+        "height": 101,
+        "packages": [
+          "sf"
+        ]
+      }
+    ]
   ],
   [
     "Colour scales for comparing fields",
@@ -339,7 +378,20 @@
     "Suppose that the second instrument reported its temperatures in kelvin. Convert the measurements to degrees Celsius before you calculate the difference, and check that the increase is 2 °C in every cell.",
     "# The second survey in kelvin\nkelvin <- v + 2 + 273.15\n# Convert to degrees Celsius, then subtract\ndelta <- kelvin - 273.15 - v\n# Allow for rounding error\nstopifnot(max(abs(delta - 2)) < 1e-10)",
     "The difference is 2 °C in every cell. To convert kelvin to degrees Celsius, we subtract 273.15 from each value.\n\nRemember that changing the label on the colour key does not change the numbers in the field. Convert the values first, and then update the units and the label. In the next group of lessons we will inspect the units in files of environmental data.",
-    "Simulated temperature in two surveys with a shared colour scale. The second survey is 2 °C warmer in every cell."
+    "Simulated temperature in two surveys with a shared colour scale. The second survey is 2 °C warmer in every cell.",
+    [
+      {
+        "key": "kelvin",
+        "heading": "Do the same intervals survive a change of units?",
+        "lead": "Convert the first survey to kelvin. Use the same physical boundaries for the two sets of temperature bands.",
+        "code": "kelvin <- zconvert(a, \"K\", function(x) x + 273.15)\ncuts <- c(15, 16, 17)\nbands <- zfigure(\n  zbands(a, breaks = cuts),\n  zbands(kelvin, breaks = cuts + 273.15),\n  ncol = 2, font = 9\n)\nprint(bands)",
+        "caption": "The first survey with boundaries one degree apart in Celsius and kelvin.",
+        "after": "The boundaries enclose the same cells in each panel. Inspect `range(kelvin$z)` to check the conversion. Changing a printed label alone would leave the numerical values unchanged.",
+        "width": 176,
+        "height": 101,
+        "packages": []
+      }
+    ]
   ],
   [
     "Depth sections from a NetCDF file",
@@ -401,7 +453,22 @@
     "Compare all the latitudes along the meridian on 15 November in the two panels. Then repeat the comparison for 30 November.",
     "# Compare the two panels on 15 November\nstopifnot(identical(p$z[, 30], q$z[, 15]))\n# Repeat for 30 November\nlast <- zplot(a, index = list(time = 30))\nstopifnot(identical(last$z[, 30], q$z[, 30]))",
     "If R returns no message, both comparisons were successful. The temperatures along 11.475°E are identical in the map and in the time section on both dates.\n\nThis test is stricter than comparing colours by eye. It includes the missing cells, and it would also detect latitudes in reverse order, which is easy to miss when the field is smooth.",
-    "OSTIA sea surface temperature on 15 November 2019 (left) and along 11.475°E during November 2019 (right). White contours mark 21 °C and the dashed line marks the meridian."
+    "OSTIA sea surface temperature on 15 November 2019 (left) and along 11.475°E during November 2019 (right). White contours mark 21 °C and the dashed line marks the meridian.",
+    [
+      {
+        "key": "project",
+        "heading": "How does a projected map locate the meridian?",
+        "lead": "Use the coordinates in the daily field to draw a Mercator map. Preserve the colour limits from the original comparison.",
+        "code": "projected <- zmap(p, projection = \"mercator\", coast = FALSE)\nroute <- zmark(projected, rep(p$x[30], 2), range(p$y), \"line\",\n               colour = \"white\", linetype = \"dashed\")\nprint(route)",
+        "caption": "The sampled meridian on the Mercator map of 15 November.",
+        "after": "Check the longitude against `p$x[30]`. The projected line marks the same column used in the time section.",
+        "width": 154,
+        "height": 101,
+        "packages": [
+          "sf"
+        ]
+      }
+    ]
   ],
   [
     "Drawing a route across the date line",
@@ -427,7 +494,22 @@
     "Use the **geosphere** package to calculate the length of the route in kilometres. Does the distance change if you exchange the start and the end?",
     "# distGeo() takes longitude first, then latitude\na <- c(lon[1], lat[1])\nb <- c(lon[2], lat[2])\n# Convert metres to kilometres\nkm <- geosphere::distGeo(a, b) / 1000\nprint(km)\n# The reverse route has the same length\nstopifnot(abs(km - geosphere::distGeo(b, a) / 1000) < 1e-6)",
     "The distance is ca. 7,500 km in both directions. We cannot calculate it from the difference in longitude alone, because the length of a degree of longitude decreases towards the poles. `distGeo()` uses both the longitudes and the latitudes.\n\nWhen you report a distance, also report the two positions and the ellipsoid. `distGeo()` uses WGS84 unless you specify another.",
-    "The shortest path between 141°E, 37°N and 125°W, 45°N on maps centred on 180° (top) and Greenwich (bottom)."
+    "The shortest path between 141°E, 37°N and 125°W, 45°N on maps centred on 180° (top) and Greenwich (bottom).",
+    [
+      {
+        "key": "ports",
+        "heading": "Which end of the route is which?",
+        "lead": "Make a table of endpoints in base R. Record the longitude and latitude reference system as EPSG 4326 when adding the table to the map.",
+        "code": "ports <- data.frame(lon = lon, lat = lat)\nnamed <- trace_route(pacific) |>\n  zcartography(labels = \"degrees\") |>\n  zlayer(ports, source_crs = 4326) |>\n  znames(lon, lat, c(\"Start\", \"End\"), halo = \"white\")\nprint(named)",
+        "caption": "Start and end positions on the Pacific route.",
+        "after": "The endpoints retain their geographic coordinates when the central meridian changes. Replace `pacific` with `greenwich` and locate the two labels again.",
+        "width": 154,
+        "height": 101,
+        "packages": [
+          "sf"
+        ]
+      }
+    ]
   ],
   [
     "How interpolation affects contours",
@@ -458,7 +540,33 @@
     "Confirm that interpolation returns the original values at the survey positions. Then calculate the largest absolute error on the finer grid.",
     "# Find the survey positions in the finer grid\ni <- match(x, u)\nstopifnot(max(abs(fine$z[i, i] - p$z)) < 1e-9)\n# The largest error anywhere on the finer grid\nprint(max(abs(fine$z - truth)))",
     "The largest absolute error is ca. 0.150, compared with a maximum ridge height of 1. It occurs between the observations near the top of the ridge, where the surface is strongly curved. At the survey positions the error is zero apart from rounding.\n\nSmoothing is a different operation. It replaces each value with an average of its neighbours, so the values at the survey positions may change too. Try this with `zsmooth(p, 1)` and compare the result with `p$z`.",
-    "A simulated ridge interpolated from a coarse grid (left) and calculated directly (right). White contours mark -0.2, 0.2 and 0.6."
+    "A simulated ridge interpolated from a coarse grid (left) and calculated directly (right). White contours mark -0.2, 0.2 and 0.6.",
+    [
+      {
+        "key": "ridge",
+        "heading": "How well does the interpolated ridge follow a transect?",
+        "lead": "Sample both surfaces from west to east at the same northing. Use the distance column in the returned tables to compare positions.",
+        "code": "track <- function(field) {\n  ztransect(field, x = c(-4, 4), y = c(0, 0), spacing = 0.125,\n            method = \"bilinear\")\n}\nestimated <- track(fine)\ncalculated <- track(q)\nhead(estimated)\nprofiles <- zfigure(\n  zplot(estimated$distance, estimated$value, type = \"line\", title = \"Interpolated\"),\n  zplot(calculated$distance, calculated$value, type = \"line\", title = \"Calculated\"),\n  ncol = 1, share = \"both\"\n)\nprofiles <- zlabels(profiles, xlab = \"Distance along route\", ylab = \"Ridge height\")\nprint(profiles)",
+        "caption": "Two west to east transects across the centre of the ridge.",
+        "after": "Compare the values at the original survey positions with the values between positions. Interpolation can change the curvature between neighbouring samples.",
+        "width": 154,
+        "height": 130,
+        "packages": []
+      },
+      {
+        "key": "terrain",
+        "heading": "When is a transect a terrain profile?",
+        "lead": "For a terrain profile we need a height and a horizontal distance in metres. For this exercise only, simulate a 100 m ridge on a projected grid in Universal Transverse Mercator (UTM) zone 34 south. The origin and heights are illustrative.",
+        "code": "site <- list(northing = 6200000 + 100 * u, easting = 300000 + 100 * u)\nterrain <- zplot(100 * truth, coords = site, x = \"easting\", units = \"m\") |>\n  zdeclare(crs = 32734)\nsection <- zprofile(terrain, c(299600, 300400), c(6200000, 6200000),\n                    spacing = 10, exaggeration = 2)\nhead(section$transect)\nprint(section)",
+        "caption": "Simulated elevation across an 800 m route at twice the vertical scale.",
+        "after": "The route spans 0.8 km. Vertical exaggeration changes the printed slope. Check the stored heights against the simulated summit at 100 m.",
+        "width": 154,
+        "height": 101,
+        "packages": [
+          "sf"
+        ]
+      }
+    ]
   ],
   [
     "Agreement among ensemble members",
@@ -489,7 +597,20 @@
     "Divide by all 12 runs instead of the available runs. In how many cells does the fraction change? How many cells have dots under the original rule?",
     "# Divide by all 12 runs\nfixed <- apply(a > 0, 1:2, sum, na.rm = TRUE) / 12\n# Cells in which the fraction changes (allow for rounding error)\nsum(abs(fixed - f) > 1e-9)\n# Cells with dots under the original rule\nsum(keep)\n# No dots where there are too few runs\nstopifnot(!any(keep[n < 9]))",
     "The fraction changes in 80 cells, all of them in the corner with missing runs. The original rule places dots in 353 cells.\n\nWhich of the two fractions is correct? The answer depends on why the runs are missing. Find out what happened to them, and then explain your choice in terms of the question that you want to answer.",
-    "Mean of 12 simulated runs. Dots mark cells with at least nine runs of which at least 75% are positive. White hatching marks cells with fewer than nine runs."
+    "Mean of 12 simulated runs. Dots mark cells with at least nine runs of which at least 75% are positive. White hatching marks cells with fewer than nine runs.",
+    [
+      {
+        "key": "spread",
+        "heading": "How much does the ensemble vary along a row?",
+        "lead": "Take one row with all 12 runs. Use base R to find the lowest and highest value at each position. The envelope shows the range of these runs.",
+        "code": "runs <- a[20, , ]\nlo <- apply(runs, 1, min)\nhi <- apply(runs, 1, max)\ncentre <- rowMeans(runs)\nrange_plot <- zribbon(u, centre, lo, hi)\nmembers <- zdistribution(runs[20, ], \"empirical\", rug = TRUE)\ncomparison <- zfigure(range_plot, members, ncol = 2, font = 9)\nprint(comparison)",
+        "caption": "Mean and range across row 20, with the empirical distribution at column 20.",
+        "after": "The left panel summarises each position. On the right each step represents one simulated value at a single position.",
+        "width": 176,
+        "height": 101,
+        "packages": []
+      }
+    ]
   ],
   [
     "Current arrows and wind barbs",
@@ -551,7 +672,20 @@
     "At 16°E, which sampled interval shows the greatest cooling per metre? Check the profile against the source column before calculating the rates.",
     "observed <- temperature[, match(16, lon)]\nstopifnot(identical(as.numeric(profile$x), as.numeric(observed)))\ncooling <- -diff(observed) / diff(depth)\ni <- which.max(cooling)\nprint(c(top = depth[i], bottom = depth[i + 1], degrees_per_metre = cooling[i]))",
     "The largest decrease per metre occurs between 0 and 5 m. Each rate is an average over a sampled interval. A narrower maximum within an interval would require closer observations.",
-    "Simulated water temperature by longitude and depth, with the vertical profile at 16°E."
+    "Simulated water temperature by longitude and depth, with the vertical profile at 16°E.",
+    [
+      {
+        "key": "gradient",
+        "heading": "Is the temperature gradient constant?",
+        "lead": "Compare the measured profile with a straight line fitted to all six depths. Use depth as the explanatory variable so that the slope has units of degrees Celsius per metre.",
+        "code": "at_station <- temperature[, 3]\nfit <- zfit(depth, at_station) |>\n  zlabels(xlab = \"Depth (m)\", ylab = \"Temperature (°C)\")\ncoef(fit$model)\nprint(fit)",
+        "caption": "Temperature at 16°E and a linear fit across the sampled depths.",
+        "after": "Compare the fitted slope with the near-surface rate from your calculation. A single slope summarises the whole depth range and can obscure rapid cooling in shallow water.",
+        "width": 154,
+        "height": 101,
+        "packages": []
+      }
+    ]
   ],
   [
     "Plotting warm events with gaps in the record",
@@ -582,7 +716,20 @@
     "Calculate the duration of each event, and include both the first and the last day. Then check that the peak intensities in the event table agree with the daily record.",
     "# Include the first and the last day\ne$duration <- as.integer(e$date_end - e$date_start) + 1\n# Add the daily observation at the peak of each event\npeaks <- merge(e, d, by.x = \"date_peak\", by.y = \"t\")\npeaks$daily_anomaly <- peaks$temp - peaks$seas\npeaks[c(\"date_peak\", \"duration\", \"intensity_max\", \"daily_anomaly\")]",
     "The events last 7 and 9 days. Their peaks are 5 °C and 6 °C above the seasonal mean, which agrees with the event table. We use `merge()` to find the daily observation on the peak date of each event, so that we can compare the two columns. The peak date is called `date_peak` in the event table and `t` in the daily table, and `by.x` and `by.y` give the two names.\n\nWhy do we add one to the difference between the dates? An event that starts and ends on the same day has a difference of zero, but it lasted for one day.",
-    "Simulated daily temperature with the area above the 17.5 °C threshold shaded (top) and the peak anomaly of each event (bottom)."
+    "Simulated daily temperature with the area above the 17.5 °C threshold shaded (top) and the peak anomaly of each event (bottom).",
+    [
+      {
+        "key": "units",
+        "heading": "How do we label the anomaly?",
+        "lead": "Subtract the seasonal reference from each available daily temperature. Use a mathematical expression for the temperature difference.",
+        "code": "difference <- d$temp - d$seas\nunit_label <- zlabel(expression(Delta*T), \"degC\")\ndaily <- zplot(d$t, difference, type = \"line\") |>\n  zlabels(xlab = \"Date\", ylab = unit_label)\nprint(daily)",
+        "caption": "Daily temperature anomaly relative to the seasonal reference.",
+        "after": "The heights of the two peaks should agree with `e$intensity_max`. The missing temperature interrupts the line.",
+        "width": 154,
+        "height": 101,
+        "packages": []
+      }
+    ]
   ],
   [
     "Slices and surfaces in three dimensions",
@@ -613,7 +760,20 @@
     "Estimate the volume with a concentration above 0.3, and again above 0.6, by counting cells. Which volume is larger? What have we assumed about cells at the edge?",
     "# The volume of one cell\ncell <- diff(x)[1]^3\n# Number of cells multiplied by the volume of a cell\nlow <- sum(v >= .3) * cell\nhigh <- sum(v >= .6) * cell\nprint(c(low = low, high = high))\nstopifnot(low >= high)",
     "The estimated volume is 1.955 cubic units at a threshold of 0.3 and 0.529 at 0.6. The lower threshold includes more of the lens, so its volume must be larger.\n\nWe count a whole cell whenever its centre is above the threshold, and leave out the whole cell when it is not. The smooth edge of the lens is therefore approximated by blocks. Repeat the calculation on a finer grid to see how much this assumption affects your estimate.",
-    "Three central planes through a simulated concentration field (left) and the surface where the concentration is 0.3 (right)."
+    "Three central planes through a simulated concentration field (left) and the surface where the concentration is 0.3 (right).",
+    [
+      {
+        "key": "locator",
+        "heading": "Where is the central section?",
+        "lead": "The centre of the lens has the highest concentration. Mark the horizontal sample line on the central plane and show the concentration along that line in a small inset.",
+        "code": "across <- zplot(x, v[17, , 17], type = \"line\", xlab = \"x\", ylab = \"Concentration\")\nlocator <- centre |>\n  zmark(range(x), c(0, 0), \"line\", colour = \"white\") |>\n  zinset(across)\nprint(locator)",
+        "caption": "Central plane of the simulated lens and a profile through its centre.",
+        "after": "The peak in the inset and the highest concentration in the field refer to the same array position. Check `v[17, 17, 17]` against the maximum of the profile.",
+        "width": 154,
+        "height": 101,
+        "packages": []
+      }
+    ]
   ],
   [
     "Preparing a figure for a paper",
@@ -644,6 +804,20 @@
     "Calculate the percentage of valid cells at 24 °C or warmer on each day. Does the answer change if you include only the cells with observations on both days?",
     "# The two panels have the same grid\nstopifnot(identical(a1$x, a2$x), identical(a1$y, a2$y))\n# Percentage of all the valid cells on each day\n100 * mean(a1$z >= 24, na.rm = TRUE)\n100 * mean(a2$z >= 24, na.rm = TRUE)\n# The cells with observations on both days\nboth <- !is.na(a1$z) & !is.na(a2$z)\n# Percentage of the cells in common\n100 * mean(a1$z[both] >= 24)\n100 * mean(a2$z[both] >= 24)",
     "On 5 November, 24.74% of the valid cells were at 24 °C or warmer, and on 25 November it was 30.54%. The percentages are the same when we include only the cells that are valid on both days.\n\nKeep in mind that we counted cells, and each cell had an equal weight. Cells become narrower towards the poles, so a percentage of the ocean's area would need the area of each cell.\n\nYou have now worked from a single matrix to a figure that is ready for a paper. Archive the script and the data source with the final figure. A year from now, you may be the person who has to reproduce the result.",
-    "OSTIA sea surface temperature on 5 and 25 November 2019. Dots mark cells at 24 °C or warmer and white contours mark 20 °C."
+    "OSTIA sea surface temperature on 5 and 25 November 2019. Dots mark cells at 24 °C or warmer and white contours mark 20 °C.",
+    [
+      {
+        "key": "proof",
+        "heading": "Will the symbols remain visible in print?",
+        "lead": "Compare the colour figure with a monochrome page proof. Keep the A4 dimensions and inspect the contour and stippling before submitting the figure.",
+        "code": "zstyles()\ncopy <- zstyle(fig, \"Graphite\")\nink <- zoutput(colour = \"monochrome\")\nproof <- zproof(copy, page, output = ink)\nzsave(proof, \"proof.pdf\")",
+        "caption": "Monochrome proof of the two November maps on an A4 page.",
+        "after": "The contour and stippling distinguish two temperature thresholds even when colours are unavailable. Open `proof.pdf` alongside `front.pdf` and compare the visibility of the two thresholds at the same magnification.",
+        "width": 210,
+        "height": 297,
+        "packages": [],
+        "page": "proof"
+      }
+    ]
   ]
 ]

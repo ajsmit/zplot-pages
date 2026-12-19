@@ -53,8 +53,11 @@ for i, lesson in enumerate(json.loads(Path("source/lessons.json").read_text()), 
         for section in lesson[13]:
             name = f'lesson{i:02}-{section["key"]}.png'
             save = rf'zsave(\1, "{name}", {section["width"]}, {section["height"]}, dpi = 215)'
-            body, count = re.subn(r'^print\((\w+)\)$', save, section['code'], flags=re.M)
-            assert count == 1, name
+            if section.get("page"):
+                body = section["code"] + f'\nzsave({section["page"]}, "{name}", dpi = 215)'
+            else:
+                body, count = re.subn(r'^print\((\w+)\)$', save, section['code'], flags=re.M)
+                assert count == 1, name
             packages = section['packages']
             if packages:
                 test = ' && '.join(f'requireNamespace("{p}", quietly = TRUE)' for p in packages)

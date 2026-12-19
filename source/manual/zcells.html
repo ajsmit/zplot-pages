@@ -20,7 +20,10 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>Retrieve georeferenced cell polygons or contour paths
+<p>Use the polygons to check which part of a survey each value represents. A
+mesh with two rows and three columns of cells needs three rows and four
+columns of corner coordinates. Set <code>contours = TRUE</code> to retrieve lines at
+the levels drawn on the field.
 </p>
 
 
@@ -78,6 +81,9 @@ and <code><a href="zwrite_gis.html">zwrite_gis()</a></code> for grid export.
     lat &lt;- matrix(rep(1:3, 4), 3)
     p &lt;- zmesh(matrix(1:6, 2), lon, lat)
     cells &lt;- zcells(p)
+    # Compare the number of polygons with the number of values.
+    print(nrow(cells))
+    print(sf::st_bbox(cells))
 }
 </code></pre>
 

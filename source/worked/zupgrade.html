@@ -1,6 +1,8 @@
 <pre><code class='language-R'>old &lt;- zplot(volcano)
 old$saved_format &lt;- NULL
-zdescribe(zupgrade(old))</code></pre>
+# Inspect the upgraded copy before saving another version.
+current &lt;- zupgrade(old)
+zdescribe(current)</code></pre>
 <pre class='output'><code>Figure body: plot
  path role host kind basis    geometry x     y     reference
  1    main NA   plot inferred cells    plain plain none

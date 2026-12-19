@@ -8,7 +8,10 @@
 
 <h3>Description</h3>
 
-<p>Draw a polar panel
+<p>A current flowing east has a bearing of 90 degrees clockwise from north.
+Supply the eastward and northward components together to show the direction
+of flow. When using wind observations, check whether the instrument reports
+the direction from which the wind blows.
 </p>
 
 
@@ -26,7 +29,9 @@
   limit = NULL,
   title = NULL,
   colour = "#167C86",
-  ...
+  ...,
+  east = NULL,
+  north = NULL
 )
 </code></pre>
 
@@ -76,6 +81,13 @@ no argument of <code>zpolar()</code> and stops with a message that suggests <cod
 <td>
 <p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
+<tr><td><code id="east">east</code>, <code id="north">north</code></td>
+<td>
+<p>Instead of angle and radius, supply both components
+by name for a point plot of speed and direction towards which a vector
+points, clockwise from north. The phase table records source indices.
+Calm and missing vectors have no direction and are omitted.</p>
+</td></tr>
 </table>
 
 
@@ -89,19 +101,24 @@ Later <code><a href="zmark.html">zmark()</a></code> calls on the panel take angl
 
 <h3 id="see-also">See also</h3>
 
-<p>Use <code><a href="zrose.html">zrose()</a></code> for counts by direction, <code><a href="zphase.html">zphase()</a></code> for pairs of vector
-components and <code><a href="zvectors.html">zvectors()</a></code> for a spatial field. Use <code><a href="zmark.html">zmark()</a></code> for
+<p>Use <code><a href="zrose.html">zrose()</a></code> for counts by direction,  <code><a href="zvectors.html">zvectors()</a></code> for a spatial field. Use <code><a href="zmark.html">zmark()</a></code> for
 annotations and <code><a href="zgroups.html">zgroups()</a></code> to distinguish groups.
 </p>
 
 
 <h3 id="examples">Examples</h3>
 
-<pre><code class='language-R'>zpolar(c(0, 90, 180, 270), 1:4)</code></pre>
+<pre><code class='language-R'>east &lt;- c(1, 0, -1)
+north &lt;- c(0, 2, 1)
+# Derive bearings and lengths from the two components.
+zpolar(east = east, north = north)</code></pre>
 <figure><a href="../img/reference/zpolar-1.png"><img src="../img/reference/zpolar-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zpolar."></a></figure>
+<pre><code class='language-R'># Supply bearings directly when the instrument reports directions.
+zpolar(c(0, 90, 180, 270), 1:4)</code></pre>
+<figure><a href="../img/reference/zpolar-2.png"><img src="../img/reference/zpolar-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zpolar."></a></figure>
 
 
-<h3>Worked examples</h3><ul><li><a href="../examples/e054.html">A daily activity cycle</a></li><li><a href="../examples/e055.html">A circular interval</a></li><li><a href="../examples/e080.html">Seasonal flowering observations</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<h3>Worked examples</h3><ul><li><a href="../examples/e054.html">A daily activity cycle</a></li><li><a href="../examples/e055.html">A circular interval</a></li><li><a href="../examples/e056.html">East and north components</a></li><li><a href="../examples/e080.html">Seasonal flowering observations</a></li></ul></article></main>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

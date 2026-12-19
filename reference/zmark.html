@@ -4,16 +4,16 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zmark()</h1><p class="lead">Add observations, intervals, paths or text to a panel</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zmark()</h1><p class="lead">Style a series or add observations, paths and text</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
-<p>Positions on a projected map use source longitude and latitude. Supply
-marks in original data units before or after transforming series axes.
-A missing coordinate splits a line. After <code><a href="zconvert.html">zconvert()</a></code>, supply the
-positions of later marks on the measurement axis in the new units. A
-position in the original units is drawn where that number falls on the
-converted axis, which can be outside the panel, and no message is given.
+<p>For an ungrouped scatter plot, omit the coordinates to change the
+existing points. For a single line use <code>type = "line"</code>. Supply one
+style for the series. A later edit keeps the settings you omit.
+Use <code><a href="zgroups.html">zgroups()</a></code> to style groups. Explicit coordinates, another geometry,
+mapped colours, path decorations and text add independent marks.
+To revise a script, change the original mark and rerun the expression.
 </p>
 
 
@@ -45,7 +45,8 @@ converted axis, which can be outside the panel, and no message is given.
   units = NULL,
   size_mm = NULL,
   pattern = NULL,
-  below_layers = FALSE
+  below_layers = FALSE,
+  mark = NULL
 )
 </code></pre>
 
@@ -100,7 +101,8 @@ and to the left of the path in mm. <code>size</code> defaults to 9 pt, and
 </td></tr>
 <tr><td><code id="colour">colour</code>, <code id="fill">fill</code></td>
 <td>
-<p>Stroke and fill.</p>
+<p>Outline and interior colours. To give the hatch a
+separate ink colour, set <code>pattern = ztexture("hatch", colour = "firebrick")</code>.</p>
 </td></tr>
 <tr><td><code id="size">size</code></td>
 <td>
@@ -183,13 +185,29 @@ defaults to a white fill. Use closed point symbols 0 to 2, 5, 6 or
 <p>Draw the mark beneath spatial layers added with <code><a href="zlayer.html">zlayer()</a></code>.
 Marks are always drawn above the data of the panel.</p>
 </td></tr>
+<tr><td><code id="mark">mark</code></td>
+<td>
+<p>Optional number of an existing annotation in a saved plot.
+Only supplied properties change. Use <code><a href="zdescribe.html">zdescribe()</a></code> for mark order.
+If the original script is available, change the call that adds the mark.</p>
+</td></tr>
 </table>
+
+
+<h3>Details</h3>
+
+<p>Positions on a projected map use source longitude and latitude. Supply
+marks in original data units before or after transforming series axes.
+A missing coordinate splits a line. After <code><a href="zconvert.html">zconvert()</a></code>, supply the
+positions of later marks on the measurement axis in the new units. A
+position in the original units is drawn where that number falls on the
+converted axis, which can be outside the panel, and no message is given.
+</p>
 
 
 <h3>Value</h3>
 
-<p>A copy of the panel, figure or layout with the mark added to each
-selected panel.
+<p>A copy with the selected series restyled or the additional mark drawn.
 </p>
 
 
@@ -199,23 +217,23 @@ selected panel.
 into <code>zmark()</code> and omit <code>x</code> and <code>y</code> to mark every paired position. This also works with the site
 scores from <code><a href="zordination.html">zordination()</a></code>, the temperature and salinity pairs from <code><a href="zts.html">zts()</a></code>,
 and the frequencies and spectral densities from <code><a href="zspectrum.html">zspectrum()</a></code>. For a step
-line from <code><a href="zstairs.html">zstairs()</a></code>, the pairs are the vertices of the steps. For a density
+line from <code><a href="zplot.html">zplot()</a></code>, the pairs are the vertices of the steps. For a density
 line from <code><a href="zdistribution.html">zdistribution()</a></code>, the pairs are positions on the estimated curve.
 <code><a href="zinterval.html">zinterval()</a></code>, <code><a href="zribbon.html">zribbon()</a></code> and <code><a href="zestimates.html">zestimates()</a></code> supply the central estimates.
 <code><a href="zfit.html">zfit()</a></code> supplies the observations used for the fit.
 </p>
-<p>Pipe a figure from <code><a href="zfigure.html">zfigure()</a></code>, <code><a href="zmosaic.html">zmosaic()</a></code>, <code><a href="zlayout.html">zlayout()</a></code>, <code><a href="zplate.html">zplate()</a></code> or
-<code><a href="zguide.html">zguide()</a></code> into <code>zmark()</code> to apply the same point settings to each main
+<p>Pipe a figure from <code><a href="zfigure.html">zfigure()</a></code>, <code><a href="zlayout.html">zlayout()</a></code> or
+<code><a href="zplate.html">zplate()</a></code> into <code>zmark()</code> to apply the same point settings to each main
 panel. The same rule applies to the scatter panels from <code><a href="zdiagnostics.html">zdiagnostics()</a></code>
 and the main scatter panel from <code><a href="zjoint.html">zjoint()</a></code>. Use <code><a href="ztarget.html">ztarget()</a></code> to select
 particular panels, including a scatter panel in a mixed layout such as
-<code><a href="zpairs.html">zpairs()</a></code>. A faceted series from <code><a href="zplot.html">zplot()</a></code> or <code><a href="zfacet.html">zfacet()</a></code> also supplies
+<code><a href="zpairs.html">zpairs()</a></code>. A faceted series from <code><a href="zplot.html">zplot()</a></code> also supplies
 coordinates for each populated panel. After <code><a href="zinset.html">zinset()</a></code>, the host panel
 supplies the point coordinates. Every selected panel must have paired positions. On a gridded
 field, supply coordinates for the first set of points.
 </p>
 <p>Any intervening function that returns an eligible panel or figure can
-precede <code>zmark()</code>, including <code><a href="zaxes.html">zaxes()</a></code>, <code><a href="zgroups.html">zgroups()</a></code>, <code><a href="zstyle.html">zstyle()</a></code>, <code><a href="zedit.html">zedit()</a></code>,
+precede <code>zmark()</code>, including <code><a href="zaxes.html">zaxes()</a></code>, <code><a href="zgroups.html">zgroups()</a></code>, <code><a href="zstyle.html">zstyle()</a></code>, <code><a href="zlabels.html">zlabels()</a></code>,
 <code><a href="zlink.html">zlink()</a></code> and <code><a href="zconvert.html">zconvert()</a></code>. After <code><a href="zpeaks.html">zpeaks()</a></code>, the points mark the retained
 line vertices. Marks use the coordinates in the returned panel, including
 converted measurement units. To vary the point settings between panels,
@@ -268,8 +286,8 @@ successive peaks in mm. Waves default to a pitch of 5 mm and coils to
 
 <h3 id="see-also">See also</h3>
 
-<p>Use <code><a href="zedit.html">zedit()</a></code> to revise a mark and <code><a href="ztarget.html">ztarget()</a></code> to restrict the edit to
-particular panels. For lines and functions see <code><a href="zreference.html">zreference()</a></code> and <code><a href="zcurve.html">zcurve()</a></code>.
+<p>Use <code>mark</code> to revise a saved mark and <code><a href="ztarget.html">ztarget()</a></code> to restrict the edit to
+particular panels. For lines and functions see <code><a href="zreference.html">zreference()</a></code>.
 For geographic features, symbols and names see <code><a href="zlayer.html">zlayer()</a></code>, <code><a href="zsymbol.html">zsymbol()</a></code> and
 <code><a href="znames.html">znames()</a></code>.
 </p>
@@ -277,30 +295,38 @@ For geographic features, symbols and names see <code><a href="zlayer.html">zlaye
 
 <h3 id="examples">Examples</h3>
 
+<pre><code class='language-R'># Keep the source plot so you can revise either mark in R.
+hill &lt;- zplot(volcano)
+marked &lt;- hill |&gt; zmark(10, 20, colour = "red") |&gt; zmark(30, 40, colour = "blue")
+marked</code></pre>
+<figure><a href="../img/reference/zmark-1.png"><img src="../img/reference/zmark-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zmark."></a></figure>
+<pre><code class='language-R'># For a saved plot, select the first annotation by its position.
+marked |&gt; zmark(mark = 1, colour = "navy")</code></pre>
+<figure><a href="../img/reference/zmark-2.png"><img src="../img/reference/zmark-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zmark."></a></figure>
 <pre><code class='language-R'>zplot(cars, "speed", "dist", type = "scatter") |&gt;
     zmark(pattern = "hatch", size_mm = 6, colour = "navy")</code></pre>
-<figure><a href="../img/reference/zmark-1.png"><img src="../img/reference/zmark-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zmark."></a></figure>
+<figure><a href="../img/reference/zmark-3.png"><img src="../img/reference/zmark-3.png" loading="lazy" alt="Figure 3 drawn by the example code for zmark."></a></figure>
 <pre><code class='language-R'>a &lt;- zplot(1:3, c(3, 5, 4), type = "line")
 b &lt;- zplot(1:2, c(6, 2), type = "line")
 zfigure(a, b) |&gt; zmark(pattern = "hatch", size_mm = 6)</code></pre>
-<figure><a href="../img/reference/zmark-2.png"><img src="../img/reference/zmark-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zmark."></a></figure>
+<figure><a href="../img/reference/zmark-4.png"><img src="../img/reference/zmark-4.png" loading="lazy" alt="Figure 4 drawn by the example code for zmark."></a></figure>
 <pre><code class='language-R'>zfigure(
     a |&gt; zmark(pattern = "hatch", size_mm = 6, colour = "navy"),
     b |&gt; zmark(pattern = "hatch", size_mm = 6, colour = "darkorange3")
 )</code></pre>
-<figure><a href="../img/reference/zmark-3.png"><img src="../img/reference/zmark-3.png" loading="lazy" alt="Figure 3 drawn by the example code for zmark."></a></figure>
+<figure><a href="../img/reference/zmark-5.png"><img src="../img/reference/zmark-5.png" loading="lazy" alt="Figure 5 drawn by the example code for zmark."></a></figure>
 <pre><code class='language-R'>zplot(volcano) |&gt;
     zmark(c(10, 45), c(25, 65), pch = c(21, 23), size_mm = 6, fill = NA) |&gt;
     zmark(10, 25, "arrows", 45, 65, bend = 35)</code></pre>
-<figure><a href="../img/reference/zmark-4.png"><img src="../img/reference/zmark-4.png" loading="lazy" alt="Figure 4 drawn by the example code for zmark."></a></figure>
+<figure><a href="../img/reference/zmark-6.png"><img src="../img/reference/zmark-6.png" loading="lazy" alt="Figure 6 drawn by the example code for zmark."></a></figure>
 <pre><code class='language-R'>zmark(zplot(volcano), c(10, 25, 40), c(15, 60, 70), "line",
       arrow_at = c(.3, .75), head = "curved")</code></pre>
-<figure><a href="../img/reference/zmark-5.png"><img src="../img/reference/zmark-5.png" loading="lazy" alt="Figure 5 drawn by the example code for zmark."></a></figure>
+<figure><a href="../img/reference/zmark-7.png"><img src="../img/reference/zmark-7.png" loading="lazy" alt="Figure 7 drawn by the example code for zmark."></a></figure>
 <pre><code class='language-R'>zmark(zplot(volcano), 10, 40, "segments", 50, 55, decoration = "wave")</code></pre>
-<figure><a href="../img/reference/zmark-6.png"><img src="../img/reference/zmark-6.png" loading="lazy" alt="Figure 6 drawn by the example code for zmark."></a></figure>
+<figure><a href="../img/reference/zmark-8.png"><img src="../img/reference/zmark-8.png" loading="lazy" alt="Figure 8 drawn by the example code for zmark."></a></figure>
 
 
-<h3>Worked examples</h3><ul><li><a href="../examples/e011.html">Nearest station domains</a></li><li><a href="../examples/e020.html">Survey tracks with gaps</a></li><li><a href="../examples/e032.html">A curved temperature response</a></li><li><a href="../tutorials/t02.html#panel-colours">Choose a point colour for each transect in Lesson 2</a></li><li><a href="../gallery/bezier-links.html">Join symbols with Bézier paths</a></li><li><a href="../gallery/latex-maths.html">Write LaTeX maths in a tidal graph</a></li><li><a href="../gallery/texture-fills.html">Compare patterned symbols, bars and boxes</a></li><li><a href="../gallery/math-labels.html">Set scientific labels and units</a></li><li><a href="../strokes.html">Try arrowheads, direction marks and stroke weights</a></li><li><a href="../gallery/arrow-shapes.html">Compare four arrowhead shapes</a></li><li><a href="../gallery/connections.html">Draw a fish track, an acoustic signal and a coiled lead</a></li><li><a href="../gallery/stroke-profiles.html">Compare stroke weights on a series and a map</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<h3>Worked examples</h3><ul><li><a href="../tutorials/t01.html#step-3">Lesson 1 · Locate the summit</a></li><li><a href="../tutorials/t01.html#summit">Lesson 1 · Which ticks bracket the summit?</a></li><li><a href="../tutorials/t02.html#step-3">Lesson 2 · Mark each observation</a></li><li><a href="../tutorials/t02.html#panel-marks">Lesson 2 · Mark observations from two data frames</a></li><li><a href="../tutorials/t03.html#step-3">Lesson 3 · Find the same observation twice</a></li><li><a href="../tutorials/t07.html#step-3">Lesson 7 · Locate the section on the map</a></li><li><a href="../tutorials/t07.html#project">Lesson 7 · How does a projected map locate the meridian?</a></li><li><a href="../tutorials/t12.html#step-2">Lesson 12 · Select the third station</a></li><li><a href="../tutorials/t14.html#locator">Lesson 14 · Where is the central section?</a></li><li><a href="../examples/e011.html">Nearest station domains</a></li><li><a href="../examples/e020.html">Survey tracks with gaps</a></li><li><a href="../examples/e032.html">A curved temperature response</a></li><li><a href="../tutorials/t02.html#panel-colours">Choose a point colour for each transect in Lesson 2</a></li><li><a href="../gallery/bezier-links.html">Join symbols with Bézier paths</a></li><li><a href="../gallery/latex-maths.html">Write LaTeX maths in a tidal graph</a></li><li><a href="../gallery/texture-fills.html">Compare patterned symbols, bars and boxes</a></li><li><a href="../gallery/math-labels.html">Set scientific labels and units</a></li><li><a href="../strokes.html">Try arrowheads, direction marks and stroke weights</a></li><li><a href="../gallery/arrow-shapes.html">Compare four arrowhead shapes</a></li><li><a href="../gallery/connections.html">Draw a fish track, an acoustic signal and a coiled lead</a></li><li><a href="../gallery/stroke-profiles.html">Compare stroke weights on a series and a map</a></li></ul></article></main>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

@@ -4,23 +4,18 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zdiagnostics()</h1><p class="lead">Plot a periodogram, vector phase, correlations or model diagnostics</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zdiagnostics()</h1><p class="lead">Plot a periodogram, correlations or model diagnostics</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
-<p>The periodogram uses the positive frequencies and density convention of
-<code>stats::spec.pgram()</code> with no padding or taper. The sampling interval
-determines the frequency scale. Phase is measured clockwise from north.
-Calm vectors have no direction. The correlation matrix uses finite pairs
-separately for each coefficient. Constant columns have undefined correlation.
+<p><code>zcorrelation()</code> calculates Pearson correlations between columns of raw
+observations. For a prepared matrix of coefficients use <code><a href="zplot.html">zplot()</a></code> directly.
 </p>
 
 
 <h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zspectrum(x, interval = 1, unit = "day", detrend = TRUE, title = NULL, ...)
-
-zphase(east, north, title = NULL, ...)
 
 zcorrelation(x, title = NULL, ...)
 
@@ -56,10 +51,6 @@ frame with observations in rows for correlations.</p>
 <td>
 <p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
-<tr><td><code id="east">east</code>, <code id="north">north</code></td>
-<td>
-<p>Paired vector components in the same units.</p>
-</td></tr>
 <tr><td><code id="fit">fit</code></td>
 <td>
 <p>An unweighted linear model with a single response.</p>
@@ -67,15 +58,25 @@ frame with observations in rows for correlations.</p>
 </table>
 
 
+<h3>Details</h3>
+
+<p>The periodogram uses the positive frequencies and density convention of
+<code>stats::spec.pgram()</code> with no padding or taper. The sampling interval
+determines the frequency scale.
+The correlation matrix uses finite pairs
+separately for each coefficient. Constant columns have undefined correlation.
+</p>
+
+
 <h3>Value</h3>
 
-<p>A panel with the spectrum, phase in degrees or pair counts
-in the spectrum, phase or pairs component. Diagnostics return a
+<p>A panel with the spectrum or pair counts
+in the spectrum or pairs component. Diagnostics return a
 four-panel figure with internally standardised residuals.
 </p>
 
 
-<h3 id="see-also">See also</h3><p>Documented together with <a href="zspectrum.html"><code>zspectrum()</code></a> · <a href="zphase.html"><code>zphase()</code></a> · <a href="zcorrelation.html"><code>zcorrelation()</code></a></p>
+<h3 id="see-also">See also</h3><p>Documented together with <a href="zspectrum.html"><code>zspectrum()</code></a> · <a href="zcorrelation.html"><code>zcorrelation()</code></a></p>
 
 <p>Use <code><a href="zplot.html">zplot()</a></code> to inspect the original series, <code><a href="zfit.html">zfit()</a></code> for a fitted
 relationship and <code><a href="zpairs.html">zpairs()</a></code> for comparisons among variables. For directional
@@ -87,15 +88,18 @@ observations see <code><a href="zpolar.html">zpolar()</a></code> and <code><a hr
 
 <pre><code class='language-R'>zspectrum(sin(2*pi*(1:96)/12), unit="hour")</code></pre>
 <figure><a href="../img/reference/zspectrum-1.png"><img src="../img/reference/zspectrum-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zspectrum."></a></figure>
-<pre><code class='language-R'>zphase(c(1,0,-1), c(0,2,1))</code></pre>
-<figure><a href="../img/reference/zspectrum-2.png"><img src="../img/reference/zspectrum-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zspectrum."></a></figure>
 <pre><code class='language-R'>zcorrelation(iris[1:4])</code></pre>
+<figure><a href="../img/reference/zspectrum-2.png"><img src="../img/reference/zspectrum-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zspectrum."></a></figure>
+<pre><code class='language-R'># Prepare the coefficients in base R
+coefficients &lt;- stats::cor(iris[1:4])
+# Draw the supplied coefficients with zplot
+zplot(coefficients, limits = c(-1, 1), cmap = "anomaly", label = "Pearson r")</code></pre>
 <figure><a href="../img/reference/zspectrum-3.png"><img src="../img/reference/zspectrum-3.png" loading="lazy" alt="Figure 3 drawn by the example code for zspectrum."></a></figure>
 <pre><code class='language-R'>zdiagnostics(stats::lm(dist ~ speed, data=cars))</code></pre>
 <figure><a href="../img/reference/zspectrum-4.png"><img src="../img/reference/zspectrum-4.png" loading="lazy" alt="Figure 4 drawn by the example code for zspectrum."></a></figure>
 
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e035.html">Diagnostics for an additive regression</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

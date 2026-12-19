@@ -8,7 +8,10 @@
 
 <h3>Description</h3>
 
-<p>Find the same event on a map, a timeline and a daily record
+<p>Select the site and depth before choosing the event number. Check the
+location on the map and compare the peak date with the daily measurements.
+Keep the same convention for warm or cold events when preparing the record
+with <code><a href="zevents.html">zevents()</a></code>.
 </p>
 
 
@@ -78,7 +81,7 @@ either side of the event.</p>
 
 <h3 id="see-also">See also</h3>
 
-<p>Prepare thermal events with <code><a href="zevents.html">zevents()</a></code> or <code><a href="zdaily.html">zdaily()</a></code>. Examine threshold
+<p>Prepare thermal events with <code><a href="zevents.html">zevents()</a></code>. Examine threshold
 crossings with <code><a href="zflame.html">zflame()</a></code> and compare event statistics with <code><a href="zlolli.html">zlolli()</a></code>. For
 interactive field selection see <code><a href="zexplore.html">zexplore()</a></code>. For a sequence of maps see
 <code><a href="zmovie.html">zmovie()</a></code> and <code><a href="zanimate.html">zanimate()</a></code>.
@@ -92,13 +95,15 @@ d &lt;- data.frame(site = "A", depth = 5, t = t, temp = c(3, 2, 1, 2, 3), seas =
 e &lt;- data.frame(site = "A", depth = 5, event_no = 1, lon = 2, lat = 2,
                 date_start = t[2], date_peak = t[3], date_end = t[4], intensity_max = -3)
 p &lt;- zplot(matrix(1:9, 3), coords = list(lat = 1:3, lon = 1:3))
-fig &lt;- zevent_view(p, e, d, "A", 5, 1, cold = TRUE)
-
+# Confirm the temperature on the date of the coldest observation.
+d$temp[d$t == e$date_peak]</code></pre>
+<pre class='output'><code>[1] 1</code></pre>
+<pre><code class='language-R'>fig &lt;- zevent_view(p, e, d, "A", 5, 1, cold = TRUE)
 fig</code></pre>
 <figure><a href="../img/reference/zevent_view-1.png"><img src="../img/reference/zevent_view-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zevent_view."></a></figure>
 
 
 </article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

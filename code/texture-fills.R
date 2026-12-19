@@ -8,7 +8,7 @@ blade <- c(38, 39, 47, 50, 51, 53, 56, 58, 59, 62, 68,
            13, 19, 22, 26, 27, 28, 30, 33, 34, 37, 40)
 ink <- "#183C46"
 pattern <- list(ztexture("hatch", 1.4), ztexture("dots", 1.25, .44),
-                ztexture("cross", 1.7, .13))
+                ztexture("cross", 1.7, width_mm = .13))
 panel <- function(type, title) {
     zdistribution(blade, type, depth, colour = ink, title = title, pattern = pattern) |>
         zaxes(y = c(0, 75), yticks = seq(0, 60, 20)) |>

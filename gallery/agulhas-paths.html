@@ -10,7 +10,7 @@
 <p>Try halving the step to 1,800 seconds and doubling the number of steps to 2,880. Across the six endpoints, the separation from the hourly calculation ranges from 11 to 74 projected metres. This comparison tests the numerical integration. The source velocities and the four-day sampling introduce additional uncertainty.</p>
 <p>The <a href="https://doi.org/10.24400/527896/a01-2026.001">eddy positions</a> are estimates from altimetry. The path of a tracked feature can differ from the paths of individual water parcels. Float or drifter observations would provide a separate comparison.</p>
 <p>Relief comes from <a href="https://doi.org/10.25921/fd45-gt74">NOAA ETOPO 2022</a>. The archive contains preparation notes and source credits.</p><div class="tools"><a class="button" href="../code/agulhas-paths.R" download>Download R script ↓</a><a class="button" href="../img/agulhas-paths.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0.9032</span></span>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0.9033</span></span>
 <span><span class="fu">library</span>(zplot)</span>
 <span><span class="fu">library</span>(zplot3d)</span>
 <span><span class="fu">library</span>(terra)</span>
@@ -101,7 +101,7 @@
 <span>  <span class="st">&quot;B    /    Particle paths from 6 June over the field on 5 August&quot;</span> <span class="ot">=</span> <span class="fu">area</span>(<span class="dv">16</span>, <span class="fu">rbind</span>(trails[, <span class="fu">names</span>(path)], path)),</span>
 <span>  <span class="at">title =</span> <span class="st">&quot;Currents around the ring&quot;</span>, <span class="at">subtitle =</span> <span class="st">&quot;02     /     SURFACE GEOSTROPHY     +     PARTICLE ADVECTION&quot;</span>,</span>
 <span>  <span class="at">tag =</span> <span class="st">&quot;CAPE BASIN     /     JUNE TO AUGUST 1999&quot;</span>,</span>
-<span>  <span class="at">key =</span> <span class="fu">c</span>(ramp, time_ink, <span class="st">&quot;Ring track&quot;</span> <span class="ot">=</span> <span class="st">&quot;#FFFFFF&quot;</span>, <span class="st">&quot;No data&quot;</span> <span class="ot">=</span> <span class="st">&quot;#66757A&quot;</span>), <span class="at">paper =</span> paper, <span class="at">ink =</span> ink, <span class="at">accent =</span> <span class="st">&quot;#F6BC78&quot;</span>,</span>
+<span>  <span class="at">key =</span> <span class="fu">c</span>(ramp, time_ink, <span class="st">&quot;Ring track&quot;</span> <span class="ot">=</span> <span class="st">&quot;#FFFFFF&quot;</span>, <span class="st">&quot;No data&quot;</span> <span class="ot">=</span> <span class="st">&quot;#66757A&quot;</span>), <span class="at">background =</span> paper, <span class="at">ink =</span> ink, <span class="at">accent =</span> <span class="st">&quot;#F6BC78&quot;</span>,</span>
 <span>  <span class="at">caption =</span> <span class="fu">c</span>(</span>
 <span>    <span class="st">&quot;Sea-level anomaly and geostrophic velocities from Copernicus Marine DUACS   /   SSALTO/DUACS META4.0 DT via AVISO+   /   ETOPO 2022   /   Equal Earth 17°E&quot;</span>,</span>
 <span>    <span class="st">&quot;Six virtual particles start 74 km from the first centre. Paths use four-day velocity samples and hourly integration. The white line in B connects the satellite-derived centres.&quot;</span></span>
@@ -113,6 +113,6 @@
 </details>
 <p class="fine">You will also need digest, ncdf4, sf, terra, zplot3d. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
 <div class="row"><a href="../reference/zplate.html"><code>zplate()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="agulhas-ring.html">← Following an Agulhas ring</a><a href="agulhas-coverage.html">Where temperature was sampled →</a></div></div></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

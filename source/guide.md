@@ -10,6 +10,17 @@ zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
       label = "Elevation (m)")
 ```
 
+To revise the wording, keep the field and change only the labels you need.
+
+```r
+hill <- zplot(volcano, units = "m")
+hill |>
+  zlabels(title = "Maunga Whau", subtitle = "Elevation above sea level",
+          xlab = "Column", ylab = "Row", source = "Source: R datasets, volcano")
+```
+
+Use [zlabels()](reference/zlabels.html) for titles and the source credit. Use [zaxes()](reference/zaxes.html) for tick positions and the text beside each tick. [Lesson 1](tutorials/t01.html) shows how to check the position of the summit.
+
 The columns of a matrix run along the *x* axis and the first row is at the bottom. To show real positions, supply a named list with the coordinates of the cell centres, in the same order as the dimensions of the array.
 
 ```r

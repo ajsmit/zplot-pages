@@ -127,7 +127,11 @@ crowded soundings.
 <h3>Examples</h3>
 
 <pre><code class='language-R'>p &lt;- zplot(matrix(1:25, 5), coords=list(lat=1:5, lon=1:5))
-zsoundings(p, c(2, 3), c(2, 4), c(9.1, 12.6), datum="Mean sea level")
+lon &lt;- c(2, 3)
+lat &lt;- c(2, 4)
+depth &lt;- c(9.1, 12.6)
+# Both measurements refer to the same vertical datum.
+zsoundings(p, lon, lat, depth, datum = "Mean sea level")
 </code></pre>
 
 <hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>

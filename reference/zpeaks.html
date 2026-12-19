@@ -8,7 +8,10 @@
 
 <h3>Description</h3>
 
-<p>Retain endpoints, peaks and gaps within consecutive line blocks
+<p>Use a smaller block to retain more detail in a short record. Inspect the
+position and magnitude of an isolated peak against the full series. Use the
+original observations for statistics that depend on the frequency of
+values.
 </p>
 
 
@@ -44,7 +47,7 @@
 
 <h3 id="see-also">See also</h3>
 
-<p>Choose a display resolution with <code><a href="zplot_sampling.html">zplot_sampling()</a></code>, check the selected
+<p>Choose an output size with <code><a href="zformat.html">zformat()</a></code>, check the selected
 observations with <code><a href="zinspect.html">zinspect()</a></code> and draw the record with <code><a href="zplot.html">zplot()</a></code>. For
 separate time ranges see <code><a href="zbreaks.html">zbreaks()</a></code>. Use <code><a href="zspectrum.html">zspectrum()</a></code> on the original
 series to examine periodicity.
@@ -53,11 +56,17 @@ series to examine periodicity.
 
 <h3 id="examples">Examples</h3>
 
-<pre><code class='language-R'>zpeaks(zplot(sin((1:500)/10)), block = 20)</code></pre>
+<pre><code class='language-R'>signal &lt;- sin((1:500) / 10)
+signal[250] &lt;- 3
+record &lt;- zplot(signal)
+record</code></pre>
 <figure><a href="../img/reference/zpeaks-1.png"><img src="../img/reference/zpeaks-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zpeaks."></a></figure>
+<pre><code class='language-R'># Check the isolated peak after reducing the line.
+zpeaks(record, block = 20)</code></pre>
+<figure><a href="../img/reference/zpeaks-2.png"><img src="../img/reference/zpeaks-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zpeaks."></a></figure>
 
 
 </article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

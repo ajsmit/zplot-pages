@@ -20,7 +20,9 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>Label successive sections of a coastline
+<p>Supply one name for each section and a position for each label. Keep the
+paths, names and positions in the same order. For individual ports and
+other point features use <code><a href="znames.html">znames()</a></code>.
 </p>
 
 
@@ -89,8 +91,10 @@ shoreline.
 <h3>Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
-    p &lt;- zbasemap(coast = FALSE)
-    zcoast_labels(p, list(cbind(12:13, -30)), "A", matrix(c(13, -31), 1))
+    p &lt;- zbasemap(coast = FALSE, extent = c(5, 30, -38, -17))
+    coast &lt;- list(cbind(12:15, -30), cbind(15:18, -30))
+    where &lt;- cbind(c(13, 17), c(-32, -32))
+    zcoast_labels(p, coast, c("A", "B"), where)
 }
 </code></pre>
 

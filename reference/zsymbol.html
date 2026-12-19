@@ -31,6 +31,7 @@ dip direction is converted to strike before projection.
   key = FALSE,
   source_crs = NULL,
   size = NULL,
+  layer = NULL,
   ...
 )
 </code></pre>
@@ -77,7 +78,8 @@ A horizontal plane requires no bearing. An unknown dip leaves a strike line.</p>
 </td></tr>
 <tr><td><code id="key">key</code></td>
 <td>
-<p>Include a symbol key in the panel or automatic sheet key.
+<p>Include bedding or foliation in the panel or automatic sheet key.
+Use <code><a href="zlayer.html">zlayer()</a></code> for a station key and <code><a href="zsoundings.html">zsoundings()</a></code> for measured depths.
 A short tick indicates bedding dip, an open chevron indicates foliation.
 Vertical planes have marks on both sides. A circled cross indicates
 horizontal bedding and a circled bar indicates horizontal foliation.</p>
@@ -91,6 +93,12 @@ coordinates or spatial objects with a recorded reference.</p>
 <td>
 <p>Earlier name for <code>size_mm</code>. It still works, with a warning.
 <code>size</code> supplied together with <code>size_mm</code> stops.</p>
+</td></tr>
+<tr><td><code id="layer">layer</code></td>
+<td>
+<p>Identifier of a point layer from <code><a href="zlayer.html">zlayer()</a></code>. Omit the
+coordinates and supply one symbol for the layer. Site labels,
+feature identifiers and the source reference system stay with the layer.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
@@ -117,13 +125,15 @@ printed detail with <code><a href="zenlarge.html">zenlarge()</a></code>. For sur
 <h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
-    p &lt;- zbasemap(coast = FALSE)
-    zsymbol(p, 18.42, -33.92, "station")
+    p &lt;- zbasemap(coast = FALSE, extent = c(5, 30, -38, -17))
+    lon &lt;- 18.42
+    lat &lt;- -33.92
+    zsymbol(p, lon, lat, "station", size_mm = 3)
 }</code></pre>
 <figure><a href="../img/reference/zsymbol-1.png"><img src="../img/reference/zsymbol-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zsymbol."></a></figure>
 
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e069.html">Strikes and dips</a></li><li><a href="../atlas/m05.html">Waterways of the lower Amazon</a></li><li><a href="../atlas/m08.html">A thousand kilometres from shore</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

@@ -4,14 +4,16 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zisolines()</h1><p class="lead">Add isolines of a second field</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zisolines()</h1><p class="lead">Set field contours or overlay a second field</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
-<p>Draw lines of equal value from an independent field over a map, section or
-plot. The second field keeps its coordinates, units, levels and key, and may
-use a different grid. Contour levels of the displayed field remain available
-through <code>contours</code> in <code><a href="zplot.html">zplot()</a></code>.
+<p>Omit <code>field</code> to revise the contours of the plotted field. Supply
+<code>levels</code> once and change a property such as <code>colour</code> in a later call.
+Use <code>levels = NULL</code> to remove the contours. Supply a separate <code>field</code>
+for an independent set of lines with its own legend. The overlay options
+<code>linetype</code>, <code>key</code>, <code>label</code>, <code>units</code>, <code>source_crs</code> and <code>interpolate</code>
+require an explicit <code>field</code>. Use <code><a href="zlabels.html">zlabels()</a></code> to change the field title.
 </p>
 
 
@@ -130,6 +132,11 @@ together with its replacement stops.</p>
 
 <h3>Details</h3>
 
+<p>Draw lines of equal value from an independent field over a map, section or
+plot. The second field keeps its coordinates, units, levels and key, and may
+use a different grid. Contour levels of the displayed field remain available
+through <code>contours</code> in <code><a href="zplot.html">zplot()</a></code>.
+</p>
 <p>Crossings are interpolated linearly along the grid of the second field. The
 vertices are then transformed to the axes or projection of the plot. On a
 logarithmic pressure axis, <code>interpolate = "display"</code> calculates the crossings
@@ -157,15 +164,21 @@ isobaths and <code><a href="zalign.html">zalign()</a></code> to check fields on 
 
 <h3 id="examples">Examples</h3>
 
-<pre><code class='language-R'>sst &lt;- zplot(volcano, label = "Temperature")
-height &lt;- zplot(t(apply(volcano, 1, rev)), label = "Height", units = "m")
-height |&gt; zisolines(levels = c(120, 140, 160))</code></pre>
+<pre><code class='language-R'>hill &lt;- zplot(volcano, label = "Elevation", units = "m")
+lines &lt;- hill |&gt; zisolines(levels = c(120, 140, 160))
+lines</code></pre>
 <figure><a href="../img/reference/zisolines-1.png"><img src="../img/reference/zisolines-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zisolines."></a></figure>
-<pre><code class='language-R'>zisolines(sst, height, seq(100, 180, 20))</code></pre>
+<pre><code class='language-R'>lines |&gt; zisolines(colour = "navy", width_mm = 0.3)</code></pre>
 <figure><a href="../img/reference/zisolines-2.png"><img src="../img/reference/zisolines-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zisolines."></a></figure>
+<pre><code class='language-R'>lines |&gt; zisolines(levels = NULL)</code></pre>
+<figure><a href="../img/reference/zisolines-3.png"><img src="../img/reference/zisolines-3.png" loading="lazy" alt="Figure 3 drawn by the example code for zisolines."></a></figure>
+<pre><code class='language-R'># Overlay a second quantity with its own units and legend.
+rain &lt;- zplot(outer(1:87, 1:61, "+"), label = "Simulated rain", units = "mm")
+rain |&gt; zisolines(hill, levels = c(120, 140, 160))</code></pre>
+<figure><a href="../img/reference/zisolines-4.png"><img src="../img/reference/zisolines-4.png" loading="lazy" alt="Figure 4 drawn by the example code for zisolines."></a></figure>
 
 
-</article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<h3>Worked examples</h3><ul><li><a href="../tutorials/t01.html#step-3">Lesson 1 · Locate the summit</a></li><li><a href="../tutorials/t06.html#step-2">Lesson 6 · Draw a section at one longitude</a></li></ul></article></main>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

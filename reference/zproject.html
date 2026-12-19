@@ -8,7 +8,9 @@
 
 <h3>Description</h3>
 
-<p>Convert geographic positions to and from map coordinates
+<p>Supply longitude followed by latitude to obtain positions on the projected
+map. To check a location, pass both projected coordinates back with
+<code>inverse = TRUE</code> and compare the recovered degrees with the station record.
 </p>
 
 
@@ -60,13 +62,18 @@ see <code><a href="zcircle.html">zcircle()</a></code>.
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
     p &lt;- zbasemap(coast = FALSE)
-    zproject(p, 18.42, -33.92)
+    xy &lt;- zproject(p, 18.42, -33.92)
+    print(xy)
+    # Recover the longitude and latitude of Cape Town.
+    zproject(p, xy[, 1], xy[, 2], inverse = TRUE)
 }</code></pre>
 <pre class='output'><code>        [,1]     [,2]
 [1,] 1620376 -4226819</code></pre>
+<pre class='output'><code>      [,1]   [,2]
+[1,] 18.42 -33.92</code></pre>
 
 
 </article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

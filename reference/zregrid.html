@@ -8,12 +8,10 @@
 
 <h3>Description</h3>
 
-<p>Area and mode use overlap weights, including spherical area on lon/lat
-axes. Ties favour the lowest class code. Total apportions each source
-total by its overlap fraction. Mean gives equal weight to contributing
-cells. Linear and bilinear use the same tensor interpolation, with a
-single varying direction when one coordinate matches. Coverage records
-valid target fractions before the support test. Apply masks afterwards.
+<p>Start with a gridded field. Choose the new spacing or supply a reference
+grid. For matching cells stored in different orders use <code><a href="zalign.html">zalign()</a></code>.
+For scattered observations use <code><a href="zgrid.html">zgrid()</a></code>. To change only the appearance
+of a field use <code>interpolate</code> in <code><a href="zplot.html">zplot()</a></code>.
 </p>
 
 
@@ -83,6 +81,17 @@ for both axes, or as two numbers for x then y. Two numbers named <code>x</code> 
 </table>
 
 
+<h3>Details</h3>
+
+<p>Area and mode use overlap weights, including spherical area on lon/lat
+axes. Ties favour the lowest class code. Total apportions each source
+total by its overlap fraction. Mean gives equal weight to contributing
+cells. Linear and bilinear use the same tensor interpolation, with a
+single varying direction when one coordinate matches. Coverage records
+valid target fractions before the support test. Apply masks afterwards.
+</p>
+
+
 <h3>Value</h3>
 
 <p>A new field. Processing history and coverage are stored with the field.
@@ -99,11 +108,17 @@ coordinates with <code><a href="zdescribe.html">zdescribe()</a></code>.
 
 <h3 id="examples">Examples</h3>
 
-<pre><code class='language-R'>zregrid(zplot(volcano), x = seq(2, 60, 2), method = "bilinear")</code></pre>
+<pre><code class='language-R'>hill &lt;- zplot(volcano)
+x &lt;- seq(2, 60, 2)
+coarse &lt;- zregrid(hill, x = x, method = "bilinear")
+coarse</code></pre>
 <figure><a href="../img/reference/zregrid-1.png"><img src="../img/reference/zregrid-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zregrid."></a></figure>
+<pre><code class='language-R'># Compare the original and output column counts.
+c(ncol(volcano), length(x))</code></pre>
+<pre class='output'><code>[1] 61 30</code></pre>
 
 
-<h3>Worked examples</h3><ul><li><a href="../examples/e007.html">Regrid to unequal spacing</a></li><li><a href="../examples/e008.html">Coarser survey blocks</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<h3>Worked examples</h3><ul><li><a href="../tutorials/t09.html#step-2">Lesson 9 · Estimate the intermediate values</a></li><li><a href="../examples/e007.html">Regrid to unequal spacing</a></li><li><a href="../examples/e008.html">Coarser survey blocks</a></li></ul></article></main>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

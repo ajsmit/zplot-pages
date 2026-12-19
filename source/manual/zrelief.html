@@ -151,7 +151,11 @@ for numerical derivatives, <code><a href="zisolines.html">zisolines()</a></code>
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zrelief(zplot(volcano, contours = seq(100, 190, 10)), hachures = "down")
+<pre><code class='language-R'>hill &lt;- zplot(volcano, contours = seq(100, 190, 10))
+hill
+# Show the downhill direction with short strokes.
+zrelief(hill, hachures = "down")
+# Label the heavier contours along their curves.
 p &lt;- zplot(volcano, contours = seq(100, 190, 5), index_contours = seq(100, 180, 20))
 zrelief(p, curved = TRUE, label_colour = "black", halo = "white")
 </code></pre>

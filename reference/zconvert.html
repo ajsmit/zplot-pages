@@ -70,7 +70,7 @@ Convert the radius before calling <code><a href="zpolar.html">zpolar()</a></code
 <p>A line or scatter panel converts after <code><a href="zaxes.html">zaxes()</a></code> with linear scales. The
 limits and tick positions of the measurement axis follow the conversion.
 Convert before setting tick labels, a secondary axis or another axis scale.
-Convert a field before adding classes, bands or a colour transformation such as <code><a href="znorm.html">znorm()</a></code>.
+Convert a field before adding classes, bands or a colour transformation such as <code><a href="zscale.html">zscale()</a></code>.
 </p>
 
 
@@ -90,13 +90,20 @@ with <code><a href="zlink.html">zlink()</a></code> or a common colour scale with
 
 <h3 id="examples">Examples</h3>
 
-<pre><code class='language-R'>kelvin &lt;- zplot(volcano + 100, label = "Temperature", units = "K")
-celsius &lt;- zconvert(kelvin, "degC", function(k) k - 273.15)
-zdescribe(celsius)$views[[1]]$units</code></pre>
+<pre><code class='language-R'>temperature &lt;- matrix(280:291, nrow = 3)
+kelvin &lt;- zplot(temperature, label = "Temperature", units = "K")
+kelvin</code></pre>
+<figure><a href="../img/reference/zconvert-1.png"><img src="../img/reference/zconvert-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zconvert."></a></figure>
+<pre><code class='language-R'>celsius &lt;- zconvert(kelvin, "degC", function(k) k - 273.15)
+celsius</code></pre>
+<figure><a href="../img/reference/zconvert-2.png"><img src="../img/reference/zconvert-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zconvert."></a></figure>
+<pre><code class='language-R'>zdescribe(kelvin)$views[[1]]$units</code></pre>
+<pre class='output'><code>[1] "K"</code></pre>
+<pre><code class='language-R'>zdescribe(celsius)$views[[1]]$units</code></pre>
 <pre class='output'><code>[1] "degC"</code></pre>
 
 
-</article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<h3>Worked examples</h3><ul><li><a href="../tutorials/t05.html#kelvin">Lesson 5 · Do the same intervals survive a change of units?</a></li></ul></article></main>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

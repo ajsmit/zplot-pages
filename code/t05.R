@@ -39,3 +39,13 @@ kelvin <- v + 2 + 273.15
 delta <- kelvin - 273.15 - v
 # Allow for rounding error
 stopifnot(max(abs(delta - 2)) < 1e-10)
+
+# Do the same intervals survive a change of units?
+kelvin <- zconvert(a, "K", function(x) x + 273.15)
+cuts <- c(15, 16, 17)
+bands <- zfigure(
+  zbands(a, breaks = cuts),
+  zbands(kelvin, breaks = cuts + 273.15),
+  ncol = 2, font = 9
+)
+zsave(bands, "lesson05-kelvin.png", 176, 101, dpi = 215)

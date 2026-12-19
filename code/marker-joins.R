@@ -21,7 +21,7 @@ record <- function(gap) {
     zgroups(colours,
       labels = c("2 m", "12 m"), markers = TRUE,
       marker_every = 12, symbols = c(21, 23), size_mm = 4.7,
-      fill = NA, pattern = list("none", ztexture("hatch", 1, .12, 45))
+      fill = NA, pattern = list("none", ztexture("hatch", 1, width_mm = .12, angle = 45))
     ) |>
     zaxes(
       x = c(-1.5, 25.5), y = c(14.5, 20), xticks = seq(0, 24, 6),

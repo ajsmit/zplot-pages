@@ -12,6 +12,8 @@
 The shallowest observation has first choice of space by default. Ties
 follow input order. Text stays centred at the observation. Overlapping
 soundings are omitted from the drawing and retained in the report.
+A visible halo allows digits to cross a graticule. Survey lines and
+coastlines still take precedence. The issues table counts omissions by reason.
 Selection is for scientific illustration only. Never use for navigation.
 </p>
 
@@ -113,11 +115,15 @@ crowded soundings.
 <h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>p &lt;- zplot(matrix(1:25, 5), coords=list(lat=1:5, lon=1:5))
-zsoundings(p, c(2, 3), c(2, 4), c(9.1, 12.6), datum="Mean sea level")</code></pre>
+lon &lt;- c(2, 3)
+lat &lt;- c(2, 4)
+depth &lt;- c(9.1, 12.6)
+# Both measurements refer to the same vertical datum.
+zsoundings(p, lon, lat, depth, datum = "Mean sea level")</code></pre>
 <figure><a href="../img/reference/zsoundings-1.png"><img src="../img/reference/zsoundings-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zsoundings."></a></figure>
 
 
 </article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

@@ -20,7 +20,9 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>Convert geographic positions to and from map coordinates
+<p>Supply longitude followed by latitude to obtain positions on the projected
+map. To check a location, pass both projected coordinates back with
+<code>inverse = TRUE</code> and compare the recovered degrees with the station record.
 </p>
 
 
@@ -72,7 +74,10 @@ see <code><a href="zcircle.html">zcircle()</a></code>.
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
     p &lt;- zbasemap(coast = FALSE)
-    zproject(p, 18.42, -33.92)
+    xy &lt;- zproject(p, 18.42, -33.92)
+    print(xy)
+    # Recover the longitude and latitude of Cape Town.
+    zproject(p, xy[, 1], xy[, 2], inverse = TRUE)
 }
 </code></pre>
 

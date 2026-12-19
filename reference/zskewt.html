@@ -8,7 +8,10 @@
 
 <h3>Description</h3>
 
-<p>Draw temperature and dew point on skewed log pressure axes
+<p>Pair the air temperature and dew point at each pressure level. Compare the
+two traces at the same pressure. The horizontal separation shows the dew
+point depression. Add guides after checking the order and units of the
+sounding.
 </p>
 
 
@@ -78,11 +81,16 @@ diagram or <code><a href="zplot.html">zplot()</a></code> for a single vertical p
 
 <h3 id="examples">Examples</h3>
 
-<pre><code class='language-R'>zskewt(c(1000, 850, 700), c(20, 10, 0), c(16, 5, -4), guides = TRUE)</code></pre>
+<pre><code class='language-R'>pressure &lt;- c(1000, 850, 700)
+temperature &lt;- c(20, 10, 0)
+dewpoint &lt;- c(16, 5, -4)
+zskewt(pressure, temperature, dewpoint, guides = FALSE)</code></pre>
 <figure><a href="../img/reference/zskewt-1.png"><img src="../img/reference/zskewt-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zskewt."></a></figure>
+<pre><code class='language-R'>zskewt(pressure, temperature, dewpoint, guides = TRUE)</code></pre>
+<figure><a href="../img/reference/zskewt-2.png"><img src="../img/reference/zskewt-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zskewt."></a></figure>
 
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e089.html">A skewed temperature sounding</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

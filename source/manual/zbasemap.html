@@ -98,8 +98,10 @@ with <code><a href="zlayer.html">zlayer()</a></code> and names with <code><a hre
 <h3>Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
-    zbasemap(coast = FALSE) |&gt;
-        zlayer(data.frame(lon = 18.42, lat = -33.93), source_crs = 4326)
+    port &lt;- data.frame(lon = 18.42, lat = -33.93)
+    world &lt;- zbasemap(coast = FALSE)
+    # The table contains longitude and latitude in degrees.
+    world |&gt; zlayer(port, source_crs = 4326)
 }
 </code></pre>
 

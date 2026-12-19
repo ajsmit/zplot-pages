@@ -8,7 +8,10 @@
 
 <h3>Description</h3>
 
-<p>Plot signed event statistics as lollipops
+<p>Prepare the event record with <code><a href="zevents.html">zevents()</a></code> and check the sign of the
+statistic against the daily observations. For a cold event the peak
+temperature anomaly can be negative. The distance from zero shows its
+magnitude.
 </p>
 
 
@@ -69,7 +72,7 @@
 
 <h3 id="see-also">See also</h3>
 
-<p>Supply thermal events with <code><a href="zevents.html">zevents()</a></code> or <code><a href="zdaily.html">zdaily()</a></code>. Use <code><a href="zflame.html">zflame()</a></code> for the
+<p>Supply thermal events with <code><a href="zevents.html">zevents()</a></code>. Use <code><a href="zflame.html">zflame()</a></code> for the
 daily series, <code><a href="zevent_view.html">zevent_view()</a></code> for the map and timeline or <code><a href="zeventplot.html">zeventplot()</a></code> for
 a sequence of observations.
 </p>
@@ -85,7 +88,7 @@ zlolli(zevents(e, d, cold = TRUE))</code></pre>
 <figure><a href="../img/reference/zlolli-1.png"><img src="../img/reference/zlolli-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zlolli."></a></figure>
 
 
-<h3>Worked examples</h3><ul><li><a href="../examples/e050.html">Ranking supplied events</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<h3>Worked examples</h3><ul><li><a href="../tutorials/t13.html#step-3">Lesson 13 · Compare peak anomalies</a></li><li><a href="../examples/e050.html">Ranking supplied events</a></li></ul></article></main>
+<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>
