@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # Sherrod et al., USGS. https://doi.org/10.3133/sim3143 and https://doi.org/10.5066/P9YWXT41
 library(zplot)
 library(sf)
@@ -33,7 +33,7 @@ depth <- zmap_data(file.path(folder, "depth.tif"),
 land <- island("land")
 map <- zplot(depth, aspect = "equal", missing = "#F4ECD7") |>
   zdepth_bands(c(200, 500, 1000, 2000, 3000, 4000, 5000),
-    datum = "EGM2008", positive = "down", index = c(1000, 3000, 5000)
+    datum = "EGM2008", positive = "down", index_contours = c(1000, 3000, 5000)
   ) |>
   zrelief(curved = TRUE, label_colour = "#143954", halo = "#EFF9F2", repeat_mm = 125) |>
   zlayer(land, fill = "#F4ECD7", colour = "#244F57", width_mm = .22, generalise_mm = .14) |>

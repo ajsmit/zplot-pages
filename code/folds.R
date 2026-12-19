@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # Simulated geology. The fold axes and river are illustrative.
 library(zplot)
 library(sf)
@@ -40,12 +40,12 @@ for (i in seq_along(rocks)) {
 
 map <- map |>
   zline(east + 1550 + bend, north + y, "anticline", key = "Anticline",
-        colour = "#843650", spacing = 34, width = .6) |>
+        colour = "#843650", spacing_mm = 34, width_mm = .6) |>
   zline(east + 4620 + bend, north + y, "syncline", key = "Inferred syncline",
-        colour = "#643657", location = "inferred", spacing = 34, width = .6) |>
+        colour = "#643657", location = "inferred", spacing_mm = 34, width_mm = .6) |>
   zline(east + 3380 + 245*sin(y/640) + 90*cos(y/191), north + y,
         "stream", colour = "#12618A", label = "Willow River", repeat_mm = 76,
-        width = 1.1, label_size = 11, halo = "#FEF8EA")
+        width_mm = 1.1, label_size = 11, halo = "#FEF8EA")
 
 # Select survey sites for this scale. Retain the reference station.
 sites <- st_as_sf(data.frame(

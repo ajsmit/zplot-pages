@@ -66,7 +66,7 @@ keep <- seq(5,85,5)
 p <- zgrid(x[-keep],y[-keep],z[-keep],gx,gx,"idw")
 idx <- function(v) sapply(v,function(a) which.min(abs(gx-a)))
 pred <- p$z[cbind(idx(y[keep]),idx(x[keep]))]
-fig <- zplot(z[keep],pred,type="scatter",xlab="Observed",ylab="Predicted") |> zreference(slope=1,lty=2)
+fig <- zplot(z[keep],pred,type="scatter",xlab="Observed",ylab="Predicted") |> zreference(slope=1,linetype=2)
 ## e016 | Sampling | Occupancy and sampling effort | A mean of one observation and a mean of eight look the same on a map, although they differ greatly in precision. We place the number of observations in each bin beside the means, so that the sampling effort is visible as well.
 @obs
 b <- seq(0,1,.2)
@@ -125,7 +125,7 @@ set.seed(32)
 b <- x+rnorm(length(x),.1,.18)
 d <- b-x
 fig <- zplot((b+x)/2,d,type="scatter",xlab="Pair mean (cm)",ylab="Difference (cm)")
-for (v in c(-1.96,0,1.96)) fig <- zreference(fig,mean(d)+v*sd(d),lty=2)
+for (v in c(-1.96,0,1.96)) fig <- zreference(fig,mean(d)+v*sd(d),linetype=2)
 ## e029 | Distributions | A normal quantile comparison | Are the petal lengths of versicolor approximately normal? We sort the lengths and plot them against the quantiles of a normal distribution. If the data were normal, the points would follow the line closely. Look at the two ends, where departures are easiest to see.
 @iris
 a <- sort(x[g=="versicolor"])

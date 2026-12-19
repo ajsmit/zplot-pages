@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # C-501, USGS SIR 2009-5120, Appendix 5, Table 5G-1.
 library(zplot)
 fractures <- data.frame(
@@ -22,14 +22,14 @@ s <- panel$structures
 stopifnot(isTRUE(all.equal(s$elevation, -below_ground)))
 print(s[, c("depth", "elevation", "dip", "apparent_dip")])
 panel <- panel |>
-  zmark(-1, 0, "segments", 11, 0, colour = "#849995", lty = 2) |>
+  zmark(-1, 0, "segments", 11, 0, colour = "#849995", linetype = 2) |>
   zmark(10.5, .45, "text", text = "Ground at collar", just = "right", size = 9) |>
   zmark(s$chainage[1:3], s$elevation[1:3], "text",
-    text = sprintf("%.2f m", s$depth[1:3]), just = "right", offset = c(-12, 0), size = 9
+    text = sprintf("%.2f m", s$depth[1:3]), just = "right", offset_mm = c(-12, 0), size = 9
   ) |>
   zmark(s$chainage[4], s$elevation[4], "text",
     text = "13.84 m", just = "left",
-    offset = c(10, -3), size = 9
+    offset_mm = c(10, -3), size = 9
   )
 zsave(panel, "machiasport.pdf", 165, 188)
 zsave(panel, "machiasport.png", 165, 188, dpi = 190)

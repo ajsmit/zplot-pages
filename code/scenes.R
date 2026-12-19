@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # Surfaces and volumes in three dimensions
 # Six ways to draw data that have a height or a depth. The elevations are the
 # volcano dataset that comes with R, and the mineral grades are simulated.
@@ -81,7 +81,7 @@ f <- zobjects(
   points = samples,
   values = grade_at(samples[, 1], samples[, 2], samples[, 3]),
   limits = c(0, 1),
-  size = 0.52,
+  size_mm = 0.52,
   down = TRUE, # Depth increases downwards
   title = "f    Samples and boreholes",
   label = "Simulated grade"
@@ -99,7 +99,7 @@ for (x0 in c(-1, 1)) {
   # Measure the depth from the centre of the cube
   path <- cbind(survey$x, survey$y, survey$tvd - 2.4)
   # Join each position to the next one
-  f <- zobjects(f, path, cbind(1:4, 2:5), size = 0.7, colour = "#C54527")
+  f <- zobjects(f, path, cbind(1:4, 2:5), width_mm = 0.7, colour = "#C54527")
 }
 
 # ---- Combine the panels ----

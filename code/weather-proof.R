@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # A weather chart
 # A cold front, a warm front and the wind at six stations in southern Africa. The
 # observations are simulated.
@@ -38,11 +38,11 @@ map <- zbasemap(
 map <- map |>
   zline(
     x = c(14, 17, 20, 21), y = c(-34, -33, -34, -36),
-    type = "cold", colour = "#306998", spacing = 5
+    type = "cold", colour = "#306998", spacing_mm = 5
   ) |>
   zline(
     x = c(21, 25, 28, 31), y = c(-36, -36, -35, -33),
-    type = "warm", colour = "#C74B32", spacing = 5
+    type = "warm", colour = "#C74B32", spacing_mm = 5
   ) |>
   zbarbs(
     x = wind$lon, y = wind$lat,

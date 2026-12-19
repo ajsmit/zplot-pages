@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "fb724549f38b73267a7c8b415c7531f09a6016b8", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9033", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
@@ -535,7 +535,7 @@ zdistribution(iris$Sepal.Length, "box", iris$Species,
               colour = "#183C46", pattern = patterns)
 ```
 
-Choose `double` for paired lines, `dash` for staggered strokes or `plus` for separate plus signs. Use `ztexture("hatch", angle = -45)` or `ztexture("double", angle = -45)` to flip the default diagonals horizontally. The `brick` and `triangle` patterns repeat across larger areas. For firebrick hatching inside a navy outline on an ivory background, use `zmark(pattern = ztexture("hatch", colour = "firebrick"), colour = "navy", fill = "ivory")`. To reuse an appearance on a map, save a line texture with `ztexture()` and pass the same object as `pattern` to `zhatch()`. [Compare the patterns in filled areas and 6 mm points](code/hatch-styles.md).
+Choose `double` for paired lines, `dash` for staggered strokes or `plus` for separate plus signs. Use `ztexture("hatch", angle = -45)` or `ztexture("double", angle = -45)` to flip the default diagonals horizontally. The `brick` and `triangle` patterns repeat across larger areas. For firebrick hatching inside a navy outline on an ivory background, use `zmark(pattern = ztexture("hatch", colour = "firebrick"), colour = "navy", fill = "ivory")`. To reuse an appearance on a map, save a line texture with `ztexture()` and pass the same object as `pattern` to `zhatch()`. [Compare the patterns in filled areas and 6 mm points](img/hatch-styles.png).
 
 Give the patterns in factor order for distributions and in colour order for `zgroups()`. For a single point, rectangle or polygon, use `zmark(..., pattern = "hatch")`. Set the angle in degrees and the spacing in millimetres. A larger bar then contains more lines at the same spacing.
 

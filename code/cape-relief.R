@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # Table Mountain and Devil's Peak, Cape Town. North is at the top.
 # Elevations in metres from Mapzen Terrain Tiles, accessed 15 December 2026.
 # Global SRTM and GMTED2010 terrain data courtesy of the U.S. Geological Survey.
@@ -35,7 +35,7 @@ index <- seq(100, 1000, 100)
 terrain <- zplot(surface, coords = xy, x = "easting", units = "m",
                  family = "sans", contours = levels, index_contours = index,
                  contour_colour = ifelse(levels %in% index, "#252525CC", "#333333A6"),
-                 contour_width = .29, index_width = .57, contour_size = 6.3,
+                 contour_width_mm = 0.07673, index_width_mm = 0.15081, contour_size = 6.3,
                  contour_labels = function(z) ifelse(z %in% index,
                      paste(format(z, big.mark = ",", trim = TRUE), "m"), "")) |>
     zrelief(curved = TRUE, repeat_mm = 125, halo = "white",

@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 library(zplot)
 library(zplot3d)
 library(terra)
@@ -80,7 +80,7 @@ page <- zplate(
  "D    /    Sixteen dates at four-day intervals    ·    0 to 4 °C"=section(dates_sd$sd,4),
  layout=matrix(1:4,2,byrow=TRUE),heights=c(2,1),
  title="Temperature in space and time",subtitle="04     /     CAPE BASIN     +     SAMPLING EXPERIMENT",
- tag="6 JUNE TO 5 AUGUST 1999     /     HEIGHT ×61",paper=paper,ink=ink,accent="#5DE0C9",
+ tag="6 JUNE TO 5 AUGUST 1999     /     HEIGHT ×61",background=paper,ink=ink,accent="#5DE0C9",
  key=c("C   /   0"=pal[1],"0.25"=pal[2],"0.50"=pal[3],"0.75"=pal[4],"≥ 1 °C"=pal[5],
  "D   /   0"=pal[1],"1"=pal[2],"2"=pal[3],"3"=pal[4],"≥ 4 °C"=pal[5]),
  caption=c("GLORYS12V1 potential temperature   /   Copernicus Marine   /   ETOPO 2022   /   Equal Earth centred on 17°E",

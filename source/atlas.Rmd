@@ -122,7 +122,7 @@ p <- zbasemap(projection="robinson",extent=c(-95,47,-50,80),central_longitude=-2
   zearth(scale=50,layers=c("land","coast","lakes"),cache=cache,download=TRUE,key=FALSE,
          colours=c(land="#E7D5AD",ocean="#D7EEF0",lakes="#D7EEF0",coast="#547176"))
 for (i in seq_along(lon))
-  p <- zcircle(p,lon[i],lat[i],1000,colour="#B04024",width=.55)
+  p <- zcircle(p,lon[i],lat[i],1000,colour="#B04024",width_mm=.55)
 p <- zsymbol(p,lon,lat,"station",2.6,fill="white") |>
   znames(labels=town,size=9,offset=matrix(rep(c(0,4),6),ncol=2,byrow=TRUE))
 fig <- zfigure(p,title="A thousand kilometres from shore",font=12,

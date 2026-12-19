@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 library(zplot)
 library(zplot3d)
 library(terra)
@@ -51,7 +51,7 @@ lamps <- data.frame(
   colour = c("#FFBD81", "#57BFE0"), trace = TRUE, radius = c(3, 4)
 )
 scene <- zlandscape(z,
-  section = cut, width = 4930, opacity = .59, exaggeration = 21,
+  section = cut, width = 4930, alpha = .59, exaggeration = 21,
   altitude = 33, bearing = -8, perspective = .09, shading = 24, ambient = .43, lights = lamps,
   bounce = .45, bounces = 3, receiver = "slope", rays = 12, occlusion = .6,
   breaks = c(-5200, -3000, -500, -1, 0, 400, 1100, 2300, 4800),
@@ -66,7 +66,7 @@ sheet <- zplate(scene,
   "Inclined section from west to east   /   68° dip to the right" = cut,
   layout = matrix(1:2, 2), heights = c(2.5, 1), key = units,
   title = "A continent in section", subtitle = "10    /    EQUATORIAL AFRICA     +     TWO OCEANS",
-  tag = "HEIGHT ×21     /     THREE REFLECTIONS", paper = "#102333", ink = "#FDF1D5", accent = "#FDAD77",
+  tag = "HEIGHT ×21     /     THREE REFLECTIONS", background = "#102333", ink = "#FDF1D5", accent = "#FDAD77",
   caption = c(
     "CRUST1.0 interfaces and NOAA ETOPO 2022   /   Equal Earth centred on 17°E   /   Projected distance along the route",
     "The pale line shows the route on the relief. The section intersects the route at sea level and dips towards the south. Earth curvature is omitted."

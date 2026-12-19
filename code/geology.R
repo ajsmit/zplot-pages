@@ -1,4 +1,4 @@
-# Requires zplot 2.1.0.9031 or later
+# Requires zplot 2.1.0.9033 or later
 # Groundwater on two sides of a fault
 # Can we interpolate water levels across a fault? We simulate a survey in which
 # the water level changes abruptly at the fault. One map ignores the fault, and
@@ -58,11 +58,11 @@ draw_map <- function(well_side, map_side, title) {
     title = title
   ) |>
     # The wells
-    zmark(wells$x, wells$y, fill = "white", size = 1.3, width = 0.15) |>
+    zmark(wells$x, wells$y, fill = "white", size_mm = 1.3, width_mm = 0.15) |>
     # The fault
-    zline(fault(y), y, "boundary", width = 0.45, colour = "#90284C") |>
+    zline(fault(y), y, "boundary", width_mm = 0.45, colour = "#90284C") |>
     # The line of the section, from A to B
-    zmark(c(0, 400), c(120, 120), "line", width = 0.32, colour = "#132D40") |>
+    zmark(c(0, 400), c(120, 120), "line", width_mm = 0.32, colour = "#132D40") |>
     zmark(
       c(12, 388), c(127, 127), "text",
       text = c("A", "B"), size = 7.5, face = 2, halo = "white"
@@ -108,7 +108,7 @@ section <- zplot(
     c(x, rev(x)), c(ground(x), rep(30, length(x))), "polygon",
     colour = NA, fill = "#D9CBA866" # The last two digits make the fill transparent
   ) |>
-  zmark(type = "line", colour = "#493D31", width = 0.48) |>
+  zmark(type = "line", colour = "#493D31", width_mm = 0.48) |>
   # The fault
   zline(
     rep(fault(120), 2), c(30, ground(fault(120))), "boundary",
@@ -154,7 +154,7 @@ for (side in 1:2) {
   cells <- which(side_of(x, 120) == side)
   section <- zmark(
     section, x[cells], b$z[60, cells], "line",
-    colour = "#13639B", width = 0.6
+    colour = "#13639B", width_mm = 0.6
   )
 }
 
@@ -162,13 +162,13 @@ for (side in 1:2) {
 section <- section |>
   zmark(
     x = c(16, 94, 160), xend = c(26, 104, 170), y = rep(179, 3),
-    type = "segments", colour = rocks, width = 2.3
+    type = "segments", colour = rocks, width_mm = 2.3
   ) |>
   zmark(
     c(31, 109, 175), rep(179, 3), "text",
     text = names(rocks), size = 8, just = "left"
   ) |>
-  zmark(c(245, 267), c(179, 179), "line", colour = "#13639B", width = 0.6) |>
+  zmark(c(245, 267), c(179, 179), "line", colour = "#13639B", width_mm = 0.6) |>
   zmark(273, 179, "text", text = "Hydraulic head", size = 8, just = "left")
 
 section <- zfigure(

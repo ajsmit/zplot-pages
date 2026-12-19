@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 library(zplot)
 library(zplot3d)
 library(terra)
@@ -57,7 +57,7 @@ full <- crossing(2400, -42000)
 water <- crossing(200, -5800, o)
 # Show the terrain inland of the last station.
 scene <- zlandscape(z,
-  width = 4760, bearing = 0, altitude = 26, perspective = 0, opacity = .6,
+  width = 4760, bearing = 0, altitude = 26, perspective = 0, alpha = .6,
   section = full, shading = 13, exaggeration = 6, rays = 20, lines = list(route(p, "#FFDC7C", 6)),
   sites = data.frame(
     x = p[, 1], y = p[, 2], size = 1.8, colour = "#FFFBDB",

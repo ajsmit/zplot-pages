@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 library(zplot)
 library(zplot3d)
 library(terra)
@@ -57,13 +57,13 @@ section <- zslice(v, p,
   colours = pal, limits = c(2, 9), scale = 1000, unit = "km", ink = "#EFF9FE"
 )
 view <- zlandscape(z,
-  width = 4900, section = section, opacity = .45, exaggeration = 9, shading = 19,
+  width = 4900, section = section, alpha = .45, exaggeration = 9, shading = 19,
   bearing = 12, altitude = 25, lines = list(route(p)), rays = 25
 )
 sheet <- zplate(view, section,
   layout = matrix(1:2, 2), heights = c(2, 1), key = pal,
   title = "P waves across southern Africa", subtitle = "03    /    FROM THE ATLANTIC TO THE HIGHVELD",
-  tag = "MODELLED SPEED     /     HEIGHT ×9", paper = "#101E32", ink = "#EFF9FE", accent = "#8DDECA",
+  tag = "MODELLED SPEED     /     HEIGHT ×9", background = "#101E32", ink = "#EFF9FE", accent = "#8DDECA",
   caption = c(
     "CRUST1.0 compressional wave speed   /   NOAA ETOPO 2022 relief   /   Equal Earth centred on 17°E",
     "The section follows the line from west to east. The calculation samples the one-degree model at 1 km vertical intervals and omits the water and ice layers."

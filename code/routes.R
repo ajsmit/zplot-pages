@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # Distances on a world map
 # All the circles have a radius of 850 km on the ground. Their shapes on the page
 # differ because the projection stretches some regions more than others.
@@ -12,7 +12,7 @@ map <- zbasemap()
 # Add a circle at every 30° of longitude and latitude
 for (lat in seq(-60, 60, by = 30)) {
   for (lon in seq(-150, 150, by = 30)) {
-    map <- zcircle(map, lon, lat, radius = 850, colour = "#388188", width = 0.22)
+    map <- zcircle(map, lon, lat, radius = 850, colour = "#388188", width_mm = 0.22)
   }
 }
 
@@ -21,7 +21,7 @@ map <- zroute(
   map,
   lon = c(144, -122),
   lat = c(36, 48),
-  colour = "#CC4A27", width = 0.65
+  colour = "#CC4A27", width_mm = 0.65
 )
 
 # Add the titles

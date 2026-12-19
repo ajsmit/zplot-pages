@@ -52,13 +52,15 @@ south <- data.frame(
 
 # Draw the figure (zplot)
 a <- zplot(
-  north, x = "km", y = "signal", type = "line", colour = "blue",
+  north,
+  x = "km", y = "signal", type = "line", colour = "blue",
   title = "Northern transect", xlab = "Distance (km)",
   ylab = "Fluorescence (relative units)"
 )
 
 b <- zplot(
-  south, x = "distance_km", y = "fluorescence", type = "line", colour = "blue",
+  south,
+  x = "distance_km", y = "fluorescence", type = "line", colour = "blue",
   title = "Southern transect", xlab = "Distance (km)",
   ylab = "Fluorescence (relative units)"
 )

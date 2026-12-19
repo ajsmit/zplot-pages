@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 library(zplot)
 library(zplot3d)
 library(terra)
@@ -82,7 +82,7 @@ frame <- function(i,res=4100,engine="cpu") {
  "B    /    Practical salinity"=cut(sal,salt,c(34.2,35.8)),
  title="Following an Agulhas ring",subtitle="01     /     CAPE BASIN     +     META 276154   ·   27",
  tag=paste(format(dates[i],"%d %B %Y"),"    /    HEIGHT ×62"),
- layout=matrix(c(1,1,2,3),2,byrow=TRUE),heights=c(2.6,1),paper=paper,ink=ink,accent="#53E2CF",
+ layout=matrix(c(1,1,2,3),2,byrow=TRUE),heights=c(2.6,1),background=paper,ink=ink,accent="#53E2CF",
  key=c("12 °C surface"="#35E4DC","Salinity ≥ 35.45"="#FF7151","+0.30 m"=gold,"Track"="#FA7DB0",temp[c(1,3,5)],salt[c(1,3,5)]),
  caption=c("DUACS surface geostrophic streamlines and sea-level anomaly   /   SSALTO/DUACS META4.0 DT via AVISO+   /   GLORYS12V1   /   ETOPO 2022   /   Equal Earth 17°E",
  "The white line spans 540 km from grid west to east. Dots mark the ring centre at 270 km along each section. Isolines mark 8, 12 and 16 °C in A and 34.6, 35.0 and 35.4 in B."))

@@ -12,7 +12,7 @@ fig <- zfigure(f("confidence"),f("prediction"),ncol=2,font=8)
 u <- seq(min(x),max(x),length.out=100)
 fit <- lm(y ~ poly(x,2))
 b <- predict(fit,data.frame(x=u),interval="confidence")
-fig <- zribbon(u,b[,1],b[,2],b[,3],xlab="Temperature (°C)",ylab="Ozone (ppb)") |> zmark(x,y,"points",size=1)
+fig <- zribbon(u,b[,1],b[,2],b[,3],xlab="Temperature (°C)",ylab="Ozone (ppb)") |> zmark(x,y,"points",size_mm=1)
 ## e033 | Models | Residual dependence on wind | Temperature explains part of the variation in ozone. Is there anything left for wind to explain? We plot the residuals of the temperature model against wind speed. A pattern around the zero line suggests that wind belongs in the model.
 @fit
 fig <- zplot(d$Wind,resid(m),type="scatter",xlab="Wind (mph)",ylab="Residual ozone (ppb)") |> zreference()

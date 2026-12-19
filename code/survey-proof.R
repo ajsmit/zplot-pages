@@ -39,14 +39,14 @@ map <- zbasemap(
 
 # Add the observations
 map <- map |>
-  zroute(stations$lon, stations$lat, colour = "#AA4727", width = 0.4) |>
+  zroute(stations$lon, stations$lat, colour = "#AA4727", width_mm = 0.4) |>
   zsymbol(symbol = "station", size_mm = 2.6, fill = "#F9B351") |>
   # Place the letters 3.1 mm above the stations
   zmark(
     type = "text",
-    text = stations$name, size = 7, offset = c(0, 3.1)
+    text = stations$name, size = 7, offset_mm = c(0, 3.1)
   ) |>
-  zsymbol(17.4, -32.4, "buoy", size = 3, fill = "white") |>
+  zsymbol(17.4, -32.4, "buoy", size_mm = 3, fill = "white") |>
   znames(towns$lon, towns$lat, towns$name, size = 7)
 
 # Add the titles

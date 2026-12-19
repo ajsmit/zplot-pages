@@ -82,12 +82,30 @@ def profile_detail(side, low, high, expected_interval):
         a, b = min(points), max(points)
         return abs(points[b] - points[a]) / (b - a)
 
-    ratio = scale(ticks["y"]) / scale(ticks["x"])
-    assert abs(ratio - 5) < .01, ratio
-    assert (min(ticks["x"]), max(ticks["x"])) == (low, high)
     with TemporaryDirectory() as tmp:
         subprocess.run(["pdftocairo", "-svg", path, tmp+"/page.svg"], check=True)
         paths = ElementTree.parse(tmp+"/page.svg").findall(".//{*}path")
+    # Labels near the frame shift inwards to stay clear of the next axis.
+    # Match each label to its printed tick before measuring the two scales.
+    marks = {"x": [], "y": []}
+    for line in paths:
+        d = line.get("d", "").split()
+        if len(d) != 6 or d[0] != "M" or d[3] != "L":
+            continue
+        x, y, x2, y2 = map(float, (d[1], d[2], d[4], d[5]))
+        if y > 265 and abs(float(line.get("stroke-width", 0)) * mm - .21) < .001:
+            if x == x2 and 3 < abs(y2 - y) < 7:
+                marks["x"].append(x)
+            if y == y2 and 3 < abs(x2 - x) < 7:
+                marks["y"].append(y)
+    for axis, labels in ticks.items():
+        for value, centre in labels.items():
+            tick = min(marks[axis], key=lambda t: abs(t - centre))
+            assert abs(tick - centre) < 2, (axis, value, centre, tick)
+            labels[value] = tick
+    ratio = scale(ticks["y"]) / scale(ticks["x"])
+    assert abs(ratio - 5) < .01, ratio
+    assert (min(ticks["x"]), max(ticks["x"])) == (low, high)
     intervals, faults = [], []
     for line in paths:
         width = float(line.get("stroke-width", 0)) * mm

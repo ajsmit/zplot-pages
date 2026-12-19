@@ -64,6 +64,8 @@
 <polyline points='161.12,47.67 161.24,47.74 163.11,49.04 164.98,50.56 166.84,52.28 168.71,54.20 170.58,56.28 172.45,58.51 174.32,60.86 174.48,61.07 ' style='stroke-width: 0.79; stroke: #525252; stroke-linecap: butt;' />
 <polyline points='181.53,70.76 181.80,71.15 183.67,73.83 185.54,76.52 187.41,79.20 189.28,81.86 191.15,84.47 193.02,87.02 194.89,89.51 196.70,91.85 ' style='stroke-width: 0.79; stroke: #525252; stroke-linecap: butt;' />
 <polyline points='204.50,100.94 206.10,102.60 207.97,104.43 209.84,106.17 211.71,107.81 213.58,109.35 215.45,110.81 217.32,112.18 217.90,112.58 ' style='stroke-width: 0.79; stroke: #525252; stroke-linecap: butt;' />
+</g>
+<g clip-path='url(#cpMC4wMHwyNDAuOTR8MC4wMHwyMTUuNDM=)'>
 <circle cx='43.47' cy='115.82' r='5.00' style='stroke-width: 0.60; stroke: #525252; stroke-linecap: butt; stroke-linejoin: miter;' />
 <circle cx='65.90' cy='125.14' r='5.00' style='stroke-width: 0.60; stroke: #525252; stroke-linecap: butt; stroke-linejoin: miter;' />
 <circle cx='88.33' cy='122.33' r='5.00' style='stroke-width: 0.60; stroke: #525252; stroke-linecap: butt; stroke-linejoin: miter;' />
@@ -73,6 +75,8 @@
 <circle cx='178.06' cy='65.87' r='5.00' style='stroke-width: 0.60; stroke: #525252; stroke-linecap: butt; stroke-linejoin: miter;' />
 <circle cx='200.49' cy='96.48' r='5.00' style='stroke-width: 0.60; stroke: #525252; stroke-linecap: butt; stroke-linejoin: miter;' />
 <circle cx='222.93' cy='115.82' r='5.00' style='stroke-width: 0.60; stroke: #525252; stroke-linecap: butt; stroke-linejoin: miter;' />
+</g>
+<g clip-path='url(#cpMzIuMjV8MjM0LjE0fDI1LjgwfDE4OC40Mw==)'>
 <polyline points='48.65,161.26 49.07,161.46 50.94,162.31 52.81,163.14 54.68,163.95 56.55,164.75 58.42,165.51 60.29,166.25 60.35,166.28 ' style='stroke-width: 0.79; stroke: #4E4E4E; stroke-linecap: butt;' />
 <polyline points='71.68,169.97 73.38,170.38 75.25,170.80 77.12,171.15 78.98,171.46 80.85,171.71 81.38,171.77 ' style='stroke-width: 0.79; stroke: #4E4E4E; stroke-linecap: butt;' />
 <polyline points='95.29,171.77 95.81,171.71 97.68,171.46 99.55,171.15 101.42,170.80 103.29,170.38 104.98,169.97 ' style='stroke-width: 0.79; stroke: #4E4E4E; stroke-linecap: butt;' />
@@ -81,6 +85,8 @@
 <polyline points='161.41,147.76 163.11,147.34 164.98,146.93 166.84,146.57 168.71,146.26 170.58,146.01 171.11,145.95 ' style='stroke-width: 0.79; stroke: #4E4E4E; stroke-linecap: butt;' />
 <polyline points='185.02,145.95 185.54,146.01 187.41,146.26 189.28,146.57 191.15,146.93 193.02,147.34 194.71,147.76 ' style='stroke-width: 0.79; stroke: #4E4E4E; stroke-linecap: butt;' />
 <polyline points='206.04,151.45 206.10,151.47 207.97,152.21 209.84,152.98 211.71,153.77 213.58,154.58 215.45,155.42 217.32,156.27 217.75,156.46 ' style='stroke-width: 0.79; stroke: #4E4E4E; stroke-linecap: butt;' />
+</g>
+<g clip-path='url(#cpMC4wMHwyNDAuOTR8MC4wMHwyMTUuNDM=)'>
 <path d='M 43.47 165.12 L 49.73 158.86 L 43.47 152.60 L 37.21 158.86 Z' style='fill-rule: nonzero; stroke-width: 0.75; stroke: none;' />
 <path d='M 42.22 163.88 L 42.46 164.12 L 48.72 157.85 L 48.48 157.61 ZM 40.22 161.87 L 40.46 162.11 L 46.72 155.85 L 46.48 155.61 ZM 38.21 159.87 L 38.45 160.11 L 44.71 153.85 L 44.47 153.61 Z' style='fill-rule: evenodd; fill: #4E4E4E; stroke-width: 0.75; stroke: none;' />
 <polygon points='43.47,165.12 49.73,158.86 43.47,152.60 37.21,158.86 ' style='stroke-width: 0.60; stroke: #4E4E4E; stroke-linecap: butt; stroke-linejoin: miter;' />
@@ -108,6 +114,8 @@
 <path d='M 222.93 165.12 L 229.19 158.86 L 222.93 152.60 L 216.66 158.86 Z' style='fill-rule: nonzero; stroke-width: 0.75; stroke: none;' />
 <path d='M 221.68 163.88 L 221.92 164.12 L 228.18 157.85 L 227.94 157.61 ZM 219.67 161.87 L 219.92 162.11 L 226.18 155.85 L 225.94 155.61 ZM 217.67 159.87 L 217.91 160.11 L 224.17 153.85 L 223.93 153.61 Z' style='fill-rule: evenodd; fill: #4E4E4E; stroke-width: 0.75; stroke: none;' />
 <polygon points='222.93,165.12 229.19,158.86 222.93,152.60 216.66,158.86 ' style='stroke-width: 0.60; stroke: #4E4E4E; stroke-linecap: butt; stroke-linejoin: miter;' />
+</g>
+<g clip-path='url(#cpMzIuMjV8MjM0LjE0fDI1LjgwfDE4OC40Mw==)'>
 </g>
 <g clip-path='url(#cpMC4wMHwyNDAuOTR8MC4wMHwyMTUuNDM=)'>
 <rect x='32.25' y='25.80' width='201.89' height='162.64' style='stroke-width: 0.60; stroke: #272727; stroke-linecap: butt; stroke-linejoin: miter;' />

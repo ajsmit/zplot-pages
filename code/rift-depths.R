@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 library(zplot)
 library(zplot3d)
 library(terra)
@@ -46,7 +46,7 @@ q$size <- 1.65 + 1.35 * (q$mag - 4)
 z <- crop(height, ext(897000, 1512000, -1584000, 309000))
 # The section uses projected northing, which remains horizontal at bearing 90.
 v <- zlandscape(z,
-  bearing = 90, altitude = 26, exaggeration = 9, perspective = 0, opacity = .53,
+  bearing = 90, altitude = 26, exaggeration = 9, perspective = 0, alpha = .53,
   width = 4780, shading = 19, sites = q, ambient = .64, rays = 21,
   colours = c("#475190", "#7368A9", "#BB99CB", "#F2CEAF", "#FFEAAB"),
   breaks = c(0, 750, 1350, 2100, 4400)

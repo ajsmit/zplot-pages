@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # The elevation and slope of a volcano
 # Where is Maunga Whau in Auckland steepest? We draw the elevation, and then
 # calculate the slope from the same grid.
@@ -26,8 +26,8 @@ height <- zplot(
   index_contours = seq(100, 180, by = 20), # Thicker lines every 20 m
   contour_colour = "#122D34B5",
   contour_size = 7,
-  contour_width = 0.42,
-  index_width = 0.9,
+  contour_width_mm = 0.11112,
+  index_width_mm = 0.23813,
   label = "Elevation (m)",
   xlab = "Easting (m)",
   ylab = "Northing (m)",

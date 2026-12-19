@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # Analytic test in a local Cartesian frame. Coordinates are in metres.
 library(zplot)
 library(zplot3d)
@@ -43,7 +43,7 @@ page <- zplate(
   "A    /    Steady rotation    ·    streamlines" = view(a),
   "B    /    Slowing rotation    ·    particle paths" = view(b),
   title = "Rising through a rotating flow", subtitle = "05     /     ANALYTICAL TEST     +     THREE VELOCITY COMPONENTS",
-  tag = "IDEALISED FLOW     /     10 SECONDS", paper = "#08192A", ink = "#FEF8E4", accent = "#51CFD5",
+  tag = "IDEALISED FLOW     /     10 SECONDS", background = "#08192A", ink = "#FEF8E4", accent = "#51CFD5",
   key = steps, caption = c(
     "Seven starting positions at a radius of 33 m   /   Upward velocity 7 m/s   /   Time step 0.02 s   /   Cylinders at radii of 15 and 33 m",
     "Angular velocity is 1 rad/s in A and decreases linearly from 1 to 0 rad/s in B. Colour shows height. The analytic angular displacements are 10 and 5 radians."

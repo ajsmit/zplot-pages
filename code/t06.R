@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # Depth sections from a NetCDF file
 library(zplot)
 
@@ -21,8 +21,10 @@ zinspect(f, variable = "temperature", index = list(lon = 2, time = 1))
 
 # Draw a section at one longitude
 section <- function(month) {
-  zplot(f, variable = "temperature", index = list(lon = 2, time = month),
-        label = "Potential temperature (K)", cmap = "tide") |>
+  zplot(f,
+    variable = "temperature", index = list(lon = 2, time = month),
+    label = "Potential temperature (K)", cmap = "tide"
+  ) |>
     zisolines(levels = c(285, 288, 290), labels = TRUE)
 }
 jan <- section(1) |> zlabels(title = "January 2020")

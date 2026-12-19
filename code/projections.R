@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # Coordinate labels on a Lambert conformal conic and a south polar map
 library(zplot)
 
@@ -100,7 +100,7 @@ if (length(lon)) {
   }
   region <- zmark(region, lon, lon_y, "text", text = degree_label(lon, "lon"),
                   size = label_size, colour = "white", just = "left",
-                  angle = lon_angle, offset = lon_offset)
+                  angle = lon_angle, offset_mm = lon_offset)
 }
 if (length(lat)) {
   if (tick_width > 0) {
@@ -109,7 +109,7 @@ if (length(lat)) {
   }
   region <- zmark(region, west, lat, "text", text = degree_label(lat, "lat"),
                   size = label_size, just = "left", angle = lat_angle,
-                  offset = lat_offset, colour = ifelse(lat <= -50, "white", "#153448"))
+                  offset_mm = lat_offset, colour = ifelse(lat <= -50, "white", "#153448"))
 }
 
 # Southern Ocean. The outer circle is at 39°S. Label the 180° meridian once.
@@ -147,14 +147,14 @@ for (i in seq_along(lon)) {
     offset <- -(rim_gap + 4) * radial
   }
   polar <- zmark(polar, x, rim, "text", text = degree_label(x, "lon"),
-                 size = label_size, angle = rotation, offset = offset,
+                 size = label_size, angle = rotation, offset_mm = offset,
                  halo = if (!outside) "white")
 }
 
 # Place each latitude beside its circle. Use white lettering over cold water.
 for (y in ticks(polar$lat, polar_step[2])) {
   polar <- zmark(polar, ring_lon, y, "text", text = degree_label(y, "lat"),
-                 size = label_size, offset = c(0, if (y == -80) 0 else 1.7),
+                 size = label_size, offset_mm = c(0, if (y == -80) 0 else 1.7),
                  colour = if (y >= -70 && y <= -60) "white" else "#153448",
                  halo = if (y == -80) "#E4E9EC")
 }

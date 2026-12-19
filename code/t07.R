@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # A moving front on a map and through time
 library(zplot)
 
@@ -11,8 +11,10 @@ a <- rzarr::zarr_lazy(store, "sea_surface_temperature")
 # Follow one meridian
 # Check the longitude on one date
 scale <- list(limits = c(16, 28), cmap = "thermal")
-p <- zplot(a, at = list(time = "2019-11-15"), scales = scale,
-           contours = 21, title = "15 November")
+p <- zplot(a,
+  at = list(time = "2019-11-15"), scales = scale,
+  contours = 21, title = "15 November"
+)
 print(p$x[30])
 
 # Keep the whole month
@@ -21,7 +23,8 @@ q <- zplot(a, index = list(lon = 30), scales = scale, contours = 21) |>
 
 # Locate the section on the map
 line <- zmark(p, rep(p$x[30], 2), range(p$y), "line",
-              colour = "#182B43", linetype = "dashed")
+  colour = "#182B43", linetype = "dashed"
+)
 fig <- zfigure(line, q, ncol = 2, share = TRUE, font = 9)
 
 

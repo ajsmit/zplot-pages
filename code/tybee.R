@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # Historical survey H09459 (1974). For research and illustration only.
 library(zplot)
 library(sf)
@@ -31,7 +31,7 @@ sea <- colorRampPalette(c("#F6E7C4", "#C0E2DA", "#71C0C5", "#388CA7", "#15517A")
 map <- zgrid(d$x, d$y, d$depth, seq(513010, 515990, 20), seq(3543610, 3545690, 20),
   method = "idw", radius = 112, duplicate = "mean", power = 1.5, units = "m",
   cmap = sea(128), limits = c(0, 14), aspect = "equal", contours = c(2, 5, 8, 11),
-  contour_colour = "#17587994", contour_width = .18, interpolate = "bilinear",
+  contour_colour = "#17587994", contour_width_mm = 0.04762, interpolate = "bilinear",
   xlab = "Easting (m)", ylab = "Northing (m)", title = "Tybee Roads   /   1974",
   label = "Depth below mean low water (m)"
 ) |>

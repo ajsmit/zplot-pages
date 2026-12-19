@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 library(zplot)
 library(zplot3d)
 library(terra)
@@ -42,7 +42,7 @@ sheet <- zplate(
   "Detail   /   Refracted and attenuated" = view(1.333, c(.006, .002, .001), TRUE),
   layout = matrix(1:6, 2, byrow = TRUE), heights = c(1.6, 1),
   title = "Light beneath Lake Malawi", subtitle = "07    /    LAKE NYASA     +     OPTICAL EXPERIMENT",
-  tag = "HEIGHT ×36 ABOVE     /     HEIGHT ×1 BELOW", ink = "#F6F1DB", paper = "#0E2334", accent = "#72D6CA",
+  tag = "HEIGHT ×36 ABOVE     /     HEIGHT ×1 BELOW", ink = "#F6F1DB", background = "#0E2334", accent = "#72D6CA",
   caption = c(
     "Scholz & Lyons (2022), MGDS 330928   /   Equal Earth centred on 17°E   /   CC BY-NC-SA 3.0 US",
     "Upper views show 100, 300 and 500 m depth contours. The enlarged views use 50 m intervals. B and C use an index ratio of 1.333. Absorption is illustrative."

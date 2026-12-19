@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # Current arrows and wind barbs
 library(zplot)
 
@@ -14,19 +14,25 @@ print(c(east = u[11, 16], north = v[11, 16]))
 
 # Compare the two symbols
 # Plot the speed
-p <- zplot(speed, coords = list(y = x, x = x), label = "Speed",
-           units = "kn", cmap = "tide")
+p <- zplot(speed,
+  coords = list(y = x, x = x), label = "Speed",
+  units = "kn", cmap = "tide"
+)
 print(p)
 
 # Add arrows
-a <- zvectors(p, u, v, units = "kn", reference = 5, length_mm = 3, key = FALSE,
-              spacing_mm = 10, colour = "white")
+a <- zvectors(p, u, v,
+  units = "kn", reference = 5, length_mm = 3, key = FALSE,
+  spacing_mm = 10, colour = "white"
+)
 print(a)
 
 # Compare the wind convention
 b <- zbarbs(p, u, v, spacing_mm = 10, colour = "white", units = "knots")
 fig <- zfigure(zlabels(a, title = "Current arrows"),
-               zlabels(b, title = "Wind barbs"), ncol = 2, share = TRUE, font = 9) |>
+  zlabels(b, title = "Wind barbs"),
+  ncol = 2, share = TRUE, font = 9
+) |>
   zlabels(caption = "An arrow 3 mm long represents 5 knots.")
 
 

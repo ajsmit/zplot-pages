@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 library(zplot)
 library(zplot3d)
 library(terra)
@@ -89,7 +89,7 @@ plate <- zplate(
   "B    /    Particle paths from 6 June over the field on 5 August" = area(16, rbind(trails[, names(path)], path)),
   title = "Currents around the ring", subtitle = "02     /     SURFACE GEOSTROPHY     +     PARTICLE ADVECTION",
   tag = "CAPE BASIN     /     JUNE TO AUGUST 1999",
-  key = c(ramp, time_ink, "Ring track" = "#FFFFFF", "No data" = "#66757A"), paper = paper, ink = ink, accent = "#F6BC78",
+  key = c(ramp, time_ink, "Ring track" = "#FFFFFF", "No data" = "#66757A"), background = paper, ink = ink, accent = "#F6BC78",
   caption = c(
     "Sea-level anomaly and geostrophic velocities from Copernicus Marine DUACS   /   SSALTO/DUACS META4.0 DT via AVISO+   /   ETOPO 2022   /   Equal Earth 17°E",
     "Six virtual particles start 74 km from the first centre. Paths use four-day velocity samples and hourly integration. The white line in B connects the satellite-derived centres."

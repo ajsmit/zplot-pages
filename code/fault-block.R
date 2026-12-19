@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 library(zplot)
 library(zplot3d)
 library(terra)
@@ -55,7 +55,7 @@ cut <- function(a,p) zslice(a,p,x,y,h,method="nearest",n=1050,levels=seq(-56000,
 original <- cut(cube,main)
 offset <- cut(shifted,main)
 side <- cut(shifted,cross)
-scene <- zlandscape(bed,width=4550,bearing= 14,altitude=21,opacity=.46,exaggeration=8,shading=22,
+scene <- zlandscape(bed,width=4550,bearing= 14,altitude=21,alpha=.46,exaggeration=8,shading=22,
                     section=list(offset,side),lines=list(route(main,"#FFF2A9",6),route(cross,"#FFF2A9",6)))
 plate <- zplate(scene,"A    /    Reference model along the main section"=original,
      "B    /    Prescribed vertical offset along the same section"=offset,

@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 library(zplot)
 library(zplot3d)
 library(terra)
@@ -57,7 +57,7 @@ cut <- function(a,p) zslice(a,p,x,y,h,method="nearest",n=1050,levels=seq(-56000,
                             colours=units,limits=c(1,5),scale=1000,unit="km")
 plane <- function(d) zfault(cube,x,y,h,point,18,65,displacement=d)
 strike_slip <- plane(144000*along)
-scene <- zlandscape(bed,width=4180,bearing=14,altitude=17,opacity=.34,exaggeration=7,shading=22,
+scene <- zlandscape(bed,width=4180,bearing=14,altitude=17,alpha=.34,exaggeration=7,shading=22,
  section=list(cut(strike_slip,main),cut(strike_slip,cross)),lines=list(route(main,"#FFD757",6),route(cross,"#FFFAB9",6)))
 page <- zplate(scene,"A    /    Reference"=cut(cube,main),
  "B    /    Normal   ·   10 km"=cut(plane(10000*down),main),

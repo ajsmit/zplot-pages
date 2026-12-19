@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # How interpolation affects contours
 library(zplot)
 
@@ -15,8 +15,10 @@ truth <- outer(u, u, ridge)
 # Draw the survey grid
 levels <- c(-0.2, 0.2, 0.6)
 scale <- list(limits = c(-1, 1), cmap = "anomaly")
-p <- zplot(coarse, coords = list(y = x, x = x), units = "1",
-           contours = levels, scales = scale)
+p <- zplot(coarse,
+  coords = list(y = x, x = x), units = "1",
+  contours = levels, scales = scale
+)
 print(p)
 
 # Estimate the intermediate values
@@ -24,10 +26,14 @@ fine <- zregrid(p, x = u, y = u, method = "bilinear")
 zdescribe(fine)
 
 # Compare with direct calculation
-q <- zplot(truth, coords = list(y = u, x = u), units = "1",
-           contours = levels, scales = scale)
+q <- zplot(truth,
+  coords = list(y = u, x = u), units = "1",
+  contours = levels, scales = scale
+)
 fig <- zfigure(zlabels(fine, title = "Interpolated"),
-               zlabels(q, title = "Calculated"), ncol = 2, share = TRUE, font = 9)
+  zlabels(q, title = "Calculated"),
+  ncol = 2, share = TRUE, font = 9
+)
 
 
 zsave(fig, "t09.png", 176, 115, dpi = 180)

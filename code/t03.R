@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # Maps and time series from one array
 library(zplot)
 
@@ -47,7 +47,8 @@ print(which.max(a[11, 14, ]))
 # Where was the patch on three different days?
 signal_scale <- list(cmap = "tide", limits = c(0, 1))
 maps <- zplot(
-  a, at = list(time = list(3, 6, 9)), coords = xy, ncol = 3,
+  a,
+  at = list(time = list(3, 6, 9)), coords = xy, ncol = 3,
   titles = c("Day 3", "Day 6", "Day 9"),
   xlab = "East (km)", ylab = "North (km)",
   label = "Signal", scales = signal_scale, aspect = "equal"
@@ -60,7 +61,8 @@ zsave(fig, "lesson03-grid.png", 176, 148, dpi = 215)
 
 # Follow the patch along a transect
 sections <- zplot(
-  a, index = list(y =  c(11, 15)), coords = xy, ncol = 2,
+  a,
+  index = list(y = c(11, 15)), coords = xy, ncol = 2,
   titles = c("10 km north", "14 km north"),
   xlab = "Day", ylab = "East (km)", label = "Signal",
   scales = signal_scale
@@ -69,7 +71,8 @@ zsave(sections, "lesson03-sections.png", 155, 98, dpi = 215)
 
 # When does the patch reach each station?
 row_series <- zplot(
-  a, coords = xy, at = list(y = 10, x = list(8, 11, 14)),
+  a,
+  coords = xy, at = list(y = 10, x = list(8, 11, 14)),
   titles = c("8 km east", "11 km east", "14 km east"),
   ncol = 1, share = "both", xlab = "Day", ylab = "Signal",
   reference = 0.5
@@ -80,11 +83,13 @@ stopifnot(all(peaks == c(3, 6, 9)))
 
 # Compare three tracks at two northings
 tracks <- zplot(
-  a, coords = xy, at = list(x = c(10, 12), y = list(8, 10)), group = "x", nrow = 2,
+  a,
+  coords = xy, at = list(x = c(10, 12), y = list(8, 10)), group = "x", nrow = 2,
   titles = c("8 km north", "10 km north"), xlab = "Day", ylab = "Signal"
 ) |>
   zgroups(c("10" = "#166D99", "11" = "#C3542F", "12" = "#17816D"),
-          labels = c("10 km east", "11 km east", "12 km east"))
+    labels = c("10 km east", "11 km east", "12 km east")
+  )
 zsave(tracks, "lesson03-grouped.png", 150, 112, dpi = 215)
 stopifnot(all(tracks$panels[[1]]$y[tracks$panels[[1]]$group == "11"] == a[9, 12, ]))
 
@@ -96,7 +101,8 @@ sites <- data.frame(
 colours <- c(West = "#126389", North = "#B94B29", East = "#157868")
 station_lines <- list(colour = colours)
 paired <- zplot(
-  a, coords = xy, locations = sites, titles = "station",
+  a,
+  coords = xy, locations = sites, titles = "station",
   at = list(time = c(2, 12)), appearance = station_lines,
   ncol = 1, xlab = "Day", ylab = "Signal", reference = 0.5
 )
@@ -105,7 +111,8 @@ stopifnot(all(paired$panels[[2]]$y == a[15, 12, 2:12]))
 
 # Compare the three curves on one set of axes
 together <- zplot(
-  a, coords = xy, locations = sites, titles = "station",
+  a,
+  coords = xy, locations = sites, titles = "station",
   at = list(time = c(2, 12)), appearance = station_lines,
   layout = "overlay", reference = 0.5,
   xlab = "Day", ylab = "Signal"
@@ -114,7 +121,8 @@ zsave(together, "lesson03-overlay.png", 138, 82, dpi = 215)
 
 # Does the choice of scale change the comparison?
 by_station <- zplot(
-  a, coords = xy, locations = sites, titles = "station",
+  a,
+  coords = xy, locations = sites, titles = "station",
   at = list(time = c(2, 12)), appearance = station_lines,
   type = "scatter", share = "x", inner = TRUE, ncol = 1,
   xlab = "Day", ylab = "Signal"
@@ -127,7 +135,8 @@ water[11, 9, 5:6, 2] <- NA
 water[15, 12, , 2] <- NA
 axes <- c(xy, list(depth = zcoord(c(0, 5), units = "m")))
 gaps <- zplot(
-  water, coords = axes, locations = sites, titles = "station",
+  water,
+  coords = axes, locations = sites, titles = "station",
   index = list(depth = 2), share = "none", appearance = station_lines,
   ncol = 1, xlab = "Day", ylab = "Signal"
 )
@@ -141,7 +150,8 @@ temp <- cbind(
   12 + 8 * exp(-depth / 45)
 )
 profiles <- zplot(
-  temp, at = list(station = list(1, 2)),
+  temp,
+  at = list(station = list(1, 2)),
   coords = list(depth = zcoord(depth, units = "m"), station = 1:2),
   titles = c("Inshore", "Offshore"), share = "y",
   xlab = "Temperature (°C)", reference = 16
@@ -157,7 +167,8 @@ if (requireNamespace("rzarr", quietly = TRUE)) {
   temperature <- list(ylab = "SST (°C)", reference = 20)
   rows <- list(ncol = 1, share = "both")
   meridian <- zplot(
-    sst, at = list(lat = as.list(latitudes), lon = 11.025, time = november),
+    sst,
+    at = list(lat = as.list(latitudes), lon = 11.025, time = november),
     layout = rows, annotations = temperature
   )
   zsave(meridian, "lesson03-meridian.png", 142, 147, dpi = 215)
@@ -172,7 +183,8 @@ if (requireNamespace("rzarr", quietly = TRUE)) {
     lon = c(11.025, 11.525, 11.775), lat = latitudes
   )
   coast_series <- zplot(
-    sst, locations = coastal, titles = "site",
+    sst,
+    locations = coastal, titles = "site",
     at = list(time = november), layout = rows, annotations = temperature
   )
   zsave(coast_series, "lesson03-coast.png", 142, 147, dpi = 215)
@@ -190,7 +202,8 @@ if (requireNamespace("rzarr", quietly = TRUE) && requireNamespace("sf", quietly 
   survey <- coastal
   survey$lon[2] <- survey$lon[2] + 0.01
   comparison <- zplot(
-    sst, locations = survey, at = list(time = november),
+    sst,
+    locations = survey, at = list(time = november),
     sampling = list(tolerance = 0.02),
     layout = list(mode = "overlay", locator = TRUE),
     annotations = temperature
@@ -212,7 +225,8 @@ if (requireNamespace("rzarr", quietly = TRUE) && requireNamespace("sf", quietly 
     title = "Angola and Namibia"
   )
   regional <- zplot(
-    sst, locations = coastal, locator = region, ncol = 2,
+    sst,
+    locations = coastal, locator = region, ncol = 2,
     ylab = "SST (°C)", reference = c(18, 20)
   )
   zsave(regional, "lesson03-region.png", 175, 134, dpi = 215)

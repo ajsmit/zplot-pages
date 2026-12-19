@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # Preparing a figure for a paper
 library(zplot)
 
@@ -13,8 +13,10 @@ area <- list(lon = c(10.5, 13.5), lat = c(-18.5, -15.5))
 # Draw the figure at its final width
 # Define one daily map
 daily_map <- function(day) {
-  zplot(v, at = c(area, list(time = day)), cmap = "thermal", limits = c(16, 28),
-        contours = 20, label = "Sea surface temperature (°C)") |>
+  zplot(v,
+    at = c(area, list(time = day)), cmap = "thermal", limits = c(16, 28),
+    contours = 20, label = "Sea surface temperature (°C)"
+  ) |>
     zlabels(title = format(day, "%d %B")) |>
     zstipple(function(z) z >= 24, "At least 24 °C", spacing_mm = 2)
 }
@@ -23,9 +25,11 @@ a2 <- daily_map(dates[2])
 
 # Credit the data once
 fig <- zfigure(a1, a2, ncol = 2, share = TRUE, font = 9) |>
-  zlabels(title = "The Angola–Benguela front", subtitle = "November 2019",
-          caption = "Contours mark 20 °C. Dots mark cells at or above 24 °C.",
-          source = "Source: UK Met Office OSTIA")
+  zlabels(
+    title = "The Angola–Benguela front", subtitle = "November 2019",
+    caption = "Contours mark 20 °C. Dots mark cells at or above 24 °C.",
+    source = "Source: UK Met Office OSTIA"
+  )
 
 # Check the publication size
 page <- zformat("A4", columns = 2, span = 2)

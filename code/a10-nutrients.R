@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 library(zplot)
 library(terra)
 read_grid <- function(name, sha) {
@@ -62,7 +62,7 @@ sheet <- zplate(
   "Dissolved oxygen   /   100 to 265 µmol/kg" = marks("OXYGEN", 100, 265),
   "Nitrate   /   0 to 35 µmol/kg" = marks("NITRAT", 0, 35), layout = matrix(1:2, 2),
   title = "Water samples along the eastern A10 section", subtitle = "05    /    SOUTH ATLANTIC     +     A10",
-  tag = "R/V RONALD H. BROWN     /     2011", paper = "#0A1B2D", ink = ink, accent = "#6BDED5",
+  tag = "R/V RONALD H. BROWN     /     2011", background = "#0A1B2D", ink = ink, accent = "#6BDED5",
   key = setNames(pal, c("Minimum", "Quarter", "Midpoint", "Three quarters", "Maximum")),
   caption = c(
     "CCHDO 33RO20110926   /   NOAA ETOPO 2022   /   Equal Earth centred on 17°E   /   28 September to 4 October",

@@ -4,6 +4,7 @@ from pathlib import Path
 pkg=Path('../zplot')
 # The site has one script per figure. Link the guide to the gallery pages.
 LINKS=[
+ ('(code/hatch-styles.md)','(img/hatch-styles.png)'),
  ('[temperature example](code/marker-joins.R)','[temperature example](gallery/marker-joins.html)'),
  ('[tidal example](code/latex-maths.R)','[tidal example](gallery/latex-maths.html)'),
  ('[kelp example](code/texture-fills.R)','[kelp example](gallery/texture-fills.html)'),
@@ -63,6 +64,7 @@ with (pkg/"tools/policy/exports.csv").open() as src, Path("data/functions.csv").
 text=text.replace("tools/policy/exports.csv","data/functions.csv")
 Path("code/first-netcdf.R").write_text(f'# zplot version {package["version"]}\n' + (pkg/"tools/review/first-netcdf.R").read_text())
 Path("data/ocean.R").write_bytes((pkg/"tools/review/ocean.R").read_bytes())
+Path("img/hatch-styles.png").write_bytes((pkg/"man/figures/hatch-styles.png").read_bytes())
 Path("img/grammar.png").write_bytes((pkg/"man/figures/grammar.png").read_bytes())
 Path('source/guide.md').write_text(text.rstrip()+"\n")
 subprocess.run(['Rscript','--vanilla','source/import.R'],check=True)

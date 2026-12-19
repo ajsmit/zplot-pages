@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # Simulated outcrop measurements and boreholes in a local survey grid.
 library(zplot)
 line <- rbind(c(0, 90), c(400, 90))
@@ -21,19 +21,19 @@ base_map <- zplot(height,
   coords = list(y = y, x = x), aspect = "equal",
   title = "Outcrops and boreholes   /   Simulated survey", xlab = "East (m)", ylab = "North (m)",
   cmap = colorRampPalette(c("#C5DDD4", "#F6F4DD", "#E6CFA4"))(100),
-  contours = seq(50, 95, 5), contour_colour = "#91795780", contour_width = .16,
+  contours = seq(50, 95, 5), contour_colour = "#91795780", contour_width_mm = 0.04233,
   label = "Elevation (m)"
 ) |>
   zdeclare(local = list(origin = "Survey peg", bearing = 0, units = "m"))
 map <- base_map |>
-  zmark(0, 90, "segments", 400, 90, lty = 2, colour = "#294C59") |>
-  zmark(east, north, "points", size = 2, fill = "#193F4A") |>
-  zmark(east, north, "text", text = ids, offset = c(0, 4), size = 9, face = 2) |>
+  zmark(0, 90, "segments", 400, 90, linetype = 2, colour = "#294C59") |>
+  zmark(east, north, "points", size_mm = 2, fill = "#193F4A") |>
+  zmark(east, north, "text", text = ids, offset_mm = c(0, 4), size = 9, face = 2) |>
   zsymbol(c(42, 125, 187, 274, 355), c(125, 47, 140, 49, 128), "bedding",
-    strike = c(0, 22, 8, 350, 320), dip = c(0, 32, 49, 66, 90), size = 7, key = TRUE
+    strike = c(0, 22, 8, 350, 320), dip = c(0, 32, 49, 66, 90), size_mm = 7, key = TRUE
   ) |>
   zsymbol(c(70, 248, 325), c(37, 129, 47), "foliation",
-    dip_direction = c(230, 245, 263), dip = c(55, 62, 71), size = 7, colour = "#872F32", key = TRUE
+    dip_direction = c(230, 245, 263), dip = c(55, 62, 71), size_mm = 7, colour = "#872F32", key = TRUE
   )
 
 planes <- data.frame(

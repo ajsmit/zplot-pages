@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # Agreement among ensemble members
 library(zplot)
 
@@ -21,8 +21,10 @@ keep <- n >= 9 & f >= 0.75
 # Draw the rule on the map
 # Locate the smallest sample
 table(n)
-p <- zplot(m, cmap = "anomaly", limits = c(-1.5, 1.5),
-           label = "Mean simulated change")
+p <- zplot(m,
+  cmap = "anomaly", limits = c(-1.5, 1.5),
+  label = "Mean simulated change"
+)
 print(p)
 
 # Show agreement
@@ -31,7 +33,8 @@ print(agreement)
 
 # Identify poor coverage
 fig <- zhatch(agreement, n < 9, "Fewer than 9 runs",
-              by_position = TRUE, colour = "white")
+  by_position = TRUE, colour = "white"
+)
 
 
 zsave(fig, "t10.png", 176, 115, dpi = 180)

@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 library(zplot)
 library(zplot3d)
 library(terra)
@@ -99,7 +99,7 @@ plate <- zplate(scene,
   "Dissolved oxygen along A10   /   CTD profiles from station 25 to station 1" = section,
   title = "Oxygen across the Benguela margin", subtitle = "01     /     SOUTH-EAST ATLANTIC     +     A10",
   tag = "28 SEPTEMBER TO 4 OCTOBER 2011     /     HEIGHT ×44", layout = matrix(1:2, 2),
-  heights = c(2.6, 1), paper = "#0A1B2C", ink = ink, accent = "#56DAC7",
+  heights = c(2.6, 1), background = "#0A1B2C", ink = ink, accent = "#56DAC7",
   key = c("O₂ ≤ 100 µmol/kg" = "#FF653D", "11 °C" = "#52F0E6", "Mean current" = "#FFFBE4", pal),
   caption = c(
     "World Ocean Atlas 2023 annual oxygen (1965–2022) and temperature (1955–2022)   /   ETOPO 2022   /   Equal Earth centred on 17°E",

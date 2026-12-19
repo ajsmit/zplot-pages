@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # Cartographic symbols at two printed sizes.
 library(zplot)
 symbols <- c(
@@ -11,8 +11,8 @@ y <- rep(c(55, 34, 13), each = 4)
 p <- zplot(c(0, 109), c(0, 65), aspect = "equal")
 p$blank <- p$empty <- TRUE
 fig <- p |>
-  zsymbol(x - 3, y, symbols, size = 5, colour = "#153D44") |>
-  zsymbol(x + 3, y, symbols, size = 3, colour = "#A54429") |>
+  zsymbol(x - 3, y, symbols, size_mm = 5, colour = "#153D44") |>
+  zsymbol(x + 3, y, symbols, size_mm = 3, colour = "#A54429") |>
   zmark(x, y - 6, "text", text = symbols, size = 9)
 fig <- zfigure(fig,
   title = "Landmarks and transport",

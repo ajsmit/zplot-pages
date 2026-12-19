@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # Sherrod et al., USGS. https://doi.org/10.3133/sim3143 and https://doi.org/10.5066/P9YWXT41
 library(zplot)
 library(sf)
@@ -38,7 +38,7 @@ map <- zplot(depth,
   label = "Depth (m)", missing = "#F4ECD7", interpolate = "bilinear",
   contours = levels, index_contours = index, contour_size = 7.5,
   contour_colour = ifelse(levels %in% index, ifelse(levels < 3000, "#103D58CC", "#CCF3F6AB"), ifelse(levels < 3000, "#103D5877", "#CCF3F64D")),
-  contour_width = .2, index_width = .39,
+  contour_width_mm = 0.05292, index_width_mm = 0.10319,
   contour_labels = function(v) ifelse(v %in% index, paste(v, "m"), "")
 ) |>
   zrelief(

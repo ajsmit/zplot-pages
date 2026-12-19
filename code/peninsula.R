@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # Cape Town and Table Mountain. Use the A3 PDF at actual size.
 # Global terrain data courtesy of USGS via Mapzen Terrain Tiles.
 # Vector data © OpenStreetMap contributors, ODbL, via BBBike.
@@ -43,7 +43,7 @@ blue <- "#346775"
 relief <- zplot(r, aspect = "equal",
   contours = levels, index_contours = index, contour_size = 6.25,
   contour_colour = ifelse(levels %in% index, "#252425BF", "#33333373"),
-  contour_width = .205, index_width = .43,
+  contour_width_mm = 0.05424, index_width_mm = 0.11377,
   contour_labels = function(v) ifelse(v %in% index,
     paste(format(v, big.mark = ",", trim = TRUE), "m"), "")
 ) |>
@@ -75,16 +75,16 @@ p <- base_map |>
 # Use the source coordinates for the point symbols.
 stations <- subset(sites, kind == "station" & name != 'The "Blue Train"')
 xy <- st_coordinates(stations)
-p <- zsymbol(p, xy[,1], xy[,2], "rail_stop", size = 1.95, colour = ink)
+p <- zsymbol(p, xy[,1], xy[,2], "rail_stop", size_mm = 1.95, colour = ink)
 peaks <- subset(sites, kind == "peak" & name %in% c("Lion's Head", "Devil's Peak",
   "Table Mountain (Maclear's beacon)", "Signal Hill", "The Sentinel",
   "Karbonkelberg", "Grootkop", "Constantiaberg", "Chapman's Peak", "Noordhoek Peak"))
 xy <- st_coordinates(peaks)
-p <- zsymbol(p, xy[,1], xy[,2], "summit", size = 2.9, colour = ink)
+p <- zsymbol(p, xy[,1], xy[,2], "summit", size_mm = 2.9, colour = ink)
 xy <- st_coordinates(zterminals(roads[roads$kind == "cable", ]))
-p <- zsymbol(p, xy[,1], xy[,2], "cableway", size = 3.4)
+p <- zsymbol(p, xy[,1], xy[,2], "cableway", size_mm = 3.4)
 xy <- st_coordinates(subset(sites, name %in% c("Kloof Nek", "Constantianek")))
-p <- zsymbol(p, xy[,1], xy[,2], "pass", size = 2.9)
+p <- zsymbol(p, xy[,1], xy[,2], "pass", size_mm = 2.9)
 
 transport <- p
 
@@ -127,18 +127,18 @@ p <- p |>
           c(227, 263, 190, 208, 42, 70, 142, 51, 6, 23, 114), 8.4, 4)
 p <- p |>
   zsymbol(249300 + 75*c(187, 78, 178), 6224625 + 75*c(271, 59, 159),
-          c("harbour", "harbour", "park"), size = 3.8, colour = "#24464A") |>
+          c("harbour", "harbour", "park"), size_mm = 3.8, colour = "#24464A") |>
   name_at("Port of Cape Town", 202, 285, 8.5, 3, 0, blue, NULL) |>
   name_at("Groot Constantia", 164, 86, 8, 3, 11, "#38563A") |>
   name_at("Silvermine", 146, 24, 9, 3, 29, "#38563A")
 
 # OpenStreetMap landmarks. Large sites use a point within or near the site.
 p <- p |>
-  zsymbol(c(259580, 267623), c(6245730, 6248155), "lighthouse", size = 3.7) |>
+  zsymbol(c(259580, 267623), c(6245730, 6248155), "lighthouse", size_mm = 3.7) |>
   zsymbol(c(265479, 267876, 261099), c(6241459, 6240047, 6245364),
-          "hospital", size = 3, colour = "#913F30") |>
-  zsymbol(c(261048, 261684), c(6242719, 6231382), "museum", size = 3.3) |>
-  zsymbol(265177, 6240218, "viewpoint", size = 3.4) |>
+          "hospital", size_mm = 3, colour = "#913F30") |>
+  zsymbol(c(261048, 261684), c(6242719, 6231382), "museum", size_mm = 3.3) |>
+  zsymbol(265177, 6240218, "viewpoint", size_mm = 3.4) |>
   name_at("Rhodes Memorial", 207, 212, 7.3, 3) |>
   name_at("University of Cape Town", 213, 199, 7.4, 3, 0) |>
   name_at("Groote Schuur", 209, 220, 7.1, 3) |>
@@ -155,7 +155,7 @@ detail <- zbasemap(bounds = c(260950, 261800, 6242600, 6243250),
       "Government Avenue" = .46, "Roeland Street" = .6, "Plein Street" = .46,
       "Parliament Street" = .58, "Barrack Street" = .52, "Loop Street" = .43,
       "Saint Johns Road" = .45))
-detail <- zsymbol(detail, 261048, 6242719, "museum", size = 4)
+detail <- zsymbol(detail, 261048, 6242719, "museum", size_mm = 4)
 
 # Compose the printed sheet.
 art <- zsheet(p, "Cape Town & Table Mountain",

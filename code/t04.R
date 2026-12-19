@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # Missing values, zeroes and the edge of a survey
 library(zplot)
 
@@ -18,14 +18,18 @@ a[5:10, 7:13] <- 0
 
 # Mark the instrument failure
 # Inspect the counts
-p <- zplot(a, coords = list(y = y, x = x), limits = c(0, 18),
-           label = "Count", missing = "#E2EAED")
+p <- zplot(a,
+  coords = list(y = y, x = x), limits = c(0, 18),
+  label = "Count", missing = "#E2EAED"
+)
 print(p)
 
 # Restrict the hatching
 stopifnot(identical(dim(inside), dim(a)))
-fig <- zmissing(p, domain = inside, by_position = TRUE, cross = TRUE,
-                label = "Instrument gap")
+fig <- zmissing(p,
+  domain = inside, by_position = TRUE, cross = TRUE,
+  label = "Instrument gap"
+)
 
 
 zsave(fig, "t04.png", 176, 115, dpi = 180)

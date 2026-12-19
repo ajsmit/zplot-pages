@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # Sherrod et al., USGS. https://doi.org/10.3133/sim3143 and https://doi.org/10.5066/P9YWXT41
 library(zplot)
 library(sf)
@@ -39,7 +39,7 @@ seabed <- zplot(depth, aspect = "equal", missing = "#F8F0DA") |>
       "#E2F6D6", "#B3E5C9", "#75D0BD", "#4BB7B5",
       "#268FAD", "#22668C", "#244565", "#152C4C"
     ),
-    contours = seq(500, 5500, 500), index = c(1000, 2000, 3000, 4000, 5000)
+    contours = seq(500, 5500, 500), index_contours = c(1000, 2000, 3000, 4000, 5000)
   )
 lit <- zrelief(seabed,
   shade = "tint", azimuth = c(265, 305, 345),

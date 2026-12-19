@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # Which way is north in a matrix?
 library(zplot)
 
@@ -23,8 +23,10 @@ hill <- zplot(z, coords = axes, units = "m", aspect = "equal", cmap = "forest")
 print(hill)
 
 # Name the quantities
-p <- hill |> zlabels(xlab = "Easting (m)", ylab = "Northing (m)",
-                     label = "Elevation")
+p <- hill |> zlabels(
+  xlab = "Easting (m)", ylab = "Northing (m)",
+  label = "Elevation"
+)
 print(p)
 
 # Locate the summit

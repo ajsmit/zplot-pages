@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # Four ways to summarise a sample
 # How long are the petals of iris flowers? We calculate each summary ourselves,
 # and then use zplot to draw the result.
@@ -46,13 +46,14 @@ bins <- hist(length_cm, breaks = seq(0, 7, by = 0.25), plot = FALSE)
 
 # Draw the counts as steps, and join the middle of each bin with a line
 b <- zplot(
-  bins$breaks, bins$counts, type = "step",
+  bins$breaks, bins$counts,
+  type = "step",
   colour = "#718D9D",
   title = "Frequency polygon",
   xlab = "Petal length (cm)",
   ylab = "Number of flowers"
 ) |>
-  zmark(bins$mids, bins$counts, "line", colour = "#BD452A", width = 0.45)
+  zmark(bins$mids, bins$counts, "line", colour = "#BD452A", width_mm = 0.45)
 
 # ---- c. Intervals for each species ----
 
@@ -84,7 +85,7 @@ for (i in 1:3) {
     zmark(
       x = i - 0.28, xend = i + 0.28, y = median(petals),
       type = "segments",
-      colour = "white", width = 0.5
+      colour = "white", width_mm = 0.5
     )
 }
 

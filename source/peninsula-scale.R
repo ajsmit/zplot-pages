@@ -13,7 +13,8 @@ compare <- function(scale) {
              fill = "#FFFDF7", major = "#EBB153") |>
     zaxes(xticks = c(261100, 261400, 261700), yticks = c(6242700, 6243000, 6243200),
           xlabels = c("261.1", "261.4", "261.7"), ylabels = c("6242.7", "6243.0", "6243.2"),
-          xlab = "Easting (km)", ylab = "Northing (km)", fixed = TRUE)
+          fixed = TRUE) |>
+    zlabels(xlab = "Easting (km)", ylab = "Northing (km)")
 }
 selection <- zfigure(compare(10000), compare(75000), ncol = 2, font = 9)
 zsave(selection, "cape-scale.png", 204, 96, dpi = 230)

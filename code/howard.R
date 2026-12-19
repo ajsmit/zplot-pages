@@ -1,4 +1,4 @@
-# Requires zplot 2.1.0.9031 or later
+# Requires zplot 2.1.0.9033 or later
 # USGS 3DEP, ME MidCoast 2021, and USGS SIR 2009-5120, Tables 1, 5F-1 and 5G-1.
 library(zplot)
 library(sf)
@@ -13,7 +13,7 @@ map <- zplot(grid,
   aspect = "equal", label = "Elevation above NAVD 88 (m)",
   cmap = c("#4E877F", "#9BC7AC", "#D5DBAC", "#F0DFAC", "#BF875A", "#E7CBA6"),
   limits = c(10, 85), contours = seq(15, 80, 5), index_contours = seq(20, 80, 10),
-  contour_colour = "#44372197", contour_width = .19, index_width = .39,
+  contour_colour = "#44372197", contour_width_mm = 0.05027, index_width_mm = 0.10319,
   contour_labels = TRUE, contour_size = 8
 ) |>
   zrelief(

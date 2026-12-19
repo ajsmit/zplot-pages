@@ -38,7 +38,7 @@ scene <- zsurface(h,x,y,wire=TRUE,label="Elevation (m)")
 fig <- zlayout(zcamera(scene,azimuth=45,exaggeration=2),zcamera(scene,azimuth=225,exaggeration=2),ncol=2)
 ## e069 | Earth science | Strikes and dips | Geologists describe a tilted layer of rock with two angles. The strike is the direction of a horizontal line on the layer, and the dip is the angle at which the layer slopes down. The numbers beside these three simulated measurements give the dip.
 @hill
-fig <- zsymbol(a,c(120,310,480),c(230,500,620),"bedding",size=6,strike=c(30,75,120),dip=c(15,30,55),colour="white")
+fig <- zsymbol(a,c(120,310,480),c(230,500,620),"bedding",size_mm=6,strike=c(30,75,120),dip=c(15,30,55),colour="white")
 ## e070 | Earth science | A fault crossing a survey | Geological maps use different lines for different structures. The line with teeth is a fault and the plain line is a contact between two rock units. We made up both lines to show the symbols, so they do not describe the geology of Maunga Whau.
 @hill
 fig <- zline(a,c(40,260,580),c(120,430,670),"fault",colour="white") |> zline(c(40,270,550),c(330,640,770),"contact",colour="white")
@@ -179,11 +179,11 @@ x <- matrix(runif(1800),ncol=3)
 d <- abs(x[,3]-.5*x[,1]-.2)/sqrt(1.25)
 fig <- zobjects(points=x,values=d,down=TRUE,label="Distance")
 ## e095 | Composition and space | A geodesic over the Pacific | The shortest route between these two ports crosses the Pacific. On a map centred on Greenwich the route is divided between the two edges. When we centre the map on 180°, it appears as one continuous line. Lesson 8 explains why.
-line <- function(k) zbasemap(central_longitude=k) |> zroute(c(140,-122),c(35,38),colour="#BD4325",width=.65)
+line <- function(k) zbasemap(central_longitude=k) |> zroute(c(140,-122),c(35,38),colour="#BD4325",width_mm=.65)
 fig <- zfigure(line(0),line(180),ncol=1,title="Greenwich and Pacific centres",font=8)
 ## e096 | Composition and space | Equal radii at different latitudes | Every circle on this map has a radius of 1,100 km on the ground. Do they look the same size? The Robinson projection changes shapes with latitude, so equal distances on the Earth do not have equal lengths on the page.
 fig <- zbasemap(projection="robinson")
-for(y in seq(-60,60,30)) fig <- zcircle(fig,-25,y,1100,colour="#BC3E24",width=.55)
+for(y in seq(-60,60,30)) fig <- zcircle(fig,-25,y,1100,colour="#BC3E24",width_mm=.55)
 ## e097 | Composition and space | A shared legend with empty groups | If one panel has no setosa, the colours of the other species should not change. We keep all the species in the key and use the same colours everywhere. One of the three panels is empty, because we have no observations for that site.
 # Prepare the data (base R)
 d <- iris

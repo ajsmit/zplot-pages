@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 library(zplot)
 library(zplot3d)
 library(terra)
@@ -34,7 +34,7 @@ sheet <- zplate(view(z,5,4800),"Direct and ambient light"=view(focus,0,1670),
     layout=rbind(c(1,1,1),2:4),heights=c(2,1),
     title="Reflected light in the High Atlas",subtitle="09    /    MOROCCO     +     THE ATLAS MOUNTAINS",
     tag="WARM WESTERN LIGHT     /     COOL EASTERN LIGHT",
-    paper="#16162A",ink="#F9E8D4",accent="#F49C6E",
+    background="#16162A",ink="#F9E8D4",accent="#F49C6E",
     caption=c("NOAA ETOPO 2022   /   3 km grid   /   Equal Earth centred on 17°E   /   Height ×22   /   Shading ×18",
     "The main view includes five reflections. The three smaller views use the same central crop, camera, exposure and light sources. The reflector is neutral."))
 zsave(sheet, 'atlas-light.pdf', 420, 297, dpi=320)

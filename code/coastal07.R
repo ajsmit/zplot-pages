@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # The California coast on one day
 # How do measurements from buoys compare with a satellite product? We combine
 # both sources for 23 July 2021. The currents in panel (e) are simulated.
@@ -162,7 +162,7 @@ add_buoys <- function(map, value) {
   zmark(
     map, buoys$lon[measured], buoys$lat[measured],
     fill = map$palette[1 + round(255 * position)],
-    size = 2.5, width = 0.18
+    size_mm = 2.5, width_mm = 0.18
   )
 }
 

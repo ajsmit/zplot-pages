@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # Colour scales for comparing fields
 library(zplot)
 
@@ -15,10 +15,14 @@ range(second)
 scale <- list(cmap = "thermal", limits = c(14, 20))
 
 # Use the same colour for the same temperature
-a <- zplot(v, units = "degC", scales = scale, label = "Temperature",
-           title = "First survey")
-b <- zplot(second, units = "degC", scales = scale, label = "Temperature",
-           title = "Second survey")
+a <- zplot(v,
+  units = "degC", scales = scale, label = "Temperature",
+  title = "First survey"
+)
+b <- zplot(second,
+  units = "degC", scales = scale, label = "Temperature",
+  title = "Second survey"
+)
 
 # Draw one colour scale
 fig <- zfigure(a, b, share = TRUE, ncol = 2, font = 9)

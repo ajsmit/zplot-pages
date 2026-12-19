@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # An invented coastal survey. Positions are local offsets in metres from a UTM grid point.
 library(zplot)
 library(sf)
@@ -9,7 +9,7 @@ y <- seq(0,920,5)
 floor_z <- outer(y,x,function(v,u) 1.2*(245-v) + 40*sin(u/180))
 map <- zplot(floor_z, coords = list(y = y+north,x = x+east), units = "m",
              aspect = "equal", cmap = c("#E4F6F2","#AFDDE2","#82BACC","#4286AC"),
-             limits = c(0,350), contours = seq(50,350,50), contour_width = .22,
+             limits = c(0,350), contours = seq(50,350,50), contour_width_mm = 0.05821,
              contour_colour = "#32687D94") |>
   zdeclare(crs = 32734)
 
@@ -46,19 +46,19 @@ for (i in seq_along(rock)) {
                 fill=paper[i],colour=inks[i],width_mm=.2)
 }
 map <- map |>
-  zline(east+x,north+coast,"coast",colour="#225A6B",width=.42) |>
+  zline(east+x,north+coast,"coast",colour="#225A6B",width_mm=.42) |>
   zline(left[1:5,1],left[1:5,2],
-        "fault",fault="ball-bar",dip_direction=65,colour="#803D34",spacing=10,
+        "fault",fault="ball-bar",dip_direction=65,colour="#803D34",spacing_mm =10,
         key="Normal fault") |>
   zline(right[2:6,1],right[2:6,2],
-        "fault",fault="thrust",dip_direction=290,colour="#583641",spacing=8,
+        "fault",fault="thrust",dip_direction=290,colour="#583641",spacing_mm =8,
         key="Thrust") |>
   zline(east+590+74*sin(y/107), north+920-y*.75, "stream", colour="#196586",
-        label="Alder River",label_size=12,width=.82,halo="#E0F5F4") |>
+        label="Alder River",label_size=12,width_mm=.82,halo="#E0F5F4") |>
   zline(east+x, north+745+36*sin(x/176), "ridge",colour="#704935",
-        label="Copper Ridge",label_size=13,halo="#FFEFDD",width=.16) |>
+        label="Copper Ridge",label_size=13,halo="#FFEFDD",width_mm=.16) |>
   zline(east+x,north+coast-150/1.2,"submarine",colour="#144661",
-        label="150 m isobath", label_size=14, halo="#CBE7EE",width=.18)
+        label="150 m isobath", label_size=14, halo="#CBE7EE",width_mm=.18)
 sheet <- zsheet(map, "Rock units along a folded coast",
   subtitle="05     /     SIMULATED GEOLOGY     •     ISOBATHS EVERY 50 m",
   scale=4500,ticks=200,key="auto",accent="#935540",

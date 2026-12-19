@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 library(zplot)
 library(zplot3d)
 library(terra)
@@ -46,7 +46,7 @@ cut <- zslice(r, p,
 )
 view <- zlandscape(z,
   width = 4780, bearing = 8, altitude = 25, exaggeration = 5.6,
-  shading = 17, opacity = .46, section = cut, lines = list(route(p, "#FFCA51", 7)),
+  shading = 17, alpha = .46, section = cut, lines = list(route(p, "#FFCA51", 7)),
   breaks = c(-2700, -10, 0, 500, 2000, 4000), rays = 24, ambient = .44,
   colours = c("#093650", "#69BDCF", "#E7C587", "#C87545", "#754758", "#4F405D")
 )

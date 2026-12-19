@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # Figures for irregular observations
 # Four small examples with invented values. They show intervals with unequal
 # arms, uneven sampling, missing values and the dates of events.
@@ -17,7 +17,7 @@ a <- zinterval(
 ) |>
   # Add a curve, a diagonal line and a dashed vertical line
   zreference(fun = function(x) x + 0.2 * sin(3 * x), colour = "#BC4337") |>
-  zreference(vertical = 3, lty = 3)
+  zreference(vertical = 3, linetype = 3)
 
 # Steps of unequal width, with one missing value
 b <- zplot(

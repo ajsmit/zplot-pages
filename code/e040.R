@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # Grouping correlated variables
 # We group the air quality variables by their Pearson correlations. A value of
 # one minus the correlation is small when two variables increase together. Only
@@ -7,6 +7,6 @@
 library(zplot)
 a <- na.omit(airquality[1:4])
 r <- cor(a)
-fig <- zcluster(1-r,symmetric=TRUE,label="1 minus Pearson correlation")
+fig <- zcluster(1 - r, symmetric = TRUE, label = "1 minus Pearson correlation")
 
 zsave(fig, "e040.png", 124, 96, dpi = 225)

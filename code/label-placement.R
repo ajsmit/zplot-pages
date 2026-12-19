@@ -15,7 +15,7 @@ p <- zplot(pressure,
   cmap = c("#477DAB", "#9DCED7", "#D8EBD4", "#FFF0C8"),
   contours = levels, index_contours = levels[seq(1, length(levels), 2)],
   contour_colour = "#1D4868", contour_size = 9,
-  contour_width = .5, index_width = 1.1
+  contour_width_mm = 0.13229, index_width_mm = 0.29104
 ) |>
   zmap(projection = "lambert", coast = FALSE, graticule = FALSE) |>
   zrelief(curved = TRUE, halo = "white", repeat_mm = 110) |>
@@ -39,7 +39,7 @@ places <- subset(maps::world.cities, country.etc == "Iceland" &
   name %in% c("Reykjavik", "Akureyri"))
 offset <- matrix(NA_real_, nrow(places), 2)
 offset[places$name == "Reykjavik", ] <- c(4, -12)
-p <- zsymbol(p, places$long, places$lat, "station", size = 2.6, fill = "#B23420") |>
+p <- zsymbol(p, places$long, places$lat, "station", size_mm = 2.6, fill = "#B23420") |>
   znames(labels = places$name, offset = offset, size = 9, leader = TRUE)
 fig <- zfigure(p,
   title = "A low south-west of Iceland", font = 11,

@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9032
+# zplot version 2.1.0.9033
 # Symbols for maps and field observations
 # Use this sheet to find the name of a symbol or a line. The names are the values
 # that you give to zsymbol() and zline().
@@ -38,7 +38,7 @@ points <- c(
 # Draw one symbol in each row
 a <- empty_sheet("a    Survey and settlement")
 for (i in 1:12) {
-  a <- zsymbol(a, 10, row[i], names(points)[i], size = 3.2, fill = "#EAC074")
+  a <- zsymbol(a, 10, row[i], names(points)[i], size_mm = 3.2, fill = "#EAC074")
 }
 a <- zmark(a, rep(24, 12), row, "text", text = points, just = "left", size = 8)
 
@@ -69,8 +69,8 @@ for (i in 1:12) {
     x = c(2, 28), y = c(row[i], row[i]),
     type = lines$name[i],
     colour = lines$colour[i],
-    width = lines$width[i],
-    spacing = 3.2
+    width_mm = lines$width[i],
+    spacing_mm = 3.2
   )
 }
 b <- zmark(b, rep(35, 12), row, "text", text = lines$text, just = "left", size = 8)
@@ -87,8 +87,8 @@ directions <- c(
 
 c <- empty_sheet("c    Orientation and flow") |>
   # The direction and the dip of rock layers (in degrees)
-  zsymbol(14, 110, "bedding", size = 4.4, strike = 0, dip = 35) |>
-  zsymbol(14, 100, "foliation", size = 4.4, dip_direction = 90, dip = 60) |>
+  zsymbol(14, 110, "bedding", size_mm = 4.4, strike = 0, dip = 35) |>
+  zsymbol(14, 100, "foliation", size_mm = 4.4, dip_direction = 90, dip = 60) |>
   # Wind from the east at six speeds (in knots)
   zbarbs(
     x = rep(7, 6), y = seq(80, 30, by = -10),
