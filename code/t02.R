@@ -1,9 +1,8 @@
-# Requires zplot 2.1.0.9030 or later
+# Requires zplot 2.1.0.9033 or later
 # The order of observations along a transect
-# Keep the return journey in the table
 library(zplot)
 
-# Prepare the data (base R)
+# Keep the return journey in the table
 # Simulated observations in sampling order
 d <- data.frame(
   km = c(0, 2, 4, 6, 8, 6, 4, 2, 0),
@@ -11,38 +10,25 @@ d <- data.frame(
 )
 # Show the two records at 4 km
 d[d$km == 4, ]
-
-# Compare the two orderings
-# Prepare the data (base R)
-# A copy of the table sorted by distance
+# Keep the original table for the return journey.
 d_sorted <- d[order(d$km), ]
 
-# Draw the figure (zplot)
-# The table in sampling order
-a <- zplot(
-  d,
-  x = "km",
-  y = "signal",
-  type = "line",
-  colour = "blue",
-  title = "Sampling order",
-  xlab = "Distance (km)",
-  ylab = "Fluorescence (relative units)"
-)
-# The copy sorted by distance
-b <- zplot(
-  d_sorted,
-  x = "km",
-  y = "signal",
-  type = "line",
-  colour = "blue",
-  title = "Sequential order",
-  xlab = "Distance (km)",
-  ylab = "Fluorescence (relative units)"
-)
-# Place the panels one above the other and mark every observation
+# Compare the two orderings
+# Follow the instrument
+a <- zplot(d, x = "km", y = "signal", type = "line") |>
+  zlabels(title = "Sampling order")
+print(a)
+
+# Change only the order
+b <- zplot(d_sorted, x = "km", y = "signal", type = "line") |>
+  zlabels(title = "Distance order")
+print(b)
+
+# Mark each observation
 fig <- zfigure(a, b, ncol = 1) |>
-  zmark(pattern = "hatch", size_mm = 6)
+  zlabels(xlab = "Distance (km)", ylab = "Fluorescence (relative units)") |>
+  zmark(pattern = "hatch", size_mm = 5)
+
 
 zsave(fig, "t02.png", 176, 115, dpi = 180)
 
@@ -66,15 +52,13 @@ south <- data.frame(
 
 # Draw the figure (zplot)
 a <- zplot(
-  north,
-  x = "km", y = "signal", type = "line", colour = "blue",
+  north, x = "km", y = "signal", type = "line", colour = "blue",
   title = "Northern transect", xlab = "Distance (km)",
   ylab = "Fluorescence (relative units)"
 )
 
 b <- zplot(
-  south,
-  x = "distance_km", y = "fluorescence", type = "line", colour = "blue",
+  south, x = "distance_km", y = "fluorescence", type = "line", colour = "blue",
   title = "Southern transect", xlab = "Distance (km)",
   ylab = "Fluorescence (relative units)"
 )
@@ -90,9 +74,4 @@ from_panels <- zfigure(
   b |> zmark(pattern = "hatch", size_mm = 6, colour = "darkorange3"),
   ncol = 1
 )
-# Or edit the marks already drawn in the preceding example
-coloured_transects <- transects |>
-  zedit(panel = 1, mark = 1, colour = "navy") |>
-  zedit(panel = 2, mark = 1, colour = "darkorange3")
-stopifnot(identical(from_panels, coloured_transects))
-zsave(coloured_transects, "lesson02-panel-colours.png", 176, 135, dpi = 215)
+zsave(from_panels, "lesson02-panel-colours.png", 176, 135, dpi = 215)

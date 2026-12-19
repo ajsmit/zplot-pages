@@ -15,16 +15,24 @@ a[1:12, 1:10, 1:10] <- NA
 n <- apply(!is.na(a), 1:2, sum)
 # Fraction of the available runs above zero
 f <- apply(a > 0, 1:2, mean, na.rm = TRUE)
+m <- apply(a, 1:2, mean, na.rm = TRUE)
+keep <- n >= 9 & f >= 0.75
 
 # Draw the rule on the map
-# The mean of the available runs
-m <- apply(a, 1:2, mean, na.rm = TRUE)
-p <- zplot(m, cmap = "anomaly", limits = c(-1.5, 1.5), label = "Mean simulated change")
-# Enough runs, and enough agreement
-keep <- n >= 9 & f >= .75
-# Dots for agreement, hatching for too few runs
-fig <- zstipple(p, keep, "At least 75% positive", by_position = TRUE) |>
-  zhatch(n < 9, "Fewer than 9 runs", by_position = TRUE, colour = "white")
+# Locate the smallest sample
+table(n)
+p <- zplot(m, cmap = "anomaly", limits = c(-1.5, 1.5),
+           label = "Mean simulated change")
+print(p)
+
+# Show agreement
+agreement <- zstipple(p, keep, "At least 75% positive", by_position = TRUE)
+print(agreement)
+
+# Identify poor coverage
+fig <- zhatch(agreement, n < 9, "Fewer than 9 runs",
+              by_position = TRUE, colour = "white")
+
 
 zsave(fig, "t10.png", 176, 115, dpi = 180)
 

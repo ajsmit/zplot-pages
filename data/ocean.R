@@ -40,19 +40,19 @@ convert <- function(p) zconvert(p,"degC",function(v) v-273.15)
 map <- source_map |>
     zmark(c(12.5,lon,16.5),c(-34,lat,-29),"line",colour="white",below_layers=TRUE) |>
     zlayer(station,source_crs=4326,fill_by="K",units="K",scale="field",size_mm=3.7) |>
-    convert() |> zedit(limits=c(9,22),title="January at 5 m")
+    convert() |> zscale(limits=c(9,22)) |> zlabels(title="January at 5 m")
 section <- ztransect(file,c(seq(12.5,lon,length.out=6),seq(lon,16.5,length.out=8)[-1]),
                      c(seq(-34,lat,length.out=6),seq(lat,-29,length.out=8)[-1]),
                      variable="temperature",index=list(time=1)) |>
-    convert() |> zedit(limits=c(9,22),palette=map$palette,label=map$label,title="January along the route")
+    convert() |> zscale(limits=c(9,22),cmap=map$palette) |> zlabels(label=map$label,title="January along the route")
 section <- zreference(section,vertical=section$transect$distance[6],colour="white",linetype=2)
 use <- which(is.finite(theta) & depth<250)
 use <- use[seq(1,length(use),by=5)]
 profile <- convert(pick$linked$profile) |>
     zmark(theta[use],depth[use],colour="#AB421E",size_mm=1.1) |>
-    zedit(title="January profile",xlab="Potential temperature (°C)")
+    zlabels(title="January profile",xlab="Potential temperature (°C)")
 series <- convert(pick$linked$series) |>
-    zedit(title="2020 monthly means at 5 m",ylab="Potential temperature (°C)") |>
+    zlabels(title="2020 monthly means at 5 m",ylab="Potential temperature (°C)") |>
     zmark(as.Date("2020-01-02"),theta[i],colour="#AB421E",size_mm=2.5)
 fig <- zfigure(map,section,profile,series,ncol=2,share=TRUE)
 dir.create("output",showWarnings=FALSE)

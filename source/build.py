@@ -13,7 +13,7 @@ package = load('package')
 statement = esc(Path('source/statement.txt').read_text().strip())
 statement_html = f'<p class="lead">{statement}</p>'
 exports = Path('source/exports.txt').read_text().split()
-groups = ['Beginners','Building analyses','Applied analyses']
+groups = ['Make and compare plots','Select and check observations','Apply and publish']
 nav = [('tutorials/','Tutorials'),('examples/','Examples'),('atlas/','Atlas'),('gallery/','Gallery'),('reference/','Reference'),('design.html','Design')]
 def page(file,title,body,active=''):
     root = '../' * file.count('/')
@@ -141,8 +141,34 @@ outline=''
 for i,(k,title) in enumerate(lesson_list):
     if i%5==0: outline+=f'<span class="tag">{groups[i//5]}</span>'
     outline+=f'<a href="@root/tutorials/{k}.html">{i+1:02} &nbsp; {esc(title)}</a>'
-summary=intro('A practical course','Scientific graphics in 15 lessons','We begin with a matrix of elevations and end with a figure that is ready for a research paper. Each lesson starts with a scientific question and shows you the R code and the figure. I encourage you to do the exercise at the end before you look at the answer.')
+summary=intro('A practical course','Scientific graphics in 15 lessons','Start with a complete plot from zplot(). Use zlabels() to explain the quantities, zmark() to locate observations and zfigure() to compare panels. Follow a measurement through a map, a section and a time series before saving a figure for a paper.')
 summary+='<div class="tools"><a class="button primary" href="t01.html">Start lesson 1 →</a>'+download('course.zip','All lesson scripts')+'<a href="../design.html#installation">Get set up</a></div>'
+study = [
+    ("Give the field coordinates and label the result", "zplot zlabels zaxes zisolines"),
+    ("Draw observations in order and compare groups", "zmark zgroups zfigure"),
+    ("Inspect a station, select nearby coordinates or target one view", "zinspect znear zdescribe ztarget"),
+    ("Describe the survey grid and its reference system", "zmesh zdeclare"),
+    ("Compare intervals and convert measurements", "zbands zconvert"),
+    ("Describe the depth axis", "zcoord"),
+    ("Choose a projection or follow a reference value", "zmap zreference"),
+    ("Draw a base map, add features and place names", "zbasemap zcartography zlayer znames"),
+    ("Sample a transect or show a terrain profile", "ztransect zprofile"),
+    ("Compare distributions and show uncertainty", "zdistribution zribbon"),
+    ("Draw the velocity components", "zvectors"),
+    ("Fit a relationship between paired measurements", "zfit"),
+    ("Write a quantity with mathematical units", "zlabel"),
+    ("Arrange complete views and inset a locator", "zlayout zinset"),
+    ("Choose a style, check the printed dimensions and save", "zstyles zstyle zformat zoutput zproof zsave"),
+]
+with Path("data/functions.csv").open() as stream:
+    core = {row["function"] for row in csv.DictReader(stream) if row["tier"] == "core"}
+assigned = [fn for _, names in study for fn in names.split()]
+assert len(study) == len(lessons) and len(assigned) == len(set(assigned)) and set(assigned) == core
+summary += f'<details id="core"><summary>Find a worked example for each of the {len(core)} core functions</summary>'
+summary += '<p>Choose a lesson by the question you want to answer. Each function link opens a worked example. Explore the related techniques as you need them for your data.</p>'
+for number, (aim, names) in enumerate(study, 1):
+    summary += f'<p><a href="t{number:02}.html">{number:02} · {esc(aim)}</a><br>' + see(" ".join(fn+"()" for fn in names.split())) + '</p>'
+summary += '</details>'
 summary += '<div class="callout"><h3><a href="cape-town.html">Cartography workshop · Cape Town and Table Mountain</a></h3><p>Work from a grid of elevations to an A3 sheet with labelled contours, railways and a street plan. Includes the R script and data.</p></div>'
 for i,l in enumerate(lessons):
     k,title=lesson_list[i]
@@ -165,10 +191,10 @@ for i,l in enumerate(lessons):
 | --- | --- |
 | One map for day 6 | `at = list(time = 6)` |
 | One map for the sixth position in the time dimension | `index = list(time = 6)` |
-| One map for every selected day | `panels_at = list(time = c(3, 6, 9))` |
-| One map for each selected position in the array | `panels_index = list(time = c(3, 6, 9))` |
+| One map for every selected day | `at = list(time = list(3, 6, 9))` |
+| One map for each selected position in the array | `index = list(time = c(3, 6, 9))` |
 | The interval from day 3 to day 9, including both days | `at = list(time = c(3, 9))` with a station selection |
-| One panel per northing with a line for each easting | `panels_at = list(y = c(8, 10)), group = "x"` |
+| One panel per northing with a line for each easting | `at = list(y = list(8, 10), x = c(10, 12)), group = "x"` |
 | One record for each pair of coordinates | `locations = sites` |
 | All the station records on common axes | `locations = sites, layout = "overlay"` |
 
@@ -181,7 +207,7 @@ Run the examples in order with the array `a` and coordinates `xy` from above. Fo
   "ajsmit/zplot", ref = "{package["revision"]}", upgrade = "never"
 )
 library(zplot)
-stopifnot(all(c("panels_at", "panels_index") %in% names(formals(zplot))))''')
+stopifnot("zlabels" %in% getNamespaceExports("zplot"))''')
         extra += '</details><details><summary>Choose a comparison</summary><ul>'
         extra += ''.join(f'<li><a href="#{s["key"]}">{esc(s["heading"])}</a></li>' for s in sections)
         extra += '</ul></details>'
@@ -190,15 +216,24 @@ stopifnot(all(c("panels_at", "panels_index") %in% names(formals(zplot))))''')
         extra += markdown(section['lead']) + code(section['code'])
         extra += picture(f'lesson{i+1:02}-{section["key"]}', section['caption'], section['caption'], number)
         extra += markdown(section['after'])
+    aim, names = study[i]
+    related_help = see(" ".join(fn+"()" for fn in names.split()))
+    plot_steps = ""
+    for j, (heading, explanation, body) in enumerate(l[7], 1):
+        if j == len(l[7]):
+            body += "\nprint(fig)"
+        plot_steps += f'<h3 id="step-{j}">{j}. {esc(heading)}</h3>' + markdown(explanation) + code(body)
+    plot_code = "\n".join(body for _, _, body in l[7])
     content=f'''<div class="book"><aside>{side}</aside><article>
 {intro(f'Lesson {i+1:02} of 15   /   '+groups[i//5],title,lead)}{markdown(opening)}{setup}
-<h2>{esc(l[2])}</h2>{markdown(l[3])}{code(l[4] if 'library(zplot)' in l[4] else 'library(zplot)' + chr(10) + l[4])}
-<h2>{esc(l[5])}</h2>{markdown(l[6])}{code(l[7]+chr(10)+'print(fig)')}
+<h2>{esc(l[2])}</h2><p class="fine">Data preparation in R</p>{markdown(l[3])}{code(l[4] if 'library(zplot)' in l[4] else 'library(zplot)' + chr(10) + l[4])}
+<h2>{esc(l[5])}</h2>{markdown(l[6])}{plot_steps}
 {picture(k,l[12],l[12])}{markdown(l[8])}
-<div class="callout"><h3>Do this now</h3>{markdown(l[9])}
+<div class="callout"><h3>Check your result</h3>{markdown(l[9])}
 <details><summary>Compare your answer</summary>{code(l[10])}{markdown(l[11])}</details></div>
+<h3>Related examples in the core reference</h3><p>{esc(aim)}</p><div class="row">{related_help}</div>
 {extra}{download('code/'+k+'.R')}<h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/{tb[i]}.html">Tangled Bank · {tb[i][3:].replace('-',' ').replace('_',' ')}</a></p>
-<div class="row">{see(l[7]+l[4]+''.join(s['code'] for s in sections))}</div>{pager(lesson_list,i)}</article></div>'''
+<div class="row">{see(plot_code+l[4]+''.join(s['code'] for s in sections))}</div>{pager(lesson_list,i)}</article></div>'''
     page('tutorials/'+k+'.html',title,content,'Tutorials')
 page('tutorials/index.html','Tutorials','<article>'+summary+'</article>','Tutorials')
 
@@ -380,7 +415,7 @@ for path in Path('source/manual').glob('*.html'):
 assert set(aliases)==set(exports),set(exports)-set(aliases)
 ref=intro('Reference   /   '+package['version'],'R functions','Check the arguments and defaults for each zplot function. Worked examples show the R code alongside the resulting figures and printed values. The package guide explains how the functions work together, with longer examples.')
 ref+='<p>See <a href="zformat.html">page and slide sizes</a>, <a href="zproof.html">figure proofs</a>, <a href="zstyles.html">drawing styles</a>, <a href="zoutput.html">output settings</a>, <a href="ztex.html">LaTeX maths</a>, <a href="ztexture.html">patterned fills</a> and <a href="../gallery/marker-joins.html">symbol joins</a>.</p>'
-ref+='<a class="button" href="../guide.html">Open the package guide →</a>'+search([],f'Search all {len(exports)} functions')
+ref+='<a class="button" href="../tutorials/index.html#core">Core functions by lesson</a> <a class="button" href="../guide.html">Open the package guide →</a>'+search([],f'Search all {len(exports)} functions')
 for path in Path("reference").glob("z*.html"):
     if path.stem not in exports:
         path.unlink()
@@ -398,7 +433,12 @@ for name in exports:
         if f'id="{anchor}"' in content:
             jumps.append(f'<a href="#{anchor}">{heading}</a>')
     shortcuts = '<div class="row fine">' + ''.join(jumps) + '</div>'
-    related=''
+    related = ""
+    for n, lesson in enumerate(lessons, 1):
+        for j, (heading, _, body) in enumerate(lesson[7], 1):
+            if name in functions(body):
+                related += f'<li><a href="../tutorials/t{n:02}.html#step-{j}">Lesson {n} · {esc(heading)}</a></li>'
+                break
     for e in entries:
         key=e['key']
         if name in functions(Path(f'code/{key}.R').read_text()):
@@ -418,7 +458,7 @@ for name in exports:
         related += '<li><a href="../gallery/latex-maths.html">Write LaTeX maths in a tidal graph</a></li>'
     if name in ('ztexture','zdistribution','zgroups','zmark'):
         related += '<li><a href="../gallery/texture-fills.html">Compare patterned symbols, bars and boxes</a></li>'
-    if name in ('zlabel', 'zmark', 'zaxes', 'zfigure', 'zplot_annotations'):
+    if name in ('zlabel', 'zmark', 'zaxes', 'zfigure', 'zlabels'):
         related += '<li><a href="../gallery/math-labels.html">Set scientific labels and units</a></li>'
     if name in ('zmark', 'zstrokes', 'zstyle', 'zroute', 'zstream', 'zvectors', 'zfigure'):
         related += '<li><a href="../strokes.html">Try arrowheads, direction marks and stroke weights</a></li>'
@@ -435,15 +475,7 @@ for name in exports:
     if name in ('zstrokes', 'zstyle', 'zmark', 'zfigure', 'zplot', 'zbasemap', 'zvectors'):
         related += '<li><a href="../gallery/stroke-profiles.html">Compare stroke weights on a series and a map</a></li>'
     if name == 'zplot':
-        groups = [key for key in exports if key.startswith("zplot_")]
-        links = ' · '.join(f'<a href="{key}.html">{key[6:]}</a>' for key in groups)
-        content = ('<p class="callout"><a href="../guide.html#reuse-plot-settings">Reuse plot settings</a><br>' +
-                   links + '</p>' + content)
-    if name.startswith('zplot_'):
-        related += ('<li><a href="zplot.html">All zplot() arguments</a></li>'
-                    '<li><a href="../guide.html#reuse-plot-settings">Reuse plot settings</a></li>'
-                    '<li><a href="../tutorials/t03.html#comparisons">Compare stations in Lesson 3</a></li>')
-    if name == 'zplot':
+        content = '<p class="callout"><a href="../guide.html#reuse-plot-settings">Reuse plot settings with named R lists</a></p>' + content
         related += f'<li><a href="../tutorials/t03.html#comparisons">Compare station records and profiles in Lesson 3 ({package["version"]})</a></li>'
     if related: related='<h3>Worked examples</h3><ul>'+related+'</ul>'
     page(f'reference/{name}.html',name+'()',f'<article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>{name}()</h1><p class="lead">{title}</p>{shortcuts}{content}{related}</article>','Reference')

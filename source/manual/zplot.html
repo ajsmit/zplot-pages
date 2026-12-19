@@ -20,7 +20,14 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p><code>zplot()</code> draws measurements from two vectors, a table or a gridded array.
+<p><code>zplot()</code> makes a complete panel from vectors, tables or gridded arrays.
+Print the result directly or save with <code><a href="zsave.html">zsave()</a></code>. Axes, symbols and
+applicable guides have defaults. Pipe the panel into <code><a href="zmark.html">zmark()</a></code> to
+style observations or add marks and <code><a href="zaxes.html">zaxes()</a></code> to change the axes.
+Set a title or axis label with <code><a href="zlabels.html">zlabels()</a></code>.
+Draw a matrix, raster or two-dimensional slice directly. The displayed
+cells retain the source measurements. For a projected view use <code><a href="zmap.html">zmap()</a></code>.
+To estimate values between scattered stations, use <code><a href="zgrid.html">zgrid()</a></code>.
 Arrays are subset by their coordinates with <code>at</code> and <code>index</code>. Tables and
 vectors are split by categories with <code>group</code>. <code>layout</code> decides whether the
 selected series share one set of axes or occupy separate panels.
@@ -37,7 +44,7 @@ selected series share one set of axes or occupy separate panels.
   coords = NULL,
   at = list(),
   index = list(),
-  type = c("auto", "line", "scatter", "field"),
+  type = c("auto", "line", "scatter", "field", "step"),
   group = NULL,
   ...,
   panels_at = NULL,
@@ -58,7 +65,10 @@ selected series share one set of axes or occupy separate panels.
 <tr><td><code id="data">data</code></td>
 <td>
 <p>Numeric vector, data frame, array, rzarr field or dataset,
-local NetCDF file, local Zarr directory, terra SpatRaster or stars grid.
+local NetCDF file, local Zarr directory, terra SpatRaster, stars grid
+or raster path (tif, tiff, grd, asc, vrt or img). For other GDAL formats
+pass <code>terra::rast(file, guessCRS = FALSE)</code>. Use <code><a href="zmap_data.html">zmap_data()</a></code> to attach
+a source record or supply a missing reference system for a GeoTIFF.
 A raster supplies cell edges, units and the reference system. Layers with
 distinct times give a <code>time</code> dimension. Other layers give a <code>layer</code> dimension.</p>
 </td></tr>
@@ -97,7 +107,7 @@ path and <code>variable</code> directly. Magnitudes must be below 2^53.</p>
 </td></tr>
 <tr><td><code id="type">type</code></td>
 <td>
-<p><code>"auto"</code>, <code>"line"</code>, <code>"scatter"</code> or <code>"field"</code>. See the section
+<p><code>"auto"</code>, <code>"line"</code>, <code>"scatter"</code>, <code>"field"</code> or <code>"step"</code>. See the section
 on what each type draws.</p>
 </td></tr>
 <tr><td><code id="group">group</code></td>
@@ -112,7 +122,7 @@ section on categories.</p>
 <td>
 <p>Individual settings such as <code>cmap</code>, <code>title</code>, <code>contours</code> or
 <code>ncol</code>. You can combine these with the groups below. Specify each
-setting once. Each group accepts a named list or the corresponding helper.</p>
+setting once. Each group accepts a named list.</p>
 </td></tr>
 <tr><td><code id="panels_at">panels_at</code>, <code id="panels_index">panels_index</code></td>
 <td>
@@ -128,29 +138,27 @@ An optional <code>site</code> column gives the default titles.</p>
 </td></tr>
 <tr><td><code id="appearance">appearance</code></td>
 <td>
-<p>Font family, series colours, contours and stroke weights.
-See <code><a href="zplot_appearance.html">zplot_appearance()</a></code>.</p>
+<p>Font family, series colours, contours and stroke weights.</p>
 </td></tr>
 <tr><td><code id="scales">scales</code></td>
 <td>
 <p>Colour palette and limits, measurement units and symbol
-sizes. See <code><a href="zplot_scales.html">zplot_scales()</a></code>.</p>
+sizes.</p>
 </td></tr>
 <tr><td><code id="annotations">annotations</code></td>
 <td>
-<p>Titles, axis labels and reference lines.
-See <code><a href="zplot_annotations.html">zplot_annotations()</a></code>.</p>
+<p>Titles, axis labels and reference lines.</p>
 </td></tr>
 <tr><td><code id="layout">layout</code></td>
 <td>
 <p><code>"panels"</code> for one panel per selection or category, or
-<code>"overlay"</code> for one set of axes. A named list or <code><a href="zplot_layout.html">zplot_layout()</a></code> adds
+<code>"overlay"</code> for one set of axes. A named list adds
 the settings for aspect, shared axes and station maps.</p>
 </td></tr>
 <tr><td><code id="sampling">sampling</code></td>
 <td>
 <p>Grid resolution, interpolation, time gaps and station
-tolerance. See <code><a href="zplot_sampling.html">zplot_sampling()</a></code>.</p>
+tolerance.</p>
 </td></tr>
 </table>
 
@@ -430,6 +438,11 @@ projected WGS84 <code><a href="zbasemap.html">zbasemap()</a></code>.
 
 
 <ul>
+<li> <p><code>"step"</code> takes increasing bin edges and one value per interval. A missing
+value leaves a gap. For cumulative probabilities estimated from individual
+measurements use <code><a href="zdistribution.html">zdistribution()</a></code> with <code>type = "empirical"</code>.
+</p>
+</li>
 <li> <p><code>"line"</code> joins the observations of each series with straight segments,
 in the order given. Rows of a table are joined in row order within each
 group, so sort the rows by the horizontal coordinate for a line that
@@ -464,18 +477,252 @@ offset symbols in a crowded scatter plot.
 </p>
 <p><code>zplot()</code> does not draw bars, histograms, densities, box plots or violins.
 Use <code><a href="zdistribution.html">zdistribution()</a></code> for those graphs. Use <code><a href="zestimates.html">zestimates()</a></code> for group means
-with spread or sampling uncertainty, <code><a href="zinterval.html">zinterval()</a></code> for intervals, steps
+with spread or sampling uncertainty, <code><a href="zinterval.html">zinterval()</a></code> for intervals
 and events, <code><a href="zfit.html">zfit()</a></code> for a fitted line with uncertainty, <code><a href="zribbon.html">zribbon()</a></code> for
-an interval around a series and <code><a href="zbins.html">zbins()</a></code> for counts of paired
+an interval around a series and <code><a href="zreduce.html">zreduce()</a></code> for counts of paired
 observations in tiles or hexagons. Use <code><a href="zmap.html">zmap()</a></code> for a projected map and
 <code><a href="zpolar.html">zpolar()</a></code> for polar axes. Use <code><a href="zmark.html">zmark()</a></code> to add observations, paths or
 text to a panel.
 </p>
 
 
+<h3>Appearance settings</h3>
+
+
+<dl>
+<dt><code>style</code></dt><dd><p>Drawing style from <code><a href="zstyles.html">zstyles()</a></code>. New panels use the option
+<code>zplot.style</code>, which defaults to <code>"Navy"</code>.</p>
+</dd>
+<dt><code>colour</code></dt><dd><p>Colours for groups or a single series. A vector named by
+group assigns each colour to its group, and <code>colours</code> in <code><a href="zgroups.html">zgroups()</a></code>
+changes the same setting on an existing panel. By default the colours
+follow the drawing style.</p>
+</dd>
+<dt><code>family</code></dt><dd><p>Font family for a new panel. Use <code>"serif"</code> or <code>"sans"</code>, or
+an installed font name. Set <code>options(zplot.family = "serif")</code> in your
+.Rprofile for a personal default. Engraved uses serif type. The other designs use sans serif.</p>
+</dd>
+<dt><code>grid</code></dt><dd><p>Show or hide gridlines at labelled ticks. Omit for automatic
+selection, which is the default.</p>
+</dd>
+<dt><code>strokes</code></dt><dd><p>A weight name or a specification from <code><a href="zstrokes.html">zstrokes()</a></code>. New panels
+use the zplot.strokes option by default.</p>
+</dd>
+<dt><code>contours</code></dt><dd><p>Optional vector of distinct contour levels in data units.
+By default a field has no contours.</p>
+</dd>
+<dt><code>index_contours</code></dt><dd><p>A subset of <code>contours</code> to emphasise with heavier
+lines and automatic labels. Intermediate contours stay unlabelled.</p>
+</dd>
+<dt><code>contour_labels</code></dt><dd><p>Use <code>TRUE</code> for numeric labels on index contours or
+all levels when no index levels are specified. Use <code>FALSE</code> to hide labels.
+Automatic labels use enough digits to distinguish adjacent levels.
+<code><a href="zconvert.html">zconvert()</a></code> recalculates automatic labels and preserves supplied text.
+To override the automatic selection, supply one
+string per level or a function that converts the levels to strings for
+custom labels. Use an empty string or <code>NA_character_</code> to skip a level.
+By default each continuous line receives at most one label. Use
+<code><a href="zrelief.html">zrelief()</a></code> for curved or repeated labels. Short, sharply curved
+or closely spaced lines may have no suitable position. The default is
+<code>TRUE</code> with <code>index_contours</code> and <code>FALSE</code> without index levels.</p>
+</dd>
+<dt><code>contour_colour</code></dt><dd><p>One colour for the lines and their labels, or one
+colour per level in the order given by <code>contours</code>. The default is white
+(<code>"#FFFFFFF0"</code>), or dark ink for a level over a pale fill.</p>
+</dd>
+<dt><code>contour_size</code></dt><dd><p>Contour label size in points, by default 8.</p>
+</dd>
+<dt><code>contour_width_mm</code>, <code>index_width_mm</code></dt><dd><p>Line widths in mm for ordinary
+contours and index contours, respectively. With standard strokes the
+defaults are 0.29 mm for ordinary contours (0.16 mm when index contours
+are present) and 0.40 mm for index contours.</p>
+</dd>
+<dt><code>contour_width</code>, <code>index_width</code></dt><dd><p>Earlier names for the widths, in points of
+1/96 inch. They still work, with a warning.</p>
+</dd>
+</dl>
+
+
+
+<h3>Scales settings</h3>
+
+
+<dl>
+<dt><code>cmap</code></dt><dd><p>A zplot palette (thermal, tide, anomaly or forest), HCL palette
+name, colour vector or palette function. The default is the HCL palette
+<code>"Viridis"</code>.</p>
+</dd>
+<dt><code>limits</code></dt><dd><p>Increasing pair of colour limits. Values outside use end colours.
+By default the limits are the range of the finite measurements.</p>
+</dd>
+<dt><code>missing</code></dt><dd><p>Colour for missing cells or measurements on points, by
+default the pale grey <code>"#E4E9EC"</code>.</p>
+</dd>
+<dt><code>bands</code></dt><dd><p>Optional increasing vector of cut points for filled contours,
+or TRUE for eight bands. See <code><a href="zbands.html">zbands()</a></code> for colours and interval widths.
+By default the colour scale is continuous.</p>
+</dd>
+<dt><code>units</code></dt><dd><p>Declare missing measurement units, e.g. <code>"K"</code> or <code>"1"</code> for
+dimensionless values. Convert measurements before changing units. The
+units belong to the field, to the measurement axis of a line or scatter
+series (y, or x for a vertical profile), or to <code>colour_by</code>. The title of
+that quantity shows the declared units, also when <code>label</code>, <code>xlab</code> or
+<code>ylab</code> gives the title. A title that names the unit or ends with a unit
+in brackets stays as written.</p>
+</dd>
+<dt><code>colour_by</code></dt><dd><p>Optional numeric column or measurement vector for scatter colours.</p>
+</dd>
+<dt><code>scale</code></dt><dd><p>Field defining the scatter scale in place of <code>cmap</code>, <code>limits</code> and <code>missing</code>.</p>
+</dd>
+<dt><code>size_by</code></dt><dd><p>Optional column or numeric vector for symbol area in a scatter plot.</p>
+</dd>
+<dt><code>size_max</code></dt><dd><p>Maximum value for the area scale, by default the largest
+finite value of <code>size_by</code>. A value equal to <code>size_max</code> has a diameter of
+4 mm, and the area of a symbol is proportional to its value. With
+<code>size_max</code> above the largest value, every symbol is smaller than 4 mm.</p>
+</dd>
+<dt><code>group_order</code></dt><dd><p>Use factor levels (<code>"levels"</code>, the default) or the
+order of first appearance (<code>"appearance"</code>).</p>
+</dd>
+</dl>
+
+
+
+<h3>Annotations settings</h3>
+
+
+<dl>
+<dt><code>title</code>, <code>xlab</code>, <code>ylab</code>, <code>label</code></dt><dd><p>Plot or figure title, axis titles and colour bar title.</p>
+</dd>
+<dt><code>reference</code></dt><dd><p>Finite reference values on the measurement axis. Lines
+run horizontally on time series and vertically on depth profiles. Each
+line is dashed in the colour <code>"#566B7C"</code>, a preset that marks a
+reference value apart from the data. <code><a href="zreference.html">zreference()</a></code> draws a solid line in
+the default ink of <code><a href="zmark.html">zmark()</a></code>, and
+<code>zreference(p, value, colour = "#566B7C", linetype = 2)</code> gives the same
+horizontal line as <code>reference = value</code>.</p>
+</dd>
+<dt><code>titles</code></dt><dd><p>One heading per selection or a column in <code>locations</code>. Use
+distinct headings for the legend when overlaying series.</p>
+</dd>
+<dt><code>subtitle</code>, <code>caption</code>, <code>source</code></dt><dd><p>Subheading, caption and right-aligned data credit. See <code><a href="zlabels.html">zlabels()</a></code>.</p>
+</dd>
+</dl>
+
+
+
+<h3>Layout settings</h3>
+
+
+<dl>
+<dt><code>mode</code></dt><dd><p>Draw series in separate panels (<code>"panels"</code>) or on one set of
+axes (<code>"overlay"</code>). Sequences in <code>at</code> or <code>index</code> and <code>locations</code> default
+to panels, and <code>group</code> defaults to an overlay. The direct form is
+<code>layout = "overlay"</code>.</p>
+</dd>
+<dt><code>nrow</code></dt><dd><p>Occupied rows for a single panel dimension or paired locations.
+Use instead of <code>ncol</code>.</p>
+</dd>
+<dt><code>ncol</code></dt><dd><p>Number of columns for comparisons (default 2).</p>
+</dd>
+<dt><code>share</code></dt><dd><p>Fields share their colour bar by default. Use <code>FALSE</code> for
+separate scales. Series share both axes by default. For separate panels
+use <code>"both"</code>, <code>"x"</code>, <code>"y"</code> or <code>"none"</code>. For two-way table layouts, &quot;row&quot; shares y limits within rows and &quot;column&quot; shares x limits within columns.</p>
+</dd>
+<dt><code>inner</code></dt><dd><p>Repeat tick labels and axis titles on shared interior axes.
+By default each shared axis has one title. Gridlines remain visible
+across panels unless you turn the grid off.</p>
+</dd>
+<dt><code>locator</code></dt><dd><p>Use <code>TRUE</code> to append a station map (requires sf and maps)
+or supply a projected WGS84 <code><a href="zbasemap.html">zbasemap()</a></code>.</p>
+</dd>
+<dt><code>aspect</code></dt><dd><p><code>"auto"</code> (the default) or <code>"equal"</code>. With <code>"auto"</code>, a
+longitude-latitude map takes the width of a degree of longitude from its
+central latitude, and a field or series on other coordinates fills the
+available space. With <code>"equal"</code>, one unit has the same length on both
+axes. A longitude-latitude map then has equal lengths per degree, and a
+field on a Cartesian grid, such as distances in km, keeps square cells
+square. Projected maps always preserve equal lengths per projected unit.</p>
+</dd>
+<dt><code>rows</code>, <code>columns</code></dt><dd><p>Two distinct column names of a data frame.
+Use <code>layout = list(rows = "site", columns = "season")</code> to draw one
+panel per combination. Empty combinations remain visible. Use
+<code>group</code> to distinguish series within each panel.</p>
+</dd>
+</dl>
+
+
+
+<h3>Sampling settings</h3>
+
+
+<dl>
+<dt><code>sample</code></dt><dd><p>Optional named maximum cell counts for a field preview,
+e.g. <code>c(lat = 400, lon = 800)</code>. Each consecutive group contributes its
+middle source cell (lower coordinate for even sizes). Limits and contours
+use sampled values. Narrow features and extrema may disappear.
+A single unnamed number is a total cell budget for the two varying axes,
+e.g. <code>sample = 800 * 600</code> for a panel about 800 by 600 pixels. Both axes
+shrink by a common factor before rounding to whole cells. On narrow
+grids the aspect can change. Successive strides can differ by one cell.
+Selection still
+happens before reading, and <code>provenance$index</code> and <code>provenance$sample</code>
+record the retained source indices, sizes, budget and summary.</p>
+</dd>
+<dt><code>summary</code></dt><dd><p>With sample, use the central cell (<code>"centre"</code>, the default)
+or aggregate all valid cells in each bin by <code>"mean"</code>, <code>"min"</code> or
+<code>"max"</code>. Aggregates retain valid counts.</p>
+</dd>
+<dt><code>interpolate</code></dt><dd><p>Display native cells (<code>"native"</code>, the default), the nearest centre (<code>"nearest"</code>),
+or use <code>"bilinear"</code> or bounded Hermite <code>"cubic"</code> to interpolate
+continuous measurements before assigning colours. Cell centres determine
+the weights. At outer edges and time gaps the nearest centre on that axis
+sets the value. Incomplete neighbourhoods retain the native cell value.
+Limits, contours and conditions always use the selected measurements.
+Use native cells for categories, flags and significance tests.</p>
+</dd>
+<dt><code>time_step</code></dt><dd><p>Optional sampling interval for a time axis without
+recorded bounds. Use a positive duration from <code>as.difftime()</code>, or a number
+in days for dates, seconds for date-times and axis units for numeric time.
+Field intervals are centred on the observations. Longer gaps stay blank
+and interrupt lines. Missing field values use the <code>missing</code> colour.
+Without bounds or a step, fields use midpoints and lines join adjacent
+observations. Use explicit bounds for unequal sampling durations.</p>
+</dd>
+<dt><code>tolerance</code></dt><dd><p>For repeated geographic selections, choose the nearest
+centre within this many degrees on each axis. Ties raise an error.
+Zero requires exact equality. The default allows grid rounding.</p>
+</dd>
+<dt><code>max_cells</code></dt><dd><p>Maximum number of values retained for one panel, by
+default 20 million (<code>2e7</code>).</p>
+</dd>
+<dt><code>block_cells</code></dt><dd><p>Maximum number of field values per rectangular read,
+by default one million (<code>1e6</code>).
+For progress or cancellation set option zplot.progress to a function
+of the current block number, total block count and source indices.
+Returning FALSE cancels before fetching the block.
+Coordinate vectors, storage chunks and calculations inside the source
+can require additional memory. The retained panel must fit in memory.</p>
+</dd>
+<dt><code>reduce</code></dt><dd><p>Combine one dimension before plotting, as in
+<code>list(time = "mean")</code>. Choose <code>"mean"</code>, <code>"sum"</code>, <code>"min"</code> or <code>"max"</code>. A longer
+form adds weights and a minimum fraction of valid weight, for example
+<code>list(time = list("mean", weights = "bounds", support = 0.8))</code>. Supply one
+weight per selected position, or <code>"bounds"</code> to weight by the recorded
+interval of each position. The default support is 0.5. A weighted mean
+divides by the weights of finite values. The source is read in blocks.
+Counts, coverage and the coordinates remain in <code>reduction</code>.</p>
+</dd>
+</dl>
+
+
+
 <h3>See Also</h3>
 
-<p>Check the selection with <code><a href="zinspect.html">zinspect()</a></code>, supply coordinates with <code><a href="zcoord.html">zcoord()</a></code> or
+<p>For scattered observations use <code><a href="zgrid.html">zgrid()</a></code> to estimate values between
+stations or <code><a href="zreduce.html">zreduce()</a></code> to summarise observations within bins.
+Use <code><a href="zmissing.html">zmissing()</a></code> for gaps and <code><a href="zstipple.html">zstipple()</a></code> for a supplied logical mask.
+Check the selection with <code><a href="zinspect.html">zinspect()</a></code>, supply coordinates with <code><a href="zcoord.html">zcoord()</a></code> or
 choose a nearby value with <code><a href="znear.html">znear()</a></code>. Use <code><a href="zmap.html">zmap()</a></code> for projected fields,
 <code><a href="zmesh.html">zmesh()</a></code> for irregular cells and <code><a href="ztransect.html">ztransect()</a></code> for a path through a field.
 Add observations with <code><a href="zmark.html">zmark()</a></code>, combine panels with <code><a href="zfigure.html">zfigure()</a></code> and export
@@ -491,16 +738,29 @@ zplot(1:20, sqrt(1:20), type = "line", group = rep(c("odd", "even"), 10))
 
 # A table: columns by name, categories on one set of axes or in panels
 zplot(iris, "Sepal.Length", "Petal.Length", group = "Species")
+p &lt;- zplot(cars, "speed", "dist")
+p
+p |&gt; zmark(pch = 22, fill = "white") |&gt; zaxes(xticks = seq(5, 25, 5))
 zplot(iris, "Sepal.Length", "Petal.Length", group = "Species", layout = "panels")
 trees &lt;- data.frame(Orange)
 trees$half &lt;- ifelse(trees$Tree %in% c("1", "2", "3"), "Trees 1 to 3", "Trees 4 and 5")
 zplot(trees, "age", "circumference", group = c("half", "Tree"),
       layout = "panels", type = "line", ncol = 1)
 
+# One rate per interval, with the gap from hour 2 to hour 4 left blank.
+zplot(c(0, 2, 4, 7), c(3, NA, 5), type = "step", xlab = "Hour")
+
+# Plot prepared values. Use text coordinates for numeric station identifiers.
+rates &lt;- matrix(c(0, 3, 2, 2, NA, NA), 2)
+zplot(rates, coords = list(sensor = c("A", "B"), station = c("30", "20", "10")),
+      label = "Rate per hour") |&gt; zmissing(label = "No survey")
+
+zplot(CO2, "conc", "uptake", layout = list(rows = "Type", columns = "Treatment"))
+
 # A matrix is a field
 zplot(volcano, label = "Elevation (m)", contours = c(120, 150, 180),
       contour_labels = TRUE)
-elevation &lt;- zplot_scales(cmap = "forest", limits = c(90, 200))
+elevation &lt;- list(cmap = "forest", limits = c(90, 200))
 zplot(volcano, scales = elevation, label = "Elevation (m)")
 
 # An array with coordinates
@@ -531,7 +791,7 @@ zplot(a, coords = axes, locations = sites)
 zplot(a, coords = axes, locations = sites, layout = "overlay")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

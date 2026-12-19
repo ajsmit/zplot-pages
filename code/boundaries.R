@@ -22,7 +22,7 @@ a <- zcartography(conic,
   labels = "degrees", interval = 1, frame = "graduated",
   sides = all_sides
 )
-b <- zcartography(zrotate(zedit(conic, title = "B   Map rotated by 20 degrees"), 20),
+b <- zcartography(zrotate(zlabels(conic, title = "B   Map rotated by 20 degrees"), 20),
   labels = "degrees", interval = 1, frame = "graduated"
 )
 

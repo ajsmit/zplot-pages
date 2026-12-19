@@ -13,7 +13,7 @@ panel <- function(heading, family, direction, mirror) {
   zplot(trees, "age", "circumference",
     type = "line", group = "id",
     xlab = "Age (days)", ylab = "Trunk circumference (mm)", title = heading,
-    appearance = zplot_appearance(family = family, strokes = strokes)
+    appearance = list(family = family, strokes = strokes)
   ) |>
     zgroups(colours, symbols = c(5, 0, 8), markers = TRUE) |>
     zaxes(

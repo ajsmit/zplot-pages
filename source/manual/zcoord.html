@@ -95,11 +95,16 @@ when cell corners vary in two dimensions.
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>level &lt;- zcoord(c(5, 20, 60), "m", "depth", bounds = c(0, 10, 30, 90))
-zplot(matrix(1:12, 3), coords = list(level = level, lon = 10:13))
+<pre><code class='language-R'># The deepest sample represents a thicker interval than the shallowest.
+depth &lt;- zcoord(c(5, 20, 60), "m", "depth", bounds = c(0, 10, 30, 90))
+axes &lt;- list(level = depth, lon = 10:13)
+a &lt;- matrix(1:12, 3)
+zplot(a, coords = axes)
+zplot(a, coords = axes, at = list(level = 20))
+a[2, ]
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

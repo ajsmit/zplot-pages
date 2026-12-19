@@ -16,12 +16,12 @@ a <- zinterval(
   title = "Asymmetric intervals"
 ) |>
   # Add a curve, a diagonal line and a dashed vertical line
-  zcurve(function(x) x + 0.2 * sin(3 * x), colour = "#BC4337") |>
+  zreference(fun = function(x) x + 0.2 * sin(3 * x), colour = "#BC4337") |>
   zreference(vertical = 3, lty = 3)
 
 # Steps of unequal width, with one missing value
-b <- zstairs(
-  breaks = c(0, 1, 2, 3, 5, 7, 8),
+b <- zplot(
+  type = "step", data = c(0, 1, 2, 3, 5, 7, 8),
   y = c(2, 3, NA, 2, 1, 5),
   title = "Irregular sampling"
 )

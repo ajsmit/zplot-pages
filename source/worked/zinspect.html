@@ -1,6 +1,20 @@
-<pre><code class='language-R'>zinspect(volcano, at = list(x = c(8, 30)), sample = c(y = 20))</code></pre>
+<pre><code class='language-R'>window &lt;- list(x = c(8, 30))
+zinspect(volcano, at = window)</code></pre>
+<pre class='output'><code>R array Value (float64) units unspecified
+Axis               Source   Selected   Retained   Coordinates and units
+y                      87         87         87   1 to 87
+x                      61         23         23   8 to 30
+Rectangular reads 1   Values requested 2001   Estimated uncompressed bytes 16008</code></pre>
+<pre><code class='language-R'># Keep the same columns and reduce the number of rows.
+preview &lt;- c(y = 20)
+zinspect(volcano, at = window, sample = preview)</code></pre>
 <pre class='output'><code>R array Value (float64) units unspecified
 Axis               Source   Selected   Retained   Coordinates and units
 y                      87         87         20   2 to 85
 x                      61         23         23   8 to 30
 Rectangular reads 1   Values requested 1932   Estimated uncompressed bytes 15456</code></pre>
+<pre><code class='language-R'>hill &lt;- zplot(volcano, at = window, sample = preview)
+hill</code></pre>
+<figure><a href="../img/reference/zinspect-1.png"><img src="../img/reference/zinspect-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zinspect."></a></figure>
+<pre><code class='language-R'>zdescribe(hill)$views[[1]]$provenance$index$x</code></pre>
+<pre class='output'><code> [1]  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30</code></pre>

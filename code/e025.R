@@ -8,6 +8,6 @@ library(zplot)
 x <- iris$Petal.Length
 y <- iris$Petal.Width
 g <- iris$Species
-fig <- zdistribution(x, "violin", g, trim = TRUE, raw = TRUE, title = "Petal length by species (cm)")
+fig <- zdistribution(x,"violin",g,trim=TRUE,raw=TRUE,title="Petal length by species (cm)")
 
 zsave(fig, "e025.png", 124, 96, dpi = 225)

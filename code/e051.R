@@ -6,8 +6,8 @@
 # the north.
 library(zplot)
 set.seed(53)
-speed <- rgamma(400, shape = 2, scale = 2)
-bearing <- (rnorm(400, 355, 32)) %% 360
-fig <- zrose(speed, bearing, breaks = c(0, 2, 4, 8, Inf), sectors = 12)
+speed <- rgamma(400,shape=2,scale=2)
+bearing <- (rnorm(400,355,32))%%360
+fig <- zrose(speed,bearing,breaks=c(0,2,4,8,Inf),sectors=12)
 
 zsave(fig, "e051.png", 124, 96, dpi = 225)

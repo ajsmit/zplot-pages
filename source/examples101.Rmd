@@ -35,7 +35,7 @@ fig <- zcamera(zsurface(h,x,y,values=s$z,label="Slope (degrees)"),exaggeration=2
 ## e068 | Earth science | Two views of one relief model | Part of a three-dimensional surface is always hidden from view. We draw the hill from two opposite directions and keep the vertical scale the same. What can you see in one panel that is hidden in the other?
 @hill
 scene <- zsurface(h,x,y,wire=TRUE,label="Elevation (m)")
-fig <- zmosaic(zcamera(scene,azimuth=45,exaggeration=2),zcamera(scene,azimuth=225,exaggeration=2),ncol=2)
+fig <- zlayout(zcamera(scene,azimuth=45,exaggeration=2),zcamera(scene,azimuth=225,exaggeration=2),ncol=2)
 ## e069 | Earth science | Strikes and dips | Geologists describe a tilted layer of rock with two angles. The strike is the direction of a horizontal line on the layer, and the dip is the angle at which the layer slopes down. The numbers beside these three simulated measurements give the dip.
 @hill
 fig <- zsymbol(a,c(120,310,480),c(230,500,620),"bedding",size=6,strike=c(30,75,120),dip=c(15,30,55),colour="white")
@@ -66,7 +66,7 @@ fig <- zternary(part[rowSums(part)>0,],normalise=TRUE)
 j <- order(g)
 mat <- t(ab[j,i])
 colnames(mat) <- NULL
-fig <- zabundance(mat)
+fig <- zplot(unname(mat), label="Score", xlab="Site in management order", ylab="Species index")
 print(j)
 ## e075 | Ecology | Co-occurrence in a presence matrix | How often do two species occur at the same site? We change the scores to presence or absence, and then count the shared sites for every pair. The diagonal gives the number of sites for each species. Species that occur together do not necessarily interact.
 @eco
@@ -81,7 +81,12 @@ fig <- ztree(ape::as.phylo(hc),title="Dune vegetation sites")
 set.seed(3)
 a <- matrix(rpois(48,2),4,dimnames=list(LETTERS[1:4],NULL))
 effort <- c(0,2,1,2,1,2,0,1,1,1,2,1)
-fig <- zabundance(a,effort,below=a==1)
+# Prepare rates in base R. Stations with zero effort remain unsampled.
+rate <- sweep(unname(a), 2, replace(effort, effort == 0, NA_real_), "/")
+low <- a == 1 & is.finite(rate)
+# Draw the figure with zplot.
+fig <- zplot(rate, label="Count per unit effort", xlab="Station", ylab="Species index") |>
+    zstipple(unname(low), "Count of one", by_position=TRUE)
 ## e078 | Ecology | Mixing two sediment sources | Suppose that the sediment in an estuary is a mixture from two sources. Each mixture consists of sand, silt and clay, and all the possible mixtures lie on a straight line between the sources. The code confirms that the three fractions add up to one.
 f <- seq(0,1,.1)
 a <- outer(f,c(.7,.2,.1))+outer(1-f,c(.1,.3,.6))
@@ -118,7 +123,7 @@ fig <- zplot(p$z-q$z,coords=list(lat=p$y,lon=p$x),label="Difference (K)")
 fig <- zplot(file,variable="temperature",index=list(lon=2,lat=3),contours=c(285,290),contour_labels=TRUE,cmap="thermal",label="Potential temperature (K)")
 ## e084 | Ocean and air | Two views of a coastal front | Did the Angola–Benguela front move during November 2019? We draw the first and last days with the same colour scale and the same 20 °C contour. Two dates show a change in position, but they cannot show what happened on the days between.
 @ostia
-fig <- zplot(sst,panels_at=list(time=as.Date(c("2019-11-01","2019-11-30"))),ncol=2,contours=20,cmap="thermal",limits=c(16,28))
+fig <- zplot(sst,at=list(time=as.list(as.Date(c("2019-11-01","2019-11-30")))),ncol=2,contours=20,cmap="thermal",limits=c(16,28))
 ## e085 | Ocean and air | A section with a coverage gap | We remove five days from an OSTIA time section to see how a gap should look. The hatching marks the missing days, so they cannot be confused with cold water. The original data are complete.
 @ostia
 p <- zplot(sst,index=list(lon=30),cmap="thermal")
@@ -163,7 +168,7 @@ fig <- zvolume(v,u,u,u,slices=list(x=15,y=15,z=15),limits=c(0,1),label="Concentr
 ## e092 | Composition and space | Threshold sensitivity in three dimensions | The size of an object can depend on our choice of threshold. We draw the same simulated body at concentrations of 0.2 and 0.6, with the same camera position. Which threshold would you choose, and how would you justify the choice?
 @body
 f <- function(k) zvolume(v,u,u,u,type="iso",level=k,lighting=TRUE,limits=c(0,1),title=paste("Level",k))
-fig <- zmosaic(f(.2),f(.6),ncol=2)
+fig <- zlayout(f(.2),f(.6),ncol=2)
 ## e093 | Composition and space | Occupied volume | To estimate a volume, we count the cells above a threshold and multiply by the volume of one cell. The blocks in the figure are the cells that we counted. At a threshold of 0.35, the estimate is 3.2 cubic units.
 @body
 print(sum(v>.35)*diff(u)[1]^3)
@@ -185,16 +190,16 @@ d <- iris
 d$site <- factor(ifelse(d$Species=="setosa","Upper","Lower"),levels=c("Upper","Lower","Absent"))
 
 # Draw the figure (zplot)
-fig <- zfacet(d,"Sepal.Length","Petal.Length","site",group="Species",ncol=2)
+fig <- zplot(d,"Sepal.Length","Petal.Length",group=c("site","Species"),layout="panels",inner=TRUE,ncol=2)
 ## e098 | Composition and space | Two measures of spread | Old Faithful has short and long eruptions. The large panel shows how the waiting time is related to the duration of the eruption, and the two small panels show the distribution of each variable. We use zlayout() to give the main relationship more space.
 x <- faithful$eruptions
 y <- faithful$waiting
-fig <- zlayout(c("AB","AC"),A=zplot(x,y,type="scatter",xlab="Duration",ylab="Wait"),B=zempirical(x,xlab="Duration (min)"),C=zempirical(y,xlab="Wait (min)"))
+fig <- zlayout(c("AB","AC"),A=zplot(x,y,type="scatter",xlab="Duration",ylab="Wait"),B=zdistribution(x,"empirical",xlab="Duration (min)"),C=zdistribution(y,"empirical",xlab="Wait (min)"))
 ## e099 | Composition and space | Lightness and contour position | Compare the contour labels over a colour scale and its greyscale equivalent. Check the labels on the darkest and lightest parts of both panels. To convert the entire figure, pass output = zoutput(colour = "monochrome") to zsave().
 p <- zplot(volcano,contours=seq(110,180,10),contour_labels=TRUE,label="Elevation (m)")
 rgb <- col2rgb(p$palette) / 255
 shades <- grey(drop(c(.2126, .7152, .0722) %*% rgb))
-fig <- zmosaic(p, zedit(p, palette = shades), ncol = 2)
+fig <- zlayout(p, zscale(p, cmap = shades), ncol = 2)
 ## e100 | Composition and space | A still from a changing field | An animation cannot be printed, so we sometimes need a single frame. We define a simulated wave for 12 steps and draw step seven. The colour limits are fixed, so a colour has the same meaning in every frame.
 u <- seq(-pi,pi,length.out=80)
 frame <- function(k) zplot(outer(u,u,function(y,x) sin(x+.3*k)*cos(y)),limits=c(-1,1),cmap="anomaly")

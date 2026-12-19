@@ -6,8 +6,7 @@ file <- rzarr::zarr_example_netcdf("profiles")
 dates <- as.Date(c("2020-01-01", "2020-07-01"))
 fig <- zplot(
   file,
-  variable = "temperature", at = list(depth = 5),
-  panels_at = list(time = dates), titles = c("January", "July"),
+  variable = "temperature", at = list(depth = 5, time = as.list(dates)), titles = c("January", "July"),
   nrow = 1, share = "auto", limits = c(284, 296), cmap = "thermal",
   label = "Temperature at 5 m (K)"
 ) |>

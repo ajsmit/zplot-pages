@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><title>R: Summarise observations in rectangular bins</title>
+<!DOCTYPE html><html><head><title>R: Count paired observations or summarise measurements within...</title>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
@@ -16,13 +16,13 @@ function processMathHTML() {
 
 <table style="width: 100%;"><tr><td>zreduce {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
 
-<h2>Summarise observations in rectangular bins</h2>
+<h2>Count paired observations or summarise measurements within bins</h2>
 
 <h3>Description</h3>
 
-<p>Cells include their lower boundaries. The outermost upper boundary
-belongs to the last bin. Coordinates and measurements must be finite
-to contribute. Empty cells are missing even for counts.
+<p>Omit <code>value</code> to count observations. For rectangles supply both sets
+of edges or let zreduce() divide each observed range into equal intervals.
+Use <code><a href="zgrid.html">zgrid()</a></code> to estimate values at unsampled positions.
 </p>
 
 
@@ -35,7 +35,9 @@ to contribute. Empty cells are missing even for counts.
   xb,
   yb,
   stat = c("mean", "sum", "min", "max", "count"),
-  ...
+  ...,
+  bins = 30,
+  hex = FALSE
 )
 </code></pre>
 
@@ -59,18 +61,35 @@ to contribute. Empty cells are missing even for counts.
 <td>
 <p>Field options for <code><a href="zplot.html">zplot()</a></code>.</p>
 </td></tr>
+<tr><td><code id="bins">bins</code></td>
+<td>
+<p>Number of divisions per axis when edges are omitted.</p>
+</td></tr>
+<tr><td><code id="hex">hex</code></td>
+<td>
+<p>Count pairs in a staggered lattice of hexagons. Supply <code>bins</code>
+for the horizontal divisions. Only the panel title can be set in <code>...</code>.</p>
+</td></tr>
 </table>
+
+
+<h3>Details</h3>
+
+<p>Rectangles include their lower boundaries. The outermost upper boundary
+belongs to the last bin. Coordinates and measurements must be finite
+to contribute. Empty cells are missing even for counts.
+</p>
 
 
 <h3>Value</h3>
 
-<p>A field with valid observation counts in count.
+<p>A panel with valid observation counts in <code>count</code> and source bin indices in <code>provenance$bins</code>.
 </p>
 
 
 <h3>See Also</h3>
 
-<p>Compare <code><a href="zbins.html">zbins()</a></code> for observation counts, <code><a href="zgrid.html">zgrid()</a></code> for interpolation and
+<p>Compare <code><a href="zplot.html">zplot()</a></code> for a matrix, <code><a href="zgrid.html">zgrid()</a></code> for interpolation and
 <code><a href="zdense.html">zdense()</a></code> for individual points. Use <code><a href="zregrid.html">zregrid()</a></code> to transfer values between
 existing grids.
 </p>
@@ -78,10 +97,11 @@ existing grids.
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zreduce(1:5, 1:5, 11:15, 0:3*2, 0:3*2)
+<pre><code class='language-R'>zreduce(iris$Sepal.Length, iris$Sepal.Width, hex = TRUE)
+zreduce(1:5, 1:5, 11:15, 0:3*2, 0:3*2)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

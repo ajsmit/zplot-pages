@@ -30,7 +30,7 @@ map <- zmap(
   # Grey for values below the limits and red for values above the limits
   zscale(under = "#333333", over = "#B63F23") |>
   # Raise the values to a power of 0.4 before choosing the colours
-  znorm("power", 0.4)
+  zscale(method = "power", parameter = 0.4)
 
 # The same map with the colour scale on the right
 map_right <- map

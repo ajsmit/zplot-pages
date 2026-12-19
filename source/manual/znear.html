@@ -65,10 +65,16 @@ the selection in <code><a href="zplot.html">zplot()</a></code>. For a path betwe
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zplot(volcano, at = list(x = znear(10.1, 0.2)))
+<pre><code class='language-R'># The tenth column is within 0.2 units of the requested position.
+request &lt;- list(x = znear(10.1, 0.2))
+zinspect(volcano, at = request)
+profile &lt;- zplot(volcano, at = request)
+profile
+# Compare the coordinate selection with a selection by position.
+zplot(volcano, index = list(x = 10))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

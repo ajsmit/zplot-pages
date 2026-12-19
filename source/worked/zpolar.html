@@ -1,2 +1,8 @@
-<pre><code class='language-R'>zpolar(c(0, 90, 180, 270), 1:4)</code></pre>
+<pre><code class='language-R'>east &lt;- c(1, 0, -1)
+north &lt;- c(0, 2, 1)
+# Derive bearings and lengths from the two components.
+zpolar(east = east, north = north)</code></pre>
 <figure><a href="../img/reference/zpolar-1.png"><img src="../img/reference/zpolar-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zpolar."></a></figure>
+<pre><code class='language-R'># Supply bearings directly when the instrument reports directions.
+zpolar(c(0, 90, 180, 270), 1:4)</code></pre>
+<figure><a href="../img/reference/zpolar-2.png"><img src="../img/reference/zpolar-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zpolar."></a></figure>

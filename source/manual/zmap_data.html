@@ -23,7 +23,7 @@ function processMathHTML() {
 <p>Read a GeoTIFF band or GeoPackage vector layer. The source record uses the
 original extent and grid spacing in source coordinates. It includes the
 file name without its directory. Use <code><a href="zmap_sources.html">zmap_sources()</a></code> before or after
-drawing with <code><a href="zgis.html">zgis()</a></code> or <code><a href="zlayer.html">zlayer()</a></code>. Use row indexing to retain attributes
+drawing with <code><a href="zplot.html">zplot()</a></code> or <code><a href="zlayer.html">zlayer()</a></code>. Use row indexing to retain attributes
 when selecting features. External transformations can discard attributes.
 </p>
 
@@ -86,7 +86,7 @@ Conflicting declarations cause an error.</p>
 
 <h3>See Also</h3>
 
-<p>Use <code><a href="zgis.html">zgis()</a></code> for a georeferenced field and <code><a href="zlayer.html">zlayer()</a></code> for vector features.
+<p>Use <code><a href="zplot.html">zplot()</a></code> for a georeferenced field and <code><a href="zlayer.html">zlayer()</a></code> for vector features.
 Compare <code><a href="zosm.html">zosm()</a></code> for OpenStreetMap extracts and <code><a href="zearth_data.html">zearth_data()</a></code> for Natural
 Earth data. Check attribution with <code><a href="zmap_sources.html">zmap_sources()</a></code>. Use <code><a href="zcontrol.html">zcontrol()</a></code> to
 check image control points.
@@ -100,12 +100,12 @@ check image control points.
 depth &lt;- zmap_data("bathymetry.tif", units = "m", date = "2025",
                    attribution = "Survey office")
 zmap_sources(depth)
-zgis(depth)
+zplot(depth)
 
 ## End(Not run)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

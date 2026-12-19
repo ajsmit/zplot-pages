@@ -6,8 +6,13 @@
 # as being below the limit of detection.
 library(zplot)
 set.seed(3)
-a <- matrix(rpois(48, 2), 4, dimnames = list(LETTERS[1:4], NULL))
-effort <- c(0, 2, 1, 2, 1, 2, 0, 1, 1, 1, 2, 1)
-fig <- zabundance(a, effort, below = a == 1)
+a <- matrix(rpois(48,2),4,dimnames=list(LETTERS[1:4],NULL))
+effort <- c(0,2,1,2,1,2,0,1,1,1,2,1)
+# Prepare rates in base R. Stations with zero effort remain unsampled.
+rate <- sweep(unname(a), 2, replace(effort, effort == 0, NA_real_), "/")
+low <- a == 1 & is.finite(rate)
+# Draw the figure with zplot.
+fig <- zplot(rate, label="Count per unit effort", xlab="Station", ylab="Species index") |>
+    zstipple(unname(low), "Count of one", by_position=TRUE)
 
 zsave(fig, "e077.png", 124, 96, dpi = 225)

@@ -174,7 +174,10 @@ with disjoint polygons. For shared contacts use <code><a href="zgeneralise.html"
 </td></tr>
 <tr><td><code id="id">id</code></td>
 <td>
-<p>Stable identifier for editing and profile selection.</p>
+<p>Stable identifier for profile selection and changes to a saved
+layer. Supply <code>data</code> and <code>id</code> together when adding features. Omit <code>data</code>
+and repeat the identifier to change the appearance or visibility of
+the same geometry. Use <code><a href="znames.html">znames()</a></code> for text beside individual features.</p>
 </td></tr>
 <tr><td><code id="feature">feature</code></td>
 <td>
@@ -195,9 +198,10 @@ with disjoint polygons. For shared contacts use <code><a href="zgeneralise.html"
 
 <h3>See Also</h3>
 
-<p>Load features with <code><a href="zmap_data.html">zmap_data()</a></code> or <code><a href="zosm.html">zosm()</a></code>. Add symbols with <code><a href="zsymbol.html">zsymbol()</a></code>
-and labels with <code><a href="znames.html">znames()</a></code>. Compare <code><a href="zmark.html">zmark()</a></code> for individual annotations and
-<code><a href="zedit.html">zedit()</a></code> for changing a layer already drawn. For geographic circles see
+<p>Load features with <code><a href="zmap_data.html">zmap_data()</a></code> or <code><a href="zosm.html">zosm()</a></code>. Use the layer identifier in
+<code><a href="zline.html">zline()</a></code> or <code><a href="zsymbol.html">zsymbol()</a></code> to style an existing feature. Add names
+with <code><a href="znames.html">znames()</a></code>. Compare <code><a href="zmark.html">zmark()</a></code> for individual annotations and
+<code><a href="zlabels.html">zlabels()</a></code> for the panel heading. For geographic circles see
 <code><a href="zcircle.html">zcircle()</a></code>. Use <code><a href="zterminals.html">zterminals()</a></code> for the ends of a connected line.
 </p>
 
@@ -208,11 +212,15 @@ and labels with <code><a href="znames.html">znames()</a></code>. Compare <code><
   p &lt;- zplot(matrix(1:100, 10), coords = list(lat = seq(-37, -36, length.out = 10),
              lon = seq(174, 175, length.out = 10)), cmap = "forest")
   sites &lt;- data.frame(lon = c(174.2, 174.7), lat = c(-36.4, -36.8))
-  zlayer(p, sites, source_crs = 4326, label = "Example stations")
+  survey &lt;- zlayer(p, sites, source_crs = 4326, id = "sites",
+                   label = "Example stations")
+  print(survey)
+  # The same features retain their positions and identifier.
+  zlayer(survey, id = "sites", colour = "navy", size_mm = 3)
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

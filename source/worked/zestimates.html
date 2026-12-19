@@ -1,2 +1,9 @@
-<pre><code class='language-R'>zestimates(iris$Sepal.Width,iris$Species)</code></pre>
+<pre><code class='language-R'>width &lt;- iris$Sepal.Width
+group &lt;- iris$Species
+# Inspect the sample sizes before comparing groups.
+table(group)</code></pre>
+<pre class='output'><code>group
+    setosa versicolor  virginica
+        50         50         50</code></pre>
+<pre><code class='language-R'>zestimates(width, group)</code></pre>
 <figure><a href="../img/reference/zestimates-1.png"><img src="../img/reference/zestimates-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zestimates."></a></figure>

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><title>R: Plot a periodogram, vector phase, correlations or model...</title>
+<!DOCTYPE html><html><head><title>R: Plot a periodogram, correlations or model diagnostics</title>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
@@ -16,23 +16,18 @@ function processMathHTML() {
 
 <table style="width: 100%;"><tr><td>zspectrum {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
 
-<h2>Plot a periodogram, vector phase, correlations or model diagnostics</h2>
+<h2>Plot a periodogram, correlations or model diagnostics</h2>
 
 <h3>Description</h3>
 
-<p>The periodogram uses the positive frequencies and density convention of
-<code>stats::spec.pgram()</code> with no padding or taper. The sampling interval
-determines the frequency scale. Phase is measured clockwise from north.
-Calm vectors have no direction. The correlation matrix uses finite pairs
-separately for each coefficient. Constant columns have undefined correlation.
+<p><code>zcorrelation()</code> calculates Pearson correlations between columns of raw
+observations. For a prepared matrix of coefficients use <code><a href="zplot.html">zplot()</a></code> directly.
 </p>
 
 
 <h3>Usage</h3>
 
 <pre><code class='language-R'>zspectrum(x, interval = 1, unit = "day", detrend = TRUE, title = NULL, ...)
-
-zphase(east, north, title = NULL, ...)
 
 zcorrelation(x, title = NULL, ...)
 
@@ -68,10 +63,6 @@ frame with observations in rows for correlations.</p>
 <td>
 <p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
-<tr><td><code id="east">east</code>, <code id="north">north</code></td>
-<td>
-<p>Paired vector components in the same units.</p>
-</td></tr>
 <tr><td><code id="fit">fit</code></td>
 <td>
 <p>An unweighted linear model with a single response.</p>
@@ -79,10 +70,20 @@ frame with observations in rows for correlations.</p>
 </table>
 
 
+<h3>Details</h3>
+
+<p>The periodogram uses the positive frequencies and density convention of
+<code>stats::spec.pgram()</code> with no padding or taper. The sampling interval
+determines the frequency scale.
+The correlation matrix uses finite pairs
+separately for each coefficient. Constant columns have undefined correlation.
+</p>
+
+
 <h3>Value</h3>
 
-<p>A panel with the spectrum, phase in degrees or pair counts
-in the spectrum, phase or pairs component. Diagnostics return a
+<p>A panel with the spectrum or pair counts
+in the spectrum or pairs component. Diagnostics return a
 four-panel figure with internally standardised residuals.
 </p>
 
@@ -98,12 +99,15 @@ observations see <code><a href="zpolar.html">zpolar()</a></code> and <code><a hr
 <h3>Examples</h3>
 
 <pre><code class='language-R'>zspectrum(sin(2*pi*(1:96)/12), unit="hour")
-zphase(c(1,0,-1), c(0,2,1))
 zcorrelation(iris[1:4])
+# Prepare the coefficients in base R
+coefficients &lt;- stats::cor(iris[1:4])
+# Draw the supplied coefficients with zplot
+zplot(coefficients, limits = c(-1, 1), cmap = "anomaly", label = "Pearson r")
 zdiagnostics(stats::lm(dist ~ speed, data=cars))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

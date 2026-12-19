@@ -5,10 +5,10 @@
 # the new values are estimates, and that the original 10 m survey still
 # determines how much detail we can resolve.
 library(zplot)
-x <- 10 * seq_len(ncol(volcano))
-y <- 10 * seq_len(nrow(volcano))
-a <- zplot(volcano, coords = list(y = y, x = x), label = "Elevation (m)", xlab = "Column distance (m)", ylab = "Row distance (m)")
-gx <- sort(unique(c(seq(10, 610, 30), seq(200, 400, 5))))
-fig <- zregrid(a, x = gx, y = y, method = "bilinear")
+x <- 10*seq_len(ncol(volcano))
+y <- 10*seq_len(nrow(volcano))
+a <- zplot(volcano,coords=list(y=y,x=x),label="Elevation (m)",xlab="Column distance (m)",ylab="Row distance (m)")
+gx <- sort(unique(c(seq(10,610,30),seq(200,400,5))))
+fig <- zregrid(a,x=gx,y=y,method="bilinear")
 
 zsave(fig, "e007.png", 124, 96, dpi = 225)

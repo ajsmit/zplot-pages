@@ -9,7 +9,7 @@ temperature <- function(shift) {
     outer(lat, lon, function(y, x)
         26 - 23 * sin((y - shift) * pi / 180)^2 + 2 * cos(x * pi / 90) * cos(y * pi / 180))
 }
-scale <- zplot_scales(cmap = c("#26468C", "#18A88D", "#FFC657"), limits = c(0, 30))
+scale <- list(cmap = c("#26468C", "#18A88D", "#FFC657"), limits = c(0, 30))
 surface <- function(shift, month) {
     zplot(temperature(shift), coords = list(lat = lat, lon = lon), title = month,
           label = "Temperature (\u00b0C)", units = "degC", scales = scale)

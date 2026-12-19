@@ -1,2 +1,9 @@
-<pre><code class='language-R'>zdistribution(iris$Sepal.Width, "violin", iris$Species, trim = TRUE)</code></pre>
+<pre><code class='language-R'>lengths &lt;- iris$Sepal.Length
+species &lt;- iris$Species
+# Compare species at a given length, then inspect the density shapes.
+zdistribution(lengths, "empirical", group = species, rug = TRUE)</code></pre>
 <figure><a href="../img/reference/zdistribution-1.png"><img src="../img/reference/zdistribution-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zdistribution."></a></figure>
+<pre><code class='language-R'>zdistribution(lengths, "violin", group = species)</code></pre>
+<figure><a href="../img/reference/zdistribution-2.png"><img src="../img/reference/zdistribution-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zdistribution."></a></figure>
+<pre><code class='language-R'>zdistribution(lengths, "halfeye")</code></pre>
+<figure><a href="../img/reference/zdistribution-3.png"><img src="../img/reference/zdistribution-3.png" loading="lazy" alt="Figure 3 drawn by the example code for zdistribution."></a></figure>

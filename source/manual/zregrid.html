@@ -20,12 +20,10 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>Area and mode use overlap weights, including spherical area on lon/lat
-axes. Ties favour the lowest class code. Total apportions each source
-total by its overlap fraction. Mean gives equal weight to contributing
-cells. Linear and bilinear use the same tensor interpolation, with a
-single varying direction when one coordinate matches. Coverage records
-valid target fractions before the support test. Apply masks afterwards.
+<p>Start with a gridded field. Choose the new spacing or supply a reference
+grid. For matching cells stored in different orders use <code><a href="zalign.html">zalign()</a></code>.
+For scattered observations use <code><a href="zgrid.html">zgrid()</a></code>. To change only the appearance
+of a field use <code>interpolate</code> in <code><a href="zplot.html">zplot()</a></code>.
 </p>
 
 
@@ -95,6 +93,17 @@ for both axes, or as two numbers for x then y. Two numbers named <code>x</code> 
 </table>
 
 
+<h3>Details</h3>
+
+<p>Area and mode use overlap weights, including spherical area on lon/lat
+axes. Ties favour the lowest class code. Total apportions each source
+total by its overlap fraction. Mean gives equal weight to contributing
+cells. Linear and bilinear use the same tensor interpolation, with a
+single varying direction when one coordinate matches. Coverage records
+valid target fractions before the support test. Apply masks afterwards.
+</p>
+
+
 <h3>Value</h3>
 
 <p>A new field. Processing history and coverage are stored with the field.
@@ -111,10 +120,15 @@ coordinates with <code><a href="zdescribe.html">zdescribe()</a></code>.
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zregrid(zplot(volcano), x = seq(2, 60, 2), method = "bilinear")
+<pre><code class='language-R'>hill &lt;- zplot(volcano)
+x &lt;- seq(2, 60, 2)
+coarse &lt;- zregrid(hill, x = x, method = "bilinear")
+coarse
+# Compare the original and output column counts.
+c(ncol(volcano), length(x))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

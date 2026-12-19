@@ -4,9 +4,9 @@
 # ourselves, a colour always represents the same range of elevations, and you
 # can compare this map with another one that uses the same breaks.
 library(zplot)
-x <- 10 * seq_len(ncol(volcano))
-y <- 10 * seq_len(nrow(volcano))
-a <- zplot(volcano, coords = list(y = y, x = x), label = "Elevation (m)", xlab = "Column distance (m)", ylab = "Row distance (m)")
-fig <- zbands(a, breaks = seq(90, 200, 10))
+x <- 10*seq_len(ncol(volcano))
+y <- 10*seq_len(nrow(volcano))
+a <- zplot(volcano,coords=list(y=y,x=x),label="Elevation (m)",xlab="Column distance (m)",ylab="Row distance (m)")
+fig <- zbands(a,breaks=seq(90,200,10))
 
 zsave(fig, "e002.png", 124, 96, dpi = 225)

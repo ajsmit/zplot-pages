@@ -3,7 +3,6 @@
 library(zplot)
 
 # Make one table of days and one of events
-# Prepare the data (base R)
 # Forty days with two warm periods
 anomaly <- c(rep(0, 5), 2:5, 4:2, rep(0, 10), 2:6, 5:2, rep(0, 9))
 # One missing day
@@ -24,14 +23,19 @@ e <- data.frame(
 )
 
 # Draw the daily record and the event peaks
-# Draw the figure (zplot)
-# Combine the two tables
+# Check the gap
+d$t[is.na(d$temp)]
+e[, c("date_start", "date_peak", "date_end")]
 events <- zevents(e, d)
-# Daily temperatures above the threshold
+
+# Inspect daily temperatures
 flame <- zflame(events, title = "Daily measurements")
-# Peak intensity of each event
+print(flame)
+
+# Compare peak anomalies
 peak <- zlolli(events, by = "peak", top = 1, label = "Peak anomaly (°C)")
 fig <- zfigure(flame, peak, ncol = 1, font = 8)
+
 
 zsave(fig, "t13.png", 176, 115, dpi = 180)
 

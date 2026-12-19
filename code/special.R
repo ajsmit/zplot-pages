@@ -16,7 +16,7 @@ a <- zspectrum(observations, unit = "hour", title = "Hourly observations")
 # Simulate the two components of a current that rotates
 east <- sin(2 * pi * hour / 48)
 north <- 0.65 * cos(2 * pi * hour / 48)
-b <- zphase(east, north, title = "Velocity components")
+b <- zpolar(east = east, north = north, title = "Velocity components")
 
 # The correlations among four iris measurements, with shorter names
 flowers <- iris[1:4]

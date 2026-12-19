@@ -40,8 +40,6 @@ function processMathHTML() {
   minor = FALSE,
   xlabels = NULL,
   ylabels = NULL,
-  xlab = NULL,
-  ylab = NULL,
   xminor = NULL,
   yminor = NULL,
   ...
@@ -60,7 +58,9 @@ function processMathHTML() {
 <td>
 <p>Optional display limits in data units. The order given sets the
 direction of the axis, so <code>y = c(200, 0)</code> draws depth increasing downwards
-and <code>y = c(0, 200)</code> draws 0 at the bottom.</p>
+and <code>y = c(0, 200)</code> draws 0 at the bottom. Each axis keeps automatic
+limits until you set a range. Use <code>NULL</code> to restore the automatic range.
+Changing ticks or labels leaves the range free to include later intervals.</p>
 </td></tr>
 <tr><td><code id="xscale">xscale</code>, <code id="yscale">yscale</code></td>
 <td>
@@ -74,7 +74,9 @@ Cropping changes only the visible extent. Node coordinates stay intact.</p>
 <tr><td><code id="xticks">xticks</code>, <code id="yticks">yticks</code></td>
 <td>
 <p>Numeric positions, or Date or POSIXct values matching
-the axis. Name the positions to supply custom labels.</p>
+the axis. Name the positions to supply custom labels.
+Use <code><a href="zlabels.html">zlabels()</a></code> for axis titles. Tick text belongs to <code>xlabels</code> and <code>ylabels</code>.
+Changing a title leaves the tick labels in place.</p>
 </td></tr>
 <tr><td><code id="fixed">fixed</code></td>
 <td>
@@ -96,11 +98,6 @@ the axis. Name the positions to supply custom labels.</p>
 <td>
 <p>Strings or expressions from <code><a href="ztex.html">ztex()</a></code> or
 grDevices::plotmath, one per explicit tick position.</p>
-</td></tr>
-<tr><td><code id="xlab">xlab</code>, <code id="ylab">ylab</code></td>
-<td>
-<p>Axis titles. Use an empty string to remove a title.
-Changing a title leaves the tick labels in place.</p>
 </td></tr>
 <tr><td><code id="xminor">xminor</code>, <code id="yminor">yminor</code></td>
 <td>
@@ -132,10 +129,16 @@ different panels. Place a line with <code><a href="zreference.html">zreference()
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zaxes(zplot(1:100), yscale = "log10")
+<pre><code class='language-R'>p &lt;- zplot(1:4, c(1, 10, 100, 1000), type = "line")
+p
+# Choose a scale, then place ticks in the original units.
+q &lt;- zaxes(p, yscale = "log10")
+q
+stations &lt;- q |&gt; zaxes(xticks = 1:4, xlabels = c("A", "B", "C", "D"))
+stations |&gt; zlabels(xlab = "Station", ylab = "Particle count")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

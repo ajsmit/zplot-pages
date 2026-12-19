@@ -1,0 +1,122 @@
+<!DOCTYPE html><html><head><title>R: Set headings, axis titles, a caption and a source note</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zlabels {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Set headings, axis titles, a caption and a source note</h2>
+
+<h3>Description</h3>
+
+<p>A plot made by <code><a href="zplot.html">zplot()</a></code> already has axes and the applicable guides.
+Change only the text you supply. An empty string or <code>NULL</code> clears a label.
+A measurement title retains the declared units. Use <code><a href="zconvert.html">zconvert()</a></code> to
+convert values. The printed source note leaves the recorded origin,
+coordinates and processing history unchanged.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zlabels(
+  plot,
+  ...,
+  title = NULL,
+  subtitle = NULL,
+  xlab = NULL,
+  ylab = NULL,
+  label = NULL,
+  caption = NULL,
+  source = NULL,
+  panel
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>A panel, figure or selection made with <code><a href="ztarget.html">ztarget()</a></code>.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Reserved for checking argument names.</p>
+</td></tr>
+<tr><td><code id="title">title</code>, <code id="subtitle">subtitle</code></td>
+<td>
+<p>Heading and explanatory line above the plot.</p>
+</td></tr>
+<tr><td><code id="xlab">xlab</code>, <code id="ylab">ylab</code></td>
+<td>
+<p>Axis titles. For individual tick labels use <code><a href="zaxes.html">zaxes()</a></code>.</p>
+</td></tr>
+<tr><td><code id="label">label</code></td>
+<td>
+<p>Title of the colour key for a measured field.</p>
+</td></tr>
+<tr><td><code id="caption">caption</code></td>
+<td>
+<p>Description below the plot, aligned to the left.</p>
+</td></tr>
+<tr><td><code id="source">source</code></td>
+<td>
+<p>Short credit or data citation below the caption, aligned
+to the right. Include the provider, product and version where known.</p>
+</td></tr>
+<tr><td><code id="panel">panel</code></td>
+<td>
+<p>Optional view number or path for this call. Use <code><a href="ztarget.html">ztarget()</a></code>
+to retain a selection across several operations. On a <code><a href="zfigure.html">zfigure()</a></code> without
+a selection, headings and notes refer to the figure and axis and colour
+titles apply to its main panels.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A copy with the supplied text and the same observations.
+</p>
+
+
+<h3>See Also</h3>
+
+<p><code><a href="zlabel.html">zlabel()</a></code> constructs one mathematical expression. <code><a href="ztags.html">ztags()</a></code> letters
+panels. <code><a href="znames.html">znames()</a></code> labels individual features. <code><a href="zmark.html">zmark()</a></code> places text at
+coordinates. <code><a href="zdescribe.html">zdescribe()</a></code> reports the source of the observations.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>p &lt;- zplot(volcano, units = "m")
+p
+hill &lt;- p |&gt; zlabels(title = "Elevation", subtitle = "Maunga Whau",
+    xlab = "Column", ylab = "Row", label = "Height",
+    caption = "Each cell represents a 10 m square.",
+    source = "Source: R datasets, volcano")
+hill
+hill |&gt; zlabels(caption = NULL)
+pair &lt;- zfigure(p, hill, ncol = 2)
+pair |&gt; zlabels(title = "Two views of the same measurements")
+pair |&gt; ztarget("1") |&gt; zlabels(title = "Original field")
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
+
+</div>
+</body></html>

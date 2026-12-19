@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><title>R: Mark selected cells with stippling or hatching</title>
+<!DOCTYPE html><html><head><title>R: Stipple field cells or hatch cells and geographic polygons</title>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
@@ -16,7 +16,7 @@ function processMathHTML() {
 
 <table style="width: 100%;"><tr><td>zstipple {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
 
-<h2>Mark selected cells with stippling or hatching</h2>
+<h2>Stipple field cells or hatch cells and geographic polygons</h2>
 
 <h3>Description</h3>
 
@@ -57,7 +57,8 @@ zhatch(
   alpha = 1,
   include_missing = FALSE,
   by_position = FALSE,
-  assume_same_crs = FALSE
+  assume_same_crs = FALSE,
+  pattern = NULL
 )
 </code></pre>
 
@@ -67,13 +68,15 @@ zhatch(
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
 <td>
-<p>A field from <code><a href="zplot.html">zplot()</a></code> or <code><a href="zmap.html">zmap()</a></code>.</p>
+<p>A field from <code><a href="zplot.html">zplot()</a></code> or <code><a href="zmap.html">zmap()</a></code>, or a map from <code><a href="zbasemap.html">zbasemap()</a></code>
+for polygon hatching.</p>
 </td></tr>
 <tr><td><code id="where">where</code></td>
 <td>
 <p>A function of the selected field matrix returning a logical
 matrix of the same shape, a logical array, or a separate binary field
-(zero, one or missing) from <code><a href="zplot.html">zplot()</a></code>, NetCDF or Zarr.</p>
+(zero, one or missing) from <code><a href="zplot.html">zplot()</a></code>, NetCDF or Zarr.
+For <code>zhatch()</code>, you may also supply sf or sfc polygons with a known CRS.</p>
 </td></tr>
 <tr><td><code id="label">label</code></td>
 <td>
@@ -122,25 +125,41 @@ reference system for separate sources with incomplete metadata.</p>
 </td></tr>
 <tr><td><code id="angle">angle</code></td>
 <td>
-<p>Line angle in degrees anticlockwise from horizontal on the page.</p>
+<p>Line angle in degrees anticlockwise from horizontal on the page.
+Use 45 for a rising diagonal and -45 for a falling diagonal.</p>
 </td></tr>
 <tr><td><code id="cross">cross</code></td>
 <td>
-<p>Add perpendicular lines for cross-hatching.</p>
+<p>Earlier spelling for perpendicular lines. Prefer <code>pattern = "cross"</code>.</p>
+</td></tr>
+<tr><td><code id="pattern">pattern</code></td>
+<td>
+<p>For <code>zhatch()</code>, a line pattern named by <code><a href="ztexture.html">ztexture()</a></code> or a
+saved line texture. A saved texture supplies its angle, spacing, width
+and ink colour. Supply individual arguments to override those settings.
+Use <code>cross</code> alone to select the original parallel or crossed lines.</p>
 </td></tr>
 </table>
+
+
+<h3>Details</h3>
+
+<p>For a polygon, <code>zhatch()</code> draws lines inside the boundary and leaves
+holes empty. The map grid and its resolution do not affect the boundary.
+</p>
 
 
 <h3>Value</h3>
 
 <p>A field panel with logical masks in <code>patterns</code>, in drawing order.
+Polygon hatching adds a map layer with a pattern.
 </p>
 
 
 <h3>See Also</h3>
 
 <p>Use <code><a href="zmissing.html">zmissing()</a></code> to identify gaps, <code><a href="ztexture.html">ztexture()</a></code> to pattern filled shapes and
-<code><a href="zpolygon_hatch.html">zpolygon_hatch()</a></code> for geographic polygons. Use <code><a href="zeditable.html">zeditable()</a></code> to export
+<code><a href="zlayer.html">zlayer()</a></code> for polygon outlines. Use <code><a href="zeditable.html">zeditable()</a></code> to export
 individual paths.
 </p>
 
@@ -149,10 +168,19 @@ individual paths.
 
 <pre><code class='language-R'>p &lt;- zplot(volcano, cmap = "forest", label = "Elevation (m)")
 p &lt;- zstipple(p, function(z) z &gt;= 160, "At least 160 m")
-zhatch(p, function(z) z &lt; 110, "Below 110 m", colour = "white", cross = TRUE)
+zhatch(p, function(z) z &lt; 110, "Below 110 m", colour = "white", pattern = "cross")
+if (requireNamespace("sf", quietly = TRUE)) {
+    # Prepare a survey boundary with an unsurveyed area inside (sf)
+    area &lt;- sf::st_as_sfc(paste("POLYGON ((15 -34, 18 -34, 18 -32, 15 -32, 15 -34),",
+                               "(16 -33, 17 -32.5, 17 -33.5, 16 -33))"), crs = 4326)
+
+    # Draw the survey area (zplot)
+    p &lt;- zbasemap(coast = FALSE, extent = c(14, 19, -35, -31))
+    zhatch(p, area, "Survey area")
+}
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

@@ -1,2 +1,13 @@
-<pre><code class='language-R'>zscale(zplot(volcano - 140), midpoint = 0)</code></pre>
+<pre><code class='language-R'>hill &lt;- zplot(volcano, units = "m")
+hill</code></pre>
 <figure><a href="../img/reference/zscale-1.png"><img src="../img/reference/zscale-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zscale."></a></figure>
+<pre><code class='language-R'># Compare a narrower colour range with the original elevations.
+limited &lt;- zscale(hill, limits = c(110, 170), cmap = "forest")
+limited |&gt; zscale(under = "navy", over = "orange")</code></pre>
+<figure><a href="../img/reference/zscale-2.png"><img src="../img/reference/zscale-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zscale."></a></figure>
+<pre><code class='language-R'>range(volcano)</code></pre>
+<pre class='output'><code>[1]  94 195</code></pre>
+<pre><code class='language-R'># Use a midpoint for departures from a reference elevation.
+departure &lt;- zplot(volcano - 140, units = "m")
+departure |&gt; zscale(midpoint = 0)</code></pre>
+<figure><a href="../img/reference/zscale-3.png"><img src="../img/reference/zscale-3.png" loading="lazy" alt="Figure 3 drawn by the example code for zscale."></a></figure>

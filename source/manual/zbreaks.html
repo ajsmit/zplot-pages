@@ -62,16 +62,20 @@ function processMathHTML() {
 
 <p>Use <code><a href="zaxes.html">zaxes()</a></code> to show one range, <code><a href="zpeaks.html">zpeaks()</a></code> to preserve extremes in long
 records and <code><a href="zreference.html">zreference()</a></code> to mark a threshold. Use <code><a href="zfigure.html">zfigure()</a></code> and <code><a href="zlink.html">zlink()</a></code>
-for comparisons across panels. Use <code><a href="zstairs.html">zstairs()</a></code> for a step series.
+for comparisons across panels. Use <code><a href="zplot.html">zplot()</a></code> for a step series.
 </p>
 
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zbreaks(zplot(1:20), list(c(1, 5), c(15, 20)))
+<pre><code class='language-R'>record &lt;- zplot(1:20)
+record
+# Keep the beginning and end of the record.
+windows &lt;- list(c(1, 5), c(15, 20))
+zbreaks(record, windows)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

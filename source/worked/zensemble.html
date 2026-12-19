@@ -1,2 +1,15 @@
-<pre><code class='language-R'>zensemble(1:4, matrix(1:12, 4))</code></pre>
+<pre><code class='language-R'>day &lt;- 1:4
+members &lt;- matrix(1:12, nrow = 4)
+members[2, 1] &lt;- NA
+# Columns represent members. Check the second day separately.
+members[2, ]</code></pre>
+<pre class='output'><code>[1] NA  6 10</code></pre>
+<pre><code class='language-R'>p &lt;- zensemble(day, members)
+p</code></pre>
 <figure><a href="../img/reference/zensemble-1.png"><img src="../img/reference/zensemble-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zensemble."></a></figure>
+<pre><code class='language-R'>p$summary</code></pre>
+<pre class='output'><code>     lower median upper
+[1,]     1      5     9
+[2,]     6      6    10
+[3,]     3      7    11
+[4,]     4      8    12</code></pre>

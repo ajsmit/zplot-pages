@@ -55,7 +55,7 @@ metres and terminal cell indices in column-major order.
 
 <h3>See Also</h3>
 
-<p>Start with a height field from <code><a href="zgis.html">zgis()</a></code> or <code><a href="zelevation.html">zelevation()</a></code>. Compare
+<p>Start with a height field from <code><a href="zplot.html">zplot()</a></code> or <code><a href="zelevation.html">zelevation()</a></code>. Compare
 <code><a href="zterrain.html">zterrain()</a></code> for local derivatives and <code><a href="zrelief.html">zrelief()</a></code> for a shaded map. Inspect
 cell geometry with <code><a href="zcells.html">zcells()</a></code>.
 </p>
@@ -63,10 +63,14 @@ cell geometry with <code><a href="zcells.html">zcells()</a></code>.
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>flows &lt;- zdrainage(zplot(volcano))
+<pre><code class='language-R'>hill &lt;- zplot(volcano)
+flows &lt;- zdrainage(hill)
+names(flows)
+# Check that each result has the dimensions of the elevation field.
+lapply(flows, dim)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

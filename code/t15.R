@@ -3,7 +3,6 @@
 library(zplot)
 
 # Define the comparison
-# Prepare the data (base R)
 # Open the example store
 a <- rzarr::zarr_example(example = "ostia")
 v <- rzarr::zarr_lazy(a, "sea_surface_temperature")
@@ -12,36 +11,28 @@ dates <- as.Date(c("2019-11-05", "2019-11-25"))
 area <- list(lon = c(10.5, 13.5), lat = c(-18.5, -15.5))
 
 # Draw the figure at its final width
-# Draw the figure (zplot)
-# The first date, with dots on the cells at 24 °C or warmer
-a1 <- zplot(
-  v,
-  at = c(area, list(time = dates[1])),
-  title = format(dates[1], "%d %B"),
-  cmap = "thermal",
-  limits = c(16, 28),
-  contours = 20,
-  label = "Sea surface temperature (°C)"
-) |>
-  zstipple(function(z) z >= 24, "At least 24 °C", spacing_mm = 2)
-# The second date, drawn in the same way
-a2 <- zplot(
-  v,
-  at = c(area, list(time = dates[2])),
-  title = format(dates[2], "%d %B"),
-  cmap = "thermal",
-  limits = c(16, 28),
-  contours = 20,
-  label = "Sea surface temperature (°C)"
-) |>
-  zstipple(function(z) z >= 24, "At least 24 °C", spacing_mm = 2)
-fig <- zfigure(a1, a2,
-  strokes = "standard",
-  ncol = 2, share = TRUE, title = "The Angola–Benguela front",
-  caption = "UK Met Office OSTIA, November 2019. White contours mark 20 °C. Grey indicates missing cells.", font = 9
-)
-# Save at the final size, in millimetres
-zsave(fig, "front.pdf", 180, 120, dpi = 350)
+# Define one daily map
+daily_map <- function(day) {
+  zplot(v, at = c(area, list(time = day)), cmap = "thermal", limits = c(16, 28),
+        contours = 20, label = "Sea surface temperature (°C)") |>
+    zlabels(title = format(day, "%d %B")) |>
+    zstipple(function(z) z >= 24, "At least 24 °C", spacing_mm = 2)
+}
+a1 <- daily_map(dates[1])
+a2 <- daily_map(dates[2])
+
+# Credit the data once
+fig <- zfigure(a1, a2, ncol = 2, share = TRUE, font = 9) |>
+  zlabels(title = "The Angola–Benguela front", subtitle = "November 2019",
+          caption = "Contours mark 20 °C. Dots mark cells at or above 24 °C.",
+          source = "Source: UK Met Office OSTIA")
+
+# Check the publication size
+page <- zformat("A4", columns = 2, span = 2)
+print(page)
+report <- zsave(fig, "front.pdf", format = page, layout_report = TRUE)
+print(report$issues)
+
 
 zsave(fig, "t15.png", 176, 115, dpi = 180)
 

@@ -26,12 +26,24 @@ For heatwave3, select one location and convert date offsets to dates
 using the source calendar. Keep all source columns, including event_no.
 Daily data may also be a named list of temp, seas and thresh time series
 panels selected from NetCDF or Zarr with <code><a href="zplot.html">zplot()</a></code>. Use Gregorian dates.
+With only a daily record, supply <code>event_no</code> and <code>intensity</code>. Positive
+event numbers identify days assigned to each event by the source.
+The first maximum intensity (minimum for cold spells) marks the peak.
+Dates and durations cover only the supplied period. Supply the complete
+event table to include dates outside the daily record.
 </p>
 
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zevents(events, daily = NULL, cold = FALSE, units = "°C", method = NULL, ...)
+<pre><code class='language-R'>zevents(
+  events = NULL,
+  daily = NULL,
+  cold = FALSE,
+  units = "°C",
+  method = NULL,
+  ...
+)
 </code></pre>
 
 
@@ -40,7 +52,8 @@ panels selected from NetCDF or Zarr with <code><a href="zplot.html">zplot()</a><
 <table role = "presentation">
 <tr><td><code id="events">events</code></td>
 <td>
-<p>Event table or list containing event and climatology.</p>
+<p>Event table, list containing event and climatology, or a
+daily record with event numbers when supplied alone.</p>
 </td></tr>
 <tr><td><code id="daily">daily</code></td>
 <td>
@@ -75,8 +88,8 @@ panels selected from NetCDF or Zarr with <code><a href="zplot.html">zplot()</a><
 
 <h3>See Also</h3>
 
-<p>Use <code><a href="zdaily.html">zdaily()</a></code> when the daily record contains the event information. Plot
-threshold crossings with <code><a href="zflame.html">zflame()</a></code>, rank events with <code><a href="zlolli.html">zlolli()</a></code> or combine
+<p>Draw the daily temperature series with <code><a href="zplot.html">zplot()</a></code>. Show threshold
+crossings with <code><a href="zflame.html">zflame()</a></code>, rank events with <code><a href="zlolli.html">zlolli()</a></code> or combine
 the map and records with <code><a href="zevent_view.html">zevent_view()</a></code>.
 </p>
 
@@ -88,9 +101,12 @@ d &lt;- data.frame(site = "A", depth = 5, t = t, temp = c(3, 2, 1, 2, 3), seas =
 e &lt;- data.frame(site = "A", depth = 5, event_no = 1, lon = 2, lat = 2,
                 date_start = t[2], date_peak = t[3], date_end = t[4], intensity_max = -3)
 events &lt;- zevents(e, d, cold = TRUE)
+d$event_no &lt;- c(0, 1, 1, 1, 0)
+d$intensity &lt;- d$temp - d$seas
+zevents(daily = d, cold = TRUE)$events
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

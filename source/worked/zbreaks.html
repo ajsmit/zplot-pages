@@ -1,2 +1,7 @@
-<pre><code class='language-R'>zbreaks(zplot(1:20), list(c(1, 5), c(15, 20)))</code></pre>
+<pre><code class='language-R'>record &lt;- zplot(1:20)
+record</code></pre>
 <figure><a href="../img/reference/zbreaks-1.png"><img src="../img/reference/zbreaks-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zbreaks."></a></figure>
+<pre><code class='language-R'># Keep the beginning and end of the record.
+windows &lt;- list(c(1, 5), c(15, 20))
+zbreaks(record, windows)</code></pre>
+<figure><a href="../img/reference/zbreaks-2.png"><img src="../img/reference/zbreaks-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zbreaks."></a></figure>

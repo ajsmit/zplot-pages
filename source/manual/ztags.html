@@ -50,7 +50,7 @@ views. Unnamed labels follow the display order. Use <code>NULL</code> to remove 
 <tr><td><code id="by">by</code></td>
 <td>
 <p>Label each main <code>"view"</code>, or give one label to each <code>"group"</code>,
-namely each figure supplied to <code><a href="zfigure.html">zfigure()</a></code>, <code><a href="zmosaic.html">zmosaic()</a></code> or <code><a href="zlayout.html">zlayout()</a></code>.</p>
+namely each figure supplied to <code><a href="zfigure.html">zfigure()</a></code> or <code><a href="zlayout.html">zlayout()</a></code>.</p>
 </td></tr>
 <tr><td><code id="format">format</code></td>
 <td>
@@ -79,7 +79,7 @@ and automatic letters skip any label already in use.
 
 <h3>See Also</h3>
 
-<p>Arrange views with <code><a href="zfigure.html">zfigure()</a></code>, <code><a href="zlayout.html">zlayout()</a></code> or <code><a href="zmosaic.html">zmosaic()</a></code>. Use <code><a href="ztarget.html">ztarget()</a></code>
+<p>Arrange views with <code><a href="zfigure.html">zfigure()</a></code> or <code><a href="zlayout.html">zlayout()</a></code>. Use <code><a href="ztarget.html">ztarget()</a></code>
 to select views, <code><a href="zmark.html">zmark()</a></code> for text inside a panel and <code><a href="zlabel.html">zlabel()</a></code> for a
 quantity with units.
 </p>
@@ -87,12 +87,12 @@ quantity with units.
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>fig &lt;- zmosaic(zplot(1:10), zjoint(cars$speed, cars$dist))
+<pre><code class='language-R'>fig &lt;- zlayout(zplot(1:10), zjoint(cars$speed, cars$dist))
 ztags(fig)
 ztags(fig, c("2" = "B"), format = "%s")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

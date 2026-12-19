@@ -60,7 +60,7 @@ Look at the dark slope below the eastern end of the plateau. To determine how hi
 
 {{code:relief}}
 
-`zgis()` takes the map coordinates and elevation grid directly from the GeoTIFF. It also accounts for the order of the rows. A second manual reversal would place features on the wrong side of the mountain.
+`zplot()` takes the map coordinates and elevation grid directly from the GeoTIFF. It also accounts for the order of the rows. A second manual reversal would place features on the wrong side of the mountain.
 
 The Gaussian filter has a standard deviation of 1.05 cells, or 26.25 m on the display grid. We use the smoothed field for both the contours and the hillshade. Smoothing can reduce peak elevations and shift a contour across a narrow ridge. Keep the original elevations for quantitative analysis. Where water and land require separate smoothing, use the `region` argument of [zsmooth()](../reference/zsmooth.html) with a grid aligned to the field.
 

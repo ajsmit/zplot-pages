@@ -1,0 +1,11 @@
+<pre><code class='language-R'>p &lt;- zplot(1:6, c(3, 4, 2, 7, 5, 6), type = "line")
+p</code></pre>
+<figure><a href="../img/reference/zreference-1.png"><img src="../img/reference/zreference-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zreference."></a></figure>
+<pre><code class='language-R'>threshold &lt;- zreference(p, intercept = 5)
+threshold</code></pre>
+<figure><a href="../img/reference/zreference-2.png"><img src="../img/reference/zreference-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zreference."></a></figure>
+<pre><code class='language-R'># A vertical reference uses the horizontal coordinate.
+threshold |&gt; zreference(vertical = 4)</code></pre>
+<figure><a href="../img/reference/zreference-3.png"><img src="../img/reference/zreference-3.png" loading="lazy" alt="Figure 3 drawn by the example code for zreference."></a></figure>
+<pre><code class='language-R'>p |&gt; zreference(fun = sqrt)</code></pre>
+<figure><a href="../img/reference/zreference-4.png"><img src="../img/reference/zreference-4.png" loading="lazy" alt="Figure 4 drawn by the example code for zreference."></a></figure>

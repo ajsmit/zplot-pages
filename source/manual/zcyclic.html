@@ -60,11 +60,15 @@ projections and <code><a href="zmesh.html">zmesh()</a></code> for irregular cell
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>p &lt;- zplot(matrix(c(1:6, 1:2), 2), coords = list(lat = 1:2, lon = (0:3)*120))
+<pre><code class='language-R'>coords &lt;- list(lat = 1:2, lon = (0:3) * 120)
+values &lt;- matrix(c(1:6, 1:2), 2)
+# Verify the repeated columns before resolving the seam.
+values[, c(1, 4)]
+p &lt;- zplot(values, coords = coords)
 zcyclic(p)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

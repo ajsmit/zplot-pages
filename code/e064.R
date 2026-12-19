@@ -5,14 +5,14 @@
 # The cut is 29,000 cubic metres and the fill is zero, because we added no
 # material.
 library(zplot)
-h <- volcano[, ncol(volcano):1]
-x <- 10 * (seq_len(ncol(h)) - 1)
-y <- 10 * (seq_len(nrow(h)) - 1)
-a <- zplot(h, coords = list(y = y, x = x), units = "m", aspect = "equal", xlab = "Easting (m)", ylab = "Northing (m)")
+h <- volcano[,ncol(volcano):1]
+x <- 10*(seq_len(ncol(h))-1)
+y <- 10*(seq_len(nrow(h))-1)
+a <- zplot(h,coords=list(y=y,x=x),units="m",aspect="equal",xlab="Easting (m)",ylab="Northing (m)")
 b <- a
-patch <- outer(y, x, function(y, x) (x - 250)^2 + (y - 430)^2 < 70^2)
-b$z[patch] <- b$z[patch] - 2
-fig <- zterrain(b, "difference", reference = a)
+patch <- outer(y,x,function(y,x) (x-250)^2+(y-430)^2<70^2)
+b$z[patch] <- b$z[patch]-2
+fig <- zterrain(b,"difference",reference=a)
 print(fig$volume)
 
 zsave(fig, "e064.png", 124, 96, dpi = 225)

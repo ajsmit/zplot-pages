@@ -16,17 +16,20 @@ v <- outer(r, x, function(r, z) exp(-r - 4 * z^2))
 stopifnot(v[17, 17, 17] == 1)
 
 # Draw the slices and the surface
-# Three planes through the centre
-a <- zvolume(v, x, x, x,
-  slices = list(x = 17, y = 17, z = 17),
-  limits = c(0, 1), title = "Central planes"
-)
-# The surface at a concentration of 0.3
-b <- zvolume(v, x, x, x,
-  type = "iso", level = .3, lighting = TRUE,
-  limits = c(0, 1), title = "Concentration of 0.3"
-)
-fig <- zmosaic(a, b, ncol = 2)
+# Check the centre in two dimensions
+centre <- zplot(v[, , 17], coords = list(y = x, x = x), limits = c(0, 1))
+print(centre)
+
+# Cut through the centre
+a <- zvolume(v, x, x, x, slices = list(x = 17, y = 17, z = 17),
+             limits = c(0, 1), title = "Central planes")
+print(a)
+
+# Draw one concentration surface
+b <- zvolume(v, x, x, x, type = "iso", level = 0.3, lighting = TRUE,
+             limits = c(0, 1), title = "Concentration of 0.3")
+fig <- zlayout(a, b, ncol = 2)
+
 
 zsave(fig, "t14.png", 176, 115, dpi = 180)
 

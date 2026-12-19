@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><title>R: Cluster rows and columns of a measurement matrix</title>
+<!DOCTYPE html><html><head><title>R: Order a matrix by hierarchical similarity</title>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
@@ -16,13 +16,13 @@ function processMathHTML() {
 
 <table style="width: 100%;"><tr><td>zcluster {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
 
-<h2>Cluster rows and columns of a measurement matrix</h2>
+<h2>Order a matrix by hierarchical similarity</h2>
 
 <h3>Description</h3>
 
-<p>Uses Euclidean distances with complete linkage by default. For a
-symmetric dissimilarity matrix, cluster the supplied distances once
-and apply the same order to both axes.
+<p>Supply a prepared numeric matrix. Clustering changes the order in which
+cells appear. For a field with physical coordinates, use <code><a href="zplot.html">zplot()</a></code> to
+preserve positions. For a fitted tree alone, use <code><a href="ztree.html">ztree()</a></code>.
 </p>
 
 
@@ -72,6 +72,14 @@ tree with <code><a href="ztree.html">ztree()</a></code> when the merge heights n
 </table>
 
 
+<h3>Details</h3>
+
+<p>Uses Euclidean distances with complete linkage by default. For a
+symmetric dissimilarity matrix, cluster the supplied distances once
+and apply the same order to both axes.
+</p>
+
+
 <h3>Value</h3>
 
 <p>A field with source permutations in order and trees in trees. With
@@ -81,7 +89,7 @@ tree with <code><a href="ztree.html">ztree()</a></code> when the merge heights n
 
 <h3>See Also</h3>
 
-<p>Use <code><a href="zabundance.html">zabundance()</a></code> to retain the original row and column order, <code><a href="ztree.html">ztree()</a></code> for
+<p>Use <code><a href="zplot.html">zplot()</a></code> to retain the original row and column order, <code><a href="ztree.html">ztree()</a></code> for
 a dendrogram and <code><a href="zordination.html">zordination()</a></code> to examine distances among samples. Compare
 <code><a href="zpairs.html">zpairs()</a></code> for relationships among variables. For pairwise correlations see
 <code><a href="zcorrelation.html">zcorrelation()</a></code>.
@@ -94,7 +102,7 @@ a dendrogram and <code><a href="zordination.html">zordination()</a></code> to ex
 zcluster(as.matrix(scale(mtcars[1:12, 1:5])), margins = TRUE)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

@@ -32,7 +32,7 @@ depth <- zmap_data(file.path(folder, "depth.tif"),
 )
 land <- island("land")
 # Keep the depth key fixed when changing the illumination and the isobaths.
-seabed <- zgis(depth, aspect = "equal", missing = "#F8F0DA") |>
+seabed <- zplot(depth, aspect = "equal", missing = "#F8F0DA") |>
   zdepth_bands(c(250, 750, 1500, 2500, 3500, 4500, 5250),
     datum = "EGM2008", positive = "down",
     colours = c(

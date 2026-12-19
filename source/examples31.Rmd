@@ -39,7 +39,7 @@ fig <- zfigure(zsmooth(a,4),zsmooth(a,4,region=region),share=TRUE,assume_same_un
 ## e010 | Fields | An elevation frequency curve | What fraction of the hill is higher than a chosen elevation? This curve gives the answer for every elevation at once. Every cell covers 100 square metres, so the cells have equal weights, and you can check the curve at 150 m with the direct count that the code prints.
 @v
 h <- as.vector(a$z)
-fig <- zempirical(h,weights=rep(100,length(h)),complement=TRUE,xlab="Elevation (m)")
+fig <- zdistribution(h,"empirical",weights=rep(100,length(h)),complement=TRUE,xlab="Elevation (m)")
 print(mean(h>150))
 ## +obs
 set.seed(207)
@@ -80,12 +80,12 @@ fig <- zplot(f("max")-f("min"),label="Within-bin range")
 @obs
 u <- x+y
 v <- x-y
-fig <- zfigure(zbins(u,v,bins=12,hex=FALSE),zbins(u,v,bins=12,hex=TRUE),ncol=2,title="Rectangular and hexagonal bins")
+fig <- zfigure(zreduce(u,v,bins=12,hex=FALSE),zreduce(u,v,bins=12,hex=TRUE),ncol=2,title="Rectangular and hexagonal bins")
 ## e019 | Sampling | A densely sampled curve | A scatter plot of 40,000 points produces a very large PDF file. We save the points as an image but keep the axes, labels and reference curve as lines and text, which remain sharp when you enlarge the figure.
 set.seed(21)
 x <- rnorm(40000)
 y <- x^2+rnorm(length(x),sd=.4)
-fig <- zplot(x,y,type="scatter") |> zdense(alpha=.18,raster=TRUE) |> zcurve(function(x) x^2,colour="#C04729")
+fig <- zplot(x,y,type="scatter") |> zdense(alpha=.18,raster=TRUE) |> zreference(fun = function(x) x^2,colour="#C04729")
 ## e020 | Sampling | Survey tracks with gaps | If a station has no measurement, the line should stop there. We set eight consecutive responses to missing, and zplot breaks the line at the gap. The points show you which stations were observed on either side.
 @obs
 i <- order(x)
@@ -97,11 +97,11 @@ y <- iris$Petal.Width
 g <- iris$Species
 ## e021 | Distributions | Weighted samples by species | An empirical cumulative curve shows the fraction of observations at or below each value. We weight each iris flower by its sepal width and draw one curve per species. Every curve ends at one, so we compare the shapes of the distributions and not the number of flowers.
 @iris
-fig <- zempirical(x,weights=iris$Sepal.Width,group=g,rug=TRUE,xlab="Petal length (cm)")
+fig <- zdistribution(x,"empirical",weights=iris$Sepal.Width,group=g,rug=TRUE,xlab="Petal length (cm)")
 ## e022 | Distributions | Contributions to a pooled sample | With pooled = TRUE, each curve ends at the share that the species contributes to the total weight. We give setosa twice the weight of the other two species. Can you work out where its curve should end before you look at the figure?
 @iris
 w <- ifelse(g=="setosa",2,1)
-fig <- zempirical(x,weights=w,group=g,pooled=TRUE,xlab="Petal length (cm)")
+fig <- zdistribution(x,"empirical",weights=w,group=g,pooled=TRUE,xlab="Petal length (cm)")
 ## e023 | Distributions | Bandwidth and apparent modes | A density curve depends on the bandwidth that we choose. A narrow bandwidth shows many small peaks, which a wide one joins into fewer, broader peaks. If a peak disappears after a small change in the bandwidth, be careful about giving it a biological meaning.
 @iris
 f <- function(h) zdistribution(x,"density",bandwidth=h,title=paste(h,"cm"))
@@ -114,7 +114,7 @@ fig <- zfigure(zdistribution(x,"box",g,title="Equal weights"),zdistribution(x,"b
 fig <- zdistribution(x,"violin",g,trim=TRUE,raw=TRUE,title="Petal length by species (cm)")
 ## e026 | Distributions | Intervals after transformation | Here we show the petal lengths on their original scale and again after taking natural logarithms. The order of the flowers is unchanged, but the spacing between them is different, and so is the width of the central intervals.
 @iris
-fig <- zfigure(zhalfeye(x,xlab="Length (cm)"),zhalfeye(log(x),xlab="Log length in cm"),ncol=2)
+fig <- zfigure(zdistribution(x,"halfeye",xlab="Length (cm)"),zdistribution(log(x),"halfeye",xlab="Log length in cm"),ncol=2)
 ## e027 | Distributions | Joint spread within one species | Let us look at petal length and width in one species only. If we combined the three species, most of the relationship would come from the differences among species. The marginal histograms show the distribution of each variable separately.
 @iris
 i <- g=="virginica"

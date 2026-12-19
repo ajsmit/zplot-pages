@@ -8,7 +8,7 @@ library(zplot)
 x <- iris$Petal.Length
 y <- iris$Petal.Width
 g <- iris$Species
-i <- g == "virginica"
-fig <- zjoint(x[i], y[i], "Length (cm)", "Width (cm)")
+i <- g=="virginica"
+fig <- zjoint(x[i],y[i],"Length (cm)","Width (cm)")
 
 zsave(fig, "e027.png", 124, 96, dpi = 225)

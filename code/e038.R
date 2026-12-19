@@ -5,8 +5,8 @@
 # does not dominate the result. The code also checks that the species labels
 # still match the flowers.
 library(zplot)
-scores <- prcomp(iris[1:4], scale. = TRUE)$x
-fig <- zordination(scores, iris$Species)
-stopifnot(identical(fig$group, as.character(iris$Species)))
+scores <- prcomp(iris[1:4],scale.=TRUE)$x
+fig <- zordination(scores,iris$Species)
+stopifnot(identical(fig$group,as.character(iris$Species)))
 
 zsave(fig, "e038.png", 124, 96, dpi = 225)

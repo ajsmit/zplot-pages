@@ -12,29 +12,16 @@ print(diff(lon))
 print((diff(lon) + 180) %% 360 - 180)
 
 # Change the central meridian
-# The route on a map centred on the Pacific
-pacific <- zbasemap(
-  central_longitude = 180,
-  title = "Pacific centre"
-) |>
-  zroute(
-    lon,
-    lat,
-    colour = "#C84927",
-    width = .65
-  )
-# The same route on a map centred on Greenwich
-greenwich <- zbasemap(
-  central_longitude = 0,
-  title = "Greenwich centre"
-) |>
-  zroute(
-    lon,
-    lat,
-    colour = "#C84927",
-    width = .65
-  )
-fig <- zfigure(pacific, greenwich, ncol = 1, font = 8)
+# Choose the central meridian
+pacific <- zbasemap(central_longitude = 180, title = "Pacific centre")
+greenwich <- zbasemap(central_longitude = 0, title = "Greenwich centre")
+
+# Trace the same route twice
+trace_route <- function(view) {
+  zroute(view, lon, lat, colour = "#C84927", width_mm = 0.65)
+}
+fig <- zfigure(trace_route(pacific), trace_route(greenwich), ncol = 1, font = 8)
+
 
 zsave(fig, "t08.png", 176, 115, dpi = 180)
 

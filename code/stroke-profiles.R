@@ -19,5 +19,5 @@ items <- lapply(weights, function(w) {
   series$title <- paste0(toupper(substr(w, 1, 1)), substring(w, 2))
   zfigure(series, map, strokes = w, font = 8)
 })
-page <- do.call(zmosaic, c(items, list(ncol = 3)))
+page <- do.call(zlayout, c(items, list(ncol = 3)))
 zsave(page, "stroke-profiles.png", width = 225, height = 116, dpi = 160)

@@ -7,6 +7,6 @@
 library(zplot)
 x <- faithful$eruptions
 y <- faithful$waiting
-fig <- zlayout(c("AB", "AC"), A = zplot(x, y, type = "scatter", xlab = "Duration", ylab = "Wait"), B = zempirical(x, xlab = "Duration (min)"), C = zempirical(y, xlab = "Wait (min)"))
+fig <- zlayout(c("AB","AC"),A=zplot(x,y,type="scatter",xlab="Duration",ylab="Wait"),B=zdistribution(x,"empirical",xlab="Duration (min)"),C=zdistribution(y,"empirical",xlab="Wait (min)"))
 
 zsave(fig, "e098.png", 130, 104, dpi = 215)

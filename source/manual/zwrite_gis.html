@@ -1,0 +1,95 @@
+<!DOCTYPE html><html><head><title>R: Export a field or its contours as spatial data</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zwrite_gis {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Export a field or its contours as spatial data</h2>
+
+<h3>Description</h3>
+
+<p>Save the source grid before display projection. A GeoPackage stores cell
+polygons or contour paths. Use <code><a href="zsave.html">zsave()</a></code> for a finished figure with axes
+and annotations. Read a raster with <code><a href="zplot.html">zplot()</a></code> or use <code><a href="zmap_data.html">zmap_data()</a></code> to
+record the file, date and attribution before drawing.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zwrite_gis(
+  plot,
+  file,
+  driver = c("GTiff", "GPKG", "GSAG", "GSBG", "GS7BG"),
+  contours = FALSE,
+  ...
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="plot">plot</code></td>
+<td>
+<p>Source field.</p>
+</td></tr>
+<tr><td><code id="file">file</code></td>
+<td>
+<p>New output path.</p>
+</td></tr>
+<tr><td><code id="driver">driver</code></td>
+<td>
+<p>GeoTIFF, GeoPackage or Golden Software grid driver.</p>
+</td></tr>
+<tr><td><code id="contours">contours</code></td>
+<td>
+<p>Export lines to a GeoPackage.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. Supply only the named arguments below.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>The output file name, invisibly.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>Inspect the cell polygons with <code><a href="zcells.html">zcells()</a></code>, check attribution with
+<code><a href="zmap_sources.html">zmap_sources()</a></code> and draw the projected field with <code><a href="zmap.html">zmap()</a></code>. Use <code><a href="zsave.html">zsave()</a></code> for a figure.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>if (requireNamespace("terra", quietly = TRUE)) {
+    r &lt;- terra::rast(nrows = 3, ncols = 4, vals = 1:12, crs = "EPSG:4326",
+                     xmin = 15, xmax = 19, ymin = -34, ymax = -31)
+    file &lt;- tempfile(fileext = ".tif")
+    zwrite_gis(zplot(r), file)
+    zplot(file)
+}
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
+
+</div>
+</body></html>

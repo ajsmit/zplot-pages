@@ -79,10 +79,16 @@ uncertainty over time.
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zspread(array(1:24, c(2, 2, 2, 3)))$sd
+<pre><code class='language-R'># Compare three realisations of a two by two by two field.
+members &lt;- array(1:24, c(2, 2, 2, 3))
+members[1, 1, 1, 3] &lt;- NA
+result &lt;- zspread(members)
+result$count[1, 1, 1]
+result$sd[1, 1, 1]
+sd(members[1, 1, 1, ], na.rm = TRUE)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

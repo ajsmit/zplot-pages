@@ -47,6 +47,7 @@ function processMathHTML() {
   location = c("accurate", "approximate", "inferred", "concealed"),
   width = NULL,
   spacing = NULL,
+  layer = NULL,
   ...
 )
 </code></pre>
@@ -63,7 +64,8 @@ function processMathHTML() {
 <td>
 <p>Path coordinates in traversal order. Omit both to follow a
 single series in observation order. Alternatively supply
-sf line geometry as x and omit y. Use one call per named feature.</p>
+sf line geometry as x and omit y. The resulting layer retains the
+geometry for <code><a href="zprofile.html">zprofile()</a></code>. Numeric paths are annotations.</p>
 </td></tr>
 <tr><td><code id="type">type</code></td>
 <td>
@@ -133,6 +135,12 @@ inferred traces have short dashes and concealed traces are dotted.</p>
 still work, with a warning.
 An earlier name supplied together with its replacement stops.</p>
 </td></tr>
+<tr><td><code id="layer">layer</code></td>
+<td>
+<p>Identifier of an existing line layer from <code><a href="zlayer.html">zlayer()</a></code> to
+decorate. Omit <code>x</code> and <code>y</code>. For new sf geometry, supply an identifier
+here or use the path label as the identifier. Revise the trace by identifier with <code><a href="zlayer.html">zlayer()</a></code>.</p>
+</td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
 <p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
@@ -163,7 +171,7 @@ and <code><a href="zstrokes.html">zstrokes()</a></code> for line weights. For pa
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

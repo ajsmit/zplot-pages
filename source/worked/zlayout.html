@@ -1,6 +1,8 @@
 <pre><code class='language-R'>p &lt;- zplot(volcano)
-zlayout(c("AA","BC"), A=p, B=zplot(1:5), C=zplot(5:1))</code></pre>
+zlayout(p, zplot(colMeans(volcano)), ncol = 1)</code></pre>
 <figure><a href="../img/reference/zlayout-1.png"><img src="../img/reference/zlayout-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zlayout."></a></figure>
+<pre><code class='language-R'>zlayout(c("AA","BC"), A=p, B=zplot(1:5), C=zplot(5:1))</code></pre>
+<figure><a href="../img/reference/zlayout-2.png"><img src="../img/reference/zlayout-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zlayout."></a></figure>
 <pre><code class='language-R'>pair &lt;- zfigure(p, p, ncol = 2, share = TRUE, assume_same_units = TRUE)
 zlayout(c("A", "B"), A = pair, B = zplot(colMeans(volcano)), align = TRUE)</code></pre>
-<figure><a href="../img/reference/zlayout-2.png"><img src="../img/reference/zlayout-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zlayout."></a></figure>
+<figure><a href="../img/reference/zlayout-3.png"><img src="../img/reference/zlayout-3.png" loading="lazy" alt="Figure 3 drawn by the example code for zlayout."></a></figure>

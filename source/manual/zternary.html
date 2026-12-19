@@ -86,17 +86,20 @@ components, so the counts do not depend on the order of the columns.</p>
 <h3>See Also</h3>
 
 <p>Compare <code><a href="zpairs.html">zpairs()</a></code> for pairwise relationships, <code><a href="zordination.html">zordination()</a></code> for
-multivariate scores and <code><a href="zabundance.html">zabundance()</a></code> for a matrix of sample counts. Use
+multivariate scores and <code><a href="zplot.html">zplot()</a></code> for a matrix of prepared measurements. Use
 <code><a href="zgroups.html">zgroups()</a></code> to distinguish groups.
 </p>
 
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zternary(cbind(sand = .2, silt = .3, clay = .5))
+<pre><code class='language-R'>sediment &lt;- rbind(c(0.2, 0.3, 0.5), c(0.7, 0.2, 0.1))
+colnames(sediment) &lt;- c("sand", "silt", "clay")
+rowSums(sediment)
+zternary(sediment)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

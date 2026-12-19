@@ -31,8 +31,8 @@ common <- dune[names(totals)[1:3]]
 # The proportions of the three species at each site
 c <- zternary(common, normalise = TRUE, title = "c    Relative abundance")
 
-# The same three species at the first nine sites (zabundance needs sites as columns)
-d <- zabundance(t(common[1:9, ]), title = "d    Selected sites")
+# The same three species at the first nine sites
+d <- zplot(unname(t(common[1:9, ])), label = "Score", xlab = "Site", ylab = "Species", title = "d    Selected sites")
 d$xlab <- "Site"
 d$ylab <- ""
 

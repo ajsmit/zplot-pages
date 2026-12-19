@@ -28,8 +28,8 @@ record <- function(gap) {
       yticks = 15:20
     )
 }
-wide <- zfigure(zedit(record("through"), title = "Through the centres"),
-  zedit(record(0), title = "At the outlines"),
+wide <- zfigure(zlabels(record("through"), title = "Through the centres"),
+  zlabels(record(0), title = "At the outlines"),
   ncol = 2, font = 9
 )
 narrow <- zfigure(record(.35), font = 9)

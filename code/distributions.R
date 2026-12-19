@@ -6,8 +6,8 @@
 library(zplot)
 
 # The cumulative distribution of petal length in each species
-a <- zempirical(
-  iris$Petal.Length,
+a <- zdistribution(
+  iris$Petal.Length, "empirical",
   group = iris$Species,
   rug = TRUE, # A short line for each flower
   xlab = "Petal length (cm)"
@@ -22,8 +22,8 @@ b <- zfit(
 )
 
 # The median and the central intervals of petal length
-c <- zhalfeye(
-  iris$Petal.Length,
+c <- zdistribution(
+  iris$Petal.Length, "halfeye",
   title = "Median and central intervals",
   xlab = "Petal length (cm)"
 )

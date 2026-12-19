@@ -7,57 +7,75 @@ zplot(1:20, sqrt(1:20))</code></pre>
 # A table: columns by name, categories on one set of axes or in panels
 zplot(iris, "Sepal.Length", "Petal.Length", group = "Species")</code></pre>
 <figure><a href="../img/reference/zplot-3.png"><img src="../img/reference/zplot-3.png" loading="lazy" alt="Figure 3 drawn by the example code for zplot."></a></figure>
-<pre><code class='language-R'>zplot(iris, "Sepal.Length", "Petal.Length", group = "Species", layout = "panels")</code></pre>
+<pre><code class='language-R'>p &lt;- zplot(cars, "speed", "dist")
+p</code></pre>
 <figure><a href="../img/reference/zplot-4.png"><img src="../img/reference/zplot-4.png" loading="lazy" alt="Figure 4 drawn by the example code for zplot."></a></figure>
+<pre><code class='language-R'>p |&gt; zmark(pch = 22, fill = "white") |&gt; zaxes(xticks = seq(5, 25, 5))</code></pre>
+<figure><a href="../img/reference/zplot-5.png"><img src="../img/reference/zplot-5.png" loading="lazy" alt="Figure 5 drawn by the example code for zplot."></a></figure>
+<pre><code class='language-R'>zplot(iris, "Sepal.Length", "Petal.Length", group = "Species", layout = "panels")</code></pre>
+<figure><a href="../img/reference/zplot-6.png"><img src="../img/reference/zplot-6.png" loading="lazy" alt="Figure 6 drawn by the example code for zplot."></a></figure>
 <pre><code class='language-R'>trees &lt;- data.frame(Orange)
 trees$half &lt;- ifelse(trees$Tree %in% c("1", "2", "3"), "Trees 1 to 3", "Trees 4 and 5")
 zplot(trees, "age", "circumference", group = c("half", "Tree"),
       layout = "panels", type = "line", ncol = 1)</code></pre>
-<figure><a href="../img/reference/zplot-5.png"><img src="../img/reference/zplot-5.png" loading="lazy" alt="Figure 5 drawn by the example code for zplot."></a></figure>
+<figure><a href="../img/reference/zplot-7.png"><img src="../img/reference/zplot-7.png" loading="lazy" alt="Figure 7 drawn by the example code for zplot."></a></figure>
+<pre><code class='language-R'>
+# One rate per interval, with the gap from hour 2 to hour 4 left blank.
+zplot(c(0, 2, 4, 7), c(3, NA, 5), type = "step", xlab = "Hour")</code></pre>
+<figure><a href="../img/reference/zplot-8.png"><img src="../img/reference/zplot-8.png" loading="lazy" alt="Figure 8 drawn by the example code for zplot."></a></figure>
+<pre><code class='language-R'>
+# Plot prepared values. Use text coordinates for numeric station identifiers.
+rates &lt;- matrix(c(0, 3, 2, 2, NA, NA), 2)
+zplot(rates, coords = list(sensor = c("A", "B"), station = c("30", "20", "10")),
+      label = "Rate per hour") |&gt; zmissing(label = "No survey")</code></pre>
+<figure><a href="../img/reference/zplot-9.png"><img src="../img/reference/zplot-9.png" loading="lazy" alt="Figure 9 drawn by the example code for zplot."></a></figure>
+<pre><code class='language-R'>
+zplot(CO2, "conc", "uptake", layout = list(rows = "Type", columns = "Treatment"))</code></pre>
+<figure><a href="../img/reference/zplot-10.png"><img src="../img/reference/zplot-10.png" loading="lazy" alt="Figure 10 drawn by the example code for zplot."></a></figure>
 <pre><code class='language-R'>
 # A matrix is a field
 zplot(volcano, label = "Elevation (m)", contours = c(120, 150, 180),
       contour_labels = TRUE)</code></pre>
-<figure><a href="../img/reference/zplot-6.png"><img src="../img/reference/zplot-6.png" loading="lazy" alt="Figure 6 drawn by the example code for zplot."></a></figure>
-<pre><code class='language-R'>elevation &lt;- zplot_scales(cmap = "forest", limits = c(90, 200))
+<figure><a href="../img/reference/zplot-11.png"><img src="../img/reference/zplot-11.png" loading="lazy" alt="Figure 11 drawn by the example code for zplot."></a></figure>
+<pre><code class='language-R'>elevation &lt;- list(cmap = "forest", limits = c(90, 200))
 zplot(volcano, scales = elevation, label = "Elevation (m)")</code></pre>
-<figure><a href="../img/reference/zplot-7.png"><img src="../img/reference/zplot-7.png" loading="lazy" alt="Figure 7 drawn by the example code for zplot."></a></figure>
+<figure><a href="../img/reference/zplot-12.png"><img src="../img/reference/zplot-12.png" loading="lazy" alt="Figure 12 drawn by the example code for zplot."></a></figure>
 <pre><code class='language-R'>
 # An array with coordinates
 a &lt;- array(1:72, c(3, 4, 6))
 axes &lt;- list(lat = 1:3, lon = 10:13, month = 1:6)
 zplot(a, coords = axes, at = list(month = 2))             # one coordinate</code></pre>
-<figure><a href="../img/reference/zplot-8.png"><img src="../img/reference/zplot-8.png" loading="lazy" alt="Figure 8 drawn by the example code for zplot."></a></figure>
-<pre><code class='language-R'>zplot(a, coords = axes, at = list(month = 2, lon = c(10, 12)))  # a range</code></pre>
-<figure><a href="../img/reference/zplot-9.png"><img src="../img/reference/zplot-9.png" loading="lazy" alt="Figure 9 drawn by the example code for zplot."></a></figure>
-<pre><code class='language-R'>zplot(a, coords = axes, at = list(month = c(1, 3, 5)))    # three maps</code></pre>
-<figure><a href="../img/reference/zplot-10.png"><img src="../img/reference/zplot-10.png" loading="lazy" alt="Figure 10 drawn by the example code for zplot."></a></figure>
-<pre><code class='language-R'>zplot(a, coords = axes, at = list(month = list(1, 6)))    # two maps</code></pre>
-<figure><a href="../img/reference/zplot-11.png"><img src="../img/reference/zplot-11.png" loading="lazy" alt="Figure 11 drawn by the example code for zplot."></a></figure>
-<pre><code class='language-R'>zplot(a, coords = axes, index = list(month = c(6, 1)))    # by position</code></pre>
-<figure><a href="../img/reference/zplot-12.png"><img src="../img/reference/zplot-12.png" loading="lazy" alt="Figure 12 drawn by the example code for zplot."></a></figure>
-<pre><code class='language-R'>zplot(a, coords = axes, at = list(lat = list(1, 3), lon = 11), ncol = 1)</code></pre>
 <figure><a href="../img/reference/zplot-13.png"><img src="../img/reference/zplot-13.png" loading="lazy" alt="Figure 13 drawn by the example code for zplot."></a></figure>
+<pre><code class='language-R'>zplot(a, coords = axes, at = list(month = 2, lon = c(10, 12)))  # a range</code></pre>
+<figure><a href="../img/reference/zplot-14.png"><img src="../img/reference/zplot-14.png" loading="lazy" alt="Figure 14 drawn by the example code for zplot."></a></figure>
+<pre><code class='language-R'>zplot(a, coords = axes, at = list(month = c(1, 3, 5)))    # three maps</code></pre>
+<figure><a href="../img/reference/zplot-15.png"><img src="../img/reference/zplot-15.png" loading="lazy" alt="Figure 15 drawn by the example code for zplot."></a></figure>
+<pre><code class='language-R'>zplot(a, coords = axes, at = list(month = list(1, 6)))    # two maps</code></pre>
+<figure><a href="../img/reference/zplot-16.png"><img src="../img/reference/zplot-16.png" loading="lazy" alt="Figure 16 drawn by the example code for zplot."></a></figure>
+<pre><code class='language-R'>zplot(a, coords = axes, index = list(month = c(6, 1)))    # by position</code></pre>
+<figure><a href="../img/reference/zplot-17.png"><img src="../img/reference/zplot-17.png" loading="lazy" alt="Figure 17 drawn by the example code for zplot."></a></figure>
+<pre><code class='language-R'>zplot(a, coords = axes, at = list(lat = list(1, 3), lon = 11), ncol = 1)</code></pre>
+<figure><a href="../img/reference/zplot-18.png"><img src="../img/reference/zplot-18.png" loading="lazy" alt="Figure 18 drawn by the example code for zplot."></a></figure>
 <pre><code class='language-R'>zplot(a, coords = axes, at = list(lat = list(1, 3), lon = 11),
       layout = "overlay")</code></pre>
-<figure><a href="../img/reference/zplot-14.png"><img src="../img/reference/zplot-14.png" loading="lazy" alt="Figure 14 drawn by the example code for zplot."></a></figure>
+<figure><a href="../img/reference/zplot-19.png"><img src="../img/reference/zplot-19.png" loading="lazy" alt="Figure 19 drawn by the example code for zplot."></a></figure>
 <pre><code class='language-R'>
 # A dimension as categories
 zplot(a, coords = axes, at = list(lat = 2), group = "lon")</code></pre>
-<figure><a href="../img/reference/zplot-15.png"><img src="../img/reference/zplot-15.png" loading="lazy" alt="Figure 15 drawn by the example code for zplot."></a></figure>
+<figure><a href="../img/reference/zplot-20.png"><img src="../img/reference/zplot-20.png" loading="lazy" alt="Figure 20 drawn by the example code for zplot."></a></figure>
 <pre><code class='language-R'>zplot(a, coords = axes, at = list(lat = 2), group = "lon", layout = "panels")</code></pre>
-<figure><a href="../img/reference/zplot-16.png"><img src="../img/reference/zplot-16.png" loading="lazy" alt="Figure 16 drawn by the example code for zplot."></a></figure>
+<figure><a href="../img/reference/zplot-21.png"><img src="../img/reference/zplot-21.png" loading="lazy" alt="Figure 21 drawn by the example code for zplot."></a></figure>
 <pre><code class='language-R'>
 # A dimension of names
 counts &lt;- matrix(c(3, 5, 4, 8, 6, 9), 3,
                  dimnames = list(day = NULL, station = c("Bay", "Cape")))
 zplot(counts, coords = list(day = 1:3, station = c("Bay", "Cape")),
       group = "station")</code></pre>
-<figure><a href="../img/reference/zplot-17.png"><img src="../img/reference/zplot-17.png" loading="lazy" alt="Figure 17 drawn by the example code for zplot."></a></figure>
+<figure><a href="../img/reference/zplot-22.png"><img src="../img/reference/zplot-22.png" loading="lazy" alt="Figure 22 drawn by the example code for zplot."></a></figure>
 <pre><code class='language-R'>
 # Paired coordinates
 sites &lt;- data.frame(site = c("A", "B"), lat = c(1, 3), lon = c(12, 10))
 zplot(a, coords = axes, locations = sites)</code></pre>
-<figure><a href="../img/reference/zplot-18.png"><img src="../img/reference/zplot-18.png" loading="lazy" alt="Figure 18 drawn by the example code for zplot."></a></figure>
+<figure><a href="../img/reference/zplot-23.png"><img src="../img/reference/zplot-23.png" loading="lazy" alt="Figure 23 drawn by the example code for zplot."></a></figure>
 <pre><code class='language-R'>zplot(a, coords = axes, locations = sites, layout = "overlay")</code></pre>
-<figure><a href="../img/reference/zplot-19.png"><img src="../img/reference/zplot-19.png" loading="lazy" alt="Figure 19 drawn by the example code for zplot."></a></figure>
+<figure><a href="../img/reference/zplot-24.png"><img src="../img/reference/zplot-24.png" loading="lazy" alt="Figure 24 drawn by the example code for zplot."></a></figure>

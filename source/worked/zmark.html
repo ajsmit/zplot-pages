@@ -1,21 +1,29 @@
+<pre><code class='language-R'># Keep the source plot so you can revise either mark in R.
+hill &lt;- zplot(volcano)
+marked &lt;- hill |&gt; zmark(10, 20, colour = "red") |&gt; zmark(30, 40, colour = "blue")
+marked</code></pre>
+<figure><a href="../img/reference/zmark-1.png"><img src="../img/reference/zmark-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zmark."></a></figure>
+<pre><code class='language-R'># For a saved plot, select the first annotation by its position.
+marked |&gt; zmark(mark = 1, colour = "navy")</code></pre>
+<figure><a href="../img/reference/zmark-2.png"><img src="../img/reference/zmark-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zmark."></a></figure>
 <pre><code class='language-R'>zplot(cars, "speed", "dist", type = "scatter") |&gt;
     zmark(pattern = "hatch", size_mm = 6, colour = "navy")</code></pre>
-<figure><a href="../img/reference/zmark-1.png"><img src="../img/reference/zmark-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zmark."></a></figure>
+<figure><a href="../img/reference/zmark-3.png"><img src="../img/reference/zmark-3.png" loading="lazy" alt="Figure 3 drawn by the example code for zmark."></a></figure>
 <pre><code class='language-R'>a &lt;- zplot(1:3, c(3, 5, 4), type = "line")
 b &lt;- zplot(1:2, c(6, 2), type = "line")
 zfigure(a, b) |&gt; zmark(pattern = "hatch", size_mm = 6)</code></pre>
-<figure><a href="../img/reference/zmark-2.png"><img src="../img/reference/zmark-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zmark."></a></figure>
+<figure><a href="../img/reference/zmark-4.png"><img src="../img/reference/zmark-4.png" loading="lazy" alt="Figure 4 drawn by the example code for zmark."></a></figure>
 <pre><code class='language-R'>zfigure(
     a |&gt; zmark(pattern = "hatch", size_mm = 6, colour = "navy"),
     b |&gt; zmark(pattern = "hatch", size_mm = 6, colour = "darkorange3")
 )</code></pre>
-<figure><a href="../img/reference/zmark-3.png"><img src="../img/reference/zmark-3.png" loading="lazy" alt="Figure 3 drawn by the example code for zmark."></a></figure>
+<figure><a href="../img/reference/zmark-5.png"><img src="../img/reference/zmark-5.png" loading="lazy" alt="Figure 5 drawn by the example code for zmark."></a></figure>
 <pre><code class='language-R'>zplot(volcano) |&gt;
     zmark(c(10, 45), c(25, 65), pch = c(21, 23), size_mm = 6, fill = NA) |&gt;
     zmark(10, 25, "arrows", 45, 65, bend = 35)</code></pre>
-<figure><a href="../img/reference/zmark-4.png"><img src="../img/reference/zmark-4.png" loading="lazy" alt="Figure 4 drawn by the example code for zmark."></a></figure>
+<figure><a href="../img/reference/zmark-6.png"><img src="../img/reference/zmark-6.png" loading="lazy" alt="Figure 6 drawn by the example code for zmark."></a></figure>
 <pre><code class='language-R'>zmark(zplot(volcano), c(10, 25, 40), c(15, 60, 70), "line",
       arrow_at = c(.3, .75), head = "curved")</code></pre>
-<figure><a href="../img/reference/zmark-5.png"><img src="../img/reference/zmark-5.png" loading="lazy" alt="Figure 5 drawn by the example code for zmark."></a></figure>
+<figure><a href="../img/reference/zmark-7.png"><img src="../img/reference/zmark-7.png" loading="lazy" alt="Figure 7 drawn by the example code for zmark."></a></figure>
 <pre><code class='language-R'>zmark(zplot(volcano), 10, 40, "segments", 50, 55, decoration = "wave")</code></pre>
-<figure><a href="../img/reference/zmark-6.png"><img src="../img/reference/zmark-6.png" loading="lazy" alt="Figure 6 drawn by the example code for zmark."></a></figure>
+<figure><a href="../img/reference/zmark-8.png"><img src="../img/reference/zmark-8.png" loading="lazy" alt="Figure 8 drawn by the example code for zmark."></a></figure>

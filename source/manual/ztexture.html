@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><title>R: Hatch, cross-hatch or stipple a filled shape</title>
+<!DOCTYPE html><html><head><title>R: Apply a repeating pattern to a filled shape</title>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
@@ -16,7 +16,7 @@ function processMathHTML() {
 
 <table style="width: 100%;"><tr><td>ztexture {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
 
-<h2>Hatch, cross-hatch or stipple a filled shape</h2>
+<h2>Apply a repeating pattern to a filled shape</h2>
 
 <h3>Description</h3>
 
@@ -32,7 +32,7 @@ the panel. All dimensions refer to the printed figure.
 <h3>Usage</h3>
 
 <pre><code class='language-R'>ztexture(
-  kind = c("hatch", "cross", "dots"),
+  kind = "hatch",
   spacing_mm = 1.4,
   size_mm = NULL,
   angle = 45,
@@ -48,11 +48,17 @@ the panel. All dimensions refer to the printed figure.
 <table role = "presentation">
 <tr><td><code id="kind">kind</code></td>
 <td>
-<p>Parallel lines, perpendicular sets of lines or dots.</p>
+<p>Use <code>"hatch"</code> for parallel lines, <code>"cross"</code> for perpendicular
+lines or <code>"dots"</code> for filled dots. <code>"double"</code> pairs parallel lines,
+<code>"dash"</code> staggers rows of short strokes and <code>"plus"</code> draws separate
+plus signs. <code>"brick"</code> offsets the joints in alternate rows.
+<code>"triangle"</code> draws three sets of lines 60 degrees apart.</p>
 </td></tr>
 <tr><td><code id="spacing_mm">spacing_mm</code></td>
 <td>
-<p>Distance between adjacent lines or dot centres.</p>
+<p>Distance between rows in millimetres. Paired lines lie
+one third of this distance apart. Dashes and plus signs span half the
+spacing. Each brick is two spacings long and one spacing high.</p>
 </td></tr>
 <tr><td><code id="size_mm">size_mm</code></td>
 <td>
@@ -61,12 +67,15 @@ names the same quantity <code>diameter_mm</code>.</p>
 </td></tr>
 <tr><td><code id="angle">angle</code></td>
 <td>
-<p>Rotation anticlockwise from horizontal in degrees.</p>
+<p>Rotation anticlockwise from horizontal in degrees. For
+<code>"hatch"</code> and <code>"double"</code>, 45 gives a rising diagonal and -45 gives
+its horizontal reflection. Both directions have the same spacing.</p>
 </td></tr>
 <tr><td><code id="colour">colour</code></td>
 <td>
-<p>Optional ink colour. Set the background with the fill
-argument of <code><a href="zmark.html">zmark()</a></code>.</p>
+<p>Colour of the hatch strokes or dots. If omitted, the pattern
+uses the outline colour. In <code><a href="zmark.html">zmark()</a></code>, <code>colour</code> sets the outline and
+<code>fill</code> sets the background inside the point, rectangle or polygon.</p>
 </td></tr>
 <tr><td><code id="width_mm">width_mm</code></td>
 <td>
@@ -90,7 +99,7 @@ For lines, <code>size_mm</code> supplied together with <code>width_mm</code> sto
 <h3>See Also</h3>
 
 <p>Apply patterns to groups with <code><a href="zgroups.html">zgroups()</a></code> or marks with <code><a href="zmark.html">zmark()</a></code>. Compare
-<code><a href="zstipple.html">zstipple()</a></code> and <code><a href="zhatch.html">zhatch()</a></code> for selected cells and <code><a href="zpolygon_hatch.html">zpolygon_hatch()</a></code> for
+<code><a href="zstipple.html">zstipple()</a></code> for selected cells and <code><a href="zhatch.html">zhatch()</a></code> for cells or geographic
 polygons with holes.
 </p>
 
@@ -99,9 +108,14 @@ polygons with holes.
 
 <pre><code class='language-R'>zdistribution(iris$Sepal.Length, "box", iris$Species,
               pattern = list("hatch", ztexture("dots", angle = 0), "cross"))
+p &lt;- zplot(cars, "speed", "dist")
+paired &lt;- ztexture("double", angle = -45, colour = "firebrick")
+p |&gt; zmark(pattern = paired, colour = "navy", fill = "ivory", size_mm = 6)
+brick &lt;- ztexture("brick", angle = 0, spacing_mm = 2)
+zhatch(zplot(volcano), function(z) z &gt;= 160, "High ground", pattern = brick)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

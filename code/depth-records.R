@@ -11,8 +11,7 @@ dates <- as.Date(c("2020-01-01", "2020-04-01", "2020-07-01", "2020-10-01"))
 fig <- zplot(
   temp,
   group = "lon",
-  at = list(lat = znear(-34.17, .01), lon = c(12.5, 14.5)),
-  panels_at = list(depth = c(5, 55)), ncol = "auto",
+  at = list(lat = znear(-34.17, .01), lon = c(12.5, 14.5), depth = list(5, 55)), ncol = "auto",
   title = "Monthly temperature", xlab = "2020", ylab = "Temperature (K)"
 ) |>
   zgroups(c("12.5" = "#166D99", "13.5" = "#C3542F", "14.5" = "#17816D"),

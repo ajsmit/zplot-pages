@@ -1,4 +1,11 @@
-<pre><code class='language-R'>kelvin &lt;- zplot(volcano + 100, label = "Temperature", units = "K")
-celsius &lt;- zconvert(kelvin, "degC", function(k) k - 273.15)
-zdescribe(celsius)$views[[1]]$units</code></pre>
+<pre><code class='language-R'>temperature &lt;- matrix(280:291, nrow = 3)
+kelvin &lt;- zplot(temperature, label = "Temperature", units = "K")
+kelvin</code></pre>
+<figure><a href="../img/reference/zconvert-1.png"><img src="../img/reference/zconvert-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zconvert."></a></figure>
+<pre><code class='language-R'>celsius &lt;- zconvert(kelvin, "degC", function(k) k - 273.15)
+celsius</code></pre>
+<figure><a href="../img/reference/zconvert-2.png"><img src="../img/reference/zconvert-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zconvert."></a></figure>
+<pre><code class='language-R'>zdescribe(kelvin)$views[[1]]$units</code></pre>
+<pre class='output'><code>[1] "K"</code></pre>
+<pre><code class='language-R'>zdescribe(celsius)$views[[1]]$units</code></pre>
 <pre class='output'><code>[1] "degC"</code></pre>

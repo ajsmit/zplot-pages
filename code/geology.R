@@ -182,7 +182,7 @@ section <- zfigure(
 
 # ---- Combine the maps and the section ----
 
-fig <- zmosaic(maps, section, ncol = 1, heights = c(1.1, 1))
+fig <- zlayout(maps, section, ncol = 1, heights = c(1.1, 1))
 
 # Save the figure (width and height in mm)
 zsave(fig, "geology.png", width = 180, height = 181, dpi = 190)

@@ -4,10 +4,10 @@
 # unit. Both are in metres here. We reverse the columns of volcano to place west
 # on the left of the map, as in Lesson 1.
 library(zplot)
-h <- volcano[, ncol(volcano):1]
-x <- 10 * (seq_len(ncol(h)) - 1)
-y <- 10 * (seq_len(nrow(h)) - 1)
-a <- zplot(h, coords = list(y = y, x = x), units = "m", aspect = "equal", xlab = "Easting (m)", ylab = "Northing (m)")
-fig <- zterrain(a, "slope")
+h <- volcano[,ncol(volcano):1]
+x <- 10*(seq_len(ncol(h))-1)
+y <- 10*(seq_len(nrow(h))-1)
+a <- zplot(h,coords=list(y=y,x=x),units="m",aspect="equal",xlab="Easting (m)",ylab="Northing (m)")
+fig <- zterrain(a,"slope")
 
 zsave(fig, "e061.png", 124, 96, dpi = 225)

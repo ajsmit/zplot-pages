@@ -17,10 +17,16 @@ a[12:22, 14:18] <- NA
 a[5:10, 7:13] <- 0
 
 # Mark the instrument failure
-# Draw all missing values in pale grey
-p <- zplot(a, coords = list(y = y, x = x), limits = c(0, 18), label = "Count", missing = "#E2EAED")
-# Hatch only the missing values inside the survey
-fig <- zmissing(p, domain = inside, by_position = TRUE, cross = TRUE, label = "Instrument gap")
+# Inspect the counts
+p <- zplot(a, coords = list(y = y, x = x), limits = c(0, 18),
+           label = "Count", missing = "#E2EAED")
+print(p)
+
+# Restrict the hatching
+stopifnot(identical(dim(inside), dim(a)))
+fig <- zmissing(p, domain = inside, by_position = TRUE, cross = TRUE,
+                label = "Instrument gap")
+
 
 zsave(fig, "t04.png", 176, 115, dpi = 180)
 

@@ -45,8 +45,8 @@ a$grid <- TRUE
 bins <- hist(length_cm, breaks = seq(0, 7, by = 0.25), plot = FALSE)
 
 # Draw the counts as steps, and join the middle of each bin with a line
-b <- zstairs(
-  bins$breaks, bins$counts,
+b <- zplot(
+  bins$breaks, bins$counts, type = "step",
   colour = "#718D9D",
   title = "Frequency polygon",
   xlab = "Petal length (cm)",

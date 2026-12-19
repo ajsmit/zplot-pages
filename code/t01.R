@@ -17,20 +17,21 @@ x <- east[ij[2]]
 y <- north[ij[1]]
 
 # Plot the elevations and mark the highest point
-# Create a plot of the volcano data with contours and mark the highest point
-p <- zplot(
-  z, # an array with the western edge on the left
-  coords = list(y = north, x = east),
-  xlab = "Easting (m)",
-  ylab = "Northing (m)",
-  aspect = "equal",
-  label = "Elevation (m)",
-  cmap = "forest",
-  contours = seq(100, 190, 10),
-  contour_labels = TRUE,
-  index_contours = 140
-)
-fig <- zmark(p, x, y, "points", fill = "white", size = 3)
+# Draw the complete field
+axes <- list(y = north, x = east)
+hill <- zplot(z, coords = axes, units = "m", aspect = "equal", cmap = "forest")
+print(hill)
+
+# Name the quantities
+p <- hill |> zlabels(xlab = "Easting (m)", ylab = "Northing (m)",
+                     label = "Elevation")
+print(p)
+
+# Locate the summit
+fig <- p |>
+  zisolines(levels = seq(100, 190, 10), labels = TRUE, index_contours = 140) |>
+  zmark(x, y, fill = "white", size_mm = 3)
+
 
 zsave(fig, "t01.png", 176, 115, dpi = 180)
 

@@ -67,7 +67,7 @@ fig <- zstack(5:9,unclass(n),xlab="Month",ylab="Days")
 edges <- c(0,2,5,11,12,18,24)
 rate <- c(.5,.9,.4,.1,.7,.2)
 print(sum(diff(edges)*rate))
-fig <- zstairs(edges,rate,xlab="Hour",ylab="Rate per hour")
+fig <- zplot(edges,rate,type="step",xlab="Hour",ylab="Rate per hour")
 ## e045 | Time series | A harmonic signal with noise | Can we recover a hidden cycle from a noisy record? We simulate a year of daily data with cycles of 30 and 7 days and then calculate the spectrum. Look for peaks at 1/30 and 1/7 cycles per day. This method needs observations at regular intervals.
 set.seed(414)
 t <- 0:364
@@ -132,7 +132,7 @@ a <- 5+2*cos(month*pi/6)
 fig <- zpolar(month,a+1,lower=a-1,type="interval",period=12,title="Monthly abundance ranges")
 ## e056 | Directions | East and north components | Tidal currents change their direction and speed during each cycle. If we plot the northward against the eastward component, the simulated cycle forms an ellipse. Both axes must have the same scale, or the shape of the ellipse will be wrong.
 t <- seq(0,2*pi,length.out=90)
-fig <- zphase(cos(t),.45*sin(t+pi/6),title="Simulated tidal ellipse")
+fig <- zpolar(east=cos(t),north=.45*sin(t+pi/6),title="Simulated tidal ellipse")
 ## e057 | Directions | Rotating currents | We begin with a simple flow that rotates around a centre. The arrows show the direction in which the water moves, and the colours show its speed. Where is the flow fastest, and where does it stop?
 @flow
 fig <- zvectors(p,u,v,spacing_mm=9,colour="white")

@@ -5,11 +5,11 @@
 # a strong influence on the fit. A model should pass these checks before you
 # interpret its coefficients.
 library(zplot)
-d <- subset(airquality, complete.cases(Ozone, Temp, Wind))
-x <- (d$Temp - 32) * 5 / 9
+d <- subset(airquality,complete.cases(Ozone,Temp,Wind))
+x <- (d$Temp-32)*5/9
 y <- d$Ozone
 m <- lm(y ~ x)
-model <- lm(Ozone ~ Temp + Wind, data = d)
+model <- lm(Ozone ~ Temp+Wind,data=d)
 fig <- zdiagnostics(model)
 
 zsave(fig, "e035.png", 133, 108, dpi = 210)

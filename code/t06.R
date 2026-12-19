@@ -15,29 +15,23 @@ lon <- nc$dim$lon$vals[2]
 ncdf4::nc_close(nc)
 
 # Keep latitude and depth
-# January: fix the longitude and the first month
-jan <- zplot(
-  f,
-  variable = "temperature",
-  index = list(lon = 2, time = 1),
-  title = "January 2020",
-  contours = c(285, 288, 290),
-  contour_labels = TRUE,
-  label = "Potential temperature (K)",
-  cmap = "tide"
-)
-# July: the same longitude and the seventh month
-jul <- zplot(
-  f,
-  variable = "temperature",
-  index = list(lon = 2, time = 7),
-  title = "July 2020",
-  contours = c(285, 288, 290),
-  contour_labels = TRUE,
-  label = "Potential temperature (K)",
-  cmap = "tide"
-)
+# Check the selection
+print(lon)
+zinspect(f, variable = "temperature", index = list(lon = 2, time = 1))
+
+# Draw a section at one longitude
+section <- function(month) {
+  zplot(f, variable = "temperature", index = list(lon = 2, time = month),
+        label = "Potential temperature (K)", cmap = "tide") |>
+    zisolines(levels = c(285, 288, 290), labels = TRUE)
+}
+jan <- section(1) |> zlabels(title = "January 2020")
+print(jan)
+
+# Compare months
+jul <- section(7) |> zlabels(title = "July 2020")
 fig <- zfigure(jan, jul, ncol = 2, share = TRUE, font = 9)
+
 
 zsave(fig, "t06.png", 176, 115, dpi = 180)
 

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><title>R: Plot asymmetric intervals, steps, events and stacked areas</title>
+<!DOCTYPE html><html><head><title>R: Plot asymmetric intervals, events and stacked areas</title>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
@@ -16,11 +16,11 @@ function processMathHTML() {
 
 <table style="width: 100%;"><tr><td>zinterval {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
 
-<h2>Plot asymmetric intervals, steps, events and stacked areas</h2>
+<h2>Plot asymmetric intervals, events and stacked areas</h2>
 
 <h3>Description</h3>
 
-<p>Plot asymmetric intervals, steps, events and stacked areas
+<p>Plot asymmetric intervals, events and stacked areas
 </p>
 
 
@@ -40,8 +40,6 @@ function processMathHTML() {
   ...
 )
 
-zstairs(breaks, y, title = NULL, xlab = "", ylab = "", colour = "#155779", ...)
-
 zeventplot(x, title = NULL, xlab = "", colour = "#155779", ...)
 
 zstack(x, values, colours = NULL, title = NULL, xlab = "", ylab = "", ...)
@@ -53,7 +51,7 @@ zstack(x, values, colours = NULL, title = NULL, xlab = "", ylab = "", ...)
 <table role = "presentation">
 <tr><td><code id="x">x</code>, <code id="y">y</code></td>
 <td>
-<p>Coordinates of estimates. For stairs use one y per bin.
+<p>Coordinates of estimates.
 Pipe a line or scatter panel into <code>zinterval()</code> and omit <code>y</code> to add
 intervals at its observations. Name the bounds that differ from the
 observations. A figure supplies the positions of each selected panel.
@@ -61,8 +59,10 @@ Event trains take a named list of numeric positions as x.</p>
 </td></tr>
 <tr><td><code id="xmin">xmin</code>, <code id="xmax">xmax</code>, <code id="ymin">ymin</code>, <code id="ymax">ymax</code></td>
 <td>
-<p>Lower and upper endpoints. Missing endpoints
-suppress the interval on the affected axis.</p>
+<p>Lower and upper endpoints. Each axis expands
+to include complete intervals unless <code><a href="zaxes.html">zaxes()</a></code> set its range. Missing endpoints
+suppress the interval on the affected axis. Supply endpoints in the
+original units, including on a logarithmic axis.</p>
 </td></tr>
 <tr><td><code id="title">title</code>, <code id="xlab">xlab</code>, <code id="ylab">ylab</code></td>
 <td>
@@ -75,10 +75,6 @@ suppress the interval on the affected axis.</p>
 <tr><td><code id="...">...</code></td>
 <td>
 <p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
-</td></tr>
-<tr><td><code id="breaks">breaks</code></td>
-<td>
-<p>Increasing bin boundaries.</p>
 </td></tr>
 <tr><td><code id="values">values</code></td>
 <td>
@@ -101,7 +97,7 @@ A missing contribution interrupts every area at that position.</p>
 <h3>See Also</h3>
 
 <p>Use <code><a href="zribbon.html">zribbon()</a></code> for continuous bounds, <code><a href="zestimates.html">zestimates()</a></code> for group summaries and
-<code><a href="zensemble.html">zensemble()</a></code> for time series uncertainty. Compare <code><a href="zempirical.html">zempirical()</a></code> for
+<code><a href="zensemble.html">zensemble()</a></code> for time series uncertainty. Compare <code><a href="zdistribution.html">zdistribution()</a></code> for
 cumulative steps and <code><a href="zlolli.html">zlolli()</a></code> for ranked events.
 </p>
 
@@ -110,12 +106,11 @@ cumulative steps and <code><a href="zlolli.html">zlolli()</a></code> for ranked 
 
 <pre><code class='language-R'>zinterval(1:3,c(3,7,5),ymin=c(1,4,4),ymax=c(4,8,6))
 zplot(1:3, c(3, 7, 5)) |&gt; zinterval(ymin = c(1, 4, 4), ymax = c(4, 8, 6))
-zstairs(c(1,2,4,5),c(2,4,1))
 zstack(1:4, cbind(grass = 1:4, shrubs = 4:1))
 zeventplot(list(North=c(1,4,5),South=c(2,3)))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

@@ -1,2 +1,8 @@
-<pre><code class='language-R'>zregrid(zplot(volcano), x = seq(2, 60, 2), method = "bilinear")</code></pre>
+<pre><code class='language-R'>hill &lt;- zplot(volcano)
+x &lt;- seq(2, 60, 2)
+coarse &lt;- zregrid(hill, x = x, method = "bilinear")
+coarse</code></pre>
 <figure><a href="../img/reference/zregrid-1.png"><img src="../img/reference/zregrid-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zregrid."></a></figure>
+<pre><code class='language-R'># Compare the original and output column counts.
+c(ncol(volcano), length(x))</code></pre>
+<pre class='output'><code>[1] 61 30</code></pre>

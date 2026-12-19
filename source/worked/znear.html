@@ -1,2 +1,14 @@
-<pre><code class='language-R'>zplot(volcano, at = list(x = znear(10.1, 0.2)))</code></pre>
+<pre><code class='language-R'># The tenth column is within 0.2 units of the requested position.
+request &lt;- list(x = znear(10.1, 0.2))
+zinspect(volcano, at = request)</code></pre>
+<pre class='output'><code>R array Value (float64) units unspecified
+Axis               Source   Selected   Retained   Coordinates and units
+y                      87         87         87   1 to 87
+x                      61          1          1   10
+Rectangular reads 1   Values requested 87   Estimated uncompressed bytes 696</code></pre>
+<pre><code class='language-R'>profile &lt;- zplot(volcano, at = request)
+profile</code></pre>
 <figure><a href="../img/reference/znear-1.png"><img src="../img/reference/znear-1.png" loading="lazy" alt="Figure 1 drawn by the example code for znear."></a></figure>
+<pre><code class='language-R'># Compare the coordinate selection with a selection by position.
+zplot(volcano, index = list(x = 10))</code></pre>
+<figure><a href="../img/reference/znear-2.png"><img src="../img/reference/znear-2.png" loading="lazy" alt="Figure 2 drawn by the example code for znear."></a></figure>

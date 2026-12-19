@@ -33,7 +33,7 @@ depth <- zmap_data(file.path(folder, "depth.tif"),
 levels <- seq(250, 5750, 250)
 index <- seq(1000, 5000, 1000)
 sea <- c("#F2F6DC", "#AFE1CB", "#69C7BA", "#309CAF", "#287594", "#21496E", "#132847")
-map <- zgis(depth,
+map <- zplot(depth,
   aspect = "equal", cmap = sea, limits = c(0, 6000),
   label = "Depth (m)", missing = "#F4ECD7", interpolate = "bilinear",
   contours = levels, index_contours = index, contour_size = 7.5,

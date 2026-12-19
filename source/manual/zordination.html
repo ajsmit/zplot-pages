@@ -20,10 +20,9 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>Supply the fitted object whenever one exists. The panel then takes the axis
-names, the percentages and the stress from the fit, and <code><a href="zdescribe.html">zdescribe()</a></code> lists
-the conventions. A plain matrix of scores has no such information, so its
-percentages remain unknown until you state them with <code>explained</code> and <code>basis</code>.
+<p>Fit the ordination in your analysis software. Supply the result or
+prepared scores here to keep equal distances on the two axes. For
+paired observations on ordinary axes use <code><a href="zplot.html">zplot()</a></code>.
 </p>
 
 
@@ -105,6 +104,11 @@ which the percentages are based, for example <code>"total variance"</code>.</p>
 
 <h3>Details</h3>
 
+<p>Supply the fitted object whenever one exists. The panel then takes the axis
+names, the percentages and the stress from the fit, and <code><a href="zdescribe.html">zdescribe()</a></code> lists
+the conventions. A plain matrix of scores has no such information, so its
+percentages remain unknown until you state them with <code>explained</code> and <code>basis</code>.
+</p>
 <p>Each percentage names its basis. Principal components use the total variance.
 Principal coordinates use the sum of the positive eigenvalues, and
 <code><a href="zdescribe.html">zdescribe()</a></code> gives the number and sum of the negative eigenvalues. Redundancy and
@@ -138,11 +142,22 @@ crowded labels with <code><a href="zenlarge.html">zenlarge()</a></code>.
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zordination(prcomp(iris[1:4], scale. = TRUE), iris$Species, variables = TRUE)
-zordination(cmdscale(eurodist, eig = TRUE), labels = labels(eurodist))
+<pre><code class='language-R'># Prepare the data (base R)
+fit &lt;- prcomp(iris[1:4], scale. = TRUE)
+
+# Draw the figure (zplot)
+# Extend the arrows so all four variable names fit.
+zordination(fit, iris$Species, variables = TRUE, multiplier = 8,
+            title = "Iris measurements (arrow multiplier 8)")
+
+# Prepare the data (base R)
+cities &lt;- cmdscale(eurodist, eig = TRUE)
+
+# Draw the figure (zplot)
+zordination(cities, labels = labels(eurodist))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

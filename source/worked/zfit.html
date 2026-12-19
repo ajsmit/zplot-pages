@@ -1,2 +1,8 @@
-<pre><code class='language-R'>zfit(cars$speed,cars$dist,xlab="Speed",ylab="Stopping distance")</code></pre>
+<pre><code class='language-R'>speed &lt;- cars$speed
+distance &lt;- cars$dist
+# Compare uncertainty in the mean with variation in individual stops.
+mean_fit &lt;- zfit(speed, distance, interval = "confidence")
+new_stop &lt;- zfit(speed, distance, interval = "prediction")
+zfigure(zlabels(mean_fit, title = "Mean distance"),
+        zlabels(new_stop, title = "One stop"), ncol = 2)</code></pre>
 <figure><a href="../img/reference/zfit-1.png"><img src="../img/reference/zfit-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zfit."></a></figure>

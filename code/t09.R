@@ -8,22 +8,27 @@ ridge <- function(y, x) exp(-((x - .5 * y)^2) / 2) * cos(y / 2)
 # The survey grid, then the finer grid
 x <- seq(-4, 4, 1)
 u <- seq(-4, 4, .125)
-# Sample the ridge at the survey positions
-p <- zplot(outer(x, x, ridge),
-  coords = list(y = x, x = x), units = "1",
-  contours = c(-.2, .2, .6), limits = c(-1, 1), cmap = "anomaly"
-)
+coarse <- outer(x, x, ridge)
+truth <- outer(u, u, ridge)
 
 # Compare the surfaces at the same positions
-# Estimate the height on the finer grid
+# Draw the survey grid
+levels <- c(-0.2, 0.2, 0.6)
+scale <- list(limits = c(-1, 1), cmap = "anomaly")
+p <- zplot(coarse, coords = list(y = x, x = x), units = "1",
+           contours = levels, scales = scale)
+print(p)
+
+# Estimate the intermediate values
 fine <- zregrid(p, x = u, y = u, method = "bilinear")
-# Calculate the true height at the same positions
-truth <- outer(u, u, ridge)
-q <- zplot(truth,
-  coords = list(y = u, x = u), units = "1", limits = c(-1, 1),
-  contours = c(-.2, .2, .6), cmap = "anomaly"
-)
-fig <- zfigure(fine, q, ncol = 2, share = TRUE, font = 9, title = "Interpolation and known surface")
+zdescribe(fine)
+
+# Compare with direct calculation
+q <- zplot(truth, coords = list(y = u, x = u), units = "1",
+           contours = levels, scales = scale)
+fig <- zfigure(zlabels(fine, title = "Interpolated"),
+               zlabels(q, title = "Calculated"), ncol = 2, share = TRUE, font = 9)
+
 
 zsave(fig, "t09.png", 176, 115, dpi = 180)
 

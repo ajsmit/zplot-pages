@@ -1,2 +1,11 @@
-<pre><code class='language-R'>zsmooth(zplot(volcano), width = 2)</code></pre>
+<pre><code class='language-R'>hill &lt;- zplot(volcano, units = "m")
+broad &lt;- zsmooth(hill, width = 2, units = "cells")
+zfigure(hill, broad, ncol = 2, share = TRUE)</code></pre>
 <figure><a href="../img/reference/zsmooth-1.png"><img src="../img/reference/zsmooth-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zsmooth."></a></figure>
+<pre><code class='language-R'># Compare the processing records for the two fields.
+zdescribe(broad)</code></pre>
+<pre class='output'><code>Figure body: plot
+ path role host kind basis    geometry x     y     reference
+ 1    main NA   plot inferred cells    plain plain none
+ support
+ derived: gaussian filter</code></pre>

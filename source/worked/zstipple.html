@@ -1,4 +1,14 @@
 <pre><code class='language-R'>p &lt;- zplot(volcano, cmap = "forest", label = "Elevation (m)")
 p &lt;- zstipple(p, function(z) z &gt;= 160, "At least 160 m")
-zhatch(p, function(z) z &lt; 110, "Below 110 m", colour = "white", cross = TRUE)</code></pre>
+zhatch(p, function(z) z &lt; 110, "Below 110 m", colour = "white", pattern = "cross")</code></pre>
 <figure><a href="../img/reference/zstipple-1.png"><img src="../img/reference/zstipple-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zstipple."></a></figure>
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
+    # Prepare a survey boundary with an unsurveyed area inside (sf)
+    area &lt;- sf::st_as_sfc(paste("POLYGON ((15 -34, 18 -34, 18 -32, 15 -32, 15 -34),",
+                               "(16 -33, 17 -32.5, 17 -33.5, 16 -33))"), crs = 4326)
+
+    # Draw the survey area (zplot)
+    p &lt;- zbasemap(coast = FALSE, extent = c(14, 19, -35, -31))
+    zhatch(p, area, "Survey area")
+}</code></pre>
+<figure><a href="../img/reference/zstipple-2.png"><img src="../img/reference/zstipple-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zstipple."></a></figure>

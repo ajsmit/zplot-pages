@@ -43,6 +43,7 @@ dip direction is converted to strike before projection.
   key = FALSE,
   source_crs = NULL,
   size = NULL,
+  layer = NULL,
   ...
 )
 </code></pre>
@@ -89,7 +90,8 @@ A horizontal plane requires no bearing. An unknown dip leaves a strike line.</p>
 </td></tr>
 <tr><td><code id="key">key</code></td>
 <td>
-<p>Include a symbol key in the panel or automatic sheet key.
+<p>Include bedding or foliation in the panel or automatic sheet key.
+Use <code><a href="zlayer.html">zlayer()</a></code> for a station key and <code><a href="zsoundings.html">zsoundings()</a></code> for measured depths.
 A short tick indicates bedding dip, an open chevron indicates foliation.
 Vertical planes have marks on both sides. A circled cross indicates
 horizontal bedding and a circled bar indicates horizontal foliation.</p>
@@ -103,6 +105,12 @@ coordinates or spatial objects with a recorded reference.</p>
 <td>
 <p>Earlier name for <code>size_mm</code>. It still works, with a warning.
 <code>size</code> supplied together with <code>size_mm</code> stops.</p>
+</td></tr>
+<tr><td><code id="layer">layer</code></td>
+<td>
+<p>Identifier of a point layer from <code><a href="zlayer.html">zlayer()</a></code>. Omit the
+coordinates and supply one symbol for the layer. Site labels,
+feature identifiers and the source reference system stay with the layer.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
@@ -134,7 +142,7 @@ printed detail with <code><a href="zenlarge.html">zenlarge()</a></code>. For sur
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

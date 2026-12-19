@@ -1,0 +1,8 @@
+<pre><code class='language-R'>if (requireNamespace("terra", quietly = TRUE)) {
+    r &lt;- terra::rast(nrows = 3, ncols = 4, vals = 1:12, crs = "EPSG:4326",
+                     xmin = 15, xmax = 19, ymin = -34, ymax = -31)
+    file &lt;- tempfile(fileext = ".tif")
+    zwrite_gis(zplot(r), file)
+    zplot(file)
+}</code></pre>
+<figure><a href="../img/reference/zwrite_gis-1.png"><img src="../img/reference/zwrite_gis-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zwrite_gis."></a></figure>

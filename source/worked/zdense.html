@@ -1,2 +1,8 @@
-<pre><code class='language-R'>zdense(zplot(iris, "Sepal.Width", "Petal.Width", type = "scatter"), raster = FALSE)</code></pre>
+<pre><code class='language-R'>p &lt;- zplot(iris, "Sepal.Width", "Petal.Width", type = "scatter")
+p</code></pre>
 <figure><a href="../img/reference/zdense-1.png"><img src="../img/reference/zdense-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zdense."></a></figure>
+<pre><code class='language-R'># Compare the same positions as vector and raster marks.
+zdense(p, raster = FALSE)</code></pre>
+<figure><a href="../img/reference/zdense-2.png"><img src="../img/reference/zdense-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zdense."></a></figure>
+<pre><code class='language-R'>zdense(p, raster = TRUE)</code></pre>
+<figure><a href="../img/reference/zdense-3.png"><img src="../img/reference/zdense-3.png" loading="lazy" alt="Figure 3 drawn by the example code for zdense."></a></figure>

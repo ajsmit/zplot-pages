@@ -33,7 +33,7 @@ cumulative fraction of weight reaches the probability (the inverse of
 the weighted empirical distribution, without interpolation, which is
 <code>stats::quantile()</code> type 1 for equal weights). Every limit is therefore
 an observed value, as in <code><a href="zensemble.html">zensemble()</a></code>. The box of <code><a href="zdistribution.html">zdistribution()</a></code> and
-the bars of <code><a href="zhalfeye.html">zhalfeye()</a></code> use interpolated quantiles (type 7), which can
+the bars of <code>zdistribution(type = "halfeye")</code> use interpolated quantiles (type 7), which can
 lie between two observations.</p>
 </dd>
 <dt><code>"se"</code></dt><dd><p>The bar spans the mean plus and minus one standard error,
@@ -121,17 +121,21 @@ site has no bar.</p>
 <h3>See Also</h3>
 
 <p>Supply individual limits with <code><a href="zinterval.html">zinterval()</a></code> or a continuous band with
-<code><a href="zribbon.html">zribbon()</a></code>. Compare <code><a href="zdistribution.html">zdistribution()</a></code> for the observations, <code><a href="zhalfeye.html">zhalfeye()</a></code> for
+<code><a href="zribbon.html">zribbon()</a></code>. Compare <code><a href="zdistribution.html">zdistribution()</a></code> for the observations, <code>zdistribution(type = "halfeye")</code> for
 distribution intervals and <code><a href="zensemble.html">zensemble()</a></code> for variation over time.
 </p>
 
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zestimates(iris$Sepal.Width,iris$Species)
+<pre><code class='language-R'>width &lt;- iris$Sepal.Width
+group &lt;- iris$Species
+# Inspect the sample sizes before comparing groups.
+table(group)
+zestimates(width, group)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

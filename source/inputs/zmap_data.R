@@ -10,4 +10,4 @@ terra::writeRaster(grid, file)
 # Draw the figure (zplot)
 depth <- zmap_data(file, units = "m", date = "2025", attribution = "Simulated survey")
 zmap_sources(depth)[, c("date", "attribution")]
-zgis(depth)
+zplot(depth)

@@ -5,8 +5,8 @@
 # show a change in position, but they cannot show what happened on the days
 # between.
 library(zplot)
-store <- rzarr::zarr_example(example = "ostia")
-sst <- rzarr::zarr_lazy(store, "sea_surface_temperature")
-fig <- zplot(sst, panels_at = list(time = as.Date(c("2019-11-01", "2019-11-30"))), ncol = 2, contours = 20, cmap = "thermal", limits = c(16, 28))
+store <- rzarr::zarr_example(example="ostia")
+sst <- rzarr::zarr_lazy(store,"sea_surface_temperature")
+fig <- zplot(sst,at=list(time=as.list(as.Date(c("2019-11-01","2019-11-30")))),ncol=2,contours=20,cmap="thermal",limits=c(16,28))
 
 zsave(fig, "e084.png", 124, 96, dpi = 225)

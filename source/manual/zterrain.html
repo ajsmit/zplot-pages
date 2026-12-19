@@ -92,7 +92,7 @@ The slope is the arctangent of the length of the gradient and lies between
 
 <h3>See Also</h3>
 
-<p>Obtain heights with <code><a href="zelevation.html">zelevation()</a></code> or <code><a href="zgis.html">zgis()</a></code>. Compare <code><a href="zrelief.html">zrelief()</a></code> for
+<p>Obtain heights with <code><a href="zelevation.html">zelevation()</a></code> or <code><a href="zplot.html">zplot()</a></code>. Compare <code><a href="zrelief.html">zrelief()</a></code> for
 shaded contours, <code><a href="zdrainage.html">zdrainage()</a></code> for catchments and <code><a href="zprofile.html">zprofile()</a></code> for heights
 along a route. Use <code><a href="zalign.html">zalign()</a></code> before comparing grids. For regional smoothing
 see <code><a href="zsmooth.html">zsmooth()</a></code>.
@@ -101,10 +101,15 @@ see <code><a href="zsmooth.html">zsmooth()</a></code>.
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zterrain(zplot(volcano, units = "m"), "slope")
+<pre><code class='language-R'># Use the 10 m spacing of the elevation grid.
+xy &lt;- list(y = 10 * seq_len(nrow(volcano)), x = 10 * seq_len(ncol(volcano)))
+hill &lt;- zplot(volcano, coords = xy, units = "m")
+hill
+slope &lt;- zterrain(hill, "slope")
+slope
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

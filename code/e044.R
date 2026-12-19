@@ -5,9 +5,9 @@
 # multiplies each rate by its duration and adds the results to obtain the total
 # exposure.
 library(zplot)
-edges <- c(0, 2, 5, 11, 12, 18, 24)
-rate <- c(.5, .9, .4, .1, .7, .2)
-print(sum(diff(edges) * rate))
-fig <- zstairs(edges, rate, xlab = "Hour", ylab = "Rate per hour")
+edges <- c(0,2,5,11,12,18,24)
+rate <- c(.5,.9,.4,.1,.7,.2)
+print(sum(diff(edges)*rate))
+fig <- zplot(edges,rate,type="step",xlab="Hour",ylab="Rate per hour")
 
 zsave(fig, "e044.png", 124, 96, dpi = 225)

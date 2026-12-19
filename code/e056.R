@@ -5,7 +5,7 @@
 # ellipse. Both axes must have the same scale, or the shape of the ellipse will
 # be wrong.
 library(zplot)
-t <- seq(0, 2 * pi, length.out = 90)
-fig <- zphase(cos(t), .45 * sin(t + pi / 6), title = "Simulated tidal ellipse")
+t <- seq(0,2*pi,length.out=90)
+fig <- zpolar(east=cos(t),north=.45*sin(t+pi/6),title="Simulated tidal ellipse")
 
 zsave(fig, "e056.png", 124, 96, dpi = 225)

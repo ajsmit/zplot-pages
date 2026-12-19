@@ -1,2 +1,6 @@
-<pre><code class='language-R'>zternary(cbind(sand = .2, silt = .3, clay = .5))</code></pre>
+<pre><code class='language-R'>sediment &lt;- rbind(c(0.2, 0.3, 0.5), c(0.7, 0.2, 0.1))
+colnames(sediment) &lt;- c("sand", "silt", "clay")
+rowSums(sediment)</code></pre>
+<pre class='output'><code>[1] 1 1</code></pre>
+<pre><code class='language-R'>zternary(sediment)</code></pre>
 <figure><a href="../img/reference/zternary-1.png"><img src="../img/reference/zternary-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zternary."></a></figure>

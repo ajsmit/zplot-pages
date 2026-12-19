@@ -1,2 +1,8 @@
-<pre><code class='language-R'>zpeaks(zplot(sin((1:500)/10)), block = 20)</code></pre>
+<pre><code class='language-R'>signal &lt;- sin((1:500) / 10)
+signal[250] &lt;- 3
+record &lt;- zplot(signal)
+record</code></pre>
 <figure><a href="../img/reference/zpeaks-1.png"><img src="../img/reference/zpeaks-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zpeaks."></a></figure>
+<pre><code class='language-R'># Check the isolated peak after reducing the line.
+zpeaks(record, block = 20)</code></pre>
+<figure><a href="../img/reference/zpeaks-2.png"><img src="../img/reference/zpeaks-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zpeaks."></a></figure>

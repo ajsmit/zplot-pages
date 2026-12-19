@@ -6,30 +6,23 @@ library(zplot)
 # A simulated field with a warm centre
 u <- seq(-2, 2, length.out = 41)
 v <- outer(u, u, function(y, x) 14 + 4 * exp(-(x^2 + y^2)))
+second <- v + 2
 
 # Use one scale for both surveys
-# The first survey
-a <- zplot(
-  v,
-  units = "degC",
-  cmap = "thermal",
-  label = "Temperature (°C)",
-  title = "First survey",
-  limits = c(14, 20)
-)
-# The second survey is 2 °C warmer
-b <- zplot(
-  v + 2,
-  units = "degC",
-  cmap = "thermal",
-  label = "Temperature (°C)",
-  title = "Second survey",
-  limits = c(14, 20)
-)
-# Draw one colour key for both panels
+# Check both ranges
+range(v)
+range(second)
+scale <- list(cmap = "thermal", limits = c(14, 20))
+
+# Use the same colour for the same temperature
+a <- zplot(v, units = "degC", scales = scale, label = "Temperature",
+           title = "First survey")
+b <- zplot(second, units = "degC", scales = scale, label = "Temperature",
+           title = "Second survey")
+
+# Draw one colour scale
 fig <- zfigure(a, b, share = TRUE, ncol = 2, font = 9)
-# Check the smallest and largest difference
-print(range(b$z - a$z))
+
 
 zsave(fig, "t05.png", 176, 115, dpi = 180)
 

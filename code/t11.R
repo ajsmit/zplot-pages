@@ -13,12 +13,22 @@ speed <- sqrt(u^2 + v^2)
 print(c(east = u[11, 16], north = v[11, 16]))
 
 # Compare the two symbols
-# Draw the speed first
-p <- zplot(speed, coords = list(y = x, x = x), label = "Speed (kn)", units = "kn", cmap = "tide")
-# Add arrows, then barbs, with the same components
-a <- zvectors(p, u, v, units = "kn", reference = 5, spacing_mm = 10, colour = "white")
-b <- zbarbs(p, u, v, spacing_mm = 10, colour = "white", units = "kn")
-fig <- zfigure(a, b, strokes = zstrokes(flow = "standard"), ncol = 2, share = TRUE, title = "Flow arrows and wind barbs", font = 9)
+# Plot the speed
+p <- zplot(speed, coords = list(y = x, x = x), label = "Speed",
+           units = "kn", cmap = "tide")
+print(p)
+
+# Add arrows
+a <- zvectors(p, u, v, units = "kn", reference = 5, length_mm = 3, key = FALSE,
+              spacing_mm = 10, colour = "white")
+print(a)
+
+# Compare the wind convention
+b <- zbarbs(p, u, v, spacing_mm = 10, colour = "white", units = "knots")
+fig <- zfigure(zlabels(a, title = "Current arrows"),
+               zlabels(b, title = "Wind barbs"), ncol = 2, share = TRUE, font = 9) |>
+  zlabels(caption = "An arrow 3 mm long represents 5 knots.")
+
 
 zsave(fig, "t11.png", 176, 115, dpi = 180)
 

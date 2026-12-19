@@ -63,7 +63,8 @@ separately with the <code>units</code> argument of <code><a href="zplot.html">zp
 
 <h3>See Also</h3>
 
-<p>Use <code><a href="ztex.html">ztex()</a></code> for mathematical expressions and <code><a href="zplot_annotations.html">zplot_annotations()</a></code> for
+<p>Use <code><a href="zlabels.html">zlabels()</a></code> to place the expression on an existing plot. Use
+<code><a href="ztex.html">ztex()</a></code> for mathematical expressions and <code><a href="zplot.html">zplot()</a></code> for
 labels on a new plot. Use <code><a href="zaxes.html">zaxes()</a></code> for ticks, <code><a href="zmark.html">zmark()</a></code> for text at
 observations and <code><a href="ztags.html">ztags()</a></code> for panel letters.
 </p>
@@ -71,12 +72,15 @@ observations and <code><a href="ztags.html">ztags()</a></code> for panel letters
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zplot(1:5, c(8, 7, 6, 5, 4),
-      xlab = zlabel("Time", "h"), ylab = zlabel("O_2", "mg L^-1"))
+<pre><code class='language-R'>oxygen &lt;- zlabel("O_2", "mg L^-1")
+time &lt;- zlabel("Time", "h")
+p &lt;- zplot(1:5, c(8, 7, 6, 5, 4), type = "line")
+p |&gt; zlabels(xlab = time, ylab = oxygen)
+# Use a mathematical expression for a Greek letter.
 zlabel(expression(Delta*T), "degC")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

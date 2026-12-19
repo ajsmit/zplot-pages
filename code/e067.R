@@ -5,11 +5,11 @@
 # to mention this in the caption, because the hill looks steeper than it is.
 library(zplot)
 library(zplot3d)
-h <- volcano[, ncol(volcano):1]
-x <- 10 * (seq_len(ncol(h)) - 1)
-y <- 10 * (seq_len(nrow(h)) - 1)
-a <- zplot(h, coords = list(y = y, x = x), units = "m", aspect = "equal", xlab = "Easting (m)", ylab = "Northing (m)")
-s <- zterrain(a, "slope")
-fig <- zcamera(zsurface(h, x, y, values = s$z, label = "Slope (degrees)"), exaggeration = 2)
+h <- volcano[,ncol(volcano):1]
+x <- 10*(seq_len(ncol(h))-1)
+y <- 10*(seq_len(nrow(h))-1)
+a <- zplot(h,coords=list(y=y,x=x),units="m",aspect="equal",xlab="Easting (m)",ylab="Northing (m)")
+s <- zterrain(a,"slope")
+fig <- zcamera(zsurface(h,x,y,values=s$z,label="Slope (degrees)"),exaggeration=2)
 
 zsave(fig, "e067.png", 124, 96, dpi = 225)

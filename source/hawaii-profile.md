@@ -89,7 +89,7 @@ Both details retain fivefold vertical exaggeration and the EGM2008 datum. Try co
 Use the depth grid from the same archive. In that file, depth increases downwards and the land cells are missing. Keep the route unchanged.
 
 ```r
-sea <- zgis(file.path(folder, "depth.tif"), aspect = "equal")
+sea <- zplot(file.path(folder, "depth.tif"), aspect = "equal")
 offshore <- zprofile(sea,
   x = c(145000, 340000), y = c(2200000, 2110000),
   positive = "down", datum = "EGM2008", exaggeration = 5

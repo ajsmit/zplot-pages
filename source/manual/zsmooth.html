@@ -93,10 +93,14 @@ inspect the processing record with <code><a href="zdescribe.html">zdescribe()</a
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zsmooth(zplot(volcano), width = 2)
+<pre><code class='language-R'>hill &lt;- zplot(volcano, units = "m")
+broad &lt;- zsmooth(hill, width = 2, units = "cells")
+zfigure(hill, broad, ncol = 2, share = TRUE)
+# Compare the processing records for the two fields.
+zdescribe(broad)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

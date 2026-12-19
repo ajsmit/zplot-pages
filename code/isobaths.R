@@ -31,7 +31,7 @@ depth <- zmap_data(file.path(folder, "depth.tif"),
   units = "m", attribution = "NOAA ETOPO 2022, 15 arc seconds"
 )
 land <- island("land")
-map <- zgis(depth, aspect = "equal", missing = "#F4ECD7") |>
+map <- zplot(depth, aspect = "equal", missing = "#F4ECD7") |>
   zdepth_bands(c(200, 500, 1000, 2000, 3000, 4000, 5000),
     datum = "EGM2008", positive = "down", index = c(1000, 3000, 5000)
   ) |>

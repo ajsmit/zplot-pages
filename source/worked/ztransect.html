@@ -1,7 +1,14 @@
-<pre><code class='language-R'>ztransect(zplot(volcano), 2:6, 3:7, method = "bilinear")</code></pre>
-<pre class='output'><code>  x y distance value
-1 2 3 0.000000   102
-2 3 4 1.414214   104
-3 4 5 2.828427   105
-4 5 6 4.242641   106
-5 6 7 5.656854   107</code></pre>
+<pre><code class='language-R'>hill &lt;- zplot(volcano, units = "m")
+x &lt;- c(10, 30, 50)
+y &lt;- c(20, 60, 40)
+hill |&gt; zmark(x, y, type = "line")</code></pre>
+<figure><a href="../img/reference/ztransect-1.png"><img src="../img/reference/ztransect-1.png" loading="lazy" alt="Figure 1 drawn by the example code for ztransect."></a></figure>
+<pre><code class='language-R'>samples &lt;- ztransect(hill, x, y, method = "bilinear")
+head(samples)</code></pre>
+<pre class='output'><code>   x  y distance value
+1 10 20  0.00000   133
+2 30 60 44.72136   142
+3 50 40 73.00563   132</code></pre>
+<pre><code class='language-R'># Compare the route endpoints with the source matrix.
+volcano[cbind(y, x)]</code></pre>
+<pre class='output'><code>[1] 133 142 132</code></pre>

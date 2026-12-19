@@ -8,6 +8,6 @@ library(zplot)
 x <- iris$Petal.Length
 y <- iris$Petal.Width
 g <- iris$Species
-fig <- zempirical(x, weights = iris$Sepal.Width, group = g, rug = TRUE, xlab = "Petal length (cm)")
+fig <- zdistribution(x,"empirical",weights=iris$Sepal.Width,group=g,rug=TRUE,xlab="Petal length (cm)")
 
 zsave(fig, "e021.png", 124, 96, dpi = 225)

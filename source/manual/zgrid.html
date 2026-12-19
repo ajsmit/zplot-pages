@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><title>R: Grid scattered observations in planar coordinates</title>
+<!DOCTYPE html><html><head><title>R: Estimate a field from scattered observations</title>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
@@ -16,13 +16,15 @@ function processMathHTML() {
 
 <table style="width: 100%;"><tr><td>zgrid {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
 
-<h2>Grid scattered observations in planar coordinates</h2>
+<h2>Estimate a field from scattered observations</h2>
 
 <h3>Description</h3>
 
-<p>Supply a region code on each side of a fault or barrier and corresponding
-codes at target centres. Kriging requires an explicit gstat variogram.
-A finite radius blanks targets beyond local support.
+<p>Each input row gives a position and a measurement. The result contains
+estimates at the requested cell centres, including unsampled positions.
+With the default nearest neighbour and infinite radius, one observation
+can determine many distant cells. Set a radius in the coordinate units
+to limit that extrapolation.
 </p>
 
 
@@ -93,6 +95,19 @@ A finite radius blanks targets beyond local support.
 </table>
 
 
+<h3>Details</h3>
+
+<p>Draw measured cells directly with <code><a href="zplot.html">zplot()</a></code>. Use <code><a href="zreduce.html">zreduce()</a></code> to summarise
+observations inside bin edges, or <code><a href="zregrid.html">zregrid()</a></code> to transfer an existing
+field to another grid. Drawing a smoother image with <code>interpolate</code> in
+<code><a href="zplot.html">zplot()</a></code> leaves the source values unchanged.
+</p>
+<p>Supply a region code on each side of a fault or barrier and corresponding
+codes at target centres. Kriging requires an explicit gstat variogram.
+A finite radius blanks targets beyond local support.
+</p>
+
+
 <h3>Value</h3>
 
 <p>Field with sample records, method and optional kriging variance.
@@ -101,18 +116,23 @@ A finite radius blanks targets beyond local support.
 
 <h3>See Also</h3>
 
-<p>Compare <code><a href="zreduce.html">zreduce()</a></code> for summaries of observed values and <code><a href="zbins.html">zbins()</a></code> for
-counts. Use <code><a href="zregrid.html">zregrid()</a></code> for an existing grid and <code><a href="zsmooth.html">zsmooth()</a></code> for smoothing
+<p>Compare <code><a href="zreduce.html">zreduce()</a></code> for counts and summaries of observed values.
+See <code><a href="zplot.html">zplot()</a></code> for a prepared field. Use <code><a href="zregrid.html">zregrid()</a></code> for an existing grid and <code><a href="zsmooth.html">zsmooth()</a></code> for smoothing
 within regions.
 </p>
 
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>p &lt;- zgrid(c(1, 2, 1), c(1, 1, 2), 1:3, 1:2, 1:2)
+<pre><code class='language-R'># Three stations, with no measurement in the north-east corner.
+x &lt;- c(1, 2, 1)
+y &lt;- c(1, 1, 2)
+temperature &lt;- c(10, 12, 14)
+zgrid(x, y, temperature, 1:2, 1:2, method = "idw", units = "degC")
+zgrid(x, y, temperature, 1:2, 1:2, radius = 0.5, units = "degC")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

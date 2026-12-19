@@ -1,3 +1,10 @@
-<pre><code class='language-R'>level &lt;- zcoord(c(5, 20, 60), "m", "depth", bounds = c(0, 10, 30, 90))
-zplot(matrix(1:12, 3), coords = list(level = level, lon = 10:13))</code></pre>
+<pre><code class='language-R'># The deepest sample represents a thicker interval than the shallowest.
+depth &lt;- zcoord(c(5, 20, 60), "m", "depth", bounds = c(0, 10, 30, 90))
+axes &lt;- list(level = depth, lon = 10:13)
+a &lt;- matrix(1:12, 3)
+zplot(a, coords = axes)</code></pre>
 <figure><a href="../img/reference/zcoord-1.png"><img src="../img/reference/zcoord-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zcoord."></a></figure>
+<pre><code class='language-R'>zplot(a, coords = axes, at = list(level = 20))</code></pre>
+<figure><a href="../img/reference/zcoord-2.png"><img src="../img/reference/zcoord-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zcoord."></a></figure>
+<pre><code class='language-R'>a[2, ]</code></pre>
+<pre class='output'><code>[1]  2  5  8 11</code></pre>

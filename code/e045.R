@@ -7,7 +7,7 @@
 library(zplot)
 set.seed(414)
 t <- 0:364
-v <- sin(2 * pi * t / 30) + .6 * cos(2 * pi * t / 7) + rnorm(365, sd = .35)
-fig <- zspectrum(v, interval = 1, unit = "day")
+v <- sin(2*pi*t/30)+.6*cos(2*pi*t/7)+rnorm(365,sd=.35)
+fig <- zspectrum(v,interval=1,unit="day")
 
 zsave(fig, "e045.png", 124, 96, dpi = 225)

@@ -52,7 +52,8 @@ Supply a domain mask to restrict the pattern or add a land polygon with
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
 <td>
-<p>A field from <code><a href="zplot.html">zplot()</a></code> or <code><a href="zmap.html">zmap()</a></code>.</p>
+<p>A field from <code><a href="zplot.html">zplot()</a></code> or <code><a href="zmap.html">zmap()</a></code>, or a map from <code><a href="zbasemap.html">zbasemap()</a></code>
+for polygon hatching.</p>
 </td></tr>
 <tr><td><code id="domain">domain</code></td>
 <td>
@@ -79,11 +80,12 @@ Select the same region and date in each source.</p>
 </td></tr>
 <tr><td><code id="angle">angle</code></td>
 <td>
-<p>Line angle in degrees anticlockwise from horizontal on the page.</p>
+<p>Line angle in degrees anticlockwise from horizontal on the page.
+Use 45 for a rising diagonal and -45 for a falling diagonal.</p>
 </td></tr>
 <tr><td><code id="cross">cross</code></td>
 <td>
-<p>Add perpendicular lines for cross-hatching.</p>
+<p>Earlier spelling for perpendicular lines. Prefer <code>pattern = "cross"</code>.</p>
 </td></tr>
 <tr><td><code id="spacing_mm">spacing_mm</code></td>
 <td>
@@ -107,6 +109,13 @@ reference system for separate sources with incomplete metadata.</p>
 </table>
 
 
+<h3>Details</h3>
+
+<p>For a polygon, <code>zhatch()</code> draws lines inside the boundary and leaves
+holes empty. The map grid and its resolution do not affect the boundary.
+</p>
+
+
 <h3>Value</h3>
 
 <p>A field panel with a missing-data pattern.
@@ -116,7 +125,7 @@ reference system for separate sources with incomplete metadata.</p>
 <h3>See Also</h3>
 
 <p>Compare <code><a href="zstipple.html">zstipple()</a></code> and <code><a href="zhatch.html">zhatch()</a></code> for selected cells and <code><a href="ztexture.html">ztexture()</a></code> for
-patterned shapes. Set missing colours with <code><a href="zplot_scales.html">zplot_scales()</a></code> and inspect the
+patterned shapes. Set missing colours with <code><a href="zplot.html">zplot()</a></code> and inspect the
 field with <code><a href="zdescribe.html">zdescribe()</a></code>.
 </p>
 
@@ -128,7 +137,7 @@ z[30:42, 20:30] &lt;- NA
 zmissing(zplot(z, cmap = "forest"), label = "No elevation data")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

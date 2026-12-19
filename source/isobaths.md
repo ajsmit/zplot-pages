@@ -9,7 +9,7 @@ We use the same [NOAA ETOPO 2022](https://www.ncei.noaa.gov/products/etopo-globa
 The prepared grid contains positive depths in metres. Supply `positive = "down"` explicitly. If your source contains signed elevations, choose `positive = "up"`. The function masks elevations above zero and converts the remaining elevations to depths. Where dry land lies below the reference, apply a separate water mask before plotting.
 
 ```r
-sea <- zgis(depth, aspect = "equal") |>
+sea <- zplot(depth, aspect = "equal") |>
   zdepth_bands(c(200, 500, 1000, 2000, 3000, 4000, 5000),
     datum = "EGM2008", positive = "down", index = c(1000, 3000, 5000))
 ```

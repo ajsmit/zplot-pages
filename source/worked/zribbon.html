@@ -1,2 +1,10 @@
-<pre><code class='language-R'>zribbon(1:4, 2:5, 1:4, 3:6)</code></pre>
+<pre><code class='language-R'>day &lt;- 1:6
+estimate &lt;- c(2, 4, 3, 5, 4, 2)
+low &lt;- estimate - 1
+high &lt;- estimate + 2
+zribbon(day, estimate, low, high)</code></pre>
 <figure><a href="../img/reference/zribbon-1.png"><img src="../img/reference/zribbon-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zribbon."></a></figure>
+<pre><code class='language-R'># A missing upper bound interrupts the interval.
+high[3] &lt;- NA
+zribbon(day, estimate, low, high)</code></pre>
+<figure><a href="../img/reference/zribbon-2.png"><img src="../img/reference/zribbon-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zribbon."></a></figure>

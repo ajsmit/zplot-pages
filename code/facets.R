@@ -15,13 +15,12 @@ samples <- data.frame(
 )
 
 # Draw one panel for each season and one colour for each group
-fig <- zfacet(
+fig <- zplot(
   samples,
   x = "x",
   y = "y",
-  by = "season",
-  group = "group",
-  colours = c(A = "#246792", B = "#CC6600", C = "#634B77")
+  group = c("season", "group"), layout = "panels", inner = TRUE,
+  colour = c(A = "#246792", B = "#CC6600", C = "#634B77")
 )
 
 # Save the figure (width and height in mm)

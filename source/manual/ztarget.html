@@ -26,7 +26,7 @@ histograms of <code><a href="zjoint.html">zjoint()</a></code> are recalculated w
 change. A recalculated histogram keeps its title, its colours and the marks
 added before recalculation. Use <code>ztarget()</code> to direct later edits to named views instead. The
 choice stays with the figure until you replace or clear the target, whereas
-<code style="white-space: pre;">&#8288;panel =&#8288;</code> in <code><a href="zedit.html">zedit()</a></code> applies to one call and stores no selection.
+<code style="white-space: pre;">&#8288;panel =&#8288;</code> in <code><a href="zlabels.html">zlabels()</a></code> applies to one call and stores no selection.
 <code><a href="zstyle.html">zstyle()</a></code> is the exception: a style belongs to the page and reaches every
 view unless its <code>panel</code> is given.
 </p>
@@ -67,22 +67,22 @@ view unless its <code>panel</code> is given.
 
 <h3>See Also</h3>
 
-<p>Choose views in <code><a href="zfigure.html">zfigure()</a></code>, <code><a href="zmosaic.html">zmosaic()</a></code> or <code><a href="zlayout.html">zlayout()</a></code>. Direct changes to
-those views with <code><a href="zedit.html">zedit()</a></code>, <code><a href="zaxes.html">zaxes()</a></code> and <code><a href="zmark.html">zmark()</a></code>. Use <code><a href="zdescribe.html">zdescribe()</a></code> to
+<p>Choose views in <code><a href="zfigure.html">zfigure()</a></code> or <code><a href="zlayout.html">zlayout()</a></code>. Direct changes to
+those views with <code><a href="zlabels.html">zlabels()</a></code>, <code><a href="zaxes.html">zaxes()</a></code> and <code><a href="zmark.html">zmark()</a></code>. Use <code><a href="zdescribe.html">zdescribe()</a></code> to
 check the view paths.
 </p>
 
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>fig &lt;- zmosaic(zfigure(zplot(1:10), zplot(10:1), ncol = 2), zplot(volcano))
+<pre><code class='language-R'>fig &lt;- zlayout(zfigure(zplot(1:10), zplot(10:1), ncol = 2), zplot(volcano))
 zdescribe(fig)
 fig &lt;- ztarget(fig, "1/2")
 fig &lt;- zreference(fig, 5)
 fig &lt;- ztarget(fig, NULL)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

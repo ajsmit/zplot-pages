@@ -7,7 +7,7 @@ library(zplot)
 x <- iris$Petal.Length
 y <- iris$Petal.Width
 g <- iris$Species
-w <- ifelse(g == "setosa", 2, 1)
-fig <- zempirical(x, weights = w, group = g, pooled = TRUE, xlab = "Petal length (cm)")
+w <- ifelse(g=="setosa",2,1)
+fig <- zdistribution(x,"empirical",weights=w,group=g,pooled=TRUE,xlab="Petal length (cm)")
 
 zsave(fig, "e022.png", 124, 96, dpi = 225)

@@ -81,7 +81,7 @@ install.packages(c("remotes", "Rcpp"))
 remotes::install_github("ajsmit/zplot", ref = "@revision", upgrade = "never")
 library(zplot)
 stopifnot(all(c("zformat", "zproof", "zoutput", "zstyles") %in% getNamespaceExports("zplot")),
-          all(c("panels_at", "panels_index") %in% names(formals(zplot))))
+          "zlabels" %in% getNamespaceExports("zplot"))
 ```
 
 The companion package **zplot3d** supplies the functions for surfaces, volumes and terrain scenes. For scripts with `library(zplot3d)`, install **zplot** first. With access to the companion repository, run `remotes::install_github("ajsmit/zplot3d", upgrade = "never")`. The [function reference](reference/index.html) covers **zplot**.

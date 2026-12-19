@@ -40,7 +40,7 @@ ink <- "#182F34"
 blue <- "#346775"
 
 # A single elevation grid supplies the light and the labelled isolines.
-relief <- zgis(r, aspect = "equal",
+relief <- zplot(r, aspect = "equal",
   contours = levels, index_contours = index, contour_size = 6.25,
   contour_colour = ifelse(levels %in% index, "#252425BF", "#33333373"),
   contour_width = .205, index_width = .43,

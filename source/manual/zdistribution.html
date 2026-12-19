@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><title>R: Plot weighted distributions</title>
+<!DOCTYPE html><html><head><title>R: Plot a sample distribution</title>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
@@ -16,12 +16,13 @@ function processMathHTML() {
 
 <table style="width: 100%;"><tr><td>zdistribution {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
 
-<h2>Plot weighted distributions</h2>
+<h2>Plot a sample distribution</h2>
 
 <h3>Description</h3>
 
-<p>Histogram bins include the left edge and the last upper edge. Groups
-share bin boundaries and use step outlines to keep counts visible.
+<p>Supply individual observations. For an empirical curve the heights
+are cumulative fractions calculated from the sample. For heights already
+known over successive intervals, use <code><a href="zplot.html">zplot()</a></code> with <code>type = "step"</code>.
 </p>
 
 
@@ -29,7 +30,7 @@ share bin boundaries and use step outlines to keep counts visible.
 
 <pre><code class='language-R'>zdistribution(
   x,
-  type = c("histogram", "density", "box", "violin", "bar"),
+  type = c("histogram", "density", "box", "violin", "bar", "empirical", "halfeye"),
   group = rep("Sample", length(x)),
   weights = rep(1, length(x)),
   breaks = 10,
@@ -39,7 +40,11 @@ share bin boundaries and use step outlines to keep counts visible.
   title = NULL,
   trim = FALSE,
   pattern = NULL,
-  ...
+  ...,
+  pooled = FALSE,
+  complement = FALSE,
+  rug = FALSE,
+  xlab = ""
 )
 </code></pre>
 
@@ -97,13 +102,32 @@ single texture for all groups. Histograms also accept one per bin.</p>
 <td>
 <p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
+<tr><td><code id="pooled">pooled</code>, <code id="complement">complement</code>, <code id="rug">rug</code></td>
+<td>
+<p>For empirical distributions use a common
+denominator across groups, show the fraction above each value, or mark
+observations with ticks along the axis.</p>
+</td></tr>
+<tr><td><code id="xlab">xlab</code></td>
+<td>
+<p>Horizontal axis label.</p>
+</td></tr>
 </table>
+
+
+<h3>Details</h3>
+
+<p>Histogram bins include the left edge and the last upper edge. Groups
+share bin boundaries and use step outlines to keep counts visible.
+</p>
 
 
 <h3>Value</h3>
 
 <p>A panel with summaries and omitted row numbers. Box plots
-identify outliers beyond the whiskers and draw each once.
+identify outliers beyond the whiskers and draw each once. Empirical
+plots store the steps in <code>distribution</code>, half-eye plots the five
+sample quantiles in <code>quantiles</code>.
 </p>
 
 
@@ -141,16 +165,25 @@ bin, which is the count for equal weights.</p>
 <dt><code>"bar"</code></dt><dd><p>The height of a bar is the weighted mean, from a baseline
 of zero. No interval is drawn.</p>
 </dd>
+<dt><code>"empirical"</code></dt><dd><p>The step at each observed value includes all ties.
+The complement gives the fraction strictly above the value. With
+pooling each group contributes a fraction of the total weight.</p>
+</dd>
+<dt><code>"halfeye"</code></dt><dd><p>The dot marks the median. The thick and thin bars
+span the central 50 and 95 percent of one unweighted sample (type 7
+quantiles). The Gaussian density uses <code>stats::bw.nrd0()</code> and scales
+to a peak of one. Constant samples have coincident quantiles.</p>
+</dd>
 </dl>
 
 <p>The quartiles, whisker ends, mean and outliers of each group are returned
-in <code>summary</code> for every type other than the histogram.
+in <code>summary</code> for boxes, violins, densities and bars.
 </p>
 
 
 <h3>See Also</h3>
 
-<p>Compare <code><a href="zempirical.html">zempirical()</a></code> for cumulative probabilities, <code><a href="zhalfeye.html">zhalfeye()</a></code> for central
+<p>Compare <code><a href="zplot.html">zplot()</a></code> for supplied step heights, <code><a href="zinterval.html">zinterval()</a></code> for supplied
 intervals and <code><a href="zestimates.html">zestimates()</a></code> for group means. Use <code><a href="zjoint.html">zjoint()</a></code> to compare two
 distributions and <code><a href="zgroups.html">zgroups()</a></code> for group colours.
 </p>
@@ -158,10 +191,15 @@ distributions and <code><a href="zgroups.html">zgroups()</a></code> for group co
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zdistribution(iris$Sepal.Width, "violin", iris$Species, trim = TRUE)
+<pre><code class='language-R'>lengths &lt;- iris$Sepal.Length
+species &lt;- iris$Species
+# Compare species at a given length, then inspect the density shapes.
+zdistribution(lengths, "empirical", group = species, rug = TRUE)
+zdistribution(lengths, "violin", group = species)
+zdistribution(lengths, "halfeye")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

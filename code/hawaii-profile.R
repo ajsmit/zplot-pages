@@ -48,7 +48,7 @@ ramp <- c(
   colorRampPalette(c("#1D4968", "#558E9F", "#BEDCD8", "#F0EDCE"))(128),
   rep("#F3EFE2", 128)
 )
-map <- zgis(height,
+map <- zplot(height,
   cmap = ramp, limits = c(-6000, 6000),
   interpolate = "bilinear", aspect = "equal"
 ) |>

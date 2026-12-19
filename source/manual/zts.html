@@ -86,10 +86,14 @@ soundings.
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zts(1:6, seq(34, 35, length.out = 6), depth = 6:1)
+<pre><code class='language-R'>temperature &lt;- 1:6
+salinity &lt;- seq(34, 35, length.out = 6)
+depth &lt;- 6:1
+zts(temperature, salinity)
+zts(temperature, salinity, depth = depth)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

@@ -1,2 +1,8 @@
-<pre><code class='language-R'>zterrain(zplot(volcano, units = "m"), "slope")</code></pre>
+<pre><code class='language-R'># Use the 10 m spacing of the elevation grid.
+xy &lt;- list(y = 10 * seq_len(nrow(volcano)), x = 10 * seq_len(ncol(volcano)))
+hill &lt;- zplot(volcano, coords = xy, units = "m")
+hill</code></pre>
 <figure><a href="../img/reference/zterrain-1.png"><img src="../img/reference/zterrain-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zterrain."></a></figure>
+<pre><code class='language-R'>slope &lt;- zterrain(hill, "slope")
+slope</code></pre>
+<figure><a href="../img/reference/zterrain-2.png"><img src="../img/reference/zterrain-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zterrain."></a></figure>

@@ -1,7 +1,0 @@
-<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
-    p &lt;- zbasemap(coast = FALSE)
-    ring &lt;- rbind(c(0, 0), c(2, 0), c(1, 2), c(0, 0))
-    area &lt;- sf::st_sf(geometry = sf::st_sfc(sf::st_polygon(list(ring)), crs = 4326))
-    zpolygon_hatch(p, area, "Survey area")
-}</code></pre>
-<figure><a href="../img/reference/zpolygon_hatch-1.png"><img src="../img/reference/zpolygon_hatch-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zpolygon_hatch."></a></figure>

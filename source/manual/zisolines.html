@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><title>R: Add isolines of a second field</title>
+<!DOCTYPE html><html><head><title>R: Set field contours or overlay a second field</title>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
@@ -16,14 +16,16 @@ function processMathHTML() {
 
 <table style="width: 100%;"><tr><td>zisolines {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
 
-<h2>Add isolines of a second field</h2>
+<h2>Set field contours or overlay a second field</h2>
 
 <h3>Description</h3>
 
-<p>Draw lines of equal value from an independent field over a map, section or
-plot. The second field keeps its coordinates, units, levels and key, and may
-use a different grid. Contour levels of the displayed field remain available
-through <code>contours</code> in <code><a href="zplot.html">zplot()</a></code>.
+<p>Omit <code>field</code> to revise the contours of the plotted field. Supply
+<code>levels</code> once and change a property such as <code>colour</code> in a later call.
+Use <code>levels = NULL</code> to remove the contours. Supply a separate <code>field</code>
+for an independent set of lines with its own legend. The overlay options
+<code>linetype</code>, <code>key</code>, <code>label</code>, <code>units</code>, <code>source_crs</code> and <code>interpolate</code>
+require an explicit <code>field</code>. Use <code><a href="zlabels.html">zlabels()</a></code> to change the field title.
 </p>
 
 
@@ -142,6 +144,11 @@ together with its replacement stops.</p>
 
 <h3>Details</h3>
 
+<p>Draw lines of equal value from an independent field over a map, section or
+plot. The second field keeps its coordinates, units, levels and key, and may
+use a different grid. Contour levels of the displayed field remain available
+through <code>contours</code> in <code><a href="zplot.html">zplot()</a></code>.
+</p>
 <p>Crossings are interpolated linearly along the grid of the second field. The
 vertices are then transformed to the axes or projection of the plot. On a
 logarithmic pressure axis, <code>interpolate = "display"</code> calculates the crossings
@@ -169,13 +176,17 @@ isobaths and <code><a href="zalign.html">zalign()</a></code> to check fields on 
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>sst &lt;- zplot(volcano, label = "Temperature")
-height &lt;- zplot(t(apply(volcano, 1, rev)), label = "Height", units = "m")
-height |&gt; zisolines(levels = c(120, 140, 160))
-zisolines(sst, height, seq(100, 180, 20))
+<pre><code class='language-R'>hill &lt;- zplot(volcano, label = "Elevation", units = "m")
+lines &lt;- hill |&gt; zisolines(levels = c(120, 140, 160))
+lines
+lines |&gt; zisolines(colour = "navy", width_mm = 0.3)
+lines |&gt; zisolines(levels = NULL)
+# Overlay a second quantity with its own units and legend.
+rain &lt;- zplot(outer(1:87, 1:61, "+"), label = "Simulated rain", units = "mm")
+rain |&gt; zisolines(hill, levels = c(120, 140, 160))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

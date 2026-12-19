@@ -56,7 +56,7 @@ function processMathHTML() {
 
 <h3>See Also</h3>
 
-<p>Choose a display resolution with <code><a href="zplot_sampling.html">zplot_sampling()</a></code>, check the selected
+<p>Choose an output size with <code><a href="zformat.html">zformat()</a></code>, check the selected
 observations with <code><a href="zinspect.html">zinspect()</a></code> and draw the record with <code><a href="zplot.html">zplot()</a></code>. For
 separate time ranges see <code><a href="zbreaks.html">zbreaks()</a></code>. Use <code><a href="zspectrum.html">zspectrum()</a></code> on the original
 series to examine periodicity.
@@ -65,10 +65,15 @@ series to examine periodicity.
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zpeaks(zplot(sin((1:500)/10)), block = 20)
+<pre><code class='language-R'>signal &lt;- sin((1:500) / 10)
+signal[250] &lt;- 3
+record &lt;- zplot(signal)
+record
+# Check the isolated peak after reducing the line.
+zpeaks(record, block = 20)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

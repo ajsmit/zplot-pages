@@ -12,7 +12,7 @@ pattern <- list(ztexture("hatch", 1.4), ztexture("dots", 1.25, .44),
 panel <- function(type, title) {
     zdistribution(blade, type, depth, colour = ink, title = title, pattern = pattern) |>
         zaxes(y = c(0, 75), yticks = seq(0, 60, 20)) |>
-        zedit(ylab = "Blade length (cm)")
+        zlabels(ylab = "Blade length (cm)")
 }
 range_by_depth <- lapply(split(blade, depth), function(x) c(min(x), median(x), max(x)))
 points <- zplot(rep(1:3, 3), unlist(range_by_depth), group = rep(levels(depth), each = 3),

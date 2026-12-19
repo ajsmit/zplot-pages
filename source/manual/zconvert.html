@@ -82,7 +82,7 @@ Convert the radius before calling <code><a href="zpolar.html">zpolar()</a></code
 <p>A line or scatter panel converts after <code><a href="zaxes.html">zaxes()</a></code> with linear scales. The
 limits and tick positions of the measurement axis follow the conversion.
 Convert before setting tick labels, a secondary axis or another axis scale.
-Convert a field before adding classes, bands or a colour transformation such as <code><a href="znorm.html">znorm()</a></code>.
+Convert a field before adding classes, bands or a colour transformation such as <code><a href="zscale.html">zscale()</a></code>.
 </p>
 
 
@@ -102,12 +102,16 @@ with <code><a href="zlink.html">zlink()</a></code> or a common colour scale with
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>kelvin &lt;- zplot(volcano + 100, label = "Temperature", units = "K")
+<pre><code class='language-R'>temperature &lt;- matrix(280:291, nrow = 3)
+kelvin &lt;- zplot(temperature, label = "Temperature", units = "K")
+kelvin
 celsius &lt;- zconvert(kelvin, "degC", function(k) k - 273.15)
+celsius
+zdescribe(kelvin)$views[[1]]$units
 zdescribe(celsius)$views[[1]]$units
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

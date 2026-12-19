@@ -27,7 +27,7 @@ order, at which the cumulative fraction of weight reaches the probability.
 No value is interpolated, so the estimate is <code>stats::quantile()</code> type 1 for
 equal weights and the median of four equally weighted members is the second
 lowest member. The percentile bars of <code><a href="zestimates.html">zestimates()</a></code> use the same
-definition. The box of <code><a href="zdistribution.html">zdistribution()</a></code> and the bars of <code><a href="zhalfeye.html">zhalfeye()</a></code> use
+definition. The box of <code><a href="zdistribution.html">zdistribution()</a></code> and the bars of <code>zdistribution(type = "halfeye")</code> use
 interpolated quantiles (type 7).
 </p>
 
@@ -93,10 +93,17 @@ cumulative contributions.
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zensemble(1:4, matrix(1:12, 4))
+<pre><code class='language-R'>day &lt;- 1:4
+members &lt;- matrix(1:12, nrow = 4)
+members[2, 1] &lt;- NA
+# Columns represent members. Check the second day separately.
+members[2, ]
+p &lt;- zensemble(day, members)
+p
+p$summary
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

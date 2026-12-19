@@ -211,12 +211,16 @@ grid see <code><a href="zwrite_gis.html">zwrite_gis()</a></code>. Select a frame
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>output &lt;- tempfile(fileext = ".pdf")
-zsave(zplot(1:5), output, format = zformat("A4"))
-zsave(zplot(1:5), output, format = zformat("slide"), output = zoutput(colour = "monochrome"))
+<pre><code class='language-R'>p &lt;- zplot(volcano, units = "m") |&gt; zlabels(title = "Elevation")
+paper &lt;- tempfile(fileext = ".pdf")
+slide &lt;- tempfile(fileext = ".pdf")
+zsave(p, paper, format = zformat("A4"))
+grey &lt;- zoutput(colour = "monochrome")
+zsave(p, slide, format = zformat("slide"), output = grey)
+file.exists(paper, slide)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

@@ -5,13 +5,13 @@
 # diagonal gives the number of sites for each species. Species that occur
 # together do not necessarily interact.
 library(zplot)
-data("dune", package = "vegan")
-data("dune.env", package = "vegan")
+data("dune",package="vegan")
+data("dune.env",package="vegan")
 g <- dune.env$Management
 ab <- as.matrix(dune)
-i <- order(colSums(ab), decreasing = TRUE)[1:3]
-p <- 1 * (ab[, i] > 0)
-fig <- zplot(crossprod(p), label = "Shared sites", xlab = "Species index", ylab = "Species index")
+i <- order(colSums(ab),decreasing=TRUE)[1:3]
+p <- 1*(ab[,i]>0)
+fig <- zplot(crossprod(p),label="Shared sites",xlab="Species index",ylab="Species index")
 print(colnames(p))
 
 zsave(fig, "e075.png", 124, 96, dpi = 225)

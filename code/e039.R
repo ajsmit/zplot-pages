@@ -5,7 +5,7 @@
 # measurements. The relationships that remain are those among flowers of the
 # same species.
 library(zplot)
-a <- as.data.frame(lapply(iris[1:3], function(v) v - ave(v, iris$Species)))
+a <- as.data.frame(lapply(iris[1:3],function(v) v-ave(v,iris$Species)))
 fig <- zpairs(a)
 
 zsave(fig, "e039.png", 148, 138, dpi = 195)

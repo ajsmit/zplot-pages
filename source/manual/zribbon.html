@@ -22,7 +22,11 @@ function processMathHTML() {
 
 <p>Pipe a single series into <code>zribbon(lower = ..., upper = ...)</code> to
 add bounds around the existing observations. The original line or
-points remain visible. Explicit axis limits take precedence.
+points remain visible. The band stops at breaks in the time series and
+at missing bounds. Isolated intervals appear as bars. Explicit limits
+apply independently on each axis. Supply bounds in the original units
+even after transforming the axes. Use <code><a href="zensemble.html">zensemble()</a></code> to calculate
+bounds from ensemble members.
 </p>
 
 
@@ -84,10 +88,17 @@ cumulative areas.
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zribbon(1:4, 2:5, 1:4, 3:6)
+<pre><code class='language-R'>day &lt;- 1:6
+estimate &lt;- c(2, 4, 3, 5, 4, 2)
+low &lt;- estimate - 1
+high &lt;- estimate + 2
+zribbon(day, estimate, low, high)
+# A missing upper bound interrupts the interval.
+high[3] &lt;- NA
+zribbon(day, estimate, low, high)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

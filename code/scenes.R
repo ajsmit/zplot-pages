@@ -105,7 +105,7 @@ for (x0 in c(-1, 1)) {
 # ---- Combine the panels ----
 
 # Exaggerate the height of the two surfaces three times
-fig <- zmosaic(
+fig <- zlayout(
   zcamera(a, exaggeration = 3), zcamera(b, exaggeration = 3), c,
   d, e, f,
   ncol = 3

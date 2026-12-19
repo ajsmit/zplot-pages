@@ -20,15 +20,10 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>Corner matrices have one more row and column than the field. Alternatively
-supply vectors of vertices and one face per row of a connectivity matrix.
-Node registration draws triangle means and interpolates contours along
-edges. A missing vertex blanks every incident triangle. Invalid faces
-without any measurements are omitted with a warning. Only nodes on
-complete triangles contribute to the colour scale. All nodes retain
-their original coordinates, values and indices.
-For a physical section, supply horizontal position and height at every
-node. Use <code><a href="zaxes.html">zaxes()</a></code> to crop the view without changing the mesh.
+<p>Use <code><a href="zplot.html">zplot()</a></code> if two coordinate vectors describe the grid. Use <code>zmesh()</code>
+when the source supplies the corners of each cell or the vertices of
+each triangle. If only the sample positions are available, <code><a href="zgrid.html">zgrid()</a></code>
+estimates a new field on a rectangular grid.
 </p>
 
 
@@ -95,6 +90,20 @@ draws face means as polygons. Both methods preserve the original mesh.</p>
 </table>
 
 
+<h3>Details</h3>
+
+<p>Corner matrices have one more row and column than the field. Alternatively
+supply vectors of vertices and one face per row of a connectivity matrix.
+Node registration draws triangle means and interpolates contours along
+edges. A missing vertex blanks every incident triangle. Invalid faces
+without any measurements are omitted with a warning. Only nodes on
+complete triangles contribute to the colour scale. All nodes retain
+their original coordinates, values and indices.
+For a physical section, supply horizontal position and height at every
+node. Use <code><a href="zaxes.html">zaxes()</a></code> to crop the view without changing the mesh.
+</p>
+
+
 <h3>Value</h3>
 
 <p>A panel with cell polygons and source values.
@@ -112,13 +121,19 @@ compare <code><a href="zgrid.html">zgrid()</a></code> for scattered observations
 <h3>Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
+    # Six cells need three rows and four columns of corner positions.
     lon &lt;- matrix(rep(1:4, each = 3), 3)
     lat &lt;- matrix(rep(1:3, 4), 3)
-    p &lt;- zmesh(matrix(1:6, 2), lon, lat)
+    field &lt;- matrix(1:6, 2)
+    p &lt;- zmesh(field, lon, lat)
+    print(p)
+    # Shift one interior corner and keep the six values.
+    lon[2, 2] &lt;- 2.4
+    zmesh(field, lon, lat)
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>
