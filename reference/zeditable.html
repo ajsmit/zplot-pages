@@ -14,7 +14,7 @@
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zeditable(plot)
+<pre><code class='language-R'>zeditable(plot, ...)
 </code></pre>
 
 
@@ -24,6 +24,10 @@
 <tr><td><code id="plot">plot</code></td>
 <td>
 <p>Rectangular field with native cells or a mesh.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 
@@ -36,10 +40,11 @@
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) zeditable(zplot(matrix(1:16, 4)))
-</code></pre>
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) zeditable(zplot(matrix(1:16, 4)))</code></pre>
+<figure><a href="../img/reference/zeditable-1.png"><img src="../img/reference/zeditable-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zeditable."></a></figure>
+
 
 </article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

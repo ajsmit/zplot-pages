@@ -22,15 +22,19 @@ function processMathHTML() {
 
 <p>Enclose maths in dollar signs. R raw strings retain the backslashes.
 The optional latex2exp package translates a subset of LaTeX to
-grDevices::plotmath. The graphics device draws the result with the
-figure lettering. No TeX installation is required. Use
+grDevices::plotmath. The graphics device draws the result. Ordinary
+letters use the font of the figure. Greek letters and other symbols use the
+symbol font of the device, which can differ in design from the text (Verdana
+beside Helvetica on some PDF devices). A label that holds only a symbol
+can also stand about one point above its neighbours and look smaller. No
+TeX installation is required. Use
 <code>latex2exp::latex2exp_supported()</code> to check the available commands.
 </p>
 
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>ztex(text)
+<pre><code class='language-R'>ztex(text, ...)
 </code></pre>
 
 
@@ -40,6 +44,10 @@ figure lettering. No TeX installation is required. Use
 <tr><td><code id="text">text</code></td>
 <td>
 <p>Character vector of labels, one per position.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 
@@ -65,7 +73,7 @@ labels in <code>zaxes()</code>, group names in <code>zgroups()</code> or text in
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

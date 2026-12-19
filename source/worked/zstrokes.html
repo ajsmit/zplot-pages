@@ -1,0 +1,7 @@
+<pre><code class='language-R'>old &lt;- options(zplot.strokes = zstrokes("light", line = "heavy"))
+p &lt;- zplot(1:5)
+options(old)
+zstyle(p, strokes = zstrokes(axis = 0.24, head = "triangle"))</code></pre>
+<figure><a href="../img/reference/zstrokes-1.png"><img src="../img/reference/zstrokes-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zstrokes."></a></figure>
+<pre><code class='language-R'>zfigure(p, family = "serif", strokes = zstrokes(tick_direction = "in", mirror_ticks = TRUE))</code></pre>
+<figure><a href="../img/reference/zstrokes-2.png"><img src="../img/reference/zstrokes-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zstrokes."></a></figure>

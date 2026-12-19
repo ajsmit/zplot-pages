@@ -5,12 +5,13 @@
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html" aria-current="page">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html">Reference</a><a href="../design.html">Design</a></div></nav></header>
 <main><div class="paper wide"><span class="tag">067   /   Earth science</span><h1>A surface coloured by slope</h1><p class="lead">Here the height of the surface shows the elevation, and its colour shows the slope. We double the vertical scale to make the shape easier to see. Remember to mention this in the caption, because the hill looks steeper than it is.</p><figure><a href="../img/e067.png"><img src="../img/e067.png" alt="A surface coloured by slope. Here the height of the surface shows the elevation, and its colour shows the slope. We double the vertical scale to make the shape easier to see. Remember to mention this in the caption, because the hill looks steeper than it is."></a></figure><div class="tools"><a class="button" href="../code/e067.R" download>Download R script ↓</a><a class="button" href="../img/e067.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0.9020</span></span>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0.9032</span></span>
 <span><span class="co"># A surface coloured by slope</span></span>
 <span><span class="co"># Here the height of the surface shows the elevation, and its colour shows the</span></span>
 <span><span class="co"># slope. We double the vertical scale to make the shape easier to see. Remember</span></span>
 <span><span class="co"># to mention this in the caption, because the hill looks steeper than it is.</span></span>
 <span><span class="fu">library</span>(zplot)</span>
+<span><span class="fu">library</span>(zplot3d)</span>
 <span>h <span class="ot">&lt;-</span> volcano[, <span class="fu">ncol</span>(volcano)<span class="sc">:</span><span class="dv">1</span>]</span>
 <span>x <span class="ot">&lt;-</span> <span class="dv">10</span> <span class="sc">*</span> (<span class="fu">seq_len</span>(<span class="fu">ncol</span>(h)) <span class="sc">-</span> <span class="dv">1</span>)</span>
 <span>y <span class="ot">&lt;-</span> <span class="dv">10</span> <span class="sc">*</span> (<span class="fu">seq_len</span>(<span class="fu">nrow</span>(h)) <span class="sc">-</span> <span class="dv">1</span>)</span>
@@ -20,8 +21,8 @@
 <span></span>
 <span><span class="fu">zsave</span>(fig, <span class="st">&quot;e067.png&quot;</span>, <span class="dv">124</span>, <span class="dv">96</span>, <span class="at">dpi =</span> <span class="dv">225</span>)</span></code></pre></div>
 </details>
-<p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
-<div class="row"><a href="../reference/zcamera.html"><code>zcamera()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zsurface.html"><code>zsurface()</code></a> &nbsp; <a href="../reference/zterrain.html"><code>zterrain()</code></a></div><div class="pager"><a href="e066.html">← Index contours and hachures</a><a href="e068.html">Two views of one relief model →</a></div></div></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<p class="fine">You will also need zplot3d. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zterrain.html"><code>zterrain()</code></a></div><div class="pager"><a href="e066.html">← Index contours and hachures</a><a href="e068.html">Two views of one relief model →</a></div></div></main>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

@@ -28,9 +28,9 @@ without opening a device or starting another page.
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zcompose(data, draw)
+<pre><code class='language-R'>zcompose(data, draw, ...)
 
-zdraw(plot, dpi = 120, bare = FALSE, overlay = NULL, underlay = NULL)
+zdraw(plot, dpi = 120, bare = FALSE, overlay = NULL, underlay = NULL, ...)
 </code></pre>
 
 
@@ -44,6 +44,10 @@ zdraw(plot, dpi = 120, bare = FALSE, overlay = NULL, underlay = NULL)
 <tr><td><code id="draw">draw</code></td>
 <td>
 <p>Function of two arguments, data and dpi.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 <tr><td><code id="plot">plot</code></td>
 <td>
@@ -95,7 +99,7 @@ image contents, unsupported shapes and graphics outside grid separately.
 print(page)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

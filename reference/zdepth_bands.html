@@ -24,9 +24,11 @@ the shoreline is known. A datum alone cannot identify inland basins.
   datum,
   positive,
   colours = NULL,
-  index = contours,
+  index_contours = contours,
   render = c("vector", "raster"),
-  contours = breaks
+  contours = breaks,
+  index = NULL,
+  ...
 )
 </code></pre>
 
@@ -55,10 +57,13 @@ the deeper band. The deepest band includes all greater depths.</p>
 <td>
 <p>Optional opaque colours from shallow to deep.</p>
 </td></tr>
-<tr><td><code id="index">index</code></td>
+<tr><td><code id="index_contours">index_contours</code></td>
 <td>
-<p>Depths to emphasise and label, selected from contours. Supply
-NULL to omit labels. Use <code>zrelief()</code> to adjust label placement.</p>
+<p>Depths in metres to emphasise and label, selected
+from <code>contours</code>, as <code>index_contours</code> in <code>zplot()</code>. Supply NULL to omit
+labels. The labels have a pale halo, so the dark figures stay legible on
+the deep bands. Use <code>zrelief()</code> to adjust label placement, the label
+colour and the halo.</p>
 </td></tr>
 <tr><td><code id="render">render</code></td>
 <td>
@@ -69,6 +74,15 @@ NULL to omit labels. Use <code>zrelief()</code> to adjust label placement.</p>
 <p>Increasing positive isobaths in metres, independent of
 the band breaks. Use NULL to omit all lines. Add <code>zrelief()</code> with
 shade = &quot;tint&quot; to illuminate the continuous depth grid.</p>
+</td></tr>
+<tr><td><code id="index">index</code></td>
+<td>
+<p>Earlier name for <code>index_contours</code>. It still works, with a
+warning.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 
@@ -85,10 +99,11 @@ stepped legend. For scientific illustration only.
 <pre><code class='language-R'>if (requireNamespace("isoband", quietly=TRUE)) {
     p &lt;- zplot(matrix(1:25,5), coords=list(lat=1:5,lon=1:5), units="m")
     zdepth_bands(p, c(5,10,20), "Mean sea level", positive="down")
-}
-</code></pre>
+}</code></pre>
+<figure><a href="../img/reference/zdepth_bands-1.png"><img src="../img/reference/zdepth_bands-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zdepth_bands."></a></figure>
+
 
 </article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

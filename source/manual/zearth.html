@@ -32,7 +32,7 @@ Add stations and tracks afterwards with <code>zlayer()</code>.
 
 <pre><code class='language-R'>zearth(plot, data = NULL, ..., colours = NULL, width_mm = NULL, key = TRUE)
 
-zmap_sources(plot)
+zmap_sources(plot, ...)
 </code></pre>
 
 
@@ -42,7 +42,7 @@ zmap_sources(plot)
 <tr><td><code id="plot">plot</code></td>
 <td>
 <p>A map from <code>zbasemap()</code>, <code>zmap()</code> or a longitude and latitude
-panel from <code>zplot()</code>. For a regional <code>zlandscape()</code> use a projected
+panel from <code>zplot()</code>. For a regional <code>zplot3d::zlandscape()</code> use a projected
 raster, altitude 90, perspective zero and bearing zero. Select coast,
 lakes, rivers or borders. Keep the extent within one longitude window
 away from the poles. The overlay uses the centres of the outer cells.</p>
@@ -53,7 +53,9 @@ away from the poles. The overlay uses the centres of the outer cells.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Arguments for <code>zearth_data()</code> when <code>data</code> is omitted.</p>
+<p>Arguments for <code>zearth_data()</code> when <code>data</code> is omitted. Not used in
+<code>zmap_sources()</code>, where an unknown argument name stops with a message that
+suggests the nearest argument.</p>
 </td></tr>
 <tr><td><code id="colours">colours</code></td>
 <td>
@@ -92,7 +94,7 @@ Natural Earth extent in degrees and source records for <code>zmap_data()</code>,
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

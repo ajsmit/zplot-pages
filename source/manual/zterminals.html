@@ -28,7 +28,7 @@ unique pair of terminals. Order runs west to east, then south to north.
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zterminals(data)
+<pre><code class='language-R'>zterminals(data, ...)
 </code></pre>
 
 
@@ -39,6 +39,10 @@ unique pair of terminals. Order runs west to east, then south to north.
 <td>
 <p>An sf or sfc line layer for a single route.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -47,7 +51,18 @@ unique pair of terminals. Order runs west to east, then south to north.
 <p>Two sf points in the source reference system.
 </p>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>## Not run:
+# Needs a projected line layer, for example one ferry route in a GeoPackage.
+route &lt;- zmap_data("routes.gpkg", layer = "ferry")
+zterminals(route)
+
+## End(Not run)
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

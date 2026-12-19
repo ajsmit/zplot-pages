@@ -37,7 +37,8 @@ with the same format and output settings. PDF retains vector text and paths.
   format = project_format(),
   output = getOption("zplot.output"),
   title = "Figure proof",
-  caption = NULL
+  caption = NULL,
+  ...
 )
 </code></pre>
 
@@ -68,6 +69,10 @@ follows the project settings, then one column of a two-column A4 page.</p>
 empty string to leave out the caption. The caption uses available space
 below the figure and never reduces the requested figure dimensions.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -86,7 +91,7 @@ zsave(proof, tempfile(fileext = ".pdf"))
 slide &lt;- zproof(p, zformat("slide"), title = "Observations by sample")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

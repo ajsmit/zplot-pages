@@ -10,15 +10,19 @@
 
 <p>Enclose maths in dollar signs. R raw strings retain the backslashes.
 The optional latex2exp package translates a subset of LaTeX to
-grDevices::plotmath. The graphics device draws the result with the
-figure lettering. No TeX installation is required. Use
+grDevices::plotmath. The graphics device draws the result. Ordinary
+letters use the font of the figure. Greek letters and other symbols use the
+symbol font of the device, which can differ in design from the text (Verdana
+beside Helvetica on some PDF devices). A label that holds only a symbol
+can also stand about one point above its neighbours and look smaller. No
+TeX installation is required. Use
 <code>latex2exp::latex2exp_supported()</code> to check the available commands.
 </p>
 
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>ztex(text)
+<pre><code class='language-R'>ztex(text, ...)
 </code></pre>
 
 
@@ -28,6 +32,10 @@ figure lettering. No TeX installation is required. Use
 <tr><td><code id="text">text</code></td>
 <td>
 <p>Character vector of labels, one per position.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 
@@ -50,10 +58,11 @@ labels in <code>zaxes()</code>, group names in <code>zgroups()</code> or text in
 <pre><code class='language-R'>if (requireNamespace("latex2exp", quietly = TRUE)) {
     zplot(0:2, c(0, 1, 0), title = ztex(r"(Phase $\phi$)")) |&gt;
         zaxes(xticks = 0:2, xlabels = ztex(c("0", r"($\pi$)", r"($2\pi$)")))
-}
-</code></pre>
+}</code></pre>
+<figure><a href="../img/reference/ztex-1.png"><img src="../img/reference/ztex-1.png" loading="lazy" alt="Figure 1 drawn by the example code for ztex."></a></figure>
+
 
 <h3>Worked examples</h3><ul><li><a href="../gallery/latex-maths.html">Write LaTeX maths in a tidal graph</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

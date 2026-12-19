@@ -14,7 +14,7 @@
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zrotate(plot, degrees)
+<pre><code class='language-R'>zrotate(plot, degrees, ...)
 </code></pre>
 
 
@@ -27,7 +27,11 @@
 </td></tr>
 <tr><td><code id="degrees">degrees</code></td>
 <td>
-<p>Counterclockwise page rotation in degrees.</p>
+<p>Anticlockwise page rotation in degrees.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 
@@ -43,10 +47,11 @@
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
     p &lt;- zbasemap(coast = FALSE)
     zrotate(p, 20)
-}
-</code></pre>
+}</code></pre>
+<figure><a href="../img/reference/zrotate-1.png"><img src="../img/reference/zrotate-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zrotate."></a></figure>
+
 
 <h3>Worked examples</h3><ul><li><a href="../gallery/boundaries.html">Draw geographic and metric grids along the Cape coast</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

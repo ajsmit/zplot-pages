@@ -18,7 +18,7 @@ Topology and source warnings need inspection before publication.
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zosm(file, bounds, crs, buffer = 0, sha256 = NULL, date = NA_character_)
+<pre><code class='language-R'>zosm(file, bounds, crs, buffer = 0, sha256 = NULL, date = NA_character_, ...)
 </code></pre>
 
 
@@ -49,6 +49,10 @@ Topology and source warnings need inspection before publication.
 <td>
 <p>Source date as text.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -66,7 +70,30 @@ The source record describes the requested extract including the margin.
 <p><a href="https://www.openstreetmap.org/copyright">https://www.openstreetmap.org/copyright</a>
 </p>
 
+
+<h3>Examples</h3>
+
+<p>Adapted from the package help for a reproducible example.</p>
+<pre><code class='language-R'># Prepare the data (base R)
+# Simulate a road in OpenStreetMap XML. The positions are illustrative.
+file &lt;- tempfile(fileext = ".osm")
+writeLines(c(
+  '&lt;osm version="0.6" generator="zplot"&gt;',
+  '&lt;node id="1" lat="-33.96" lon="18.37"/&gt;',
+  '&lt;node id="2" lat="-33.95" lon="18.38"/&gt;',
+  '&lt;node id="3" lat="-33.96" lon="18.39"/&gt;',
+  '&lt;way id="4"&gt;&lt;nd ref="1"/&gt;&lt;nd ref="2"/&gt;&lt;nd ref="3"/&gt;',
+  '&lt;tag k="highway" v="secondary"/&gt;&lt;/way&gt;&lt;/osm&gt;'
+), file)
+
+# Select the map data (zplot)
+layers &lt;- zosm(file, c(255000, 265000, 6235000, 6245000),
+               "EPSG:32734", buffer = 500)
+names(layers)</code></pre>
+<pre class='output'><code>[1] "network"   "coast"     "paths"     "sites"     "land"      "buildings"</code></pre>
+
+
 </article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

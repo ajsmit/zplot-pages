@@ -79,7 +79,8 @@ Select the same region and date in each source.</p>
 </td></tr>
 <tr><td><code id="diameter_mm">diameter_mm</code>, <code id="width_mm">width_mm</code></td>
 <td>
-<p>Dot diameter or line width in millimetres.</p>
+<p>Dot diameter or line width in millimetres.
+<code>ztexture()</code> names the dot diameter <code>size_mm</code>.</p>
 </td></tr>
 <tr><td><code id="placement">placement</code></td>
 <td>
@@ -128,10 +129,11 @@ reference system for separate sources with incomplete metadata.</p>
 
 <pre><code class='language-R'>p &lt;- zplot(volcano, cmap = "forest", label = "Elevation (m)")
 p &lt;- zstipple(p, function(z) z &gt;= 160, "At least 160 m")
-zhatch(p, function(z) z &lt; 110, "Below 110 m", colour = "white", cross = TRUE)
-</code></pre>
+zhatch(p, function(z) z &lt; 110, "Below 110 m", colour = "white", cross = TRUE)</code></pre>
+<figure><a href="../img/reference/zstipple-1.png"><img src="../img/reference/zstipple-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zstipple."></a></figure>
+
 
 </article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

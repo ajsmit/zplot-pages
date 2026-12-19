@@ -41,25 +41,34 @@ are stored. Omitted settings keep their usual plotting defaults.
 <tr><td><code id="cmap">cmap</code></td>
 <td>
 <p>A zplot palette (thermal, tide, anomaly or forest), HCL palette
-name, colour vector or palette function.</p>
+name, colour vector or palette function. The default is the HCL palette
+<code>"Viridis"</code>.</p>
 </td></tr>
 <tr><td><code id="limits">limits</code></td>
 <td>
-<p>Increasing pair of colour limits. Values outside use end colours.</p>
+<p>Increasing pair of colour limits. Values outside use end colours.
+By default the limits are the range of the finite measurements.</p>
 </td></tr>
 <tr><td><code id="missing">missing</code></td>
 <td>
-<p>Colour for missing cells or measurements on points.</p>
+<p>Colour for missing cells or measurements on points, by
+default the pale grey <code>"#E4E9EC"</code>.</p>
 </td></tr>
 <tr><td><code id="bands">bands</code></td>
 <td>
 <p>Optional increasing vector of cut points for filled contours,
-or TRUE for eight bands. See <code>zbands()</code> for colours and interval widths.</p>
+or TRUE for eight bands. See <code>zbands()</code> for colours and interval widths.
+By default the colour scale is continuous.</p>
 </td></tr>
 <tr><td><code id="units">units</code></td>
 <td>
 <p>Declare missing measurement units, e.g. <code>"K"</code> or <code>"1"</code> for
-dimensionless values. Convert measurements before changing units.</p>
+dimensionless values. Convert measurements before changing units. The
+units belong to the field, to the measurement axis of a line or scatter
+series (y, or x for a vertical profile), or to <code>colour_by</code>. The title of
+that quantity shows the declared units, also when <code>label</code>, <code>xlab</code> or
+<code>ylab</code> gives the title. A title that names the unit or ends with a unit
+in brackets stays as written.</p>
 </td></tr>
 <tr><td><code id="colour_by">colour_by</code></td>
 <td>
@@ -75,11 +84,15 @@ dimensionless values. Convert measurements before changing units.</p>
 </td></tr>
 <tr><td><code id="size_max">size_max</code></td>
 <td>
-<p>Maximum value for the area scale. The largest symbol has a diameter of 4 mm.</p>
+<p>Maximum value for the area scale, by default the largest
+finite value of <code>size_by</code>. A value equal to <code>size_max</code> has a diameter of
+4 mm, and the area of a symbol is proportional to its value. With
+<code>size_max</code> above the largest value, every symbol is smaller than 4 mm.</p>
 </td></tr>
 <tr><td><code id="group_order">group_order</code></td>
 <td>
-<p>Use factor levels or the order of first appearance.</p>
+<p>Use factor levels (<code>"levels"</code>, the default) or the
+order of first appearance (<code>"appearance"</code>).</p>
 </td></tr>
 </table>
 
@@ -93,10 +106,11 @@ dimensionless values. Convert measurements before changing units.</p>
 <h3>Examples</h3>
 
 <pre><code class='language-R'>elevation &lt;- zplot_scales(cmap = "forest", limits = c(90, 200))
-zplot(volcano, scales = elevation)
-</code></pre>
+zplot(volcano, scales = elevation)</code></pre>
+<figure><a href="../img/reference/zplot_scales-1.png"><img src="../img/reference/zplot_scales-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zplot_scales."></a></figure>
+
 
 <h3>Worked examples</h3><ul><li><a href="zplot.html">All zplot() arguments</a></li><li><a href="../guide.html#reuse-plot-settings">Reuse plot settings</a></li><li><a href="../tutorials/t03.html#comparisons">Compare stations in Lesson 3</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

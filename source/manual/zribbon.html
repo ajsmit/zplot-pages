@@ -36,7 +36,8 @@ points remain visible. Explicit axis limits take precedence.
   colour = "#197583",
   title = NULL,
   xlab = "",
-  ylab = ""
+  ylab = "",
+  ...
 )
 </code></pre>
 
@@ -46,7 +47,8 @@ points remain visible. Explicit axis limits take precedence.
 <table role = "presentation">
 <tr><td><code id="x">x</code>, <code id="y">y</code></td>
 <td>
-<p>Increasing coordinates and estimates.</p>
+<p>Increasing coordinates and estimates. <code>x</code> holds numbers, dates
+or times, and dates and times give a time axis.</p>
 </td></tr>
 <tr><td><code id="lower">lower</code>, <code id="upper">upper</code></td>
 <td>
@@ -56,12 +58,18 @@ points remain visible. Explicit axis limits take precedence.
 <td>
 <p>Line colour, title and axis labels.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
 <h3>Value</h3>
 
-<p>A panel with gaps where any interval component is missing.
+<p>A panel with gaps where any interval component is missing. A
+position with a gap on both sides, or the only position supplied, is
+drawn as a vertical bar from <code>lower</code> to <code>upper</code> with a point at <code>y</code>.
 </p>
 
 
@@ -70,7 +78,7 @@ points remain visible. Explicit axis limits take precedence.
 <pre><code class='language-R'>zribbon(1:4, 2:5, 1:4, 3:6)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

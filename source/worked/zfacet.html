@@ -1,0 +1,7 @@
+<pre><code class='language-R'># Superseded form, which gives a warning:
+suppressWarnings(zfacet(iris, "Sepal.Length", "Sepal.Width", "Species"))</code></pre>
+<figure><a href="../img/reference/zfacet-1.png"><img src="../img/reference/zfacet-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zfacet."></a></figure>
+<pre><code class='language-R'># Current form:
+zplot(iris, "Sepal.Length", "Sepal.Width", group = "Species", layout = "panels",
+      inner = TRUE)</code></pre>
+<figure><a href="../img/reference/zfacet-2.png"><img src="../img/reference/zfacet-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zfacet."></a></figure>

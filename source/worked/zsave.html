@@ -1,0 +1,11 @@
+<p>Adapted from the package help for a reproducible example.</p>
+<pre><code class='language-R'># Save both examples under separate names
+paper &lt;- tempfile(fileext = ".pdf")
+slide &lt;- tempfile(fileext = ".pdf")
+zsave(zplot(1:5), paper, format = zformat("A4"))
+zsave(zplot(1:5), slide, format = zformat("slide"),
+      output = zoutput(colour = "monochrome"))
+file.exists(paper, slide)</code></pre>
+<pre class='output'><code>[1] TRUE TRUE</code></pre>
+<figure><a href="../img/reference/zsave-paper.png"><img src="../img/reference/zsave-paper.png" loading="lazy" alt="A line through five observations."></a><figcaption>A4 column</figcaption></figure>
+<figure><a href="../img/reference/zsave-slide.png"><img src="../img/reference/zsave-slide.png" loading="lazy" alt="A line through five observations."></a><figcaption>Monochrome slide</figcaption></figure>

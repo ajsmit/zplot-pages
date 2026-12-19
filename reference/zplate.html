@@ -26,9 +26,10 @@ colour key and source notes are separate from the graphics.
   widths = NULL,
   heights = NULL,
   key = NULL,
-  paper = "#FAF7EF",
+  background = "#FAF7EF",
   ink = "#172F41",
-  accent = "#9E412D"
+  accent = "#9E412D",
+  paper = NULL
 )
 </code></pre>
 
@@ -62,9 +63,14 @@ colour key and source notes are separate from the graphics.
 include separate colour bars. Use <code>zsave()</code> with <code>layout_report = TRUE</code>
 to check the exported sizes and identify unmeasured views.</p>
 </td></tr>
-<tr><td><code id="paper">paper</code>, <code id="ink">ink</code>, <code id="accent">accent</code></td>
+<tr><td><code id="background">background</code>, <code id="ink">ink</code>, <code id="accent">accent</code></td>
 <td>
 <p>Colours for the page, text and rules.</p>
+</td></tr>
+<tr><td><code id="paper">paper</code></td>
+<td>
+<p>Earlier name for <code>background</code>. The name still works, with a
+warning. Elsewhere <code>paper</code> is the sheet format, as in <code>zformat()</code>.</p>
 </td></tr>
 </table>
 
@@ -78,12 +84,15 @@ to check the exported sizes and identify unmeasured views.</p>
 <h3>Examples</h3>
 
 <pre><code class='language-R'>page &lt;- zplate(
-  Relief = zlandscape(volcano, 10, width = 600),
+  Map = zplot(volcano, cmap = "forest", label = "Elevation (m)"),
   title = "Elevation", subtitle = "Maungawhau"
 )
-</code></pre>
+
+page</code></pre>
+<figure><a href="../img/reference/zplate-1.png"><img src="../img/reference/zplate-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zplate."></a></figure>
+
 
 </article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

@@ -18,7 +18,7 @@ current object returns the same object.
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zupgrade(x, file = NULL)
+<pre><code class='language-R'>zupgrade(x, file = NULL, ...)
 </code></pre>
 
 
@@ -33,6 +33,10 @@ RDS file containing one.</p>
 <tr><td><code id="file">file</code></td>
 <td>
 <p>Optional new RDS file for the upgraded copy.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 
@@ -55,10 +59,15 @@ package is rejected.
 
 <pre><code class='language-R'>old &lt;- zplot(volcano)
 old$saved_format &lt;- NULL
-zdescribe(zupgrade(old))
-</code></pre>
+zdescribe(zupgrade(old))</code></pre>
+<pre class='output'><code>Figure body: plot
+ path role host kind basis    geometry x     y     reference
+ 1    main NA   plot inferred cells    plain plain none
+ support
+ cells with inferred bounds</code></pre>
+
 
 </article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

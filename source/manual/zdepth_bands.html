@@ -36,9 +36,11 @@ the shoreline is known. A datum alone cannot identify inland basins.
   datum,
   positive,
   colours = NULL,
-  index = contours,
+  index_contours = contours,
   render = c("vector", "raster"),
-  contours = breaks
+  contours = breaks,
+  index = NULL,
+  ...
 )
 </code></pre>
 
@@ -67,10 +69,13 @@ the deeper band. The deepest band includes all greater depths.</p>
 <td>
 <p>Optional opaque colours from shallow to deep.</p>
 </td></tr>
-<tr><td><code id="index">index</code></td>
+<tr><td><code id="index_contours">index_contours</code></td>
 <td>
-<p>Depths to emphasise and label, selected from contours. Supply
-NULL to omit labels. Use <code>zrelief()</code> to adjust label placement.</p>
+<p>Depths in metres to emphasise and label, selected
+from <code>contours</code>, as <code>index_contours</code> in <code>zplot()</code>. Supply NULL to omit
+labels. The labels have a pale halo, so the dark figures stay legible on
+the deep bands. Use <code>zrelief()</code> to adjust label placement, the label
+colour and the halo.</p>
 </td></tr>
 <tr><td><code id="render">render</code></td>
 <td>
@@ -81,6 +86,15 @@ NULL to omit labels. Use <code>zrelief()</code> to adjust label placement.</p>
 <p>Increasing positive isobaths in metres, independent of
 the band breaks. Use NULL to omit all lines. Add <code>zrelief()</code> with
 shade = &quot;tint&quot; to illuminate the continuous depth grid.</p>
+</td></tr>
+<tr><td><code id="index">index</code></td>
+<td>
+<p>Earlier name for <code>index_contours</code>. It still works, with a
+warning.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 
@@ -100,7 +114,7 @@ stepped legend. For scientific illustration only.
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

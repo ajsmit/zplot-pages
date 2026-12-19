@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9020
+# zplot version 2.1.0.9032
 # Compare physical stroke weights on a time series and a map.
 library(zplot)
 

@@ -32,7 +32,8 @@ figure alone. Set <code>options(zplot.format = zformat("A4"))</code> for a proje
   gap = NULL,
   font = NULL,
   point_mm = NULL,
-  share_axes = TRUE
+  share_axes = TRUE,
+  ...
 )
 </code></pre>
 
@@ -94,6 +95,10 @@ Symbols encoding measurements keep their assigned sizes.</p>
 <p>Collect identical axis titles and omit repeated inner
 tick labels on matching Cartesian axes. Use FALSE for independent panels.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -117,14 +122,27 @@ are in mm. For automatic height, <code>height_mm</code> gives the upper limit.
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zformat("A4", columns = 2, span = 1)
-zformat("Letter", columns = 1, height = "half")
-zformat("slide", aspect = "16:9", width = "full")
-zformat("A0", orientation = "portrait", columns = 3)
-zformat(width = 89, height = 65, units = "mm")
-</code></pre>
+<pre><code class='language-R'>zformat("A4", columns = 2, span = 1)</code></pre>
+<pre class='output'><code>A4 portrait   210 x 297 mm
+Columns 2 at 85 mm, gutter 6 mm
+Figure 85 mm wide, automatic height up to 263 mm</code></pre>
+<pre><code class='language-R'>zformat("Letter", columns = 1, height = "half")</code></pre>
+<pre class='output'><code>Letter portrait   215.9 x 279.4 mm
+Columns 1 at 181.9 mm
+Figure 181.9 x 122.7 mm</code></pre>
+<pre><code class='language-R'>zformat("slide", aspect = "16:9", width = "full")</code></pre>
+<pre class='output'><code>slide landscape   338.67 x 190.50 mm
+Columns 1 at 314.67 mm
+Figure 314.67 x 143.50 mm</code></pre>
+<pre><code class='language-R'>zformat("A0", orientation = "portrait", columns = 3)</code></pre>
+<pre class='output'><code>A0 portrait   841 x 1189 mm
+Columns 3 at 245 mm, gutter 18 mm
+Figure 245 mm wide, automatic height up to 1064 mm</code></pre>
+<pre><code class='language-R'>zformat(width = 89, height = 65, units = "mm")</code></pre>
+<pre class='output'><code>Figure 89 x 65 mm</code></pre>
+
 
 </article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

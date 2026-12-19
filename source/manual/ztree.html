@@ -35,7 +35,8 @@ and <code>zdescribe()</code> gives their number.
   title = NULL,
   units = NULL,
   type = c("auto", "cladogram", "phylogram", "chronogram"),
-  calibration = NULL
+  calibration = NULL,
+  ...
 )
 </code></pre>
 
@@ -67,6 +68,10 @@ branch lengths. Choose <code>"cladogram"</code> to ignore the lengths.</p>
 <td>
 <p>Source of the dates of a chronogram.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -79,7 +84,10 @@ chronogram has a time axis and needs the time units and the calibration,
 because branch lengths alone cannot establish ages.
 </p>
 <p>Rotating two sister branches changes the order of the leaves and leaves the
-relations unchanged. The leaves keep the order of the supplied object.
+relations unchanged. The leaves keep the order of the supplied object. A
+clustering has its first leaf at the top, as the first row of <code>zcluster()</code>,
+so the tree and the matrix can stand side by side. A phylogeny has its first
+leaf at the bottom.
 </p>
 <p>The height axis names the distance recorded by <code>stats::dist()</code>. Centroid,
 median and <code>ward.D</code> linkages usually take squared distances, which the fitted
@@ -103,7 +111,7 @@ ztree(tree, units = "changes per 100 sites")
 ztree(tree, type = "chronogram", units = "Ma", calibration = "Simulated ages")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

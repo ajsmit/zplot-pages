@@ -1,0 +1,11 @@
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
+  edge &lt;- sf::st_sfc(sf::st_linestring(rbind(
+    c(0, 400), c(500, 700),
+    c(1000, 300)
+  )), crs = 3857)
+  frame &lt;- c(0, 1000, 0, 1000)
+  bay &lt;- zwater(edge, frame, seed = c(300, 100))
+  zbasemap(bounds = frame, crs = 3857) |&gt;
+    zshore(edge, bay, distances = c(180, 90, 45))
+}</code></pre>
+<figure><a href="../img/reference/zwater-1.png"><img src="../img/reference/zwater-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zwater."></a></figure>

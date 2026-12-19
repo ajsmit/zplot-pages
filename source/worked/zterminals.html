@@ -1,0 +1,19 @@
+<p>Adapted from the package help for a reproducible example.</p>
+<pre><code class='language-R'># Prepare the data (base R and sf)
+# Simulated ferry route in metres
+file &lt;- tempfile(fileext = ".gpkg")
+xy &lt;- cbind(c(257000, 259000, 264000), c(6236000, 6240000, 6244000))
+line &lt;- sf::st_sfc(sf::st_linestring(xy), crs = 32734)
+sf::st_write(sf::st_sf(geometry = line), file, layer = "ferry", quiet = TRUE)
+
+# Find the end points (zplot)
+route &lt;- zmap_data(file, layer = "ferry")
+zterminals(route)</code></pre>
+<pre class='output'><code>Simple feature collection with 2 features and 0 fields
+Geometry type: POINT
+Dimension:     XY
+Bounding box:  xmin: 257000 ymin: 6236000 xmax: 264000 ymax: 6244000
+Projected CRS: WGS 84 / UTM zone 34S
+                geometry
+1 POINT (257000 6236000)
+2 POINT (264000 6244000)</code></pre>

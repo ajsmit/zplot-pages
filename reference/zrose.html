@@ -29,7 +29,8 @@ wind and destinations for currents.
   title = NULL,
   limit = NULL,
   colours = hcl.colors(length(breaks) - 1, "Viridis", rev = TRUE),
-  bearing_type = NULL
+  bearing_type = NULL,
+  ...
 )
 </code></pre>
 
@@ -43,7 +44,8 @@ wind and destinations for currents.
 </td></tr>
 <tr><td><code id="breaks">breaks</code></td>
 <td>
-<p>Increasing speed boundaries ending at infinity.</p>
+<p>Increasing speed boundaries ending at infinity. The key
+takes a second row when the class labels would overlap in one row.</p>
 </td></tr>
 <tr><td><code id="sectors">sectors</code></td>
 <td>
@@ -51,7 +53,9 @@ wind and destinations for currents.
 </td></tr>
 <tr><td><code id="calm">calm</code></td>
 <td>
-<p>Speeds below this value count as calm. Zero is always calm.</p>
+<p>Speeds below this value count as calm. Zero is always calm.
+The value must lie below the upper edge of the first speed class. The
+first class then runs from <code>calm</code> to that edge.</p>
 </td></tr>
 <tr><td><code id="weights">weights</code></td>
 <td>
@@ -59,7 +63,12 @@ wind and destinations for currents.
 </td></tr>
 <tr><td><code id="denominator">denominator</code></td>
 <td>
-<p>Percent of all valid weight, moving weight or raw counts.</p>
+<p>Radial quantity of the sectors. <code>"all"</code> gives the
+percentage of the weight of all valid reports, including calms. <code>"moving"</code>
+gives the percentage of the weight of moving reports. <code>"count"</code> gives the
+sum of weights in each sector and class, which is the number of records
+only when every weight is 1. The calm percentage in the note beneath the
+rose is a percentage of all valid reports for every choice.</p>
 </td></tr>
 <tr><td><code id="units">units</code>, <code id="title">title</code></td>
 <td>
@@ -79,21 +88,28 @@ wind and destinations for currents.
 or <code>"to"</code> which the flow moves. Without a statement, <code>zdescribe()</code> reports
 the convention as unknown.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
 <h3>Value</h3>
 
 <p>A panel containing sector weights, frequencies, calm and total weights.
+Later <code>zmark()</code> calls on the panel take bearing in degrees and radius in
+the units of the radial axis.
 </p>
 
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zrose(1:4, c(0, 90, 180, 270))
-</code></pre>
+<pre><code class='language-R'>zrose(1:4, c(0, 90, 180, 270))</code></pre>
+<figure><a href="../img/reference/zrose-1.png"><img src="../img/reference/zrose-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zrose."></a></figure>
+
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e051.html">Bearings across north</a></li><li><a href="../examples/e052.html">Changing the denominator</a></li><li><a href="../examples/e053.html">Time-weighted directions</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

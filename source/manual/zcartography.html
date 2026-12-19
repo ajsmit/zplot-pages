@@ -42,7 +42,8 @@ same position. Avoid singularities and choose room for both annotations.
   divisions = 1,
   interval = NULL,
   sides = c("bottom", "left"),
-  metric_interval = NULL
+  metric_interval = NULL,
+  ...
 )
 </code></pre>
 
@@ -57,7 +58,7 @@ the lobes of <code>zinterrupt()</code>.</p>
 </td></tr>
 <tr><td><code id="style">style</code></td>
 <td>
-<p>Map style.</p>
+<p>Map style. Colours stated with <code>colours</code> in <code>zearth()</code> keep precedence.</p>
 </td></tr>
 <tr><td><code id="north">north</code></td>
 <td>
@@ -95,7 +96,11 @@ outline. For rectangular bands at geographic intervals use <code>zframe()</code>
 </td></tr>
 <tr><td><code id="distance">distance</code></td>
 <td>
-<p>Earth model for the distance scale.</p>
+<p>Earth model for the distance scale. <code>"sphere"</code>, the
+default, measures great-circle distances on a sphere of radius
+6371.0088 km. <code>"WGS84"</code> measures geodesic distances on the WGS84
+ellipsoid, needs the geosphere package and a WGS84 source, and differs
+from the sphere by a few tenths of a per cent.</p>
 </td></tr>
 <tr><td><code id="scale_unit">scale_unit</code></td>
 <td>
@@ -122,7 +127,21 @@ single value or separate easting and northing intervals. The angular
 graticule uses <code>interval</code>. Set <code>graticule = FALSE</code> in <code>zmap()</code> for a
 metric grid alone.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
+
+
+<h3>Details</h3>
+
+<p>A later call on the same map changes only the settings supplied in that
+call and keeps the rest, so <code>zcartography(p, scale_unit = "nmi")</code> keeps the
+north arrow, scale bar and labels of an earlier call. Supply a setting
+again to change it, for example <code>north = "none"</code> or <code>labels = "none"</code>.
+Each <code>locator</code> adds one box.
+</p>
 
 
 <h3>Value</h3>
@@ -139,7 +158,7 @@ metric grid alone.</p>
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

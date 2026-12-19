@@ -24,13 +24,13 @@ function processMathHTML() {
 at each voxel. Interpret the spread according to the fourth dimension.
 Across ensemble members the spread describes disagreement. Across dates
 the spread describes temporal variability. Supply an independently
-estimated mapping error to <code>zmedium()</code> directly.
+estimated mapping error to <code>zplot3d::zmedium()</code> directly.
 </p>
 
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zspread(values, n = NULL, minimum = 2L, assume_aligned = FALSE)
+<pre><code class='language-R'>zspread(values, n = NULL, minimum = 2L, assume_aligned = FALSE, ...)
 </code></pre>
 
 
@@ -55,6 +55,10 @@ one integer returning one volume at a time on a common grid.</p>
 <p>Confirm a common grid for streamed anonymous arrays.
 Known differences in coordinates or units always stop the calculation.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -70,7 +74,7 @@ Known differences in coordinates or units always stop the calculation.</p>
 <pre><code class='language-R'>zspread(array(1:24, c(2, 2, 2, 3)))$sd
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

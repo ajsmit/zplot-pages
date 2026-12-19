@@ -38,9 +38,11 @@ are stored. Omitted settings keep their usual plotting defaults.
   contour_labels = NULL,
   contour_colour = NULL,
   contour_size = NULL,
+  contour_width_mm = NULL,
+  index_width_mm = NULL,
+  style = NULL,
   contour_width = NULL,
-  index_width = NULL,
-  style = NULL
+  index_width = NULL
 )
 </code></pre>
 
@@ -54,11 +56,15 @@ are stored. Omitted settings keep their usual plotting defaults.
 </td></tr>
 <tr><td><code id="colour">colour</code></td>
 <td>
-<p>Colours for groups or a single series.</p>
+<p>Colours for groups or a single series. A vector named by
+group assigns each colour to its group, and <code>colours</code> in <code>zgroups()</code>
+changes the same setting on an existing panel. By default the colours
+follow the drawing style.</p>
 </td></tr>
 <tr><td><code id="grid">grid</code></td>
 <td>
-<p>Show or hide gridlines at labelled ticks. Omit for automatic selection.</p>
+<p>Show or hide gridlines at labelled ticks. Omit for automatic
+selection, which is the default.</p>
 </td></tr>
 <tr><td><code id="strokes">strokes</code></td>
 <td>
@@ -73,7 +79,8 @@ an installed font name. Set <code>options(zplot.family = "serif")</code> in your
 </td></tr>
 <tr><td><code id="contours">contours</code></td>
 <td>
-<p>Optional vector of distinct contour levels in data units.</p>
+<p>Optional vector of distinct contour levels in data units.
+By default a field has no contours.</p>
 </td></tr>
 <tr><td><code id="index_contours">index_contours</code></td>
 <td>
@@ -91,26 +98,35 @@ string per level or a function that converts the levels to strings for
 custom labels. Use an empty string or <code>NA_character_</code> to skip a level.
 By default each continuous line receives at most one label. Use
 <code>zrelief()</code> for curved or repeated labels. Short, sharply curved
-or closely spaced lines may have no suitable position.</p>
+or closely spaced lines may have no suitable position. The default is
+<code>TRUE</code> with <code>index_contours</code> and <code>FALSE</code> without index levels.</p>
 </td></tr>
 <tr><td><code id="contour_colour">contour_colour</code></td>
 <td>
 <p>One colour for the lines and their labels, or one
-colour per level in the order given by <code>contours</code>.</p>
+colour per level in the order given by <code>contours</code>. The default is white
+(<code>"#FFFFFFF0"</code>), or dark ink for a level over a pale fill.</p>
 </td></tr>
 <tr><td><code id="contour_size">contour_size</code></td>
 <td>
-<p>Contour label size in points.</p>
+<p>Contour label size in points, by default 8.</p>
 </td></tr>
-<tr><td><code id="contour_width">contour_width</code>, <code id="index_width">index_width</code></td>
+<tr><td><code id="contour_width_mm">contour_width_mm</code>, <code id="index_width_mm">index_width_mm</code></td>
 <td>
-<p>Line widths in R graphics units for
-ordinary contours and index contours, respectively.</p>
+<p>Line widths in mm for ordinary
+contours and index contours, respectively. With standard strokes the
+defaults are 0.29 mm for ordinary contours (0.16 mm when index contours
+are present) and 0.40 mm for index contours.</p>
 </td></tr>
 <tr><td><code id="style">style</code></td>
 <td>
 <p>Drawing style from <code>zstyles()</code>. New panels use the option
 <code>zplot.style</code>, which defaults to <code>"Navy"</code>.</p>
+</td></tr>
+<tr><td><code id="contour_width">contour_width</code>, <code id="index_width">index_width</code></td>
+<td>
+<p>Earlier names for the widths, in points of
+1/96 inch. They still work, with a warning.</p>
 </td></tr>
 </table>
 
@@ -127,7 +143,7 @@ ordinary contours and index contours, respectively.</p>
 zplot(volcano, appearance = lines)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

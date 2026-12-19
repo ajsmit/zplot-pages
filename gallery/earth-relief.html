@@ -12,14 +12,13 @@
 <p>The <a href="https://docs.makie.org/stable/explanations/backends/rprmakie#Advanced-custom-material-earth_topography.jl">RPRMakie topography example</a> inspired the lighting and the coral colour of the highlands. Here, <code>zobjects()</code> joins neighbouring cell centres with triangles. The colour of each slope depends on its elevation and the light reaching the surface. The script approximates the reflections in the original rendering and uses <code>zcamera()</code> to draw three adjoining parts of the same view at print resolution.</p>
 <p>Try changing <code>threshold</code> from 0.70 to 0.80. The colour change then occurs 80% of the way from the lowest cell mean to the highest. Compare the Andes and the Tibetan Plateau in the two panoramas. The terrain stays fixed while the area highlighted in coral changes.</p>
 <div class="tools"><a class="button" href="../code/earth-relief.R" download>Download R script ↓</a><a class="button" href="../img/earth-relief.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0.9020</span></span>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0.9032</span></span>
 <span><span class="co"># Earth in relief | A3 landscape</span></span>
 <span><span class="co"># Adapted from the RPRMakie earth_topography.jl example.</span></span>
 <span><span class="co"># https://docs.makie.org/stable/explanations/backends/rprmakie#Advanced-custom-material-earth_topography.jl</span></span>
 <span><span class="fu">library</span>(zplot)</span>
+<span><span class="fu">library</span>(zplot3d)</span>
 <span><span class="fu">library</span>(grid)</span>
-<span><span class="co"># Later development versions provide the scene functions in zplot3d.</span></span>
-<span><span class="cf">if</span> (<span class="sc">!</span><span class="st">&quot;zobjects&quot;</span> <span class="sc">%in%</span> <span class="fu">getNamespaceExports</span>(<span class="st">&quot;zplot&quot;</span>)) <span class="fu">library</span>(<span class="st">&quot;zplot3d&quot;</span>)</span>
 <span></span>
 <span>read_earth <span class="ot">&lt;-</span> <span class="cf">function</span>(path) {</span>
 <span>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(path)) {</span>
@@ -28,11 +27,13 @@
 <span>    <span class="fu">download.file</span>(url, path, <span class="at">mode =</span> <span class="st">&quot;wb&quot;</span>)</span>
 <span>  }</span>
 <span>  <span class="fu">stopifnot</span>(digest<span class="sc">::</span><span class="fu">digest</span>(<span class="at">file =</span> path, <span class="at">algo =</span> <span class="st">&quot;sha256&quot;</span>) <span class="sc">==</span></span>
-<span>              <span class="st">&quot;4f4e7bc175f1212072a894749f33c02233c4e86450f6cebb921fc65525a0c846&quot;</span>)</span>
+<span>    <span class="st">&quot;4f4e7bc175f1212072a894749f33c02233c4e86450f6cebb921fc65525a0c846&quot;</span>)</span>
 <span>  f <span class="ot">&lt;-</span> ncdf4<span class="sc">::</span><span class="fu">nc_open</span>(path)</span>
 <span>  <span class="fu">on.exit</span>(ncdf4<span class="sc">::</span><span class="fu">nc_close</span>(f))</span>
-<span>  <span class="fu">list</span>(<span class="at">x =</span> ncdf4<span class="sc">::</span><span class="fu">ncvar_get</span>(f, <span class="st">&quot;lon&quot;</span>), <span class="at">y =</span> ncdf4<span class="sc">::</span><span class="fu">ncvar_get</span>(f, <span class="st">&quot;lat&quot;</span>),</span>
-<span>       <span class="at">z =</span> ncdf4<span class="sc">::</span><span class="fu">ncvar_get</span>(f, <span class="st">&quot;ETOPO1avg&quot;</span>))</span>
+<span>  <span class="fu">list</span>(</span>
+<span>    <span class="at">x =</span> ncdf4<span class="sc">::</span><span class="fu">ncvar_get</span>(f, <span class="st">&quot;lon&quot;</span>), <span class="at">y =</span> ncdf4<span class="sc">::</span><span class="fu">ncvar_get</span>(f, <span class="st">&quot;lat&quot;</span>),</span>
+<span>    <span class="at">z =</span> ncdf4<span class="sc">::</span><span class="fu">ncvar_get</span>(f, <span class="st">&quot;ETOPO1avg&quot;</span>)</span>
+<span>  )</span>
 <span>}</span>
 <span>earth <span class="ot">&lt;-</span> <span class="fu">read_earth</span>(<span class="st">&quot;ETOPO1_halfdegree.nc&quot;</span>)</span>
 <span>z <span class="ot">&lt;-</span> earth<span class="sc">$</span>z</span>
@@ -107,7 +108,8 @@
 <span>  points <span class="ot">&lt;-</span> xyz <span class="sc">-</span> <span class="fu">outer</span>(depth <span class="sc">*</span> offset <span class="sc">*</span> span <span class="sc">/</span> <span class="dv">3</span>, <span class="fu">c</span>(right))</span>
 <span>  mesh <span class="ot">&lt;-</span> <span class="fu">zobjects</span>(<span class="at">points =</span> points, <span class="at">faces =</span> faces, <span class="at">values =</span> <span class="fu">c</span>(z), <span class="at">texture =</span> texture, <span class="at">uv =</span> uv)</span>
 <span>  scene <span class="ot">&lt;-</span> <span class="fu">zcamera</span>(mesh, <span class="fu">atan2</span>(eye[<span class="dv">1</span>], eye[<span class="dv">2</span>]) <span class="sc">*</span> <span class="dv">180</span> <span class="sc">/</span> pi, <span class="fu">asin</span>(eye[<span class="dv">3</span>] <span class="sc">/</span> distance) <span class="sc">*</span> <span class="dv">180</span> <span class="sc">/</span> pi,</span>
-<span>                   <span class="at">target =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>), <span class="at">distance =</span> distance, <span class="at">fit =</span> span <span class="sc">*</span> <span class="fl">.39</span>)</span>
+<span>    <span class="at">target =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>), <span class="at">distance =</span> distance, <span class="at">fit =</span> span <span class="sc">*</span> <span class="fl">.39</span></span>
+<span>  )</span>
 <span>  <span class="co"># At ten pixels per mm the scene has 15 pixels of side padding.</span></span>
 <span>  capture <span class="ot">&lt;-</span> ragg<span class="sc">::</span><span class="fu">agg_capture</span>(pixels <span class="sc">+</span> <span class="dv">30</span>, pixels <span class="sc">+</span> <span class="dv">20</span>, <span class="at">res =</span> <span class="dv">254</span>, <span class="at">background =</span> <span class="st">&quot;#100F13&quot;</span>)</span>
 <span>  <span class="fu">on.exit</span>(<span class="fu">dev.off</span>())</span>
@@ -133,8 +135,10 @@
 <span>coral <span class="ot">&lt;-</span> <span class="st">&quot;#FF8069&quot;</span></span>
 <span>mm <span class="ot">&lt;-</span> <span class="cf">function</span>(x) <span class="fu">unit</span>(x, <span class="st">&quot;mm&quot;</span>)</span>
 <span>label <span class="ot">&lt;-</span> <span class="cf">function</span>(text, x, y, size, <span class="at">col =</span> ivory, <span class="at">face =</span> <span class="dv">1</span>, <span class="at">just =</span> <span class="st">&quot;left&quot;</span>, <span class="at">family =</span> <span class="st">&quot;sans&quot;</span>) {</span>
-<span>  <span class="fu">grid.text</span>(text, <span class="fu">mm</span>(x), <span class="fu">mm</span>(y), <span class="at">just =</span> <span class="fu">c</span>(just, <span class="st">&quot;centre&quot;</span>),</span>
-<span>            <span class="at">gp =</span> <span class="fu">gpar</span>(<span class="at">fontfamily =</span> family, <span class="at">fontface =</span> face, <span class="at">fontsize =</span> size, <span class="at">col =</span> col))</span>
+<span>  <span class="fu">grid.text</span>(text, <span class="fu">mm</span>(x), <span class="fu">mm</span>(y),</span>
+<span>    <span class="at">just =</span> <span class="fu">c</span>(just, <span class="st">&quot;centre&quot;</span>),</span>
+<span>    <span class="at">gp =</span> <span class="fu">gpar</span>(<span class="at">fontfamily =</span> family, <span class="at">fontface =</span> face, <span class="at">fontsize =</span> size, <span class="at">col =</span> col)</span>
+<span>  )</span>
 <span>}</span>
 <span>rule <span class="ot">&lt;-</span> <span class="cf">function</span>(x, y, x1, y1, col, <span class="at">width =</span> <span class="fl">.5</span>) {</span>
 <span>  <span class="fu">grid.segments</span>(<span class="fu">mm</span>(x), <span class="fu">mm</span>(y), <span class="fu">mm</span>(x1), <span class="fu">mm</span>(y1), <span class="at">gp =</span> <span class="fu">gpar</span>(<span class="at">col =</span> col, <span class="at">lwd =</span> width))</span>
@@ -147,8 +151,10 @@
 <span>  <span class="fu">label</span>(<span class="st">&quot;The view looks north across land and seabed.&quot;</span>, <span class="dv">245</span>, <span class="dv">278</span>, <span class="dv">17</span>)</span>
 <span>  <span class="fu">label</span>(<span class="st">&quot;Heights and depths are exaggerated.&quot;</span>, <span class="dv">245</span>, <span class="dv">269</span>, <span class="dv">17</span>)</span>
 <span>  <span class="fu">rule</span>(<span class="dv">245</span>, <span class="dv">256</span>, <span class="dv">252</span>, <span class="dv">256</span>, coral, <span class="dv">4</span>)</span>
-<span>  <span class="fu">label</span>(<span class="fu">sprintf</span>(<span class="st">&quot;Mean elevation of %s m or higher&quot;</span>, <span class="fu">format</span>(cutoff, <span class="at">big.mark =</span> <span class="st">&quot;,&quot;</span>)),</span>
-<span>        <span class="dv">256</span>, <span class="dv">256</span>, <span class="dv">14</span>, coral, <span class="dv">2</span>)</span>
+<span>  <span class="fu">label</span>(</span>
+<span>    <span class="fu">sprintf</span>(<span class="st">&quot;Mean elevation of %s m or higher&quot;</span>, <span class="fu">format</span>(cutoff, <span class="at">big.mark =</span> <span class="st">&quot;,&quot;</span>)),</span>
+<span>    <span class="dv">256</span>, <span class="dv">256</span>, <span class="dv">14</span>, coral, <span class="dv">2</span></span>
+<span>  )</span>
 <span>  <span class="fu">grid.raster</span>(image, <span class="fu">mm</span>(<span class="dv">210</span>), <span class="fu">mm</span>(<span class="dv">157</span>), <span class="at">width =</span> <span class="fu">mm</span>(<span class="dv">420</span>), <span class="at">height =</span> <span class="fu">mm</span>(<span class="fl">163.8</span>))</span>
 <span></span>
 <span>  <span class="co"># Trace the cell means from west to east, shading the ground below the line.</span></span>
@@ -159,33 +165,44 @@
 <span>  x <span class="ot">&lt;-</span> <span class="fu">X</span>(earth<span class="sc">$</span>x)</span>
 <span>  y <span class="ot">&lt;-</span> <span class="fu">Y</span>(section)</span>
 <span>  <span class="fu">grid.polygon</span>(<span class="fu">mm</span>(<span class="fu">c</span>(x[<span class="dv">1</span>], x, <span class="fu">tail</span>(x, <span class="dv">1</span>))), <span class="fu">mm</span>(<span class="fu">c</span>(<span class="dv">20</span>, y, <span class="dv">20</span>)),</span>
-<span>               <span class="at">gp =</span> <span class="fu">gpar</span>(<span class="at">fill =</span> <span class="st">&quot;#43343B&quot;</span>, <span class="at">col =</span> <span class="cn">NA</span>))</span>
+<span>    <span class="at">gp =</span> <span class="fu">gpar</span>(<span class="at">fill =</span> <span class="st">&quot;#43343B&quot;</span>, <span class="at">col =</span> <span class="cn">NA</span>)</span>
+<span>  )</span>
 <span>  levels <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">8000</span>, <span class="sc">-</span><span class="dv">4000</span>, <span class="dv">0</span>, <span class="dv">4000</span>)</span>
 <span>  <span class="fu">rule</span>(<span class="dv">31</span>, <span class="fu">Y</span>(levels), <span class="dv">404</span>, <span class="fu">Y</span>(levels), <span class="fu">c</span>(<span class="st">&quot;#726269&quot;</span>, <span class="st">&quot;#726269&quot;</span>, <span class="st">&quot;#BAA8A3&quot;</span>, <span class="st">&quot;#534A50&quot;</span>))</span>
 <span>  <span class="fu">label</span>(<span class="fu">c</span>(<span class="st">&quot;−8,000&quot;</span>, <span class="st">&quot;−4,000&quot;</span>, <span class="st">&quot;0&quot;</span>, <span class="st">&quot;4,000&quot;</span>), <span class="dv">28</span>, <span class="fu">Y</span>(levels), <span class="dv">11</span>, pearl, <span class="at">just =</span> <span class="st">&quot;right&quot;</span>)</span>
 <span>  ticks <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="sc">-</span><span class="dv">180</span>, <span class="dv">180</span>, <span class="dv">60</span>)</span>
 <span>  <span class="fu">rule</span>(<span class="fu">X</span>(ticks), <span class="dv">20</span>, <span class="fu">X</span>(ticks), <span class="dv">54</span>, <span class="st">&quot;#E2CDD52D&quot;</span>)</span>
 <span>  <span class="fu">label</span>(<span class="fu">c</span>(<span class="st">&quot;180°&quot;</span>, <span class="st">&quot;120°W&quot;</span>, <span class="st">&quot;60°W&quot;</span>, <span class="st">&quot;0°&quot;</span>, <span class="st">&quot;60°E&quot;</span>, <span class="st">&quot;120°E&quot;</span>, <span class="st">&quot;180°&quot;</span>),</span>
-<span>        <span class="fu">X</span>(ticks), <span class="dv">16</span>, <span class="dv">11</span>, pearl, <span class="at">just =</span> <span class="st">&quot;centre&quot;</span>)</span>
+<span>    <span class="fu">X</span>(ticks), <span class="dv">16</span>, <span class="dv">11</span>, pearl,</span>
+<span>    <span class="at">just =</span> <span class="st">&quot;centre&quot;</span></span>
+<span>  )</span>
 <span>  <span class="fu">grid.lines</span>(<span class="fu">mm</span>(x), <span class="fu">mm</span>(y), <span class="at">gp =</span> <span class="fu">gpar</span>(<span class="at">col =</span> <span class="st">&quot;#F3DCD2&quot;</span>, <span class="at">lwd =</span> <span class="fl">1.35</span>))</span>
-<span>  <span class="fu">pushViewport</span>(<span class="fu">viewport</span>(<span class="at">y =</span> <span class="fu">mm</span>(<span class="fu">Y</span>(cutoff)), <span class="at">height =</span> <span class="fu">mm</span>(<span class="dv">55</span> <span class="sc">-</span> <span class="fu">Y</span>(cutoff)),</span>
-<span>                        <span class="at">just =</span> <span class="fu">c</span>(<span class="st">&quot;centre&quot;</span>, <span class="st">&quot;bottom&quot;</span>), <span class="at">clip =</span> <span class="st">&quot;on&quot;</span>))</span>
+<span>  <span class="fu">pushViewport</span>(<span class="fu">viewport</span>(</span>
+<span>    <span class="at">y =</span> <span class="fu">mm</span>(<span class="fu">Y</span>(cutoff)), <span class="at">height =</span> <span class="fu">mm</span>(<span class="dv">55</span> <span class="sc">-</span> <span class="fu">Y</span>(cutoff)),</span>
+<span>    <span class="at">just =</span> <span class="fu">c</span>(<span class="st">&quot;centre&quot;</span>, <span class="st">&quot;bottom&quot;</span>), <span class="at">clip =</span> <span class="st">&quot;on&quot;</span></span>
+<span>  ))</span>
 <span>  <span class="fu">grid.lines</span>(<span class="fu">mm</span>(x), <span class="fu">mm</span>(y <span class="sc">-</span> <span class="fu">Y</span>(cutoff)), <span class="at">gp =</span> <span class="fu">gpar</span>(<span class="at">col =</span> coral, <span class="at">lwd =</span> <span class="fl">2.5</span>))</span>
 <span>  <span class="fu">popViewport</span>()</span>
-<span>  <span class="fu">label</span>(<span class="fu">c</span>(<span class="st">&quot;Pacific Ocean&quot;</span>, <span class="st">&quot;South Atlantic&quot;</span>, <span class="st">&quot;Indian Ocean&quot;</span>), <span class="fu">X</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="dv">128</span>, <span class="sc">-</span><span class="dv">23</span>, <span class="dv">80</span>)),</span>
-<span>        <span class="fl">39.5</span>, <span class="dv">12</span>, pearl, <span class="dv">3</span>, <span class="st">&quot;centre&quot;</span>, <span class="st">&quot;serif&quot;</span>)</span>
-<span>  <span class="fu">label</span>(<span class="fu">c</span>(<span class="st">&quot;Andes&quot;</span>, <span class="st">&quot;Southern Africa&quot;</span>, <span class="st">&quot;Australia&quot;</span>), <span class="fu">X</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="dv">80</span>, <span class="dv">23</span>, <span class="dv">135</span>)),</span>
-<span>        <span class="fu">c</span>(<span class="dv">49</span>, <span class="fl">49.8</span>, <span class="fl">48.5</span>), <span class="dv">12</span>, ivory, <span class="dv">2</span>, <span class="st">&quot;centre&quot;</span>)</span>
+<span>  <span class="fu">label</span>(</span>
+<span>    <span class="fu">c</span>(<span class="st">&quot;Pacific Ocean&quot;</span>, <span class="st">&quot;South Atlantic&quot;</span>, <span class="st">&quot;Indian Ocean&quot;</span>), <span class="fu">X</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="dv">128</span>, <span class="sc">-</span><span class="dv">23</span>, <span class="dv">80</span>)),</span>
+<span>    <span class="fl">39.5</span>, <span class="dv">12</span>, pearl, <span class="dv">3</span>, <span class="st">&quot;centre&quot;</span>, <span class="st">&quot;serif&quot;</span></span>
+<span>  )</span>
+<span>  <span class="fu">label</span>(</span>
+<span>    <span class="fu">c</span>(<span class="st">&quot;Andes&quot;</span>, <span class="st">&quot;Southern Africa&quot;</span>, <span class="st">&quot;Australia&quot;</span>), <span class="fu">X</span>(<span class="fu">c</span>(<span class="sc">-</span><span class="dv">80</span>, <span class="dv">23</span>, <span class="dv">135</span>)),</span>
+<span>    <span class="fu">c</span>(<span class="dv">49</span>, <span class="fl">49.8</span>, <span class="fl">48.5</span>), <span class="dv">12</span>, ivory, <span class="dv">2</span>, <span class="st">&quot;centre&quot;</span></span>
+<span>  )</span>
 <span>  <span class="fu">rule</span>(<span class="dv">16</span>, <span class="fl">11.5</span>, <span class="dv">404</span>, <span class="fl">11.5</span>, <span class="st">&quot;#68545B&quot;</span>)</span>
-<span>  <span class="fu">label</span>(<span class="st">&quot;NOAA ETOPO1   /   Amante &amp; Eakins (2009)     ·     Half-degree means by Ulrich Weber&quot;</span>,</span>
-<span>        <span class="dv">16</span>, <span class="fl">6.5</span>, <span class="fl">10.5</span>, pearl)</span>
+<span>  <span class="fu">label</span>(</span>
+<span>    <span class="st">&quot;NOAA ETOPO1   /   Amante &amp; Eakins (2009)     ·     Half-degree means by Ulrich Weber&quot;</span>,</span>
+<span>    <span class="dv">16</span>, <span class="fl">6.5</span>, <span class="fl">10.5</span>, pearl</span>
+<span>  )</span>
 <span>  <span class="fu">label</span>(<span class="st">&quot;Drawn in R with zplot     ·     Adapted from RPRMakie&quot;</span>, <span class="dv">404</span>, <span class="fl">6.5</span>, <span class="fl">10.5</span>, pearl, <span class="at">just =</span> <span class="st">&quot;right&quot;</span>)</span>
 <span>})</span>
 <span><span class="fu">zsave</span>(poster, <span class="st">&quot;earth-relief.pdf&quot;</span>, <span class="dv">420</span>, <span class="dv">297</span>, <span class="at">dpi =</span> <span class="dv">360</span>)</span>
 <span><span class="fu">zsave</span>(poster, <span class="st">&quot;earth-relief.png&quot;</span>, <span class="dv">420</span>, <span class="dv">297</span>, <span class="at">dpi =</span> <span class="dv">144</span>)</span></code></pre></div>
 </details>
-<p class="fine">You will also need digest, grid, ncdf4, png, ragg. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
-<div class="row"><a href="../reference/zcamera.html"><code>zcamera()</code></a> &nbsp; <a href="../reference/zcompose.html"><code>zcompose()</code></a> &nbsp; <a href="../reference/zdraw.html"><code>zdraw()</code></a> &nbsp; <a href="../reference/zobjects.html"><code>zobjects()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="marker-joins.html">← Joining lines to symbols</a><span></span></div></div></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<p class="fine">You will also need digest, grid, ncdf4, png, ragg, zplot3d. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zcompose.html"><code>zcompose()</code></a> &nbsp; <a href="../reference/zdraw.html"><code>zdraw()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="marker-joins.html">← Joining lines to symbols</a><span></span></div></div></main>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

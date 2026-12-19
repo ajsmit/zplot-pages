@@ -32,7 +32,7 @@ from coordinate metadata. An <code>inferred</code> fact rests only on names such
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zdescribe(x)
+<pre><code class='language-R'>zdescribe(x, ...)
 </code></pre>
 
 
@@ -42,6 +42,10 @@ from coordinate metadata. An <code>inferred</code> fact rests only on names such
 <tr><td><code id="x">x</code></td>
 <td>
 <p>Panel, figure, layout, scene, movie or exploration session.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 
@@ -82,7 +86,7 @@ zdescribe(m)$views[[1]]$provenance$index$lat
 zdescribe(zfigure(m, zplot(1:5), ncol = 2))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

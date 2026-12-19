@@ -41,7 +41,11 @@ zreference(plot, intercept = 0, slope = 0, vertical = NULL, ...)
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Line options for <code>zmark()</code>.</p>
+<p>Line options for <code>zmark()</code>. For several reference lines, give one
+value for all lines or one value per line. A reference line is solid in
+the default ink of <code>zmark()</code>. <code>reference</code> in <code>zplot()</code> draws the same
+horizontal line dashed in <code>"#566B7C"</code>, which is
+<code>zreference(p, value, colour = "#566B7C", linetype = 2)</code>.</p>
 </td></tr>
 <tr><td><code id="intercept">intercept</code>, <code id="slope">slope</code></td>
 <td>
@@ -63,10 +67,11 @@ zreference(plot, intercept = 0, slope = 0, vertical = NULL, ...)
 <h3>Examples</h3>
 
 <pre><code class='language-R'>p &lt;- zcurve(zplot(1:10), sqrt)
-zreference(p, slope = 1)
-</code></pre>
+zreference(p, slope = 1)</code></pre>
+<figure><a href="../img/reference/zcurve-1.png"><img src="../img/reference/zcurve-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zcurve."></a></figure>
+
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e015.html">Residuals at withheld stations</a></li><li><a href="../examples/e028.html">Paired differences</a></li><li><a href="../examples/e029.html">A normal quantile comparison</a></li><li><a href="../examples/e033.html">Residual dependence on wind</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

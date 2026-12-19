@@ -26,7 +26,8 @@ use <code>zmap_sources()</code>. Pass the result to <code>zgis()</code> to draw 
   download = FALSE,
   sha256 = NULL,
   date = NA_character_,
-  max_tiles = 64L
+  max_tiles = 64L,
+  ...
 )
 </code></pre>
 
@@ -71,6 +72,10 @@ The default uses only local files.</p>
 <td>
 <p>Upper limit on the number of tiles, checked before download.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -85,7 +90,17 @@ The default uses only local files.</p>
 <p><a href="https://registry.opendata.aws/terrain-tiles/">https://registry.opendata.aws/terrain-tiles/</a>
 </p>
 
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># Needs downloaded tiles. A 60 km square in UTM zone 34S at 250 m per cell.
+height &lt;- zelevation(c(240000, 300000, 6220000, 6280000), "EPSG:32734",
+                     resolution = 250, zoom = 9, download = TRUE)
+zgis(height)</code></pre>
+<figure><a href="../img/reference/zelevation-1.png"><img src="../img/reference/zelevation-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zelevation."></a></figure>
+
+
 </article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

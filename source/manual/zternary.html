@@ -33,7 +33,8 @@ function processMathHTML() {
   type = c("points", "line", "polygon", "density"),
   bins = 12,
   colour = "#147D83",
-  title = NULL
+  title = NULL,
+  ...
 )
 </code></pre>
 
@@ -47,7 +48,9 @@ function processMathHTML() {
 </td></tr>
 <tr><td><code id="labels">labels</code></td>
 <td>
-<p>Vertex names.</p>
+<p>Vertex names. A name that would pass the edge of the panel is
+moved inwards. Names that still overlap or pass the edge give a warning
+and a row in the layout report of <code>zsave()</code>.</p>
 </td></tr>
 <tr><td><code id="normalise">normalise</code></td>
 <td>
@@ -59,11 +62,17 @@ function processMathHTML() {
 </td></tr>
 <tr><td><code id="bins">bins</code></td>
 <td>
-<p>Subdivisions along each component for counts.</p>
+<p>Subdivisions along each component for counts. The bins are the
+small triangles of equal area between the subdivisions of all three
+components, so the counts do not depend on the order of the columns.</p>
 </td></tr>
 <tr><td><code id="colour">colour</code>, <code id="title">title</code></td>
 <td>
 <p>Mark colour and panel title.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 
@@ -79,7 +88,7 @@ function processMathHTML() {
 <pre><code class='language-R'>zternary(cbind(sand = .2, silt = .3, clay = .5))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

@@ -1,0 +1,14 @@
+<pre><code class='language-R'>xy &lt;- rbind(c(0, 0), c(1, 0), c(0, 1))
+zcontrol(xy, xy * 10, matrix(c(.5, .1), 1))</code></pre>
+<pre class='output'><code>     [,1] [,2]
+[1,]    5    1
+attr(,"coefficients")
+           [,1]          [,2]
+x1  1.05604e-15  5.333576e-16
+x2  1.00000e+01 -2.083084e-16
+x3 -3.28020e-16  1.000000e+01
+attr(,"residuals")
+     [,1] [,2]
+[1,]    0    0
+[2,]    0    0
+[3,]    0    0</code></pre>

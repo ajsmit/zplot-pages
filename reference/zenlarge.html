@@ -27,7 +27,8 @@ Choose the region explicitly after checking the proposed bounds.
   x = NULL,
   y = NULL,
   approve = FALSE,
-  format = project_format()
+  format = project_format(),
+  ...
 )
 </code></pre>
 
@@ -64,6 +65,10 @@ Inspect the proposal at the intended size before choosing the limits.</p>
 <td>
 <p>Destination and placement from <code>zformat()</code>.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -98,10 +103,14 @@ With approval, a two-panel figure. Use the same dimensions for export.
 
 <pre><code class='language-R'>p &lt;- zordination(cmdscale(eurodist), labels = labels(eurodist))
 proposals &lt;- zenlarge(p, width = 85)
-proposals$candidates
-</code></pre>
+proposals$candidates</code></pre>
+<pre class='output'><code>       xmin     xmax      ymin     ymax recovered lost unresolved
+1 -772.4196 637.8427 -945.6467 785.0869         2    0          0
+              names_recovered
+1 Hook of Holland, Marseilles</code></pre>
+
 
 </article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

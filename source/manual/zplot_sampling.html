@@ -64,12 +64,13 @@ record the retained source indices, sizes, budget and summary.</p>
 </td></tr>
 <tr><td><code id="summary">summary</code></td>
 <td>
-<p>With sample, use the central cell or aggregate all valid cells
-in each bin by mean, minimum or maximum. Aggregates retain valid counts.</p>
+<p>With sample, use the central cell (<code>"centre"</code>, the default)
+or aggregate all valid cells in each bin by <code>"mean"</code>, <code>"min"</code> or
+<code>"max"</code>. Aggregates retain valid counts.</p>
 </td></tr>
 <tr><td><code id="interpolate">interpolate</code></td>
 <td>
-<p>Display native cells, the nearest centre (<code>"nearest"</code>),
+<p>Display native cells (<code>"native"</code>, the default), the nearest centre (<code>"nearest"</code>),
 or use <code>"bilinear"</code> or bounded Hermite <code>"cubic"</code> to interpolate
 continuous measurements before assigning colours. Cell centres determine
 the weights. At outer edges and time gaps the nearest centre on that axis
@@ -95,11 +96,13 @@ Zero requires exact equality. The default allows grid rounding.</p>
 </td></tr>
 <tr><td><code id="max_cells">max_cells</code></td>
 <td>
-<p>Maximum number of values retained for one panel.</p>
+<p>Maximum number of values retained for one panel, by
+default 20 million (<code>2e7</code>).</p>
 </td></tr>
 <tr><td><code id="block_cells">block_cells</code></td>
 <td>
-<p>Maximum number of field values per rectangular read.
+<p>Maximum number of field values per rectangular read,
+by default one million (<code>1e6</code>).
 For progress or cancellation set option zplot.progress to a function
 of the current block number, total block count and source indices.
 Returning FALSE cancels before fetching the block.
@@ -136,7 +139,7 @@ zplot(volcano, sampling = preview)
 zplot(volcano, sample = 40 * 30, summary = "max")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

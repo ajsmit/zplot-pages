@@ -30,7 +30,7 @@ disconnected water body. Check the result against known land and water.
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zwater(coast, bounds, seed)
+<pre><code class='language-R'>zwater(coast, bounds, seed, ...)
 
 zshore(
   plot,
@@ -39,7 +39,8 @@ zshore(
   distances = c(780, 520, 330, 195, 105, 50),
   fill = "#DAE9EA",
   tint = "#FFFFFF2D",
-  tolerance = 0
+  tolerance = 0,
+  ...
 )
 </code></pre>
 
@@ -58,6 +59,10 @@ zshore(
 <tr><td><code id="seed">seed</code></td>
 <td>
 <p>Easting and northing of a known point in water.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 <tr><td><code id="plot">plot</code></td>
 <td>
@@ -112,7 +117,7 @@ Draw the coastline separately with <code>zlayer()</code> to control drawing orde
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

@@ -1,0 +1,16 @@
+<p>Adapted from the package help for a reproducible example.</p>
+<pre><code class='language-R'># Prepare the data (base R)
+fit &lt;- prcomp(iris[1:4], scale. = TRUE)
+
+# Draw the figure (zplot)
+# Extend the arrows so all four variable names fit.
+zordination(fit, iris$Species, variables = TRUE, multiplier = 8,
+            title = "Iris measurements (arrow multiplier 8)")</code></pre>
+<figure><a href="../img/reference/zordination-1.png"><img src="../img/reference/zordination-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zordination."></a></figure>
+<pre><code class='language-R'>
+# Prepare the data (base R)
+cities &lt;- cmdscale(eurodist, eig = TRUE)
+
+# Draw the figure (zplot)
+zordination(cities, labels = labels(eurodist))</code></pre>
+<figure><a href="../img/reference/zordination-2.png"><img src="../img/reference/zordination-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zordination."></a></figure>

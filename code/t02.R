@@ -1,8 +1,6 @@
 # Requires zplot 2.1.0.9030 or later
 # The order of observations along a transect
 # Keep the return journey in the table
-remotes::install_github("ajsmit/zplot", upgrade = "never", force = TRUE)
-
 library(zplot)
 
 # Prepare the data (base R)
@@ -68,13 +66,15 @@ south <- data.frame(
 
 # Draw the figure (zplot)
 a <- zplot(
-  north, x = "km", y = "signal", type = "line", colour = "blue",
+  north,
+  x = "km", y = "signal", type = "line", colour = "blue",
   title = "Northern transect", xlab = "Distance (km)",
   ylab = "Fluorescence (relative units)"
 )
 
 b <- zplot(
-  south, x = "distance_km", y = "fluorescence", type = "line", colour = "blue",
+  south,
+  x = "distance_km", y = "fluorescence", type = "line", colour = "blue",
   title = "Southern transect", xlab = "Distance (km)",
   ylab = "Fluorescence (relative units)"
 )

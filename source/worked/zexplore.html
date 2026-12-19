@@ -1,0 +1,60 @@
+<pre><code class='language-R'>a &lt;- array(1:60,c(3,4,5))
+s &lt;- zexplore(zplot(a[,,1]),series=a,source="Five sample grids")
+s &lt;- zaction(s,"select",x=2,y=1)
+s$inspection</code></pre>
+<pre class='output'><code>$position
+[1] 2 1
+
+$row
+[1] 1
+
+$column
+[1] 2
+
+$x
+[1] 2
+
+$y
+[1] 1
+</code></pre><details><summary>Show the remaining 23 lines</summary><pre class='output'><code>$value
+[1] 4
+
+$source_value
+[1] 4
+
+$units
+NULL
+
+$source
+[1] "Five sample grids"
+
+$mask
+named logical(0)
+
+$reason
+[1] ""
+
+$aggregation
+[1] "native cell"
+
+$display
+[1] "native"</code></pre></details>
+<pre><code class='language-R'>zviews(s)</code></pre>
+<figure><a href="../img/reference/zexplore-1.png"><img src="../img/reference/zexplore-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zexplore."></a></figure>
+<pre><code class='language-R'>fig &lt;- zfigure(zplot(a[,,1]),zplot(a[,,5]),ncol=2)
+zviews(zaction(zexplore(ztarget(fig,"2")),"select",x=2,y=1))</code></pre>
+<figure><a href="../img/reference/zexplore-2.png"><img src="../img/reference/zexplore-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zexplore."></a></figure>
+<pre><code class='language-R'>zrecipe(s, selections = TRUE)</code></pre>
+<pre class='output'><code>[[1]]
+[[1]]$action
+[1] "select"
+
+[[1]]$x
+[1] 2
+
+[[1]]$y
+[1] 1
+
+[[1]]$projected
+[1] FALSE</code></pre>
+<pre><code class='language-R'>zexport(s, tempfile())</code></pre>

@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9020
+# zplot version 2.1.0.9032
 # Uncertainty in a median
 # How certain are we about a median? We draw 999 bootstrap samples from each
 # species, calculate the median of each sample, and show the middle 95% of the

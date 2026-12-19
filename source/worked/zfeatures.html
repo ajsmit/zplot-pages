@@ -1,0 +1,20 @@
+<p>Adapted from the package help for a reproducible example.</p>
+<pre><code class='language-R'># Prepare the data (base R)
+# Simulate a road in OpenStreetMap XML. The positions are illustrative.
+file &lt;- tempfile(fileext = ".osm")
+writeLines(c(
+  '&lt;osm version="0.6" generator="zplot"&gt;',
+  '&lt;node id="1" lat="-33.96" lon="18.37"/&gt;',
+  '&lt;node id="2" lat="-33.95" lon="18.38"/&gt;',
+  '&lt;node id="3" lat="-33.96" lon="18.39"/&gt;',
+  '&lt;way id="4"&gt;&lt;nd ref="1"/&gt;&lt;nd ref="2"/&gt;&lt;nd ref="3"/&gt;',
+  '&lt;tag k="highway" v="secondary"/&gt;&lt;/way&gt;&lt;/osm&gt;'
+), file)
+
+# Select the map data (zplot)
+layers &lt;- zosm(file, c(255000, 265000, 6235000, 6245000),
+               "EPSG:32734", buffer = 500)
+roads &lt;- zfeatures(layers$network, scale = 50000, min_mm = 5)
+attr(roads, "selection")</code></pre>
+<pre class='output'><code>  row       mm mm2 selected   reason
+1   1 57.77335  NA     TRUE retained</code></pre>

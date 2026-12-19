@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zmark()</h1><p class="lead">Add observations, intervals, paths or text to a panel</p><p>For the inherited arguments described here, use zplot 2.1.0.9031 or later. Install the development version with <code>remotes::install_github("ajsmit/zplot")</code>.</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zmark()</h1><p class="lead">Add observations, intervals, paths or text to a panel</p>
 
 <h3>Description</h3>
 
@@ -269,23 +269,29 @@ successive peaks in mm. Waves default to a pitch of 5 mm and coils to
 <h3>Examples</h3>
 
 <pre><code class='language-R'>zplot(cars, "speed", "dist", type = "scatter") |&gt;
-    zmark(pattern = "hatch", size_mm = 6, colour = "navy")
-a &lt;- zplot(1:3, c(3, 5, 4), type = "line")
+    zmark(pattern = "hatch", size_mm = 6, colour = "navy")</code></pre>
+<figure><a href="../img/reference/zmark-1.png"><img src="../img/reference/zmark-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zmark."></a></figure>
+<pre><code class='language-R'>a &lt;- zplot(1:3, c(3, 5, 4), type = "line")
 b &lt;- zplot(1:2, c(6, 2), type = "line")
-zfigure(a, b) |&gt; zmark(pattern = "hatch", size_mm = 6)
-zfigure(
+zfigure(a, b) |&gt; zmark(pattern = "hatch", size_mm = 6)</code></pre>
+<figure><a href="../img/reference/zmark-2.png"><img src="../img/reference/zmark-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zmark."></a></figure>
+<pre><code class='language-R'>zfigure(
     a |&gt; zmark(pattern = "hatch", size_mm = 6, colour = "navy"),
     b |&gt; zmark(pattern = "hatch", size_mm = 6, colour = "darkorange3")
-)
-zplot(volcano) |&gt;
+)</code></pre>
+<figure><a href="../img/reference/zmark-3.png"><img src="../img/reference/zmark-3.png" loading="lazy" alt="Figure 3 drawn by the example code for zmark."></a></figure>
+<pre><code class='language-R'>zplot(volcano) |&gt;
     zmark(c(10, 45), c(25, 65), pch = c(21, 23), size_mm = 6, fill = NA) |&gt;
-    zmark(10, 25, "arrows", 45, 65, bend = 35)
-zmark(zplot(volcano), c(10, 25, 40), c(15, 60, 70), "line",
-      arrow_at = c(.3, .75), head = "curved")
-zmark(zplot(volcano), 10, 40, "segments", 50, 55, decoration = "wave")
-</code></pre>
+    zmark(10, 25, "arrows", 45, 65, bend = 35)</code></pre>
+<figure><a href="../img/reference/zmark-4.png"><img src="../img/reference/zmark-4.png" loading="lazy" alt="Figure 4 drawn by the example code for zmark."></a></figure>
+<pre><code class='language-R'>zmark(zplot(volcano), c(10, 25, 40), c(15, 60, 70), "line",
+      arrow_at = c(.3, .75), head = "curved")</code></pre>
+<figure><a href="../img/reference/zmark-5.png"><img src="../img/reference/zmark-5.png" loading="lazy" alt="Figure 5 drawn by the example code for zmark."></a></figure>
+<pre><code class='language-R'>zmark(zplot(volcano), 10, 40, "segments", 50, 55, decoration = "wave")</code></pre>
+<figure><a href="../img/reference/zmark-6.png"><img src="../img/reference/zmark-6.png" loading="lazy" alt="Figure 6 drawn by the example code for zmark."></a></figure>
+
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e011.html">Nearest station domains</a></li><li><a href="../examples/e020.html">Survey tracks with gaps</a></li><li><a href="../examples/e032.html">A curved temperature response</a></li><li><a href="../tutorials/t02.html#panel-colours">Choose a point colour for each transect in Lesson 2</a></li><li><a href="../gallery/bezier-links.html">Join symbols with Bézier paths</a></li><li><a href="../gallery/latex-maths.html">Write LaTeX maths in a tidal graph</a></li><li><a href="../gallery/texture-fills.html">Compare patterned symbols, bars and boxes</a></li><li><a href="../gallery/math-labels.html">Set scientific labels and units</a></li><li><a href="../strokes.html">Try arrowheads, direction marks and stroke weights</a></li><li><a href="../gallery/arrow-shapes.html">Compare four arrowhead shapes</a></li><li><a href="../gallery/connections.html">Draw a fish track, an acoustic signal and a coiled lead</a></li><li><a href="../gallery/stroke-profiles.html">Compare stroke weights on a series and a map</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

@@ -1,0 +1,4 @@
+<pre><code class='language-R'>kelvin &lt;- zplot(volcano + 100, label = "Temperature", units = "K")
+celsius &lt;- zconvert(kelvin, "degC", function(k) k - 273.15)
+zdescribe(celsius)$views[[1]]$units</code></pre>
+<pre class='output'><code>[1] "degC"</code></pre>

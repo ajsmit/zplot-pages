@@ -31,13 +31,11 @@ Cairo. Use <code>zeditable()</code> to retain native cell fills and hatching as 
 <pre><code class='language-R'>zsave(
   plot,
   file,
-  width = 180,
-  height = 120,
+  width_mm = 180,
+  height_mm = 120,
   dpi = 300,
   description = NULL,
   ...,
-  width_mm = NULL,
-  height_mm = NULL,
   label_report = FALSE,
   layout_report = FALSE,
   format = project_format(),
@@ -52,15 +50,20 @@ Cairo. Use <code>zeditable()</code> to retain native cell fills and hatching as 
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
 <td>
-<p>A panel, figure, mosaic, composition or <code>zproof()</code> preview.</p>
+<p>A panel, figure, mosaic, composition or <code>zproof()</code> preview. A
+proof takes its size, format and output in <code>zproof()</code>, before export, and
+<code>zsave()</code> stops when any of the three is stated for a proof.</p>
 </td></tr>
 <tr><td><code id="file">file</code></td>
 <td>
 <p>Output path ending in png, tif, tiff, pdf or svg.</p>
 </td></tr>
-<tr><td><code id="width">width</code>, <code id="height">height</code></td>
+<tr><td><code id="width_mm">width_mm</code>, <code id="height_mm">height_mm</code></td>
 <td>
-<p>Physical dimensions in millimetres. For a panel or
+<p>Width and height of the saved page in millimetres.
+In <code>zmark()</code>, <code>zlayer()</code> and <code>zisolines()</code> <code>width_mm</code> is a stroke width.
+Earlier scripts
+with <code>width</code> and <code>height</code> still run. For a panel or
 regular figure, <code>height = "auto"</code> tests a shorter proof when fixed
 aspect ratios leave spare space. With <code>ncol = "auto"</code> an omitted height
 also enables the comparison. Give a numeric height to fix the size.
@@ -68,7 +71,9 @@ The layout report records tested heights in <code>heights</code>.</p>
 </td></tr>
 <tr><td><code id="dpi">dpi</code></td>
 <td>
-<p>Pixels per inch for raster fields and bitmap devices. Letters below
+<p>Pixels per inch for raster fields and bitmap devices. A bitmap
+has <code>width_mm / 25.4 * dpi</code> pixels across, rounded to the nearest whole
+pixel. Letters below
 about eight pixels can disappear from a bitmap, depending on the font. At
 the default type size use at least 100 dpi for labels with subscripts. A
 warning appears when the tick labels fall below eight pixels.</p>
@@ -80,10 +85,6 @@ warning appears when the tick labels fall below eight pixels.</p>
 <tr><td><code id="...">...</code></td>
 <td>
 <p>Reserved. Supply the new millimetre aliases by their full names.</p>
-</td></tr>
-<tr><td><code id="width_mm">width_mm</code>, <code id="height_mm">height_mm</code></td>
-<td>
-<p>Explicit millimetre aliases for width and height.</p>
 </td></tr>
 <tr><td><code id="label_report">label_report</code></td>
 <td>
@@ -126,7 +127,11 @@ Distances along the route are in kilometres. Shortfalls relative
 to the chosen clearance appear in issues. Negative gaps indicate
 overlapping strokes. Use <code>zenlarge()</code> to test an enlargement.
 Negative tick clearance predicts overlap before grid suppresses text.
-<code>shortfall_mm</code> is the overlap. <code>required_span_mm</code> is the estimated
+Automatic numbers and dates along a horizontal axis keep one word space
+between neighbouring labels, and a label that would come closer is left
+out. Stated labels are drawn where they do not overlap, and a gap below
+one word space is listed in <code>issues</code>. <code>shortfall_mm</code> is the overlap, plus
+the word space where that gap is required. <code>required_span_mm</code> is the estimated
 minimum width or height of the plotting area at the current font,
 limits and tick positions. Check again after resizing. NA denotes
 an unavailable measurement. Checks cover standard panel axes.
@@ -157,16 +162,41 @@ For a <code>zproof()</code> object the saved dimensions include the whole sheet.
 </td></tr>
 <tr><td><code id="page">page</code></td>
 <td>
-<p>Deprecated. Use <code>format</code> instead.</p>
+<p>Earlier name of <code>format</code>. The earlier name still works, with a warning.</p>
 </td></tr>
 </table>
 
 
 <h3>Value</h3>
 
-<p>The output path by default, or the label data frame when requested.
+<p>The output path by default. With <code>label_report = TRUE</code> the figure is
+saved and the data frame of labels is returned.
 With layout_report, a list of panels, labels and issues takes precedence.
-Both results are returned invisibly.
+Every result is returned invisibly.
+</p>
+
+
+<h3>Files</h3>
+
+<p>A missing folder in <code>file</code> is created, with its parent folders, for every
+format. With <code>layout_report = "check"</code> no file and no folder is created.
+</p>
+<p>PNG, TIFF and SVG files have the requested size, and two saves of one
+figure give identical files. A PDF page from R has whole points of 1/72
+inch, so <code>zsave()</code> draws a PDF on the nearest whole point in each
+direction. The page can differ from <code>width_mm</code> and <code>height_mm</code> by up to
+0.18 mm. The first time in a session that the difference exceeds 0.1 mm, a
+warning states the page size. A PDF also records its time of creation, so two saves of one figure
+differ in a few bytes although the pages are identical. Use SVG where the
+exact size or identical bytes are required.
+</p>
+
+
+<h3>Conditions</h3>
+
+<p>A figure that cannot fit the requested size stops with a condition of class
+<code>zplot_layout_error</code>, which <code>tryCatch()</code> can select by that class. Every
+other stop of the package is an ordinary error.
 </p>
 
 
@@ -177,7 +207,7 @@ zsave(zplot(1:5), output, format = zformat("A4"))
 zsave(zplot(1:5), output, format = zformat("slide"), output = zoutput(colour = "monochrome"))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

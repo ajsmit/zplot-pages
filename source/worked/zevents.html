@@ -1,0 +1,30 @@
+<pre><code class='language-R'>t &lt;- as.Date("2000-02-27") + 0:4
+d &lt;- data.frame(site = "A", depth = 5, t = t, temp = c(3, 2, 1, 2, 3), seas = 4, thresh = 3)
+e &lt;- data.frame(site = "A", depth = 5, event_no = 1, lon = 2, lat = 2,
+                date_start = t[2], date_peak = t[3], date_end = t[4], intensity_max = -3)
+events &lt;- zevents(e, d, cold = TRUE)
+
+events</code></pre>
+<pre class='output'><code>$events
+  site depth event_no lon lat date_start  date_peak   date_end intensity_max
+1    A     5        1   2   2 2000-02-28 2000-02-29 2000-03-01            -3
+
+$daily
+  site depth          t temp seas thresh
+1    A     5 2000-02-27    3    4      3
+2    A     5 2000-02-28    2    4      3
+3    A     5 2000-02-29    1    4      3
+4    A     5 2000-03-01    2    4      3
+5    A     5 2000-03-02    3    4      3
+
+$cold
+[1] TRUE
+
+$units
+[1] "°C"
+
+$method
+NULL
+
+attr(,"class")
+[1] "zevents"</code></pre>

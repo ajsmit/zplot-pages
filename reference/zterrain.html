@@ -22,7 +22,8 @@ truncated at zero. Cut and fill volumes use full valid cell footprints.
   azimuth = 315,
   altitude = 45,
   reference = NULL,
-  observer = NULL
+  observer = NULL,
+  ...
 )
 </code></pre>
 
@@ -52,7 +53,23 @@ equally after clipping each negative illumination to zero.</p>
 <td>
 <p>Observer x, y and height above terrain for a viewshed.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
+
+
+<h3>Details</h3>
+
+<p>Slope and aspect use the gradient along each axis separately. For an
+interior cell the gradient is the difference between the two neighbouring
+cells along the axis, divided by the distance between their centres (a
+centred difference, without the diagonal neighbours of the Horn method). A
+cell on the boundary uses the one-sided difference to its single neighbour.
+The slope is the arctangent of the length of the gradient and lies between
+0 and 90 degrees. The colour limits of a slope panel stay inside that range.
+</p>
 
 
 <h3>Value</h3>
@@ -63,10 +80,11 @@ equally after clipping each negative illumination to zero.</p>
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zterrain(zplot(volcano, units = "m"), "slope")
-</code></pre>
+<pre><code class='language-R'>zterrain(zplot(volcano, units = "m"), "slope")</code></pre>
+<figure><a href="../img/reference/zterrain-1.png"><img src="../img/reference/zterrain-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zterrain."></a></figure>
+
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e061.html">Steep slopes on Maunga Whau</a></li><li><a href="../examples/e062.html">Direction of descent</a></li><li><a href="../examples/e063.html">Changing the illumination</a></li><li><a href="../examples/e064.html">A simulated excavation</a></li><li><a href="../examples/e065.html">Visibility from a lookout</a></li><li><a href="../examples/e067.html">A surface coloured by slope</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

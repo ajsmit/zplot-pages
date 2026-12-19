@@ -18,7 +18,7 @@ disconnected water body. Check the result against known land and water.
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zwater(coast, bounds, seed)
+<pre><code class='language-R'>zwater(coast, bounds, seed, ...)
 
 zshore(
   plot,
@@ -27,7 +27,8 @@ zshore(
   distances = c(780, 520, 330, 195, 105, 50),
   fill = "#DAE9EA",
   tint = "#FFFFFF2D",
-  tolerance = 0
+  tolerance = 0,
+  ...
 )
 </code></pre>
 
@@ -46,6 +47,10 @@ zshore(
 <tr><td><code id="seed">seed</code></td>
 <td>
 <p>Easting and northing of a known point in water.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 <tr><td><code id="plot">plot</code></td>
 <td>
@@ -97,10 +102,11 @@ Draw the coastline separately with <code>zlayer()</code> to control drawing orde
   bay &lt;- zwater(edge, frame, seed = c(300, 100))
   zbasemap(bounds = frame, crs = 3857) |&gt;
     zshore(edge, bay, distances = c(180, 90, 45))
-}
-</code></pre>
+}</code></pre>
+<figure><a href="../img/reference/zwater-1.png"><img src="../img/reference/zwater-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zwater."></a></figure>
+
 
 </article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

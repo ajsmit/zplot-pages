@@ -1,7 +1,8 @@
-# zplot version 2.1.0.9020
+# zplot version 2.1.0.9032
 # ETOPO 2022, NOAA National Centers for Environmental Information
 # https://doi.org/10.25921/fd45-gt74
 library(zplot)
+library(zplot3d)
 library(grid)
 
 # Some GeoTIFF drivers store Equal Earth in a separate .aux.xml file.

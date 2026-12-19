@@ -40,11 +40,12 @@ Flat neighbourhoods and edges receive no ticks.
   label_face = c("plain", "bold", "italic", "bold.italic"),
   shade = FALSE,
   azimuth = 315,
-  altitude = 44,
+  altitude = 45,
   positive = c("up", "down"),
   exaggeration = 1,
   strength = 0.65,
-  minor_max_scale = NULL
+  minor_max_scale = NULL,
+  ...
 )
 </code></pre>
 
@@ -127,6 +128,10 @@ contours on an equal-scale metric map. Below this level of detail only
 index contours remain. Omitted levels appear in the label report.
 Set NULL to remove an earlier threshold. Use without hachures.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -143,7 +148,7 @@ p &lt;- zplot(volcano, contours = seq(100, 190, 5), index_contours = seq(100, 18
 zrelief(p, curved = TRUE, label_colour = "black", halo = "white")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><title>R: Convert a previous page setting to a publication format</title>
+<!DOCTYPE html><html><head><title>R: Convert a previous page setting to a publication format...</title>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
@@ -16,11 +16,14 @@ function processMathHTML() {
 
 <table style="width: 100%;"><tr><td>zpage {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
 
-<h2>Convert a previous page setting to a publication format</h2>
+<h2>Convert a previous page setting to a publication format (superseded)</h2>
 
 <h3>Description</h3>
 
-<p>Convert a previous page setting to a publication format
+<p><code>zpage()</code> is superseded by <code>zformat()</code> and gives a warning. <code>zformat()</code> with
+the same arguments returns the same specification for A4, Letter and A3
+paper. For a slide or a poster <code>zformat()</code> chooses columns, margins and
+gaps by medium, so state the values that an earlier <code>zpage()</code> call relied on.
 </p>
 
 
@@ -35,7 +38,8 @@ function processMathHTML() {
   gap = 1.8,
   font = NULL,
   point_mm = NULL,
-  share_axes = TRUE
+  share_axes = TRUE,
+  ...
 )
 </code></pre>
 
@@ -77,6 +81,10 @@ Symbols encoding measurements keep their assigned sizes.</p>
 <p>Collect identical axis titles and omit repeated inner
 tick labels on matching Cartesian axes. Use FALSE for independent panels.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -85,7 +93,16 @@ tick labels on matching Cartesian axes. Use FALSE for independent panels.</p>
 <p>A <code>zformat()</code> specification with the previous page defaults.
 </p>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'># Superseded form, which gives a warning:
+old &lt;- suppressWarnings(zpage("Letter", span = 2))
+# Current form:
+identical(old, zformat("Letter", span = 2))
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

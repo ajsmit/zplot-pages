@@ -1,0 +1,10 @@
+<pre><code class='language-R'>a &lt;- zplot(iris, "Sepal.Length", "Petal.Length", group = "Species")
+b &lt;- zplot(iris, "Sepal.Width", "Petal.Width", group = "Species")
+zfigure(a, b, ncol = 2)</code></pre>
+<figure><a href="../img/reference/zfigure-1.png"><img src="../img/reference/zfigure-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zfigure."></a></figure>
+<pre><code class='language-R'>signal &lt;- array(1:72, c(3, 4, 6))
+axes &lt;- list(y = 1:3, x = 1:4, time = 1:6)
+maps &lt;- zplot(signal, coords = axes, at = list(time = c(1, 3, 5)))
+q &lt;- zplot(signal, coords = axes, at = list(x = 2, y = 2))
+zfigure(maps, q, ncol = 2, font = 9)</code></pre>
+<figure><a href="../img/reference/zfigure-2.png"><img src="../img/reference/zfigure-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zfigure."></a></figure>

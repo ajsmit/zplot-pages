@@ -39,7 +39,8 @@ percentages remain unknown until you state them with <code>explained</code> and 
   variables = FALSE,
   multiplier = NULL,
   explained = NULL,
-  basis = NULL
+  basis = NULL,
+  ...
 )
 </code></pre>
 
@@ -95,6 +96,10 @@ the arrows extend to 80% of the site scores.</p>
 <p>Two percentages for supplied scores and the total on
 which the percentages are based, for example <code>"total variance"</code>.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -129,7 +134,7 @@ arrows and multiplier are stored in <code>ordination</code>.
 zordination(cmdscale(eurodist, eig = TRUE), labels = labels(eurodist))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

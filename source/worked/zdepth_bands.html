@@ -1,0 +1,5 @@
+<pre><code class='language-R'>if (requireNamespace("isoband", quietly=TRUE)) {
+    p &lt;- zplot(matrix(1:25,5), coords=list(lat=1:5,lon=1:5), units="m")
+    zdepth_bands(p, c(5,10,20), "Mean sea level", positive="down")
+}</code></pre>
+<figure><a href="../img/reference/zdepth_bands-1.png"><img src="../img/reference/zdepth_bands-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zdepth_bands."></a></figure>

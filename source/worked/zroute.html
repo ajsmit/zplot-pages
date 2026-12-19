@@ -1,0 +1,7 @@
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE) &amp;&amp;
+    requireNamespace("geosphere", quietly = TRUE)) {
+    p &lt;- zbasemap(coast = FALSE)
+    route &lt;- zroute(p, c(170, -170), c(-15, -20))
+    zcircle(route, 170, -15, 200)
+}</code></pre>
+<figure><a href="../img/reference/zroute-1.png"><img src="../img/reference/zroute-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zroute."></a></figure>

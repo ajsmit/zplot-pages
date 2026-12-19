@@ -28,11 +28,12 @@ Flat neighbourhoods and edges receive no ticks.
   label_face = c("plain", "bold", "italic", "bold.italic"),
   shade = FALSE,
   azimuth = 315,
-  altitude = 44,
+  altitude = 45,
   positive = c("up", "down"),
   exaggeration = 1,
   strength = 0.65,
-  minor_max_scale = NULL
+  minor_max_scale = NULL,
+  ...
 )
 </code></pre>
 
@@ -115,6 +116,10 @@ contours on an equal-scale metric map. Below this level of detail only
 index contours remain. Omitted levels appear in the label report.
 Set NULL to remove an earlier threshold. Use without hachures.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -126,12 +131,14 @@ Set NULL to remove an earlier threshold. Use without hachures.</p>
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zrelief(zplot(volcano, contours = seq(100, 190, 10)), hachures = "down")
-p &lt;- zplot(volcano, contours = seq(100, 190, 5), index_contours = seq(100, 180, 20))
-zrelief(p, curved = TRUE, label_colour = "black", halo = "white")
-</code></pre>
+<pre><code class='language-R'>zrelief(zplot(volcano, contours = seq(100, 190, 10)), hachures = "down")</code></pre>
+<figure><a href="../img/reference/zrelief-1.png"><img src="../img/reference/zrelief-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zrelief."></a></figure>
+<pre><code class='language-R'>p &lt;- zplot(volcano, contours = seq(100, 190, 5), index_contours = seq(100, 180, 20))
+zrelief(p, curved = TRUE, label_colour = "black", halo = "white")</code></pre>
+<figure><a href="../img/reference/zrelief-2.png"><img src="../img/reference/zrelief-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zrelief."></a></figure>
+
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e066.html">Index contours and hachures</a></li><li><a href="../gallery/label-placement.html">Inspect label placement on a weather map of Iceland</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

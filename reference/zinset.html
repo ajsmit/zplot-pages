@@ -14,7 +14,7 @@
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zinset(plot, inset, box = c(0.02, 0.02, 0.35, 0.35), role = "auxiliary")
+<pre><code class='language-R'>zinset(plot, inset, box = c(0.02, 0.02, 0.35, 0.35), role = "auxiliary", ...)
 </code></pre>
 
 
@@ -31,7 +31,8 @@
 </td></tr>
 <tr><td><code id="box">box</code></td>
 <td>
-<p>Left, bottom, width and height as fractions of the panel.</p>
+<p>Left, bottom, width and height as fractions of the host panel,
+each from 0 to 1. <code>zsheet()</code> takes its <code>box</code> in millimetres.</p>
 </td></tr>
 <tr><td><code id="role">role</code></td>
 <td>
@@ -39,21 +40,27 @@
 host. Use <code>"locator"</code> for a map of the study area, <code>"detail"</code> for an
 enlargement or <code>"main"</code> for a separate result.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
 <h3>Value</h3>
 
-<p>Host panel with the inset.
+<p>Host panel with the inset. A panel holds one inset, so a second call
+gives an error.
 </p>
 
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zinset(zplot(volcano), zplot(1:10))
-</code></pre>
+<pre><code class='language-R'>zinset(zplot(volcano), zplot(1:10))</code></pre>
+<figure><a href="../img/reference/zinset-1.png"><img src="../img/reference/zinset-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zinset."></a></figure>
+
 
 <h3>Worked examples</h3><ul><li><a href="../gallery/aligned.html">Align two global maps with a depth section</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

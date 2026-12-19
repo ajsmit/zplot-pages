@@ -4,18 +4,14 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zplot()</h1><p class="lead">Draw a field, line or scatter plot, or compare array selections</p><p class="callout"><a href="../guide.html#reuse-plot-settings">Reuse plot settings</a><br><a href="zplot_annotations.html">annotations</a> · <a href="zplot_appearance.html">appearance</a> · <a href="zplot_layout.html">layout</a> · <a href="zplot_sampling.html">sampling</a> · <a href="zplot_scales.html">scales</a></p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zplot()</h1><p class="lead">Draw a field, a line or a scatter plot, on one set of axes or in panels</p><p class="callout"><a href="../guide.html#reuse-plot-settings">Reuse plot settings</a><br><a href="zplot_annotations.html">annotations</a> · <a href="zplot_appearance.html">appearance</a> · <a href="zplot_layout.html">layout</a> · <a href="zplot_sampling.html">sampling</a> · <a href="zplot_scales.html">scales</a></p>
 
 <h3>Description</h3>
 
-<p>Arrays retain their coordinates. In an unnamed matrix the rows give y and
-columns give x, with the first row at the bottom. Depth increases downwards.
-A longitude-latitude map uses the cosine of its central latitude to
-set the width of a degree of longitude. Zooming to a different region
-changes the reference latitude. This spherical approximation is most
-useful for regional maps. Choose <code>zmap()</code> for a specific projection.
-Files are subset before the selected values are loaded. A field uses the
-cell containing each display pixel centre. Contours use source values.
+<p><code>zplot()</code> draws measurements from two vectors, a table or a gridded array.
+Arrays are subset by their coordinates with <code>at</code> and <code>index</code>. Tables and
+vectors are split by categories with <code>group</code>. <code>layout</code> decides whether the
+selected series share one set of axes or occupy separate panels.
 </p>
 
 
@@ -50,7 +46,9 @@ cell containing each display pixel centre. Contours use source values.
 <tr><td><code id="data">data</code></td>
 <td>
 <p>Numeric vector, data frame, array, rzarr field or dataset,
-local NetCDF file or local Zarr directory.</p>
+local NetCDF file, local Zarr directory, terra SpatRaster or stars grid.
+A raster supplies cell edges, units and the reference system. Layers with
+distinct times give a <code>time</code> dimension. Other layers give a <code>layer</code> dimension.</p>
 </td></tr>
 <tr><td><code id="x">x</code>, <code id="y">y</code></td>
 <td>
@@ -59,7 +57,8 @@ local NetCDF file or local Zarr directory.</p>
 </td></tr>
 <tr><td><code id="variable">variable</code></td>
 <td>
-<p>Variable name for a file, store or dataset.</p>
+<p>Variable name for a file, store, dataset or stars object, or
+a layer name for a terra raster.</p>
 </td></tr>
 <tr><td><code id="coords">coords</code></td>
 <td>
@@ -68,10 +67,17 @@ local NetCDF file or local Zarr directory.</p>
 </td></tr>
 <tr><td><code id="at">at</code>, <code id="index">index</code></td>
 <td>
-<p>Named lists. Use <code>at</code> for one coordinate, an inclusive
-pair of limits or a <code>znear()</code> request. Longitude ranges run eastwards
-across the seam when necessary. Other ranges accept either order.
-Use <code>index</code> for one position counted from one per dimension.
+<p>Named lists that select along the dimensions of an array,
+file, store or grid. Tables and vectors do not accept <code>at</code> or <code>index</code>.
+In <code>at</code>, one value selects one coordinate, a vector of two values gives
+the limits of an inclusive range, and <code>znear()</code> requests the nearest
+coordinate. A range that contains one coordinate selects that coordinate
+alone, so the dimension is no longer free. A <code>list()</code> of values, or a vector of three or more values,
+gives separate coordinates to compare. In <code>index</code>, one whole number
+selects one position counted from one, and a vector of two or more
+positions (or a <code>list()</code>) gives separate positions to compare.
+Longitude ranges run eastwards across the seam when necessary. Other
+ranges accept either order. See the section on sequential coordinates.
 Leave one or two dimensions free. A scalar selection reports the matched
 coordinates. For model calendars, use dates valid in the source calendar.
 For unpacked 64-bit integers without missing codes, supply the store
@@ -79,20 +85,16 @@ path and <code>variable</code> directly. Magnitudes must be below 2^53.</p>
 </td></tr>
 <tr><td><code id="type">type</code></td>
 <td>
-<p>Use points for paired measurements in vectors or named
-columns. A single vector, a series from an array or a Date or POSIXct
-horizontal axis gives a line. Measured point colour or size selects
-points. Fields use colour. Set type explicitly to override the default.</p>
+<p><code>"auto"</code>, <code>"line"</code>, <code>"scatter"</code> or <code>"field"</code>. See the section
+on what each type draws.</p>
 </td></tr>
 <tr><td><code id="group">group</code></td>
 <td>
-<p>Column name in a data frame, a grouping vector for series or
-the name of an array dimension. For an array, leave one other dimension
-varying. Each group coordinate labels one series or profile.
-Select another dimension with <code>panels_at</code> or <code>panels_index</code> to repeat
-the groups across panels. You can also group records within <code>locations</code>.
-Automatic colours follow the sorted group labels or declared factor levels.
-Keep the same levels across subsets to reserve colours for absent groups.</p>
+<p>A categorical variable. For a data frame, give one column
+name, or two column names with <code>layout = "panels"</code>. For vectors, give a
+grouping vector with one label per observation. For an array, give the
+name of one dimension and leave one other dimension free. See the
+section on categories.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
@@ -100,26 +102,16 @@ Keep the same levels across subsets to reserve colours for absent groups.</p>
 <code>ncol</code>. You can combine these with the groups below. Specify each
 setting once. Each group accepts a named list or the corresponding helper.</p>
 </td></tr>
-<tr><td><code id="panels_at">panels_at</code></td>
+<tr><td><code id="panels_at">panels_at</code>, <code id="panels_index">panels_index</code></td>
 <td>
-<p>A named list giving coordinates along one or two array
-dimensions. Each coordinate produces a panel in the supplied order. For
-example, <code>panels_at = list(time = dates)</code> draws one map per date, whereas
-<code>at = list(time = range(dates))</code> selects the entire interval. Two
-dimensions give a grid of panels with every combination. The first runs
-down the rows and the second across the columns. Use <code>locations</code> for
-paired coordinates.</p>
-</td></tr>
-<tr><td><code id="panels_index">panels_index</code></td>
-<td>
-<p>A named list of one-based positions for one or two
-repeated dimensions, such as <code>panels_index = list(time = c(3, 1))</code>.</p>
+<p>Earlier names for a sequence of coordinates
+in <code>at</code> and a sequence of positions in <code>index</code>. Both still work, with a warning.</p>
 </td></tr>
 <tr><td><code id="locations">locations</code></td>
 <td>
 <p>A data frame with one row per site and columns named
-after the selected dimensions. Longitude and latitude also accept
-<code>lon</code> and <code>lat</code>. Each row selects one combination of coordinates.
+after the selected dimensions, for an array. Longitude and latitude also
+accept <code>lon</code> and <code>lat</code>. Each row selects one combination of coordinates.
 An optional <code>site</code> column gives the default titles.</p>
 </td></tr>
 <tr><td><code id="appearance">appearance</code></td>
@@ -139,8 +131,9 @@ See <code>zplot_annotations()</code>.</p>
 </td></tr>
 <tr><td><code id="layout">layout</code></td>
 <td>
-<p><code>"panels"</code> or <code>"overlay"</code> for series comparisons, or
-settings for aspect, shared axes and station maps. See <code>zplot_layout()</code>.</p>
+<p><code>"panels"</code> for one panel per selection or category, or
+<code>"overlay"</code> for one set of axes. A named list or <code>zplot_layout()</code> adds
+the settings for aspect, shared axes and station maps.</p>
 </td></tr>
 <tr><td><code id="sampling">sampling</code></td>
 <td>
@@ -152,6 +145,26 @@ tolerance. See <code>zplot_sampling()</code>.</p>
 
 <h3>Details</h3>
 
+<p>Arrays retain their coordinates. In an unnamed matrix the rows give y and
+columns give x, with the first row at the bottom. A matrix with 2 rows and
+3 columns therefore draws as a field 3 cells wide and 2 cells high. Named
+dimensions are placed by name where the names state the axes. Longitude and
+time run across the page, and latitude, height, depth and pressure run up
+or down the page. A pair of dimensions named <code>x</code> and <code>y</code>, <code>easting</code> and
+<code>northing</code>, <code>eastings</code> and <code>northings</code>, <code>xc</code> and <code>yc</code> or <code>rlon</code> and <code>rlat</code>
+(in upper or lower case) is drawn with the first name across the page and
+the second up the page, in either array order. Other named dimensions keep
+the orientation of an unnamed matrix, with the first dimension along y and
+the second along x. The arguments <code>x</code> and <code>y</code> take priority over every
+rule above. An image
+in <code>zimage()</code> has its first row at the top. Depth increases downwards.
+A longitude-latitude map uses the cosine of its central latitude to
+set the width of a degree of longitude. Zooming to a different region
+changes the reference latitude. This spherical approximation is most
+useful for regional maps. Choose <code>zmap()</code> for a specific projection.
+Files are subset before the selected values are loaded. A field uses the
+cell containing each display pixel centre. Contours use source values.
+</p>
 <p>The default drawing style is Navy. Use <code>zstyles()</code> to list the choices,
 <code>style = "Crimson"</code> for a single panel or <code>options(zplot.style = "Crimson")</code>
 for subsequent plots. Each panel retains its settings.
@@ -164,83 +177,367 @@ to hide gridlines or <code>grid = TRUE</code> to draw gridlines.
 
 <h3>Value</h3>
 
-<p>A printable zplot panel with field rows along y, or a <code>zfigure()</code>
-for repeated selections. Inspect <code>selection</code> in each panel for the
-chosen coordinates. Overlaid series record selections in legend order.
-</p>
-
-
-<h3>Comparing array selections</h3>
-
-<p>Use one of <code>panels_at</code>, <code>panels_index</code> or <code>locations</code>. The same <code>at</code> and
-<code>index</code> selections apply to each panel. Leave one dimension free for
-a series or profile, or two for a field. Choose series colours in
-selection order or name the colours by panel title.
+<p>The class depends on the input and on <code>layout</code>.
 </p>
 
 <ul>
-<li><p> Use <code>titles</code> for individual headings or the name of a column in
-<code>locations</code>. Overlaid series need distinct headings for the legend.
+<li><p> Vectors, a data frame, or an array with single selections give a
+printable zplot panel, with field rows along y. An overlay by <code>group</code>
+is also a zplot panel.
 </p>
 </li>
+<li> <p><code>layout = "panels"</code> gives a <code>zfigure()</code> with one panel per member of a
+sequence, per row of <code>locations</code> or per category.
+</p>
+</li>
+<li><p> For an array, an overlay of a sequence in <code>at</code> or <code>index</code>, or of
+<code>locations</code>, gives a <code>zfigure()</code> that holds one zplot panel, followed by
+the station map when <code>locator</code> is set. The panel is <code>result$panels[[1]]</code>.
+</p>
+</li></ul>
+
+<p>For an array, <code>selection</code> records the chosen coordinates. A zplot panel
+has <code>result$selection</code>, and a <code>zfigure()</code> has
+<code>result$panels[[i]]$selection</code> for panel <code>i</code>. An overlay records one
+selection per series, named by series, in the stored order of the array
+dimension or in the order of the sequence.
+</p>
+
+
+<h3>Kinds of input</h3>
+
+<p>The input decides which arguments apply.</p>
+
+<table>
+<tr>
+ <td style="text-align: left;">
+   Input </td><td style="text-align: left;"> <code>x</code>, <code>y</code> </td><td style="text-align: left;"> <code>at</code>, <code>index</code>, <code>locations</code> </td><td style="text-align: left;"> <code>group</code> </td>
+</tr>
+<tr>
+ <td style="text-align: left;">
+   Two vectors of numbers, dates or times, <code>zplot(a, b)</code>, or one vector </td><td style="text-align: left;"> The values themselves </td><td style="text-align: left;"> Not accepted </td><td style="text-align: left;"> A grouping vector, one label per observation </td>
+</tr>
+<tr>
+ <td style="text-align: left;">
+   Data frame </td><td style="text-align: left;"> Quoted column names </td><td style="text-align: left;"> Not accepted </td><td style="text-align: left;"> One quoted column name, or two with <code>layout = "panels"</code> </td>
+</tr>
+<tr>
+ <td style="text-align: left;">
+   Matrix or array with <code>coords</code> or dimnames </td><td style="text-align: left;"> Names of the dimensions to place across and up the page </td><td style="text-align: left;"> Select coordinates or positions along named dimensions </td><td style="text-align: left;"> The name of one dimension </td>
+</tr>
+<tr>
+ <td style="text-align: left;">
+   NetCDF file, Zarr store, rzarr field, terra or stars grid, with <code>variable</code> where needed </td><td style="text-align: left;"> As for an array </td><td style="text-align: left;"> As for an array, applied before the values are loaded </td><td style="text-align: left;"> As for an array
+</td>
+</tr>
+
+</table>
+
+<p>An array has one value for every combination of its coordinates, so a
+selection names a dimension and a place along that dimension. A table has
+one row per observation, so a selection names a column of categories.
+Filter the rows of a table before the call to select a range of a numeric column.
+A factor or character vector is not accepted as a vector. Put the vectors
+in a data frame for categories on an axis.
+</p>
+
+
+<h3>Sequential coordinates</h3>
+
+<p><code>at</code> and <code>index</code> apply to arrays, files, stores and grids. A dimension
+holds ordered coordinates such as dates, depths, latitudes or station names.
+</p>
+
+<ul>
+<li> <p><code>at = list(time = "2020-02-29")</code> selects one coordinate.
+</p>
+</li>
+<li> <p><code>at = list(lat = c(-35, -30))</code> selects every coordinate in the range. A
+vector of two values is always a range.
+</p>
+</li>
+<li> <p><code>at = list(lat = znear(-33.9, 0.1))</code> selects the nearest coordinate
+within a tolerance.
+</p>
+</li>
+<li> <p><code>at = list(time = dates)</code> with three or more values, or
+<code>at = list(time = list(day1, day2))</code> with any number of values, selects
+separate coordinates to compare. Write <code>as.list(dates)</code> when a vector
+may contain two values, so that a pair is not taken as a range.
+</p>
+</li>
+<li> <p><code>index = list(time = 1)</code> selects one position, and
+<code>index = list(time = c(3, 1))</code> selects separate positions to compare. A
+pair of positions in <code>index</code> is never a range.
+</p>
+</li></ul>
+
+<p>One or two dimensions may hold a sequence. Give the sequences in either
+<code>at</code> or <code>index</code>. Two sequences give every combination. The first runs down
+the rows and the second across the columns of the panels. A stated <code>ncol</code>
+wraps the combinations into that number of columns instead. The single
+selections in <code>at</code> and <code>index</code> apply to every member of the sequence.
+Leave one dimension free for a series or profile, or two for a field.
+</p>
+<p>Use <code>locations</code> for paired coordinates, such as stations that each have a
+latitude and a longitude. Each row selects one site. A sequence on two
+dimensions cannot express pairs. Use <code>locations</code> without a sequence in
+<code>at</code> or <code>index</code>.
+</p>
+<p>Geographic coordinates match at grid precision by default. Set
+<code>tolerance = 0</code> for exact equality or a positive tolerance in degrees
+for nearest centres on each geographic axis. Ties raise an error.
+</p>
+<p>A dimension can also hold names, such as stations or species. Select
+names with one value, a <code>list()</code> or three or more values in <code>at</code>, or
+with positions in <code>index</code>. Names have no ranges.
+</p>
+
+
+<h3>Categories</h3>
+
+<p><code>group</code> takes a categorical variable. Each category gives one series.
+</p>
+
+<ul>
+<li><p> For a data frame, <code>group</code> is a quoted column name.
+</p>
+</li>
+<li><p> For vectors, <code>group</code> is a vector with one label per observation.
+</p>
+</li>
+<li><p> For an array, <code>group</code> names one dimension, with one other dimension
+free. Each coordinate of the dimension labels one series or profile.
+The dimension may hold numbers, dates or names.
+</p>
+</li></ul>
+
+<p>Factor levels give the order of the series, the key and the panels.
+Without a factor, the order follows the sorted labels, and the
+coordinates of an array dimension are sorted as numbers or dates.
+Automatic colours follow the same order. Keep the same levels across
+subsets to reserve colours for absent groups. Set
+<code>group_order = "appearance"</code> to follow the order of first appearance,
+which is the stored order for an array dimension. Supply <code>colour</code> with
+one colour per category, or named by category. Give missing categories a
+name before plotting panels.
+</p>
+<p>The same colours apply with <code>layout = "panels"</code>. Each panel of an array
+dimension takes the colour that its group has in the overlay. Panels by
+one column of a table share a single colour unless <code>colour</code> holds one
+colour per category or is named by category.
+</p>
+<p>For an array, the names of <code>colour</code> and of the recorded selections are the
+coordinates as text, such as <code>"25"</code>. The key of an overlay shows numbers
+and dates with the name and the units of the dimension, such as
+<code style="white-space: pre;">&#8288;Depth 25 m&#8288;</code>, as the panel titles do.
+</p>
+<p>The categories of a data frame can also lie along an axis, with <code>x</code> or <code>y</code>
+naming a factor or character column. A factor is placed in the order of
+its levels, including levels without observations. A character column
+follows the order of first appearance on one set of axes and the sorted
+labels in panels.
+</p>
+<p>With <code>layout = "panels"</code> and a data frame, a factor level without
+observations keeps an empty panel marked &quot;No observations&quot;. With two
+column names, <code>group = c("site", "species")</code>, the first column gives the
+panels and the second gives the coloured series, with one key.
+</p>
+<p>For an array, combine <code>group</code> with a sequence in <code>at</code> or <code>index</code>, or with
+<code>locations</code>, to repeat the groups in every panel.
+</p>
+
+
+<h3>One set of axes or several panels</h3>
+
+<p><code>layout = "overlay"</code> draws every series on one set of axes.
+<code>layout = "panels"</code> draws one panel per member of a sequence, per row of
+<code>locations</code> or per category.
+</p>
+
+<ul>
+<li><p> A sequence in <code>at</code> or <code>index</code>, and <code>locations</code>, default to <code>"panels"</code>.
+</p>
+</li>
+<li> <p><code>group</code> defaults to <code>"overlay"</code>.
+</p>
+</li>
+<li><p> A field cannot be overlaid. Fields in a sequence always occupy panels.
+</p>
+</li>
+<li><p> With <code>group</code> and a sequence together, the sequence gives the panels and
+the groups are overlaid in each panel. Omit <code>layout = "overlay"</code> and <code>locator</code>.
+</p>
+</li></ul>
+
+<p>The result with panels is a <code>zfigure()</code>. These settings apply to panels.
+</p>
+
+<ul>
 <li> <p><code>ncol</code> sets the number of columns (default 2). Alternatively, set
-<code>nrow</code> for one panel dimension or paired locations. Use <code>title</code>,
-<code>subtitle</code> and <code>caption</code> for the figure. For one panel dimension or
+<code>nrow</code> for one sequence or paired locations. For one sequence or
 a set of locations, <code>ncol = "auto"</code> compares grids at the drawing
-size using the rules in <code>zfigure()</code>. With two panel dimensions,
+size using the rules in <code>zfigure()</code>. With two sequences,
 omit <code>ncol</code> to keep the second dimension across columns.
 </p>
 </li>
-<li><p> Fields share a colour bar by default. Use <code>share = FALSE</code> for
+<li> <p><code>share</code>. Fields share a colour bar by default. Use <code>share = FALSE</code> for
 separate scales. With <code>share = "auto"</code>, fields keep their existing
 scales and collect matching bars as in <code>zfigure()</code>.
 Series share both axes by default. Choose
 <code>share = "x"</code>, <code>"y"</code>, <code>"both"</code> or <code>"none"</code> for separate panels.
 Shared axes use a single title and retain gridlines in each panel.
-Use <code>inner = TRUE</code> to repeat interior tick labels and axis titles.
+With <code>group</code> inside panels, matching keys are collected when the panels
+share axes. Use <code>share = FALSE</code> for separate axes and keys. For an
+array, <code>share = "auto"</code> gives separate axes with collected keys.
 </p>
 </li>
-<li><p> With <code>group</code>, matching legends are collected when sharing axes.
-Use <code>share = FALSE</code> for separate axes and legends or <code>share = "auto"</code>
-for separate axes with automatic legend collection. Each panel already
-contains several series, so omit <code>layout = "overlay"</code> and <code>locator</code>.
+<li> <p><code>inner = TRUE</code> repeats interior tick labels and axis titles.
 </p>
 </li>
-<li><p> Set <code>layout = "overlay"</code> to draw series on one set of axes.
-Numeric <code>reference</code> values mark the measurement axis of each series.
+<li> <p><code>titles</code> gives individual headings for array selections, or the name
+of a column in <code>locations</code>. Overlaid series need distinct headings for
+the key. Use <code>title</code>, <code>subtitle</code> and <code>caption</code> for the figure.
 </p>
 </li>
-<li><p> Geographic coordinates match at grid precision by default. Set
-<code>tolerance = 0</code> for exact equality or a positive tolerance in degrees
-for nearest centres on each geographic axis. Ties raise an error.
+<li> <p><code>locator = TRUE</code> maps the selected centres of array series in the
+series colours (requires sf and maps). Alternatively, supply a
+projected WGS84 <code>zbasemap()</code>.
 </p>
 </li>
-<li><p> Set <code>locator = TRUE</code> to map the selected centres in the series
-colours (requires sf and maps), or supply a projected WGS84 <code>zbasemap()</code>.
+<li><p> Numeric <code>reference</code> values mark the measurement axis of each series.
 </p>
 </li></ul>
 
+<p>Panels by <code>group</code> from a table or vectors accept <code>ncol</code>, <code>share</code>, <code>inner</code>,
+<code>title</code>, <code>subtitle</code> and <code>caption</code>.
+</p>
+
+
+<h3>What each type draws</h3>
+
+
+<ul>
+<li> <p><code>"line"</code> joins the observations of each series with straight segments,
+in the order given. Rows of a table are joined in row order within each
+group, so sort the rows by the horizontal coordinate for a line that
+runs from left to right. A series from an array follows the coordinate
+order of the free dimension. A missing value interrupts the line, and an
+observation without a neighbour on either side is drawn as a point.
+</p>
+</li>
+<li> <p><code>"scatter"</code> draws one symbol per observation and joins nothing.
+<code>colour_by</code> and <code>size_by</code> map a measurement to the colour or the area
+of the symbols of an ungrouped scatter plot.
+</p>
+</li>
+<li> <p><code>"field"</code> fills the cells of two free array dimensions with colours
+from <code>cmap</code> and adds a colour bar. <code>contours</code> adds isolines. Tables and
+vectors cannot give a field.
+</p>
+</li>
+<li> <p><code>"auto"</code> chooses a field for two free array dimensions and a line for
+one free array dimension or a single vector. Two vectors or two columns
+give a scatter plot, or a line when the horizontal values are of class
+Date or POSIXct. <code>colour_by</code> or <code>size_by</code> selects a scatter plot.
+</p>
+</li></ul>
+
+<p>In an overlay, colour tells the series apart, and a key names each
+series. Colours follow the category order for <code>group</code> and the selection
+order for a sequence or <code>locations</code>. Use <code>zgroups()</code> on the result to set
+named colours, point symbols, line types, symbols along lines and
+<code>ztexture()</code> patterns inside symbols. Use <code>zdense()</code> for transparent or
+offset symbols in a crowded scatter plot.
+</p>
+<p><code>zplot()</code> does not draw bars, histograms, densities, box plots or violins.
+Use <code>zdistribution()</code> for those graphs. Use <code>zestimates()</code> for group means
+with spread or sampling uncertainty, <code>zinterval()</code> for intervals, steps
+and events, <code>zfit()</code> for a fitted line with uncertainty, <code>zribbon()</code> for
+an interval around a series and <code>zbins()</code> for counts of paired
+observations in tiles or hexagons. Use <code>zmap()</code> for a projected map and
+<code>zpolar()</code> for polar axes. Use <code>zmark()</code> to add observations, paths or
+text to a panel.
+</p>
 
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zplot(volcano, label = "Elevation (m)", contours = c(120, 150, 180),
-      contour_labels = TRUE)
-zplot(iris, "Sepal.Length", "Petal.Length", group = "Species")
-zplot(1:20, sqrt(1:20))
-elevation &lt;- zplot_scales(cmap = "forest", limits = c(90, 200))
-zplot(volcano, scales = elevation, label = "Elevation (m)")
-a &lt;- array(1:24, c(3, 4, 2))
-axes &lt;- list(lat = 1:3, lon = 10:13, month = 1:2)
-zplot(a, coords = axes, panels_at = list(month = 1:2))
-zplot(a, coords = axes, at = list(lat = 2), group = "month")
-zplot(a, coords = axes, panels_index = list(month = 2:1))
-zplot(a, coords = axes, panels_at = list(lat = c(1, 3)), at = list(lon = 11))
+<pre><code class='language-R'># Two vectors, and a grouping vector
+zplot(1:20, sqrt(1:20))</code></pre>
+<figure><a href="../img/reference/zplot-1.png"><img src="../img/reference/zplot-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zplot."></a></figure>
+<pre><code class='language-R'>zplot(1:20, sqrt(1:20), type = "line", group = rep(c("odd", "even"), 10))</code></pre>
+<figure><a href="../img/reference/zplot-2.png"><img src="../img/reference/zplot-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zplot."></a></figure>
+<pre><code class='language-R'>
+# A table: columns by name, categories on one set of axes or in panels
+zplot(iris, "Sepal.Length", "Petal.Length", group = "Species")</code></pre>
+<figure><a href="../img/reference/zplot-3.png"><img src="../img/reference/zplot-3.png" loading="lazy" alt="Figure 3 drawn by the example code for zplot."></a></figure>
+<pre><code class='language-R'>zplot(iris, "Sepal.Length", "Petal.Length", group = "Species", layout = "panels")</code></pre>
+<figure><a href="../img/reference/zplot-4.png"><img src="../img/reference/zplot-4.png" loading="lazy" alt="Figure 4 drawn by the example code for zplot."></a></figure>
+<pre><code class='language-R'>trees &lt;- data.frame(Orange)
+trees$half &lt;- ifelse(trees$Tree %in% c("1", "2", "3"), "Trees 1 to 3", "Trees 4 and 5")
+zplot(trees, "age", "circumference", group = c("half", "Tree"),
+      layout = "panels", type = "line", ncol = 1)</code></pre>
+<figure><a href="../img/reference/zplot-5.png"><img src="../img/reference/zplot-5.png" loading="lazy" alt="Figure 5 drawn by the example code for zplot."></a></figure>
+<pre><code class='language-R'>
+# A matrix is a field
+zplot(volcano, label = "Elevation (m)", contours = c(120, 150, 180),
+      contour_labels = TRUE)</code></pre>
+<figure><a href="../img/reference/zplot-6.png"><img src="../img/reference/zplot-6.png" loading="lazy" alt="Figure 6 drawn by the example code for zplot."></a></figure>
+<pre><code class='language-R'>elevation &lt;- zplot_scales(cmap = "forest", limits = c(90, 200))
+zplot(volcano, scales = elevation, label = "Elevation (m)")</code></pre>
+<figure><a href="../img/reference/zplot-7.png"><img src="../img/reference/zplot-7.png" loading="lazy" alt="Figure 7 drawn by the example code for zplot."></a></figure>
+<pre><code class='language-R'>
+# An array with coordinates
+a &lt;- array(1:72, c(3, 4, 6))
+axes &lt;- list(lat = 1:3, lon = 10:13, month = 1:6)
+zplot(a, coords = axes, at = list(month = 2))             # one coordinate</code></pre>
+<figure><a href="../img/reference/zplot-8.png"><img src="../img/reference/zplot-8.png" loading="lazy" alt="Figure 8 drawn by the example code for zplot."></a></figure>
+<pre><code class='language-R'>zplot(a, coords = axes, at = list(month = 2, lon = c(10, 12)))  # a range</code></pre>
+<figure><a href="../img/reference/zplot-9.png"><img src="../img/reference/zplot-9.png" loading="lazy" alt="Figure 9 drawn by the example code for zplot."></a></figure>
+<pre><code class='language-R'>zplot(a, coords = axes, at = list(month = c(1, 3, 5)))    # three maps</code></pre>
+<figure><a href="../img/reference/zplot-10.png"><img src="../img/reference/zplot-10.png" loading="lazy" alt="Figure 10 drawn by the example code for zplot."></a></figure>
+<pre><code class='language-R'>zplot(a, coords = axes, at = list(month = list(1, 6)))    # two maps</code></pre>
+<figure><a href="../img/reference/zplot-11.png"><img src="../img/reference/zplot-11.png" loading="lazy" alt="Figure 11 drawn by the example code for zplot."></a></figure>
+<pre><code class='language-R'>zplot(a, coords = axes, index = list(month = c(6, 1)))    # by position</code></pre>
+<figure><a href="../img/reference/zplot-12.png"><img src="../img/reference/zplot-12.png" loading="lazy" alt="Figure 12 drawn by the example code for zplot."></a></figure>
+<pre><code class='language-R'>zplot(a, coords = axes, at = list(lat = list(1, 3), lon = 11), ncol = 1)</code></pre>
+<figure><a href="../img/reference/zplot-13.png"><img src="../img/reference/zplot-13.png" loading="lazy" alt="Figure 13 drawn by the example code for zplot."></a></figure>
+<pre><code class='language-R'>zplot(a, coords = axes, at = list(lat = list(1, 3), lon = 11),
+      layout = "overlay")</code></pre>
+<figure><a href="../img/reference/zplot-14.png"><img src="../img/reference/zplot-14.png" loading="lazy" alt="Figure 14 drawn by the example code for zplot."></a></figure>
+<pre><code class='language-R'>
+# A dimension as categories
+zplot(a, coords = axes, at = list(lat = 2), group = "lon")</code></pre>
+<figure><a href="../img/reference/zplot-15.png"><img src="../img/reference/zplot-15.png" loading="lazy" alt="Figure 15 drawn by the example code for zplot."></a></figure>
+<pre><code class='language-R'>zplot(a, coords = axes, at = list(lat = 2), group = "lon", layout = "panels")</code></pre>
+<figure><a href="../img/reference/zplot-16.png"><img src="../img/reference/zplot-16.png" loading="lazy" alt="Figure 16 drawn by the example code for zplot."></a></figure>
+<pre><code class='language-R'>
+# A dimension of names
+counts &lt;- matrix(c(3, 5, 4, 8, 6, 9), 3,
+                 dimnames = list(day = NULL, station = c("Bay", "Cape")))
+zplot(counts, coords = list(day = 1:3, station = c("Bay", "Cape")),
+      group = "station")</code></pre>
+<figure><a href="../img/reference/zplot-17.png"><img src="../img/reference/zplot-17.png" loading="lazy" alt="Figure 17 drawn by the example code for zplot."></a></figure>
+<pre><code class='language-R'>
+# Paired coordinates
 sites &lt;- data.frame(site = c("A", "B"), lat = c(1, 3), lon = c(12, 10))
-zplot(a, coords = axes, locations = sites, layout = "overlay")
-</code></pre>
+zplot(a, coords = axes, locations = sites)</code></pre>
+<figure><a href="../img/reference/zplot-18.png"><img src="../img/reference/zplot-18.png" loading="lazy" alt="Figure 18 drawn by the example code for zplot."></a></figure>
+<pre><code class='language-R'>zplot(a, coords = axes, locations = sites, layout = "overlay")</code></pre>
+<figure><a href="../img/reference/zplot-19.png"><img src="../img/reference/zplot-19.png" loading="lazy" alt="Figure 19 drawn by the example code for zplot."></a></figure>
 
-<h3>Worked examples</h3><ul><li><a href="../examples/e001.html">Contours on a measured grid</a></li><li><a href="../examples/e002.html">Hypsometric bands</a></li><li><a href="../examples/e003.html">Local departure from a smooth surface</a></li><li><a href="../examples/e004.html">The highest tenth</a></li><li><a href="../examples/e005.html">A missing transect</a></li><li><a href="../examples/e006.html">Two estimates of neighbourhood height</a></li><li><a href="../examples/e007.html">Regrid to unequal spacing</a></li><li><a href="../examples/e008.html">Coarser survey blocks</a></li><li><a href="../examples/e009.html">Regions separated by a barrier</a></li><li><a href="../examples/e010.html">An elevation frequency curve</a></li><li><a href="../examples/e015.html">Residuals at withheld stations</a></li><li><a href="../examples/e017.html">Range within survey blocks</a></li><li><a href="../examples/e019.html">A densely sampled curve</a></li><li><a href="../examples/e020.html">Survey tracks with gaps</a></li><li><a href="../examples/e028.html">Paired differences</a></li><li><a href="../examples/e029.html">A normal quantile comparison</a></li><li><a href="../examples/e033.html">Residual dependence on wind</a></li><li><a href="../examples/e041.html">Missing days in a rolling mean</a></li><li><a href="../examples/e057.html">Rotating currents</a></li><li><a href="../examples/e058.html">Trajectories in steady flow</a></li><li><a href="../examples/e059.html">A gap in the velocity field</a></li><li><a href="../examples/e060.html">Reporting gusts and calm winds</a></li><li><a href="../examples/e061.html">Steep slopes on Maunga Whau</a></li><li><a href="../examples/e062.html">Direction of descent</a></li><li><a href="../examples/e063.html">Changing the illumination</a></li><li><a href="../examples/e064.html">A simulated excavation</a></li><li><a href="../examples/e065.html">Visibility from a lookout</a></li><li><a href="../examples/e066.html">Index contours and hachures</a></li><li><a href="../examples/e067.html">A surface coloured by slope</a></li><li><a href="../examples/e068.html">Two views of one relief model</a></li><li><a href="../examples/e069.html">Strikes and dips</a></li><li><a href="../examples/e070.html">A fault crossing a survey</a></li><li><a href="../examples/e075.html">Co-occurrence in a presence matrix</a></li><li><a href="../examples/e081.html">A winter departure at five metres</a></li><li><a href="../examples/e082.html">Difference between depths</a></li><li><a href="../examples/e083.html">A time–depth section</a></li><li><a href="../examples/e084.html">Two views of a coastal front</a></li><li><a href="../examples/e085.html">A section with a coverage gap</a></li><li><a href="../examples/e086.html">Temperature change over a fortnight</a></li><li><a href="../examples/e087.html">Warm days per observed day</a></li><li><a href="../examples/e098.html">Two measures of spread</a></li><li><a href="../examples/e099.html">Lightness and contour position</a></li><li><a href="../examples/e100.html">A still from a changing field</a></li><li><a href="../atlas/m01.html">The seasonal contrast at sea</a></li><li><a href="../atlas/m03.html">Winter air over Antarctica</a></li><li><a href="../atlas/m06.html">The reach of tropical surface water</a></li><li><a href="../atlas/m07.html">Between two pressure levels</a></li><li><a href="../atlas/m10.html">The thermal gradient across the Southern Ocean</a></li><li><a href="../gallery/stroke-profiles.html">Compare stroke weights on a series and a map</a></li><li><a href="../tutorials/t03.html#comparisons">Compare station records and profiles in Lesson 3 (2.1.0.9020)</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+
+<h3>Plot and summarise a saved object</h3><pre><code class='language-R'>p &lt;- zplot(volcano, label = "Elevation (m)")
+plot(p)</code></pre>
+<figure><a href="../img/reference/zplot-methods-1.png"><img src="../img/reference/zplot-methods-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zplot-methods."></a></figure>
+<pre><code class='language-R'>summary(p)</code></pre>
+<pre class='output'><code>Figure body: plot
+ path role host kind basis    geometry x     y     reference
+ 1    main NA   plot inferred cells    plain plain none
+ support
+ cells with inferred bounds</code></pre>
+<h3>Worked examples</h3><ul><li><a href="../examples/e001.html">Contours on a measured grid</a></li><li><a href="../examples/e002.html">Hypsometric bands</a></li><li><a href="../examples/e003.html">Local departure from a smooth surface</a></li><li><a href="../examples/e004.html">The highest tenth</a></li><li><a href="../examples/e005.html">A missing transect</a></li><li><a href="../examples/e006.html">Two estimates of neighbourhood height</a></li><li><a href="../examples/e007.html">Regrid to unequal spacing</a></li><li><a href="../examples/e008.html">Coarser survey blocks</a></li><li><a href="../examples/e009.html">Regions separated by a barrier</a></li><li><a href="../examples/e010.html">An elevation frequency curve</a></li><li><a href="../examples/e015.html">Residuals at withheld stations</a></li><li><a href="../examples/e017.html">Range within survey blocks</a></li><li><a href="../examples/e019.html">A densely sampled curve</a></li><li><a href="../examples/e020.html">Survey tracks with gaps</a></li><li><a href="../examples/e028.html">Paired differences</a></li><li><a href="../examples/e029.html">A normal quantile comparison</a></li><li><a href="../examples/e033.html">Residual dependence on wind</a></li><li><a href="../examples/e041.html">Missing days in a rolling mean</a></li><li><a href="../examples/e057.html">Rotating currents</a></li><li><a href="../examples/e058.html">Trajectories in steady flow</a></li><li><a href="../examples/e059.html">A gap in the velocity field</a></li><li><a href="../examples/e060.html">Reporting gusts and calm winds</a></li><li><a href="../examples/e061.html">Steep slopes on Maunga Whau</a></li><li><a href="../examples/e062.html">Direction of descent</a></li><li><a href="../examples/e063.html">Changing the illumination</a></li><li><a href="../examples/e064.html">A simulated excavation</a></li><li><a href="../examples/e065.html">Visibility from a lookout</a></li><li><a href="../examples/e066.html">Index contours and hachures</a></li><li><a href="../examples/e067.html">A surface coloured by slope</a></li><li><a href="../examples/e068.html">Two views of one relief model</a></li><li><a href="../examples/e069.html">Strikes and dips</a></li><li><a href="../examples/e070.html">A fault crossing a survey</a></li><li><a href="../examples/e075.html">Co-occurrence in a presence matrix</a></li><li><a href="../examples/e081.html">A winter departure at five metres</a></li><li><a href="../examples/e082.html">Difference between depths</a></li><li><a href="../examples/e083.html">A time–depth section</a></li><li><a href="../examples/e084.html">Two views of a coastal front</a></li><li><a href="../examples/e085.html">A section with a coverage gap</a></li><li><a href="../examples/e086.html">Temperature change over a fortnight</a></li><li><a href="../examples/e087.html">Warm days per observed day</a></li><li><a href="../examples/e098.html">Two measures of spread</a></li><li><a href="../examples/e099.html">Lightness and contour position</a></li><li><a href="../examples/e100.html">A still from a changing field</a></li><li><a href="../atlas/m01.html">The seasonal contrast at sea</a></li><li><a href="../atlas/m03.html">Winter air over Antarctica</a></li><li><a href="../atlas/m06.html">The reach of tropical surface water</a></li><li><a href="../atlas/m07.html">Between two pressure levels</a></li><li><a href="../atlas/m10.html">The thermal gradient across the Southern Ocean</a></li><li><a href="../gallery/stroke-profiles.html">Compare stroke weights on a series and a map</a></li><li><a href="../tutorials/t03.html#comparisons">Compare station records and profiles in Lesson 3 (2.1.0.9032)</a></li></ul></article></main>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

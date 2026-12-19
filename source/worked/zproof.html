@@ -1,0 +1,7 @@
+<pre><code class='language-R'>p &lt;- zplot(1:8, type = "line")
+proof &lt;- zproof(p, zformat("A4"), caption = "Figure 1. Observations by sample.")
+zsave(proof, tempfile(fileext = ".pdf"))
+slide &lt;- zproof(p, zformat("slide"), title = "Observations by sample")
+
+slide</code></pre>
+<figure><a href="../img/reference/zproof-1.png"><img src="../img/reference/zproof-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zproof."></a></figure>

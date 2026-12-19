@@ -10,7 +10,7 @@
 
 <p>Select one time or ensemble member before loading the field. The
 coordinates, axis metadata, reference system and selection accompany
-the values into <code>zslice()</code>, <code>zvolume()</code>, <code>zmedium()</code> and <code>zspread()</code>. For Zarr,
+the values into <code>zslice()</code>, <code>zplot3d::zvolume()</code>, <code>zplot3d::zmedium()</code> and <code>zspread()</code>. For Zarr,
 use decoded numeric arrays. Convert packed storage first.
 </p>
 
@@ -22,7 +22,8 @@ use decoded numeric arrays. Convert packed storage first.
   variable = NULL,
   index = list(),
   axes = c("x", "y", "z"),
-  coords = NULL
+  coords = NULL,
+  ...
 )
 </code></pre>
 
@@ -51,6 +52,10 @@ interval on spatial axes and one index for each other dimension.</p>
 <td>
 <p>Coordinates for an R array, as for <code>zplot()</code>.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -65,10 +70,11 @@ attributes. Select windows with <code>index</code> to retain the coordinates.
 <h3>Examples</h3>
 
 <pre><code class='language-R'>a &lt;- array(1:120, c(3, 4, 5, 2), dimnames = list(x = NULL, y = NULL, z = NULL, time = NULL))
-dim(zslab(a, index = list(time = 2)))
-</code></pre>
+dim(zslab(a, index = list(time = 2)))</code></pre>
+<pre class='output'><code>[1] 4 3 5</code></pre>
+
 
 </article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

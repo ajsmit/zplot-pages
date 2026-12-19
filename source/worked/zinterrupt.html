@@ -1,0 +1,8 @@
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
+    p &lt;- zplot(matrix(1:72, 6), coords = list(lat = seq(-75, 75, 30),
+                                            lon = seq(-165, 165, 30)))
+    fig &lt;- zinterrupt(p, coast = FALSE)
+}
+
+fig</code></pre>
+<figure><a href="../img/reference/zinterrupt-1.png"><img src="../img/reference/zinterrupt-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zinterrupt."></a></figure>

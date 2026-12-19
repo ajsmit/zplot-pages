@@ -83,7 +83,10 @@ Marks must use the same limits and units as the combined scale.
 Set identical explicit limits or leave all field limits automatic.
 Fields with matching pattern styles and labels share a pattern key.
 When one figure supplies all the colour scales, its shared colour bar
-is retained by default. Set <code>share = FALSE</code> to draw separate bars.</p>
+is retained by default. Set <code>share = FALSE</code> to draw separate bars.
+<code>share</code> does not affect axes. Identical axis titles and repeated inner
+tick labels are collected in every figure; set <code>share_axes = FALSE</code> in
+<code>zformat()</code> to keep them on each panel.</p>
 </td></tr>
 <tr><td><code id="font">font</code>, <code id="family">family</code></td>
 <td>
@@ -140,6 +143,9 @@ layouts and their figure headings.
 <h3>Value</h3>
 
 <p>An editable zfigure object. Print the object to draw the figure.
+When an input is a 3D scene from zplot3d or a <code>zmosaic()</code>, the result is a
+mosaic with the same columns and headings. Shared keys, strokes and fonts
+then apply within each input.
 </p>
 
 
@@ -150,12 +156,12 @@ b &lt;- zplot(iris, "Sepal.Width", "Petal.Width", group = "Species")
 zfigure(a, b, ncol = 2)
 signal &lt;- array(1:72, c(3, 4, 6))
 axes &lt;- list(y = 1:3, x = 1:4, time = 1:6)
-maps &lt;- zplot(signal, coords = axes, panels_at = list(time = c(1, 3, 5)))
+maps &lt;- zplot(signal, coords = axes, at = list(time = c(1, 3, 5)))
 q &lt;- zplot(signal, coords = axes, at = list(x = 2, y = 2))
 zfigure(maps, q, ncol = 2, font = 9)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

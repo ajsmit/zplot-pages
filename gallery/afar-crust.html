@@ -17,8 +17,9 @@
 <span><span class="fu">print</span>(section)</span></code></pre></div>
 <p>Try changing the southern edge from 1,494,000 to 1,650,000 m. Which steps persist across both sections? The two profiles below the original map remain tied to the seismic stations.</p>
 <div class="tools"><a class="button" href="../code/afar-crust.R" download>Download R script ↓</a><a class="button" href="../img/afar-crust.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0.9020</span></span>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0.9032</span></span>
 <span><span class="fu">library</span>(zplot)</span>
+<span><span class="fu">library</span>(zplot3d)</span>
 <span><span class="fu">library</span>(terra)</span>
 <span><span class="fu">library</span>(grid)</span>
 <span>eq <span class="ot">&lt;-</span> <span class="st">&quot;+proj=eqearth +lon_0=17 +datum=WGS84 +units=m&quot;</span></span>
@@ -133,8 +134,8 @@
 <span><span class="fu">zsave</span>(sheet, <span class="st">&quot;afar-crust.pdf&quot;</span>, <span class="dv">420</span>, <span class="dv">297</span>, <span class="at">dpi =</span> <span class="dv">320</span>)</span>
 <span><span class="fu">zsave</span>(sheet, <span class="st">&quot;afar-crust.png&quot;</span>, <span class="dv">420</span>, <span class="dv">297</span>, <span class="at">dpi =</span> <span class="dv">135</span>)</span></code></pre></div>
 </details>
-<p class="fine">You will also need digest, grid, terra. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
-<div class="row"><a href="../reference/zcompose.html"><code>zcompose()</code></a> &nbsp; <a href="../reference/zdraw.html"><code>zdraw()</code></a> &nbsp; <a href="../reference/zlandscape.html"><code>zlandscape()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="rift-depths.html">← Earthquakes beneath the rift</a><a href="karoo.html">The Karoo and the continental shelf →</a></div></div></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<p class="fine">You will also need digest, grid, terra, zplot3d. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
+<div class="row"><a href="../reference/zcompose.html"><code>zcompose()</code></a> &nbsp; <a href="../reference/zdraw.html"><code>zdraw()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="rift-depths.html">← Earthquakes beneath the rift</a><a href="karoo.html">The Karoo and the continental shelf →</a></div></div></main>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

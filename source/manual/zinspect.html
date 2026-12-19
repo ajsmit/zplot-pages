@@ -37,7 +37,8 @@ underlying variable when available.
   index = list(),
   sample = NULL,
   block_cells = 1e+06,
-  summary = c("centre", "mean", "min", "max")
+  summary = c("centre", "mean", "min", "max"),
+  ...
 )
 </code></pre>
 
@@ -52,7 +53,8 @@ local Zarr directory.</p>
 </td></tr>
 <tr><td><code id="variable">variable</code></td>
 <td>
-<p>Variable name for a file, store or dataset.</p>
+<p>Variable name for a file, store, dataset or stars object, or
+a layer name for a terra raster.</p>
 </td></tr>
 <tr><td><code id="coords">coords</code></td>
 <td>
@@ -80,7 +82,8 @@ record the retained source indices, sizes, budget and summary.</p>
 </td></tr>
 <tr><td><code id="block_cells">block_cells</code></td>
 <td>
-<p>Maximum number of field values per rectangular read.
+<p>Maximum number of field values per rectangular read,
+by default one million (<code>1e6</code>).
 For progress or cancellation set option zplot.progress to a function
 of the current block number, total block count and source indices.
 Returning FALSE cancels before fetching the block.
@@ -90,6 +93,10 @@ can require additional memory. The retained panel must fit in memory.</p>
 <tr><td><code id="summary">summary</code></td>
 <td>
 <p>Use the same summary as zplot to estimate full bin reads.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 
@@ -110,7 +117,7 @@ storage chunks and additional inputs to delayed calculations.
 <pre><code class='language-R'>zinspect(volcano, at = list(x = c(8, 30)), sample = c(y = 20))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

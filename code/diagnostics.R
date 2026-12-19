@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9020
+# zplot version 2.1.0.9032
 # Check the assumptions of a linear model
 # Does a straight line describe how the stopping distance of a car increases with
 # its speed? Look for patterns in the residuals.

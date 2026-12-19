@@ -30,7 +30,7 @@ references follow the conversion. Add fitted curves after conversion.
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zconvert(plot, units, convert, label = NULL)
+<pre><code class='language-R'>zconvert(plot, units, convert, label = NULL, ...)
 </code></pre>
 
 
@@ -53,9 +53,37 @@ references follow the conversion. Add fitted curves after conversion.
 <tr><td><code id="label">label</code></td>
 <td>
 <p>Optional new title for the colour bar or measurement axis. By
-default the new units replace the original units in the current title.</p>
+default the new units replace the original units in the current title.
+Supply <code>label</code> when <code>zconvert()</code> cannot find the units in the current title.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
+
+
+<h3>Details</h3>
+
+<p>Marks and reference lines already on the panel are converted with the
+measurements. A mark or reference line added after <code>zconvert()</code> is in the
+new units. A position given in the original units is drawn where that number
+falls on the converted axis, which can be outside the panel, and no message
+is given.
+</p>
+<p>A recorded unit in the title is replaced, in parentheses, in square brackets
+or in a title from <code>zlabel()</code>. A title that shows no unit gains the new unit.
+<code>zconvert()</code> stops when the title ends with other text in parentheses or
+brackets, when the panel records no units for such a title, or when the title
+is another expression, so the title never shows two units. Declare
+the units with <code>units</code> in <code>zplot()</code> or <code>zdeclare()</code>, or supply <code>label</code>. Polar panels from <code>zpolar()</code> are excluded.
+Convert the radius before calling <code>zpolar()</code>.
+</p>
+<p>A line or scatter panel converts after <code>zaxes()</code> with linear scales. The
+limits and tick positions of the measurement axis follow the conversion.
+Convert before setting tick labels, a secondary axis or another axis scale.
+Convert a field before adding classes, bands or a colour transformation such as <code>znorm()</code>.
+</p>
 
 
 <h3>Value</h3>
@@ -71,7 +99,7 @@ celsius &lt;- zconvert(kelvin, "degC", function(k) k - 273.15)
 zdescribe(celsius)$views[[1]]$units
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

@@ -69,12 +69,14 @@ that B supports another view, and <code>hosts = c(B = "A")</code> names that vie
 <h3>Examples</h3>
 
 <pre><code class='language-R'>p &lt;- zplot(volcano)
-zlayout(c("AA","BC"), A=p, B=zplot(1:5), C=zplot(5:1))
-pair &lt;- zfigure(p, p, ncol = 2, share = TRUE, assume_same_units = TRUE)
-zlayout(c("A", "B"), A = pair, B = zplot(colMeans(volcano)), align = TRUE)
-</code></pre>
+zlayout(c("AA","BC"), A=p, B=zplot(1:5), C=zplot(5:1))</code></pre>
+<figure><a href="../img/reference/zlayout-1.png"><img src="../img/reference/zlayout-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zlayout."></a></figure>
+<pre><code class='language-R'>pair &lt;- zfigure(p, p, ncol = 2, share = TRUE, assume_same_units = TRUE)
+zlayout(c("A", "B"), A = pair, B = zplot(colMeans(volcano)), align = TRUE)</code></pre>
+<figure><a href="../img/reference/zlayout-2.png"><img src="../img/reference/zlayout-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zlayout."></a></figure>
+
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e098.html">Two measures of spread</a></li><li><a href="../gallery/aligned.html">Align two global maps with a depth section</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

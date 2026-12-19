@@ -1,0 +1,9 @@
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
+    p &lt;- zplot(matrix(1, 5, 5), coords = list(lat = 1:5, lon = 1:5))
+    roads &lt;- sf::st_as_sf(data.frame(
+        highway = "primary",
+        wkt = "LINESTRING(1 1, 3 2, 4 5)"
+    ), wkt = "wkt", crs = 4326)
+    znetwork(p, roads)
+}</code></pre>
+<figure><a href="../img/reference/znetwork-1.png"><img src="../img/reference/znetwork-1.png" loading="lazy" alt="Figure 1 drawn by the example code for znetwork."></a></figure>

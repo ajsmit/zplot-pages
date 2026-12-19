@@ -1,11 +1,10 @@
-# zplot version 2.1.0.9020
+# zplot version 2.1.0.9032
 # Earth in relief | A3 landscape
 # Adapted from the RPRMakie earth_topography.jl example.
 # https://docs.makie.org/stable/explanations/backends/rprmakie#Advanced-custom-material-earth_topography.jl
 library(zplot)
+library(zplot3d)
 library(grid)
-# Later development versions provide the scene functions in zplot3d.
-if (!"zobjects" %in% getNamespaceExports("zplot")) library("zplot3d")
 
 read_earth <- function(path) {
   if (!file.exists(path)) {
@@ -14,11 +13,13 @@ read_earth <- function(path) {
     download.file(url, path, mode = "wb")
   }
   stopifnot(digest::digest(file = path, algo = "sha256") ==
-              "4f4e7bc175f1212072a894749f33c02233c4e86450f6cebb921fc65525a0c846")
+    "4f4e7bc175f1212072a894749f33c02233c4e86450f6cebb921fc65525a0c846")
   f <- ncdf4::nc_open(path)
   on.exit(ncdf4::nc_close(f))
-  list(x = ncdf4::ncvar_get(f, "lon"), y = ncdf4::ncvar_get(f, "lat"),
-       z = ncdf4::ncvar_get(f, "ETOPO1avg"))
+  list(
+    x = ncdf4::ncvar_get(f, "lon"), y = ncdf4::ncvar_get(f, "lat"),
+    z = ncdf4::ncvar_get(f, "ETOPO1avg")
+  )
 }
 earth <- read_earth("ETOPO1_halfdegree.nc")
 z <- earth$z
@@ -93,7 +94,8 @@ strip <- function(offset, pixels = 2340L) {
   points <- xyz - outer(depth * offset * span / 3, c(right))
   mesh <- zobjects(points = points, faces = faces, values = c(z), texture = texture, uv = uv)
   scene <- zcamera(mesh, atan2(eye[1], eye[2]) * 180 / pi, asin(eye[3] / distance) * 180 / pi,
-                   target = c(0, 0, 0), distance = distance, fit = span * .39)
+    target = c(0, 0, 0), distance = distance, fit = span * .39
+  )
   # At ten pixels per mm the scene has 15 pixels of side padding.
   capture <- ragg::agg_capture(pixels + 30, pixels + 20, res = 254, background = "#100F13")
   on.exit(dev.off())
@@ -119,8 +121,10 @@ pearl <- "#D7CAD0"
 coral <- "#FF8069"
 mm <- function(x) unit(x, "mm")
 label <- function(text, x, y, size, col = ivory, face = 1, just = "left", family = "sans") {
-  grid.text(text, mm(x), mm(y), just = c(just, "centre"),
-            gp = gpar(fontfamily = family, fontface = face, fontsize = size, col = col))
+  grid.text(text, mm(x), mm(y),
+    just = c(just, "centre"),
+    gp = gpar(fontfamily = family, fontface = face, fontsize = size, col = col)
+  )
 }
 rule <- function(x, y, x1, y1, col, width = .5) {
   grid.segments(mm(x), mm(y), mm(x1), mm(y1), gp = gpar(col = col, lwd = width))
@@ -133,8 +137,10 @@ poster <- zcompose(relief, function(image, dpi) {
   label("The view looks north across land and seabed.", 245, 278, 17)
   label("Heights and depths are exaggerated.", 245, 269, 17)
   rule(245, 256, 252, 256, coral, 4)
-  label(sprintf("Mean elevation of %s m or higher", format(cutoff, big.mark = ",")),
-        256, 256, 14, coral, 2)
+  label(
+    sprintf("Mean elevation of %s m or higher", format(cutoff, big.mark = ",")),
+    256, 256, 14, coral, 2
+  )
   grid.raster(image, mm(210), mm(157), width = mm(420), height = mm(163.8))
 
   # Trace the cell means from west to east, shading the ground below the line.
@@ -145,26 +151,37 @@ poster <- zcompose(relief, function(image, dpi) {
   x <- X(earth$x)
   y <- Y(section)
   grid.polygon(mm(c(x[1], x, tail(x, 1))), mm(c(20, y, 20)),
-               gp = gpar(fill = "#43343B", col = NA))
+    gp = gpar(fill = "#43343B", col = NA)
+  )
   levels <- c(-8000, -4000, 0, 4000)
   rule(31, Y(levels), 404, Y(levels), c("#726269", "#726269", "#BAA8A3", "#534A50"))
   label(c("−8,000", "−4,000", "0", "4,000"), 28, Y(levels), 11, pearl, just = "right")
   ticks <- seq(-180, 180, 60)
   rule(X(ticks), 20, X(ticks), 54, "#E2CDD52D")
   label(c("180°", "120°W", "60°W", "0°", "60°E", "120°E", "180°"),
-        X(ticks), 16, 11, pearl, just = "centre")
+    X(ticks), 16, 11, pearl,
+    just = "centre"
+  )
   grid.lines(mm(x), mm(y), gp = gpar(col = "#F3DCD2", lwd = 1.35))
-  pushViewport(viewport(y = mm(Y(cutoff)), height = mm(55 - Y(cutoff)),
-                        just = c("centre", "bottom"), clip = "on"))
+  pushViewport(viewport(
+    y = mm(Y(cutoff)), height = mm(55 - Y(cutoff)),
+    just = c("centre", "bottom"), clip = "on"
+  ))
   grid.lines(mm(x), mm(y - Y(cutoff)), gp = gpar(col = coral, lwd = 2.5))
   popViewport()
-  label(c("Pacific Ocean", "South Atlantic", "Indian Ocean"), X(c(-128, -23, 80)),
-        39.5, 12, pearl, 3, "centre", "serif")
-  label(c("Andes", "Southern Africa", "Australia"), X(c(-80, 23, 135)),
-        c(49, 49.8, 48.5), 12, ivory, 2, "centre")
+  label(
+    c("Pacific Ocean", "South Atlantic", "Indian Ocean"), X(c(-128, -23, 80)),
+    39.5, 12, pearl, 3, "centre", "serif"
+  )
+  label(
+    c("Andes", "Southern Africa", "Australia"), X(c(-80, 23, 135)),
+    c(49, 49.8, 48.5), 12, ivory, 2, "centre"
+  )
   rule(16, 11.5, 404, 11.5, "#68545B")
-  label("NOAA ETOPO1   /   Amante & Eakins (2009)     ·     Half-degree means by Ulrich Weber",
-        16, 6.5, 10.5, pearl)
+  label(
+    "NOAA ETOPO1   /   Amante & Eakins (2009)     ·     Half-degree means by Ulrich Weber",
+    16, 6.5, 10.5, pearl
+  )
   label("Drawn in R with zplot     ·     Adapted from RPRMakie", 404, 6.5, 10.5, pearl, just = "right")
 })
 zsave(poster, "earth-relief.pdf", 420, 297, dpi = 360)

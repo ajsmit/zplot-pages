@@ -30,13 +30,13 @@ separately for each coefficient. Constant columns have undefined correlation.
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zspectrum(x, interval = 1, unit = "day", detrend = TRUE, title = NULL)
+<pre><code class='language-R'>zspectrum(x, interval = 1, unit = "day", detrend = TRUE, title = NULL, ...)
 
-zphase(east, north, title = NULL)
+zphase(east, north, title = NULL, ...)
 
-zcorrelation(x, title = NULL)
+zcorrelation(x, title = NULL, ...)
 
-zdiagnostics(fit)
+zdiagnostics(fit, ...)
 </code></pre>
 
 
@@ -63,6 +63,10 @@ frame with observations in rows for correlations.</p>
 <tr><td><code id="title">title</code></td>
 <td>
 <p>Optional heading.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 <tr><td><code id="east">east</code>, <code id="north">north</code></td>
 <td>
@@ -91,7 +95,7 @@ zcorrelation(iris[1:4])
 zdiagnostics(stats::lm(dist ~ speed, data=cars))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

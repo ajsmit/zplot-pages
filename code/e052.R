@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9020
+# zplot version 2.1.0.9032
 # Changing the denominator
 # What percentage of the winds is in each sector? The answer depends on whether
 # we include the calm observations in the total. Here we define speeds below two

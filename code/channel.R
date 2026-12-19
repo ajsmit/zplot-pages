@@ -1,7 +1,8 @@
-# zplot version 2.1.0.9020
+# zplot version 2.1.0.9032
 # The Mozambique Channel
 # NOAA ETOPO 2022 with a Natural Earth shoreline and lakes
 library(zplot)
+library(zplot3d)
 library(terra)
 library(grid)
 file <- file.path(Sys.getenv("ROOT", "."), "data", "channel.tif")

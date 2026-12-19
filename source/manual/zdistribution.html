@@ -21,9 +21,7 @@ function processMathHTML() {
 <h3>Description</h3>
 
 <p>Histogram bins include the left edge and the last upper edge. Groups
-share bin boundaries and use step outlines to keep counts visible. Box
-hinges use the weighted empirical distribution. Whiskers extend to the
-most distant observations within 1.5 interquartile ranges.
+share bin boundaries and use step outlines to keep counts visible.
 </p>
 
 
@@ -40,7 +38,8 @@ most distant observations within 1.5 interquartile ranges.
   colour = "#267F87",
   title = NULL,
   trim = FALSE,
-  pattern = NULL
+  pattern = NULL,
+  ...
 )
 </code></pre>
 
@@ -94,6 +93,10 @@ Empty groups are omitted. A single distinct value has zero spread.</p>
 violins or a histogram. Supply one per group in factor order, or a
 single texture for all groups. Histograms also accept one per bin.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -104,12 +107,53 @@ identify outliers beyond the whiskers and draw each once.
 </p>
 
 
+<h3>Estimates shown by each type</h3>
+
+
+<dl>
+<dt><code>"box"</code></dt><dd><p>The centre line is the median, and the box spans the first
+and third quartiles. With equal weights these are the conventional
+estimates of <code>stats::median()</code> and <code>stats::quantile()</code> (type 7), so the
+median of an even number of observations is the mean of the two middle
+observations. With unequal weights the weights are scaled to sum to the
+number of observations n, the k-th weighted order statistic is the
+smallest observation at which the cumulative weight reaches k, and the
+quantile at probability p is interpolated linearly between the order
+statistics on either side of position 1 + (n - 1)p. This is the
+estimate of <code>wtd.quantile(normwt = TRUE)</code> in the Hmisc package, and it
+equals type 7 when the weights are equal.
+Each whisker ends at the most distant observation within 1.5
+interquartile ranges of the box. Points are the observations beyond the
+whiskers, each drawn once. With <code>raw = TRUE</code> the points are all
+observations, with horizontal offsets that carry no information.</p>
+</dd>
+<dt><code>"violin"</code></dt><dd><p>The outline is a Gaussian kernel density estimate with
+the bandwidth of <code>stats::bw.nrd0()</code> or <code>bandwidth</code>, weighted, mirrored
+and scaled so that each violin reaches the same greatest width. Widths
+compare densities within a violin. No median or quartile is drawn.</p>
+</dd>
+<dt><code>"density"</code></dt><dd><p>The line is the same kernel estimate as a probability
+density with unit area over the whole real line, cut at the support.</p>
+</dd>
+<dt><code>"histogram"</code></dt><dd><p>The height of a bar is the sum of the weights in the
+bin, which is the count for equal weights.</p>
+</dd>
+<dt><code>"bar"</code></dt><dd><p>The height of a bar is the weighted mean, from a baseline
+of zero. No interval is drawn.</p>
+</dd>
+</dl>
+
+<p>The quartiles, whisker ends, mean and outliers of each group are returned
+in <code>summary</code> for every type other than the histogram.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>zdistribution(iris$Sepal.Width, "violin", iris$Species, trim = TRUE)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

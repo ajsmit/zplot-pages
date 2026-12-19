@@ -37,7 +37,8 @@ when selecting features. External transformations can discard attributes.
   sha256 = NULL,
   date = NA_character_,
   attribution = NA_character_,
-  units = NULL
+  units = NULL,
+  ...
 )
 </code></pre>
 
@@ -70,6 +71,10 @@ Conflicting declarations cause an error.</p>
 <td>
 <p>Optional raster value units if absent from the file.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -78,7 +83,20 @@ Conflicting declarations cause an error.</p>
 <p>A terra SpatRaster or an sf table with a source record.
 </p>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>## Not run:
+# Needs a local GeoTIFF or GeoPackage file.
+depth &lt;- zmap_data("bathymetry.tif", units = "m", date = "2025",
+                   attribution = "Survey office")
+zmap_sources(depth)
+zgis(depth)
+
+## End(Not run)
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

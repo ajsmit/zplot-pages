@@ -36,7 +36,8 @@ coordinates before interpreting a steeply curved section.
   unit = "",
   observations = NULL,
   ink = "#223646",
-  contours = NULL
+  contours = NULL,
+  ...
 )
 </code></pre>
 
@@ -46,7 +47,7 @@ coordinates before interpreting a steeply curved section.
 <table role = "presentation">
 <tr><td><code id="values">values</code></td>
 <td>
-<p>Numeric array in y, x, z order as in <code>zvolume()</code>, or a
+<p>Numeric array in y, x, z order as in <code>zplot3d::zvolume()</code>, or a
 projected SpatRaster with one band per height or contact. For a line
 of measured profiles supply a height by station matrix, one column
 per path vertex, with heights in z. Leave x and y unset. Sampling is
@@ -125,6 +126,10 @@ units, and optional colour and size (symbol diameter in mm).</p>
 section. Use linear interpolation with continuous variables. The
 lines use the axis ink and leave gaps in missing data.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -133,7 +138,7 @@ lines use the axis ink and leave gaps in missing data.</p>
 <p>An editable <code>zplot()</code> field. The sampling record in <code>data</code> includes matrices of
 sampled x, y and values with rows in ascending height order, the height
 vector, the path distance and the original route. Pass the result to
-<code>zlandscape()</code> as a three-dimensional section.
+<code>zplot3d::zlandscape()</code> as a three-dimensional section.
 </p>
 
 
@@ -141,11 +146,13 @@ vector, the path distance and the original route. Pass the result to
 
 <pre><code class='language-R'>a &lt;- array(seq_len(120), c(4, 6, 5))
 s &lt;- zslice(a, rbind(c(1, 1), c(3, 3), c(6, 4)), n = 51)
-zreference(s, 3) |&gt; zmark(2, 4)
-zfigure(s, zstyle(s, "Graphite"), ncol = 2)
-</code></pre>
+zreference(s, 3) |&gt; zmark(2, 4)</code></pre>
+<figure><a href="../img/reference/zslice-1.png"><img src="../img/reference/zslice-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zslice."></a></figure>
+<pre><code class='language-R'>zfigure(s, zstyle(s, "Graphite"), ncol = 2)</code></pre>
+<figure><a href="../img/reference/zslice-2.png"><img src="../img/reference/zslice-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zslice."></a></figure>
+
 
 </article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

@@ -10,6 +10,13 @@
 
 <p>The central estimate is the weighted median. The limits use the
 inverse weighted empirical distribution at the requested probabilities.
+Each of the three values is the value of the first member, in increasing
+order, at which the cumulative fraction of weight reaches the probability.
+No value is interpolated, so the estimate is <code>stats::quantile()</code> type 1 for
+equal weights and the median of four equally weighted members is the second
+lowest member. The percentile bars of <code>zestimates()</code> use the same
+definition. The box of <code>zdistribution()</code> and the bars of <code>zhalfeye()</code> use
+interpolated quantiles (type 7).
 </p>
 
 
@@ -31,7 +38,7 @@ inverse weighted empirical distribution at the requested probabilities.
 <table role = "presentation">
 <tr><td><code id="x">x</code></td>
 <td>
-<p>Ordered observations, one per row.</p>
+<p>Ordered positions, one per row: numbers, dates or times.</p>
 </td></tr>
 <tr><td><code id="values">values</code></td>
 <td>
@@ -58,16 +65,18 @@ inverse weighted empirical distribution at the requested probabilities.
 
 <h3>Value</h3>
 
-<p>A panel with interval values in summary.
+<p>A panel. <code>summary</code> is a matrix with one row per position in <code>x</code> and
+the columns <code>lower</code>, <code>median</code> and <code>upper</code>, in that order.
 </p>
 
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zensemble(1:4, matrix(1:12, 4))
-</code></pre>
+<pre><code class='language-R'>zensemble(1:4, matrix(1:12, 4))</code></pre>
+<figure><a href="../img/reference/zensemble-1.png"><img src="../img/reference/zensemble-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zensemble."></a></figure>
+
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e047.html">Model spread with missing members</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

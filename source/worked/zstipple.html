@@ -1,0 +1,4 @@
+<pre><code class='language-R'>p &lt;- zplot(volcano, cmap = "forest", label = "Elevation (m)")
+p &lt;- zstipple(p, function(z) z &gt;= 160, "At least 160 m")
+zhatch(p, function(z) z &lt; 110, "Below 110 m", colour = "white", cross = TRUE)</code></pre>
+<figure><a href="../img/reference/zstipple-1.png"><img src="../img/reference/zstipple-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zstipple."></a></figure>

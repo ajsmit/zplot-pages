@@ -26,7 +26,8 @@ Geometry remains unchanged. For polygon simplification see <code>zgeneralise()</
   min_mm2 = 0,
   protect = NULL,
   id = "id",
-  max_scale = NULL
+  max_scale = NULL,
+  ...
 )
 </code></pre>
 
@@ -40,7 +41,9 @@ Geometry remains unchanged. For polygon simplification see <code>zgeneralise()</
 </td></tr>
 <tr><td><code id="scale">scale</code></td>
 <td>
-<p>Positive denominator of the map scale.</p>
+<p>Positive denominator of the map scale in full, e.g. 250000 for
+1:250 000. The editions of <code>zearth_data()</code> are stated in millions, and a
+value of 10, 50 or 110 here gives a warning.</p>
 </td></tr>
 <tr><td><code id="bounds">bounds</code></td>
 <td>
@@ -56,7 +59,9 @@ Geometry remains unchanged. For polygon simplification see <code>zgeneralise()</
 </td></tr>
 <tr><td><code id="protect">protect</code></td>
 <td>
-<p>Optional vector of feature identifiers to retain inside the frame.</p>
+<p>Optional vector of feature identifiers (values of the <code>id</code>
+column) to retain inside the frame. <code>zgeneralise()</code> takes row indices in
+its <code>protect</code>.</p>
 </td></tr>
 <tr><td><code id="id">id</code></td>
 <td>
@@ -69,6 +74,10 @@ appears. Supply a numeric column name or a positive number per row.
 Use Inf for a feature to retain at all scales. Protection overrides
 size and scale thresholds inside the frame.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -77,7 +86,32 @@ size and scale thresholds inside the frame.</p>
 <p>Selected sf rows with a selection report in input order.
 </p>
 
+
+<h3>Examples</h3>
+
+<p>Adapted from the package help for a reproducible example.</p>
+<pre><code class='language-R'># Prepare the data (base R)
+# Simulate a road in OpenStreetMap XML. The positions are illustrative.
+file &lt;- tempfile(fileext = ".osm")
+writeLines(c(
+  '&lt;osm version="0.6" generator="zplot"&gt;',
+  '&lt;node id="1" lat="-33.96" lon="18.37"/&gt;',
+  '&lt;node id="2" lat="-33.95" lon="18.38"/&gt;',
+  '&lt;node id="3" lat="-33.96" lon="18.39"/&gt;',
+  '&lt;way id="4"&gt;&lt;nd ref="1"/&gt;&lt;nd ref="2"/&gt;&lt;nd ref="3"/&gt;',
+  '&lt;tag k="highway" v="secondary"/&gt;&lt;/way&gt;&lt;/osm&gt;'
+), file)
+
+# Select the map data (zplot)
+layers &lt;- zosm(file, c(255000, 265000, 6235000, 6245000),
+               "EPSG:32734", buffer = 500)
+roads &lt;- zfeatures(layers$network, scale = 50000, min_mm = 5)
+attr(roads, "selection")</code></pre>
+<pre class='output'><code>  row       mm mm2 selected   reason
+1   1 57.77335  NA     TRUE retained</code></pre>
+
+
 </article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

@@ -11,14 +11,18 @@
 <p>An edit of a figure, such as <code>zaxes()</code> or <code>zmark()</code>, changes every main view.
 Insets, locators and marginal histograms stay unchanged, although the
 histograms of <code>zjoint()</code> are recalculated when the axes of the scatter plot
-change. Use <code>ztarget()</code> to direct later edits to named views instead. The
-choice stays with the figure until you replace or clear the target.
+change. A recalculated histogram keeps its title, its colours and the marks
+added before recalculation. Use <code>ztarget()</code> to direct later edits to named views instead. The
+choice stays with the figure until you replace or clear the target, whereas
+<code style="white-space: pre;">&#8288;panel =&#8288;</code> in <code>zedit()</code> applies to one call and stores no selection.
+<code>zstyle()</code> is the exception: a style belongs to the page and reaches every
+view unless its <code>panel</code> is given.
 </p>
 
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>ztarget(x, views)
+<pre><code class='language-R'>ztarget(x, views, ...)
 </code></pre>
 
 
@@ -35,6 +39,10 @@ choice stays with the figure until you replace or clear the target.
 <code>zdescribe()</code>. The path of a group selects all of its main views. Use
 <code>NULL</code> to return to all main views.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -48,13 +56,22 @@ choice stays with the figure until you replace or clear the target.
 <h3>Examples</h3>
 
 <pre><code class='language-R'>fig &lt;- zmosaic(zfigure(zplot(1:10), zplot(10:1), ncol = 2), zplot(volcano))
-zdescribe(fig)
-fig &lt;- ztarget(fig, "1/2")
+zdescribe(fig)</code></pre>
+<pre class='output'><code>Figure body: mosaic
+ path role host kind basis    geometry x     y     reference
+ 1/1  main NA   plot inferred line     plain plain none
+ 1/2  main NA   plot inferred line     plain plain none
+ 2    main NA   plot inferred cells    plain plain none
+ support
+ observations
+ observations
+ cells with inferred bounds</code></pre>
+<pre><code class='language-R'>fig &lt;- ztarget(fig, "1/2")
 fig &lt;- zreference(fig, 5)
-fig &lt;- ztarget(fig, NULL)
-</code></pre>
+fig &lt;- ztarget(fig, NULL)</code></pre>
+
 
 </article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

@@ -1,0 +1,8 @@
+<pre><code class='language-R'>ztree(hclust(dist(scale(mtcars[1:8, 1:4]))))</code></pre>
+<figure><a href="../img/reference/ztree-1.png"><img src="../img/reference/ztree-1.png" loading="lazy" alt="Figure 1 drawn by the example code for ztree."></a></figure>
+<pre><code class='language-R'>tree &lt;- list(edge = rbind(c(4, 5), c(4, 3), c(5, 1), c(5, 2)),
+             tip.label = c("A", "B", "C"), edge.length = c(1, 3, 2, 2))
+ztree(tree, units = "changes per 100 sites")</code></pre>
+<figure><a href="../img/reference/ztree-2.png"><img src="../img/reference/ztree-2.png" loading="lazy" alt="Figure 2 drawn by the example code for ztree."></a></figure>
+<pre><code class='language-R'>ztree(tree, type = "chronogram", units = "Ma", calibration = "Simulated ages")</code></pre>
+<figure><a href="../img/reference/ztree-3.png"><img src="../img/reference/ztree-3.png" loading="lazy" alt="Figure 3 drawn by the example code for ztree."></a></figure>

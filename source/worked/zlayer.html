@@ -1,0 +1,7 @@
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
+  p &lt;- zplot(matrix(1:100, 10), coords = list(lat = seq(-37, -36, length.out = 10),
+             lon = seq(174, 175, length.out = 10)), cmap = "forest")
+  sites &lt;- data.frame(lon = c(174.2, 174.7), lat = c(-36.4, -36.8))
+  zlayer(p, sites, source_crs = 4326, label = "Example stations")
+}</code></pre>
+<figure><a href="../img/reference/zlayer-1.png"><img src="../img/reference/zlayer-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zlayer."></a></figure>

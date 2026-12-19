@@ -45,7 +45,8 @@ display with interpolation. Longitude wraps at the grid boundary.
   data = NULL,
   coords = NULL,
   variable = NULL,
-  order = NULL
+  order = NULL,
+  ...
 )
 
 zaction(
@@ -59,17 +60,19 @@ zaction(
   visible = NULL,
   levels = NULL,
   colour = "white",
-  width = 0.8,
+  width = NULL,
   revision = session$revision,
   combine = c("replace", "union", "subtract", "intersect"),
-  mode = c("filter", "highlight")
+  mode = c("filter", "highlight"),
+  width_mm = NULL,
+  ...
 )
 
-zviews(session)
+zviews(session, ...)
 
-zrecipe(session, selections = FALSE)
+zrecipe(session, selections = FALSE, ...)
 
-zexport(session, directory)
+zexport(session, directory, ...)
 </code></pre>
 
 
@@ -124,6 +127,10 @@ Supply original data before filtering or unit conversion.</p>
 <p>Use <code>"panel"</code> to confirm the order of unlabelled arrays when
 source rows or columns were reversed, or <code>"source"</code> for source y, x order.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 <tr><td><code id="session">session</code></td>
 <td>
 <p>A session from zexplore.</p>
@@ -134,7 +141,10 @@ source rows or columns were reversed, or <code>"source"</code> for source y, x o
 polygon with vertex coordinates in x and y, or interval with two time bounds in x.
 Other actions include select, brush, vertex, clear, zoom, reset, layer, contours,
 label or undo. Reset restores the original extent. Undo reverses the
-last edit. Selection changes replace the current selection.</p>
+last edit. Selection changes replace the current selection. Every action
+except undo is recorded in the history, including select, so undo restores
+an earlier selection and <code>zrecipe(selections = TRUE)</code> lists the selection. A zoom or
+reset ends the inspection of a cell, since the cell may leave the view.</p>
 </td></tr>
 <tr><td><code id="x">x</code>, <code id="y">y</code></td>
 <td>
@@ -155,10 +165,15 @@ displacements in millimetres from the original anchor.</p>
 <td>
 <p>New drawing order (one draws first) and visibility.</p>
 </td></tr>
-<tr><td><code id="levels">levels</code>, <code id="colour">colour</code>, <code id="width">width</code></td>
+<tr><td><code id="levels">levels</code>, <code id="colour">colour</code></td>
 <td>
-<p>Contour levels, stroke colour and line width.
-An empty vector of levels removes contours.</p>
+<p>Contour levels and stroke colour. An empty vector of
+levels removes contours.</p>
+</td></tr>
+<tr><td><code id="width">width</code></td>
+<td>
+<p>Earlier name of <code>width_mm</code>, in units of 1/96 inch. The earlier
+name still works, with a warning, so recorded histories replay unchanged.</p>
 </td></tr>
 <tr><td><code id="revision">revision</code></td>
 <td>
@@ -171,6 +186,11 @@ An empty vector of levels removes contours.</p>
 <tr><td><code id="mode">mode</code></td>
 <td>
 <p>Filter summaries or highlight while keeping the full denominator.</p>
+</td></tr>
+<tr><td><code id="width_mm">width_mm</code></td>
+<td>
+<p>Line width of the contours in millimetres, as for
+<code>contour_width_mm</code> in <code>zplot()</code>. The default is 0.21 mm.</p>
 </td></tr>
 <tr><td><code id="selections">selections</code></td>
 <td>
@@ -209,7 +229,7 @@ zrecipe(s, selections = TRUE)
 zexport(s, tempfile())
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

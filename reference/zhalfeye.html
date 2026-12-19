@@ -8,13 +8,20 @@
 
 <h3>Description</h3>
 
-<p>Draw a distribution with central intervals
+<p>The point is the median. The thick bar spans the first and third quartiles
+(the central 50 percent) and the thin bar spans the 2.5th and 97.5th
+percentiles (the central 95 percent). All five are unweighted estimates of
+<code>stats::quantile()</code> (type 7) from the finite values, so the bars describe
+the spread of the sample and are no confidence interval for the median.
+The shape above is a Gaussian kernel density estimate with the bandwidth of
+<code>stats::bw.nrd0()</code>, cut at the padded data range and scaled to a greatest
+height of one.
 </p>
 
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zhalfeye(x, title = NULL, xlab = "", colour = "#147D7B")
+<pre><code class='language-R'>zhalfeye(x, title = NULL, xlab = "", colour = "#147D7B", ...)
 </code></pre>
 
 
@@ -33,6 +40,10 @@
 <td>
 <p>Fill and line colour.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -44,10 +55,11 @@
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zhalfeye(iris$Sepal.Length)
-</code></pre>
+<pre><code class='language-R'>zhalfeye(iris$Sepal.Length)</code></pre>
+<figure><a href="../img/reference/zhalfeye-1.png"><img src="../img/reference/zhalfeye-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zhalfeye."></a></figure>
+
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e026.html">Intervals after transformation</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

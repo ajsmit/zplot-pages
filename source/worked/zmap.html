@@ -1,0 +1,6 @@
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
+  coords &lt;- list(lat = -89:89, lon = -179:179)
+  z &lt;- outer(coords$lat, coords$lon, function(a, b) cos(a*pi/180)*sin(b*pi/180))
+  zmap(z, coords = coords, coast = FALSE, label = "Example field")
+}</code></pre>
+<figure><a href="../img/reference/zmap-1.png"><img src="../img/reference/zmap-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zmap."></a></figure>

@@ -40,7 +40,8 @@ streamline. Distances are measured on the page after projection or zoom.
   colour = "#17394C",
   spacing_mm = 0,
   units = NULL,
-  pole = NULL
+  pole = NULL,
+  ...
 )
 </code></pre>
 
@@ -96,6 +97,10 @@ When supplied, <code>x</code>, <code>y</code> and <code>step</code> are in rotat
 are components along rotated east and north. Tracing uses the rotated
 sphere, and the paths are stored in geographic longitude and latitude.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -113,7 +118,7 @@ p &lt;- zplot(u)
 zstream(p, u, v)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

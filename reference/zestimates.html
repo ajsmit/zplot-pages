@@ -8,11 +8,37 @@
 
 <h3>Description</h3>
 
-<p>Each valid observation contributes its weight to the mean. Percentiles
-describe observed spread (weighted empirical quantiles). Standard errors
-use the effective sample size for independent observations. The bootstrap
-samples whole sites within each group and retains all visits to each site.
+<p>The point of each group is the weighted mean of its valid observations.
+The bar depends on <code>method</code>:
 </p>
+
+<dl>
+<dt><code>"percentile"</code></dt><dd><p>The bar spans the lower and upper percentiles of the
+observations for <code>level</code> (the 2.5th and 97.5th for 0.95). The bar shows
+the spread of the observations and is no confidence interval for the
+mean. Each percentile is the smallest observation at which the
+cumulative fraction of weight reaches the probability (the inverse of
+the weighted empirical distribution, without interpolation, which is
+<code>stats::quantile()</code> type 1 for equal weights). Every limit is therefore
+an observed value, as in <code>zensemble()</code>. The box of <code>zdistribution()</code> and
+the bars of <code>zhalfeye()</code> use interpolated quantiles (type 7), which can
+lie between two observations.</p>
+</dd>
+<dt><code>"se"</code></dt><dd><p>The bar spans the mean plus and minus one standard error,
+which covers about 68 percent under a normal sampling distribution.
+<code>level</code> is unused. The standard error is the weighted standard deviation
+divided by the square root of the effective sample size less one. For
+equal weights this is the sample standard deviation divided by the
+square root of the number of observations. Observations are taken as
+independent. A group with one observation has no bar.</p>
+</dd>
+<dt><code>"bootstrap"</code></dt><dd><p>The bar spans the percentiles for <code>level</code> (type 7) of
+<code>reps</code> bootstrap means. Each draw samples whole sites within the group
+with replacement and keeps all visits to each site. A group with one
+site has no bar.</p>
+</dd>
+</dl>
+
 
 
 <h3>Usage</h3>
@@ -26,7 +52,8 @@ samples whole sites within each group and retains all visits to each site.
   level = 0.95,
   reps = 999,
   seed = 1,
-  title = NULL
+  title = NULL,
+  ...
 )
 </code></pre>
 
@@ -66,6 +93,10 @@ samples whole sites within each group and retains all visits to each site.
 <td>
 <p>Panel heading.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -77,10 +108,11 @@ samples whole sites within each group and retains all visits to each site.
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zestimates(iris$Sepal.Width,iris$Species)
-</code></pre>
+<pre><code class='language-R'>zestimates(iris$Sepal.Width,iris$Species)</code></pre>
+<figure><a href="../img/reference/zestimates-1.png"><img src="../img/reference/zestimates-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zestimates."></a></figure>
+
 
 </article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

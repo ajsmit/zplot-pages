@@ -1,0 +1,9 @@
+<pre><code class='language-R'>monthly &lt;- array(1:24, c(3, 4, 2))
+zplot(monthly, coords = list(lat = 1:3, lon = 10:13, month = 1:2),
+      reduce = list(month = "mean"))</code></pre>
+<figure><a href="../img/reference/zplot_sampling-1.png"><img src="../img/reference/zplot_sampling-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zplot_sampling."></a></figure>
+<pre><code class='language-R'>preview &lt;- zplot_sampling(sample = c(y = 40, x = 30), summary = "mean")
+zplot(volcano, sampling = preview)</code></pre>
+<figure><a href="../img/reference/zplot_sampling-2.png"><img src="../img/reference/zplot_sampling-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zplot_sampling."></a></figure>
+<pre><code class='language-R'>zplot(volcano, sample = 40 * 30, summary = "max")</code></pre>
+<figure><a href="../img/reference/zplot_sampling-3.png"><img src="../img/reference/zplot_sampling-3.png" loading="lazy" alt="Figure 3 drawn by the example code for zplot_sampling."></a></figure>

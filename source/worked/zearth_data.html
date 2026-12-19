@@ -1,0 +1,36 @@
+<p>Adapted from the package help for a reproducible example.</p>
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE) &amp;&amp;
+    requireNamespace("digest", quietly = TRUE)) {
+    cache &lt;- system.file("earth", package = "zplot")
+    if (nzchar(cache) &amp;&amp; file.exists(file.path(cache, "ne_110m_land.zip"))) {
+        land &lt;- zearth_data(layers = "land", cache = cache)
+    }
+}
+land</code></pre>
+<pre class='output'><code>$geometry
+$geometry$land
+Geometry set for 127 features
+Geometry type: POLYGON
+Dimension:     XY
+Bounding box:  xmin: -180 ymin: -90 xmax: 180 ymax: 83.64513
+CRS:           NA
+First 5 geometries:</code></pre>
+<pre class='output'><code>POLYGON ((-59.57209 -80.04018, -59.86585 -80.54...</code></pre>
+<pre class='output'><code>POLYGON ((-159.2082 -79.49706, -161.1276 -79.63...</code></pre>
+<pre class='output'><code>POLYGON ((-45.15476 -78.04707, -43.92083 -78.47...</code></pre>
+<pre class='output'><code>POLYGON ((-121.2115 -73.50099, -119.9189 -73.65...</code></pre>
+<pre class='output'><code>POLYGON ((-125.5596 -73.48135, -124.0319 -73.87...</code></pre>
+<pre class='output'><code>
+
+$sources
+  layer scale version          archive
+1  land   110   4.1.0 ne_110m_land.zip
+                                                            sha256
+1 1926c621afd6ac67c3f36639bb1236134a48d82226dc675d3e3df53d02d2a3de
+                                                                   url storage
+1 https://naturalearth.s3.amazonaws.com/110m_physical/ne_110m_land.zip package
+                                     attribution
+1 Made with Natural Earth (naturalearthdata.com)
+
+attr(,"class")
+[1] "zearth_data"</code></pre>

@@ -1,0 +1,18 @@
+<pre><code class='language-R'>sst &lt;- matrix(1:12, 3)
+m &lt;- zplot(sst, coords = list(lat = c(-14, -16, -18), lon = 11:14))
+zdescribe(m)</code></pre>
+<pre class='output'><code>Figure body: map
+ path role host kind basis    geometry x   y   reference
+ 1    main NA   map  inferred cells    lon lat geographic
+ support
+ cells with inferred bounds</code></pre>
+<pre><code class='language-R'>zdescribe(m)$views[[1]]$provenance$index$lat</code></pre>
+<pre class='output'><code>[1] 3 2 1</code></pre>
+<pre><code class='language-R'>zdescribe(zfigure(m, zplot(1:5), ncol = 2))</code></pre>
+<pre class='output'><code>Figure body: mosaic
+ path role host kind basis    geometry x     y     reference
+ 1    main NA   map  inferred cells    lon   lat   geographic
+ 2    main NA   plot inferred line     plain plain none
+ support
+ cells with inferred bounds
+ observations</code></pre>

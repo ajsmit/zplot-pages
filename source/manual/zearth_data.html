@@ -35,7 +35,8 @@ A prepared object includes the geometry, so redrawing works offline.
   layers = c("land", "rivers", "lakes", "coast"),
   depths = NULL,
   cache = tools::R_user_dir("zplot", "cache"),
-  download = FALSE
+  download = FALSE,
+  ...
 )
 </code></pre>
 
@@ -45,7 +46,10 @@ A prepared object includes the geometry, so redrawing works offline.
 <table role = "presentation">
 <tr><td><code id="scale">scale</code></td>
 <td>
-<p>Map scale denominator in millions. Choose 110, 50 or 10.</p>
+<p>Natural Earth edition, namely the denominator of the map scale
+in millions. Choose 110, 50 or 10, for 1:110 million, 1:50 million or
+1:10 million. <code>zfeatures()</code>, <code>zgeneralise()</code> and <code>zsheet()</code> take the
+denominator in full, so that 110 here is <code>1.1e8</code> in those functions.</p>
 </td></tr>
 <tr><td><code id="layers">layers</code></td>
 <td>
@@ -65,6 +69,10 @@ at 1:10 million only. These are for cartographic context.</p>
 <tr><td><code id="download">download</code></td>
 <td>
 <p>Allow downloading missing files from Natural Earth.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 
@@ -93,7 +101,7 @@ at 1:10 million only. These are for cartographic context.</p>
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

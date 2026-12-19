@@ -38,7 +38,8 @@ Geometry remains unchanged. For polygon simplification see <code>zgeneralise()</
   min_mm2 = 0,
   protect = NULL,
   id = "id",
-  max_scale = NULL
+  max_scale = NULL,
+  ...
 )
 </code></pre>
 
@@ -52,7 +53,9 @@ Geometry remains unchanged. For polygon simplification see <code>zgeneralise()</
 </td></tr>
 <tr><td><code id="scale">scale</code></td>
 <td>
-<p>Positive denominator of the map scale.</p>
+<p>Positive denominator of the map scale in full, e.g. 250000 for
+1:250 000. The editions of <code>zearth_data()</code> are stated in millions, and a
+value of 10, 50 or 110 here gives a warning.</p>
 </td></tr>
 <tr><td><code id="bounds">bounds</code></td>
 <td>
@@ -68,7 +71,9 @@ Geometry remains unchanged. For polygon simplification see <code>zgeneralise()</
 </td></tr>
 <tr><td><code id="protect">protect</code></td>
 <td>
-<p>Optional vector of feature identifiers to retain inside the frame.</p>
+<p>Optional vector of feature identifiers (values of the <code>id</code>
+column) to retain inside the frame. <code>zgeneralise()</code> takes row indices in
+its <code>protect</code>.</p>
 </td></tr>
 <tr><td><code id="id">id</code></td>
 <td>
@@ -81,6 +86,10 @@ appears. Supply a numeric column name or a positive number per row.
 Use Inf for a feature to retain at all scales. Protection overrides
 size and scale thresholds inside the frame.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -89,7 +98,19 @@ size and scale thresholds inside the frame.</p>
 <p>Selected sf rows with a selection report in input order.
 </p>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>## Not run:
+# Needs a regional OpenStreetMap extract. See zosm().
+layers &lt;- zosm("region.osm.pbf", c(255000, 265000, 6235000, 6245000), "EPSG:32734")
+roads &lt;- zfeatures(layers$network, scale = 50000, min_mm = 5)
+attr(roads, "selection")
+
+## End(Not run)
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

@@ -14,9 +14,7 @@ p <- zbasemap(projection = "mercator", extent = c(-66, -46, -9, 4), coast = FALS
     width_mm = c(rivers = .37)
   ) |>
   zsymbol(c(-60.02, -54.71, -48.49, -51.07), c(-3.12, -2.44, -1.46, .03), "station", 2.4, fill = "#B94221") |>
-  znames(labels = c("Manaus", "Santarém", "Belém", "Macapá"),
-    size = 11, offset = matrix(rep(c(0, 5), 4), ncol = 2, byrow = TRUE)
-  ) |>
+  znames(labels = c("Manaus", "Santarém", "Belém", "Macapá"), size = 11, offset = matrix(rep(c(0, 5), 4), ncol = 2, byrow = TRUE)) |>
   zframe(interval = 1, label_interval = 4, width_mm = .8)
 fig <- zfigure(p,
   title = "Waterways of the lower Amazon", font = 12,

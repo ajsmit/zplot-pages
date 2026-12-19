@@ -9,7 +9,7 @@ zbasemap
 zbins
 zborehole
 zbreaks
-zcamera
+zcanvas
 zcartography
 zcells
 zcircle
@@ -48,12 +48,10 @@ zevents
 zexplore
 zexport
 zfacet
-zfault
 zfeatures
 zfigure
 zfit
 zflame
-zflow3d
 zformat
 zfraction
 zframe
@@ -64,6 +62,7 @@ zgroups
 zguide
 zhalfeye
 zhatch
+zimage
 zinset
 zinspect
 zinterrupt
@@ -71,7 +70,6 @@ zinterval
 zisolines
 zjoint
 zlabel
-zlandscape
 zlayer
 zlayout
 zline
@@ -81,7 +79,6 @@ zmap
 zmap_data
 zmap_sources
 zmark
-zmedium
 zmesh
 zmissing
 zmosaic
@@ -90,16 +87,15 @@ znames
 znear
 znetwork
 znorm
-zobjects
 zordination
 zosm
 zoutput
 zoverlap
 zpage
 zpairs
+zpaths
 zpeaks
 zphase
-zpick
 zplate
 zplot
 zplot_annotations
@@ -117,7 +113,6 @@ zreduce
 zreference
 zregrid
 zrelief
-zrelief_key
 zribbon
 zrose
 zrotate
@@ -143,14 +138,12 @@ zstrokes
 zstudio
 zstyle
 zstyles
-zsurface
 zsymbol
 ztags
 ztarget
 zterminals
 zternary
 zterrain
-zterrain_grid
 ztex
 ztexture
 ztransect
@@ -159,6 +152,5 @@ zts
 zupgrade
 zvectors
 zviews
-zvolume
 zwater
 zwrite_gis

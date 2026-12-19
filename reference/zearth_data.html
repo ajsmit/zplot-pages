@@ -23,7 +23,8 @@ A prepared object includes the geometry, so redrawing works offline.
   layers = c("land", "rivers", "lakes", "coast"),
   depths = NULL,
   cache = tools::R_user_dir("zplot", "cache"),
-  download = FALSE
+  download = FALSE,
+  ...
 )
 </code></pre>
 
@@ -33,7 +34,10 @@ A prepared object includes the geometry, so redrawing works offline.
 <table role = "presentation">
 <tr><td><code id="scale">scale</code></td>
 <td>
-<p>Map scale denominator in millions. Choose 110, 50 or 10.</p>
+<p>Natural Earth edition, namely the denominator of the map scale
+in millions. Choose 110, 50 or 10, for 1:110 million, 1:50 million or
+1:10 million. <code>zfeatures()</code>, <code>zgeneralise()</code> and <code>zsheet()</code> take the
+denominator in full, so that 110 here is <code>1.1e8</code> in those functions.</p>
 </td></tr>
 <tr><td><code id="layers">layers</code></td>
 <td>
@@ -54,6 +58,10 @@ at 1:10 million only. These are for cartographic context.</p>
 <td>
 <p>Allow downloading missing files from Natural Earth.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -72,16 +80,45 @@ at 1:10 million only. These are for cartographic context.</p>
 
 <h3>Examples</h3>
 
+<p>Adapted from the package help for a reproducible example.</p>
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE) &amp;&amp;
     requireNamespace("digest", quietly = TRUE)) {
-    cache &lt;- Sys.getenv("ZPLOT_CACHE")
+    cache &lt;- system.file("earth", package = "zplot")
     if (nzchar(cache) &amp;&amp; file.exists(file.path(cache, "ne_110m_land.zip"))) {
         land &lt;- zearth_data(layers = "land", cache = cache)
     }
 }
-</code></pre>
+land</code></pre>
+<pre class='output'><code>$geometry
+$geometry$land
+Geometry set for 127 features
+Geometry type: POLYGON
+Dimension:     XY
+Bounding box:  xmin: -180 ymin: -90 xmax: 180 ymax: 83.64513
+CRS:           NA
+First 5 geometries:</code></pre>
+<pre class='output'><code>POLYGON ((-59.57209 -80.04018, -59.86585 -80.54...</code></pre>
+<pre class='output'><code>POLYGON ((-159.2082 -79.49706, -161.1276 -79.63...</code></pre>
+<pre class='output'><code>POLYGON ((-45.15476 -78.04707, -43.92083 -78.47...</code></pre>
+<pre class='output'><code>POLYGON ((-121.2115 -73.50099, -119.9189 -73.65...</code></pre>
+<pre class='output'><code>POLYGON ((-125.5596 -73.48135, -124.0319 -73.87...</code></pre>
+<pre class='output'><code>
+
+$sources
+  layer scale version          archive
+1  land   110   4.1.0 ne_110m_land.zip
+                                                            sha256
+1 1926c621afd6ac67c3f36639bb1236134a48d82226dc675d3e3df53d02d2a3de
+                                                                   url storage
+1 https://naturalearth.s3.amazonaws.com/110m_physical/ne_110m_land.zip package
+                                     attribution
+1 Made with Natural Earth (naturalearthdata.com)
+
+attr(,"class")
+[1] "zearth_data"</code></pre>
+
 
 <h3>Worked examples</h3><ul><li><a href="../atlas/m02.html">The margins of the Caribbean</a></li><li><a href="../atlas/m04.html">Earthquakes beneath the Fiji region</a></li><li><a href="../atlas/m09.html">The submarine relief of Japan</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

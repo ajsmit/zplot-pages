@@ -34,9 +34,11 @@ the panel. All dimensions refer to the printed figure.
 <pre><code class='language-R'>ztexture(
   kind = c("hatch", "cross", "dots"),
   spacing_mm = 1.4,
-  size_mm = if (kind == "dots") 0.38 else 0.15,
+  size_mm = NULL,
   angle = 45,
-  colour = NULL
+  colour = NULL,
+  width_mm = NULL,
+  ...
 )
 </code></pre>
 
@@ -54,7 +56,8 @@ the panel. All dimensions refer to the printed figure.
 </td></tr>
 <tr><td><code id="size_mm">size_mm</code></td>
 <td>
-<p>Line width or dot diameter in millimetres.</p>
+<p>Dot diameter in millimetres, by default 0.38. <code>zstipple()</code>
+names the same quantity <code>diameter_mm</code>.</p>
 </td></tr>
 <tr><td><code id="angle">angle</code></td>
 <td>
@@ -64,6 +67,16 @@ the panel. All dimensions refer to the printed figure.
 <td>
 <p>Optional ink colour. Set the background with the fill
 argument of <code>zmark()</code>.</p>
+</td></tr>
+<tr><td><code id="width_mm">width_mm</code></td>
+<td>
+<p>Line width in millimetres for hatching, by default 0.15.
+Earlier scripts that give <code>size_mm</code> for lines still run with a warning.
+For lines, <code>size_mm</code> supplied together with <code>width_mm</code> stops.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 
@@ -80,7 +93,7 @@ argument of <code>zmark()</code>.</p>
               pattern = list("hatch", ztexture("dots", angle = 0), "cross"))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

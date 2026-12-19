@@ -18,13 +18,13 @@ separately for each coefficient. Constant columns have undefined correlation.
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zspectrum(x, interval = 1, unit = "day", detrend = TRUE, title = NULL)
+<pre><code class='language-R'>zspectrum(x, interval = 1, unit = "day", detrend = TRUE, title = NULL, ...)
 
-zphase(east, north, title = NULL)
+zphase(east, north, title = NULL, ...)
 
-zcorrelation(x, title = NULL)
+zcorrelation(x, title = NULL, ...)
 
-zdiagnostics(fit)
+zdiagnostics(fit, ...)
 </code></pre>
 
 
@@ -52,6 +52,10 @@ frame with observations in rows for correlations.</p>
 <td>
 <p>Optional heading.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 <tr><td><code id="east">east</code>, <code id="north">north</code></td>
 <td>
 <p>Paired vector components in the same units.</p>
@@ -73,13 +77,17 @@ four-panel figure with internally standardised residuals.
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zspectrum(sin(2*pi*(1:96)/12), unit="hour")
-zphase(c(1,0,-1), c(0,2,1))
-zcorrelation(iris[1:4])
-zdiagnostics(stats::lm(dist ~ speed, data=cars))
-</code></pre>
+<pre><code class='language-R'>zspectrum(sin(2*pi*(1:96)/12), unit="hour")</code></pre>
+<figure><a href="../img/reference/zspectrum-1.png"><img src="../img/reference/zspectrum-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zspectrum."></a></figure>
+<pre><code class='language-R'>zphase(c(1,0,-1), c(0,2,1))</code></pre>
+<figure><a href="../img/reference/zspectrum-2.png"><img src="../img/reference/zspectrum-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zspectrum."></a></figure>
+<pre><code class='language-R'>zcorrelation(iris[1:4])</code></pre>
+<figure><a href="../img/reference/zspectrum-3.png"><img src="../img/reference/zspectrum-3.png" loading="lazy" alt="Figure 3 drawn by the example code for zspectrum."></a></figure>
+<pre><code class='language-R'>zdiagnostics(stats::lm(dist ~ speed, data=cars))</code></pre>
+<figure><a href="../img/reference/zspectrum-4.png"><img src="../img/reference/zspectrum-4.png" loading="lazy" alt="Figure 4 drawn by the example code for zspectrum."></a></figure>
+
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e045.html">A harmonic signal with noise</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

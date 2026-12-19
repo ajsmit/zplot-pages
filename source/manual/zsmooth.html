@@ -34,7 +34,8 @@ A Gaussian window ends at three standard deviations on each axis.
   method = c("gaussian", "mean", "median"),
   units = c("cells", "coordinates"),
   region = NULL,
-  support = 0.5
+  support = 0.5,
+  ...
 )
 </code></pre>
 
@@ -52,7 +53,10 @@ A Gaussian window ends at three standard deviations on each axis.
 </td></tr>
 <tr><td><code id="method">method</code></td>
 <td>
-<p>Filter statistic.</p>
+<p>Filter statistic. The mean and the median use a rectangular
+window that extends <code>width</code> to each side of the centre along each axis,
+so <code>width = 1</code> in cells is the block of 3 by 3 cells. With two widths the
+half-widths along x and y differ.</p>
 </td></tr>
 <tr><td><code id="units">units</code></td>
 <td>
@@ -65,6 +69,10 @@ A Gaussian window ends at three standard deviations on each axis.
 <tr><td><code id="support">support</code></td>
 <td>
 <p>Minimum fraction of window weight with observations.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 
@@ -80,7 +88,7 @@ A Gaussian window ends at three standard deviations on each axis.
 <pre><code class='language-R'>zsmooth(zplot(volcano), width = 2)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

@@ -48,7 +48,8 @@ coordinates before interpreting a steeply curved section.
   unit = "",
   observations = NULL,
   ink = "#223646",
-  contours = NULL
+  contours = NULL,
+  ...
 )
 </code></pre>
 
@@ -58,7 +59,7 @@ coordinates before interpreting a steeply curved section.
 <table role = "presentation">
 <tr><td><code id="values">values</code></td>
 <td>
-<p>Numeric array in y, x, z order as in <code>zvolume()</code>, or a
+<p>Numeric array in y, x, z order as in <code>zplot3d::zvolume()</code>, or a
 projected SpatRaster with one band per height or contact. For a line
 of measured profiles supply a height by station matrix, one column
 per path vertex, with heights in z. Leave x and y unset. Sampling is
@@ -137,6 +138,10 @@ units, and optional colour and size (symbol diameter in mm).</p>
 section. Use linear interpolation with continuous variables. The
 lines use the axis ink and leave gaps in missing data.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -145,7 +150,7 @@ lines use the axis ink and leave gaps in missing data.</p>
 <p>An editable <code>zplot()</code> field. The sampling record in <code>data</code> includes matrices of
 sampled x, y and values with rows in ascending height order, the height
 vector, the path distance and the original route. Pass the result to
-<code>zlandscape()</code> as a three-dimensional section.
+<code>zplot3d::zlandscape()</code> as a three-dimensional section.
 </p>
 
 
@@ -157,7 +162,7 @@ zreference(s, 3) |&gt; zmark(2, 4)
 zfigure(s, zstyle(s, "Graphite"), ncol = 2)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

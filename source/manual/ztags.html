@@ -30,7 +30,7 @@ figure with a single main view needs no letter and is returned unchanged.
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>ztags(x, tags = "a", by = c("view", "group"), format = "(%s)")
+<pre><code class='language-R'>ztags(x, tags = "a", by = c("view", "group"), format = "(%s)", ...)
 </code></pre>
 
 
@@ -56,6 +56,10 @@ namely each figure supplied to <code>zfigure()</code>, <code>zmosaic()</code> or
 <td>
 <p>Pattern containing <code style="white-space: pre;">&#8288;%s&#8288;</code>, such as <code>"(%s)"</code> or <code>"%s."</code>.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -80,7 +84,7 @@ ztags(fig)
 ztags(fig, c("2" = "B"), format = "%s")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

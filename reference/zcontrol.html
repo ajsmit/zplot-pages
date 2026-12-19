@@ -14,7 +14,7 @@
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zcontrol(pixels, world, predict = pixels)
+<pre><code class='language-R'>zcontrol(pixels, world, predict = pixels, ...)
 </code></pre>
 
 
@@ -29,6 +29,10 @@
 <td>
 <p>Image positions to transform.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -41,10 +45,22 @@
 <h3>Examples</h3>
 
 <pre><code class='language-R'>xy &lt;- rbind(c(0, 0), c(1, 0), c(0, 1))
-zcontrol(xy, xy * 10, matrix(c(.5, .1), 1))
-</code></pre>
+zcontrol(xy, xy * 10, matrix(c(.5, .1), 1))</code></pre>
+<pre class='output'><code>     [,1] [,2]
+[1,]    5    1
+attr(,"coefficients")
+           [,1]          [,2]
+x1  1.05604e-15  5.333576e-16
+x2  1.00000e+01 -2.083084e-16
+x3 -3.28020e-16  1.000000e+01
+attr(,"residuals")
+     [,1] [,2]
+[1,]    0    0
+[2,]    0    0
+[3,]    0    0</code></pre>
+
 
 </article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

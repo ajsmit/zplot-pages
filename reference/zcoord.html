@@ -21,7 +21,8 @@ stores can supply the same information through CF coordinate attributes.
   standard_name = NULL,
   positive = NULL,
   bounds = NULL,
-  calendar = NULL
+  calendar = NULL,
+  ...
 )
 </code></pre>
 
@@ -59,6 +60,10 @@ supplied centres may have gaps. Other cells share edges.</p>
 <p>Calendar for numeric time offsets. Model calendars require
 CFtime. Supported names include <code style="white-space: pre;">&#8288;360_day&#8288;</code>, <code>noleap</code> and <code>all_leap</code>.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -71,10 +76,11 @@ CFtime. Supported names include <code style="white-space: pre;">&#8288;360_day&#
 <h3>Examples</h3>
 
 <pre><code class='language-R'>level &lt;- zcoord(c(5, 20, 60), "m", "depth", bounds = c(0, 10, 30, 90))
-zplot(matrix(1:12, 3), coords = list(level = level, lon = 10:13))
-</code></pre>
+zplot(matrix(1:12, 3), coords = list(level = level, lon = 10:13))</code></pre>
+<figure><a href="../img/reference/zcoord-1.png"><img src="../img/reference/zcoord-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zcoord."></a></figure>
+
 
 </article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

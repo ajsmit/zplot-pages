@@ -1,0 +1,5 @@
+<pre><code class='language-R'># Needs downloaded tiles. A 60 km square in UTM zone 34S at 250 m per cell.
+height &lt;- zelevation(c(240000, 300000, 6220000, 6280000), "EPSG:32734",
+                     resolution = 250, zoom = 9, download = TRUE)
+zgis(height)</code></pre>
+<figure><a href="../img/reference/zelevation-1.png"><img src="../img/reference/zelevation-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zelevation."></a></figure>

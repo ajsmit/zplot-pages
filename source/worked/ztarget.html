@@ -1,0 +1,14 @@
+<pre><code class='language-R'>fig &lt;- zmosaic(zfigure(zplot(1:10), zplot(10:1), ncol = 2), zplot(volcano))
+zdescribe(fig)</code></pre>
+<pre class='output'><code>Figure body: mosaic
+ path role host kind basis    geometry x     y     reference
+ 1/1  main NA   plot inferred line     plain plain none
+ 1/2  main NA   plot inferred line     plain plain none
+ 2    main NA   plot inferred cells    plain plain none
+ support
+ observations
+ observations
+ cells with inferred bounds</code></pre>
+<pre><code class='language-R'>fig &lt;- ztarget(fig, "1/2")
+fig &lt;- zreference(fig, 5)
+fig &lt;- ztarget(fig, NULL)</code></pre>

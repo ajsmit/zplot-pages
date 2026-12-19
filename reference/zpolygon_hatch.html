@@ -23,7 +23,8 @@
   spacing_mm = 2.4,
   width_mm = 0.16,
   colour = "#193648",
-  alpha = 1
+  alpha = 1,
+  ...
 )
 </code></pre>
 
@@ -47,6 +48,10 @@
 <td>
 <p>As in <code>zhatch()</code>.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -63,10 +68,11 @@
     ring &lt;- rbind(c(0, 0), c(2, 0), c(1, 2), c(0, 0))
     area &lt;- sf::st_sf(geometry = sf::st_sfc(sf::st_polygon(list(ring)), crs = 4326))
     zpolygon_hatch(p, area, "Survey area")
-}
-</code></pre>
+}</code></pre>
+<figure><a href="../img/reference/zpolygon_hatch-1.png"><img src="../img/reference/zpolygon_hatch-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zpolygon_hatch."></a></figure>
+
 
 </article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

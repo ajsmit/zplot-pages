@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9020
+# zplot version 2.1.0.9032
 # A harmonic signal with noise
 # Can we recover a hidden cycle from a noisy record? We simulate a year of daily
 # data with cycles of 30 and 7 days and then calculate the spectrum. Look for

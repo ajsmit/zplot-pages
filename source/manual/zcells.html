@@ -26,7 +26,7 @@ function processMathHTML() {
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zcells(plot, contours = FALSE)
+<pre><code class='language-R'>zcells(plot, contours = FALSE, ...)
 </code></pre>
 
 
@@ -42,12 +42,24 @@ function processMathHTML() {
 <p>Return contour lines in source coordinates. Lines added
 with <code>zisolines()</code> follow, and a <code>quantity</code> column names each field.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
 <h3>Value</h3>
 
-<p>An sf object in source cell order, with y varying fastest.
+<p>An sf object with one row per cell in the order of the panel,
+namely the order of <code>as.numeric(plot$z)</code>. In a rectangular field the
+vertical coordinate varies fastest and both coordinates increase, also
+where the source stores a coordinate in decreasing order. The cells of a
+mesh from <code>zmesh()</code> keep the order of the supplied values, whatever the
+direction of the coordinates. For a rectangular field from an array, file
+or store, two further columns named after the displayed dimensions, such
+as <code>lon_index</code> and <code>lat_index</code>, give the position of each cell in the
+source, counted from one. Use these columns to join the cells to the source.
 </p>
 
 
@@ -61,7 +73,7 @@ with <code>zisolines()</code> follow, and a <code>quantity</code> column names e
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

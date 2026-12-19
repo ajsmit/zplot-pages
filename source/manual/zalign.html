@@ -29,7 +29,7 @@ Use unprojected fields. Different measurements may occupy the same grid.
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zalign(reference, field, assume_same_crs = FALSE)
+<pre><code class='language-R'>zalign(reference, field, assume_same_crs = FALSE, ...)
 </code></pre>
 
 
@@ -44,6 +44,10 @@ Use unprojected fields. Different measurements may occupy the same grid.
 <td>
 <p>Confirm a common coordinate reference system if
 either field lacks a declaration. For R arrays use the <code>crs</code> attribute.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 
@@ -61,7 +65,7 @@ b &lt;- zplot(volcano, x = "y", y = "x")
 aligned &lt;- zalign(a, b, assume_same_crs = TRUE)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

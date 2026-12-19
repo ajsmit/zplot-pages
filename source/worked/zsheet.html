@@ -1,0 +1,15 @@
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
+    grid &lt;- list(
+        northing = 6200000 + 100 * seq_len(nrow(volcano)),
+        easting = 250000 + 100 * seq_len(ncol(volcano))
+    )
+    p &lt;- zplot(volcano,
+        coords = grid, x = "easting", units = "m",
+        contours = seq(100, 190, 10)
+    ) |&gt; zdeclare(crs = 32734)
+    sheet &lt;- zsheet(zrelief(p, shade = TRUE), "Elevation example")
+    zsave(sheet, tempfile(fileext = ".pdf"), 210, 297)
+}
+
+sheet</code></pre>
+<figure><a href="../img/reference/zsheet-1.png"><img src="../img/reference/zsheet-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zsheet."></a></figure>

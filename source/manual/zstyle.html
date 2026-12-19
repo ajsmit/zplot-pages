@@ -35,7 +35,8 @@ Choose the placement with <code>zformat()</code> and reproduction settings with
   family = NULL,
   font = NULL,
   panel = NULL,
-  strokes = NULL
+  strokes = NULL,
+  ...
 )
 </code></pre>
 
@@ -57,11 +58,17 @@ Choose the placement with <code>zformat()</code> and reproduction settings with
 </td></tr>
 <tr><td><code id="panel">panel</code></td>
 <td>
-<p>Optional panel index for local style, typography and stroke settings.</p>
+<p>Optional panel index for local style, typography and stroke settings.
+Without <code>panel</code>, a style belongs to the page and reaches every view of a
+figure, including the views outside a selection stored by <code>ztarget()</code>.</p>
 </td></tr>
 <tr><td><code id="strokes">strokes</code></td>
 <td>
 <p>A weight name or a specification from <code>zstrokes()</code>.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 
@@ -80,7 +87,7 @@ zsave(p, tempfile(fileext = ".pdf"), format = zformat("A4"),
       output = zoutput(typography = "compact", colour = "monochrome"))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

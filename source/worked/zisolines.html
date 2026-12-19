@@ -1,0 +1,6 @@
+<pre><code class='language-R'>sst &lt;- zplot(volcano, label = "Temperature")
+height &lt;- zplot(t(apply(volcano, 1, rev)), label = "Height", units = "m")
+height |&gt; zisolines(levels = c(120, 140, 160))</code></pre>
+<figure><a href="../img/reference/zisolines-1.png"><img src="../img/reference/zisolines-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zisolines."></a></figure>
+<pre><code class='language-R'>zisolines(sst, height, seq(100, 180, 20))</code></pre>
+<figure><a href="../img/reference/zisolines-2.png"><img src="../img/reference/zisolines-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zisolines."></a></figure>

@@ -86,7 +86,7 @@ def scriptbox(k,script,alt,extra=''):
     if k == 'latex-maths': deps.append('latex2exp')
     req = 'You will also need '+esc(', '.join(deps))+'. ' if deps else ''
     if text.startswith("# Requires zplot "):
-        req = esc(text.splitlines()[0][2:]) + '. Install the development version with <code>remotes::install_github("ajsmit/zplot")</code>. ' + req
+        req = esc(text.splitlines()[0][2:]) + '. See the <a href="@root/design.html#installation">installation instructions</a>. ' + req
     return picture(k,alt)+extra+f'''<div class="tools">{download(path)}{download('img/'+k+'.png','PNG')}</div>
 <details id="code"><summary>Show R code</summary>{code(text)}</details>
 <p class="fine">{req}The script saves the figure in your working directory. See <a href="@root/design.html#installation">installation and optional packages</a>.</p>
@@ -286,7 +286,7 @@ for section,(title,note) in meta.items():
             extra += '<div class="tools">'+links+'</div>'
             extra += '<p>African volumes   /   '+' · '.join('<strong>'+str(i)+'</strong>' if a==k else '<a href="'+a+'.html">'+str(i)+'</a>' for i,a in enumerate(volumes,1))+'</p>'
             extra += markdown(Path('source/'+k+'.md').read_text())
-            extra += '<p>Use <a href="../reference/zmedium.html">zmedium()</a> for translucent volumes, <a href="../reference/zslice.html">zslice()</a> for survey sections and <a href="../reference/zfault.html">zfault()</a> for prescribed displacements. These examples use terra, digest and sf. Relief comes from <a href="https://doi.org/10.25921/fd45-gt74">NOAA ETOPO 2022</a>.</p>'
+            extra += '<p>Use <code>zplot3d::zmedium()</code> for translucent volumes, <a href="../reference/zslice.html">zslice()</a> for survey sections and <code>zplot3d::zfault()</code> for prescribed displacements. These examples use terra, digest and sf. Relief comes from <a href="https://doi.org/10.25921/fd45-gt74">NOAA ETOPO 2022</a>.</p>'
         sections = ['afar-fold', 'rift-dip', 'cape-speed', 'a10-section', 'a10-nutrients', 'benguela-water', 'nyasa-light', 'sofala', 'atlas-light', 'equator-cut']
         if k in sections:
             links = download('print/'+k+'.pdf','A3 study')
@@ -299,7 +299,7 @@ for section,(title,note) in meta.items():
             extra += '<div class="tools">'+links+'</div>'
             extra += '<p>African sections &nbsp; ' + ' &nbsp; / &nbsp; '.join('<strong>'+str(i)+'</strong>' if a==k else '<a href="'+a+'.html">'+str(i)+'</a>' for i,a in enumerate(sections,1))+'</p>'
             extra += markdown(Path('source/'+k+'.md').read_text())
-            extra += '<p>Use <a href="../reference/zplate.html">zplate()</a> for the layout, <a href="../reference/zslice.html">zslice()</a> for volume sections and <a href="../reference/zlandscape.html">zlandscape()</a> for relief. The examples use terra and digest. Referenced lines require sf.</p>'
+            extra += '<p>Use <a href="../reference/zplate.html">zplate()</a> for the layout, <a href="../reference/zslice.html">zslice()</a> for volume sections and <code>zplot3d::zlandscape()</code> for relief. The examples use terra and digest. Referenced lines require sf.</p>'
             if k != 'nyasa-light':
                 extra += '<p>Relief from <a href="https://doi.org/10.25921/fd45-gt74">NOAA ETOPO 2022</a> in Equal Earth centred on 17°E. Measure elevations on the source grid.</p>'
         rift_series = ['rift-valley','afar-light','nyasa','rift-depths','afar-crust']
@@ -370,13 +370,19 @@ for path in Path('source/manual').glob('*.html'):
     if '<h3>Usage</h3>' not in body: continue
     title=re.search('<h2>(.*?)</h2>',body,re.S)[1]
     content=body.split('</h2>',1)[1].split('<hr>')[0]
+    # Show each example with the figures and printed output that source/worked.R collected.
+    worked=Path('source/worked')/path.name
+    if worked.exists(): content=re.sub(r'(<h3>Examples</h3>).*?</pre>',lambda m:m[1]+'\n\n'+worked.read_text(),content,flags=re.S)
     usage=html.unescape(re.sub('<.*?>','',body.split('<h3>Usage</h3>')[1].split('</pre>')[0]))
     for name in re.findall(r'^(z\w+)\(',usage,re.M):
         if name in exports: aliases[name]=(title,content)
 assert set(aliases)==set(exports),set(exports)-set(aliases)
-ref=intro('Reference   /   '+package['version'],'R functions','Use these pages when you know the name of a function and want to check its arguments, default settings or the object that it returns. The package guide explains how the functions work together, with longer examples.')
+ref=intro('Reference   /   '+package['version'],'R functions','Check the arguments and defaults for each zplot function. Worked examples show the R code alongside the resulting figures and printed values. The package guide explains how the functions work together, with longer examples.')
 ref+='<p>See <a href="zformat.html">page and slide sizes</a>, <a href="zproof.html">figure proofs</a>, <a href="zstyles.html">drawing styles</a>, <a href="zoutput.html">output settings</a>, <a href="ztex.html">LaTeX maths</a>, <a href="ztexture.html">patterned fills</a> and <a href="../gallery/marker-joins.html">symbol joins</a>.</p>'
 ref+='<a class="button" href="../guide.html">Open the package guide →</a>'+search([],f'Search all {len(exports)} functions')
+for path in Path("reference").glob("z*.html"):
+    if path.stem not in exports:
+        path.unlink()
 for name in exports:
     title,content=aliases[name]
     related=''
@@ -385,9 +391,8 @@ for name in exports:
         if name in functions(Path(f'code/{key}.R').read_text()):
             sub='atlas' if key.startswith('m') else 'examples'
             related+=f'<li><a href="../{sub}/{key}.html">{esc(e["title"])}</a></li>'
-    if name in ('zbands', 'zclasses', 'zdetail', 'zedit', 'zframe', 'zgroups', 'zinterval', 'zisolines', 'zline', 'zmark', 'znames', 'zprofile', 'zproject', 'ztransect', 'zroute', 'zcircle', 'zsheet', 'zsoundings', 'zsymbol'):
-        minimum = "2.1.0.9032" if name == "zgroups" else "2.1.0.9031"
-        content = f'<p>For the inherited arguments described here, use zplot {minimum} or later. Install the development version with <code>remotes::install_github("ajsmit/zplot")</code>.</p>' + content
+    if name == 'zplot':
+        content += '<h3>Plot and summarise a saved object</h3>' + Path('source/worked/zplot-methods.html').read_text()
     if name == 'zmark' and 'Point marks in a pipe' in content:
         related += '<li><a href="../tutorials/t02.html#panel-colours">Choose a point colour for each transect in Lesson 2</a></li>'
     if name == 'zmark' and 'Point marks in a pipe' not in content:
@@ -466,7 +471,7 @@ guide=guide.replace('<h3 id="fonts-and-tick-marks">','<p><a href="strokes.html">
 toc=''.join(f'<li><a href="#{target}">{name}</a></li>' for target,name in re.findall('<h2 id="(.*?)">(.*?)</h2>',guide))
 guide=guide.replace('<img ','<img loading="lazy" ')
 page('guide.html','Package guide','<article class="paper"><h1>Package guide</h1>'+statement_html+'<details class="toc"><summary>Go to a section</summary><ul>'+toc+'</ul></details>'+guide+'</article>','Reference')
-page('design.html','Design and engineering','<article class="paper">'+markdown(Path('source/design.md').read_text()).replace('</h1>', '</h1>'+statement_html, 1)+'</article>','Design')
+page('design.html','Design and engineering','<article class="paper">'+markdown(Path('source/design.md').read_text().replace('@revision',package['revision'])).replace('</h1>', '</h1>'+statement_html, 1)+'</article>','Design')
 home=f'''<section class="hero"><div>
 <span class="tag">R package &nbsp; / &nbsp; {'Development' if package['version'].count('.') == 3 else 'Version'} {package["version"]}</span>
 <h1>Scientific figures<br><i>from arrays</i></h1>

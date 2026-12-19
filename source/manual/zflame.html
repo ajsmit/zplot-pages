@@ -28,7 +28,14 @@ supplied events. Joined intervals retain the intervening observations.
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zflame(data, window = NULL, title = NULL, markers = TRUE, categories = FALSE)
+<pre><code class='language-R'>zflame(
+  data,
+  window = NULL,
+  title = NULL,
+  markers = TRUE,
+  categories = FALSE,
+  ...
+)
 </code></pre>
 
 
@@ -55,6 +62,10 @@ supplied events. Joined intervals retain the intervening observations.
 <td>
 <p>Use colours for daily event categories 1 to 4.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -73,7 +84,7 @@ e &lt;- data.frame(site = "A", depth = 5, event_no = 1, lon = 2, lat = 2,
 zflame(zevents(e, d, cold = TRUE))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

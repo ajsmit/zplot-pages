@@ -41,7 +41,8 @@ Use <code>residuals(p$model)</code> to examine the residuals.
   group = NULL,
   method = c("lm", "loess"),
   span = 0.75,
-  predictions = NULL
+  predictions = NULL,
+  ...
 )
 </code></pre>
 
@@ -51,7 +52,9 @@ Use <code>residuals(p$model)</code> to examine the residuals.
 <table role = "presentation">
 <tr><td><code id="x">x</code>, <code id="y">y</code></td>
 <td>
-<p>Paired observations. Only complete finite pairs contribute.</p>
+<p>Paired observations. Only complete finite pairs contribute.
+Dates and times in <code>x</code> are fitted as numbers (days or seconds) and drawn
+on a time axis.</p>
 </td></tr>
 <tr><td><code id="interval">interval</code></td>
 <td>
@@ -86,6 +89,10 @@ for a single observation under the linear model.</p>
 <td>
 <p>Optional ordered data frame with x, fit, lwr and upr columns.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -100,7 +107,7 @@ for a single observation under the linear model.</p>
 <pre><code class='language-R'>zfit(cars$speed,cars$dist,xlab="Speed",ylab="Stopping distance")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

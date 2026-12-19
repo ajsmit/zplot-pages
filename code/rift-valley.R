@@ -1,5 +1,6 @@
-# zplot version 2.1.0.9020
+# zplot version 2.1.0.9032
 library(zplot)
+library(zplot3d)
 library(terra)
 library(grid)
 read_grid <- function(name, sha) {

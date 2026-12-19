@@ -1,5 +1,6 @@
-# zplot version 2.1.0.9020
+# zplot version 2.1.0.9032
 library(zplot)
+library(zplot3d)
 library(terra)
 read_grid <- function(name, sha) {
   f <- file.path(Sys.getenv("ROOT","."),"data",paste0(name,".tif"))

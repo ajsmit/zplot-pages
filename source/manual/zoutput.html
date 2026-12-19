@@ -29,7 +29,7 @@ The original colours and measurements remain available for later exports.
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zoutput(typography = NULL, colour = "colour", strokes = NULL)
+<pre><code class='language-R'>zoutput(typography = NULL, colour = "colour", strokes = NULL, ...)
 </code></pre>
 
 
@@ -56,6 +56,10 @@ Check continuous scales and explicit colours separately.</p>
 <p><code>"light"</code>, <code>"standard"</code> or <code>"heavy"</code>. Slides and posters
 default to heavy. Explicit widths in <code>zstrokes()</code> take precedence.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -72,7 +76,7 @@ zsave(p, tempfile(fileext = ".pdf"), format = zformat("A4"),
       output = zoutput(typography = "compact", colour = "monochrome"))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

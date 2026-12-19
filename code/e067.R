@@ -1,9 +1,10 @@
-# zplot version 2.1.0.9020
+# zplot version 2.1.0.9032
 # A surface coloured by slope
 # Here the height of the surface shows the elevation, and its colour shows the
 # slope. We double the vertical scale to make the shape easier to see. Remember
 # to mention this in the caption, because the hill looks steeper than it is.
 library(zplot)
+library(zplot3d)
 h <- volcano[, ncol(volcano):1]
 x <- 10 * (seq_len(ncol(h)) - 1)
 y <- 10 * (seq_len(nrow(h)) - 1)

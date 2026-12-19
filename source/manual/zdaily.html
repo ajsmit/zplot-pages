@@ -28,7 +28,7 @@ within each event. Dates describe the supplied period only.
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zdaily(daily, cold = FALSE, units = "°C")
+<pre><code class='language-R'>zdaily(daily, cold = FALSE, units = "°C", ...)
 </code></pre>
 
 
@@ -42,6 +42,10 @@ within each event. Dates describe the supplied period only.
 <tr><td><code id="cold">cold</code>, <code id="units">units</code></td>
 <td>
 <p>As in <code>zevents()</code>.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 
@@ -61,7 +65,7 @@ d$intensity &lt;- d$temp - d$seas
 events &lt;- zdaily(d, cold = TRUE)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

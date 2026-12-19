@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><title>R: Draw comparable panels for categories</title>
+<!DOCTYPE html><html><head><title>R: Draw comparable panels for categories (superseded)</title>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
@@ -16,12 +16,17 @@ function processMathHTML() {
 
 <table style="width: 100%;"><tr><td>zfacet {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
 
-<h2>Draw comparable panels for categories</h2>
+<h2>Draw comparable panels for categories (superseded)</h2>
 
 <h3>Description</h3>
 
-<p>Factor levels determine facet and legend order. Unobserved levels
-remain visible. Give missing categories explicit names before plotting.
+<p><code>zfacet()</code> is superseded by <code>zplot()</code> with <code>group</code> and <code>layout = "panels"</code>,
+and gives a warning. Use <code>zplot(data, x, y, group = "site", layout = "panels")</code>
+for one panel per category, and <code>group = c("site", "species")</code> for panels by
+the first column with coloured series by the second. In <code>zplot()</code>, <code>share</code>
+replaces <code>scales</code>, <code>colour</code> replaces <code>colours</code>, and <code>inner</code> defaults to
+<code>FALSE</code>. A grid of panels from two columns (<code>by = c(row, column)</code>) and the
+choices <code>scales = "column"</code> and <code>scales = "row"</code> exist in <code>zfacet()</code> alone.
 </p>
 
 
@@ -38,7 +43,8 @@ remain visible. Give missing categories explicit names before plotting.
   ncol = 2,
   scales = c("fixed", "free", "column", "row"),
   collect = FALSE,
-  inner = TRUE
+  inner = TRUE,
+  ...
 )
 </code></pre>
 
@@ -78,7 +84,18 @@ remain visible. Give missing categories explicit names before plotting.
 <td>
 <p>Draw interior tick labels.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
+
+
+<h3>Details</h3>
+
+<p>Factor levels determine facet and legend order. Unobserved levels
+remain visible. Give missing categories explicit names before plotting.
+</p>
 
 
 <h3>Value</h3>
@@ -89,10 +106,14 @@ remain visible. Give missing categories explicit names before plotting.
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zfacet(iris,"Sepal.Length","Sepal.Width","Species")
+<pre><code class='language-R'># Superseded form, which gives a warning:
+suppressWarnings(zfacet(iris, "Sepal.Length", "Sepal.Width", "Species"))
+# Current form:
+zplot(iris, "Sepal.Length", "Sepal.Width", group = "Species", layout = "panels",
+      inner = TRUE)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

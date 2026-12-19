@@ -49,8 +49,10 @@ are stored. Omitted settings keep their usual plotting defaults.
 </td></tr>
 <tr><td><code id="mode">mode</code></td>
 <td>
-<p>Draw series in separate panels (<code>"panels"</code>, the default) or
-on shared axes (<code>"overlay"</code>). The direct form is <code>layout = "overlay"</code>.</p>
+<p>Draw series in separate panels (<code>"panels"</code>) or on one set of
+axes (<code>"overlay"</code>). Sequences in <code>at</code> or <code>index</code> and <code>locations</code> default
+to panels, and <code>group</code> defaults to an overlay. The direct form is
+<code>layout = "overlay"</code>.</p>
 </td></tr>
 <tr><td><code id="ncol">ncol</code></td>
 <td>
@@ -80,9 +82,13 @@ or supply a projected WGS84 <code>zbasemap()</code>.</p>
 </td></tr>
 <tr><td><code id="aspect">aspect</code></td>
 <td>
-<p>For longitude-latitude maps use <code>"auto"</code> for local scaling or
-<code>"equal"</code> for equal lengths per degree. Projected maps always preserve
-equal lengths per projected unit. Other panels fill the available space.</p>
+<p><code>"auto"</code> (the default) or <code>"equal"</code>. With <code>"auto"</code>, a
+longitude-latitude map takes the width of a degree of longitude from its
+central latitude, and a field or series on other coordinates fills the
+available space. With <code>"equal"</code>, one unit has the same length on both
+axes. A longitude-latitude map then has equal lengths per degree, and a
+field on a Cartesian grid, such as distances in km, keeps square cells
+square. Projected maps always preserve equal lengths per projected unit.</p>
 </td></tr>
 </table>
 
@@ -97,10 +103,10 @@ equal lengths per projected unit. Other panels fill the available space.</p>
 
 <pre><code class='language-R'>rows &lt;- zplot_layout(ncol = 1, share = "both")
 zplot(matrix(1:10, 5), coords = list(day = 1:5, site = 1:2),
-      panels_at = list(site = 1:2), layout = rows)
+      index = list(site = 1:2), layout = rows)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html><html><head><title>R: Draw an unframed illustration in a fixed coordinate system</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
+<script>
+const macros = { "\\R": "\\textsf{R}", "\\mbox": "\\text", "\\code": "\\texttt"};
+function processMathHTML() {
+    var l = document.getElementsByClassName('reqn');
+    for (let e of l) { katex.render(e.textContent, e, { throwOnError: false, macros }); }
+    return;
+}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.js"
+    onload="processMathHTML();"></script>
+<link rel="stylesheet" type="text/css" href="R.css">
+</head><body><div class="container"><main>
+
+<table style="width: 100%;"><tr><td>zcanvas {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
+
+<h2>Draw an unframed illustration in a fixed coordinate system</h2>
+
+<h3>Description</h3>
+
+<p>A canvas keeps equal physical scales on its two axes. With fit = &quot;cover&quot;,
+the page trims the source rectangle symmetrically. &quot;contain&quot; keeps all
+the coordinates visible and fills spare space with the background.
+Shapes retain their drawing order and PDF paths remain vector paths.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zcanvas(
+  xlim = c(0, 1),
+  ylim = c(0, 1),
+  background = "white",
+  fit = c("contain", "cover"),
+  ...
+)
+
+zpaths(
+  canvas,
+  x,
+  y,
+  lengths = length(x),
+  parts = rep(1L, length(lengths)),
+  closed = TRUE,
+  colour = NA,
+  fill = "black",
+  width_mm = 0.2,
+  cap = c("butt", "round", "square"),
+  join = c("round", "mitre", "bevel"),
+  ...
+)
+
+zimage(
+  canvas,
+  image,
+  xlim = canvas$data$xlim,
+  ylim = canvas$data$ylim,
+  interpolate = FALSE,
+  crop = c(0, 0, 1, 1),
+  ...
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="xlim">xlim</code>, <code id="ylim">ylim</code></td>
+<td>
+<p>Increasing finite coordinate limits.</p>
+</td></tr>
+<tr><td><code id="background">background</code></td>
+<td>
+<p>Canvas background colour.</p>
+</td></tr>
+<tr><td><code id="fit">fit</code></td>
+<td>
+<p>How to fit the source rectangle to the destination.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
+<tr><td><code id="canvas">canvas</code></td>
+<td>
+<p>A canvas from zcanvas.</p>
+</td></tr>
+<tr><td><code id="x">x</code>, <code id="y">y</code></td>
+<td>
+<p>Finite vertex coordinates in drawing order.</p>
+</td></tr>
+<tr><td><code id="lengths">lengths</code></td>
+<td>
+<p>Vertex count for each subpath.</p>
+</td></tr>
+<tr><td><code id="parts">parts</code></td>
+<td>
+<p>Subpath counts per compound shape, for holes in filled paths.</p>
+</td></tr>
+<tr><td><code id="closed">closed</code></td>
+<td>
+<p>Close and fill each shape. Open paths can have several strokes.</p>
+</td></tr>
+<tr><td><code id="colour">colour</code>, <code id="fill">fill</code></td>
+<td>
+<p>Stroke and fill colours, either one or one per shape.</p>
+</td></tr>
+<tr><td><code id="width_mm">width_mm</code></td>
+<td>
+<p>Stroke width in millimetres. Use colour = NA to omit edges.</p>
+</td></tr>
+<tr><td><code id="cap">cap</code>, <code id="join">join</code></td>
+<td>
+<p>Stroke endpoint and join shapes.</p>
+</td></tr>
+<tr><td><code id="image">image</code></td>
+<td>
+<p>A raster, colour matrix or unannotated landscape from the zplot3d package.
+The first image row is at the top, as in a photograph. A measured matrix
+given to <code>zplot()</code> has its first row at the bottom, so draw measurements
+with <code>zplot()</code> or reverse the rows with <code>m[nrow(m):1, ]</code>.</p>
+</td></tr>
+<tr><td><code id="interpolate">interpolate</code></td>
+<td>
+<p>Interpolate between image pixels on the output device.</p>
+</td></tr>
+<tr><td><code id="crop">crop</code></td>
+<td>
+<p>Left, bottom, right and top of a source window in fractions
+of the image. The selected pixel rectangle fills the destination bounds.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A printable zplot composition for <code>zsave()</code> or <code>zmosaic()</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>p &lt;- zcanvas(c(0, 1), c(0, 1))
+p &lt;- zpaths(p, c(.1, .9, .5), c(.1, .1, .9), fill = "steelblue")
+print(p)
+</code></pre>
+
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+
+</div>
+</body></html>

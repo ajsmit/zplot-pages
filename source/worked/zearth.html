@@ -1,0 +1,13 @@
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE) &amp;&amp; requireNamespace("digest", quietly = TRUE)) {
+    p &lt;- zbasemap(coast = FALSE, graticule = FALSE) |&gt;
+        zearth(layers = c("land", "rivers", "lakes", "borders", "coast"))
+    print(p)
+    zmap_sources(p)[, c("layer", "scale", "version")]
+}</code></pre>
+<figure><a href="../img/reference/zearth-1.png"><img src="../img/reference/zearth-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zearth."></a></figure>
+<pre class='output'><code>    layer scale version
+1    land   110   4.1.0
+2 borders   110   5.1.0
+3  rivers   110   5.0.0
+4   lakes   110   5.0.0
+5   coast   110   4.1.0</code></pre>

@@ -41,7 +41,8 @@ the stored value must then be corrected at the source.
   convention = NULL,
   units = NULL,
   positive = NULL,
-  datum = NULL
+  datum = NULL,
+  ...
 )
 </code></pre>
 
@@ -67,7 +68,8 @@ or a <code>local</code> reference.</p>
 <td>
 <p>Named list describing a survey grid, with <code>origin</code> (text),
 <code>bearing</code> (degrees clockwise from north for the positive y axis) and
-<code>units</code>.</p>
+<code>units</code>. A view takes a <code>crs</code> or a <code>local</code> reference. The second of the
+two stops with a message, in either order.</p>
 </td></tr>
 <tr><td><code id="role">role</code></td>
 <td>
@@ -86,8 +88,15 @@ or a <code>local</code> reference.</p>
 </td></tr>
 <tr><td><code id="units">units</code>, <code id="positive">positive</code>, <code id="datum">datum</code></td>
 <td>
-<p>Field units when absent, vertical direction
-(<code>"up"</code> or <code>"down"</code>) and name of the vertical reference.</p>
+<p>Units of a field, or of the measurement axis
+of a line or scatter series, when absent. The title of the colour bar or
+of the measurement axis then shows the units, unless the title already
+ends with a unit in brackets. Vertical direction (<code>"up"</code> or <code>"down"</code>) and
+name of the vertical reference of a field.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 
@@ -110,7 +119,7 @@ bounds &lt;- zdeclare(bounds, convention = list(interval = "credible", level = 0
 zdescribe(bounds)$views[[1]]$convention$level
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

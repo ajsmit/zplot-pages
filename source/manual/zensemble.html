@@ -22,6 +22,13 @@ function processMathHTML() {
 
 <p>The central estimate is the weighted median. The limits use the
 inverse weighted empirical distribution at the requested probabilities.
+Each of the three values is the value of the first member, in increasing
+order, at which the cumulative fraction of weight reaches the probability.
+No value is interpolated, so the estimate is <code>stats::quantile()</code> type 1 for
+equal weights and the median of four equally weighted members is the second
+lowest member. The percentile bars of <code>zestimates()</code> use the same
+definition. The box of <code>zdistribution()</code> and the bars of <code>zhalfeye()</code> use
+interpolated quantiles (type 7).
 </p>
 
 
@@ -43,7 +50,7 @@ inverse weighted empirical distribution at the requested probabilities.
 <table role = "presentation">
 <tr><td><code id="x">x</code></td>
 <td>
-<p>Ordered observations, one per row.</p>
+<p>Ordered positions, one per row: numbers, dates or times.</p>
 </td></tr>
 <tr><td><code id="values">values</code></td>
 <td>
@@ -70,7 +77,8 @@ inverse weighted empirical distribution at the requested probabilities.
 
 <h3>Value</h3>
 
-<p>A panel with interval values in summary.
+<p>A panel. <code>summary</code> is a matrix with one row per position in <code>x</code> and
+the columns <code>lower</code>, <code>median</code> and <code>upper</code>, in that order.
 </p>
 
 
@@ -79,7 +87,7 @@ inverse weighted empirical distribution at the requested probabilities.
 <pre><code class='language-R'>zensemble(1:4, matrix(1:12, 4))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

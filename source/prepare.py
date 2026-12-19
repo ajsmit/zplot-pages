@@ -67,3 +67,11 @@ for i, lesson in enumerate(json.loads(Path("source/lessons.json").read_text()), 
         if comparisons:
             code += '} else {\n  message("For the extra comparisons, use zplot ' + version + ' linked in Lesson 3.")\n}\n'
     Path(f"code/{key}.R").write_text(version_header(key) + code)
+
+# Scenes now use the companion package. The gallery scripts are maintained in code/.
+scene_call = re.compile(r"\b(?:zcamera|zfault|zflow3d|zlandscape|zmedium|zobjects|zpick|zrelief_key|zsurface|zterrain_grid|zvolume)\s*\(")
+for path in Path("code").glob("*.R"):
+    script = path.read_text()
+    if scene_call.search(script) and "library(zplot3d)" not in script:
+        assert "library(zplot)" in script, path
+        path.write_text(script.replace("library(zplot)", "library(zplot)\nlibrary(zplot3d)", 1))

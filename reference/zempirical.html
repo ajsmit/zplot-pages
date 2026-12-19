@@ -25,7 +25,8 @@ its weight divided by total weight, including for the complement.
   rug = FALSE,
   colours = NULL,
   title = NULL,
-  xlab = ""
+  xlab = "",
+  ...
 )
 </code></pre>
 
@@ -65,6 +66,10 @@ its weight divided by total weight, including for the complement.
 <td>
 <p>Panel title and horizontal label.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -76,10 +81,11 @@ its weight divided by total weight, including for the complement.
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zempirical(iris$Sepal.Length,group=iris$Species,rug=TRUE)
-</code></pre>
+<pre><code class='language-R'>zempirical(iris$Sepal.Length,group=iris$Species,rug=TRUE)</code></pre>
+<figure><a href="../img/reference/zempirical-1.png"><img src="../img/reference/zempirical-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zempirical."></a></figure>
+
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e010.html">An elevation frequency curve</a></li><li><a href="../examples/e021.html">Weighted samples by species</a></li><li><a href="../examples/e022.html">Contributions to a pooled sample</a></li><li><a href="../examples/e098.html">Two measures of spread</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

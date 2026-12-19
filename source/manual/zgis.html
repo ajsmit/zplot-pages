@@ -20,8 +20,9 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>Use a regular SpatRaster, a stars object or a raster file supported by
-GDAL. GeoPackage export stores native cell polygons or contour paths.
+<p>Use <code>zgis()</code> for a raster file supported by GDAL, or to supply a missing
+reference system or missing value code. <code>zplot()</code> and <code>zmap()</code> accept a
+SpatRaster or stars object directly. GeoPackage export stores native cell polygons or contour paths.
 Single-band raster export uses the source grid before display projection.
 </p>
 
@@ -34,7 +35,8 @@ zwrite_gis(
   plot,
   file,
   driver = c("GTiff", "GPKG", "GSAG", "GSBG", "GS7BG"),
-  contours = FALSE
+  contours = FALSE,
+  ...
 )
 </code></pre>
 
@@ -60,7 +62,8 @@ zwrite_gis(
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Arguments to <code>zplot()</code>.</p>
+<p>Arguments to <code>zplot()</code>. Not used in <code>zwrite_gis()</code>, where an unknown
+argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 <tr><td><code id="units">units</code></td>
 <td>
@@ -102,7 +105,7 @@ zwrite_gis(
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

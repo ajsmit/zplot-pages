@@ -44,7 +44,8 @@ valid target fractions before the support test. Apply masks afterwards.
     "mean", "fraction", "coverage"),
   support = 1,
   extrapolate = FALSE,
-  code = NULL
+  code = NULL,
+  ...
 )
 </code></pre>
 
@@ -66,7 +67,10 @@ valid target fractions before the support test. Apply masks afterwards.
 </td></tr>
 <tr><td><code id="spacing">spacing</code>, <code id="origin">origin</code></td>
 <td>
-<p>Alternative spacing and lower edge per axis.</p>
+<p>Alternative cell spacing and lower edge of the target
+grid, in the units of each axis. Give <code>spacing</code> as one positive number
+for both axes, or as two numbers for x then y. Two numbers named <code>x</code> and
+<code>y</code> are matched by name. <code>origin</code> takes two numbers for x then y.</p>
 </td></tr>
 <tr><td><code id="method">method</code></td>
 <td>
@@ -84,6 +88,10 @@ valid target fractions before the support test. Apply masks afterwards.
 <td>
 <p>Class to count for fraction or retain in preference to the mode.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -98,7 +106,7 @@ valid target fractions before the support test. Apply masks afterwards.
 <pre><code class='language-R'>zregrid(zplot(volcano), x = seq(2, 60, 2), method = "bilinear")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

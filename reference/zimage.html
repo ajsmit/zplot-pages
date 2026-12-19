@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>zimage() · zplot</title><link rel="icon" href="../mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
+<body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
+<div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zimage()</h1><p class="lead">Draw an unframed illustration in a fixed coordinate system</p>
+
+<h3>Description</h3>
+
+<p>A canvas keeps equal physical scales on its two axes. With fit = &quot;cover&quot;,
+the page trims the source rectangle symmetrically. &quot;contain&quot; keeps all
+the coordinates visible and fills spare space with the background.
+Shapes retain their drawing order and PDF paths remain vector paths.
+</p>
+
+
+<h3>Usage</h3>
+
+<pre><code class='language-R'>zcanvas(
+  xlim = c(0, 1),
+  ylim = c(0, 1),
+  background = "white",
+  fit = c("contain", "cover"),
+  ...
+)
+
+zpaths(
+  canvas,
+  x,
+  y,
+  lengths = length(x),
+  parts = rep(1L, length(lengths)),
+  closed = TRUE,
+  colour = NA,
+  fill = "black",
+  width_mm = 0.2,
+  cap = c("butt", "round", "square"),
+  join = c("round", "mitre", "bevel"),
+  ...
+)
+
+zimage(
+  canvas,
+  image,
+  xlim = canvas$data$xlim,
+  ylim = canvas$data$ylim,
+  interpolate = FALSE,
+  crop = c(0, 0, 1, 1),
+  ...
+)
+</code></pre>
+
+
+<h3>Arguments</h3>
+
+<table role = "presentation">
+<tr><td><code id="xlim">xlim</code>, <code id="ylim">ylim</code></td>
+<td>
+<p>Increasing finite coordinate limits.</p>
+</td></tr>
+<tr><td><code id="background">background</code></td>
+<td>
+<p>Canvas background colour.</p>
+</td></tr>
+<tr><td><code id="fit">fit</code></td>
+<td>
+<p>How to fit the source rectangle to the destination.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
+<tr><td><code id="canvas">canvas</code></td>
+<td>
+<p>A canvas from zcanvas.</p>
+</td></tr>
+<tr><td><code id="x">x</code>, <code id="y">y</code></td>
+<td>
+<p>Finite vertex coordinates in drawing order.</p>
+</td></tr>
+<tr><td><code id="lengths">lengths</code></td>
+<td>
+<p>Vertex count for each subpath.</p>
+</td></tr>
+<tr><td><code id="parts">parts</code></td>
+<td>
+<p>Subpath counts per compound shape, for holes in filled paths.</p>
+</td></tr>
+<tr><td><code id="closed">closed</code></td>
+<td>
+<p>Close and fill each shape. Open paths can have several strokes.</p>
+</td></tr>
+<tr><td><code id="colour">colour</code>, <code id="fill">fill</code></td>
+<td>
+<p>Stroke and fill colours, either one or one per shape.</p>
+</td></tr>
+<tr><td><code id="width_mm">width_mm</code></td>
+<td>
+<p>Stroke width in millimetres. Use colour = NA to omit edges.</p>
+</td></tr>
+<tr><td><code id="cap">cap</code>, <code id="join">join</code></td>
+<td>
+<p>Stroke endpoint and join shapes.</p>
+</td></tr>
+<tr><td><code id="image">image</code></td>
+<td>
+<p>A raster, colour matrix or unannotated landscape from the zplot3d package.
+The first image row is at the top, as in a photograph. A measured matrix
+given to <code>zplot()</code> has its first row at the bottom, so draw measurements
+with <code>zplot()</code> or reverse the rows with <code>m[nrow(m):1, ]</code>.</p>
+</td></tr>
+<tr><td><code id="interpolate">interpolate</code></td>
+<td>
+<p>Interpolate between image pixels on the output device.</p>
+</td></tr>
+<tr><td><code id="crop">crop</code></td>
+<td>
+<p>Left, bottom, right and top of a source window in fractions
+of the image. The selected pixel rectangle fills the destination bounds.</p>
+</td></tr>
+</table>
+
+
+<h3>Value</h3>
+
+<p>A printable zplot composition for <code>zsave()</code> or <code>zmosaic()</code>.
+</p>
+
+
+<h3>Examples</h3>
+
+<pre><code class='language-R'>p &lt;- zcanvas(c(0, 1), c(0, 1))
+p &lt;- zpaths(p, c(.1, .9, .5), c(.1, .1, .9), fill = "steelblue")
+print(p)</code></pre>
+<figure><a href="../img/reference/zcanvas-1.png"><img src="../img/reference/zcanvas-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zcanvas."></a></figure>
+
+
+</article></main>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
+<a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

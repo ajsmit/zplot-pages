@@ -1,0 +1,10 @@
+<p>Adapted from the package help for a reproducible example.</p>
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE) &amp;&amp;
+    requireNamespace("digest", quietly = TRUE)) {
+    cache &lt;- system.file("earth", package = "zplot")
+    if (nzchar(cache) &amp;&amp; file.exists(file.path(cache, "ne_110m_land.zip"))) {
+        p &lt;- zdetail(zbasemap(coast = FALSE), 100, layers = "land", cache = cache)
+    }
+}
+p</code></pre>
+<figure><a href="../img/reference/zdetail-1.png"><img src="../img/reference/zdetail-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zdetail."></a></figure>

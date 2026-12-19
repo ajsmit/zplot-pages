@@ -51,7 +51,8 @@ between consecutive vertices. Split pole-enclosing polygons in advance.
   formation = NULL,
   generalise_mm = NULL,
   id = NULL,
-  feature = NULL
+  feature = NULL,
+  ...
 )
 </code></pre>
 
@@ -143,7 +144,8 @@ quantity. A named vector of colours defines independent classes.</p>
 </td></tr>
 <tr><td><code id="linetype">linetype</code></td>
 <td>
-<p>Stroke pattern for line features. Choose solid, dashed,
+<p>Stroke pattern for line features, as a name or an R code
+from 1 to 6. Choose solid, dashed,
 dotted, dotdash, longdash or twodash.</p>
 </td></tr>
 <tr><td><code id="formation">formation</code></td>
@@ -166,6 +168,10 @@ with disjoint polygons. For shared contacts use <code>zgeneralise()</code>.</p>
 <td>
 <p>Column of distinct feature identifiers, one per track or feature.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -182,10 +188,11 @@ with disjoint polygons. For shared contacts use <code>zgeneralise()</code>.</p>
              lon = seq(174, 175, length.out = 10)), cmap = "forest")
   sites &lt;- data.frame(lon = c(174.2, 174.7), lat = c(-36.4, -36.8))
   zlayer(p, sites, source_crs = 4326, label = "Example stations")
-}
-</code></pre>
+}</code></pre>
+<figure><a href="../img/reference/zlayer-1.png"><img src="../img/reference/zlayer-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zlayer."></a></figure>
+
 
 <h3>Worked examples</h3><ul><li><a href="../atlas/m04.html">Earthquakes beneath the Fiji region</a></li><li><a href="../gallery/label-placement.html">Inspect label placement on a weather map of Iceland</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

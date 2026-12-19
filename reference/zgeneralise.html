@@ -23,7 +23,8 @@ The input should be a valid non-overlapping coverage in metres.
   protect = integer(),
   min_area = 0,
   scale = NULL,
-  tolerance_mm = NULL
+  tolerance_mm = NULL,
+  ...
 )
 </code></pre>
 
@@ -41,16 +42,26 @@ The input should be a valid non-overlapping coverage in metres.
 </td></tr>
 <tr><td><code id="protect">protect</code></td>
 <td>
-<p>Row indices of features whose outlines must be retained.</p>
+<p>Row indices (positions in <code>data</code>) of features whose outlines
+must be retained. <code>zfeatures()</code> takes feature identifiers in its <code>protect</code>.</p>
 </td></tr>
 <tr><td><code id="min_area">min_area</code></td>
 <td>
-<p>Smaller isolated polygons may be displayed as points.</p>
+<p>Area on the ground in the squared units of the coordinate
+reference system, namely square metres for a coverage in metres. An
+isolated polygon with a smaller area becomes a point. A polygon with an
+area equal to <code>min_area</code> stays a polygon.</p>
 </td></tr>
 <tr><td><code id="scale">scale</code>, <code id="tolerance_mm">tolerance_mm</code></td>
 <td>
 <p>Alternatively specify the map scale denominator
-and tolerance in millimetres on paper. Supply a coverage in metres.</p>
+in full (e.g. 250000 for 1:250 000) and the tolerance in millimetres on
+paper. Supply a coverage in metres. The editions of <code>zearth_data()</code> are
+stated in millions, and a <code>scale</code> of 10, 50 or 110 here gives a warning.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 
@@ -69,9 +80,18 @@ point features if a minimum area was supplied.
     area &lt;- sf::st_sf(geometry = sf::st_sfc(sf::st_polygon(list(ring)), crs = 4326))
     coarse &lt;- zgeneralise(sf::st_transform(area, 3857), 50)
 }
-</code></pre>
+
+coarse</code></pre>
+<pre class='output'><code>Simple feature collection with 1 feature and 0 fields
+Geometry type: POLYGON
+Dimension:     XY
+Bounding box:  xmin: 0 ymin: 0 xmax: 222639 ymax: 222684.2
+Projected CRS: WGS 84 / Pseudo-Mercator
+                        geometry
+1 POLYGON ((0 0, 111319.5 222...</code></pre>
+
 
 </article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

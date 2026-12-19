@@ -23,7 +23,8 @@ Choose the placement with <code>zformat()</code> and reproduction settings with
   family = NULL,
   font = NULL,
   panel = NULL,
-  strokes = NULL
+  strokes = NULL,
+  ...
 )
 </code></pre>
 
@@ -45,11 +46,17 @@ Choose the placement with <code>zformat()</code> and reproduction settings with
 </td></tr>
 <tr><td><code id="panel">panel</code></td>
 <td>
-<p>Optional panel index for local style, typography and stroke settings.</p>
+<p>Optional panel index for local style, typography and stroke settings.
+Without <code>panel</code>, a style belongs to the page and reaches every view of a
+figure, including the views outside a selection stored by <code>ztarget()</code>.</p>
 </td></tr>
 <tr><td><code id="strokes">strokes</code></td>
 <td>
 <p>A weight name or a specification from <code>zstrokes()</code>.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 
@@ -63,12 +70,13 @@ Choose the placement with <code>zformat()</code> and reproduction settings with
 <h3>Examples</h3>
 
 <pre><code class='language-R'>p &lt;- zplot(1:5, style = "Navy")
-zstyle(p, "Crimson")
-zsave(p, tempfile(fileext = ".pdf"), format = zformat("A4"),
-      output = zoutput(typography = "compact", colour = "monochrome"))
-</code></pre>
+zstyle(p, "Crimson")</code></pre>
+<figure><a href="../img/reference/zstyle-1.png"><img src="../img/reference/zstyle-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zstyle."></a></figure>
+<pre><code class='language-R'>zsave(p, tempfile(fileext = ".pdf"), format = zformat("A4"),
+      output = zoutput(typography = "compact", colour = "monochrome"))</code></pre>
+
 
 <h3>Worked examples</h3><ul><li><a href="../gallery/marker-joins.html">Join lines to symbol outlines at two print widths</a></li><li><a href="../strokes.html">Try arrowheads, direction marks and stroke weights</a></li><li><a href="../gallery/stroke-profiles.html">Compare stroke weights on a series and a map</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

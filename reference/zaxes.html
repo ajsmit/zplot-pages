@@ -31,7 +31,8 @@
   xlab = NULL,
   ylab = NULL,
   xminor = NULL,
-  yminor = NULL
+  yminor = NULL,
+  ...
 )
 </code></pre>
 
@@ -45,7 +46,9 @@
 </td></tr>
 <tr><td><code id="x">x</code>, <code id="y">y</code></td>
 <td>
-<p>Optional display limits in data units, in either order.</p>
+<p>Optional display limits in data units. The order given sets the
+direction of the axis, so <code>y = c(200, 0)</code> draws depth increasing downwards
+and <code>y = c(0, 200)</code> draws 0 at the bottom.</p>
 </td></tr>
 <tr><td><code id="xscale">xscale</code>, <code id="yscale">yscale</code></td>
 <td>
@@ -93,6 +96,10 @@ Changing a title leaves the tick labels in place.</p>
 Short ticks follow the axis direction and exclude major tick positions.
 Supply NULL to remove previously specified positions.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -105,10 +112,11 @@ in the original panel. Invalid logarithms interrupt paths.
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>zaxes(zplot(1:100), yscale = "log10")
-</code></pre>
+<pre><code class='language-R'>zaxes(zplot(1:100), yscale = "log10")</code></pre>
+<figure><a href="../img/reference/zaxes-1.png"><img src="../img/reference/zaxes-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zaxes."></a></figure>
+
 
 <h3>Worked examples</h3><ul><li><a href="../gallery/latex-maths.html">Write LaTeX maths in a tidal graph</a></li><li><a href="../gallery/math-labels.html">Set scientific labels and units</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

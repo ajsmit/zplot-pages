@@ -1,9 +1,10 @@
-# zplot version 2.1.0.9020
+# zplot version 2.1.0.9032
 # Occupied volume
 # To estimate a volume, we count the cells above a threshold and multiply by the
 # volume of one cell. The blocks in the figure are the cells that we counted. At
 # a threshold of 0.35, the estimate is 3.2 cubic units.
 library(zplot)
+library(zplot3d)
 u <- seq(-2, 2, length.out = 29)
 r <- outer(u, u, function(y, x) (x - .4 * y)^2 + y^2)
 v <- outer(r, u, function(r, z) exp(-r - 2 * z^2))

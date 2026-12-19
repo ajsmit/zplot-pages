@@ -1,0 +1,7 @@
+<pre><code class='language-R'>m &lt;- zmovie(function(i) zplot(volcano + i), c("Before", "After"))
+zstill(m, 2)</code></pre>
+<figure><a href="../img/reference/zmovie-1.png"><img src="../img/reference/zmovie-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zmovie."></a></figure>
+<pre><code class='language-R'>if (requireNamespace("ragg", quietly = TRUE) &amp;&amp;
+    requireNamespace("digest", quietly = TRUE)) {
+    zanimate(m, tempfile(fileext = ".png"), fps = 2, dpi = 72)
+}</code></pre>

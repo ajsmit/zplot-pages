@@ -26,7 +26,7 @@ function processMathHTML() {
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zeditable(plot)
+<pre><code class='language-R'>zeditable(plot, ...)
 </code></pre>
 
 
@@ -36,6 +36,10 @@ function processMathHTML() {
 <tr><td><code id="plot">plot</code></td>
 <td>
 <p>Rectangular field with native cells or a mesh.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 
@@ -51,7 +55,7 @@ function processMathHTML() {
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) zeditable(zplot(matrix(1:16, 4)))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

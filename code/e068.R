@@ -1,9 +1,10 @@
-# zplot version 2.1.0.9020
+# zplot version 2.1.0.9032
 # Two views of one relief model
 # Part of a three-dimensional surface is always hidden from view. We draw the
 # hill from two opposite directions and keep the vertical scale the same. What
 # can you see in one panel that is hidden in the other?
 library(zplot)
+library(zplot3d)
 h <- volcano[, ncol(volcano):1]
 x <- 10 * (seq_len(ncol(h)) - 1)
 y <- 10 * (seq_len(nrow(h)) - 1)

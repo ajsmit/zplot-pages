@@ -1,10 +1,11 @@
-# zplot version 2.1.0.9020
+# zplot version 2.1.0.9032
 # Surfaces and volumes in three dimensions
 # Six ways to draw data that have a height or a depth. The elevations are the
 # volcano dataset that comes with R, and the mineral grades are simulated.
 
 # Load the package
 library(zplot)
+library(zplot3d)
 
 # ---- Surfaces ----
 

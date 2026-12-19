@@ -20,11 +20,13 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>Components always describe motion towards the destination. Bearings are
-clockwise from north. State with <code>bearing_type</code> whether they describe the
-origin or the destination. Bearings in <code>zbarbs()</code> describe the origin. Barbs
-point into the wind. One pennant represents 50 knots, a full barb 10 and
-a short barb 5. Rounding uses the nearest five knots with ties upwards.
+<p>Components <code>u</code> and <code>v</code> always describe motion towards the destination.
+Bearings are in degrees clockwise from north. In <code>zvectors()</code> a <code>bearing</code>
+is the direction towards which the flow moves (the convention for
+currents), unless <code>bearing_type = "from"</code> is stated. In <code>zbarbs()</code> a
+<code>bearing</code> is the direction from which the wind blows (the convention for
+winds). The two functions therefore draw opposite directions for the same
+<code>bearing</code>.
 </p>
 
 
@@ -48,7 +50,8 @@ a short barb 5. Rounding uses the nearest five knots with ties upwards.
   units = "m/s",
   constant = FALSE,
   key = TRUE,
-  pole = NULL
+  pole = NULL,
+  ...
 )
 
 zbarbs(
@@ -68,7 +71,8 @@ zbarbs(
   hemisphere = NULL,
   variable = FALSE,
   gust = NULL,
-  pole = NULL
+  pole = NULL,
+  ...
 )
 </code></pre>
 
@@ -86,21 +90,31 @@ zbarbs(
 </td></tr>
 <tr><td><code id="x">x</code>, <code id="y">y</code></td>
 <td>
-<p>Station vectors or grid centres, defaulting to the panel axes.</p>
+<p>Station vectors or grid centres, defaulting to the panel axes.
+Components given as field panels use the axes recorded in the panels;
+omit <code>x</code> and <code>y</code> with field panels.</p>
 </td></tr>
 <tr><td><code id="speed">speed</code>, <code id="bearing">bearing</code></td>
 <td>
-<p>Alternative speeds and directions in degrees.</p>
+<p>Alternative to <code>u</code> and <code>v</code>: non-negative speeds and
+compass bearings in degrees clockwise from true north. In <code>zvectors()</code> a bearing is
+the direction towards which the flow moves. In <code>zbarbs()</code> a bearing is
+the direction from which the wind blows. Supply <code>bearing</code> only with
+<code>speed</code>.</p>
 </td></tr>
 <tr><td><code id="bearing_type">bearing_type</code></td>
 <td>
-<p>Use &quot;from&quot; for wind origins and &quot;to&quot; for destinations.
-Arrows show motion in either case. Without this argument, bearings
-in <code>zvectors()</code> describe the destination.</p>
+<p>For <code>zvectors()</code>. Use &quot;from&quot; for bearings that give the
+origin (winds) and &quot;to&quot; for bearings that give the destination. Arrows
+show motion in either case. Without this argument, bearings in
+<code>zvectors()</code> describe the destination.</p>
 </td></tr>
 <tr><td><code id="angle">angle</code></td>
 <td>
-<p>Counterclockwise rotation of grid east from true east in degrees.</p>
+<p>Anticlockwise rotation of grid east from true east in degrees.
+The rotation applies to the components <code>u</code> and <code>v</code> of a rotated grid. A
+non-zero <code>angle</code> together with <code>speed</code> and <code>bearing</code> stops, since a
+bearing already refers to true north.</p>
 </td></tr>
 <tr><td><code id="stagger">stagger</code></td>
 <td>
@@ -112,7 +126,10 @@ in <code>zvectors()</code> describe the destination.</p>
 </td></tr>
 <tr><td><code id="length_mm">length_mm</code>, <code id="spacing_mm">spacing_mm</code></td>
 <td>
-<p>Reference length and minimum spacing on the page.</p>
+<p>Length on the page of the reference arrow or
+of the barb shaft (one positive number in millimetres), and minimum
+distance between neighbouring arrows or barbs (zero or more; zero draws
+every arrow or barb).</p>
 </td></tr>
 <tr><td><code id="colour">colour</code></td>
 <td>
@@ -120,15 +137,16 @@ in <code>zvectors()</code> describe the destination.</p>
 </td></tr>
 <tr><td><code id="units">units</code></td>
 <td>
-<p>Speed units. Barbs accept knots or m/s.</p>
+<p>Speed units. Barbs accept <code>"knots"</code> or <code>"m/s"</code>. See the
+section on units for the default.</p>
 </td></tr>
 <tr><td><code id="constant">constant</code></td>
 <td>
-<p>Use uniform lengths and colour arrows by speed.</p>
+<p>Use uniform lengths and colour arrows by speed. <code>TRUE</code> or <code>FALSE</code>.</p>
 </td></tr>
 <tr><td><code id="key">key</code></td>
 <td>
-<p>Draw the reference arrow.</p>
+<p>Draw the reference arrow. <code>TRUE</code> or <code>FALSE</code>.</p>
 </td></tr>
 <tr><td><code id="pole">pole</code></td>
 <td>
@@ -138,13 +156,21 @@ supplied, <code>x</code> and <code>y</code> are rotated longitude and latitude a
 are components along rotated east and north. Positions and components
 are converted to geographic east and north before projection.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 <tr><td><code id="hemisphere">hemisphere</code></td>
 <td>
-<p>Feather side for winds on a non-geographic diagram.</p>
+<p><code>"north"</code> or <code>"south"</code>, the feather side for winds on a
+panel without a latitude axis. <code>NULL</code>, the default, follows the latitude
+on a map and is northern elsewhere. A stated hemisphere applies to every
+barb.</p>
 </td></tr>
 <tr><td><code id="variable">variable</code></td>
 <td>
-<p>Logical vector for variable direction reports.</p>
+<p><code>TRUE</code> or <code>FALSE</code> for variable direction: one value for
+every report, or one value for each report, without missing values.</p>
 </td></tr>
 <tr><td><code id="gust">gust</code></td>
 <td>
@@ -159,6 +185,35 @@ are converted to geographic east and north before projection.</p>
 </p>
 
 
+<h3>Wind barbs</h3>
+
+<p>The shaft of a barb extends from the station into the wind, towards the
+direction from which the wind blows. One pennant represents 50 knots, a
+full feather 10 and a short feather 5. Rounding uses the nearest five knots
+with ties upwards. A calm is a circle. Feathers and pennants lie at the
+outer end of the shaft and point towards low pressure. In the Northern
+Hemisphere low pressure lies to the left of the direction towards which
+the wind blows, and in the Southern Hemisphere to the right. A westerly
+wind at a northern station has its shaft extending west of the station and
+its feathers pointing north. The same wind at a southern station has
+feathers pointing south. On a map with a latitude axis the side follows
+the sign of each latitude, and the equator takes the northern side.
+Elsewhere the side is northern unless <code>hemisphere = "south"</code>.
+</p>
+
+
+<h3>Units</h3>
+
+<p>Component fields made with <code>zplot()</code> that record units set the speed units
+when <code>units</code> is omitted. A stated <code>units</code> that disagrees with the recorded
+units stops with a message, since neither function converts the
+components. Numbers without recorded units are taken as metres per second
+in <code>zvectors()</code> and as knots in <code>zbarbs()</code> unless <code>units</code> says otherwise.
+<code>zbarbs()</code> converts metres per second to knots before the feathers are
+counted.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>u &lt;- matrix(2, 5, 5)
@@ -168,7 +223,7 @@ zvectors(p, u, v, units = "m/s")
 zbarbs(p, u, v, units = "m/s")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

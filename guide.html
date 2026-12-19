@@ -4,9 +4,9 @@
 <link rel="stylesheet" href="style.css"><script defer src="site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="index.html"><img src="mark.svg" alt="">zplot</a>
 <div class="links"><a href="tutorials/index.html">Tutorials</a><a href="examples/index.html">Examples</a><a href="atlas/index.html">Atlas</a><a href="gallery/index.html">Gallery</a><a href="reference/index.html" aria-current="page">Reference</a><a href="design.html">Design</a></div></nav></header>
-<main><article class="paper"><h1>Package guide</h1><p class="lead">zplot draws scientific figures from labelled arrays and observations. Select a place, time or depth once, then use its coordinates and units to compare maps, sections, profiles and time series. Specify separately how the measurements appear on the page.</p><details class="toc"><summary>Go to a section</summary><ul><li><a href="#start-with-r">Start with R</a></li><li><a href="#four-views-of-ocean-temperature">Four views of ocean temperature</a></li><li><a href="#choose-what-changes">Choose what changes</a></li><li><a href="#add-data-edit-and-compare">Add data, edit and compare</a></li><li><a href="#find-a-plotting-task">Find a plotting task</a></li><li><a href="#publication-widths">Publication widths</a></li><li><a href="#compare-sites-at-several-depths">Compare sites at several depths</a></li><li><a href="#choose-a-height-at-export">Choose a height at export</a></li><li><a href="#check-crowded-ordinations">Check crowded ordinations</a></li><li><a href="#reuse-plot-settings">Reuse plot settings</a></li><li><a href="#drawing-styles">Drawing styles</a></li><li><a href="#output-settings">Output settings</a></li><li><a href="#stroke-weights-for-figures-and-maps">Stroke weights for figures and maps</a></li><li><a href="#latex-maths-patterned-fills-and-symbol-outlines">LaTeX maths, patterned fills and symbol outlines</a></li><li><a href="#describe-the-views-and-their-sources">Describe the views and their sources</a></li><li><a href="#statistical-and-spatial-examples">Statistical and spatial examples</a></li><li><a href="#inspect-a-cell-and-follow-a-transect">Inspect a cell and follow a transect</a></li><li><a href="#scripts-and-figure-extensions">Scripts and figure extensions</a></li><li><a href="#climate-classes-and-sites">Climate classes and sites</a></li><li><a href="#labelled-contours">Labelled contours</a></li><li><a href="#filled-contours">Filled contours</a></li><li><a href="#two-views-of-a-zarr-array">Two views of a Zarr array</a></li><li><a href="#inspect-a-selection-before-plotting">Inspect a selection before plotting</a></li><li><a href="#time-gaps-and-display-interpolation">Time gaps and display interpolation</a></li><li><a href="#stippling-hatching-and-cross-hatching">Stippling, hatching and cross-hatching</a></li><li><a href="#compare-dates-depths-or-ensemble-members">Compare dates, depths or ensemble members</a></li><li><a href="#work-from-a-netcdf-file">Work from a NetCDF file</a></li><li><a href="#pressure-depth-and-model-calendars">Pressure, depth and model calendars</a></li><li><a href="#maps-and-exports">Maps and exports</a></li><li><a href="#optional-packages">Optional packages</a></li><li><a href="#reusable-base-maps">Reusable base maps</a></li><li><a href="#coastlines-stations-and-map-frames">Coastlines, stations and map frames</a></li><li><a href="#topographic-sheets">Topographic sheets</a></li><li><a href="#detailed-maps-on-a4">Detailed maps on A4</a></li><li><a href="#how-data-become-pixels">How data become pixels</a></li><li><a href="#working-with-a-field">Working with a field</a></li><li><a href="#maps-and-sections">Maps and sections</a></li><li><a href="#thermal-events">Thermal events</a></li><li><a href="#community-data-and-statistical-figures">Community data and statistical figures</a></li><li><a href="#moving-scripts-to-version-20">Moving scripts to version 2.0</a></li><li><a href="#control-map-detail-at-print-size">Control map detail at print size</a></li></ul></details><h2 id="start-with-r">Start with R</h2>
+<main><article class="paper"><h1>Package guide</h1><p class="lead">zplot draws scientific figures from labelled arrays and observations. Select a place, time or depth once, then use its coordinates and units to compare maps, sections, profiles and time series. Specify separately how the measurements appear on the page.</p><details class="toc"><summary>Go to a section</summary><ul><li><a href="#start-with-r">Start with R</a></li><li><a href="#four-views-of-ocean-temperature">Four views of ocean temperature</a></li><li><a href="#choose-what-changes">Choose what changes</a></li><li><a href="#prepare-data-then-draw">Prepare data, then draw</a></li><li><a href="#add-data-edit-and-compare">Add data, edit and compare</a></li><li><a href="#find-a-plotting-task">Find a plotting task</a></li><li><a href="#publication-widths">Publication widths</a></li><li><a href="#compare-sites-at-several-depths">Compare sites at several depths</a></li><li><a href="#choose-a-height-at-export">Choose a height at export</a></li><li><a href="#check-crowded-ordinations">Check crowded ordinations</a></li><li><a href="#reuse-plot-settings">Reuse plot settings</a></li><li><a href="#drawing-styles">Drawing styles</a></li><li><a href="#output-settings">Output settings</a></li><li><a href="#stroke-weights-for-figures-and-maps">Stroke weights for figures and maps</a></li><li><a href="#latex-maths-patterned-fills-and-symbol-outlines">LaTeX maths, patterned fills and symbol outlines</a></li><li><a href="#describe-the-views-and-their-sources">Describe the views and their sources</a></li><li><a href="#statistical-and-spatial-examples">Statistical and spatial examples</a></li><li><a href="#inspect-a-cell-and-follow-a-transect">Inspect a cell and follow a transect</a></li><li><a href="#scripts-and-figure-extensions">Scripts and figure extensions</a></li><li><a href="#climate-classes-and-sites">Climate classes and sites</a></li><li><a href="#labelled-contours">Labelled contours</a></li><li><a href="#filled-contours">Filled contours</a></li><li><a href="#two-views-of-a-zarr-array">Two views of a Zarr array</a></li><li><a href="#inspect-a-selection-before-plotting">Inspect a selection before plotting</a></li><li><a href="#time-gaps-and-display-interpolation">Time gaps and display interpolation</a></li><li><a href="#stippling-hatching-and-cross-hatching">Stippling, hatching and cross-hatching</a></li><li><a href="#compare-dates-depths-or-ensemble-members">Compare dates, depths or ensemble members</a></li><li><a href="#work-from-a-netcdf-file">Work from a NetCDF file</a></li><li><a href="#pressure-depth-and-model-calendars">Pressure, depth and model calendars</a></li><li><a href="#maps-and-exports">Maps and exports</a></li><li><a href="#optional-packages">Optional packages</a></li><li><a href="#reusable-base-maps">Reusable base maps</a></li><li><a href="#coastlines-stations-and-map-frames">Coastlines, stations and map frames</a></li><li><a href="#topographic-sheets">Topographic sheets</a></li><li><a href="#detailed-maps-on-a4">Detailed maps on A4</a></li><li><a href="#how-data-become-pixels">How data become pixels</a></li><li><a href="#working-with-a-field">Working with a field</a></li><li><a href="#maps-and-sections">Maps and sections</a></li><li><a href="#thermal-events">Thermal events</a></li><li><a href="#community-data-and-statistical-figures">Community data and statistical figures</a></li><li><a href="#which-functions-will-stay-the-same">Which functions will stay the same</a></li><li><a href="#moving-scripts-to-version-20">Moving scripts to version 2.0</a></li><li><a href="#control-map-detail-at-print-size">Control map detail at print size</a></li></ul></details><h2 id="start-with-r">Start with R</h2>
 <p>If you have a local copy of the repository, run <code>R CMD INSTALL .</code> in a terminal. You will need <strong>Rcpp</strong> and the tools for compiling R packages. If you have access to the private repository, you can also install <strong>zplot</strong> from GitHub.</p>
-<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;ajsmit/zplot&quot;</span>, <span class="at">ref =</span> <span class="st">&quot;v2.1.0.9020&quot;</span>, <span class="at">upgrade =</span> <span class="st">&quot;never&quot;</span>)</span>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;ajsmit/zplot&quot;</span>, <span class="at">ref =</span> <span class="st">&quot;49163426f77107563c212fc5fa1cd8a738d7ba38&quot;</span>, <span class="at">upgrade =</span> <span class="st">&quot;never&quot;</span>)</span>
 <span><span class="fu">library</span>(zplot)</span>
 <span></span>
 <span><span class="fu">zplot</span>(volcano, <span class="at">contours =</span> <span class="fu">c</span>(<span class="dv">120</span>, <span class="dv">150</span>, <span class="dv">180</span>), <span class="at">cmap =</span> <span class="st">&quot;forest&quot;</span>,</span>
@@ -65,8 +65,19 @@
 <p>Cropping leaves all node positions and measurements unchanged. Only nodes on complete triangles determine the colour limits. A node inside a masked hole can remain in the source array without affecting the colours of the surrounding field. For contours of another variable on a different grid, pass the second field to <code>zisolines()</code> on its original coordinates. Combining both grids can isolate each observation between missing neighbours, leaving no continuous path for a contour.</p>
 <h2 id="choose-what-changes">Choose what changes</h2>
 <p>A coordinate selection identifies observations. A mark can reuse that selection, so <code>zmark(field, record)</code> locates the cell that supplied a time series. Use <code>zaxes()</code> to change how values are positioned on an axis. Changing from a linear to a logit axis leaves tick arguments in proportions. A colour key describes the relationship between a measurement and its colour. An axis title or a unit printed on a key does not perform a numerical conversion.</p>
-<p>A panel has its own drawing region. <code>panels_at</code> repeats a selection, <code>zfigure()</code> arranges panels and <code>zmosaic()</code> allocates unequal space. Use <code>zlayout()</code> when a panel spans named positions. For text, distinguish the anchor in data coordinates from displacement on paper. In the book development version (2.1.0.9021), <code>offset_mm = c(0, 3)</code> places a point label 3 mm above its anchor. Existing scripts can use <code>offset = c(0, 3)</code>. For labels on paths the two components denote distance along the path and distance to its left.</p>
+<p>A panel has its own drawing region. A sequence in <code>at</code> or <code>index</code> repeats a selection, <code>zfigure()</code> arranges panels and <code>zmosaic()</code> allocates unequal space. Use <code>zlayout()</code> when a panel spans named positions. For text, distinguish the anchor in data coordinates from displacement on paper. For example, <code>offset_mm = c(0, 3)</code> places a point label 3 mm above its anchor. Existing scripts with <code>offset = c(0, 3)</code> still work. For labels on paths the two components denote distance along the path and distance to its left.</p>
 <p>For a movie, choose which coordinates or measurements vary and which display conventions stay fixed. A moving grid and an individual colour scale require explicit choices. For a line or scatter sequence, specify both ranges with <code>zaxes()</code>. Across frames the samples can change while the bounds, axis transformations and group identities stay fixed. For intermediate divisions on any Cartesian axis, supply <code>xminor</code> or <code>yminor</code> in the original units. The book development version also checks that field interpolation stays consistent when the frame is drawn again. <code>zcompose()</code> provides access to grid for drawings that need separate coordinate systems, including a ruler with data positions along one axis and physical arrow lengths.</p>
+<h2 id="prepare-data-then-draw">Prepare data, then draw</h2>
+<p>Every example in the zplot documentation prepares its data with base R and then draws with zplot, in two separate blocks. The two blocks follow different conventions, so each opens with a comment that names the convention.</p>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># Prepare the data (base R)</span></span>
+<span>d <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;transect.csv&quot;</span>)</span>
+<span>d_sorted <span class="ot">&lt;-</span> d[<span class="fu">order</span>(d<span class="sc">$</span>km), ]</span>
+<span></span>
+<span><span class="co"># Draw the figure (zplot)</span></span>
+<span><span class="fu">zplot</span>(d_sorted, <span class="at">x =</span> <span class="st">&quot;km&quot;</span>, <span class="at">y =</span> <span class="st">&quot;signal&quot;</span>, <span class="at">type =</span> <span class="st">&quot;line&quot;</span>,</span>
+<span>      <span class="at">xlab =</span> <span class="st">&quot;Distance (km)&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Fluorescence (relative units)&quot;</span>)</span></code></pre></div>
+<p>In base R a column is written as <code>d$km</code>. In zplot a column is named in quotes, as in <code>x = "km"</code>, and a bare name such as <code>x = km</code> stops with a message. Keep the data step out of the zplot call, so the table that is drawn has a name you can inspect first.</p>
+<p>The pipe <code>|&gt;</code> belongs to base R (version 4.1 or later) and needs no package. zplot uses the pipe to pass a stored figure to a later edit, as in <code>fig |&gt; zmark(...)</code>. You may prepare data with other packages in your own scripts, since zplot accepts any data frame. The documentation uses base R throughout so that each example runs with zplot alone.</p>
 <h2 id="add-data-edit-and-compare">Add data, edit and compare</h2>
 <p>Define the coordinates when you create a panel. Each later function can use those coordinates, including after you combine panels into a figure. A setting belongs to the object you edit. For instance, set the size and pattern of a point mark once and then change its colour.</p>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>p <span class="ot">&lt;-</span> <span class="fu">zplot</span>(cars, <span class="st">&quot;speed&quot;</span>, <span class="st">&quot;dist&quot;</span>)</span>
@@ -132,7 +143,7 @@
 </tr>
 <tr>
 <td>Facets, small multiples, subplots</td>
-<td>Repeat one selection with <code>panels_at</code> or <code>panels_index</code>. Use <code>locations</code> for paired station coordinates.</td>
+<td>Repeat one selection with a sequence in <code>at</code> or <code>index</code>, as in <code>at = list(time = dates)</code> for three or more dates or <code>at = list(time = list(day1, day2))</code>. Use <code>locations</code> for paired station coordinates. For a table, use <code>group</code> with <code>layout = "panels"</code>.</td>
 </tr>
 <tr>
 <td>Overlay, groups, series</td>
@@ -215,37 +226,40 @@
 <p>The two station records below share an axis title. Matching scales allow the upper panel to omit the repeated day labels. Try changing <code>span</code> to 2 to see the effect of a full page width.</p>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>temperature <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="at">Bay =</span> <span class="fu">c</span>(<span class="dv">17</span>, <span class="dv">18</span>, <span class="dv">19</span>, <span class="dv">21</span>, <span class="dv">20</span>), <span class="at">Cape =</span> <span class="fu">c</span>(<span class="dv">16</span>, <span class="dv">17</span>, <span class="dv">18</span>, <span class="dv">19</span>, <span class="dv">21</span>))</span>
 <span><span class="fu">dimnames</span>(temperature) <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">day =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, <span class="at">site =</span> <span class="fu">c</span>(<span class="st">&quot;Bay&quot;</span>, <span class="st">&quot;Cape&quot;</span>))</span>
-<span>p <span class="ot">&lt;-</span> <span class="fu">zplot</span>(temperature, <span class="at">panels_at =</span> <span class="fu">list</span>(<span class="at">site =</span> <span class="fu">c</span>(<span class="st">&quot;Bay&quot;</span>, <span class="st">&quot;Cape&quot;</span>)),</span>
+<span>p <span class="ot">&lt;-</span> <span class="fu">zplot</span>(temperature, <span class="at">at =</span> <span class="fu">list</span>(<span class="at">site =</span> <span class="fu">list</span>(<span class="st">&quot;Bay&quot;</span>, <span class="st">&quot;Cape&quot;</span>)),</span>
 <span>           <span class="at">ncol =</span> <span class="dv">1</span>, <span class="at">ylab =</span> <span class="st">&quot;Temperature (°C)&quot;</span>) <span class="sc">|&gt;</span> <span class="fu">zreference</span>(<span class="dv">20</span>)</span>
 <span><span class="fu">zsave</span>(p, <span class="st">&quot;stations.png&quot;</span>, <span class="at">format =</span> <span class="fu">zformat</span>(<span class="st">&quot;A4&quot;</span>, <span class="at">span =</span> <span class="dv">1</span>), <span class="at">dpi =</span> <span class="dv">300</span>)</span></code></pre></div>
 <p>To compare arrangements at a given size, use <code>ncol = "auto"</code>. Check the selected row of <code>arrangements</code> to see how many panels fit across the page. The calculation uses the destination fonts and the space left for the data after placing headings, axes and guides.</p>
-<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>records <span class="ot">&lt;-</span> <span class="fu">zplot</span>(temperature, <span class="at">panels_at =</span> <span class="fu">list</span>(<span class="at">site =</span> <span class="fu">c</span>(<span class="st">&quot;Bay&quot;</span>, <span class="st">&quot;Cape&quot;</span>)),</span>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>records <span class="ot">&lt;-</span> <span class="fu">zplot</span>(temperature, <span class="at">at =</span> <span class="fu">list</span>(<span class="at">site =</span> <span class="fu">list</span>(<span class="st">&quot;Bay&quot;</span>, <span class="st">&quot;Cape&quot;</span>)),</span>
 <span>                 <span class="at">ncol =</span> <span class="st">&quot;auto&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Temperature (°C)&quot;</span>)</span>
-<span>proof <span class="ot">&lt;-</span> <span class="fu">zsave</span>(records, <span class="st">&quot;records.png&quot;</span>, <span class="at">width =</span> <span class="dv">176</span>, <span class="at">height =</span> <span class="dv">85</span>,</span>
+<span>proof <span class="ot">&lt;-</span> <span class="fu">zsave</span>(records, <span class="st">&quot;records.png&quot;</span>, <span class="at">width_mm =</span> <span class="dv">176</span>, <span class="at">height_mm =</span> <span class="dv">85</span>,</span>
 <span>               <span class="at">layout_report =</span> <span class="st">&quot;check&quot;</span>)</span>
 <span>proof<span class="sc">$</span>arrangements</span></code></pre></div>
 <p>Before comparing panel sizes, zplot counts overlaps between tick labels and reductions in the type size of headings, axis titles and colour scale titles. Check <code>proof$issues</code> for the extra space needed in millimetres. If a grid of maps leaves unused height, try the selected row’s <code>try_height_mm</code> and check the shorter proof. Check annotation placement in <code>proof$labels</code> after the grid has been selected. A numeric <code>ncol</code> fixes the arrangement across sizes and file formats. Use the same number for PDF and SVG when small differences in font metrics could change the chosen grid. With two panel dimensions, omit <code>ncol</code> to preserve the rows and columns of the comparison.</p>
 <p>For ordinary Cartesian plots, type size varies with panel width. Ordinary points respond to local crowding and the number of visible observations. Measured symbol sizes and explicit choices keep their assigned values. The default gap of 1.8 mm in regular grids excludes space for axes, legends and alignment. Use <code>options(zplot.adaptive = FALSE)</code> for fixed defaults. Maps and mixed layouts have separate spacing rules.</p>
 <p>For crowded ordinations, save with <code>label_report = TRUE</code> to locate omitted names. Try a wider page or prepare an enlarged view of the affected scores. Check the exported figure at publication size.</p>
 <h2 id="compare-sites-at-several-depths">Compare sites at several depths</h2>
-<p>Which site warms first at each depth? In the simulated records below, <code>group</code> identifies the sites and <code>panels_at</code> selects the depths. Both panels use the same axes and one legend. The dimensions can appear in any order as long as the coordinates match the array.</p>
+<p>Which site warms first at each depth? In the simulated records below, <code>group</code> identifies the sites and a list of two depths in <code>at</code> selects the panels. Both panels use the same axes and one legend. The dimensions can appear in any order as long as the coordinates match the array.</p>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>coords <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">day =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="at">site =</span> <span class="fu">c</span>(<span class="st">&quot;Bay&quot;</span>, <span class="st">&quot;Cape&quot;</span>), <span class="at">depth =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">55</span>))</span>
 <span>temp <span class="ot">&lt;-</span> <span class="fu">array</span>(<span class="fu">c</span>(<span class="dv">17</span>, <span class="dv">18</span>, <span class="dv">20</span>, <span class="dv">21</span>, <span class="dv">20</span>, <span class="dv">19</span>, <span class="dv">16</span>, <span class="dv">16</span>, <span class="dv">17</span>, <span class="dv">19</span>, <span class="dv">21</span>, <span class="dv">20</span>,</span>
 <span>                <span class="dv">15</span>, <span class="dv">15</span>, <span class="dv">15</span>, <span class="dv">16</span>, <span class="dv">17</span>, <span class="dv">17</span>, <span class="dv">15</span>, <span class="dv">15</span>, <span class="dv">16</span>, <span class="dv">17</span>, <span class="dv">17</span>, <span class="dv">16</span>),</span>
 <span>              <span class="at">dim =</span> <span class="fu">lengths</span>(coords))</span>
 <span>fig <span class="ot">&lt;-</span> <span class="fu">zplot</span>(temp, <span class="at">coords =</span> coords, <span class="at">group =</span> <span class="st">&quot;site&quot;</span>,</span>
-<span>             <span class="at">panels_at =</span> <span class="fu">list</span>(<span class="at">depth =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">55</span>)), <span class="at">ncol =</span> <span class="st">&quot;auto&quot;</span>,</span>
+<span>             <span class="at">at =</span> <span class="fu">list</span>(<span class="at">depth =</span> <span class="fu">list</span>(<span class="dv">5</span>, <span class="dv">55</span>)), <span class="at">ncol =</span> <span class="st">&quot;auto&quot;</span>,</span>
 <span>             <span class="at">titles =</span> <span class="fu">c</span>(<span class="st">&quot;5 m&quot;</span>, <span class="st">&quot;55 m&quot;</span>), <span class="at">ylab =</span> <span class="st">&quot;Temperature (°C)&quot;</span>)</span>
 <span>fig</span>
 <span>proof <span class="ot">&lt;-</span> <span class="fu">zsave</span>(fig, <span class="st">&quot;depths.pdf&quot;</span>, <span class="dv">176</span>, <span class="dv">91</span>, <span class="at">layout_report =</span> <span class="st">&quot;check&quot;</span>)</span>
 <span>proof<span class="sc">$</span>guides</span></code></pre></div>
 <p>Use <code>share = "auto"</code> to keep each panel’s range and collect matching guides. For maps, a shared colour bar requires the same quantity, units, colour limits and colour rules. To combine compatible field ranges deliberately, use <code>share = TRUE</code>. The <a href="gallery/depth-records.html">NetCDF and Zarr example</a> compares monthly records at two depths and maps temperature in January and July.</p>
+<p>A table has one row per observation, so its categories come from a column. Name the column in <code>group</code> and add <code>layout = "panels"</code> for one panel per category. Two column names give panels by the first column and coloured series by the second, with one legend.</p>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">zplot</span>(CO2, <span class="st">&quot;conc&quot;</span>, <span class="st">&quot;uptake&quot;</span>, <span class="at">group =</span> <span class="fu">c</span>(<span class="st">&quot;Type&quot;</span>, <span class="st">&quot;Treatment&quot;</span>), <span class="at">layout =</span> <span class="st">&quot;panels&quot;</span>)</span></code></pre></div>
+<p>Without <code>layout</code>, one column in <code>group</code> draws every category on one set of axes. A grid of panels from two columns still needs <code>zfacet()</code>, which now gives a warning.</p>
 <p>When you combine panels with <code>zfigure(..., share = "auto")</code>, zplot checks colour bars and group legends separately within each grid. If a panel differs, the guides of that type stay separate. Look in <code>proof$guides$reason</code> for the first difference. Recheck the figure after changing a scale or editing a symbol.</p>
 <h2 id="choose-a-height-at-export">Choose a height at export</h2>
 <p>A fixed map scale can leave space above and below a row of maps. At a given width, <code>height = "auto"</code> first tests the normal height. Where a shorter page could preserve the plotting area, zplot measures a second proof on the same device. The report includes rejected options. A numeric height fixes the page size.</p>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>maps <span class="ot">&lt;-</span> <span class="fu">zplot</span>(volcano, <span class="at">aspect =</span> <span class="st">&quot;equal&quot;</span>, <span class="at">units =</span> <span class="st">&quot;m&quot;</span>, <span class="at">label =</span> <span class="st">&quot;Elevation&quot;</span>)</span>
 <span>pair <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(maps, maps, <span class="at">nrow =</span> <span class="dv">1</span>, <span class="at">share =</span> <span class="st">&quot;auto&quot;</span>)</span>
-<span>proof <span class="ot">&lt;-</span> <span class="fu">zsave</span>(pair, <span class="st">&quot;elevation.pdf&quot;</span>, <span class="at">width =</span> <span class="dv">85</span>, <span class="at">height =</span> <span class="st">&quot;auto&quot;</span>,</span>
+<span>proof <span class="ot">&lt;-</span> <span class="fu">zsave</span>(pair, <span class="st">&quot;elevation.pdf&quot;</span>, <span class="at">width_mm =</span> <span class="dv">85</span>, <span class="at">height_mm =</span> <span class="st">&quot;auto&quot;</span>,</span>
 <span>               <span class="at">layout_report =</span> <span class="st">&quot;check&quot;</span>)</span>
 <span>proof<span class="sc">$</span>heights</span></code></pre></div>
 <p>Use <code>ncol = "auto"</code> for a free grid, or specify either the number of columns or the number of occupied rows. The last row can be incomplete. Each trial uses the destination fonts. If two panels in a narrow row leave too little space for coordinate labels, check the same figure at two columns on the page. A shorter export cannot increase the horizontal space for labels.</p>
@@ -387,7 +401,7 @@
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>p <span class="ot">&lt;-</span> <span class="fu">zplot</span>(volcano, <span class="at">strokes =</span> <span class="fu">zstrokes</span>(<span class="at">head =</span> <span class="st">&quot;curved&quot;</span>))</span>
 <span><span class="fu">zmark</span>(p, <span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">16</span>, <span class="dv">22</span>, <span class="dv">48</span>), <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">42</span>, <span class="dv">56</span>, <span class="dv">69</span>), <span class="st">&quot;line&quot;</span>,</span>
 <span>      <span class="at">arrow_at =</span> <span class="fu">c</span>(<span class="fl">.25</span>, <span class="fl">.75</span>), <span class="at">colour =</span> <span class="st">&quot;white&quot;</span>)</span></code></pre></div>
-<p>For a label along a path, add <code>text = "Survey line"</code> to the line mark. Letters run from left to right or from bottom to top on a vertical path. With <code>just = c("left", "bottom")</code> the text starts at the left end of the longest visible stretch, above the line. Use <code>offset = c(3, 1)</code> to move 3 mm along the line and 1 mm to the left of the direction of the text. Use <code>lty = 0</code> to draw only the lettering.</p>
+<p>For a label along a path, add <code>text = "Survey line"</code> to the line mark. Letters run from left to right or from bottom to top on a vertical path. With <code>just = c("left", "bottom")</code> the text starts at the left end of the longest visible stretch, above the line. Use <code>offset_mm = c(3, 1)</code> to move 3 mm along the line and 1 mm to the left of the direction of the text. Use <code>linetype = 0</code> to draw only the lettering.</p>
 <p>For a dissolved oxygen transect, use <code>text = zlabel("O_2", "mg L^-1")</code>. A plotmath expression can include a fraction such as <code>expression("Velocity" ~ frac(Q, A))</code>. The letters turn along the path, while the numerator and denominator turn together. Choose one colour and face for the expression. Check <code>proof$labels</code> for labels omitted on short paths.</p>
 <p><img loading="lazy" src="img/arrow-shapes.png" alt="Four arrowhead shapes at the ends of straight lines and along curves, with light, standard and heavy strokes" /></p>
 <p>Choose <code>"open"</code> for straight wings or <code>"curved"</code> for flared wings. The filled shapes are <code>"stealth"</code> and <code>"triangle"</code>. Set <code>head</code> in <code>zstrokes()</code> for the whole panel or in <code>zmark()</code> for one path. The <a href="gallery/arrow-shapes.html">arrowhead comparison</a> uses the same paths at each weight.</p>
@@ -470,7 +484,7 @@
 <p>Each view has a path. In a mosaic, <code>"1/2"</code> is the second panel of the first group. <code>ztarget()</code> directs later edits to the views you name, and <code>ztags()</code> letters the main results in page order. A locator map or a marginal histogram supports another view and receives no letter.</p>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>page <span class="ot">&lt;-</span> <span class="fu">zmosaic</span>(fig, <span class="fu">zjoint</span>(cars<span class="sc">$</span>speed, cars<span class="sc">$</span>dist, <span class="at">xlab =</span> <span class="st">&quot;Speed&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Distance&quot;</span>),</span>
 <span>                <span class="at">ncol =</span> <span class="dv">1</span>)</span>
-<span>page <span class="ot">&lt;-</span> <span class="fu">zreference</span>(<span class="fu">ztarget</span>(page, <span class="st">&quot;1/2&quot;</span>), <span class="dv">20</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span>
+<span>page <span class="ot">&lt;-</span> <span class="fu">zreference</span>(<span class="fu">ztarget</span>(page, <span class="st">&quot;1/2&quot;</span>), <span class="dv">20</span>, <span class="at">linetype =</span> <span class="dv">2</span>)</span>
 <span>page <span class="ot">&lt;-</span> <span class="fu">ztags</span>(<span class="fu">ztarget</span>(page, <span class="cn">NULL</span>))</span></code></pre></div>
 <h3 id="compare-fields-in-different-units">Compare fields in different units</h3>
 <p>Two maps can share a colour bar only when the quantity and the units agree. Convert one of the fields first. zplot changes the units in the title and records the conversion in the description of the panel.</p>
@@ -504,10 +518,10 @@
 <span>b <span class="ot">&lt;-</span> <span class="fu">zfit</span>(iris<span class="sc">$</span>Petal.Length, iris<span class="sc">$</span>Petal.Width, <span class="at">interval =</span> <span class="st">&quot;prediction&quot;</span>)</span>
 <span>c <span class="ot">&lt;-</span> <span class="fu">zhalfeye</span>(iris<span class="sc">$</span>Petal.Length)</span>
 <span><span class="fu">zsave</span>(<span class="fu">zlayout</span>(<span class="fu">c</span>(<span class="st">&quot;AA&quot;</span>, <span class="st">&quot;BC&quot;</span>), <span class="at">A =</span> a, <span class="at">B =</span> b, <span class="at">C =</span> c),</span>
-<span>      <span class="st">&quot;iris.pdf&quot;</span>, <span class="at">width =</span> <span class="dv">180</span>, <span class="at">height =</span> <span class="dv">155</span>)</span></code></pre></div>
+<span>      <span class="st">&quot;iris.pdf&quot;</span>, <span class="at">width_mm =</span> <span class="dv">180</span>, <span class="at">height_mm =</span> <span class="dv">155</span>)</span></code></pre></div>
 <p>Each empirical curve ends at one. If you also want to show how much each group contributes to the total weight, use <code>pooled = TRUE</code>. The fitted line is an ordinary least squares regression. Choose <code>"confidence"</code> to show the uncertainty in the estimated mean, or <code>"prediction"</code> to show where a single new observation may fall if the assumptions of the model are correct.</p>
 <p>To keep group colours consistent when a subset omits a station, use a factor with the full set of station levels or supply a named colour for each station. Character labels sort alphabetically, so <code>St10</code> precedes <code>St2</code>. A grouped histogram uses the same breaks for all groups. Inspect <code>p$summary$count</code> for the total weight in each interval and group.</p>
-<p>Missing values affect these figures in different ways. <code>zjoint()</code> uses only complete pairs, so the marginal histograms and the scatter plot have the same observations. <code>zpairs()</code> selects the complete pairs separately for each scatter plot. <code>zfacet()</code> keeps a panel for a group that has no observations. Use <code>zreduce()</code> when you want the number of observations as well as the mean or sum in each bin. <code>zcluster()</code> reorders a matrix and keeps the original row and column numbers.</p>
+<p>Missing values affect these figures in different ways. <code>zjoint()</code> uses only complete pairs, so the marginal histograms and the scatter plot have the same observations. <code>zpairs()</code> selects the complete pairs separately for each scatter plot. <code>zplot()</code> with <code>group</code> and <code>layout = "panels"</code> keeps a panel for a factor level that has no observations. Use <code>zreduce()</code> when you want the number of observations as well as the mean or sum in each bin. <code>zcluster()</code> reorders a matrix and keeps the original row and column numbers.</p>
 <h3 id="compare-a-sequence-of-fields">Compare a sequence of fields</h3>
 <p><img loading="lazy" src="img/rain.png" alt="Simulated rainfall with a fixed scale. Stippling marks daily totals above 60 mm." /></p>
 <p>To make an animation, we write a function that returns one frame. The function can read a single date from a NetCDF file or a delayed <strong>rzarr</strong> variable, so the entire dataset does not have to be in memory. <strong>zplot</strong> first goes through all the frames to check the grid and find a common colour range. Do not change the data file until the export is complete. If a day is missing, return a field of missing values on the same grid.</p>
@@ -521,26 +535,12 @@
 <span><span class="fu">zstill</span>(movie, <span class="dv">3</span>)</span>
 <span><span class="fu">zanimate</span>(movie, <span class="st">&quot;godas.png&quot;</span>, <span class="at">fps =</span> <span class="dv">3</span>)</span></code></pre></div>
 <p>You need <strong>ragg</strong> and <strong>digest</strong> to save an animated PNG. If a viewer does not support animation, it shows the first frame. The colour limits and the grid are fixed by default. Set <code>rescale = TRUE</code> in <code>zmovie()</code> if you want the limits to change, or <code>moving = TRUE</code> if the grid moves, and the figure will state your choice. For a nonlinear colour scale, apply <code>znorm()</code> to each panel before you make the movie. A logarithmic scale needs positive observations and limits. Interpolation always uses the original units.</p>
-<h3 id="inspect-terrain-and-subsurface-data">Inspect terrain and subsurface data</h3>
-<p><img loading="lazy" src="img/scenes.png" alt="Draped and wireframe views of Maunga Whau, simulated grade slices, blocks, an isosurface and sample points with two boreholes" /></p>
-<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>terrain <span class="ot">&lt;-</span> <span class="fu">zsurface</span>(volcano, <span class="at">x =</span> <span class="dv">10</span> <span class="sc">*</span> <span class="fu">seq_len</span>(<span class="fu">ncol</span>(volcano)),</span>
-<span>                    <span class="at">y =</span> <span class="dv">10</span> <span class="sc">*</span> <span class="fu">seq_len</span>(<span class="fu">nrow</span>(volcano)), <span class="at">label =</span> <span class="st">&quot;Elevation (m)&quot;</span>)</span>
-<span>terrain <span class="ot">&lt;-</span> <span class="fu">zcamera</span>(terrain, <span class="at">azimuth =</span> <span class="dv">180</span>, <span class="at">elevation =</span> <span class="dv">90</span>)</span>
-<span><span class="fu">zpick</span>(terrain, <span class="fl">.5</span>, <span class="fl">.5</span>)</span></code></pre></div>
-<p>All three axes must use the same unit of distance, so convert longitude and latitude to projected coordinates first. <code>zsurface()</code> takes a matrix with the dimensions in <em>y</em>, <em>x</em> order, and the colours may show a different variable from the height. <code>zvolume()</code> takes an array in <em>y</em>, <em>x</em>, <em>z</em> order with increasing coordinates. The third coordinate is assumed to be depth and increases downwards. For elevations, set <code>down = FALSE</code>. If your dataset is large, select a region before you draw a surface. The block view accepts up to 200,000 occupied cells.</p>
-<p>When a ship samples water at uneven depth intervals, choose the slice by index and print the corresponding depth with <code>locate = TRUE</code>. A numeric array uses indices unless you supply coordinates. A slab retains the original coordinates and units.</p>
-<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>v <span class="ot">&lt;-</span> <span class="fu">array</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">60</span>, <span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">4</span>))</span>
-<span>p <span class="ot">&lt;-</span> <span class="fu">zvolume</span>(v, <span class="at">z =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">20</span>, <span class="dv">40</span>), <span class="at">slices =</span> <span class="fu">list</span>(<span class="at">z =</span> <span class="dv">3</span>), <span class="at">locate =</span> <span class="cn">TRUE</span>)</span>
-<span>p <span class="sc">|&gt;</span> <span class="fu">zcamera</span>(<span class="dv">35</span>, <span class="dv">20</span>, <span class="at">fit =</span> <span class="st">&quot;orbit&quot;</span>, <span class="at">axes =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span> <span class="fu">zcamera</span>(<span class="dv">75</span>)</span></code></pre></div>
-<p>The second call changes only the azimuth. With <code>fit = "orbit"</code>, the scale stays fixed as the camera turns. For interactive control, pass a three-dimensional array or a slab to <code>zstudio()</code> and use the sliders to inspect the value at the intersection of the planes.</p>
-<p>With <code>axes = TRUE</code>, the tick values stay in the original coordinates when you exaggerate height. A labelled slab supplies the names and units. For a plain array, you can set all three labels with <code>axes = c("East (m)", "North (m)", "Depth (m)")</code>. Use <code>zstudio(p)</code> to rotate a scene, zoom or switch between orthographic and perspective views.</p>
-<p>By default, parallel lines stay parallel. To show perspective, set <code>distance</code> in scene units after vertical exaggeration. For a 100 m cube centred on the origin, <code>zcamera(p, distance = 300, fit = 180)</code> shows a width of 180 m through the centre. Set <code>target</code> to aim at a particular location in the original coordinates. <code>zpick()</code> returns the original coordinates in either projection.</p>
-<p><code>zobjects()</code> can colour each vertex independently or wrap an image around triangles. Supply <code>texture</code> as an RGB array in row, column, channel order with values between zero and one. Give each vertex one row of <code>uv</code>, with (0, 0) at the lower left and (1, 1) at the upper right. Duplicate vertices where the image wraps. For a repeating texture, use <code>wrap = TRUE</code> and give each repetition one unit along either image axis. To vary the light across a texture, supply a grey colour for each vertex. White leaves the original image unchanged. The colours describe the surface appearance. A pick still returns the original position and the interpolated measurement.</p>
-<p>For a volume of cell codes, <code>zvolume(a, type = "blocks", texture = img)</code> applies the image to every visible face. To select one tile per code from a two by two image, add <code>uv = list(grid = c(2, 2), tiles = matrix(1:4))</code>. The four tiles run down columns. Picking a block returns its original code.</p>
-<p>Choose <code>type = "maximum"</code> to locate the largest value along each line of sight. With <code>type = "absorption"</code>, each cell contributes according to its value and the distance travelled through the cell. The coefficient controls the appearance of the figure. A pixel combines several measurements, so use a slice or a maximum for <code>zpick()</code>.</p>
+<h3 id="surfaces-volumes-and-landscapes">Surfaces, volumes and landscapes</h3>
+<p>The companion package <strong>zplot3d</strong> draws surfaces, volumes, shaded landscapes, faults and flow paths. Load the package with <code>library(zplot3d)</code>, which also loads <strong>zplot</strong>. A 3D view keeps the source coordinates, units and vertical direction, and <code>zfigure()</code>, <code>zplate()</code>, <code>zsave()</code> and <code>zdescribe()</code> treat the view as another panel. Pair each view with a map or section from <strong>zplot</strong>, because perspective and lighting make distances and colours harder to compare.</p>
+<p>Sections and slabs need only <strong>zplot</strong>.</p>
 <h3 id="follow-a-current-through-a-volume">Follow a current through a volume</h3>
 <p>Select a time before loading the field. With a NetCDF file or a local Zarr store, use <code>zslab(path, "thetao", index = list(time = 9))</code> for a variable with dimensions <code>x</code>, <code>y</code>, <code>z</code> and <code>time</code>. Use <code>axes</code> to specify other names. For a named R array, omit the variable name. The returned order is y, x, z.</p>
-<p>With the development source, inspect <code>attr(v, "zplot_grid")</code> on a slab named <code>v</code>. A slab retains its coordinates. Both <code>zmedium()</code> and <code>zslice()</code> convert positive-down depths to negative heights. Give raw arrays increasing heights or name the depth dimension when using <code>zslab()</code>. Index axes describe positions in an array. Physical unit labels and inclined sections require coordinates. Use projected metres for terrain. A distance measured in projected grid kilometres can differ from the geodesic distance.</p>
+<p>With the development source, inspect <code>attr(v, "zplot_grid")</code> on a slab named <code>v</code>. A slab retains its coordinates. <code>zslice()</code> converts positive-down depths to negative heights, as does <code>zmedium()</code> in <strong>zplot3d</strong>. Give raw arrays increasing heights or name the depth dimension when using <code>zslab()</code>. Index axes describe positions in an array. Physical unit labels and inclined sections require coordinates. Use projected metres for terrain. A distance measured in projected grid kilometres can differ from the geodesic distance.</p>
 <p>Use <code>ztransect()</code> to retain individual casts, their spacing and bottom depths. Use <code>zslice()</code> for a regularly sampled cut through a volume, <code>zprofile()</code> for a terrain surface and <code>zsection()</code> for boreholes. The same x and y table can define each route on the same projected grid. Check the direction before interpreting offsets or dip.</p>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>file <span class="ot">&lt;-</span> rzarr<span class="sc">::</span><span class="fu">zarr_example_netcdf</span>(<span class="st">&quot;profiles&quot;</span>)</span>
 <span>map <span class="ot">&lt;-</span> <span class="fu">zplot</span>(file, <span class="at">variable =</span> <span class="st">&quot;temperature&quot;</span>, <span class="at">index =</span> <span class="fu">list</span>(<span class="at">time =</span> <span class="dv">1</span>, <span class="at">depth =</span> <span class="dv">1</span>))</span>
@@ -555,8 +555,7 @@
 <span>report[<span class="fu">c</span>(<span class="st">&quot;status&quot;</span>, <span class="st">&quot;unchecked&quot;</span>, <span class="st">&quot;placement&quot;</span>, <span class="st">&quot;scales&quot;</span>, <span class="st">&quot;issues&quot;</span>)]</span></code></pre></div>
 <p>Triangles identify clipped ends of a continuous colour bar. The counts refer to finite samples on the field grid, before interpolation to device pixels. Interpolated samples along a section cannot estimate a fraction of ocean volume. The placement report separates the fraction of a sheet occupied by the figure from the fraction of the figure occupied by panel frames. For a scene, <code>report$scales</code> counts values from every part drawn with the shared scale. A vertex used by several triangles may contribute several times. The scene report records the image frame and the positions of axis labels, ticks and slice labels. A checked layout can still have omissions in <code>report$issues</code>. Inspect custom drawings and the spacing between labels and data at publication size. Compare the surface and vertical sections in the <a href="gallery/agulhas-ring.html">Agulhas ring example</a>.</p>
 <p>The <a href="https://ajsmit.github.io/zplot-pages/gallery/agulhas-ring.html">Agulhas example</a> uses one temperature field for the 12 °C surface and its section. The section moves with the ring. The camera and colour limits remain fixed.</p>
-<p>With <code>zflow3d()</code>, supply velocity components in the coordinates of the grid. A streamline uses one velocity field. A particle path uses velocities that vary with time. Start with a step short enough to cross only a fraction of a cell and repeat with half the step to check the path. Missing observations can shorten a path. For coverage and spread, pass <code>zspread()</code> a function that loads one member at a time and inspect the count alongside the standard deviation. Variation between dates and disagreement between models describe different sources of variation.</p>
-<p>When surfaces overlap, <strong>zplot</strong> draws the one that is nearest to the viewer at every pixel. <code>zpick()</code> returns the surface that you see at a position in the square image, where the position is measured from the lower left corner. Lighting makes some parts of a surface brighter than others, so leave it off if people need to match the colours to the key. The <a href="gallery/scenes.html">gallery script</a> shows how to add boreholes to a set of sample points.</p>
+<p>For coverage and spread, pass <code>zspread()</code> a function that loads one member at a time and inspect the count alongside the standard deviation. Variation between dates and disagreement between models describe different sources of variation.</p>
 <h3 id="compare-distances-on-a-projected-map">Compare distances on a projected map</h3>
 <p><img loading="lazy" src="img/routes.png" alt="Geodesic across the Pacific and 850 km circles at five latitudes" /></p>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">zbasemap</span>() <span class="sc">|&gt;</span></span>
@@ -576,7 +575,7 @@
 <span>s <span class="ot">&lt;-</span> <span class="fu">zaction</span>(s, <span class="st">&quot;vertex&quot;</span>, <span class="at">x =</span> <span class="dv">1</span>, <span class="at">y =</span> <span class="dv">2</span>)</span>
 <span>s <span class="ot">&lt;-</span> <span class="fu">zaction</span>(s, <span class="st">&quot;vertex&quot;</span>, <span class="at">x =</span> <span class="dv">5</span>, <span class="at">y =</span> <span class="dv">3</span>)</span>
 <span>s<span class="sc">$</span>inspection</span>
-<span><span class="fu">zsave</span>(<span class="fu">zviews</span>(s), <span class="st">&quot;section.pdf&quot;</span>, <span class="at">width =</span> <span class="dv">190</span>, <span class="at">height =</span> <span class="dv">145</span>)</span></code></pre></div>
+<span><span class="fu">zsave</span>(<span class="fu">zviews</span>(s), <span class="st">&quot;section.pdf&quot;</span>, <span class="at">width_mm =</span> <span class="dv">190</span>, <span class="at">height_mm =</span> <span class="dv">145</span>)</span></code></pre></div>
 <p>To summarise an area, choose <strong>Select region</strong> and click on two opposite corners. The charts then show the mean of all the cells with centres inside the rectangle. If the cells differ in size, supply a matrix of cell areas as <code>weights</code> in <code>zexplore()</code> to calculate area-weighted means. Each mean is calculated from the measurements that are available at that time or depth.</p>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>region <span class="ot">&lt;-</span> <span class="fu">zaction</span>(s, <span class="st">&quot;brush&quot;</span>, <span class="at">x =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>))</span>
 <span>region<span class="sc">$</span>region<span class="sc">$</span>series  <span class="co"># Mean, contributing cells and total weight by year</span></span>
@@ -655,7 +654,7 @@
 <span>fig <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(day, section, <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">share =</span> <span class="cn">TRUE</span>,</span>
 <span>               <span class="at">title =</span> <span class="st">&quot;Angola–Benguela front&quot;</span>)</span>
 <span>fig</span>
-<span><span class="fu">zsave</span>(fig, <span class="st">&quot;front.pdf&quot;</span>, <span class="at">width =</span> <span class="dv">210</span>, <span class="at">height =</span> <span class="dv">130</span>)</span></code></pre></div>
+<span><span class="fu">zsave</span>(fig, <span class="st">&quot;front.pdf&quot;</span>, <span class="at">width_mm =</span> <span class="dv">210</span>, <span class="at">height_mm =</span> <span class="dv">130</span>)</span></code></pre></div>
 <p><img loading="lazy" src="img/ocean.png" alt="An OSTIA map and latitude–time section with a shared scale and the 20 degree Celsius isotherm" /></p>
 <p>There are two ways to select data. Use <code>at</code> when you know the coordinate and <code>index</code> when you know the position, counting from one. When you supply a range, both ends are included. A range of longitudes runs to the east, so <code>c(350, 10)</code> crosses Greenwich. If your site is not exactly on the grid, <code>at = list(lon = znear(11.48, 0.02))</code> accepts the nearest longitude within 0.02°. If two longitudes are equally near, you must choose one yourself. The data may be a path to a local Zarr directory with the name of a variable, a delayed calculation, or an <strong>rzarr</strong> variable that is already in memory.</p>
 <h2 id="inspect-a-selection-before-plotting">Inspect a selection before plotting</h2>
@@ -697,13 +696,13 @@
 <p>The patterns are drawn beneath the contours, in the order in which you add them to the figure. A mask can be true, false or unknown, and only the true cells receive marks. Cells with a missing measurement are left unmarked by default. To mark missing data, use <code>zhatch(field, is.na, "Missing measurement", include_missing = TRUE)</code>.</p>
 <h2 id="compare-dates-depths-or-ensemble-members">Compare dates, depths or ensemble members</h2>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>dates <span class="ot">&lt;-</span> <span class="fu">as.Date</span>(<span class="fu">c</span>(<span class="st">&quot;2019-11-01&quot;</span>, <span class="st">&quot;2019-11-15&quot;</span>, <span class="st">&quot;2019-11-30&quot;</span>))</span>
-<span>fig <span class="ot">&lt;-</span> <span class="fu">zplot</span>(sst, <span class="at">panels_at =</span> <span class="fu">list</span>(<span class="at">time =</span> dates), <span class="at">ncol =</span> <span class="dv">3</span>,</span>
-<span>               <span class="at">at =</span> <span class="fu">list</span>(<span class="at">lon =</span> <span class="fu">c</span>(<span class="fl">10.5</span>, <span class="fl">13.5</span>), <span class="at">lat =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">18.5</span>, <span class="sc">-</span><span class="fl">15.5</span>)),</span>
+<span>fig <span class="ot">&lt;-</span> <span class="fu">zplot</span>(sst, <span class="at">ncol =</span> <span class="dv">3</span>,</span>
+<span>               <span class="at">at =</span> <span class="fu">list</span>(<span class="at">time =</span> dates, <span class="at">lon =</span> <span class="fu">c</span>(<span class="fl">10.5</span>, <span class="fl">13.5</span>), <span class="at">lat =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">18.5</span>, <span class="sc">-</span><span class="fl">15.5</span>)),</span>
 <span>               <span class="at">titles =</span> <span class="fu">c</span>(<span class="st">&quot;1 November&quot;</span>, <span class="st">&quot;15 November&quot;</span>, <span class="st">&quot;30 November&quot;</span>),</span>
 <span>               <span class="at">cmap =</span> <span class="st">&quot;thermal&quot;</span>, <span class="at">contours =</span> <span class="dv">20</span>, <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">16</span>, <span class="dv">28</span>))</span>
 <span>fig</span></code></pre></div>
 <p><img loading="lazy" src="img/sequence.png" alt="Daily OSTIA sea surface temperature at the Angola–Benguela front on three dates in November 2019" /></p>
-<p>Use <code>panels_at</code> to draw one panel for each date in the order you specify. With <code>at = list(time = range(dates))</code> you select all dates in the interval. Use <code>index = list(time = 3)</code> for the third date alone. With <code>panels_index = list(time = c(3, 1))</code> you draw the third date and then the first. The panels have the same colour scale. A date without any measurements keeps its place, and its scale comes from the other panels. Set <code>share = FALSE</code> if you want a separate scale for each panel, and supply <code>limits</code> if one of these panels is empty.</p>
+<p>Three or more values in <code>at</code>, such as <code>at = list(time = dates)</code>, draw one panel for each date in the order you specify. A vector of two values is a range, so <code>at = list(time = range(dates))</code> selects all dates in the interval. Write <code>at = list(time = list(first, last))</code> or <code>as.list()</code> to compare two dates. Use <code>index = list(time = 3)</code> for the third date alone. With <code>index = list(time = c(3, 1))</code> you draw the third date and then the first. The panels have the same colour scale. A date without any measurements keeps its place, and its scale comes from the other panels. Set <code>share = FALSE</code> if you want a separate scale for each panel, and supply <code>limits</code> if one of these panels is empty.</p>
 <p>To add a station record to the three maps, pass the figure and the time series to <code>zfigure()</code>. The maps occupy the first three positions in a two-by-two grid and share one colour bar. The station record occupies the lower right. To keep all three maps in one row above the time series, use <code>zmosaic(fig, station, ncol = 1)</code>.</p>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>station <span class="ot">&lt;-</span> <span class="fu">zplot</span>(sst, <span class="at">at =</span> <span class="fu">list</span>(<span class="at">lon =</span> <span class="fu">znear</span>(<span class="fl">11.025</span>, <span class="fl">0.001</span>),</span>
 <span>                               <span class="at">lat =</span> <span class="fu">znear</span>(<span class="sc">-</span><span class="fl">17.025</span>, <span class="fl">0.001</span>)),</span>
@@ -714,8 +713,8 @@
 <p>Before you subtract one field from another, make sure that their cells agree. <code>zalign(reference, field)</code> compares the centres, edges, calendars and CRS, and returns the second field with its axes in the same order as the first. R arrays have no CRS unless you add the <code>crs</code> attribute. If the CRS of either field is unknown, check the sources, and then confirm that they agree with <code>assume_same_crs = TRUE</code>. The function does not compare the dates, depths or other dimensions that you fixed, so check these coordinates separately.</p>
 <h3 id="compare-stations-over-the-same-dates">Compare stations over the same dates</h3>
 <p>Fix the longitude and repeat the latitude to follow the temperature at several points along a meridian. Time is the only dimension that varies within each panel.</p>
-<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">zplot</span>(sst, <span class="at">panels_at =</span> <span class="fu">list</span>(<span class="at">lat =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">16.025</span>, <span class="sc">-</span><span class="fl">17.025</span>, <span class="sc">-</span><span class="fl">18.025</span>)),</span>
-<span>        <span class="at">at =</span> <span class="fu">list</span>(<span class="at">lon =</span> <span class="fl">11.025</span>), <span class="at">ncol =</span> <span class="dv">1</span>, <span class="at">ylab =</span> <span class="st">&quot;SST (°C)&quot;</span>)</span></code></pre></div>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">zplot</span>(sst, <span class="at">at =</span> <span class="fu">list</span>(<span class="at">lat =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">16.025</span>, <span class="sc">-</span><span class="fl">17.025</span>, <span class="sc">-</span><span class="fl">18.025</span>), <span class="at">lon =</span> <span class="fl">11.025</span>),</span>
+<span>        <span class="at">ncol =</span> <span class="dv">1</span>, <span class="at">ylab =</span> <span class="st">&quot;SST (°C)&quot;</span>)</span></code></pre></div>
 <p>For stations on different meridians, give one longitude and latitude per row. The measurements stay in the OSTIA array. A common time interval applies to every row.</p>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>sites <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
 <span>  <span class="at">site =</span> <span class="fu">c</span>(<span class="st">&quot;Northern&quot;</span>, <span class="st">&quot;Central&quot;</span>, <span class="st">&quot;Southern&quot;</span>),</span>
@@ -768,7 +767,7 @@
 <span>world <span class="ot">&lt;-</span> <span class="fu">zmap</span>(values,</span>
 <span>              <span class="at">coords =</span> <span class="fu">list</span>(<span class="at">lat =</span> lat, <span class="at">lon =</span> lon),</span>
 <span>              <span class="at">projection =</span> <span class="st">&quot;robinson&quot;</span>, <span class="at">cmap =</span> <span class="st">&quot;anomaly&quot;</span>, <span class="at">label =</span> <span class="st">&quot;Example field&quot;</span>)</span>
-<span><span class="fu">zsave</span>(world, <span class="st">&quot;world.png&quot;</span>, <span class="at">width =</span> <span class="dv">180</span>, <span class="at">height =</span> <span class="dv">110</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span></code></pre></div>
+<span><span class="fu">zsave</span>(world, <span class="st">&quot;world.png&quot;</span>, <span class="at">width_mm =</span> <span class="dv">180</span>, <span class="at">height_mm =</span> <span class="dv">110</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span></code></pre></div>
 <p>Which projection should you use? For the whole world, choose <code>"equalearth"</code>, <code>"robinson"</code> or <code>"mercator"</code>, and set <code>central_longitude = 180</code> to place the Pacific in the centre. Mercator maps end at 85° north and south. For the poles there are two stereographic projections, which show the latitudes beyond 60° where the data are available.</p>
 <p><img loading="lazy" src="img/projections.png" alt="Southern Africa and the Southern Ocean in January on Lambert conformal conic and south polar stereographic maps" /></p>
 <p>Both panels of the <a href="gallery/projections.html">NOAA ERSST v5 example</a> show the same January climatology with the same colour scale. The white disc at the South Pole is beyond the last edge of the grid at 89°S. Grey cells are within the grid but have no temperature.</p>
@@ -901,7 +900,7 @@
 <span>plan <span class="ot">&lt;-</span> <span class="fu">zbasemap</span>(<span class="at">bounds =</span> <span class="fu">c</span>(<span class="dv">250000</span>, <span class="dv">251000</span>, <span class="dv">6200000</span>, <span class="dv">6200800</span>),</span>
 <span>                 <span class="at">crs =</span> <span class="dv">32734</span>, <span class="at">background =</span> <span class="st">&quot;ivory&quot;</span>) <span class="sc">|&gt;</span></span>
 <span>  <span class="fu">znetwork</span>(roads, <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">&quot;Main Road&quot;</span> <span class="ot">=</span> <span class="fl">.3</span>, <span class="st">&quot;Park Street&quot;</span> <span class="ot">=</span> <span class="fl">.73</span>)) <span class="sc">|&gt;</span></span>
-<span>  <span class="fu">zsymbol</span>(<span class="dv">250300</span>, <span class="dv">6200550</span>, <span class="st">&quot;museum&quot;</span>, <span class="at">size =</span> <span class="dv">5</span>)</span>
+<span>  <span class="fu">zsymbol</span>(<span class="dv">250300</span>, <span class="dv">6200550</span>, <span class="st">&quot;museum&quot;</span>, <span class="at">size_mm =</span> <span class="dv">5</span>)</span>
 <span></span>
 <span>sheet <span class="ot">&lt;-</span> <span class="fu">zsheet</span>(plan, <span class="st">&quot;Street plan&quot;</span>, <span class="at">scale =</span> <span class="dv">5000</span>, <span class="at">ticks =</span> <span class="dv">200</span>,</span>
 <span>                <span class="at">key =</span> <span class="fu">c</span>(<span class="at">road =</span> <span class="st">&quot;Main road&quot;</span>, <span class="at">museum =</span> <span class="st">&quot;Museum&quot;</span>))</span>
@@ -934,7 +933,7 @@
 <p><img loading="lazy" src="img/eddies.png" alt="Cyclonic and anticyclonic daily paths longer than 365 days" /></p>
 <p><code>zbasemap()</code> draws a map without any data, to which you can add lines and points. The <a href="gallery/eddies.html">eddy example</a> shows tracks from the <a href="https://doi.org/10.24400/527896/a01-2026.001">AVISO+ META4.0 delayed-time atlas</a>. Each line connects the daily positions within one segment of an eddy network. The two maps together are 180 mm wide and fit on an A4 page. The tracks and coastlines remain sharp when you enlarge the PDF.</p>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>pair <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(a, b, <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">font =</span> <span class="dv">8</span>)</span>
-<span><span class="fu">zsave</span>(pair, <span class="st">&quot;paths.pdf&quot;</span>, <span class="at">width =</span> <span class="dv">180</span>, <span class="at">height =</span> <span class="dv">73</span>)</span></code></pre></div>
+<span><span class="fu">zsave</span>(pair, <span class="st">&quot;paths.pdf&quot;</span>, <span class="at">width_mm =</span> <span class="dv">180</span>, <span class="at">height_mm =</span> <span class="dv">73</span>)</span></code></pre></div>
 <p><img loading="lazy" src="img/coast.png" alt="Six simulated coastal fields with the same coastline and rivers" /></p>
 <p>If every panel shows a different variable, each one needs its own colour scale. In the <a href="gallery/coast.html">coastal example</a> we use <code>key = "right"</code> in <code>zmap()</code> to place a scale beside each map. All the maps have the same extent, so we label only the outer edges, with <code>sides</code> in <code>zframe()</code>.</p>
 <h2 id="how-data-become-pixels">How data become pixels</h2>
@@ -982,7 +981,7 @@
 <p><img loading="lazy" src="img/geology.png" alt="Groundwater maps and a geological section with deviated boreholes" /></p>
 <p>Can we interpolate groundwater levels across a fault? The <a href="gallery/geology.html">simulated groundwater survey</a> compares a map that ignores the fault with one in which each side is interpolated separately. The wells and the search radius are the same. The section shows four inclined boreholes, for which the distance along the hole is longer than the vertical depth below the surface. The gap in the second borehole is missing core.</p>
 <p><img loading="lazy" src="img/terrain.png" alt="Elevation and slope of Maunga Whau" /></p>
-<p><code>zgis()</code> reads a <strong>terra</strong> raster, a <strong>stars</strong> object or the path to a raster file that GDAL supports. To use your grid in other software, save it as a GeoTIFF with <code>zwrite_gis()</code>. Polygons and contour lines can be saved as a GeoPackage. Surfer grids often do not include a CRS, so you may have to supply one. When you want a finished page with axes and a legend, use <code>zsave()</code> instead.</p>
+<p>Pass a <strong>terra</strong> raster or a <strong>stars</strong> object to <code>zplot()</code> or <code>zmap()</code> and select a time or layer with <code>at</code> or <code>index</code>, as for any other array. The cell edges, units and coordinate reference system (CRS) come from the grid. Use <code>zgis()</code> for the path to a raster file that GDAL supports, or to supply a missing CRS. To use your grid in other software, save it as a GeoTIFF with <code>zwrite_gis()</code>. Polygons and contour lines can be saved as a GeoPackage. Surfer grids often do not include a CRS. When you want a finished page with axes and a legend, use <code>zsave()</code> instead.</p>
 <p><code>zgrid()</code> interpolates from scattered samples, and needs projected coordinates. For ordinary kriging, supply a variogram, and the result will include the kriging variance. To keep the two sides of a fault apart, give the samples and the new grid the same region codes. Drawing a fault with <code>zline()</code> adds it to the map but does not affect the interpolation.</p>
 <h3 id="one-route-for-a-map-and-a-geological-section">One route for a map and a geological section</h3>
 <p>In the <a href="https://ajsmit.github.io/zplot-pages/gallery/howard.html">Howard Mountain workshop</a> we project two inclined boreholes onto the same line used to sample terrain. The terrain grid and both collar elevations refer to the North American Vertical Datum of 1988 (NAVD 88). A grid cell represents a finite area. Its elevation can differ from the survey measurement at the collar. Keep both elevations.</p>
@@ -1027,10 +1026,41 @@
 <p><code>zdistribution()</code> draws histograms, bars, density curves, boxplots and violins, and it also returns the summary values behind each figure. If you have calculated the intervals yourself, use <code>zribbon()</code>. For the members of an ensemble, <code>zensemble()</code> calculates weighted quantiles. When there are too many points to distinguish, <code>zbins()</code> counts them in tiles or hexagons, and <code>zdense()</code> saves them as an image while the labels remain editable.</p>
 <p>The remaining functions adjust a figure. Add observations and intervals with <code>zmark()</code>, change the limits of the axes with <code>zaxes()</code>, and edit a panel or layer with <code>zedit()</code>. <code>zgroups()</code> sets the colour of each group. <code>zguide()</code> combines matching keys and <code>zlink()</code> gives panels the same range. To align a latitude–time field and a station record, use <code>zfigure(field, record, ncol = 1) |&gt; zlink("x")</code>. Both panels must use the same time dimension, axis title and scale. For a complicated layout, <code>zmosaic()</code> accepts figures within figures, unequal widths and empty positions, and <code>zinset()</code> adds a small locator map. If you want to edit a small field in an SVG file, use <code>zeditable()</code> before saving, and add a <code>description</code> for people who use a screen reader.</p>
 <p>Every figure in the <a href="gallery/index.html">gallery</a> has its own R script. You will need <strong>heatwaveR</strong> for the heatwaves and <strong>vegan</strong> for the dune meadows, as well as the optional packages for maps and graphics.</p>
+<h2 id="which-functions-will-stay-the-same">Which functions will stay the same</h2>
+<p>Every exported function has a stability tier in the <a href="data/functions.csv">function index</a>. Write long-lived scripts with the core functions where you can.</p>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Functions</th>
+<th>What may change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core</td>
+<td>44</td>
+<td>An argument or result changes only with a named replacement. The earlier form keeps working, with a warning, for at least one minor release.</td>
+</tr>
+<tr>
+<td>Specialist</td>
+<td>93</td>
+<td>A change appears in the package NEWS file and in the table of earlier forms below.</td>
+</tr>
+<tr>
+<td>Experimental</td>
+<td>19</td>
+<td>A change appears in NEWS. The function may be renamed or removed.</td>
+</tr>
+</tbody>
+</table>
+<p>A superseded function, such as <code>zfacet()</code> or <code>zpage()</code>, keeps its tier until removal. The function still works, with a warning that names the replacement.</p>
+<p>The companion package <strong>zplot3d</strong> is experimental until version 0.1.0. A correction to a wrong scientific result takes effect immediately in every tier, and NEWS describes the difference.</p>
 <h2 id="moving-scripts-to-version-20">Moving scripts to version 2.0</h2>
 <p>Most scripts written for versions 1.0 to 1.5 run without a change. The table below lists every earlier form with a newer equivalent. Where both work, you may keep the earlier form. Version 2.0.0 removes one argument, namely <code>from</code> in <code>zvectors()</code>, because the same setting reversed velocity components and left bearings unchanged.</p>
 <p>Four corrections change the appearance of some maps. A projected grid now has equal units on both axes, so a kilometre east is as long as a kilometre north. A map keeps the correct shape when you change the limits with <code>zaxes()</code>. Scale bars and north arrows without a stated location no longer appear on maps where the scale or the direction of north varies widely.</p>
 <p>Version 2.0.0 makes two further corrections to existing figures. Contours now pass exactly through data values that equal the level, and a tree without units fills the panel.</p>
+<p>The Since column names a release. Changes dated 2.2.0 are already present in the development versions numbered 2.1.0.9xxx, and 2.2.0 is the release in which those development versions appear.</p>
 <table>
 <thead>
 <tr>
@@ -1081,8 +1111,8 @@
 <td><code>zmark(size = , width = )</code></td>
 <td><code>zmark(size_mm = , width_mm = )</code></td>
 <td>1.5.0</td>
-<td>Both work</td>
-<td>Use size in points for text.</td>
+<td>Works with a warning</td>
+<td>Use size in points for text. Since 2.2.0, size for a symbol gives a warning.</td>
 </tr>
 <tr>
 <td><code>zplot(data, limits = , contours = , ...)</code></td>
@@ -1161,6 +1191,153 @@
 <td>Both work</td>
 <td>Assume equal units only where the metadata are missing.</td>
 </tr>
+<tr>
+<td><code>zmark(lty = )</code></td>
+<td><code>zmark(linetype = )</code></td>
+<td>2.2.0</td>
+<td>Works with a warning</td>
+<td>The name matches zlayer() and zgroups().</td>
+</tr>
+<tr>
+<td><code>zgroups(lines = , guide = )</code></td>
+<td><code>zgroups(linetype = , key = )</code></td>
+<td>2.2.0</td>
+<td>Works with a warning</td>
+<td>The names match zmark() and the key argument of other functions.</td>
+</tr>
+<tr>
+<td><code>zisolines(line = , width = , index_width = )</code></td>
+<td><code>zisolines(linetype = , width_mm = , index_width_mm = )</code></td>
+<td>2.2.0</td>
+<td>Works with a warning</td>
+<td>The earlier widths are in points of 1/96 inch.</td>
+</tr>
+<tr>
+<td><code>zplot(contour_width = , index_width = )</code></td>
+<td><code>zplot(contour_width_mm = , index_width_mm = )</code></td>
+<td>2.2.0</td>
+<td>Works with a warning</td>
+<td>The same names apply in zplot_appearance() and zedit(). The earlier widths are in points of 1/96 inch.</td>
+</tr>
+<tr>
+<td><code>ztexture("hatch", size_mm = )</code></td>
+<td><code>ztexture("hatch", width_mm = )</code></td>
+<td>2.2.0</td>
+<td>Works with a warning</td>
+<td>size_mm gives the diameter of dots.</td>
+</tr>
+<tr>
+<td><code>zdense(size = )</code></td>
+<td><code>zdense(size_mm = )</code></td>
+<td>2.2.0</td>
+<td>Works with a warning</td>
+<td>Symbol diameters are in mm.</td>
+</tr>
+<tr>
+<td><code>zsymbol(size = )</code></td>
+<td><code>zsymbol(size_mm = )</code></td>
+<td>2.2.0</td>
+<td>Works with a warning</td>
+<td>Symbol diameters are in mm.</td>
+</tr>
+<tr>
+<td><code>zplot(a, panels_at = list(time = dates))</code></td>
+<td><code>zplot(a, at = list(time = as.list(dates)))</code></td>
+<td>2.2.0</td>
+<td>Works with a warning</td>
+<td>A list or three or more values in at are compared. A vector of two values remains a range.</td>
+</tr>
+<tr>
+<td><code>zplot(a, panels_index = list(time = c(3, 1)))</code></td>
+<td><code>zplot(a, index = list(time = c(3, 1)))</code></td>
+<td>2.2.0</td>
+<td>Works with a warning</td>
+<td>Two or more positions in index are compared.</td>
+</tr>
+<tr>
+<td><code>zfacet(d, x, y, by)</code></td>
+<td><code>zplot(d, x, y, group = by, layout = "panels", inner = TRUE)</code></td>
+<td>2.2.0</td>
+<td>Works with a warning</td>
+<td>share replaces scales. inner defaults to FALSE in zplot().</td>
+</tr>
+<tr>
+<td><code>zfacet(d, x, y, by, group, collect = TRUE)</code></td>
+<td><code>zplot(d, x, y, group = c(by, group), layout = "panels", inner = TRUE)</code></td>
+<td>2.2.0</td>
+<td>Works with a warning</td>
+<td>colour replaces colours. A grid from by = c(row, column) and scales by column or row exist in zfacet() alone.</td>
+</tr>
+<tr>
+<td><code>zmark(offset = )</code></td>
+<td><code>zmark(offset_mm = )</code></td>
+<td>2.2.0</td>
+<td>Works with a warning</td>
+<td>The name states the unit, as in znames().</td>
+</tr>
+<tr>
+<td><code>zedit(mark = , offset = , width = , lty = )</code></td>
+<td><code>zedit(mark = , offset_mm = , width_mm = , linetype = )</code></td>
+<td>2.2.0</td>
+<td>Works with a warning</td>
+<td>An edit of a mark takes the argument names of zmark().</td>
+</tr>
+<tr>
+<td><code>zedit(mark = , size = )</code></td>
+<td><code>zedit(mark = , size_mm = )</code></td>
+<td>2.2.0</td>
+<td>Works with a warning</td>
+<td>For a symbol or an arrowhead. size remains the text size in points.</td>
+</tr>
+<tr>
+<td><code>zaction(s, "contours", width = )</code></td>
+<td><code>zaction(s, "contours", width_mm = )</code></td>
+<td>2.2.0</td>
+<td>Works with a warning</td>
+<td>The earlier width is in points of 1/96 inch.</td>
+</tr>
+<tr>
+<td><code>zsave(p, file, page = )</code></td>
+<td><code>zsave(p, file, format = )</code></td>
+<td>2.2.0</td>
+<td>Works with a warning</td>
+<td>format takes a specification from zformat().</td>
+</tr>
+<tr>
+<td><code>zline(width = , spacing = )</code></td>
+<td><code>zline(width_mm = , spacing_mm = )</code></td>
+<td>2.2.0</td>
+<td>Works with a warning</td>
+<td>Both lengths are in mm and must be positive.</td>
+</tr>
+<tr>
+<td><code>zisolines(index = )</code></td>
+<td><code>zisolines(index_contours = )</code></td>
+<td>2.2.0</td>
+<td>Works with a warning</td>
+<td>The name matches index_contours in zplot(). index selects positions in zplot().</td>
+</tr>
+<tr>
+<td><code>zdepth_bands(index = )</code></td>
+<td><code>zdepth_bands(index_contours = )</code></td>
+<td>2.2.0</td>
+<td>Works with a warning</td>
+<td>The name matches index_contours in zplot() and zisolines().</td>
+</tr>
+<tr>
+<td><code>zpage(paper, span = )</code></td>
+<td><code>zformat(paper, span = )</code></td>
+<td>2.2.0</td>
+<td>Works with a warning</td>
+<td>Both calls return the same specification for A4, Letter and A3 paper. For a slide, zpage() keeps two columns and zformat() uses one.</td>
+</tr>
+<tr>
+<td><code>zplate(paper = )</code></td>
+<td><code>zplate(background = )</code></td>
+<td>2.2.0</td>
+<td>Works with a warning</td>
+<td>background is the page colour. paper is the sheet format, as in zformat().</td>
+</tr>
 </tbody>
 </table>
 <p>The same table is installed with the package, with one runnable example per row. Open it with <code>read.csv(system.file("policy", "migration.csv", package = "zplot"))</code>. Figures saved by an earlier version can still be drawn. Apply <code>zupgrade()</code> to a copy before you edit the figure, and keep the original file.</p>
@@ -1173,6 +1350,6 @@
 <span>  <span class="fu">zrelief</span>(<span class="at">shade =</span> <span class="st">&quot;tint&quot;</span>, <span class="at">azimuth =</span> <span class="fu">c</span>(<span class="dv">265</span>, <span class="dv">305</span>, <span class="dv">345</span>), <span class="at">minor_max_scale =</span> <span class="dv">1200000</span>)</span></code></pre></div>
 <p>On a geological map, simplify the complete coverage before colouring individual units. The <a href="https://ajsmit.github.io/zplot-pages/gallery/folds.html">Willow valley workshop</a> shows how to protect a reference site and repeat a name along a river.</p>
 </article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="guide.html">Package guide</a>
 <a href="strokes.html">Stroke settings</a><a href="design.html#installation">Installation</a><a href="design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

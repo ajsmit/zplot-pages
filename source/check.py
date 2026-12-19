@@ -27,14 +27,14 @@ class Check(HTMLParser):
 pages={f.resolve():Check(f) for f in Path('.').rglob('*.html') if 'source' not in f.parts}
 package = json.loads(Path("source/package.json").read_text())
 version = package["version"]
-assert package["revision"] == "v" + version
+assert package["revision"] == "v" + version or re.fullmatch(r"[0-9a-f]{40}", package["revision"])
 for path in pages:
     assert f"<footer><span>zplot {version} ·" in path.read_text(), path
 for name in ("design.html", "guide.html", "tutorials/t03.html"):
-    refs = re.findall(r'v\d+\.\d+\.\d+(?:\.\d+)?', Path(name).read_text())
+    refs = re.findall(r'v\d+\.\d+\.\d+(?:\.\d+)?|[0-9a-f]{40}', Path(name).read_text())
     assert package["revision"] in refs, (name, refs)
     for line in Path(name).read_text().splitlines():
-        if "ref" in line and "upgrade" in line and "never" in line:
+        if "ref =" in line and "upgrade" in line and "never" in line:
             assert package["revision"] in line, (name, line)
 for name, expected in {
     "course": {f"t{i:02}.R" for i in range(1, 16)},
@@ -116,6 +116,16 @@ for script in Path("code").glob("*.R"):
     assert script.read_text().splitlines()[0] == expected, script
     assert "zpanels(" not in script.read_text(), script
 assert {p.stem for p in Path("reference").glob("*.html")} == set(exports) | {"index"}
+with Path("data/functions.csv").open() as f:
+    assert sorted(row["function"] for row in csv.DictReader(f)) == sorted(exports)
+for name in exports:
+    page = Path("reference", name + ".html").read_text()
+    example = page.split("<h3>Examples</h3>", 1)[-1]
+    assert "<h3>Examples</h3>" in page and "language-R" in example, name
+    assert "../img/reference/" in example or "class='output'" in example, name
+used = {Path(link).name for path, page in pages.items() if path.parent.name == "reference"
+        for link in page.links if link.startswith("../img/reference/")}
+assert used == {p.name for p in Path("img/reference").glob("*.png")}, "Check the worked figures"
 assert all(any(link.endswith("strokes.html") for link in page.links)
            for page in pages.values())
 samples=set()

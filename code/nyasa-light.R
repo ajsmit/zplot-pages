@@ -1,5 +1,6 @@
-# zplot version 2.1.0.9020
+# zplot version 2.1.0.9032
 library(zplot)
+library(zplot3d)
 library(terra)
 eq <- "+proj=eqearth +lon_0=17 +datum=WGS84 +units=m"
 archive <- function(name, sha) {

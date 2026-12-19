@@ -1,0 +1,9 @@
+<pre><code class='language-R'>zstyles()</code></pre>
+<pre class='output'><code> [1] "Navy"         "Crimson"      "Graphite"     "Corners"      "Survey"
+ [6] "Round ticks"  "Sea glass"    "Engraved"     "Open axes"    "Cross grid"
+[11] "Stripes"      "Square ticks"</code></pre>
+<pre><code class='language-R'>old &lt;- options(zplot.style = "Crimson")
+p &lt;- zplot(1:5)
+options(old)
+zstyle(p, "Graphite")</code></pre>
+<figure><a href="../img/reference/zstyles-1.png"><img src="../img/reference/zstyles-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zstyles."></a></figure>

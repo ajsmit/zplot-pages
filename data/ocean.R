@@ -45,7 +45,7 @@ section <- ztransect(file,c(seq(12.5,lon,length.out=6),seq(lon,16.5,length.out=8
                      c(seq(-34,lat,length.out=6),seq(lat,-29,length.out=8)[-1]),
                      variable="temperature",index=list(time=1)) |>
     convert() |> zedit(limits=c(9,22),palette=map$palette,label=map$label,title="January along the route")
-section <- zreference(section,vertical=section$transect$distance[6],colour="white",lty=2)
+section <- zreference(section,vertical=section$transect$distance[6],colour="white",linetype=2)
 use <- which(is.finite(theta) & depth<250)
 use <- use[seq(1,length(use),by=5)]
 profile <- convert(pick$linked$profile) |>

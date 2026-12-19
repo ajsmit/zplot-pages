@@ -33,7 +33,8 @@ function processMathHTML() {
   inclination = NULL,
   section,
   corridor = Inf,
-  tvd = NULL
+  tvd = NULL,
+  ...
 )
 </code></pre>
 
@@ -67,6 +68,10 @@ reference and elevation datum for the collar and survey measurements.</p>
 at zero. Supply either inclination or tvd. With tvd, each interval is
 straight and follows the azimuth at its start. The last azimuth is unused.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -83,7 +88,7 @@ the balanced tangential method.
 <pre><code class='language-R'>s &lt;- zborehole(c(1, 1, 100), 0:4, 0, 0, rbind(c(0, 0), c(0, 5)))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

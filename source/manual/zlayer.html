@@ -63,7 +63,8 @@ between consecutive vertices. Split pole-enclosing polygons in advance.
   formation = NULL,
   generalise_mm = NULL,
   id = NULL,
-  feature = NULL
+  feature = NULL,
+  ...
 )
 </code></pre>
 
@@ -155,7 +156,8 @@ quantity. A named vector of colours defines independent classes.</p>
 </td></tr>
 <tr><td><code id="linetype">linetype</code></td>
 <td>
-<p>Stroke pattern for line features. Choose solid, dashed,
+<p>Stroke pattern for line features, as a name or an R code
+from 1 to 6. Choose solid, dashed,
 dotted, dotdash, longdash or twodash.</p>
 </td></tr>
 <tr><td><code id="formation">formation</code></td>
@@ -178,6 +180,10 @@ with disjoint polygons. For shared contacts use <code>zgeneralise()</code>.</p>
 <td>
 <p>Column of distinct feature identifiers, one per track or feature.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -197,7 +203,7 @@ with disjoint polygons. For shared contacts use <code>zgeneralise()</code>.</p>
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

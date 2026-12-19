@@ -26,14 +26,15 @@ orientation only. Correlation between holes requires geological evidence.
   value = NULL,
   colours = NULL,
   exaggeration = 1,
-  datum = "m",
+  datum = NULL,
   title = NULL,
   units = NULL,
   hole = NULL,
   structures = NULL,
   trace_m = NULL,
   key = TRUE,
-  surface = NULL
+  surface = NULL,
+  ...
 )
 </code></pre>
 
@@ -64,7 +65,10 @@ in each hole. Omit intervals to show only the survey and structural marks.</p>
 </td></tr>
 <tr><td><code id="datum">datum</code></td>
 <td>
-<p>Elevation datum for the axis label.</p>
+<p>Optional name of the elevation datum, e.g. <code>"Mean sea level"</code>.
+The axis label is <code>Elevation (m)</code> or <code style="white-space: pre;">&#8288;Elevation (m, &lt;datum&gt;)&#8288;</code>, and
+<code>zdescribe()</code> records the datum only when it is stated. Elevations are
+in metres.</p>
 </td></tr>
 <tr><td><code id="title">title</code></td>
 <td>
@@ -100,6 +104,10 @@ section inherits its named vertical datum and exaggeration by default.
 Coordinates and distance along the route are in metres. Elevation gaps
 remain open. The section can be supplied as profile to <code>zsheet()</code>.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -114,11 +122,13 @@ have no lithology colour. Apparent dip precedes vertical exaggeration.
 <h3>Examples</h3>
 
 <pre><code class='language-R'>s &lt;- zborehole(c(1, 1, 100), 0:4, 0, 0, rbind(c(0, 0), c(0, 5)))
-zsection(s, c(0, 3), c(1, 4), c("sand", "clay"), c(sand="gold", clay="grey50"))
-zsection(s, structures=data.frame(depth=c(1,3), strike=c(270,180), dip=c(30,45)))
-</code></pre>
+zsection(s, c(0, 3), c(1, 4), c("sand", "clay"), c(sand="gold", clay="grey50"))</code></pre>
+<figure><a href="../img/reference/zsection-1.png"><img src="../img/reference/zsection-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zsection."></a></figure>
+<pre><code class='language-R'>zsection(s, structures=data.frame(depth=c(1,3), strike=c(270,180), dip=c(30,45)))</code></pre>
+<figure><a href="../img/reference/zsection-2.png"><img src="../img/reference/zsection-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zsection."></a></figure>
+
 
 </article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

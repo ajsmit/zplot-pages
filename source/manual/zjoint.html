@@ -28,9 +28,9 @@ Diagonal histograms include all finite values of that variable.
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zjoint(x, y, xlab = "", ylab = "")
+<pre><code class='language-R'>zjoint(x, y, xlab = "", ylab = "", ...)
 
-zpairs(data)
+zpairs(data, ...)
 </code></pre>
 
 
@@ -44,6 +44,10 @@ zpairs(data)
 <tr><td><code id="xlab">xlab</code>, <code id="ylab">ylab</code></td>
 <td>
 <p>Variable labels.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 <tr><td><code id="data">data</code></td>
 <td>
@@ -64,7 +68,7 @@ zpairs(data)
 zpairs(iris[, 1:3])
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

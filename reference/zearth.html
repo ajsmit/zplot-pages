@@ -20,7 +20,7 @@ Add stations and tracks afterwards with <code>zlayer()</code>.
 
 <pre><code class='language-R'>zearth(plot, data = NULL, ..., colours = NULL, width_mm = NULL, key = TRUE)
 
-zmap_sources(plot)
+zmap_sources(plot, ...)
 </code></pre>
 
 
@@ -30,7 +30,7 @@ zmap_sources(plot)
 <tr><td><code id="plot">plot</code></td>
 <td>
 <p>A map from <code>zbasemap()</code>, <code>zmap()</code> or a longitude and latitude
-panel from <code>zplot()</code>. For a regional <code>zlandscape()</code> use a projected
+panel from <code>zplot()</code>. For a regional <code>zplot3d::zlandscape()</code> use a projected
 raster, altitude 90, perspective zero and bearing zero. Select coast,
 lakes, rivers or borders. Keep the extent within one longitude window
 away from the poles. The overlay uses the centres of the outer cells.</p>
@@ -41,7 +41,9 @@ away from the poles. The overlay uses the centres of the outer cells.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Arguments for <code>zearth_data()</code> when <code>data</code> is omitted.</p>
+<p>Arguments for <code>zearth_data()</code> when <code>data</code> is omitted. Not used in
+<code>zmap_sources()</code>, where an unknown argument name stops with a message that
+suggests the nearest argument.</p>
 </td></tr>
 <tr><td><code id="colours">colours</code></td>
 <td>
@@ -77,10 +79,17 @@ Natural Earth extent in degrees and source records for <code>zmap_data()</code>,
         zearth(layers = c("land", "rivers", "lakes", "borders", "coast"))
     print(p)
     zmap_sources(p)[, c("layer", "scale", "version")]
-}
-</code></pre>
+}</code></pre>
+<figure><a href="../img/reference/zearth-1.png"><img src="../img/reference/zearth-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zearth."></a></figure>
+<pre class='output'><code>    layer scale version
+1    land   110   4.1.0
+2 borders   110   5.1.0
+3  rivers   110   5.0.0
+4   lakes   110   5.0.0
+5   coast   110   4.1.0</code></pre>
+
 
 <h3>Worked examples</h3><ul><li><a href="../atlas/m01.html">The seasonal contrast at sea</a></li><li><a href="../atlas/m02.html">The margins of the Caribbean</a></li><li><a href="../atlas/m04.html">Earthquakes beneath the Fiji region</a></li><li><a href="../atlas/m05.html">Waterways of the lower Amazon</a></li><li><a href="../atlas/m06.html">The reach of tropical surface water</a></li><li><a href="../atlas/m08.html">A thousand kilometres from shore</a></li><li><a href="../atlas/m09.html">The submarine relief of Japan</a></li><li><a href="../atlas/m10.html">The thermal gradient across the Southern Ocean</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9020 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9032 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

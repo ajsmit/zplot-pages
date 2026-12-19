@@ -53,7 +53,11 @@ zreference(plot, intercept = 0, slope = 0, vertical = NULL, ...)
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Line options for <code>zmark()</code>.</p>
+<p>Line options for <code>zmark()</code>. For several reference lines, give one
+value for all lines or one value per line. A reference line is solid in
+the default ink of <code>zmark()</code>. <code>reference</code> in <code>zplot()</code> draws the same
+horizontal line dashed in <code>"#566B7C"</code>, which is
+<code>zreference(p, value, colour = "#566B7C", linetype = 2)</code>.</p>
 </td></tr>
 <tr><td><code id="intercept">intercept</code>, <code id="slope">slope</code></td>
 <td>
@@ -78,7 +82,7 @@ zreference(plot, intercept = 0, slope = 0, vertical = NULL, ...)
 zreference(p, slope = 1)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

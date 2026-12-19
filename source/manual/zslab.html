@@ -22,7 +22,7 @@ function processMathHTML() {
 
 <p>Select one time or ensemble member before loading the field. The
 coordinates, axis metadata, reference system and selection accompany
-the values into <code>zslice()</code>, <code>zvolume()</code>, <code>zmedium()</code> and <code>zspread()</code>. For Zarr,
+the values into <code>zslice()</code>, <code>zplot3d::zvolume()</code>, <code>zplot3d::zmedium()</code> and <code>zspread()</code>. For Zarr,
 use decoded numeric arrays. Convert packed storage first.
 </p>
 
@@ -34,7 +34,8 @@ use decoded numeric arrays. Convert packed storage first.
   variable = NULL,
   index = list(),
   axes = c("x", "y", "z"),
-  coords = NULL
+  coords = NULL,
+  ...
 )
 </code></pre>
 
@@ -63,6 +64,10 @@ interval on spatial axes and one index for each other dimension.</p>
 <td>
 <p>Coordinates for an R array, as for <code>zplot()</code>.</p>
 </td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+</td></tr>
 </table>
 
 
@@ -80,7 +85,7 @@ attributes. Select windows with <code>index</code> to retain the coordinates.
 dim(zslab(a, index = list(time = 2)))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

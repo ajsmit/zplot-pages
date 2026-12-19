@@ -39,7 +39,8 @@ Choose the region explicitly after checking the proposed bounds.
   x = NULL,
   y = NULL,
   approve = FALSE,
-  format = project_format()
+  format = project_format(),
+  ...
 )
 </code></pre>
 
@@ -75,6 +76,10 @@ Inspect the proposal at the intended size before choosing the limits.</p>
 <tr><td><code id="format">format</code></td>
 <td>
 <p>Destination and placement from <code>zformat()</code>.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 
@@ -113,7 +118,7 @@ proposals &lt;- zenlarge(p, width = 85)
 proposals$candidates
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

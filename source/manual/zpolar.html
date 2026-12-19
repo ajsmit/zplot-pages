@@ -37,7 +37,8 @@ function processMathHTML() {
   breaks = seq(0, period, length.out = 17),
   limit = NULL,
   title = NULL,
-  colour = "#167C86"
+  colour = "#167C86",
+  ...
 )
 </code></pre>
 
@@ -59,7 +60,8 @@ function processMathHTML() {
 </td></tr>
 <tr><td><code id="lower">lower</code></td>
 <td>
-<p>Lower ends of radial intervals.</p>
+<p>Lower ends of radial intervals, between zero and <code>radius</code>: one
+number, or one number for each <code>angle</code>.</p>
 </td></tr>
 <tr><td><code id="period">period</code></td>
 <td>
@@ -79,7 +81,12 @@ function processMathHTML() {
 </td></tr>
 <tr><td><code id="title">title</code>, <code id="colour">colour</code></td>
 <td>
-<p>Panel title and mark colour.</p>
+<p>Panel title and mark colour. The spelling <code>color</code> is
+no argument of <code>zpolar()</code> and stops with a message that suggests <code>colour</code>.</p>
+</td></tr>
+<tr><td><code id="...">...</code></td>
+<td>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 </table>
 
@@ -87,6 +94,8 @@ function processMathHTML() {
 <h3>Value</h3>
 
 <p>A panel including the radial maximum and sector totals for histograms.
+Later <code>zmark()</code> calls on the panel take angle and radius, in the units of
+<code>period</code> and <code>radius</code>.
 </p>
 
 
@@ -95,7 +104,7 @@ function processMathHTML() {
 <pre><code class='language-R'>zpolar(c(0, 90, 180, 270), 1:4)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9020 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
 
 </div>
 </body></html>

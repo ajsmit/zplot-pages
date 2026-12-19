@@ -1,0 +1,12 @@
+<pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
+    if (requireNamespace("terra", quietly = TRUE)) {
+        r &lt;- terra::rast(nrows = 3, ncols = 4, vals = 1:12)
+        p &lt;- zgis(r)
+        zwrite_gis(p, tempfile(fileext = ".tif"))
+    }
+}
+
+p</code></pre>
+<figure><a href="../img/reference/zgis-1.png"><img src="../img/reference/zgis-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zgis."></a></figure>
+<pre class='output'><code>One longitude scale covers a wide range of latitudes. Distances and areas are distorted towards the poles. Use zmap() for a projection, or aspect = "equal" for equal degrees.</code></pre>
+<figure><a href="../img/reference/zgis-2.png"><img src="../img/reference/zgis-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zgis."></a></figure>
