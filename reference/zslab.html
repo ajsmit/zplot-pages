@@ -4,18 +4,18 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zslab()</h1><p class="lead">Read a volume from a named array, NetCDF file or Zarr store</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zslab()</h1><p class="lead">Read a volume from a named array, NetCDF file or Zarr store</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
 <p>Select one time or ensemble member before loading the field. The
 coordinates, axis metadata, reference system and selection accompany
-the values into <code>zslice()</code>, <code>zplot3d::zvolume()</code>, <code>zplot3d::zmedium()</code> and <code>zspread()</code>. For Zarr,
+the values into <code><a href="zslice.html">zslice()</a></code>, <code>zplot3d::zvolume()</code>, <code>zplot3d::zmedium()</code> and <code><a href="zspread.html">zspread()</a></code>. For Zarr,
 use decoded numeric arrays. Convert packed storage first.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zslab(
   data,
@@ -28,7 +28,7 @@ use decoded numeric arrays. Convert packed storage first.
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="data">data</code></td>
@@ -50,7 +50,7 @@ interval on spatial axes and one index for each other dimension.</p>
 </td></tr>
 <tr><td><code id="coords">coords</code></td>
 <td>
-<p>Coordinates for an R array, as for <code>zplot()</code>.</p>
+<p>Coordinates for an R array, as for <code><a href="zplot.html">zplot()</a></code>.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
@@ -67,7 +67,15 @@ attributes. Select windows with <code>index</code> to retain the coordinates.
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Check dimension names with <code><a href="zinspect.html">zinspect()</a></code> and coordinates with <code><a href="zcoord.html">zcoord()</a></code>. Use
+<code><a href="zslice.html">zslice()</a></code> for a section, <code><a href="zspread.html">zspread()</a></code> for several volumes and <code><a href="zplot.html">zplot()</a></code> for a
+single plane.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>a &lt;- array(1:120, c(3, 4, 5, 2), dimnames = list(x = NULL, y = NULL, z = NULL, time = NULL))
 dim(zslab(a, index = list(time = 2)))</code></pre>

@@ -80,7 +80,7 @@ synclines the arrows point towards the axis.</p>
 <p>Line width and repeat interval of teeth, ticks
 and other marks along the line, both in millimetres on the page. Each
 takes one positive number. A line without a stated <code>width_mm</code> follows
-the line width of <code>zstrokes()</code>.</p>
+the line width of <code><a href="zstrokes.html">zstrokes()</a></code>.</p>
 </td></tr>
 <tr><td><code id="label">label</code></td>
 <td>
@@ -113,7 +113,7 @@ the symbol, independent of the compass bearing on the map.</p>
 <p>Point size and halo colour for curved names. The
 label report records omissions. Use a ridge or submarine line to follow
 an interpreted axis. The line and name share the same ink. A labelled
-line drawn with <code>zmark()</code> takes the same text size as <code>size</code>.</p>
+line drawn with <code><a href="zmark.html">zmark()</a></code> takes the same text size as <code>size</code>.</p>
 </td></tr>
 <tr><td><code id="repeat_mm">repeat_mm</code></td>
 <td>
@@ -146,6 +146,15 @@ An earlier name supplied together with its replacement stops.</p>
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Use <code><a href="zmark.html">zmark()</a></code> for a simple path, <code><a href="zroute.html">zroute()</a></code> for an ellipsoidal route and
+<code><a href="znetwork.html">znetwork()</a></code> for transport lines. Compare <code><a href="zsymbol.html">zsymbol()</a></code> for structural symbols
+and <code><a href="zstrokes.html">zstrokes()</a></code> for line weights. For paths on an illustration see
+<code><a href="zpaths.html">zpaths()</a></code>.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
@@ -154,7 +163,7 @@ An earlier name supplied together with its replacement stops.</p>
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

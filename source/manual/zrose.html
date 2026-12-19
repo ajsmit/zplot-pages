@@ -97,7 +97,7 @@ rose is a percentage of all valid reports for every choice.</p>
 <tr><td><code id="bearing_type">bearing_type</code></td>
 <td>
 <p>State whether bearings give the direction <code>"from"</code> which
-or <code>"to"</code> which the flow moves. Without a statement, <code>zdescribe()</code> reports
+or <code>"to"</code> which the flow moves. Without a statement, <code><a href="zdescribe.html">zdescribe()</a></code> reports
 the convention as unknown.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
@@ -110,8 +110,16 @@ the convention as unknown.</p>
 <h3>Value</h3>
 
 <p>A panel containing sector weights, frequencies, calm and total weights.
-Later <code>zmark()</code> calls on the panel take bearing in degrees and radius in
+Later <code><a href="zmark.html">zmark()</a></code> calls on the panel take bearing in degrees and radius in
 the units of the radial axis.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>Use <code><a href="zpolar.html">zpolar()</a></code> for a general polar plot and <code><a href="zphase.html">zphase()</a></code> for vector components.
+Compare <code><a href="zvectors.html">zvectors()</a></code>, <code><a href="zbarbs.html">zbarbs()</a></code> and <code><a href="zstream.html">zstream()</a></code> for directions at their
+geographic positions.
 </p>
 
 
@@ -120,7 +128,7 @@ the units of the radial axis.
 <pre><code class='language-R'>zrose(1:4, c(0, 90, 180, 270))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

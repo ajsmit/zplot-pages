@@ -4,19 +4,19 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zmap_sources()</h1><p class="lead">Add Natural Earth layers to a map</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zmap_sources()</h1><p class="lead">Add Natural Earth layers to a map</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
 <p>Bathymetry is drawn from shallow to deep, followed by land, borders,
-rivers, lakes and coastline. Use <code>zbasemap()</code> for a map without a
-scientific field. Land can cover missing ocean measurements on a <code>zmap()</code>.
+rivers, lakes and coastline. Use <code><a href="zbasemap.html">zbasemap()</a></code> for a map without a
+scientific field. Land can cover missing ocean measurements on a <code><a href="zmap.html">zmap()</a></code>.
 Set <code>coast = FALSE</code> when constructing a map to avoid loading the maps package.
-Add stations and tracks afterwards with <code>zlayer()</code>.
+Add stations and tracks afterwards with <code><a href="zlayer.html">zlayer()</a></code>.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zearth(plot, data = NULL, ..., colours = NULL, width_mm = NULL, key = TRUE)
 
@@ -24,24 +24,24 @@ zmap_sources(plot, ...)
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
 <td>
-<p>A map from <code>zbasemap()</code>, <code>zmap()</code> or a longitude and latitude
-panel from <code>zplot()</code>. For a regional <code>zplot3d::zlandscape()</code> use a projected
+<p>A map from <code><a href="zbasemap.html">zbasemap()</a></code>, <code><a href="zmap.html">zmap()</a></code> or a longitude and latitude
+panel from <code><a href="zplot.html">zplot()</a></code>. For a regional <code>zplot3d::zlandscape()</code> use a projected
 raster, altitude 90, perspective zero and bearing zero. Select coast,
 lakes, rivers or borders. Keep the extent within one longitude window
 away from the poles. The overlay uses the centres of the outer cells.</p>
 </td></tr>
 <tr><td><code id="data">data</code></td>
 <td>
-<p>Optional reusable result from <code>zearth_data()</code>.</p>
+<p>Optional reusable result from <code><a href="zearth_data.html">zearth_data()</a></code>.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Arguments for <code>zearth_data()</code> when <code>data</code> is omitted. Not used in
+<p>Arguments for <code><a href="zearth_data.html">zearth_data()</a></code> when <code>data</code> is omitted. Not used in
 <code>zmap_sources()</code>, where an unknown argument name stops with a message that
 suggests the nearest argument.</p>
 </td></tr>
@@ -66,13 +66,22 @@ borders or rivers.</p>
 <h3>Value</h3>
 
 <p>A map with Natural Earth layers. <code>zmap_sources()</code> returns the
-Natural Earth extent in degrees and source records for <code>zmap_data()</code>,
-<code>zelevation()</code> and <code>zosm()</code>. Other extents use the recorded CRS. A
-<code>zsheet()</code> includes the view name for each record.
+Natural Earth extent in degrees and source records for <code><a href="zmap_data.html">zmap_data()</a></code>,
+<code><a href="zelevation.html">zelevation()</a></code> and <code><a href="zosm.html">zosm()</a></code>. Other extents use the recorded CRS. A
+<code><a href="zsheet.html">zsheet()</a></code> includes the view name for each record.
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3><p>Documented together with <a href="zearth.html"><code>zearth()</code></a></p>
+
+<p>Prepare layers with <code><a href="zearth_data.html">zearth_data()</a></code> or choose detail by print width with
+<code><a href="zdetail.html">zdetail()</a></code>. Use <code><a href="zmap_data.html">zmap_data()</a></code> and <code><a href="zlayer.html">zlayer()</a></code> for local data. Compare
+<code><a href="zbasemap.html">zbasemap()</a></code> for the map background and <code><a href="zdescribe.html">zdescribe()</a></code> for the plotted
+coordinates. For polygons derived from a coastline see <code><a href="zwater.html">zwater()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE) &amp;&amp; requireNamespace("digest", quietly = TRUE)) {
     p &lt;- zbasemap(coast = FALSE, graticule = FALSE) |&gt;

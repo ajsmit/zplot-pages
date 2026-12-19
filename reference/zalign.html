@@ -4,29 +4,29 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zalign()</h1><p class="lead">Align two fields on the same source grid</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zalign()</h1><p class="lead">Align two fields on the same source grid</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
 <p>Checks the two displayed dimensions including cell boundaries and
 coordinate metadata. The field is transposed when the named axes are
-exchanged. <code>zplot()</code> places descending field axes in increasing order.
+exchanged. <code><a href="zplot.html">zplot()</a></code> places descending field axes in increasing order.
 Use unprojected fields. Different measurements may occupy the same grid.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zalign(reference, field, assume_same_crs = FALSE, ...)
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="reference">reference</code>, <code id="field">field</code></td>
 <td>
-<p>Field panels from <code>zplot()</code>.</p>
+<p>Field panels from <code><a href="zplot.html">zplot()</a></code>.</p>
 </td></tr>
 <tr><td><code id="assume_same_crs">assume_same_crs</code></td>
 <td>
@@ -46,7 +46,15 @@ either field lacks a declaration. For R arrays use the <code>crs</code> attribut
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Inspect the coordinates with <code><a href="zinspect.html">zinspect()</a></code>. Use <code><a href="zregrid.html">zregrid()</a></code> to change cell
+centres or footprints and <code><a href="zoverlap.html">zoverlap()</a></code> for polygon intersections. Compare
+aligned fields with <code><a href="zisolines.html">zisolines()</a></code> or <code><a href="zterrain.html">zterrain()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>a &lt;- zplot(volcano)
 b &lt;- zplot(volcano, x = "y", y = "x")

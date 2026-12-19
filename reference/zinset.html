@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zinset()</h1><p class="lead">Place a figure inside a panel</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zinset()</h1><p class="lead">Place a figure inside a panel</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -12,13 +12,13 @@
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zinset(plot, inset, box = c(0.02, 0.02, 0.35, 0.35), role = "auxiliary", ...)
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
@@ -32,7 +32,7 @@
 <tr><td><code id="box">box</code></td>
 <td>
 <p>Left, bottom, width and height as fractions of the host panel,
-each from 0 to 1. <code>zsheet()</code> takes its <code>box</code> in millimetres.</p>
+each from 0 to 1. <code><a href="zsheet.html">zsheet()</a></code> takes its <code>box</code> in millimetres.</p>
 </td></tr>
 <tr><td><code id="role">role</code></td>
 <td>
@@ -54,7 +54,15 @@ gives an error.
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Use <code><a href="zenlarge.html">zenlarge()</a></code> to examine detail and <code><a href="zaxes.html">zaxes()</a></code> to choose the range. Compare
+<code><a href="zlayout.html">zlayout()</a></code> and <code><a href="zmosaic.html">zmosaic()</a></code> for adjacent views. For a map sheet with detail
+see <code><a href="zsheet.html">zsheet()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>zinset(zplot(volcano), zplot(1:10))</code></pre>
 <figure><a href="../img/reference/zinset-1.png"><img src="../img/reference/zinset-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zinset."></a></figure>

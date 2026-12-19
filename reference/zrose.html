@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zrose()</h1><p class="lead">Tabulate and draw wind or current roses</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zrose()</h1><p class="lead">Tabulate and draw wind or current roses</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -15,7 +15,7 @@ wind and destinations for currents.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zrose(
   speed,
@@ -35,7 +35,7 @@ wind and destinations for currents.
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="speed">speed</code>, <code id="bearing">bearing</code></td>
@@ -85,7 +85,7 @@ rose is a percentage of all valid reports for every choice.</p>
 <tr><td><code id="bearing_type">bearing_type</code></td>
 <td>
 <p>State whether bearings give the direction <code>"from"</code> which
-or <code>"to"</code> which the flow moves. Without a statement, <code>zdescribe()</code> reports
+or <code>"to"</code> which the flow moves. Without a statement, <code><a href="zdescribe.html">zdescribe()</a></code> reports
 the convention as unknown.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
@@ -98,12 +98,20 @@ the convention as unknown.</p>
 <h3>Value</h3>
 
 <p>A panel containing sector weights, frequencies, calm and total weights.
-Later <code>zmark()</code> calls on the panel take bearing in degrees and radius in
+Later <code><a href="zmark.html">zmark()</a></code> calls on the panel take bearing in degrees and radius in
 the units of the radial axis.
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Use <code><a href="zpolar.html">zpolar()</a></code> for a general polar plot and <code><a href="zphase.html">zphase()</a></code> for vector components.
+Compare <code><a href="zvectors.html">zvectors()</a></code>, <code><a href="zbarbs.html">zbarbs()</a></code> and <code><a href="zstream.html">zstream()</a></code> for directions at their
+geographic positions.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>zrose(1:4, c(0, 90, 180, 270))</code></pre>
 <figure><a href="../img/reference/zrose-1.png"><img src="../img/reference/zrose-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zrose."></a></figure>

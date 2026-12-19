@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zdrainage()</h1><p class="lead">Derive steepest-descent drainage paths and catchment membership</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zdrainage()</h1><p class="lead">Derive steepest-descent drainage paths and catchment membership</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -14,13 +14,13 @@ or channel enforcement is applied.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zdrainage(plot, ...)
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
@@ -41,7 +41,15 @@ metres and terminal cell indices in column-major order.
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Start with a height field from <code><a href="zgis.html">zgis()</a></code> or <code><a href="zelevation.html">zelevation()</a></code>. Compare
+<code><a href="zterrain.html">zterrain()</a></code> for local derivatives and <code><a href="zrelief.html">zrelief()</a></code> for a shaded map. Inspect
+cell geometry with <code><a href="zcells.html">zcells()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>flows &lt;- zdrainage(zplot(volcano))
 

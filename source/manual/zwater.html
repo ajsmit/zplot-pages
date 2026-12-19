@@ -20,7 +20,7 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p><code>zwater()</code> joins projected shorelines to a rectangular frame and keeps
+<p><code><a href="zwater.html">zwater()</a></code> joins projected shorelines to a rectangular frame and keeps
 the face containing a known water point. A line may end at the frame or
 continue beyond the edge. Interior gaps, branches and seeds on a boundary
 cause an error. Islands remain holes. Select a separate seed for each
@@ -70,7 +70,7 @@ zshore(
 </td></tr>
 <tr><td><code id="water">water</code></td>
 <td>
-<p>Projected water polygons, e.g. the result of <code>zwater()</code>.</p>
+<p>Projected water polygons, e.g. the result of <code><a href="zwater.html">zwater()</a></code>.</p>
 </td></tr>
 <tr><td><code id="distances">distances</code></td>
 <td>
@@ -90,16 +90,24 @@ intersection keeps the tints inside the water polygons.</p>
 
 <h3>Details</h3>
 
-<p><code>zshore()</code> adds a water fill and successively narrower translucent tints.
+<p><code><a href="zshore.html">zshore()</a></code> adds a water fill and successively narrower translucent tints.
 Distance means projected distance to the supplied shoreline in metres.
 The colours convey proximity to shore and imply no depth measurements.
-Draw the coastline separately with <code>zlayer()</code> to control drawing order.
+Draw the coastline separately with <code><a href="zlayer.html">zlayer()</a></code> to control drawing order.
 </p>
 
 
 <h3>Value</h3>
 
 <p>A water polygon as an sf table, or a map with the tints added.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>Use <code><a href="zearth.html">zearth()</a></code> or <code><a href="zmap_data.html">zmap_data()</a></code> for coastline data and <code><a href="zlayer.html">zlayer()</a></code> to draw
+polygons. Compare <code><a href="zcoast_labels.html">zcoast_labels()</a></code> for coastal names and <code><a href="zdepth_bands.html">zdepth_bands()</a></code>
+for bathymetry.
 </p>
 
 
@@ -117,7 +125,7 @@ Draw the coastline separately with <code>zlayer()</code> to control drawing orde
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

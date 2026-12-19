@@ -25,7 +25,7 @@ space, or with the heading and available space on a slide or poster.
 Grey lines represent surrounding text. A custom figure fills its canvas.
 Printing fits the entire proof to the current window, preserving proportions.
 Screen previews use the optional ragg and png packages. Save the proof
-with <code>zsave()</code> for a full-size sheet, or save the original plot alone
+with <code><a href="zsave.html">zsave()</a></code> for a full-size sheet, or save the original plot alone
 with the same format and output settings. PDF retains vector text and paths.
 </p>
 
@@ -52,12 +52,12 @@ with the same format and output settings. PDF retains vector text and paths.
 </td></tr>
 <tr><td><code id="format">format</code></td>
 <td>
-<p>A <code>zformat()</code> specification. The default
+<p>A <code><a href="zformat.html">zformat()</a></code> specification. The default
 follows the project settings, then one column of a two-column A4 page.</p>
 </td></tr>
 <tr><td><code id="output">output</code></td>
 <td>
-<p>Optional <code>zoutput()</code> settings for this proof.</p>
+<p>Optional <code><a href="zoutput.html">zoutput()</a></code> settings for this proof.</p>
 </td></tr>
 <tr><td><code id="title">title</code></td>
 <td>
@@ -83,6 +83,14 @@ below the figure and never reduces the requested figure dimensions.</p>
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Choose the dimensions with <code><a href="zformat.html">zformat()</a></code> and reproduction settings with
+<code><a href="zoutput.html">zoutput()</a></code>. Inspect local detail with <code><a href="zenlarge.html">zenlarge()</a></code> and export the final
+figure with <code><a href="zsave.html">zsave()</a></code>. For a single movie frame see <code><a href="zstill.html">zstill()</a></code>.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>p &lt;- zplot(1:8, type = "line")
@@ -91,7 +99,7 @@ zsave(proof, tempfile(fileext = ".pdf"))
 slide &lt;- zproof(p, zformat("slide"), title = "Observations by sample")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

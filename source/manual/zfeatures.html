@@ -24,7 +24,7 @@ function processMathHTML() {
 and area at the stated print scale. Points are selected by location alone.
 Only features intersecting the requested extent are eligible for protection.
 Inspect the decision for every input row with <code>attr(result, "selection")</code>.
-Geometry remains unchanged. For polygon simplification see <code>zgeneralise()</code>.
+Geometry remains unchanged. For polygon simplification see <code><a href="zgeneralise.html">zgeneralise()</a></code>.
 </p>
 
 
@@ -49,12 +49,12 @@ Geometry remains unchanged. For polygon simplification see <code>zgeneralise()</
 <table role = "presentation">
 <tr><td><code id="data">data</code></td>
 <td>
-<p>An sf table in metres, e.g. one layer from <code>zosm()</code>.</p>
+<p>An sf table in metres, e.g. one layer from <code><a href="zosm.html">zosm()</a></code>.</p>
 </td></tr>
 <tr><td><code id="scale">scale</code></td>
 <td>
 <p>Positive denominator of the map scale in full, e.g. 250000 for
-1:250 000. The editions of <code>zearth_data()</code> are stated in millions, and a
+1:250 000. The editions of <code><a href="zearth_data.html">zearth_data()</a></code> are stated in millions, and a
 value of 10, 50 or 110 here gives a warning.</p>
 </td></tr>
 <tr><td><code id="bounds">bounds</code></td>
@@ -72,7 +72,7 @@ value of 10, 50 or 110 here gives a warning.</p>
 <tr><td><code id="protect">protect</code></td>
 <td>
 <p>Optional vector of feature identifiers (values of the <code>id</code>
-column) to retain inside the frame. <code>zgeneralise()</code> takes row indices in
+column) to retain inside the frame. <code><a href="zgeneralise.html">zgeneralise()</a></code> takes row indices in
 its <code>protect</code>.</p>
 </td></tr>
 <tr><td><code id="id">id</code></td>
@@ -99,6 +99,14 @@ size and scale thresholds inside the frame.</p>
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Prepare layers with <code><a href="zosm.html">zosm()</a></code> or <code><a href="zmap_data.html">zmap_data()</a></code> and draw the selection with
+<code><a href="zlayer.html">zlayer()</a></code> or <code><a href="znetwork.html">znetwork()</a></code>. Compare <code><a href="zgeneralise.html">zgeneralise()</a></code> for simplifying
+boundaries and <code><a href="zdetail.html">zdetail()</a></code> for choosing map detail.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>## Not run:
@@ -110,7 +118,7 @@ attr(roads, "selection")
 ## End(Not run)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

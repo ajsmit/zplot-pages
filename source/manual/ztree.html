@@ -24,7 +24,7 @@ function processMathHTML() {
 position of a join is the dissimilarity at which two groups merge, so the
 axis shows the merge height. Some linkage methods, such as centroid linkage,
 produce a join below an earlier join. These inversions stay in the drawing,
-and <code>zdescribe()</code> gives their number.
+and <code><a href="zdescribe.html">zdescribe()</a></code> gives their number.
 </p>
 
 
@@ -85,7 +85,7 @@ because branch lengths alone cannot establish ages.
 </p>
 <p>Rotating two sister branches changes the order of the leaves and leaves the
 relations unchanged. The leaves keep the order of the supplied object. A
-clustering has its first leaf at the top, as the first row of <code>zcluster()</code>,
+clustering has its first leaf at the top, as the first row of <code><a href="zcluster.html">zcluster()</a></code>,
 so the tree and the matrix can stand side by side. A phylogeny has its first
 leaf at the bottom.
 </p>
@@ -102,6 +102,14 @@ warning appears when the leaf names need a taller or wider figure.
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Use <code><a href="zcluster.html">zcluster()</a></code> for a clustered measurement matrix and <code><a href="zabundance.html">zabundance()</a></code> for
+the original order. Compare <code><a href="zordination.html">zordination()</a></code> for distances among samples and
+<code><a href="zfigure.html">zfigure()</a></code> for arranging the views.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>ztree(hclust(dist(scale(mtcars[1:8, 1:4]))))
@@ -111,7 +119,7 @@ ztree(tree, units = "changes per 100 sites")
 ztree(tree, type = "chronogram", units = "Ma", calibration = "Simulated ages")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

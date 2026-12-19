@@ -4,18 +4,18 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zstyle()</h1><p class="lead">Apply a figure style</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zstyle()</h1><p class="lead">Apply a figure style</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
-<p>Choose a design from <code>zstyles()</code> to replace the panel axes, grid and
+<p>Choose a design from <code><a href="zstyles.html">zstyles()</a></code> to replace the panel axes, grid and
 automatic series colours. Explicit series colours and fonts take precedence.
-Choose the placement with <code>zformat()</code> and reproduction settings with
-<code>zoutput()</code> when saving a figure.
+Choose the placement with <code><a href="zformat.html">zformat()</a></code> and reproduction settings with
+<code><a href="zoutput.html">zoutput()</a></code> when saving a figure.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zstyle(
   plot,
@@ -29,7 +29,7 @@ Choose the placement with <code>zformat()</code> and reproduction settings with
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
@@ -38,7 +38,7 @@ Choose the placement with <code>zformat()</code> and reproduction settings with
 </td></tr>
 <tr><td><code id="style">style</code></td>
 <td>
-<p>A name from <code>zstyles()</code>. Omit to keep the current design.</p>
+<p>A name from <code><a href="zstyles.html">zstyles()</a></code>. Omit to keep the current design.</p>
 </td></tr>
 <tr><td><code id="family">family</code>, <code id="font">font</code></td>
 <td>
@@ -48,11 +48,11 @@ Choose the placement with <code>zformat()</code> and reproduction settings with
 <td>
 <p>Optional panel index for local style, typography and stroke settings.
 Without <code>panel</code>, a style belongs to the page and reaches every view of a
-figure, including the views outside a selection stored by <code>ztarget()</code>.</p>
+figure, including the views outside a selection stored by <code><a href="ztarget.html">ztarget()</a></code>.</p>
 </td></tr>
 <tr><td><code id="strokes">strokes</code></td>
 <td>
-<p>A weight name or a specification from <code>zstrokes()</code>.</p>
+<p>A weight name or a specification from <code><a href="zstrokes.html">zstrokes()</a></code>.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
@@ -67,7 +67,15 @@ figure, including the views outside a selection stored by <code>ztarget()</code>
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Browse designs with <code><a href="zstyles.html">zstyles()</a></code>. Refine line weights with <code><a href="zstrokes.html">zstrokes()</a></code> and
+group colours with <code><a href="zgroups.html">zgroups()</a></code>. Compare <code><a href="zplot_appearance.html">zplot_appearance()</a></code> for a new panel
+and <code><a href="zoutput.html">zoutput()</a></code> for a particular destination.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>p &lt;- zplot(1:5, style = "Navy")
 zstyle(p, "Crimson")</code></pre>

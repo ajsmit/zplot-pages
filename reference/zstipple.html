@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zstipple()</h1><p class="lead">Mark selected cells with stippling or hatching</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zstipple()</h1><p class="lead">Mark selected cells with stippling or hatching</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -15,7 +15,7 @@ condition. Compute any statistical tests and adjustments before plotting.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zstipple(
   plot,
@@ -50,18 +50,18 @@ zhatch(
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
 <td>
-<p>A field from <code>zplot()</code> or <code>zmap()</code>.</p>
+<p>A field from <code><a href="zplot.html">zplot()</a></code> or <code><a href="zmap.html">zmap()</a></code>.</p>
 </td></tr>
 <tr><td><code id="where">where</code></td>
 <td>
 <p>A function of the selected field matrix returning a logical
 matrix of the same shape, a logical array, or a separate binary field
-(zero, one or missing) from <code>zplot()</code>, NetCDF or Zarr.</p>
+(zero, one or missing) from <code><a href="zplot.html">zplot()</a></code>, NetCDF or Zarr.</p>
 </td></tr>
 <tr><td><code id="label">label</code></td>
 <td>
@@ -80,7 +80,7 @@ Select the same region and date in each source.</p>
 <tr><td><code id="diameter_mm">diameter_mm</code>, <code id="width_mm">width_mm</code></td>
 <td>
 <p>Dot diameter or line width in millimetres.
-<code>ztexture()</code> names the dot diameter <code>size_mm</code>.</p>
+<code><a href="ztexture.html">ztexture()</a></code> names the dot diameter <code>size_mm</code>.</p>
 </td></tr>
 <tr><td><code id="placement">placement</code></td>
 <td>
@@ -105,7 +105,7 @@ the first column to the smallest x coordinate.</p>
 </td></tr>
 <tr><td><code id="assume_same_crs">assume_same_crs</code></td>
 <td>
-<p>As in <code>zalign()</code>. Confirm a common coordinate
+<p>As in <code><a href="zalign.html">zalign()</a></code>. Confirm a common coordinate
 reference system for separate sources with incomplete metadata.</p>
 </td></tr>
 <tr><td><code id="angle">angle</code></td>
@@ -125,7 +125,15 @@ reference system for separate sources with incomplete metadata.</p>
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3><p>Documented together with <a href="zhatch.html"><code>zhatch()</code></a></p>
+
+<p>Use <code><a href="zmissing.html">zmissing()</a></code> to identify gaps, <code><a href="ztexture.html">ztexture()</a></code> to pattern filled shapes and
+<code><a href="zpolygon_hatch.html">zpolygon_hatch()</a></code> for geographic polygons. Use <code><a href="zeditable.html">zeditable()</a></code> to export
+individual paths.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>p &lt;- zplot(volcano, cmap = "forest", label = "Elevation (m)")
 p &lt;- zstipple(p, function(z) z &gt;= 160, "At least 160 m")

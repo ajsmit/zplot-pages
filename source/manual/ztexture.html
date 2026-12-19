@@ -20,7 +20,7 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>Use the same pattern in <code>zmark()</code>, <code>zgroups()</code> and <code>zdistribution()</code>.
+<p>Use the same pattern in <code><a href="zmark.html">zmark()</a></code>, <code><a href="zgroups.html">zgroups()</a></code> and <code><a href="zdistribution.html">zdistribution()</a></code>.
 Pass a name such as <code>"hatch"</code> for the defaults, or a list of textures
 for several groups. Use <code>"none"</code> for a plain fill. The ink follows
 the outline colour unless you specify a colour here. Symbols and their
@@ -56,7 +56,7 @@ the panel. All dimensions refer to the printed figure.
 </td></tr>
 <tr><td><code id="size_mm">size_mm</code></td>
 <td>
-<p>Dot diameter in millimetres, by default 0.38. <code>zstipple()</code>
+<p>Dot diameter in millimetres, by default 0.38. <code><a href="zstipple.html">zstipple()</a></code>
 names the same quantity <code>diameter_mm</code>.</p>
 </td></tr>
 <tr><td><code id="angle">angle</code></td>
@@ -66,7 +66,7 @@ names the same quantity <code>diameter_mm</code>.</p>
 <tr><td><code id="colour">colour</code></td>
 <td>
 <p>Optional ink colour. Set the background with the fill
-argument of <code>zmark()</code>.</p>
+argument of <code><a href="zmark.html">zmark()</a></code>.</p>
 </td></tr>
 <tr><td><code id="width_mm">width_mm</code></td>
 <td>
@@ -87,13 +87,21 @@ For lines, <code>size_mm</code> supplied together with <code>width_mm</code> sto
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Apply patterns to groups with <code><a href="zgroups.html">zgroups()</a></code> or marks with <code><a href="zmark.html">zmark()</a></code>. Compare
+<code><a href="zstipple.html">zstipple()</a></code> and <code><a href="zhatch.html">zhatch()</a></code> for selected cells and <code><a href="zpolygon_hatch.html">zpolygon_hatch()</a></code> for
+polygons with holes.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>zdistribution(iris$Sepal.Length, "box", iris$Species,
               pattern = list("hatch", ztexture("dots", angle = 0), "cross"))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

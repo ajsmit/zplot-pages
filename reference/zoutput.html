@@ -4,24 +4,24 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zoutput()</h1><p class="lead">Set typography, colour mode and stroke weight for reproduction</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zoutput()</h1><p class="lead">Set typography, colour mode and stroke weight for reproduction</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
 <p>Use <code>options(zplot.output = zoutput(colour = "monochrome"))</code> to apply
-settings to subsequent drawings or pass <code>output</code> to <code>zsave()</code> or <code>zproof()</code>.
+settings to subsequent drawings or pass <code>output</code> to <code><a href="zsave.html">zsave()</a></code> or <code><a href="zproof.html">zproof()</a></code>.
 Omitted settings follow the destination. Each export uses a drawing copy.
 The original colours and measurements remain available for later exports.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zoutput(typography = NULL, colour = "colour", strokes = NULL, ...)
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="typography">typography</code></td>
@@ -42,7 +42,7 @@ Check continuous scales and explicit colours separately.</p>
 <tr><td><code id="strokes">strokes</code></td>
 <td>
 <p><code>"light"</code>, <code>"standard"</code> or <code>"heavy"</code>. Slides and posters
-default to heavy. Explicit widths in <code>zstrokes()</code> take precedence.</p>
+default to heavy. Explicit widths in <code><a href="zstrokes.html">zstrokes()</a></code> take precedence.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
@@ -57,7 +57,15 @@ default to heavy. Explicit widths in <code>zstrokes()</code> take precedence.</p
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Choose the page with <code><a href="zformat.html">zformat()</a></code>, the drawing style with <code><a href="zstyle.html">zstyle()</a></code> and line
+weights with <code><a href="zstrokes.html">zstrokes()</a></code>. Use <code><a href="zproof.html">zproof()</a></code> to examine the result before
+calling <code><a href="zsave.html">zsave()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>p &lt;- zplot(1:5)
 zsave(p, tempfile(fileext = ".pdf"), format = zformat("A4"),

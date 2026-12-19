@@ -21,7 +21,7 @@ function processMathHTML() {
 <h3>Description</h3>
 
 <p>Use <code>zgis()</code> for a raster file supported by GDAL, or to supply a missing
-reference system or missing value code. <code>zplot()</code> and <code>zmap()</code> accept a
+reference system or missing value code. <code><a href="zplot.html">zplot()</a></code> and <code><a href="zmap.html">zmap()</a></code> accept a
 SpatRaster or stars object directly. GeoPackage export stores native cell polygons or contour paths.
 Single-band raster export uses the source grid before display projection.
 </p>
@@ -62,7 +62,7 @@ zwrite_gis(
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Arguments to <code>zplot()</code>. Not used in <code>zwrite_gis()</code>, where an unknown
+<p>Arguments to <code><a href="zplot.html">zplot()</a></code>. Not used in <code>zwrite_gis()</code>, where an unknown
 argument name stops with a message that suggests the nearest argument.</p>
 </td></tr>
 <tr><td><code id="units">units</code></td>
@@ -94,6 +94,15 @@ argument name stops with a message that suggests the nearest argument.</p>
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Import local files with <code><a href="zmap_data.html">zmap_data()</a></code>, obtain heights with <code><a href="zelevation.html">zelevation()</a></code> or
+project a geographic field with <code><a href="zmap.html">zmap()</a></code>. Check sources with <code><a href="zmap_sources.html">zmap_sources()</a></code>
+and extract cell geometry with <code><a href="zcells.html">zcells()</a></code>. For terrain drainage see
+<code><a href="zdrainage.html">zdrainage()</a></code>.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
@@ -105,7 +114,7 @@ argument name stops with a message that suggests the nearest argument.</p>
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

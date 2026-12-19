@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zinspect()</h1><p class="lead">Inspect an array selection before plotting</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zinspect()</h1><p class="lead">Inspect an array selection before plotting</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -15,7 +15,7 @@ underlying variable when available.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zinspect(
   data,
@@ -31,7 +31,7 @@ underlying variable when available.
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="data">data</code></td>
@@ -47,11 +47,11 @@ a layer name for a terra raster.</p>
 <tr><td><code id="coords">coords</code></td>
 <td>
 <p>Named coordinate list in array order for R arrays. Use
-<code>zcoord()</code> for bounds, standard names, calendars and vertical direction.</p>
+<code><a href="zcoord.html">zcoord()</a></code> for bounds, standard names, calendars and vertical direction.</p>
 </td></tr>
 <tr><td><code id="at">at</code>, <code id="index">index</code></td>
 <td>
-<p>Coordinate or index selections as in <code>zplot()</code>. Omit
+<p>Coordinate or index selections as in <code><a href="zplot.html">zplot()</a></code>. Omit
 selections to inspect the full shape of a multidimensional source.</p>
 </td></tr>
 <tr><td><code id="sample">sample</code></td>
@@ -100,7 +100,16 @@ storage chunks and additional inputs to delayed calculations.
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Describe array dimensions with <code><a href="zcoord.html">zcoord()</a></code> and choose a coordinate within a
+tolerance with <code><a href="znear.html">znear()</a></code>. Apply the selection in <code><a href="zplot.html">zplot()</a></code> or <code><a href="zslab.html">zslab()</a></code> and
+check the resulting views with <code><a href="zdescribe.html">zdescribe()</a></code>. Adjust the sampling resolution
+with <code><a href="zplot_sampling.html">zplot_sampling()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>zinspect(volcano, at = list(x = c(8, 30)), sample = c(y = 20))</code></pre>
 <pre class='output'><code>R array Value (float64) units unspecified

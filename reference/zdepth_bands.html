@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zdepth_bands()</h1><p class="lead">Draw bathymetric bands and isobaths from one grid</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zdepth_bands()</h1><p class="lead">Draw bathymetric bands and isobaths from one grid</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -16,7 +16,7 @@ the shoreline is known. A datum alone cannot identify inland basins.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zdepth_bands(
   plot,
@@ -33,7 +33,7 @@ the shoreline is known. A datum alone cannot identify inland basins.
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
@@ -51,7 +51,7 @@ the deeper band. The deepest band includes all greater depths.</p>
 </td></tr>
 <tr><td><code id="positive">positive</code></td>
 <td>
-<p>Direction of increasing source values. Supply here or with <code>zdeclare()</code>.</p>
+<p>Direction of increasing source values. Supply here or with <code><a href="zdeclare.html">zdeclare()</a></code>.</p>
 </td></tr>
 <tr><td><code id="colours">colours</code></td>
 <td>
@@ -60,19 +60,19 @@ the deeper band. The deepest band includes all greater depths.</p>
 <tr><td><code id="index_contours">index_contours</code></td>
 <td>
 <p>Depths in metres to emphasise and label, selected
-from <code>contours</code>, as <code>index_contours</code> in <code>zplot()</code>. Supply NULL to omit
+from <code>contours</code>, as <code>index_contours</code> in <code><a href="zplot.html">zplot()</a></code>. Supply NULL to omit
 labels. The labels have a pale halo, so the dark figures stay legible on
-the deep bands. Use <code>zrelief()</code> to adjust label placement, the label
+the deep bands. Use <code><a href="zrelief.html">zrelief()</a></code> to adjust label placement, the label
 colour and the halo.</p>
 </td></tr>
 <tr><td><code id="render">render</code></td>
 <td>
-<p>Band output as in <code>zbands()</code>.</p>
+<p>Band output as in <code><a href="zbands.html">zbands()</a></code>.</p>
 </td></tr>
 <tr><td><code id="contours">contours</code></td>
 <td>
 <p>Increasing positive isobaths in metres, independent of
-the band breaks. Use NULL to omit all lines. Add <code>zrelief()</code> with
+the band breaks. Use NULL to omit all lines. Add <code><a href="zrelief.html">zrelief()</a></code> with
 shade = &quot;tint&quot; to illuminate the continuous depth grid.</p>
 </td></tr>
 <tr><td><code id="index">index</code></td>
@@ -89,12 +89,20 @@ warning.</p>
 
 <h3>Value</h3>
 
-<p>A positive-down map. Use <code>zsheet()</code> with key = &quot;auto&quot; for a
+<p>A positive-down map. Use <code><a href="zsheet.html">zsheet()</a></code> with key = &quot;auto&quot; for a
 stepped legend. For scientific illustration only.
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Compare <code><a href="zbands.html">zbands()</a></code> for general contour intervals and <code><a href="zrelief.html">zrelief()</a></code> for terrain.
+Add surveyed depths with <code><a href="zsoundings.html">zsoundings()</a></code>, draw coastal shading with <code><a href="zshore.html">zshore()</a></code>
+or inspect a depth profile with <code><a href="zprofile.html">zprofile()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("isoband", quietly=TRUE)) {
     p &lt;- zplot(matrix(1:25,5), coords=list(lat=1:5,lon=1:5), units="m")

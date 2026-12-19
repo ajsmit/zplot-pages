@@ -23,7 +23,7 @@ function processMathHTML() {
 <p>Draw a fine cross-hatch on an opaque ground in cells with non-finite
 measurements. A missing value alone cannot distinguish land from water.
 Supply a domain mask to restrict the pattern or add a land polygon with
-<code>zlayer()</code>. Unsampled time intervals remain blank.
+<code><a href="zlayer.html">zlayer()</a></code>. Unsampled time intervals remain blank.
 </p>
 
 
@@ -52,11 +52,11 @@ Supply a domain mask to restrict the pattern or add a land polygon with
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
 <td>
-<p>A field from <code>zplot()</code> or <code>zmap()</code>.</p>
+<p>A field from <code><a href="zplot.html">zplot()</a></code> or <code><a href="zmap.html">zmap()</a></code>.</p>
 </td></tr>
 <tr><td><code id="domain">domain</code></td>
 <td>
-<p>Optional condition as in <code>zhatch()</code>. Only TRUE cells
+<p>Optional condition as in <code><a href="zhatch.html">zhatch()</a></code>. Only TRUE cells
 qualify. FALSE and unknown cells retain the original missing colour.</p>
 </td></tr>
 <tr><td><code id="label">label</code></td>
@@ -101,7 +101,7 @@ the first column to the smallest x coordinate.</p>
 </td></tr>
 <tr><td><code id="assume_same_crs">assume_same_crs</code></td>
 <td>
-<p>As in <code>zalign()</code>. Confirm a common coordinate
+<p>As in <code><a href="zalign.html">zalign()</a></code>. Confirm a common coordinate
 reference system for separate sources with incomplete metadata.</p>
 </td></tr>
 </table>
@@ -113,6 +113,14 @@ reference system for separate sources with incomplete metadata.</p>
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Compare <code><a href="zstipple.html">zstipple()</a></code> and <code><a href="zhatch.html">zhatch()</a></code> for selected cells and <code><a href="ztexture.html">ztexture()</a></code> for
+patterned shapes. Set missing colours with <code><a href="zplot_scales.html">zplot_scales()</a></code> and inspect the
+field with <code><a href="zdescribe.html">zdescribe()</a></code>.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>z &lt;- volcano
@@ -120,7 +128,7 @@ z[30:42, 20:30] &lt;- NA
 zmissing(zplot(z, cmap = "forest"), label = "No elevation data")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

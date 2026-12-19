@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zlabel()</h1><p class="lead">Set scientific labels with units, subscripts and powers</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zlabel()</h1><p class="lead">Set scientific labels with units, subscripts and powers</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -16,13 +16,13 @@ expression on the output device. Font availability can vary by device.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zlabel(text, units = NULL, ...)
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="text">text</code></td>
@@ -34,7 +34,7 @@ expression on the output device. Font availability can vary by device.
 <p>Optional unit string or expression in parentheses.
 Separate unit symbols with spaces. Use <code>"degC"</code> for degrees Celsius.
 This argument sets the displayed label. Supply measurement metadata
-separately with the <code>units</code> argument of <code>zplot()</code>.</p>
+separately with the <code>units</code> argument of <code><a href="zplot.html">zplot()</a></code>.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
@@ -49,7 +49,15 @@ separately with the <code>units</code> argument of <code>zplot()</code>.</p>
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Use <code><a href="ztex.html">ztex()</a></code> for mathematical expressions and <code><a href="zplot_annotations.html">zplot_annotations()</a></code> for
+labels on a new plot. Use <code><a href="zaxes.html">zaxes()</a></code> for ticks, <code><a href="zmark.html">zmark()</a></code> for text at
+observations and <code><a href="ztags.html">ztags()</a></code> for panel letters.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>zplot(1:5, c(8, 7, 6, 5, 4),
       xlab = zlabel("Time", "h"), ylab = zlabel("O_2", "mg L^-1"))</code></pre>

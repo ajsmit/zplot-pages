@@ -81,8 +81,8 @@ zexport(session, directory, ...)
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
 <td>
-<p>Rectangular field or map from <code>zplot()</code> or <code>zmap()</code>. For a field
-inside a figure, mosaic or layout, choose the view with <code>ztarget()</code>. A
+<p>Rectangular field or map from <code><a href="zplot.html">zplot()</a></code> or <code><a href="zmap.html">zmap()</a></code>. For a field
+inside a figure, mosaic or layout, choose the view with <code><a href="ztarget.html">ztarget()</a></code>. A
 figure with a single main field needs no target.</p>
 </td></tr>
 <tr><td><code id="series">series</code>, <code id="profiles">profiles</code></td>
@@ -159,7 +159,7 @@ displacements in millimetres from the original anchor.</p>
 </td></tr>
 <tr><td><code id="name">name</code></td>
 <td>
-<p>Layer name or unique place name from <code>znames()</code>.</p>
+<p>Layer name or unique place name from <code><a href="znames.html">znames()</a></code>.</p>
 </td></tr>
 <tr><td><code id="position">position</code>, <code id="visible">visible</code></td>
 <td>
@@ -190,7 +190,7 @@ name still works, with a warning, so recorded histories replay unchanged.</p>
 <tr><td><code id="width_mm">width_mm</code></td>
 <td>
 <p>Line width of the contours in millimetres, as for
-<code>contour_width_mm</code> in <code>zplot()</code>. The default is 0.21 mm.</p>
+<code>contour_width_mm</code> in <code><a href="zplot.html">zplot()</a></code>. The default is 0.21 mm.</p>
 </td></tr>
 <tr><td><code id="selections">selections</code></td>
 <td>
@@ -208,11 +208,19 @@ list of commands. Apply each with do.call(zaction, c(list(s), command)).</p>
 <h3>Value</h3>
 
 <p>A session with the current panel, inspection and edit history.
-<code>zviews()</code> returns a printable mosaic. For a field inside a figure,
-<code>zviews()</code> returns the whole figure with the edits and selections, followed by any linked
-series, profile or transect. <code>zrecipe()</code> returns reusable
-edits and <code>zexport()</code> writes an offline copy of the supplied arrays
+<code><a href="zviews.html">zviews()</a></code> returns a printable mosaic. For a field inside a figure,
+<code><a href="zviews.html">zviews()</a></code> returns the whole figure with the edits and selections, followed by any linked
+series, profile or transect. <code><a href="zrecipe.html">zrecipe()</a></code> returns reusable
+edits and <code><a href="zexport.html">zexport()</a></code> writes an offline copy of the supplied arrays
 with an R script. Share the directory only when redistribution is permitted.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>Start from a field drawn with <code><a href="zplot.html">zplot()</a></code> or <code><a href="zmap.html">zmap()</a></code>. Use <code><a href="zstudio.html">zstudio()</a></code> for
+interactive editing, <code><a href="ztransect.html">ztransect()</a></code> for a specified route and <code><a href="zdescribe.html">zdescribe()</a></code>
+for a record of the views. Export a figure with <code><a href="zsave.html">zsave()</a></code>.
 </p>
 
 
@@ -229,7 +237,7 @@ zrecipe(s, selections = TRUE)
 zexport(s, tempfile())
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

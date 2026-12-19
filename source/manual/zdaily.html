@@ -41,7 +41,7 @@ within each event. Dates describe the supplied period only.
 </td></tr>
 <tr><td><code id="cold">cold</code>, <code id="units">units</code></td>
 <td>
-<p>As in <code>zevents()</code>.</p>
+<p>As in <code><a href="zevents.html">zevents()</a></code>.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
@@ -56,6 +56,14 @@ within each event. Dates describe the supplied period only.
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Use <code><a href="zevents.html">zevents()</a></code> when a separate event table is available. Show individual
+events with <code><a href="zflame.html">zflame()</a></code>, compare event statistics with <code><a href="zlolli.html">zlolli()</a></code> and link a
+site to a daily series with <code><a href="zevent_view.html">zevent_view()</a></code>.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>t &lt;- as.Date("2000-02-27") + 0:4
@@ -65,7 +73,7 @@ d$intensity &lt;- d$temp - d$seas
 events &lt;- zdaily(d, cold = TRUE)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

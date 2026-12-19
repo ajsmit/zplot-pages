@@ -4,17 +4,17 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zsave()</h1><p class="lead">Export a scientific figure</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zsave()</h1><p class="lead">Export a scientific figure</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
 <p>PDF export uses Cairo when available and the built-in PDF device
 otherwise. Use standard PDF fonts and encodable text on systems without
-Cairo. Use <code>zeditable()</code> to retain native cell fills and hatching as paths.
+Cairo. Use <code><a href="zeditable.html">zeditable()</a></code> to retain native cell fills and hatching as paths.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zsave(
   plot,
@@ -33,13 +33,13 @@ Cairo. Use <code>zeditable()</code> to retain native cell fills and hatching as 
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
 <td>
-<p>A panel, figure, mosaic, composition or <code>zproof()</code> preview. A
-proof takes its size, format and output in <code>zproof()</code>, before export, and
+<p>A panel, figure, mosaic, composition or <code><a href="zproof.html">zproof()</a></code> preview. A
+proof takes its size, format and output in <code><a href="zproof.html">zproof()</a></code>, before export, and
 <code>zsave()</code> stops when any of the three is stated for a proof.</p>
 </td></tr>
 <tr><td><code id="file">file</code></td>
@@ -49,7 +49,7 @@ proof takes its size, format and output in <code>zproof()</code>, before export,
 <tr><td><code id="width_mm">width_mm</code>, <code id="height_mm">height_mm</code></td>
 <td>
 <p>Width and height of the saved page in millimetres.
-In <code>zmark()</code>, <code>zlayer()</code> and <code>zisolines()</code> <code>width_mm</code> is a stroke width.
+In <code><a href="zmark.html">zmark()</a></code>, <code><a href="zlayer.html">zlayer()</a></code> and <code><a href="zisolines.html">zisolines()</a></code> <code>width_mm</code> is a stroke width.
 Earlier scripts
 with <code>width</code> and <code>height</code> still run. For a panel or
 regular figure, <code>height = "auto"</code> tests a shorter proof when fixed
@@ -79,7 +79,7 @@ warning appears when the tick labels fall below eight pixels.</p>
 <p>Set to <code>TRUE</code> to return a data frame of place names, sites,
 contour labels and projected coordinate labels from the export. Panels
 follow drawing order, including insets, and <code>view</code> gives the path listed by
-<code>zdescribe()</code>. Positions are label centres in
+<code><a href="zdescribe.html">zdescribe()</a></code>. Positions are label centres in
 millimetres from the lower left of each plotting area. For skipped labels
 the reason column lists constraints encountered at candidate positions.</p>
 </td></tr>
@@ -89,7 +89,7 @@ the reason column lists constraints encountered at candidate positions.</p>
 requested format and return measurements without creating or replacing
 <code>file</code>. Use <code>TRUE</code> to save the figure and return the same report.
 The status is checked, partly checked or unchecked. Check <code>unchecked</code>
-for unmeasured components. See <code>zcompose()</code> for the <code>components</code> table
+for unmeasured components. See <code><a href="zcompose.html">zcompose()</a></code> for the <code>components</code> table
 of bounds for simple grid drawings. The <code>issues</code> table
 includes these components, measured conflicts and reductions in title
 size. The <code>category</code> column distinguishes layout problems, annotations,
@@ -105,15 +105,15 @@ Panel origins are relative to the lower left of the page. Frame gaps
 include any axes, headings and guides between neighbouring frames in
 the same grid. The legend gap measures the space from the upper frame
 or mirrored ticks to the bottom of the legend block.
-For <code>zlayer()</code> with generalise_mm the coastlines table records the
+For <code><a href="zlayer.html">zlayer()</a></code> with generalise_mm the coastlines table records the
 tolerance in metres and vertex counts before and after simplification.
-For <code>zsoundings()</code> the soundings table records original depths, positions,
+For <code><a href="zsoundings.html">zsoundings()</a></code> the soundings table records original depths, positions,
 priorities, placement and reasons for omission on the destination device.
-For <code>zprofile()</code> panels, profiles lists the horizontal lengths of
+For <code><a href="zprofile.html">zprofile()</a></code> panels, profiles lists the horizontal lengths of
 complete surface intervals and gaps between adjacent line marks.
 Distances along the route are in kilometres. Shortfalls relative
 to the chosen clearance appear in issues. Negative gaps indicate
-overlapping strokes. Use <code>zenlarge()</code> to test an enlargement.
+overlapping strokes. Use <code><a href="zenlarge.html">zenlarge()</a></code> to test an enlargement.
 Negative tick clearance predicts overlap before grid suppresses text.
 Automatic numbers and dates along a horizontal axis keep one word space
 between neighbouring labels, and a label that would come closer is left
@@ -138,15 +138,15 @@ because the number of ticks and the preferred grid can change.</p>
 </td></tr>
 <tr><td><code id="format">format</code></td>
 <td>
-<p>Destination and placement from <code>zformat()</code>. Defaults to the
+<p>Destination and placement from <code><a href="zformat.html">zformat()</a></code>. Defaults to the
 project option <code>zplot.format</code>. Explicit dimensions
 override the corresponding format dimensions. Use NULL to bypass both.</p>
 </td></tr>
 <tr><td><code id="output">output</code></td>
 <td>
-<p>Reproduction settings from <code>zoutput()</code>. Defaults to the
+<p>Reproduction settings from <code><a href="zoutput.html">zoutput()</a></code>. Defaults to the
 project option <code>zplot.output</code>. Use NULL for the destination defaults.
-For a <code>zproof()</code> object the saved dimensions include the whole sheet.</p>
+For a <code><a href="zproof.html">zproof()</a></code> object the saved dimensions include the whole sheet.</p>
 </td></tr>
 <tr><td><code id="page">page</code></td>
 <td>
@@ -188,7 +188,16 @@ other stop of the package is an ordinary error.
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Set the destination with <code><a href="zformat.html">zformat()</a></code> and reproduction settings with
+<code><a href="zoutput.html">zoutput()</a></code>. Check the result with <code><a href="zproof.html">zproof()</a></code>. For editable paths see
+<code><a href="zeditable.html">zeditable()</a></code>, for a frame sequence see <code><a href="zanimate.html">zanimate()</a></code> and for a georeferenced
+grid see <code><a href="zwrite_gis.html">zwrite_gis()</a></code>. Select a frame with <code><a href="zstill.html">zstill()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <p>Adapted from the package help for a reproducible example.</p>
 <pre><code class='language-R'># Save both examples under separate names

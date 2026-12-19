@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zdraw()</h1><p class="lead">Compose a page with grid graphics</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zdraw()</h1><p class="lead">Compose a page with grid graphics</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -14,7 +14,7 @@ without opening a device or starting another page.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zcompose(data, draw, ...)
 
@@ -22,7 +22,7 @@ zdraw(plot, dpi = 120, bare = FALSE, overlay = NULL, underlay = NULL, ...)
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="data">data</code></td>
@@ -63,7 +63,7 @@ the clipped panel after data and layers. Use native grid coordinates.</p>
 
 <h3>Details</h3>
 
-<p>With <code>layout_report = TRUE</code>, <code>zsave()</code> measures recorded grid shapes,
+<p>With <code>layout_report = TRUE</code>, <code><a href="zsave.html">zsave()</a></code> measures recorded grid shapes,
 lines, raster images and horizontal or vertical text. Nested, unrotated
 viewports use the same origin at the lower left of the composition.
 Bounds in <code>components</code> are in millimetres, excluding stroke thickness.
@@ -77,11 +77,19 @@ image contents, unsupported shapes and graphics outside grid separately.
 
 <h3>Value</h3>
 
-<p>A printable composition accepted by <code>zsave()</code>.
+<p>A printable composition accepted by <code><a href="zsave.html">zsave()</a></code>.
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3><p>Documented together with <a href="zcompose.html"><code>zcompose()</code></a></p>
+
+<p>Arrange <code><a href="zplot.html">zplot()</a></code> panels with <code><a href="zfigure.html">zfigure()</a></code> or <code><a href="zlayout.html">zlayout()</a></code>. For illustrations
+see <code><a href="zcanvas.html">zcanvas()</a></code>, <code><a href="zpaths.html">zpaths()</a></code> and <code><a href="zimage.html">zimage()</a></code>. Describe a custom view with
+<code><a href="zdeclare.html">zdeclare()</a></code> and export the composition with <code><a href="zsave.html">zsave()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>page &lt;- zcompose(zplot(volcano), function(data, dpi) zdraw(data, dpi))
 print(page)</code></pre>

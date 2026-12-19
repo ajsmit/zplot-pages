@@ -20,7 +20,7 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>Supply the result to <code>appearance</code> in <code>zplot()</code>. Only settings you supply
+<p>Supply the result to <code>appearance</code> in <code><a href="zplot.html">zplot()</a></code>. Only settings you supply
 are stored. Omitted settings keep their usual plotting defaults.
 </p>
 
@@ -57,7 +57,7 @@ are stored. Omitted settings keep their usual plotting defaults.
 <tr><td><code id="colour">colour</code></td>
 <td>
 <p>Colours for groups or a single series. A vector named by
-group assigns each colour to its group, and <code>colours</code> in <code>zgroups()</code>
+group assigns each colour to its group, and <code>colours</code> in <code><a href="zgroups.html">zgroups()</a></code>
 changes the same setting on an existing panel. By default the colours
 follow the drawing style.</p>
 </td></tr>
@@ -68,7 +68,7 @@ selection, which is the default.</p>
 </td></tr>
 <tr><td><code id="strokes">strokes</code></td>
 <td>
-<p>A weight name or a specification from <code>zstrokes()</code>. New panels
+<p>A weight name or a specification from <code><a href="zstrokes.html">zstrokes()</a></code>. New panels
 use the zplot.strokes option by default.</p>
 </td></tr>
 <tr><td><code id="family">family</code></td>
@@ -92,12 +92,12 @@ lines and automatic labels. Intermediate contours stay unlabelled.</p>
 <p>Use <code>TRUE</code> for numeric labels on index contours or
 all levels when no index levels are specified. Use <code>FALSE</code> to hide labels.
 Automatic labels use enough digits to distinguish adjacent levels.
-<code>zconvert()</code> recalculates automatic labels and preserves supplied text.
+<code><a href="zconvert.html">zconvert()</a></code> recalculates automatic labels and preserves supplied text.
 To override the automatic selection, supply one
 string per level or a function that converts the levels to strings for
 custom labels. Use an empty string or <code>NA_character_</code> to skip a level.
 By default each continuous line receives at most one label. Use
-<code>zrelief()</code> for curved or repeated labels. Short, sharply curved
+<code><a href="zrelief.html">zrelief()</a></code> for curved or repeated labels. Short, sharply curved
 or closely spaced lines may have no suitable position. The default is
 <code>TRUE</code> with <code>index_contours</code> and <code>FALSE</code> without index levels.</p>
 </td></tr>
@@ -120,7 +120,7 @@ are present) and 0.40 mm for index contours.</p>
 </td></tr>
 <tr><td><code id="style">style</code></td>
 <td>
-<p>Drawing style from <code>zstyles()</code>. New panels use the option
+<p>Drawing style from <code><a href="zstyles.html">zstyles()</a></code>. New panels use the option
 <code>zplot.style</code>, which defaults to <code>"Navy"</code>.</p>
 </td></tr>
 <tr><td><code id="contour_width">contour_width</code>, <code id="index_width">index_width</code></td>
@@ -133,7 +133,15 @@ are present) and 0.40 mm for index contours.</p>
 
 <h3>Value</h3>
 
-<p>A named list of settings for <code>zplot()</code>.
+<p>A named list of settings for <code><a href="zplot.html">zplot()</a></code>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>Set the initial appearance in <code><a href="zplot.html">zplot()</a></code>. Choose a design with <code><a href="zstyles.html">zstyles()</a></code> and
+apply <code><a href="zstyle.html">zstyle()</a></code> to an existing figure. Use <code><a href="zstrokes.html">zstrokes()</a></code> for line weights,
+<code><a href="zgroups.html">zgroups()</a></code> for group symbols and <code><a href="zplot_scales.html">zplot_scales()</a></code> for colour limits.
 </p>
 
 
@@ -143,7 +151,7 @@ are present) and 0.40 mm for index contours.</p>
 zplot(volcano, appearance = lines)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

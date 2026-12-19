@@ -55,7 +55,7 @@ The input should be a valid non-overlapping coverage in metres.
 <tr><td><code id="protect">protect</code></td>
 <td>
 <p>Row indices (positions in <code>data</code>) of features whose outlines
-must be retained. <code>zfeatures()</code> takes feature identifiers in its <code>protect</code>.</p>
+must be retained. <code><a href="zfeatures.html">zfeatures()</a></code> takes feature identifiers in its <code>protect</code>.</p>
 </td></tr>
 <tr><td><code id="min_area">min_area</code></td>
 <td>
@@ -68,7 +68,7 @@ area equal to <code>min_area</code> stays a polygon.</p>
 <td>
 <p>Alternatively specify the map scale denominator
 in full (e.g. 250000 for 1:250 000) and the tolerance in millimetres on
-paper. Supply a coverage in metres. The editions of <code>zearth_data()</code> are
+paper. Supply a coverage in metres. The editions of <code><a href="zearth_data.html">zearth_data()</a></code> are
 stated in millions, and a <code>scale</code> of 10, 50 or 110 here gives a warning.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
@@ -85,6 +85,14 @@ point features if a minimum area was supplied.
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Use <code><a href="zfeatures.html">zfeatures()</a></code> to select whole features and <code><a href="zdetail.html">zdetail()</a></code> to choose the map
+resolution. Draw the coverage with <code><a href="zlayer.html">zlayer()</a></code> and inspect the printed result
+with <code><a href="zproof.html">zproof()</a></code>.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
@@ -94,7 +102,7 @@ point features if a minimum area was supplied.
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

@@ -4,18 +4,18 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zstrokes()</h1><p class="lead">Set stroke weights and arrow shapes</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zstrokes()</h1><p class="lead">Set stroke weights and arrow shapes</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
 <p>New panels take their stroke settings from the R option <code>zplot.strokes</code>.
 Put <code>options(zplot.strokes = "light")</code> in your .Rprofile for a personal
 default. Each panel stores its settings, including when saved with saveRDS().
-Use <code>zstyle()</code> to change an existing figure or one of its panels.
+Use <code><a href="zstyle.html">zstyle()</a></code> to change an existing figure or one of its panels.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zstrokes(
   weight = "standard",
@@ -38,7 +38,7 @@ Use <code>zstyle()</code> to change an existing figure or one of its panels.
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="weight">weight</code></td>
@@ -50,7 +50,7 @@ the standard widths. An explicit role width takes precedence.</p>
 <td>
 <p>Width in mm, or a weight name for
 that role. Standard data lines measure 0.40 mm, coastlines 0.16 mm
-and flow arrows 0.20 mm. The selected drawing style sets
+and flow arrows 0.20 mm. The selected <a href="zstyles.html">drawing style</a> sets
 axis, tick and grid widths. Navy uses 0.24, 0.21 and 0.14 mm on ordinary
 plots. Explicit widths take precedence over the style.</p>
 </td></tr>
@@ -93,7 +93,7 @@ A secondary axis draws its own ticks on the right.</p>
 <p>How a grouped line joins closed symbols. Use
 <code>"through"</code> to draw through the centres, zero to stop at the outline,
 or a positive distance in mm along the line from each outline.
-Override the setting with <code>marker_gap_mm</code> in <code>zgroups()</code>.</p>
+Override the setting with <code>marker_gap_mm</code> in <code><a href="zgroups.html">zgroups()</a></code>.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
@@ -104,11 +104,19 @@ Override the setting with <code>marker_gap_mm</code> in <code>zgroups()</code>.<
 
 <h3>Value</h3>
 
-<p>A stroke specification for the zplot.strokes option or <code>zstyle()</code>.
+<p>A stroke specification for the zplot.strokes option or <code><a href="zstyle.html">zstyle()</a></code>.
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Use <code><a href="zstyle.html">zstyle()</a></code> for a complete design and <code><a href="zoutput.html">zoutput()</a></code> for reproduction
+settings. Draw arrows with <code><a href="zmark.html">zmark()</a></code>, cased lines with <code><a href="zline.html">zline()</a></code> or vector
+fields with <code><a href="zvectors.html">zvectors()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>old &lt;- options(zplot.strokes = zstrokes("light", line = "heavy"))
 p &lt;- zplot(1:5)

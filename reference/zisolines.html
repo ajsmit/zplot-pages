@@ -4,18 +4,18 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zisolines()</h1><p class="lead">Add isolines of a second field</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zisolines()</h1><p class="lead">Add isolines of a second field</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
 <p>Draw lines of equal value from an independent field over a map, section or
 plot. The second field keeps its coordinates, units, levels and key, and may
 use a different grid. Contour levels of the displayed field remain available
-through <code>contours</code> in <code>zplot()</code>.
+through <code>contours</code> in <code><a href="zplot.html">zplot()</a></code>.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zisolines(
   plot,
@@ -42,7 +42,7 @@ through <code>contours</code> in <code>zplot()</code>.
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
@@ -52,7 +52,7 @@ ordinary axes.</p>
 </td></tr>
 <tr><td><code id="field">field</code></td>
 <td>
-<p>A two-dimensional field from <code>zplot()</code>, or a data frame of
+<p>A two-dimensional field from <code><a href="zplot.html">zplot()</a></code>, or a data frame of
 supplied paths with numeric columns <code>level</code>, <code>x</code> and <code>y</code>. An optional <code>id</code>
 column separates lines of the same level. Omit <code>field</code> to draw isolines
 of the displayed field. Each selected field supplies its values in a figure.</p>
@@ -73,8 +73,8 @@ or the levels present in a table of paths.</p>
 <tr><td><code id="index_contours">index_contours</code></td>
 <td>
 <p>Levels drawn with heavier lines and labels, as
-<code>index_contours</code> in <code>zplot()</code>. The name <code>index</code> is kept for positions
-along an array dimension in <code>zplot()</code>.</p>
+<code>index_contours</code> in <code><a href="zplot.html">zplot()</a></code>. The name <code>index</code> is kept for positions
+along an array dimension in <code><a href="zplot.html">zplot()</a></code>.</p>
 </td></tr>
 <tr><td><code id="labels">labels</code></td>
 <td>
@@ -147,7 +147,15 @@ Combining different grids can leave isolated values surrounded by gaps.
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Use <code><a href="zbands.html">zbands()</a></code> to fill intervals and <code><a href="zcells.html">zcells()</a></code> to retrieve the contour
+paths. Compare <code><a href="zrelief.html">zrelief()</a></code> for terrain contours, <code><a href="zdepth_bands.html">zdepth_bands()</a></code> for
+isobaths and <code><a href="zalign.html">zalign()</a></code> to check fields on a common grid.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>sst &lt;- zplot(volcano, label = "Temperature")
 height &lt;- zplot(t(apply(volcano, 1, rev)), label = "Height", units = "m")

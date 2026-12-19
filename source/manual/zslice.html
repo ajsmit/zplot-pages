@@ -68,13 +68,13 @@ vertical, and interpolation follows projected distance between casts.</p>
 <tr><td><code id="path">path</code></td>
 <td>
 <p>Two-column matrix of horizontal positions (x, y), station
-table or prior section on this grid. Reuse the route with <code>zmark()</code>.</p>
+table or prior section on this grid. Reuse the route with <code><a href="zmark.html">zmark()</a></code>.</p>
 </td></tr>
 <tr><td><code id="x">x</code>, <code id="y">y</code>, <code id="z">z</code></td>
 <td>
 <p>Strictly monotone coordinates, all in the same length unit.
 Heights increase upwards. Raster inputs supply their horizontal axes.
-A <code>zslab()</code> supplies its coordinates, converting positive depths to
+A <code><a href="zslab.html">zslab()</a></code> supplies its coordinates, converting positive depths to
 negative heights. Geographic paths use great-circle distances in km.
 Use projected length coordinates for a dip. Anonymous arrays without
 coordinates show index axes and cannot take physical unit labels.</p>
@@ -112,7 +112,7 @@ blank. No interpolation takes place across the outer grid centres.</p>
 <td>
 <p>Value limits of the continuous colour ramp. Values outside
 the limits take the endpoint colours. Triangles mark the affected ends.
-Inspect counts with <code>zdescribe()</code> or <code>zsave()</code>.</p>
+Inspect counts with <code><a href="zdescribe.html">zdescribe()</a></code> or <code><a href="zsave.html">zsave()</a></code>.</p>
 </td></tr>
 <tr><td><code id="scale">scale</code></td>
 <td>
@@ -147,10 +147,19 @@ lines use the axis ink and leave gaps in missing data.</p>
 
 <h3>Value</h3>
 
-<p>An editable <code>zplot()</code> field. The sampling record in <code>data</code> includes matrices of
+<p>An editable <code><a href="zplot.html">zplot()</a></code> field. The sampling record in <code>data</code> includes matrices of
 sampled x, y and values with rows in ascending height order, the height
 vector, the path distance and the original route. Pass the result to
 <code>zplot3d::zlandscape()</code> as a three-dimensional section.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>Read a volume with <code><a href="zslab.html">zslab()</a></code> or summarise several with <code><a href="zspread.html">zspread()</a></code>. Compare
+<code><a href="ztransect.html">ztransect()</a></code> for a route through a field, <code><a href="zprofile.html">zprofile()</a></code> for terrain and
+<code><a href="zsection.html">zsection()</a></code> for borehole observations. Arrange sections with <code><a href="zplate.html">zplate()</a></code>. For
+temperature and salinity observations see <code><a href="zts.html">zts()</a></code>.
 </p>
 
 
@@ -162,7 +171,7 @@ zreference(s, 3) |&gt; zmark(2, 4)
 zfigure(s, zstyle(s, "Graphite"), ncol = 2)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

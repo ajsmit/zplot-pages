@@ -61,13 +61,13 @@ align the left and right plotting edges of panels and figures that
 start or end at the same column. Empty cells, mosaics and custom
 compositions retain their allocated space. Alignment uses the device
 font and preserves map aspect ratios. Allow enough width for labels.
-Supply a complete <code>zfigure()</code> for a row with one shared colour bar.</p>
+Supply a complete <code><a href="zfigure.html">zfigure()</a></code> for a row with one shared colour bar.</p>
 </td></tr>
 <tr><td><code id="roles">roles</code>, <code id="hosts">hosts</code></td>
 <td>
 <p>Optional named vectors. <code>roles = c(B = "locator")</code> states
 that B supports another view, and <code>hosts = c(B = "A")</code> names that view. See
-<code>zdeclare()</code> for the roles. Views are main results by default.</p>
+<code><a href="zdeclare.html">zdeclare()</a></code> for the roles. Views are main results by default.</p>
 </td></tr>
 </table>
 
@@ -75,6 +75,15 @@ that B supports another view, and <code>hosts = c(B = "A")</code> names that vie
 <h3>Value</h3>
 
 <p>A printable composition.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>Use <code><a href="zfigure.html">zfigure()</a></code> for a regular grid and <code><a href="zmosaic.html">zmosaic()</a></code> for nested groups. Compare
+<code><a href="zinset.html">zinset()</a></code> for an overlapping panel and <code><a href="zplate.html">zplate()</a></code> for a publication plate.
+Verify the arrangement with <code><a href="zproof.html">zproof()</a></code>. Compare <code><a href="zplot_layout.html">zplot_layout()</a></code> for panels
+created in a single call.
 </p>
 
 
@@ -86,7 +95,7 @@ pair &lt;- zfigure(p, p, ncol = 2, share = TRUE, assume_same_units = TRUE)
 zlayout(c("A", "B"), A = pair, B = zplot(colMeans(volcano)), align = TRUE)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

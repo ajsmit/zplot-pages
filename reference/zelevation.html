@@ -4,18 +4,18 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zelevation()</h1><p class="lead">Assemble a projected elevation field from Mapzen Terrarium tiles</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zelevation()</h1><p class="lead">Assemble a projected elevation field from Mapzen Terrarium tiles</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
 <p>Decode and join complete 256 by 256 tiles before cubic resampling.
 The target resolution is the spacing of display cells in metres.
 The source may resolve much less detail. To inspect the input files,
-use <code>zmap_sources()</code>. Pass the result to <code>zgis()</code> to draw the field.
+use <code><a href="zmap_sources.html">zmap_sources()</a></code>. Pass the result to <code><a href="zgis.html">zgis()</a></code> to draw the field.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zelevation(
   bounds,
@@ -32,7 +32,7 @@ use <code>zmap_sources()</code>. Pass the result to <code>zgis()</code> to draw 
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="bounds">bounds</code></td>
@@ -91,7 +91,15 @@ The default uses only local files.</p>
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Use <code><a href="zmap_data.html">zmap_data()</a></code> for a local elevation grid and <code><a href="zgis.html">zgis()</a></code> to draw the field.
+Calculate slopes with <code><a href="zterrain.html">zterrain()</a></code>, show relief with <code><a href="zrelief.html">zrelief()</a></code> or sample
+heights with <code><a href="zprofile.html">zprofile()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'># Needs downloaded tiles. A 60 km square in UTM zone 34S at 250 m per cell.
 height &lt;- zelevation(c(240000, 300000, 6220000, 6280000), "EPSG:32734",

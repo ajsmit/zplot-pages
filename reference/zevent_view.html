@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zevent_view()</h1><p class="lead">Find the same event on a map, a timeline and a daily record</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zevent_view()</h1><p class="lead">Find the same event on a map, a timeline and a daily record</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -12,7 +12,7 @@
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zevent_view(
   map,
@@ -30,7 +30,7 @@
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="map">map</code></td>
@@ -39,7 +39,7 @@
 </td></tr>
 <tr><td><code id="events">events</code></td>
 <td>
-<p>Table accepted by <code>zevents()</code> with site, depth, event_no,
+<p>Table accepted by <code><a href="zevents.html">zevents()</a></code> with site, depth, event_no,
 lon and lat columns. Use a common depth unit across both tables.</p>
 </td></tr>
 <tr><td><code id="daily">daily</code></td>
@@ -61,7 +61,7 @@ either side of the event.</p>
 </td></tr>
 <tr><td><code id="cold">cold</code>, <code id="units">units</code></td>
 <td>
-<p>As in <code>zevents()</code>.</p>
+<p>As in <code><a href="zevents.html">zevents()</a></code>.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
@@ -76,7 +76,16 @@ either side of the event.</p>
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Prepare thermal events with <code><a href="zevents.html">zevents()</a></code> or <code><a href="zdaily.html">zdaily()</a></code>. Examine threshold
+crossings with <code><a href="zflame.html">zflame()</a></code> and compare event statistics with <code><a href="zlolli.html">zlolli()</a></code>. For
+interactive field selection see <code><a href="zexplore.html">zexplore()</a></code>. For a sequence of maps see
+<code><a href="zmovie.html">zmovie()</a></code> and <code><a href="zanimate.html">zanimate()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>t &lt;- as.Date("2000-02-27") + 0:4
 d &lt;- data.frame(site = "A", depth = 5, t = t, temp = c(3, 2, 1, 2, 3), seas = 4, thresh = 3)

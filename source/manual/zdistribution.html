@@ -89,7 +89,7 @@ Empty groups are omitted. A single distinct value has zero spread.</p>
 </td></tr>
 <tr><td><code id="pattern">pattern</code></td>
 <td>
-<p>A <code>ztexture()</code> specification or name for bars, boxes,
+<p>A <code><a href="ztexture.html">ztexture()</a></code> specification or name for bars, boxes,
 violins or a histogram. Supply one per group in factor order, or a
 single texture for all groups. Histograms also accept one per bin.</p>
 </td></tr>
@@ -148,12 +148,20 @@ in <code>summary</code> for every type other than the histogram.
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Compare <code><a href="zempirical.html">zempirical()</a></code> for cumulative probabilities, <code><a href="zhalfeye.html">zhalfeye()</a></code> for central
+intervals and <code><a href="zestimates.html">zestimates()</a></code> for group means. Use <code><a href="zjoint.html">zjoint()</a></code> to compare two
+distributions and <code><a href="zgroups.html">zgroups()</a></code> for group colours.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>zdistribution(iris$Sepal.Width, "violin", iris$Species, trim = TRUE)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

@@ -94,7 +94,7 @@ the axis. Name the positions to supply custom labels.</p>
 </td></tr>
 <tr><td><code id="xlabels">xlabels</code>, <code id="ylabels">ylabels</code></td>
 <td>
-<p>Strings or expressions from <code>ztex()</code> or
+<p>Strings or expressions from <code><a href="ztex.html">ztex()</a></code> or
 grDevices::plotmath, one per explicit tick position.</p>
 </td></tr>
 <tr><td><code id="xlab">xlab</code>, <code id="ylab">ylab</code></td>
@@ -122,12 +122,20 @@ in the original panel. Invalid logarithms interrupt paths.
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Use <code><a href="zbreaks.html">zbreaks()</a></code> for disjoint ranges and <code><a href="zlink.html">zlink()</a></code> for comparable axes in
+different panels. Place a line with <code><a href="zreference.html">zreference()</a></code> or format axis titles with
+<code><a href="zlabel.html">zlabel()</a></code>. For a map frame see <code><a href="zframe.html">zframe()</a></code>.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>zaxes(zplot(1:100), yscale = "log10")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

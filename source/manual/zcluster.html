@@ -61,13 +61,13 @@ and apply the same order to both axes.
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Options for <code>zplot()</code>.</p>
+<p>Options for <code><a href="zplot.html">zplot()</a></code>.</p>
 </td></tr>
 <tr><td><code id="margins">margins</code></td>
 <td>
 <p>Draw the trees beside the matrix. Each leaf is level with the
 centre of its row or column. The margins have no height scale, so draw the
-tree with <code>ztree()</code> when the merge heights need an axis.</p>
+tree with <code><a href="ztree.html">ztree()</a></code> when the merge heights need an axis.</p>
 </td></tr>
 </table>
 
@@ -79,13 +79,22 @@ tree with <code>ztree()</code> when the merge heights need an axis.</p>
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Use <code><a href="zabundance.html">zabundance()</a></code> to retain the original row and column order, <code><a href="ztree.html">ztree()</a></code> for
+a dendrogram and <code><a href="zordination.html">zordination()</a></code> to examine distances among samples. Compare
+<code><a href="zpairs.html">zpairs()</a></code> for relationships among variables. For pairwise correlations see
+<code><a href="zcorrelation.html">zcorrelation()</a></code>.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>zcluster(as.matrix(mtcars[1:6,1:5]))
 zcluster(as.matrix(scale(mtcars[1:12, 1:5])), margins = TRUE)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

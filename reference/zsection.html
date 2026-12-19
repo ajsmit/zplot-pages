@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zsection()</h1><p class="lead">Draw a geological section through surveyed boreholes</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zsection()</h1><p class="lead">Draw a geological section through surveyed boreholes</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -17,7 +17,7 @@ orientation only. Correlation between holes requires geological evidence.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zsection(
   survey,
@@ -39,12 +39,12 @@ orientation only. Correlation between holes requires geological evidence.
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="survey">survey</code></td>
 <td>
-<p>Result of <code>zborehole()</code> or a named list of surveys on one section.</p>
+<p>Result of <code><a href="zborehole.html">zborehole()</a></code> or a named list of surveys on one section.</p>
 </td></tr>
 <tr><td><code id="from">from</code>, <code id="to">to</code></td>
 <td>
@@ -67,7 +67,7 @@ in each hole. Omit intervals to show only the survey and structural marks.</p>
 <td>
 <p>Optional name of the elevation datum, e.g. <code>"Mean sea level"</code>.
 The axis label is <code>Elevation (m)</code> or <code style="white-space: pre;">&#8288;Elevation (m, &lt;datum&gt;)&#8288;</code>, and
-<code>zdescribe()</code> records the datum only when it is stated. Elevations are
+<code><a href="zdescribe.html">zdescribe()</a></code> records the datum only when it is stated. Elevations are
 in metres.</p>
 </td></tr>
 <tr><td><code id="title">title</code></td>
@@ -86,7 +86,7 @@ in metres.</p>
 <td>
 <p>Data frame of observations with measured depth in metres,
 dip and either strike (right-hand rule) or dip_direction in degrees.
-Include a hole column for several surveys. See <code>zsymbol()</code> for bearings.</p>
+Include a hole column for several surveys. See <code><a href="zsymbol.html">zsymbol()</a></code> for bearings.</p>
 </td></tr>
 <tr><td><code id="trace_m">trace_m</code></td>
 <td>
@@ -99,10 +99,10 @@ Defaults to one tenth of the elevation span.</p>
 </td></tr>
 <tr><td><code id="surface">surface</code></td>
 <td>
-<p>Optional <code>zprofile()</code> along the same directed route. The
+<p>Optional <code><a href="zprofile.html">zprofile()</a></code> along the same directed route. The
 section inherits its named vertical datum and exaggeration by default.
 Coordinates and distance along the route are in metres. Elevation gaps
-remain open. The section can be supplied as profile to <code>zsheet()</code>.</p>
+remain open. The section can be supplied as profile to <code><a href="zsheet.html">zsheet()</a></code>.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
@@ -119,7 +119,15 @@ have no lithology colour. Apparent dip precedes vertical exaggeration.
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Prepare the survey with <code><a href="zborehole.html">zborehole()</a></code>. Compare <code><a href="zprofile.html">zprofile()</a></code> for surface
+heights, <code><a href="ztransect.html">ztransect()</a></code> for sampling a field and <code><a href="zslice.html">zslice()</a></code> for a section
+through a gridded volume. Arrange views with <code><a href="zplate.html">zplate()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>s &lt;- zborehole(c(1, 1, 100), 0:4, 0, 0, rbind(c(0, 0), c(0, 5)))
 zsection(s, c(0, 3), c(1, 4), c("sand", "clay"), c(sand="gold", clay="grey50"))</code></pre>

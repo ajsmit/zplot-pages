@@ -204,13 +204,21 @@ Elsewhere the side is northern unless <code>hemisphere = "south"</code>.
 
 <h3>Units</h3>
 
-<p>Component fields made with <code>zplot()</code> that record units set the speed units
+<p>Component fields made with <code><a href="zplot.html">zplot()</a></code> that record units set the speed units
 when <code>units</code> is omitted. A stated <code>units</code> that disagrees with the recorded
 units stops with a message, since neither function converts the
 components. Numbers without recorded units are taken as metres per second
 in <code>zvectors()</code> and as knots in <code>zbarbs()</code> unless <code>units</code> says otherwise.
 <code>zbarbs()</code> converts metres per second to knots before the feathers are
 counted.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>Compare <code><a href="zstream.html">zstream()</a></code> for continuous paths, <code><a href="zrose.html">zrose()</a></code> for a directional
+distribution and <code><a href="zskewt.html">zskewt()</a></code> for winds on a sounding. Use <code><a href="zmap.html">zmap()</a></code> for the
+projection and <code><a href="zstrokes.html">zstrokes()</a></code> for arrow shapes.
 </p>
 
 
@@ -223,7 +231,7 @@ zvectors(p, u, v, units = "m/s")
 zbarbs(p, u, v, units = "m/s")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

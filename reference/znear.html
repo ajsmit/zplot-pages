@@ -4,22 +4,22 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>znear()</h1><p class="lead">Select the nearest coordinate within a tolerance</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>znear()</h1><p class="lead">Select the nearest coordinate within a tolerance</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
-<p>Use in the <code>at</code> list of <code>zplot()</code>. Ties require an explicit selection.
+<p>Use in the <code>at</code> list of <code><a href="zplot.html">zplot()</a></code>. Ties require an explicit selection.
 Longitude distances wrap at 360 degrees.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>znear(value, tolerance, ...)
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="value">value</code></td>
@@ -44,7 +44,14 @@ for POSIXct and the original offset units for model calendars.</p>
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Define missing axes with <code><a href="zcoord.html">zcoord()</a></code> and check values with <code><a href="zinspect.html">zinspect()</a></code>. Use
+the selection in <code><a href="zplot.html">zplot()</a></code>. For a path between grid points see <code><a href="ztransect.html">ztransect()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>zplot(volcano, at = list(x = znear(10.1, 0.2)))</code></pre>
 <figure><a href="../img/reference/znear-1.png"><img src="../img/reference/znear-1.png" loading="lazy" alt="Figure 1 drawn by the example code for znear."></a></figure>

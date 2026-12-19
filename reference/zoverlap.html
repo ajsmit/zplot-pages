@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zoverlap()</h1><p class="lead">Transfer values by polygon intersection in a projected CRS</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zoverlap()</h1><p class="lead">Transfer values by polygon intersection in a projected CRS</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -12,7 +12,7 @@
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zoverlap(
   plot,
@@ -26,7 +26,7 @@
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="plot">plot</code>, <code id="reference">reference</code></td>
@@ -62,7 +62,15 @@
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Compare <code><a href="zregrid.html">zregrid()</a></code> for interpolation or transfer between grids, <code><a href="zalign.html">zalign()</a></code>
+for matching cells and <code><a href="zreduce.html">zreduce()</a></code> for observations in rectangular bins.
+Retrieve cell polygons with <code><a href="zcells.html">zcells()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
     lon &lt;- matrix(rep(1:4, each = 3), 3)

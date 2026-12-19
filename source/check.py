@@ -118,11 +118,18 @@ for script in Path("code").glob("*.R"):
 assert {p.stem for p in Path("reference").glob("*.html")} == set(exports) | {"index"}
 with Path("data/functions.csv").open() as f:
     assert sorted(row["function"] for row in csv.DictReader(f)) == sorted(exports)
+incoming = set()
 for name in exports:
     page = Path("reference", name + ".html").read_text()
-    example = page.split("<h3>Examples</h3>", 1)[-1]
-    assert "<h3>Examples</h3>" in page and "language-R" in example, name
+    assert f'href="{name}.html"' not in page and 'href="#see-also"' in page, name
+    before, _, example = page.partition('<h3 id="examples">Examples</h3>')
+    assert "language-R" in example, name
+    related = before.partition('<h3 id="see-also">See also</h3>')[2]
+    targets = set(re.findall(r'href="(z\w+)\.html"', related))
+    assert name not in targets and len(targets) >= 4 and targets.issubset(exports), (name,targets)
+    incoming.update(targets)
     assert "../img/reference/" in example or "class='output'" in example, name
+assert incoming == set(exports), set(exports) - incoming
 used = {Path(link).name for path, page in pages.items() if path.parent.name == "reference"
         for link in page.links if link.startswith("../img/reference/")}
 assert used == {p.name for p in Path("img/reference").glob("*.png")}, "Check the worked figures"

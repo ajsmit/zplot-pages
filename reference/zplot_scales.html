@@ -4,16 +4,16 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zplot_scales()</h1><p class="lead">Choose a colour scale and map measurements to symbols</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zplot_scales()</h1><p class="lead">Choose a colour scale and map measurements to symbols</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
-<p>Supply the result to <code>scales</code> in <code>zplot()</code>. Only settings you supply
+<p>Supply the result to <code>scales</code> in <code><a href="zplot.html">zplot()</a></code>. Only settings you supply
 are stored. Omitted settings keep their usual plotting defaults.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zplot_scales(
   ...,
@@ -31,7 +31,7 @@ are stored. Omitted settings keep their usual plotting defaults.
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="...">...</code></td>
@@ -57,7 +57,7 @@ default the pale grey <code>"#E4E9EC"</code>.</p>
 <tr><td><code id="bands">bands</code></td>
 <td>
 <p>Optional increasing vector of cut points for filled contours,
-or TRUE for eight bands. See <code>zbands()</code> for colours and interval widths.
+or TRUE for eight bands. See <code><a href="zbands.html">zbands()</a></code> for colours and interval widths.
 By default the colour scale is continuous.</p>
 </td></tr>
 <tr><td><code id="units">units</code></td>
@@ -99,11 +99,19 @@ order of first appearance (<code>"appearance"</code>).</p>
 
 <h3>Value</h3>
 
-<p>A named list of settings for <code>zplot()</code>.
+<p>A named list of settings for <code><a href="zplot.html">zplot()</a></code>.
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Supply these settings to <code><a href="zplot.html">zplot()</a></code>. Use <code><a href="zscale.html">zscale()</a></code> to set a midpoint,
+<code><a href="znorm.html">znorm()</a></code> for a nonlinear scale, <code><a href="zclasses.html">zclasses()</a></code> for categories and <code><a href="zbands.html">zbands()</a></code>
+for intervals. Set group colours with <code><a href="zgroups.html">zgroups()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>elevation &lt;- zplot_scales(cmap = "forest", limits = c(90, 200))
 zplot(volcano, scales = elevation)</code></pre>

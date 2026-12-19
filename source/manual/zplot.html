@@ -75,14 +75,14 @@ a layer name for a terra raster.</p>
 <tr><td><code id="coords">coords</code></td>
 <td>
 <p>Named coordinate list in array order for R arrays. Use
-<code>zcoord()</code> for bounds, standard names, calendars and vertical direction.</p>
+<code><a href="zcoord.html">zcoord()</a></code> for bounds, standard names, calendars and vertical direction.</p>
 </td></tr>
 <tr><td><code id="at">at</code>, <code id="index">index</code></td>
 <td>
 <p>Named lists that select along the dimensions of an array,
 file, store or grid. Tables and vectors do not accept <code>at</code> or <code>index</code>.
 In <code>at</code>, one value selects one coordinate, a vector of two values gives
-the limits of an inclusive range, and <code>znear()</code> requests the nearest
+the limits of an inclusive range, and <code><a href="znear.html">znear()</a></code> requests the nearest
 coordinate. A range that contains one coordinate selects that coordinate
 alone, so the dimension is no longer free. A <code>list()</code> of values, or a vector of three or more values,
 gives separate coordinates to compare. In <code>index</code>, one whole number
@@ -129,28 +129,28 @@ An optional <code>site</code> column gives the default titles.</p>
 <tr><td><code id="appearance">appearance</code></td>
 <td>
 <p>Font family, series colours, contours and stroke weights.
-See <code>zplot_appearance()</code>.</p>
+See <code><a href="zplot_appearance.html">zplot_appearance()</a></code>.</p>
 </td></tr>
 <tr><td><code id="scales">scales</code></td>
 <td>
 <p>Colour palette and limits, measurement units and symbol
-sizes. See <code>zplot_scales()</code>.</p>
+sizes. See <code><a href="zplot_scales.html">zplot_scales()</a></code>.</p>
 </td></tr>
 <tr><td><code id="annotations">annotations</code></td>
 <td>
 <p>Titles, axis labels and reference lines.
-See <code>zplot_annotations()</code>.</p>
+See <code><a href="zplot_annotations.html">zplot_annotations()</a></code>.</p>
 </td></tr>
 <tr><td><code id="layout">layout</code></td>
 <td>
 <p><code>"panels"</code> for one panel per selection or category, or
-<code>"overlay"</code> for one set of axes. A named list or <code>zplot_layout()</code> adds
+<code>"overlay"</code> for one set of axes. A named list or <code><a href="zplot_layout.html">zplot_layout()</a></code> adds
 the settings for aspect, shared axes and station maps.</p>
 </td></tr>
 <tr><td><code id="sampling">sampling</code></td>
 <td>
 <p>Grid resolution, interpolation, time gaps and station
-tolerance. See <code>zplot_sampling()</code>.</p>
+tolerance. See <code><a href="zplot_sampling.html">zplot_sampling()</a></code>.</p>
 </td></tr>
 </table>
 
@@ -169,15 +169,15 @@ the second up the page, in either array order. Other named dimensions keep
 the orientation of an unnamed matrix, with the first dimension along y and
 the second along x. The arguments <code>x</code> and <code>y</code> take priority over every
 rule above. An image
-in <code>zimage()</code> has its first row at the top. Depth increases downwards.
+in <code><a href="zimage.html">zimage()</a></code> has its first row at the top. Depth increases downwards.
 A longitude-latitude map uses the cosine of its central latitude to
 set the width of a degree of longitude. Zooming to a different region
 changes the reference latitude. This spherical approximation is most
-useful for regional maps. Choose <code>zmap()</code> for a specific projection.
+useful for regional maps. Choose <code><a href="zmap.html">zmap()</a></code> for a specific projection.
 Files are subset before the selected values are loaded. A field uses the
 cell containing each display pixel centre. Contours use source values.
 </p>
-<p>The default drawing style is Navy. Use <code>zstyles()</code> to list the choices,
+<p>The default drawing style is Navy. Use <code><a href="zstyles.html">zstyles()</a></code> to list the choices,
 <code>style = "Crimson"</code> for a single panel or <code>options(zplot.style = "Crimson")</code>
 for subsequent plots. Each panel retains its settings.
 </p>
@@ -198,18 +198,18 @@ printable zplot panel, with field rows along y. An overlay by <code>group</code>
 is also a zplot panel.
 </p>
 </li>
-<li> <p><code>layout = "panels"</code> gives a <code>zfigure()</code> with one panel per member of a
+<li> <p><code>layout = "panels"</code> gives a <code><a href="zfigure.html">zfigure()</a></code> with one panel per member of a
 sequence, per row of <code>locations</code> or per category.
 </p>
 </li>
 <li><p> For an array, an overlay of a sequence in <code>at</code> or <code>index</code>, or of
-<code>locations</code>, gives a <code>zfigure()</code> that holds one zplot panel, followed by
+<code>locations</code>, gives a <code><a href="zfigure.html">zfigure()</a></code> that holds one zplot panel, followed by
 the station map when <code>locator</code> is set. The panel is <code>result$panels[[1]]</code>.
 </p>
 </li></ul>
 
 <p>For an array, <code>selection</code> records the chosen coordinates. A zplot panel
-has <code>result$selection</code>, and a <code>zfigure()</code> has
+has <code>result$selection</code>, and a <code><a href="zfigure.html">zfigure()</a></code> has
 <code>result$panels[[i]]$selection</code> for panel <code>i</code>. An overlay records one
 selection per series, named by series, in the stored order of the array
 dimension or in the order of the sequence.
@@ -382,20 +382,20 @@ the groups are overlaid in each panel. Omit <code>layout = "overlay"</code> and 
 </p>
 </li></ul>
 
-<p>The result with panels is a <code>zfigure()</code>. These settings apply to panels.
+<p>The result with panels is a <code><a href="zfigure.html">zfigure()</a></code>. These settings apply to panels.
 </p>
 
 <ul>
 <li> <p><code>ncol</code> sets the number of columns (default 2). Alternatively, set
 <code>nrow</code> for one sequence or paired locations. For one sequence or
 a set of locations, <code>ncol = "auto"</code> compares grids at the drawing
-size using the rules in <code>zfigure()</code>. With two sequences,
+size using the rules in <code><a href="zfigure.html">zfigure()</a></code>. With two sequences,
 omit <code>ncol</code> to keep the second dimension across columns.
 </p>
 </li>
 <li> <p><code>share</code>. Fields share a colour bar by default. Use <code>share = FALSE</code> for
 separate scales. With <code>share = "auto"</code>, fields keep their existing
-scales and collect matching bars as in <code>zfigure()</code>.
+scales and collect matching bars as in <code><a href="zfigure.html">zfigure()</a></code>.
 Series share both axes by default. Choose
 <code>share = "x"</code>, <code>"y"</code>, <code>"both"</code> or <code>"none"</code> for separate panels.
 Shared axes use a single title and retain gridlines in each panel.
@@ -414,7 +414,7 @@ the key. Use <code>title</code>, <code>subtitle</code> and <code>caption</code> 
 </li>
 <li> <p><code>locator = TRUE</code> maps the selected centres of array series in the
 series colours (requires sf and maps). Alternatively, supply a
-projected WGS84 <code>zbasemap()</code>.
+projected WGS84 <code><a href="zbasemap.html">zbasemap()</a></code>.
 </p>
 </li>
 <li><p> Numeric <code>reference</code> values mark the measurement axis of each series.
@@ -457,19 +457,29 @@ Date or POSIXct. <code>colour_by</code> or <code>size_by</code> selects a scatte
 
 <p>In an overlay, colour tells the series apart, and a key names each
 series. Colours follow the category order for <code>group</code> and the selection
-order for a sequence or <code>locations</code>. Use <code>zgroups()</code> on the result to set
+order for a sequence or <code>locations</code>. Use <code><a href="zgroups.html">zgroups()</a></code> on the result to set
 named colours, point symbols, line types, symbols along lines and
-<code>ztexture()</code> patterns inside symbols. Use <code>zdense()</code> for transparent or
+<code><a href="ztexture.html">ztexture()</a></code> patterns inside symbols. Use <code><a href="zdense.html">zdense()</a></code> for transparent or
 offset symbols in a crowded scatter plot.
 </p>
 <p><code>zplot()</code> does not draw bars, histograms, densities, box plots or violins.
-Use <code>zdistribution()</code> for those graphs. Use <code>zestimates()</code> for group means
-with spread or sampling uncertainty, <code>zinterval()</code> for intervals, steps
-and events, <code>zfit()</code> for a fitted line with uncertainty, <code>zribbon()</code> for
-an interval around a series and <code>zbins()</code> for counts of paired
-observations in tiles or hexagons. Use <code>zmap()</code> for a projected map and
-<code>zpolar()</code> for polar axes. Use <code>zmark()</code> to add observations, paths or
+Use <code><a href="zdistribution.html">zdistribution()</a></code> for those graphs. Use <code><a href="zestimates.html">zestimates()</a></code> for group means
+with spread or sampling uncertainty, <code><a href="zinterval.html">zinterval()</a></code> for intervals, steps
+and events, <code><a href="zfit.html">zfit()</a></code> for a fitted line with uncertainty, <code><a href="zribbon.html">zribbon()</a></code> for
+an interval around a series and <code><a href="zbins.html">zbins()</a></code> for counts of paired
+observations in tiles or hexagons. Use <code><a href="zmap.html">zmap()</a></code> for a projected map and
+<code><a href="zpolar.html">zpolar()</a></code> for polar axes. Use <code><a href="zmark.html">zmark()</a></code> to add observations, paths or
 text to a panel.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>Check the selection with <code><a href="zinspect.html">zinspect()</a></code>, supply coordinates with <code><a href="zcoord.html">zcoord()</a></code> or
+choose a nearby value with <code><a href="znear.html">znear()</a></code>. Use <code><a href="zmap.html">zmap()</a></code> for projected fields,
+<code><a href="zmesh.html">zmesh()</a></code> for irregular cells and <code><a href="ztransect.html">ztransect()</a></code> for a path through a field.
+Add observations with <code><a href="zmark.html">zmark()</a></code>, combine panels with <code><a href="zfigure.html">zfigure()</a></code> and export
+with <code><a href="zsave.html">zsave()</a></code>.
 </p>
 
 
@@ -521,7 +531,7 @@ zplot(a, coords = axes, locations = sites)
 zplot(a, coords = axes, locations = sites, layout = "overlay")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

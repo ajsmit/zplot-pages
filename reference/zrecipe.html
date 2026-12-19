@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zrecipe()</h1><p class="lead">Inspect a field and link a series, profile or transect</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zrecipe()</h1><p class="lead">Inspect a field and link a series, profile or transect</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -16,7 +16,7 @@ display with interpolation. Longitude wraps at the grid boundary.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zexplore(
   plot,
@@ -64,13 +64,13 @@ zexport(session, directory, ...)
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
 <td>
-<p>Rectangular field or map from <code>zplot()</code> or <code>zmap()</code>. For a field
-inside a figure, mosaic or layout, choose the view with <code>ztarget()</code>. A
+<p>Rectangular field or map from <code><a href="zplot.html">zplot()</a></code> or <code><a href="zmap.html">zmap()</a></code>. For a field
+inside a figure, mosaic or layout, choose the view with <code><a href="ztarget.html">ztarget()</a></code>. A
 figure with a single main field needs no target.</p>
 </td></tr>
 <tr><td><code id="series">series</code>, <code id="profiles">profiles</code></td>
@@ -147,7 +147,7 @@ displacements in millimetres from the original anchor.</p>
 </td></tr>
 <tr><td><code id="name">name</code></td>
 <td>
-<p>Layer name or unique place name from <code>znames()</code>.</p>
+<p>Layer name or unique place name from <code><a href="znames.html">znames()</a></code>.</p>
 </td></tr>
 <tr><td><code id="position">position</code>, <code id="visible">visible</code></td>
 <td>
@@ -178,7 +178,7 @@ name still works, with a warning, so recorded histories replay unchanged.</p>
 <tr><td><code id="width_mm">width_mm</code></td>
 <td>
 <p>Line width of the contours in millimetres, as for
-<code>contour_width_mm</code> in <code>zplot()</code>. The default is 0.21 mm.</p>
+<code>contour_width_mm</code> in <code><a href="zplot.html">zplot()</a></code>. The default is 0.21 mm.</p>
 </td></tr>
 <tr><td><code id="selections">selections</code></td>
 <td>
@@ -196,15 +196,23 @@ list of commands. Apply each with do.call(zaction, c(list(s), command)).</p>
 <h3>Value</h3>
 
 <p>A session with the current panel, inspection and edit history.
-<code>zviews()</code> returns a printable mosaic. For a field inside a figure,
-<code>zviews()</code> returns the whole figure with the edits and selections, followed by any linked
+<code><a href="zviews.html">zviews()</a></code> returns a printable mosaic. For a field inside a figure,
+<code><a href="zviews.html">zviews()</a></code> returns the whole figure with the edits and selections, followed by any linked
 series, profile or transect. <code>zrecipe()</code> returns reusable
-edits and <code>zexport()</code> writes an offline copy of the supplied arrays
+edits and <code><a href="zexport.html">zexport()</a></code> writes an offline copy of the supplied arrays
 with an R script. Share the directory only when redistribution is permitted.
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3><p>Documented together with <a href="zexplore.html"><code>zexplore()</code></a> · <a href="zaction.html"><code>zaction()</code></a> · <a href="zviews.html"><code>zviews()</code></a> · <a href="zexport.html"><code>zexport()</code></a></p>
+
+<p>Start from a field drawn with <code><a href="zplot.html">zplot()</a></code> or <code><a href="zmap.html">zmap()</a></code>. Use <code><a href="zstudio.html">zstudio()</a></code> for
+interactive editing, <code><a href="ztransect.html">ztransect()</a></code> for a specified route and <code><a href="zdescribe.html">zdescribe()</a></code>
+for a record of the views. Export a figure with <code><a href="zsave.html">zsave()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>a &lt;- array(1:60,c(3,4,5))
 s &lt;- zexplore(zplot(a[,,1]),series=a,source="Five sample grids")

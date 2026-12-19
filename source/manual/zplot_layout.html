@@ -20,7 +20,7 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>Supply the result to <code>layout</code> in <code>zplot()</code>. Only settings you supply
+<p>Supply the result to <code>layout</code> in <code><a href="zplot.html">zplot()</a></code>. Only settings you supply
 are stored. Omitted settings keep their usual plotting defaults.
 </p>
 
@@ -78,7 +78,7 @@ across panels unless you turn the grid off.</p>
 <tr><td><code id="locator">locator</code></td>
 <td>
 <p>Use <code>TRUE</code> to append a station map (requires sf and maps)
-or supply a projected WGS84 <code>zbasemap()</code>.</p>
+or supply a projected WGS84 <code><a href="zbasemap.html">zbasemap()</a></code>.</p>
 </td></tr>
 <tr><td><code id="aspect">aspect</code></td>
 <td>
@@ -95,7 +95,16 @@ square. Projected maps always preserve equal lengths per projected unit.</p>
 
 <h3>Value</h3>
 
-<p>A named list of settings for <code>zplot()</code>.
+<p>A named list of settings for <code><a href="zplot.html">zplot()</a></code>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>Use these settings for comparisons within <code><a href="zplot.html">zplot()</a></code>. Arrange existing panels
+with <code><a href="zfigure.html">zfigure()</a></code>, span rows or columns with <code><a href="zlayout.html">zlayout()</a></code>, nest figures with
+<code><a href="zmosaic.html">zmosaic()</a></code> or link comparable axes with <code><a href="zlink.html">zlink()</a></code>. For older scripts see
+<code><a href="zfacet.html">zfacet()</a></code>.
 </p>
 
 
@@ -106,7 +115,7 @@ zplot(matrix(1:10, 5), coords = list(day = 1:5, site = 1:2),
       index = list(site = 1:2), layout = rows)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

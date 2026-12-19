@@ -63,7 +63,7 @@ the deeper band. The deepest band includes all greater depths.</p>
 </td></tr>
 <tr><td><code id="positive">positive</code></td>
 <td>
-<p>Direction of increasing source values. Supply here or with <code>zdeclare()</code>.</p>
+<p>Direction of increasing source values. Supply here or with <code><a href="zdeclare.html">zdeclare()</a></code>.</p>
 </td></tr>
 <tr><td><code id="colours">colours</code></td>
 <td>
@@ -72,19 +72,19 @@ the deeper band. The deepest band includes all greater depths.</p>
 <tr><td><code id="index_contours">index_contours</code></td>
 <td>
 <p>Depths in metres to emphasise and label, selected
-from <code>contours</code>, as <code>index_contours</code> in <code>zplot()</code>. Supply NULL to omit
+from <code>contours</code>, as <code>index_contours</code> in <code><a href="zplot.html">zplot()</a></code>. Supply NULL to omit
 labels. The labels have a pale halo, so the dark figures stay legible on
-the deep bands. Use <code>zrelief()</code> to adjust label placement, the label
+the deep bands. Use <code><a href="zrelief.html">zrelief()</a></code> to adjust label placement, the label
 colour and the halo.</p>
 </td></tr>
 <tr><td><code id="render">render</code></td>
 <td>
-<p>Band output as in <code>zbands()</code>.</p>
+<p>Band output as in <code><a href="zbands.html">zbands()</a></code>.</p>
 </td></tr>
 <tr><td><code id="contours">contours</code></td>
 <td>
 <p>Increasing positive isobaths in metres, independent of
-the band breaks. Use NULL to omit all lines. Add <code>zrelief()</code> with
+the band breaks. Use NULL to omit all lines. Add <code><a href="zrelief.html">zrelief()</a></code> with
 shade = &quot;tint&quot; to illuminate the continuous depth grid.</p>
 </td></tr>
 <tr><td><code id="index">index</code></td>
@@ -101,8 +101,16 @@ warning.</p>
 
 <h3>Value</h3>
 
-<p>A positive-down map. Use <code>zsheet()</code> with key = &quot;auto&quot; for a
+<p>A positive-down map. Use <code><a href="zsheet.html">zsheet()</a></code> with key = &quot;auto&quot; for a
 stepped legend. For scientific illustration only.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>Compare <code><a href="zbands.html">zbands()</a></code> for general contour intervals and <code><a href="zrelief.html">zrelief()</a></code> for terrain.
+Add surveyed depths with <code><a href="zsoundings.html">zsoundings()</a></code>, draw coastal shading with <code><a href="zshore.html">zshore()</a></code>
+or inspect a depth profile with <code><a href="zprofile.html">zprofile()</a></code>.
 </p>
 
 
@@ -114,7 +122,7 @@ stepped legend. For scientific illustration only.
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

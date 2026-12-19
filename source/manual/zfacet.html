@@ -20,10 +20,10 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p><code>zfacet()</code> is superseded by <code>zplot()</code> with <code>group</code> and <code>layout = "panels"</code>,
+<p><code>zfacet()</code> is superseded by <code><a href="zplot.html">zplot()</a></code> with <code>group</code> and <code>layout = "panels"</code>,
 and gives a warning. Use <code>zplot(data, x, y, group = "site", layout = "panels")</code>
 for one panel per category, and <code>group = c("site", "species")</code> for panels by
-the first column with coloured series by the second. In <code>zplot()</code>, <code>share</code>
+the first column with coloured series by the second. In <code><a href="zplot.html">zplot()</a></code>, <code>share</code>
 replaces <code>scales</code>, <code>colour</code> replaces <code>colours</code>, and <code>inner</code> defaults to
 <code>FALSE</code>. A grid of panels from two columns (<code>by = c(row, column)</code>) and the
 choices <code>scales = "column"</code> and <code>scales = "row"</code> exist in <code>zfacet()</code> alone.
@@ -100,7 +100,15 @@ remain visible. Give missing categories explicit names before plotting.
 
 <h3>Value</h3>
 
-<p>A <code>zfigure()</code> with one panel per facet, in factor or sorted coordinate order.
+<p>A <code><a href="zfigure.html">zfigure()</a></code> with one panel per facet, in factor or sorted coordinate order.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>For new comparisons use <code><a href="zplot.html">zplot()</a></code> with <code><a href="zplot_layout.html">zplot_layout()</a></code>. Match group colours
+with <code><a href="zgroups.html">zgroups()</a></code>, arrange existing panels with <code><a href="zfigure.html">zfigure()</a></code> or combine figures
+with <code><a href="zmosaic.html">zmosaic()</a></code>.
 </p>
 
 
@@ -113,7 +121,7 @@ zplot(iris, "Sepal.Length", "Sepal.Width", group = "Species", layout = "panels",
       inner = TRUE)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

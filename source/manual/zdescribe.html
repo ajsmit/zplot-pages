@@ -24,7 +24,7 @@ function processMathHTML() {
 the kind of view (a map or a plot), the meaning of both axes, the spatial
 reference, the area or interval represented by each value, and any
 transformation. Every classification names its basis. A <code>declared</code> fact was
-supplied by you or fixed by a recipe such as <code>zrose()</code>. A <code>stored</code> fact comes
+supplied by you or fixed by a recipe such as <code><a href="zrose.html">zrose()</a></code>. A <code>stored</code> fact comes
 from coordinate metadata. An <code>inferred</code> fact rests only on names such as
 <code>lon</code> and <code>lat</code>.
 </p>
@@ -52,9 +52,9 @@ from coordinate metadata. An <code>inferred</code> fact rests only on names such
 
 <h3>Details</h3>
 
-<p>Drawing code from other packages, added with <code>zcompose()</code>, remains
+<p>Drawing code from other packages, added with <code><a href="zcompose.html">zcompose()</a></code>, remains
 <code>unclassified</code>. Any figure containing such a view reports the gap until you
-classify the view with <code>zdeclare()</code>.
+classify the view with <code><a href="zdeclare.html">zdeclare()</a></code>.
 </p>
 
 
@@ -72,8 +72,10 @@ gives the finite range, limits and counts beyond each end.
 
 <h3>See Also</h3>
 
-<p><code>zdeclare()</code> to supply missing facts and <code>zinspect()</code> to examine a
-source before plotting.
+<p>Use <code><a href="zinspect.html">zinspect()</a></code> before plotting and <code><a href="zdeclare.html">zdeclare()</a></code> to supply missing facts.
+Check a change of units with <code><a href="zconvert.html">zconvert()</a></code>, follow an interactive selection
+with <code><a href="zrecipe.html">zrecipe()</a></code> or preview the figure with <code><a href="zproof.html">zproof()</a></code>. Inspect linked panels
+with <code><a href="zviews.html">zviews()</a></code> and restore earlier figure formats with <code><a href="zupgrade.html">zupgrade()</a></code>.
 </p>
 
 
@@ -86,7 +88,7 @@ zdescribe(m)$views[[1]]$provenance$index$lat
 zdescribe(zfigure(m, zplot(1:5), ncol = 2))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

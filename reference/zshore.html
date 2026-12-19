@@ -4,11 +4,11 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zshore()</h1><p class="lead">Construct water polygons and tint the water side of a shoreline</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zshore()</h1><p class="lead">Construct water polygons and tint the water side of a shoreline</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
-<p><code>zwater()</code> joins projected shorelines to a rectangular frame and keeps
+<p><code><a href="zwater.html">zwater()</a></code> joins projected shorelines to a rectangular frame and keeps
 the face containing a known water point. A line may end at the frame or
 continue beyond the edge. Interior gaps, branches and seeds on a boundary
 cause an error. Islands remain holes. Select a separate seed for each
@@ -16,7 +16,7 @@ disconnected water body. Check the result against known land and water.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zwater(coast, bounds, seed, ...)
 
@@ -33,7 +33,7 @@ zshore(
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="coast">coast</code></td>
@@ -58,7 +58,7 @@ zshore(
 </td></tr>
 <tr><td><code id="water">water</code></td>
 <td>
-<p>Projected water polygons, e.g. the result of <code>zwater()</code>.</p>
+<p>Projected water polygons, e.g. the result of <code><a href="zwater.html">zwater()</a></code>.</p>
 </td></tr>
 <tr><td><code id="distances">distances</code></td>
 <td>
@@ -81,7 +81,7 @@ intersection keeps the tints inside the water polygons.</p>
 <p><code>zshore()</code> adds a water fill and successively narrower translucent tints.
 Distance means projected distance to the supplied shoreline in metres.
 The colours convey proximity to shore and imply no depth measurements.
-Draw the coastline separately with <code>zlayer()</code> to control drawing order.
+Draw the coastline separately with <code><a href="zlayer.html">zlayer()</a></code> to control drawing order.
 </p>
 
 
@@ -91,7 +91,15 @@ Draw the coastline separately with <code>zlayer()</code> to control drawing orde
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3><p>Documented together with <a href="zwater.html"><code>zwater()</code></a></p>
+
+<p>Use <code><a href="zearth.html">zearth()</a></code> or <code><a href="zmap_data.html">zmap_data()</a></code> for coastline data and <code><a href="zlayer.html">zlayer()</a></code> to draw
+polygons. Compare <code><a href="zcoast_labels.html">zcoast_labels()</a></code> for coastal names and <code><a href="zdepth_bands.html">zdepth_bands()</a></code>
+for bathymetry.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
   edge &lt;- sf::st_sfc(sf::st_linestring(rbind(

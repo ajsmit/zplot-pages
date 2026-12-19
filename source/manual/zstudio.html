@@ -24,9 +24,9 @@ function processMathHTML() {
 selected cells. Use Full extent to clear a regional selection.
 Choose a mode and click the map. Zoom halves both spans around the click.
 For a transect, add successive vertices. To reposition a label from
-<code>znames()</code>, select the name and click the new centre. Offsets are stored
+<code><a href="znames.html">znames()</a></code>, select the name and click the new centre. Offsets are stored
 in physical units. Focus the map and use arrow keys to step through the
-grid. The first key selects the central cell. Use <code>zviews()</code> without
+grid. The first key selects the central cell. Use <code><a href="zviews.html">zviews()</a></code> without
 a browser. The offline archive includes the data and requires a zip utility.
 </p>
 
@@ -42,8 +42,8 @@ a browser. The offline archive includes the data and requires a zip utility.
 <table role = "presentation">
 <tr><td><code id="session">session</code></td>
 <td>
-<p>Session from <code>zexplore()</code>, a numeric array in y, x, z
-order or a <code>zslab()</code> suitable for <code>zplot3d::zvolume()</code>. For volumes, move
+<p>Session from <code><a href="zexplore.html">zexplore()</a></code>, a numeric array in y, x, z
+order or a <code><a href="zslab.html">zslab()</a></code> suitable for <code>zplot3d::zvolume()</code>. For volumes, move
 each slice by its original index and rotate the camera. The value at
 the intersection comes directly from the selected cell. A scene from
 <code>zplot3d::zobjects()</code>, <code>zplot3d::zsurface()</code> or <code>zplot3d::zvolume()</code> opens with camera controls.
@@ -68,6 +68,14 @@ This option requires sf and png.</p>
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Start a session with <code><a href="zexplore.html">zexplore()</a></code>, change a selection with <code><a href="zaction.html">zaction()</a></code> and
+inspect the results with <code><a href="zviews.html">zviews()</a></code>. Use <code><a href="zrecipe.html">zrecipe()</a></code> to repeat the steps and
+<code><a href="zexport.html">zexport()</a></code> to save the session results.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>if (interactive() &amp;&amp; requireNamespace("shiny", quietly=TRUE)) {
@@ -75,7 +83,7 @@ This option requires sf and png.</p>
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

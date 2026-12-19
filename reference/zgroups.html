@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zgroups()</h1><p class="lead">Set named group colours, symbols and line types</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zgroups()</h1><p class="lead">Set named group colours, symbols and line types</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -13,7 +13,7 @@ values. Symbols and labels follow their group names if you change the order.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zgroups(
   plot,
@@ -36,7 +36,7 @@ values. Symbols and labels follow their group names if you change the order.
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
@@ -71,11 +71,11 @@ whose colour is <code>NA</code> is not drawn and has no entry in the key, and
 </td></tr>
 <tr><td><code id="labels">labels</code></td>
 <td>
-<p>Display names or <code>ztex()</code> expressions in colour order.</p>
+<p>Display names or <code><a href="ztex.html">ztex()</a></code> expressions in colour order.</p>
 </td></tr>
 <tr><td><code id="pattern">pattern</code></td>
 <td>
-<p>A <code>ztexture()</code> specification or name, or one per colour.
+<p>A <code><a href="ztexture.html">ztexture()</a></code> specification or name, or one per colour.
 Use closed symbols and set markers to TRUE for lines.</p>
 </td></tr>
 <tr><td><code id="size_mm">size_mm</code></td>
@@ -91,7 +91,7 @@ retain their symbols. The line follows all finite observations.</p>
 </td></tr>
 <tr><td><code id="marker_gap_mm">marker_gap_mm</code></td>
 <td>
-<p>Override <code>zstrokes()</code> for this panel. Zero joins
+<p>Override <code><a href="zstrokes.html">zstrokes()</a></code> for this panel. Zero joins
 the line to the centre of the outline stroke. A positive gap leaves
 extra space in mm along the path. Use <code>"through"</code> to connect centres.
 Outline joins apply to symbols 0 to 2, 5, 6 and 15 to 25. A line
@@ -123,7 +123,15 @@ An earlier name supplied together with its replacement stops.</p>
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Use <code><a href="zguide.html">zguide()</a></code> for a shared group legend and <code><a href="zplot_appearance.html">zplot_appearance()</a></code> for colours
+on a new plot. For coded fields see <code><a href="zclasses.html">zclasses()</a></code>, for patterned fills see
+<code><a href="ztexture.html">ztexture()</a></code> and for monochrome proofs see <code><a href="zoutput.html">zoutput()</a></code> and <code><a href="zproof.html">zproof()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>p &lt;- zplot(1:4, group = rep(c("A", "B"), each = 2))
 p &lt;- zgroups(p, c(A = "navy", B = "gold"))

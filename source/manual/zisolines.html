@@ -23,7 +23,7 @@ function processMathHTML() {
 <p>Draw lines of equal value from an independent field over a map, section or
 plot. The second field keeps its coordinates, units, levels and key, and may
 use a different grid. Contour levels of the displayed field remain available
-through <code>contours</code> in <code>zplot()</code>.
+through <code>contours</code> in <code><a href="zplot.html">zplot()</a></code>.
 </p>
 
 
@@ -64,7 +64,7 @@ ordinary axes.</p>
 </td></tr>
 <tr><td><code id="field">field</code></td>
 <td>
-<p>A two-dimensional field from <code>zplot()</code>, or a data frame of
+<p>A two-dimensional field from <code><a href="zplot.html">zplot()</a></code>, or a data frame of
 supplied paths with numeric columns <code>level</code>, <code>x</code> and <code>y</code>. An optional <code>id</code>
 column separates lines of the same level. Omit <code>field</code> to draw isolines
 of the displayed field. Each selected field supplies its values in a figure.</p>
@@ -85,8 +85,8 @@ or the levels present in a table of paths.</p>
 <tr><td><code id="index_contours">index_contours</code></td>
 <td>
 <p>Levels drawn with heavier lines and labels, as
-<code>index_contours</code> in <code>zplot()</code>. The name <code>index</code> is kept for positions
-along an array dimension in <code>zplot()</code>.</p>
+<code>index_contours</code> in <code><a href="zplot.html">zplot()</a></code>. The name <code>index</code> is kept for positions
+along an array dimension in <code><a href="zplot.html">zplot()</a></code>.</p>
 </td></tr>
 <tr><td><code id="labels">labels</code></td>
 <td>
@@ -159,6 +159,14 @@ Combining different grids can leave isolated values surrounded by gaps.
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Use <code><a href="zbands.html">zbands()</a></code> to fill intervals and <code><a href="zcells.html">zcells()</a></code> to retrieve the contour
+paths. Compare <code><a href="zrelief.html">zrelief()</a></code> for terrain contours, <code><a href="zdepth_bands.html">zdepth_bands()</a></code> for
+isobaths and <code><a href="zalign.html">zalign()</a></code> to check fields on a common grid.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>sst &lt;- zplot(volcano, label = "Temperature")
@@ -167,7 +175,7 @@ height |&gt; zisolines(levels = c(120, 140, 160))
 zisolines(sst, height, seq(100, 180, 20))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

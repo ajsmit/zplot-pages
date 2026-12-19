@@ -62,14 +62,14 @@ Supply point features or polygons. Each polygon label starts inside
 the largest part in the projected map plane. With GEOS 3.9 or later,
 zplot tries the centre of the largest inscribed circle first. With
 older libraries zplot uses a point on the surface. A long name can extend
-beyond a boundary. On a map made with <code>zmap()</code> or <code>zbasemap()</code>, split
+beyond a boundary. On a map made with <code><a href="zmap.html">zmap()</a></code> or <code><a href="zbasemap.html">zbasemap()</a></code>, split
 polygons at the projection cut before labelling. For automatic placement
 the label stays centred on the polygon unless you set <code>leader = TRUE</code>.
 Use <code>offset_mm</code> to refine the final position.</p>
 </td></tr>
 <tr><td><code id="labels">labels</code></td>
 <td>
-<p>For sf features, the name column. Otherwise place names or <code>ztex()</code> expressions. Automatic placement avoids other names,
+<p>For sf features, the name column. Otherwise place names or <code><a href="ztex.html">ztex()</a></code> expressions. Automatic placement avoids other names,
 sites, contour lines and labels, coastline and graticule. It reserves
 space for wind barbs, geological symbols, vector keys, insets, scale
 bars and north arrows. Inspect fixed labels and custom overlays visually.</p>
@@ -131,6 +131,14 @@ coordinates or spatial objects with a recorded reference.</p>
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Use <code><a href="zlayer.html">zlayer()</a></code> for the features and <code><a href="zsymbol.html">zsymbol()</a></code> for point symbols. Compare
+<code><a href="zcoast_labels.html">zcoast_labels()</a></code> for successive coastal sections and <code><a href="zsoundings.html">zsoundings()</a></code> for
+depth labels. Use <code><a href="zenlarge.html">zenlarge()</a></code> to examine crowded areas.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
@@ -139,7 +147,7 @@ coordinates or spatial objects with a recorded reference.</p>
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

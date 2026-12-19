@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zternary()</h1><p class="lead">Draw ternary compositions</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zternary()</h1><p class="lead">Draw ternary compositions</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -12,7 +12,7 @@
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zternary(
   parts,
@@ -27,7 +27,7 @@
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="parts">parts</code></td>
@@ -38,7 +38,7 @@
 <td>
 <p>Vertex names. A name that would pass the edge of the panel is
 moved inwards. Names that still overlap or pass the edge give a warning
-and a row in the layout report of <code>zsave()</code>.</p>
+and a row in the layout report of <code><a href="zsave.html">zsave()</a></code>.</p>
 </td></tr>
 <tr><td><code id="normalise">normalise</code></td>
 <td>
@@ -71,7 +71,15 @@ components, so the counts do not depend on the order of the columns.</p>
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Compare <code><a href="zpairs.html">zpairs()</a></code> for pairwise relationships, <code><a href="zordination.html">zordination()</a></code> for
+multivariate scores and <code><a href="zabundance.html">zabundance()</a></code> for a matrix of sample counts. Use
+<code><a href="zgroups.html">zgroups()</a></code> to distinguish groups.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>zternary(cbind(sand = .2, silt = .3, clay = .5))</code></pre>
 <figure><a href="../img/reference/zternary-1.png"><img src="../img/reference/zternary-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zternary."></a></figure>

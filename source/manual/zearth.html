@@ -21,10 +21,10 @@ function processMathHTML() {
 <h3>Description</h3>
 
 <p>Bathymetry is drawn from shallow to deep, followed by land, borders,
-rivers, lakes and coastline. Use <code>zbasemap()</code> for a map without a
-scientific field. Land can cover missing ocean measurements on a <code>zmap()</code>.
+rivers, lakes and coastline. Use <code><a href="zbasemap.html">zbasemap()</a></code> for a map without a
+scientific field. Land can cover missing ocean measurements on a <code><a href="zmap.html">zmap()</a></code>.
 Set <code>coast = FALSE</code> when constructing a map to avoid loading the maps package.
-Add stations and tracks afterwards with <code>zlayer()</code>.
+Add stations and tracks afterwards with <code><a href="zlayer.html">zlayer()</a></code>.
 </p>
 
 
@@ -41,19 +41,19 @@ zmap_sources(plot, ...)
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
 <td>
-<p>A map from <code>zbasemap()</code>, <code>zmap()</code> or a longitude and latitude
-panel from <code>zplot()</code>. For a regional <code>zplot3d::zlandscape()</code> use a projected
+<p>A map from <code><a href="zbasemap.html">zbasemap()</a></code>, <code><a href="zmap.html">zmap()</a></code> or a longitude and latitude
+panel from <code><a href="zplot.html">zplot()</a></code>. For a regional <code>zplot3d::zlandscape()</code> use a projected
 raster, altitude 90, perspective zero and bearing zero. Select coast,
 lakes, rivers or borders. Keep the extent within one longitude window
 away from the poles. The overlay uses the centres of the outer cells.</p>
 </td></tr>
 <tr><td><code id="data">data</code></td>
 <td>
-<p>Optional reusable result from <code>zearth_data()</code>.</p>
+<p>Optional reusable result from <code><a href="zearth_data.html">zearth_data()</a></code>.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Arguments for <code>zearth_data()</code> when <code>data</code> is omitted. Not used in
+<p>Arguments for <code><a href="zearth_data.html">zearth_data()</a></code> when <code>data</code> is omitted. Not used in
 <code>zmap_sources()</code>, where an unknown argument name stops with a message that
 suggests the nearest argument.</p>
 </td></tr>
@@ -78,9 +78,18 @@ borders or rivers.</p>
 <h3>Value</h3>
 
 <p>A map with Natural Earth layers. <code>zmap_sources()</code> returns the
-Natural Earth extent in degrees and source records for <code>zmap_data()</code>,
-<code>zelevation()</code> and <code>zosm()</code>. Other extents use the recorded CRS. A
-<code>zsheet()</code> includes the view name for each record.
+Natural Earth extent in degrees and source records for <code><a href="zmap_data.html">zmap_data()</a></code>,
+<code><a href="zelevation.html">zelevation()</a></code> and <code><a href="zosm.html">zosm()</a></code>. Other extents use the recorded CRS. A
+<code><a href="zsheet.html">zsheet()</a></code> includes the view name for each record.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>Prepare layers with <code><a href="zearth_data.html">zearth_data()</a></code> or choose detail by print width with
+<code><a href="zdetail.html">zdetail()</a></code>. Use <code><a href="zmap_data.html">zmap_data()</a></code> and <code><a href="zlayer.html">zlayer()</a></code> for local data. Compare
+<code><a href="zbasemap.html">zbasemap()</a></code> for the map background and <code><a href="zdescribe.html">zdescribe()</a></code> for the plotted
+coordinates. For polygons derived from a coastline see <code><a href="zwater.html">zwater()</a></code>.
 </p>
 
 
@@ -94,7 +103,7 @@ Natural Earth extent in degrees and source records for <code>zmap_data()</code>,
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

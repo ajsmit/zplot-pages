@@ -4,19 +4,19 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zmap_data()</h1><p class="lead">Import a local map layer with a source record</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zmap_data()</h1><p class="lead">Import a local map layer with a source record</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
 <p>Read a GeoTIFF band or GeoPackage vector layer. The source record uses the
 original extent and grid spacing in source coordinates. It includes the
-file name without its directory. Use <code>zmap_sources()</code> before or after
-drawing with <code>zgis()</code> or <code>zlayer()</code>. Use row indexing to retain attributes
+file name without its directory. Use <code><a href="zmap_sources.html">zmap_sources()</a></code> before or after
+drawing with <code><a href="zgis.html">zgis()</a></code> or <code><a href="zlayer.html">zlayer()</a></code>. Use row indexing to retain attributes
 when selecting features. External transformations can discard attributes.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zmap_data(
   file,
@@ -31,7 +31,7 @@ when selecting features. External transformations can discard attributes.
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="file">file</code></td>
@@ -72,7 +72,16 @@ Conflicting declarations cause an error.</p>
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Use <code><a href="zgis.html">zgis()</a></code> for a georeferenced field and <code><a href="zlayer.html">zlayer()</a></code> for vector features.
+Compare <code><a href="zosm.html">zosm()</a></code> for OpenStreetMap extracts and <code><a href="zearth_data.html">zearth_data()</a></code> for Natural
+Earth data. Check attribution with <code><a href="zmap_sources.html">zmap_sources()</a></code>. Use <code><a href="zcontrol.html">zcontrol()</a></code> to
+check image control points.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <p>Adapted from the package help for a reproducible example.</p>
 <pre><code class='language-R'># Prepare the data (base R and terra)

@@ -21,7 +21,7 @@ function processMathHTML() {
 <h3>Description</h3>
 
 <p>Supply the fitted object whenever one exists. The panel then takes the axis
-names, the percentages and the stress from the fit, and <code>zdescribe()</code> lists
+names, the percentages and the stress from the fit, and <code><a href="zdescribe.html">zdescribe()</a></code> lists
 the conventions. A plain matrix of scores has no such information, so its
 percentages remain unknown until you state them with <code>explained</code> and <code>basis</code>.
 </p>
@@ -62,8 +62,8 @@ object from vegan, a list with a <code>points</code> matrix, or a matrix of site
 <td>
 <p>Optional site labels. Site and species names share the available
 space. A warning lists labels that cannot fit without overlap. Use
-<code>zsave()</code> with <code>label_report = TRUE</code> to check individual labels, or
-enlarge a crowded region with <code>zaxes()</code> and <code>fixed = TRUE</code>.</p>
+<code><a href="zsave.html">zsave()</a></code> with <code>label_report = TRUE</code> to check individual labels, or
+enlarge a crowded region with <code><a href="zaxes.html">zaxes()</a></code> and <code>fixed = TRUE</code>.</p>
 </td></tr>
 <tr><td><code id="title">title</code></td>
 <td>
@@ -107,7 +107,7 @@ which the percentages are based, for example <code>"total variance"</code>.</p>
 
 <p>Each percentage names its basis. Principal components use the total variance.
 Principal coordinates use the sum of the positive eigenvalues, and
-<code>zdescribe()</code> gives the number and sum of the negative eigenvalues. Redundancy and
+<code><a href="zdescribe.html">zdescribe()</a></code> gives the number and sum of the negative eigenvalues. Redundancy and
 correspondence analyses use the total inertia and identify constrained axes.
 For distance-based analyses the basis follows <code>capscale()</code> or <code>dbrda()</code>.
 Non-metric multidimensional scaling has no variance per axis. The first axis
@@ -128,13 +128,21 @@ arrows and multiplier are stored in <code>ordination</code>.
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Compare <code><a href="zcluster.html">zcluster()</a></code> and <code><a href="ztree.html">ztree()</a></code> for hierarchical groups, <code><a href="zpairs.html">zpairs()</a></code> for
+the original variables and <code><a href="zternary.html">zternary()</a></code> for three-part compositions. Inspect
+crowded labels with <code><a href="zenlarge.html">zenlarge()</a></code>.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>zordination(prcomp(iris[1:4], scale. = TRUE), iris$Species, variables = TRUE)
 zordination(cmdscale(eurodist, eig = TRUE), labels = labels(eurodist))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

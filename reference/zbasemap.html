@@ -4,16 +4,16 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zbasemap()</h1><p class="lead">Draw a projected map without a raster</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zbasemap()</h1><p class="lead">Draw a projected map without a raster</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
-<p>Add points, tracks and polygons with <code>zlayer()</code>. PDF and SVG exports
+<p>Add points, tracks and polygons with <code><a href="zlayer.html">zlayer()</a></code>. PDF and SVG exports
 retain vector paths at any page size.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zbasemap(
   ...,
@@ -28,12 +28,12 @@ retain vector paths at any page size.
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Map options passed to <code>zmap()</code>, including projection, extent,
+<p>Map options passed to <code><a href="zmap.html">zmap()</a></code>, including projection, extent,
 central longitude, graticule and coastline.</p>
 </td></tr>
 <tr><td><code id="title">title</code></td>
@@ -42,7 +42,7 @@ central longitude, graticule and coastline.</p>
 </td></tr>
 <tr><td><code id="strokes">strokes</code></td>
 <td>
-<p>A weight name or a specification from <code>zstrokes()</code>. New panels
+<p>A weight name or a specification from <code><a href="zstrokes.html">zstrokes()</a></code>. New panels
 use the zplot.strokes option by default.</p>
 </td></tr>
 <tr><td><code id="family">family</code></td>
@@ -54,8 +54,8 @@ an installed font name. Set <code>options(zplot.family = "serif")</code> in your
 <tr><td><code id="bounds">bounds</code></td>
 <td>
 <p>Optional projected map limits in metres, ordered west, east,
-south, north. Supply a metric CRS and add features with <code>zlayer()</code> or
-<code>znetwork()</code>. This form has no automatic coastline or graticule.</p>
+south, north. Supply a metric CRS and add features with <code><a href="zlayer.html">zlayer()</a></code> or
+<code><a href="znetwork.html">znetwork()</a></code>. This form has no automatic coastline or graticule.</p>
 </td></tr>
 <tr><td><code id="crs">crs</code></td>
 <td>
@@ -67,7 +67,7 @@ south, north. Supply a metric CRS and add features with <code>zlayer()</code> or
 </td></tr>
 <tr><td><code id="style">style</code></td>
 <td>
-<p>Drawing style from <code>zstyles()</code>. New panels use the option
+<p>Drawing style from <code><a href="zstyles.html">zstyles()</a></code>. New panels use the option
 <code>zplot.style</code>, which defaults to <code>"Navy"</code>.</p>
 </td></tr>
 </table>
@@ -79,7 +79,15 @@ south, north. Supply a metric CRS and add features with <code>zlayer()</code> or
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>For a projected field use <code><a href="zmap.html">zmap()</a></code>. Add outlines with <code><a href="zearth.html">zearth()</a></code>, local data
+with <code><a href="zlayer.html">zlayer()</a></code> and names with <code><a href="znames.html">znames()</a></code>. See <code><a href="zcartography.html">zcartography()</a></code> and
+<code><a href="zframe.html">zframe()</a></code> for scale and borders.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
     zbasemap(coast = FALSE) |&gt;

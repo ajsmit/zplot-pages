@@ -4,16 +4,16 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zplot_layout()</h1><p class="lead">Arrange comparisons and set the aspect ratio</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zplot_layout()</h1><p class="lead">Arrange comparisons and set the aspect ratio</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
-<p>Supply the result to <code>layout</code> in <code>zplot()</code>. Only settings you supply
+<p>Supply the result to <code>layout</code> in <code><a href="zplot.html">zplot()</a></code>. Only settings you supply
 are stored. Omitted settings keep their usual plotting defaults.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zplot_layout(
   ...,
@@ -28,7 +28,7 @@ are stored. Omitted settings keep their usual plotting defaults.
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="...">...</code></td>
@@ -66,7 +66,7 @@ across panels unless you turn the grid off.</p>
 <tr><td><code id="locator">locator</code></td>
 <td>
 <p>Use <code>TRUE</code> to append a station map (requires sf and maps)
-or supply a projected WGS84 <code>zbasemap()</code>.</p>
+or supply a projected WGS84 <code><a href="zbasemap.html">zbasemap()</a></code>.</p>
 </td></tr>
 <tr><td><code id="aspect">aspect</code></td>
 <td>
@@ -83,11 +83,20 @@ square. Projected maps always preserve equal lengths per projected unit.</p>
 
 <h3>Value</h3>
 
-<p>A named list of settings for <code>zplot()</code>.
+<p>A named list of settings for <code><a href="zplot.html">zplot()</a></code>.
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Use these settings for comparisons within <code><a href="zplot.html">zplot()</a></code>. Arrange existing panels
+with <code><a href="zfigure.html">zfigure()</a></code>, span rows or columns with <code><a href="zlayout.html">zlayout()</a></code>, nest figures with
+<code><a href="zmosaic.html">zmosaic()</a></code> or link comparable axes with <code><a href="zlink.html">zlink()</a></code>. For older scripts see
+<code><a href="zfacet.html">zfacet()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>rows &lt;- zplot_layout(ncol = 1, share = "both")
 zplot(matrix(1:10, 5), coords = list(day = 1:5, site = 1:2),

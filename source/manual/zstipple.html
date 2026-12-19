@@ -67,13 +67,13 @@ zhatch(
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
 <td>
-<p>A field from <code>zplot()</code> or <code>zmap()</code>.</p>
+<p>A field from <code><a href="zplot.html">zplot()</a></code> or <code><a href="zmap.html">zmap()</a></code>.</p>
 </td></tr>
 <tr><td><code id="where">where</code></td>
 <td>
 <p>A function of the selected field matrix returning a logical
 matrix of the same shape, a logical array, or a separate binary field
-(zero, one or missing) from <code>zplot()</code>, NetCDF or Zarr.</p>
+(zero, one or missing) from <code><a href="zplot.html">zplot()</a></code>, NetCDF or Zarr.</p>
 </td></tr>
 <tr><td><code id="label">label</code></td>
 <td>
@@ -92,7 +92,7 @@ Select the same region and date in each source.</p>
 <tr><td><code id="diameter_mm">diameter_mm</code>, <code id="width_mm">width_mm</code></td>
 <td>
 <p>Dot diameter or line width in millimetres.
-<code>ztexture()</code> names the dot diameter <code>size_mm</code>.</p>
+<code><a href="ztexture.html">ztexture()</a></code> names the dot diameter <code>size_mm</code>.</p>
 </td></tr>
 <tr><td><code id="placement">placement</code></td>
 <td>
@@ -117,7 +117,7 @@ the first column to the smallest x coordinate.</p>
 </td></tr>
 <tr><td><code id="assume_same_crs">assume_same_crs</code></td>
 <td>
-<p>As in <code>zalign()</code>. Confirm a common coordinate
+<p>As in <code><a href="zalign.html">zalign()</a></code>. Confirm a common coordinate
 reference system for separate sources with incomplete metadata.</p>
 </td></tr>
 <tr><td><code id="angle">angle</code></td>
@@ -137,6 +137,14 @@ reference system for separate sources with incomplete metadata.</p>
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Use <code><a href="zmissing.html">zmissing()</a></code> to identify gaps, <code><a href="ztexture.html">ztexture()</a></code> to pattern filled shapes and
+<code><a href="zpolygon_hatch.html">zpolygon_hatch()</a></code> for geographic polygons. Use <code><a href="zeditable.html">zeditable()</a></code> to export
+individual paths.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>p &lt;- zplot(volcano, cmap = "forest", label = "Elevation (m)")
@@ -144,7 +152,7 @@ p &lt;- zstipple(p, function(z) z &gt;= 160, "At least 160 m")
 zhatch(p, function(z) z &lt; 110, "Below 110 m", colour = "white", cross = TRUE)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

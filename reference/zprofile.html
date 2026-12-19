@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zprofile()</h1><p class="lead">Draw an elevation profile from a map</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zprofile()</h1><p class="lead">Draw an elevation profile from a map</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -12,11 +12,11 @@
 Each leg retains its endpoints. Distance follows the legs in order.
 Colour the surface by the polygons encountered along the route and
 mark intersections with mapped lines. The marks describe the surface
-only. Use <code>zsection()</code> for measured intervals along a borehole.
+only. Use <code><a href="zsection.html">zsection()</a></code> for measured intervals along a borehole.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zprofile(
   plot,
@@ -35,13 +35,13 @@ only. Use <code>zsection()</code> for measured intervals along a borehole.
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
 <td>
 <p>A projected elevation or depth field in metres, optionally
-with labelled <code>zlayer()</code> polygons or lines. For <code>zdepth_bands()</code>
+with labelled <code><a href="zlayer.html">zlayer()</a></code> polygons or lines. For <code><a href="zdepth_bands.html">zdepth_bands()</a></code>
 the profile uses the positive-down grid and its stated datum.</p>
 </td></tr>
 <tr><td><code id="x">x</code>, <code id="y">y</code></td>
@@ -49,7 +49,7 @@ the profile uses the positive-down grid and its stated datum.</p>
 <p>Eastings and northings of successive route vertices in metres.
 Omit y to reuse a two-column route or a section on the same grid.
 Alternatively supply one referenced sf line as x and omit y.
-Omit both to sample a single route drawn with <code>zroute()</code> or a transect
+Omit both to sample a single route drawn with <code><a href="zroute.html">zroute()</a></code> or a transect
 drawn with <code>zline(type = "transect")</code> on the field.</p>
 </td></tr>
 <tr><td><code id="spacing">spacing</code></td>
@@ -78,14 +78,14 @@ The profile always shows elevation relative to the stated datum.</p>
 </td></tr>
 <tr><td><code id="ends">ends</code></td>
 <td>
-<p>Two brief endpoint labels shared with <code>zsheet()</code>.</p>
+<p>Two brief endpoint labels shared with <code><a href="zsheet.html">zsheet()</a></code>.</p>
 </td></tr>
 <tr><td><code id="clearance_mm">clearance_mm</code></td>
 <td>
 <p>Minimum horizontal length of a mapped interval or
-clear space between adjacent line marks in a <code>zsave()</code> layout report.
+clear space between adjacent line marks in a <code><a href="zsave.html">zsave()</a></code> layout report.
 The default 0.5 mm is a drawing preference. Adjust for the intended
-reproduction size. Use <code>zenlarge()</code> to test a detail in kilometres.</p>
+reproduction size. Use <code><a href="zenlarge.html">zenlarge()</a></code> to test a detail in kilometres.</p>
 </td></tr>
 <tr><td><code id="visible_only">visible_only</code></td>
 <td>
@@ -102,7 +102,7 @@ open circles distinguish patterned lines. Avoid routes along boundaries.</p>
 
 <h3>Value</h3>
 
-<p>A plot for independent use or the profile argument of <code>zsheet()</code>.
+<p>A plot for independent use or the profile argument of <code><a href="zsheet.html">zsheet()</a></code>.
 The transect table gives coordinates, cumulative grid distance and
 original values in metres. The intersections table gives the start and
 end distances in metres. The kind column distinguishes traversed
@@ -112,7 +112,15 @@ of the profile indicate missing heights.
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Use <code><a href="ztransect.html">ztransect()</a></code> to sample a general field, <code><a href="zslice.html">zslice()</a></code> for a section through
+a volume or <code><a href="zsection.html">zsection()</a></code> for borehole surveys. Add crossing features with
+<code><a href="zlayer.html">zlayer()</a></code> and print the profile with its map using <code><a href="zsheet.html">zsheet()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
     xy &lt;- list(northing=1:87 * 10, easting=1:61 * 10)

@@ -4,12 +4,12 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zmap()</h1><p class="lead">Project a longitude and latitude field</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zmap()</h1><p class="lead">Project a longitude and latitude field</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
 <p>Coordinates are longitude and latitude centres in degrees. A map extent
-crops the display. Use <code>at</code> or <code>index</code> in <code>zplot()</code> to limit the source read.
+crops the display. Use <code>at</code> or <code>index</code> in <code><a href="zplot.html">zplot()</a></code> to limit the source read.
 Polar presets show the selected hemisphere poleward of 60 degrees by
 default on a global field. Supply an extent to change the latitude limit.
 A regional extent must fit between the cuts of the projection.
@@ -18,7 +18,7 @@ angle the horizon surrounds the full disc, including any unsampled latitudes.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zmap(
   data,
@@ -37,16 +37,16 @@ angle the horizon surrounds the full disc, including any unsampled latitudes.
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="data">data</code></td>
 <td>
-<p>A field panel, a figure of fields or data accepted by <code>zplot()</code>.</p>
+<p>A field panel, a figure of fields or data accepted by <code><a href="zplot.html">zplot()</a></code>.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Arguments for <code>zplot()</code> when supplying data.</p>
+<p>Arguments for <code><a href="zplot.html">zplot()</a></code> when supplying data.</p>
 </td></tr>
 <tr><td><code id="projection">projection</code></td>
 <td>
@@ -62,8 +62,8 @@ angle the horizon surrounds the full disc, including any unsampled latitudes.
 <tr><td><code id="graticule">graticule</code></td>
 <td>
 <p>Draw lines of latitude and longitude. The lines carry no
-labels. For degree labels on the frame add <code>zcartography()</code> to the map,
-e.g. <code>zcartography(map, labels = "degrees")</code>, or use <code>zframe()</code> on a
+labels. For degree labels on the frame add <code><a href="zcartography.html">zcartography()</a></code> to the map,
+e.g. <code>zcartography(map, labels = "degrees")</code>, or use <code><a href="zframe.html">zframe()</a></code> on a
 field in longitude and latitude.</p>
 </td></tr>
 <tr><td><code id="extent">extent</code></td>
@@ -111,7 +111,16 @@ on its right. Shared keys, class keys and contour bands appear below.</p>
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Use <code><a href="zbasemap.html">zbasemap()</a></code> for a map without a field and <code><a href="zinterrupt.html">zinterrupt()</a></code> for separate
+longitude lobes. Add data with <code><a href="zlayer.html">zlayer()</a></code>, convert positions with
+<code><a href="zproject.html">zproject()</a></code> and set the frame and scale with <code><a href="zframe.html">zframe()</a></code> and
+<code><a href="zcartography.html">zcartography()</a></code>. For grids with both longitude endpoints see <code><a href="zcyclic.html">zcyclic()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
   coords &lt;- list(lat = -89:89, lon = -179:179)

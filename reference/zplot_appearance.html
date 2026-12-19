@@ -4,16 +4,16 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zplot_appearance()</h1><p class="lead">Choose series colours, contours and line weights</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zplot_appearance()</h1><p class="lead">Choose series colours, contours and line weights</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
-<p>Supply the result to <code>appearance</code> in <code>zplot()</code>. Only settings you supply
+<p>Supply the result to <code>appearance</code> in <code><a href="zplot.html">zplot()</a></code>. Only settings you supply
 are stored. Omitted settings keep their usual plotting defaults.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zplot_appearance(
   ...,
@@ -35,7 +35,7 @@ are stored. Omitted settings keep their usual plotting defaults.
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="...">...</code></td>
@@ -45,7 +45,7 @@ are stored. Omitted settings keep their usual plotting defaults.
 <tr><td><code id="colour">colour</code></td>
 <td>
 <p>Colours for groups or a single series. A vector named by
-group assigns each colour to its group, and <code>colours</code> in <code>zgroups()</code>
+group assigns each colour to its group, and <code>colours</code> in <code><a href="zgroups.html">zgroups()</a></code>
 changes the same setting on an existing panel. By default the colours
 follow the drawing style.</p>
 </td></tr>
@@ -56,7 +56,7 @@ selection, which is the default.</p>
 </td></tr>
 <tr><td><code id="strokes">strokes</code></td>
 <td>
-<p>A weight name or a specification from <code>zstrokes()</code>. New panels
+<p>A weight name or a specification from <code><a href="zstrokes.html">zstrokes()</a></code>. New panels
 use the zplot.strokes option by default.</p>
 </td></tr>
 <tr><td><code id="family">family</code></td>
@@ -80,12 +80,12 @@ lines and automatic labels. Intermediate contours stay unlabelled.</p>
 <p>Use <code>TRUE</code> for numeric labels on index contours or
 all levels when no index levels are specified. Use <code>FALSE</code> to hide labels.
 Automatic labels use enough digits to distinguish adjacent levels.
-<code>zconvert()</code> recalculates automatic labels and preserves supplied text.
+<code><a href="zconvert.html">zconvert()</a></code> recalculates automatic labels and preserves supplied text.
 To override the automatic selection, supply one
 string per level or a function that converts the levels to strings for
 custom labels. Use an empty string or <code>NA_character_</code> to skip a level.
 By default each continuous line receives at most one label. Use
-<code>zrelief()</code> for curved or repeated labels. Short, sharply curved
+<code><a href="zrelief.html">zrelief()</a></code> for curved or repeated labels. Short, sharply curved
 or closely spaced lines may have no suitable position. The default is
 <code>TRUE</code> with <code>index_contours</code> and <code>FALSE</code> without index levels.</p>
 </td></tr>
@@ -108,7 +108,7 @@ are present) and 0.40 mm for index contours.</p>
 </td></tr>
 <tr><td><code id="style">style</code></td>
 <td>
-<p>Drawing style from <code>zstyles()</code>. New panels use the option
+<p>Drawing style from <code><a href="zstyles.html">zstyles()</a></code>. New panels use the option
 <code>zplot.style</code>, which defaults to <code>"Navy"</code>.</p>
 </td></tr>
 <tr><td><code id="contour_width">contour_width</code>, <code id="index_width">index_width</code></td>
@@ -121,11 +121,19 @@ are present) and 0.40 mm for index contours.</p>
 
 <h3>Value</h3>
 
-<p>A named list of settings for <code>zplot()</code>.
+<p>A named list of settings for <code><a href="zplot.html">zplot()</a></code>.
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Set the initial appearance in <code><a href="zplot.html">zplot()</a></code>. Choose a design with <code><a href="zstyles.html">zstyles()</a></code> and
+apply <code><a href="zstyle.html">zstyle()</a></code> to an existing figure. Use <code><a href="zstrokes.html">zstrokes()</a></code> for line weights,
+<code><a href="zgroups.html">zgroups()</a></code> for group symbols and <code><a href="zplot_scales.html">zplot_scales()</a></code> for colour limits.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>lines &lt;- zplot_appearance(contours = seq(100, 180, 10), index_contours = 140)
 zplot(volcano, appearance = lines)</code></pre>

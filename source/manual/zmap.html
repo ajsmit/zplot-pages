@@ -21,7 +21,7 @@ function processMathHTML() {
 <h3>Description</h3>
 
 <p>Coordinates are longitude and latitude centres in degrees. A map extent
-crops the display. Use <code>at</code> or <code>index</code> in <code>zplot()</code> to limit the source read.
+crops the display. Use <code>at</code> or <code>index</code> in <code><a href="zplot.html">zplot()</a></code> to limit the source read.
 Polar presets show the selected hemisphere poleward of 60 degrees by
 default on a global field. Supply an extent to change the latitude limit.
 A regional extent must fit between the cuts of the projection.
@@ -54,11 +54,11 @@ angle the horizon surrounds the full disc, including any unsampled latitudes.
 <table role = "presentation">
 <tr><td><code id="data">data</code></td>
 <td>
-<p>A field panel, a figure of fields or data accepted by <code>zplot()</code>.</p>
+<p>A field panel, a figure of fields or data accepted by <code><a href="zplot.html">zplot()</a></code>.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Arguments for <code>zplot()</code> when supplying data.</p>
+<p>Arguments for <code><a href="zplot.html">zplot()</a></code> when supplying data.</p>
 </td></tr>
 <tr><td><code id="projection">projection</code></td>
 <td>
@@ -74,8 +74,8 @@ angle the horizon surrounds the full disc, including any unsampled latitudes.
 <tr><td><code id="graticule">graticule</code></td>
 <td>
 <p>Draw lines of latitude and longitude. The lines carry no
-labels. For degree labels on the frame add <code>zcartography()</code> to the map,
-e.g. <code>zcartography(map, labels = "degrees")</code>, or use <code>zframe()</code> on a
+labels. For degree labels on the frame add <code><a href="zcartography.html">zcartography()</a></code> to the map,
+e.g. <code>zcartography(map, labels = "degrees")</code>, or use <code><a href="zframe.html">zframe()</a></code> on a
 field in longitude and latitude.</p>
 </td></tr>
 <tr><td><code id="extent">extent</code></td>
@@ -123,6 +123,15 @@ on its right. Shared keys, class keys and contour bands appear below.</p>
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Use <code><a href="zbasemap.html">zbasemap()</a></code> for a map without a field and <code><a href="zinterrupt.html">zinterrupt()</a></code> for separate
+longitude lobes. Add data with <code><a href="zlayer.html">zlayer()</a></code>, convert positions with
+<code><a href="zproject.html">zproject()</a></code> and set the frame and scale with <code><a href="zframe.html">zframe()</a></code> and
+<code><a href="zcartography.html">zcartography()</a></code>. For grids with both longitude endpoints see <code><a href="zcyclic.html">zcyclic()</a></code>.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
@@ -132,7 +141,7 @@ on its right. Shared keys, class keys and contour bands appear below.</p>
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

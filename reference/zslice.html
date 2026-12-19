@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zslice()</h1><p class="lead">Sample a vertical or inclined section through a volume</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zslice()</h1><p class="lead">Sample a vertical or inclined section through a volume</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -17,7 +17,7 @@ coordinates before interpreting a steeply curved section.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zslice(
   values,
@@ -42,7 +42,7 @@ coordinates before interpreting a steeply curved section.
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="values">values</code></td>
@@ -56,13 +56,13 @@ vertical, and interpolation follows projected distance between casts.</p>
 <tr><td><code id="path">path</code></td>
 <td>
 <p>Two-column matrix of horizontal positions (x, y), station
-table or prior section on this grid. Reuse the route with <code>zmark()</code>.</p>
+table or prior section on this grid. Reuse the route with <code><a href="zmark.html">zmark()</a></code>.</p>
 </td></tr>
 <tr><td><code id="x">x</code>, <code id="y">y</code>, <code id="z">z</code></td>
 <td>
 <p>Strictly monotone coordinates, all in the same length unit.
 Heights increase upwards. Raster inputs supply their horizontal axes.
-A <code>zslab()</code> supplies its coordinates, converting positive depths to
+A <code><a href="zslab.html">zslab()</a></code> supplies its coordinates, converting positive depths to
 negative heights. Geographic paths use great-circle distances in km.
 Use projected length coordinates for a dip. Anonymous arrays without
 coordinates show index axes and cannot take physical unit labels.</p>
@@ -100,7 +100,7 @@ blank. No interpolation takes place across the outer grid centres.</p>
 <td>
 <p>Value limits of the continuous colour ramp. Values outside
 the limits take the endpoint colours. Triangles mark the affected ends.
-Inspect counts with <code>zdescribe()</code> or <code>zsave()</code>.</p>
+Inspect counts with <code><a href="zdescribe.html">zdescribe()</a></code> or <code><a href="zsave.html">zsave()</a></code>.</p>
 </td></tr>
 <tr><td><code id="scale">scale</code></td>
 <td>
@@ -135,14 +135,23 @@ lines use the axis ink and leave gaps in missing data.</p>
 
 <h3>Value</h3>
 
-<p>An editable <code>zplot()</code> field. The sampling record in <code>data</code> includes matrices of
+<p>An editable <code><a href="zplot.html">zplot()</a></code> field. The sampling record in <code>data</code> includes matrices of
 sampled x, y and values with rows in ascending height order, the height
 vector, the path distance and the original route. Pass the result to
 <code>zplot3d::zlandscape()</code> as a three-dimensional section.
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Read a volume with <code><a href="zslab.html">zslab()</a></code> or summarise several with <code><a href="zspread.html">zspread()</a></code>. Compare
+<code><a href="ztransect.html">ztransect()</a></code> for a route through a field, <code><a href="zprofile.html">zprofile()</a></code> for terrain and
+<code><a href="zsection.html">zsection()</a></code> for borehole observations. Arrange sections with <code><a href="zplate.html">zplate()</a></code>. For
+temperature and salinity observations see <code><a href="zts.html">zts()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>a &lt;- array(seq_len(120), c(4, 6, 5))
 s &lt;- zslice(a, rbind(c(1, 1), c(3, 3), c(6, 4)), n = 51)

@@ -4,19 +4,19 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zenlarge()</h1><p class="lead">Test an enlargement of a map, ordination or surface profile</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zenlarge()</h1><p class="lead">Test an enlargement of a map, ordination or surface profile</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
-<p>For maps, test up to four concentrations of omitted <code>znames()</code> labels
-or <code>zsoundings()</code> measurements. Bounds and the index use the map frame
+<p>For maps, test up to four concentrations of omitted <code><a href="znames.html">znames()</a></code> labels
+or <code><a href="zsoundings.html">zsoundings()</a></code> measurements. Bounds and the index use the map frame
 coordinates (projected x and y for a projected map). Both panels use the
 same source data. Counts refer to distinct records shown in either panel.
 Choose the region explicitly after checking the proposed bounds.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zenlarge(
   plot,
@@ -33,13 +33,13 @@ Choose the region explicitly after checking the proposed bounds.
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
 <td>
-<p>One linear, equal-scale <code>zordination()</code> panel with distinct
-site and variable names, one map or one <code>zprofile()</code> panel.</p>
+<p>One linear, equal-scale <code><a href="zordination.html">zordination()</a></code> panel with distinct
+site and variable names, one map or one <code><a href="zprofile.html">zprofile()</a></code> panel.</p>
 </td></tr>
 <tr><td><code id="width">width</code>, <code id="height">height</code></td>
 <td>
@@ -63,7 +63,7 @@ Inspect the proposal at the intended size before choosing the limits.</p>
 </td></tr>
 <tr><td><code id="format">format</code></td>
 <td>
-<p>Destination and placement from <code>zformat()</code>.</p>
+<p>Destination and placement from <code><a href="zformat.html">zformat()</a></code>.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
@@ -74,7 +74,7 @@ Inspect the proposal at the intended size before choosing the limits.</p>
 
 <h3>Details</h3>
 
-<p>For a <code>zprofile()</code> panel the index lists complete visible intervals and
+<p>For a <code><a href="zprofile.html">zprofile()</a></code> panel the index lists complete visible intervals and
 adjacent line marks. Distances are in kilometres from the original start.
 The gap excludes the line widths. Omit x to test up to five groups of
 crowded features. Supply x to test a particular range, then set approve
@@ -99,7 +99,15 @@ With approval, a two-panel figure. Use the same dimensions for export.
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Use <code><a href="znames.html">znames()</a></code> or <code><a href="zsoundings.html">zsoundings()</a></code> to place map labels. Compare <code><a href="zinset.html">zinset()</a></code> for
+a view inside another panel, <code><a href="zsheet.html">zsheet()</a></code> for a map with detail and <code><a href="zproof.html">zproof()</a></code>
+for a full figure preview.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>p &lt;- zordination(cmdscale(eurodist), labels = labels(eurodist))
 proposals &lt;- zenlarge(p, width = 85)

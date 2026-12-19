@@ -24,7 +24,7 @@ function processMathHTML() {
 coordinates in metres. The scale refers to grid distances on the page.
 Grid north points up. Print the exported file at its original size.
 The sheet fits the map inside the page margins without changing its extent.
-Use <code>zdescribe()</code> to check the main map and its detail. Both remain
+Use <code><a href="zdescribe.html">zdescribe()</a></code> to check the main map and its detail. Both remain
 editable by path, named <code>map</code> and <code>inset</code>.
 For A3 portrait use <code>zsave(sheet, "map.pdf", 297, 420)</code>.
 </p>
@@ -72,9 +72,9 @@ defaults to the title of the main map.</p>
 </td></tr>
 <tr><td><code id="key">key</code></td>
 <td>
-<p>Named character vector. Names are <code>zsymbol()</code> pictograms or
+<p>Named character vector. Names are <code><a href="zsymbol.html">zsymbol()</a></code> pictograms or
 road, rail and path. Values give their descriptions. Use <code>"auto"</code> for
-visible, labelled <code>zlayer()</code> features in drawing order. Without labelled
+visible, labelled <code><a href="zlayer.html">zlayer()</a></code> features in drawing order. Without labelled
 layers the key shows the continuous field scale before shading.</p>
 </td></tr>
 <tr><td><code id="inset">inset</code></td>
@@ -85,7 +85,7 @@ layers the key shows the continuous field scale before shading.</p>
 <td>
 <p>Left, bottom, width and height of the inset map, in mm from the
 lower left corner of the main map. Allow a further 9 mm for the heading.
-<code>zinset()</code> takes its <code>box</code> as fractions of the host panel.</p>
+<code><a href="zinset.html">zinset()</a></code> takes its <code>box</code> as fractions of the host panel.</p>
 </td></tr>
 <tr><td><code id="inset_title">inset_title</code></td>
 <td>
@@ -102,7 +102,7 @@ lower left corner of the main map. Allow a further 9 mm for the heading.
 <tr><td><code id="scale">scale</code></td>
 <td>
 <p>Optional scale denominator in full, e.g. 75000 for 1:75 000.
-The Natural Earth editions of <code>zearth_data()</code> are stated in millions, and
+The Natural Earth editions of <code><a href="zearth_data.html">zearth_data()</a></code> are stated in millions, and
 a value of 10, 50 or 110 here gives a warning. The exported sheet
 must accommodate the requested map size. Without a denominator the
 map fits the available space.</p>
@@ -114,7 +114,7 @@ Labels give eastings and northings in kilometres.</p>
 </td></tr>
 <tr><td><code id="profile">profile</code></td>
 <td>
-<p>Optional <code>zprofile()</code> or <code>zsection()</code> with a terrain
+<p>Optional <code><a href="zprofile.html">zprofile()</a></code> or <code><a href="zsection.html">zsection()</a></code> with a terrain
 profile. Sections add borehole collars and names. Draw the route and
 endpoint labels on the map and the profile below the map key. Edit the
 two panels by the paths <code>map</code> and <code>profile</code>. Use the same grid reference
@@ -139,8 +139,16 @@ identifies the independent source. Both panels must share a projected CRS.</p>
 
 <h3>Value</h3>
 
-<p>A composition for <code>zsave()</code>. Numeric scales refer to the exported
+<p>A composition for <code><a href="zsave.html">zsave()</a></code>. Numeric scales refer to the exported
 page, including any enlargement or reduction requested at export.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>Prepare the map with <code><a href="zgis.html">zgis()</a></code> and <code><a href="zrelief.html">zrelief()</a></code>, set its scale with
+<code><a href="zcartography.html">zcartography()</a></code> and add a profile with <code><a href="zprofile.html">zprofile()</a></code>. Compare <code><a href="zenlarge.html">zenlarge()</a></code>
+for local detail and <code><a href="zplate.html">zplate()</a></code> for a multi-panel figure.
 </p>
 
 
@@ -160,7 +168,7 @@ page, including any enlargement or reduction requested at export.
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

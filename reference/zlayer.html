@@ -4,26 +4,26 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zlayer()</h1><p class="lead">Add a spatial layer to a map</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zlayer()</h1><p class="lead">Add a spatial layer to a map</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
 <p>Add stations, survey tracks or filled polygons over a map. The map may be a
 field or a set of stations in longitude and latitude, a projected grid with a
-<code>crs</code>, or a survey grid described with <code>zdeclare()</code>. Coordinates are
+<code>crs</code>, or a survey grid described with <code><a href="zdeclare.html">zdeclare()</a></code>. Coordinates are
 transformed to the reference system of the map. A local survey grid has no
 relation to Earth coordinates, so its layers must use the survey coordinates.
 A vertical section has no second horizontal axis and accepts no spatial
 layers. Layers appear in call order above the field and its
 contours. A polygon can cover missing-data hatching over land while
-leaving water visible through holes. Use <code>coast = FALSE</code> in <code>zmap()</code>
+leaving water visible through holes. Use <code>coast = FALSE</code> in <code><a href="zmap.html">zmap()</a></code>
 when supplying a coastline of your choice. Points use the location of
 their centre for inclusion. Lines follow the shorter longitude interval
 between consecutive vertices. Split pole-enclosing polygons in advance.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zlayer(
   plot,
@@ -57,12 +57,12 @@ between consecutive vertices. Split pole-enclosing polygons in advance.
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
 <td>
-<p>A map from <code>zplot()</code> or <code>zmap()</code>.</p>
+<p>A map from <code><a href="zplot.html">zplot()</a></code> or <code><a href="zmap.html">zmap()</a></code>.</p>
 </td></tr>
 <tr><td><code id="data">data</code></td>
 <td>
@@ -158,7 +158,7 @@ the pattern ink. Give a label for a matching swatch.</p>
 <td>
 <p>Optional positive simplification tolerance on paper
 for a projected coastline in metres. Use an sf line or polygon layer
-with disjoint polygons. For shared contacts use <code>zgeneralise()</code>.</p>
+with disjoint polygons. For shared contacts use <code><a href="zgeneralise.html">zgeneralise()</a></code>.</p>
 </td></tr>
 <tr><td><code id="id">id</code></td>
 <td>
@@ -181,7 +181,16 @@ with disjoint polygons. For shared contacts use <code>zgeneralise()</code>.</p>
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Load features with <code><a href="zmap_data.html">zmap_data()</a></code> or <code><a href="zosm.html">zosm()</a></code>. Add symbols with <code><a href="zsymbol.html">zsymbol()</a></code>
+and labels with <code><a href="znames.html">znames()</a></code>. Compare <code><a href="zmark.html">zmark()</a></code> for individual annotations and
+<code><a href="zedit.html">zedit()</a></code> for changing a layer already drawn. For geographic circles see
+<code><a href="zcircle.html">zcircle()</a></code>. Use <code><a href="zterminals.html">zterminals()</a></code> for the ends of a connected line.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
   p &lt;- zplot(matrix(1:100, 10), coords = list(lat = seq(-37, -36, length.out = 10),

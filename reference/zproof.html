@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zproof()</h1><p class="lead">Preview a figure at its intended placement</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zproof()</h1><p class="lead">Preview a figure at its intended placement</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -13,12 +13,12 @@ space, or with the heading and available space on a slide or poster.
 Grey lines represent surrounding text. A custom figure fills its canvas.
 Printing fits the entire proof to the current window, preserving proportions.
 Screen previews use the optional ragg and png packages. Save the proof
-with <code>zsave()</code> for a full-size sheet, or save the original plot alone
+with <code><a href="zsave.html">zsave()</a></code> for a full-size sheet, or save the original plot alone
 with the same format and output settings. PDF retains vector text and paths.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zproof(
   plot,
@@ -31,7 +31,7 @@ with the same format and output settings. PDF retains vector text and paths.
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
@@ -40,12 +40,12 @@ with the same format and output settings. PDF retains vector text and paths.
 </td></tr>
 <tr><td><code id="format">format</code></td>
 <td>
-<p>A <code>zformat()</code> specification. The default
+<p>A <code><a href="zformat.html">zformat()</a></code> specification. The default
 follows the project settings, then one column of a two-column A4 page.</p>
 </td></tr>
 <tr><td><code id="output">output</code></td>
 <td>
-<p>Optional <code>zoutput()</code> settings for this proof.</p>
+<p>Optional <code><a href="zoutput.html">zoutput()</a></code> settings for this proof.</p>
 </td></tr>
 <tr><td><code id="title">title</code></td>
 <td>
@@ -71,7 +71,15 @@ below the figure and never reduces the requested figure dimensions.</p>
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Choose the dimensions with <code><a href="zformat.html">zformat()</a></code> and reproduction settings with
+<code><a href="zoutput.html">zoutput()</a></code>. Inspect local detail with <code><a href="zenlarge.html">zenlarge()</a></code> and export the final
+figure with <code><a href="zsave.html">zsave()</a></code>. For a single movie frame see <code><a href="zstill.html">zstill()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>p &lt;- zplot(1:8, type = "line")
 proof &lt;- zproof(p, zformat("A4"), caption = "Figure 1. Observations by sample.")

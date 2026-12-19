@@ -4,17 +4,17 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zfigure()</h1><p class="lead">Arrange panels on a page</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zfigure()</h1><p class="lead">Arrange panels on a page</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
 <p>Labels wrap at word boundaries using the output device's font metrics.
 Use an R expression for mathematical notation. Each map retains the scale
-set by <code>zplot()</code> or <code>zmap()</code>, including panels with a shared colour bar.
+set by <code><a href="zplot.html">zplot()</a></code> or <code><a href="zmap.html">zmap()</a></code>, including panels with a shared colour bar.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zfigure(
   ...,
@@ -32,12 +32,12 @@ set by <code>zplot()</code> or <code>zmap()</code>, including panels with a shar
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Panels or figures returned by <code>zplot()</code>, <code>zmap()</code> or <code>zfigure()</code>.</p>
+<p>Panels or figures returned by <code><a href="zplot.html">zplot()</a></code>, <code><a href="zmap.html">zmap()</a></code> or <code>zfigure()</code>.</p>
 </td></tr>
 <tr><td><code id="ncol">ncol</code></td>
 <td>
@@ -64,7 +64,7 @@ For unnamed arrays supply a descriptive label and units. A group
 legend requires matching column or dimension names, levels and styles.
 For grouping vectors, declare the grouping variable with
 <code>zdeclare(p, convention = list(group = "site"))</code>. Adaptive symbol
-sizes can vary across panels. Use a common <code>size_mm</code> in <code>zgroups()</code>
+sizes can vary across panels. Use a common <code>size_mm</code> in <code><a href="zgroups.html">zgroups()</a></code>
 to share a legend for such symbols.
 Use <code>TRUE</code> to combine colour ranges across compatible fields.
 Marks must use the same limits and units as the combined scale.
@@ -74,14 +74,14 @@ When one figure supplies all the colour scales, its shared colour bar
 is retained by default. Set <code>share = FALSE</code> to draw separate bars.
 <code>share</code> does not affect axes. Identical axis titles and repeated inner
 tick labels are collected in every figure; set <code>share_axes = FALSE</code> in
-<code>zformat()</code> to keep them on each panel.</p>
+<code><a href="zformat.html">zformat()</a></code> to keep them on each panel.</p>
 </td></tr>
 <tr><td><code id="font">font</code>, <code id="family">family</code></td>
 <td>
 <p>Base size in points and font family for the graphics device.
 Choose <code>"serif"</code> or <code>"sans"</code> for the whole figure. By default the first
 input sets the font for shared text and panels retain their font choices.
-Use <code>zstyle()</code> for individual panel overrides.</p>
+Use <code><a href="zstyle.html">zstyle()</a></code> for individual panel overrides.</p>
 </td></tr>
 <tr><td><code id="assume_same_units">assume_same_units</code></td>
 <td>
@@ -90,7 +90,7 @@ unit metadata use the same units. Known conflicting units always fail.</p>
 </td></tr>
 <tr><td><code id="strokes">strokes</code></td>
 <td>
-<p>Optional weight name or <code>zstrokes()</code> settings for all panels.
+<p>Optional weight name or <code><a href="zstrokes.html">zstrokes()</a></code> settings for all panels.
 By default each panel retains its stroke settings.</p>
 </td></tr>
 <tr><td><code id="nrow">nrow</code></td>
@@ -104,7 +104,7 @@ By default each panel retains its stroke settings.</p>
 <h3>Details</h3>
 
 <p>Regular Cartesian grids allow 1.8 mm of clear space between panels,
-plus space for axes and legends. Maps allow 3 mm by default. See <code>zformat()</code>
+plus space for axes and legends. Maps allow 3 mm by default. See <code><a href="zformat.html">zformat()</a></code>
 for print settings and the option to keep fixed sizes. With matching scales,
 only the outer panels show tick labels. Navy labels start 1.3 mm outside the frame.
 Axis titles are 1.5 mm beyond the space reserved for tick labels.
@@ -112,18 +112,18 @@ Panels with the same vertical axis title share this space if their tick
 labels differ in width by at most 2 mm. A legend starts 2 mm from
 the frame, with 1.5 mm between the sample and its label. The panel title
 sits 1.8 mm above the legend or frame. Distances refer to text boxes
-measured on the output device. <code>zstrokes()</code> can change the tick clearance.
+measured on the output device. <code><a href="zstrokes.html">zstrokes()</a></code> can change the tick clearance.
 In a regular grid, unused space around fixed scales goes to the outside
 of the group wherever row and column alignment permits.
 </p>
 <p>Use the same pipe to modify one panel or all panels of a figure.
-<code>zaxes()</code>, <code>zmark()</code>, <code>zreference()</code> and <code>zgroups()</code> apply the supplied
-arguments to every panel. For maps, use <code>zmap()</code>, <code>zlayer()</code> and
-<code>zcartography()</code> in the same way. For a change specific to one panel,
-modify the panel before combining plots or use <code>zedit()</code>.
+<code><a href="zaxes.html">zaxes()</a></code>, <code><a href="zmark.html">zmark()</a></code>, <code><a href="zreference.html">zreference()</a></code> and <code><a href="zgroups.html">zgroups()</a></code> apply the supplied
+arguments to every panel. For maps, use <code><a href="zmap.html">zmap()</a></code>, <code><a href="zlayer.html">zlayer()</a></code> and
+<code><a href="zcartography.html">zcartography()</a></code> in the same way. For a change specific to one panel,
+modify the panel before combining plots or use <code><a href="zedit.html">zedit()</a></code>.
 </p>
 <p>Each figure contributes its panels in order. The new page uses the supplied
-headings, font and column count. Use <code>zmosaic()</code> to retain the original
+headings, font and column count. Use <code><a href="zmosaic.html">zmosaic()</a></code> to retain the original
 layouts and their figure headings.
 </p>
 
@@ -131,13 +131,22 @@ layouts and their figure headings.
 <h3>Value</h3>
 
 <p>An editable zfigure object. Print the object to draw the figure.
-When an input is a 3D scene from zplot3d or a <code>zmosaic()</code>, the result is a
+When an input is a 3D scene from zplot3d or a <code><a href="zmosaic.html">zmosaic()</a></code>, the result is a
 mosaic with the same columns and headings. Shared keys, strokes and fonts
 then apply within each input.
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Use <code><a href="zlayout.html">zlayout()</a></code> for panels of different sizes, <code><a href="zmosaic.html">zmosaic()</a></code> to nest figures
+and <code><a href="zinset.html">zinset()</a></code> for a view within a panel. Link axes with <code><a href="zlink.html">zlink()</a></code>, label
+panels with <code><a href="ztags.html">ztags()</a></code> and export with <code><a href="zsave.html">zsave()</a></code>. For successive frames see
+<code><a href="zmovie.html">zmovie()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>a &lt;- zplot(iris, "Sepal.Length", "Petal.Length", group = "Species")
 b &lt;- zplot(iris, "Sepal.Width", "Petal.Width", group = "Species")

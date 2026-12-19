@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zpaths()</h1><p class="lead">Draw an unframed illustration in a fixed coordinate system</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zpaths()</h1><p class="lead">Draw an unframed illustration in a fixed coordinate system</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -15,7 +15,7 @@ Shapes retain their drawing order and PDF paths remain vector paths.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zcanvas(
   xlim = c(0, 1),
@@ -52,7 +52,7 @@ zimage(
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="xlim">xlim</code>, <code id="ylim">ylim</code></td>
@@ -107,8 +107,8 @@ zimage(
 <td>
 <p>A raster, colour matrix or unannotated landscape from the zplot3d package.
 The first image row is at the top, as in a photograph. A measured matrix
-given to <code>zplot()</code> has its first row at the bottom, so draw measurements
-with <code>zplot()</code> or reverse the rows with <code>m[nrow(m):1, ]</code>.</p>
+given to <code><a href="zplot.html">zplot()</a></code> has its first row at the bottom, so draw measurements
+with <code><a href="zplot.html">zplot()</a></code> or reverse the rows with <code>m[nrow(m):1, ]</code>.</p>
 </td></tr>
 <tr><td><code id="interpolate">interpolate</code></td>
 <td>
@@ -124,11 +124,19 @@ of the image. The selected pixel rectangle fills the destination bounds.</p>
 
 <h3>Value</h3>
 
-<p>A printable zplot composition for <code>zsave()</code> or <code>zmosaic()</code>.
+<p>A printable zplot composition for <code><a href="zsave.html">zsave()</a></code> or <code><a href="zmosaic.html">zmosaic()</a></code>.
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3><p>Documented together with <a href="zcanvas.html"><code>zcanvas()</code></a> · <a href="zimage.html"><code>zimage()</code></a></p>
+
+<p>Use <code><a href="zcompose.html">zcompose()</a></code> and <code><a href="zdraw.html">zdraw()</a></code> to combine illustrations with other graphics.
+For paths on a data panel see <code><a href="zmark.html">zmark()</a></code>, for decorated map lines see
+<code><a href="zline.html">zline()</a></code> and for stroke weights see <code><a href="zstrokes.html">zstrokes()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>p &lt;- zcanvas(c(0, 1), c(0, 1))
 p &lt;- zpaths(p, c(.1, .9, .5), c(.1, .1, .9), fill = "steelblue")

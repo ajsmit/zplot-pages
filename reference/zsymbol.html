@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zsymbol()</h1><p class="lead">Add cartographic point and structural symbols</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zsymbol()</h1><p class="lead">Add cartographic point and structural symbols</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -14,7 +14,7 @@ dip direction is converted to strike before projection.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zsymbol(
   plot,
@@ -36,7 +36,7 @@ dip direction is converted to strike before projection.
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
@@ -105,7 +105,16 @@ coordinates or spatial objects with a recorded reference.</p>
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Compare <code><a href="zmark.html">zmark()</a></code> for point annotations, <code><a href="zlayer.html">zlayer()</a></code> for a spatial dataset and
+<code><a href="zline.html">zline()</a></code> for fault traces. Place nearby names with <code><a href="znames.html">znames()</a></code> and check
+printed detail with <code><a href="zenlarge.html">zenlarge()</a></code>. For survey locations along a section see
+<code><a href="zborehole.html">zborehole()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
     p &lt;- zbasemap(coast = FALSE)

@@ -4,16 +4,16 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zplot_annotations()</h1><p class="lead">Label plots and mark reference values</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zplot_annotations()</h1><p class="lead">Label plots and mark reference values</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
-<p>Supply the result to <code>annotations</code> in <code>zplot()</code>. Only settings you supply
+<p>Supply the result to <code>annotations</code> in <code><a href="zplot.html">zplot()</a></code>. Only settings you supply
 are stored. Omitted settings keep their usual plotting defaults.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zplot_annotations(
   ...,
@@ -29,7 +29,7 @@ are stored. Omitted settings keep their usual plotting defaults.
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="...">...</code></td>
@@ -45,8 +45,8 @@ are stored. Omitted settings keep their usual plotting defaults.
 <p>Finite reference values on the measurement axis. Lines
 run horizontally on time series and vertically on depth profiles. Each
 line is dashed in the colour <code>"#566B7C"</code>, a preset that marks a
-reference value apart from the data. <code>zreference()</code> draws a solid line in
-the default ink of <code>zmark()</code>, and
+reference value apart from the data. <code><a href="zreference.html">zreference()</a></code> draws a solid line in
+the default ink of <code><a href="zmark.html">zmark()</a></code>, and
 <code>zreference(p, value, colour = "#566B7C", linetype = 2)</code> gives the same
 horizontal line as <code>reference = value</code>.</p>
 </td></tr>
@@ -64,11 +64,19 @@ distinct headings for the legend when overlaying series.</p>
 
 <h3>Value</h3>
 
-<p>A named list of settings for <code>zplot()</code>.
+<p>A named list of settings for <code><a href="zplot.html">zplot()</a></code>.
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Supply labels to <code><a href="zplot.html">zplot()</a></code> with <code><a href="zlabel.html">zlabel()</a></code> or <code><a href="ztex.html">ztex()</a></code>. Add a line with
+<code><a href="zreference.html">zreference()</a></code>, annotate individual observations with <code><a href="zmark.html">zmark()</a></code> or label
+panels with <code><a href="ztags.html">ztags()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>labels &lt;- zplot_annotations(xlab = "Day", ylab = "Signal", reference = 0.5)
 zplot(c(0.2, 0.7, 0.6), annotations = labels)</code></pre>

@@ -54,11 +54,11 @@ same position. Avoid singularities and choose room for both annotations.
 <tr><td><code id="plot">plot</code></td>
 <td>
 <p>Projected panel or a figure of projected panels, including
-the lobes of <code>zinterrupt()</code>.</p>
+the lobes of <code><a href="zinterrupt.html">zinterrupt()</a></code>.</p>
 </td></tr>
 <tr><td><code id="style">style</code></td>
 <td>
-<p>Map style. Colours stated with <code>colours</code> in <code>zearth()</code> keep precedence.</p>
+<p>Map style. Colours stated with <code>colours</code> in <code><a href="zearth.html">zearth()</a></code> keep precedence.</p>
 </td></tr>
 <tr><td><code id="north">north</code></td>
 <td>
@@ -84,7 +84,7 @@ location. A map inset at a different scale needs guides of its own.</p>
 <td>
 <p>Use <code>"graduated"</code> for inward ticks at coordinate crossings.
 <code>TRUE</code> draws decorative alternating bands at equal distances along the
-outline. For rectangular bands at geographic intervals use <code>zframe()</code>.</p>
+outline. For rectangular bands at geographic intervals use <code><a href="zframe.html">zframe()</a></code>.</p>
 </td></tr>
 <tr><td><code id="labels">labels</code></td>
 <td>
@@ -124,7 +124,7 @@ around the rim by default. Explicit sides select sectors of the rim.</p>
 <td>
 <p>Spacing in metres for <code>labels = "metres"</code>. Supply a
 single value or separate easting and northing intervals. The angular
-graticule uses <code>interval</code>. Set <code>graticule = FALSE</code> in <code>zmap()</code> for a
+graticule uses <code>interval</code>. Set <code>graticule = FALSE</code> in <code><a href="zmap.html">zmap()</a></code> for a
 metric grid alone.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
@@ -150,6 +150,14 @@ Each <code>locator</code> adds one box.
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Choose a projection with <code><a href="zmap.html">zmap()</a></code> or <code><a href="zbasemap.html">zbasemap()</a></code>, add a border with
+<code><a href="zframe.html">zframe()</a></code> and choose a level of detail with <code><a href="zdetail.html">zdetail()</a></code>. Compare <code><a href="zsheet.html">zsheet()</a></code>
+for a complete map sheet and <code><a href="zproof.html">zproof()</a></code> for a print preview.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
@@ -158,7 +166,7 @@ Each <code>locator</code> adds one box.
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

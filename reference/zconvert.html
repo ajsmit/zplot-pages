@@ -4,25 +4,25 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zconvert()</h1><p class="lead">Convert the units of a panel</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zconvert()</h1><p class="lead">Convert the units of a panel</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
 <p>Fields in different units cannot share a colour bar or an axis. <code>zconvert()</code>
 applies a stated conversion to the measurements, the colour limits and the
-contour levels, and records the change. <code>zdescribe()</code> then lists the original
+contour levels, and records the change. <code><a href="zdescribe.html">zdescribe()</a></code> then lists the original
 units with the other processing steps. Measured colours and axis-aligned
 references follow the conversion. Add fitted curves after conversion.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zconvert(plot, units, convert, label = NULL, ...)
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
@@ -60,17 +60,17 @@ falls on the converted axis, which can be outside the panel, and no message
 is given.
 </p>
 <p>A recorded unit in the title is replaced, in parentheses, in square brackets
-or in a title from <code>zlabel()</code>. A title that shows no unit gains the new unit.
+or in a title from <code><a href="zlabel.html">zlabel()</a></code>. A title that shows no unit gains the new unit.
 <code>zconvert()</code> stops when the title ends with other text in parentheses or
 brackets, when the panel records no units for such a title, or when the title
 is another expression, so the title never shows two units. Declare
-the units with <code>units</code> in <code>zplot()</code> or <code>zdeclare()</code>, or supply <code>label</code>. Polar panels from <code>zpolar()</code> are excluded.
-Convert the radius before calling <code>zpolar()</code>.
+the units with <code>units</code> in <code><a href="zplot.html">zplot()</a></code> or <code><a href="zdeclare.html">zdeclare()</a></code>, or supply <code>label</code>. Polar panels from <code><a href="zpolar.html">zpolar()</a></code> are excluded.
+Convert the radius before calling <code><a href="zpolar.html">zpolar()</a></code>.
 </p>
-<p>A line or scatter panel converts after <code>zaxes()</code> with linear scales. The
+<p>A line or scatter panel converts after <code><a href="zaxes.html">zaxes()</a></code> with linear scales. The
 limits and tick positions of the measurement axis follow the conversion.
 Convert before setting tick labels, a secondary axis or another axis scale.
-Convert a field before adding classes, bands or a colour transformation such as <code>znorm()</code>.
+Convert a field before adding classes, bands or a colour transformation such as <code><a href="znorm.html">znorm()</a></code>.
 </p>
 
 
@@ -80,7 +80,15 @@ Convert a field before adding classes, bands or a colour transformation such as 
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Use <code><a href="zdescribe.html">zdescribe()</a></code> to check units, <code><a href="zdeclare.html">zdeclare()</a></code> for missing metadata and
+<code><a href="zlabel.html">zlabel()</a></code> for scientific notation. Compare like quantities on linked axes
+with <code><a href="zlink.html">zlink()</a></code> or a common colour scale with <code><a href="zfigure.html">zfigure()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>kelvin &lt;- zplot(volcano + 100, label = "Temperature", units = "K")
 celsius &lt;- zconvert(kelvin, "degC", function(k) k - 273.15)

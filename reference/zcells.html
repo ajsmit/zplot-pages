@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zcells()</h1><p class="lead">Retrieve georeferenced cell polygons or contour paths</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zcells()</h1><p class="lead">Retrieve georeferenced cell polygons or contour paths</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -12,13 +12,13 @@
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zcells(plot, contours = FALSE, ...)
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
@@ -28,7 +28,7 @@
 <tr><td><code id="contours">contours</code></td>
 <td>
 <p>Return contour lines in source coordinates. Lines added
-with <code>zisolines()</code> follow, and a <code>quantity</code> column names each field.</p>
+with <code><a href="zisolines.html">zisolines()</a></code> follow, and a <code>quantity</code> column names each field.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
@@ -43,7 +43,7 @@ with <code>zisolines()</code> follow, and a <code>quantity</code> column names e
 namely the order of <code>as.numeric(plot$z)</code>. In a rectangular field the
 vertical coordinate varies fastest and both coordinates increase, also
 where the source stores a coordinate in decreasing order. The cells of a
-mesh from <code>zmesh()</code> keep the order of the supplied values, whatever the
+mesh from <code><a href="zmesh.html">zmesh()</a></code> keep the order of the supplied values, whatever the
 direction of the coordinates. For a rectangular field from an array, file
 or store, two further columns named after the displayed dimensions, such
 as <code>lon_index</code> and <code>lat_index</code>, give the position of each cell in the
@@ -51,7 +51,15 @@ source, counted from one. Use these columns to join the cells to the source.
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Compare <code><a href="zisolines.html">zisolines()</a></code> and <code><a href="zbands.html">zbands()</a></code> for drawing contours. Use <code><a href="zlayer.html">zlayer()</a></code> to
+add the extracted geometry to a map, <code><a href="zpolygon_hatch.html">zpolygon_hatch()</a></code> for polygon patterns
+and <code><a href="zwrite_gis.html">zwrite_gis()</a></code> for grid export.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
     lon &lt;- matrix(rep(1:4, each = 3), 3)

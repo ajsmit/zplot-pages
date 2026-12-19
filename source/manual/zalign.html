@@ -22,7 +22,7 @@ function processMathHTML() {
 
 <p>Checks the two displayed dimensions including cell boundaries and
 coordinate metadata. The field is transposed when the named axes are
-exchanged. <code>zplot()</code> places descending field axes in increasing order.
+exchanged. <code><a href="zplot.html">zplot()</a></code> places descending field axes in increasing order.
 Use unprojected fields. Different measurements may occupy the same grid.
 </p>
 
@@ -38,7 +38,7 @@ Use unprojected fields. Different measurements may occupy the same grid.
 <table role = "presentation">
 <tr><td><code id="reference">reference</code>, <code id="field">field</code></td>
 <td>
-<p>Field panels from <code>zplot()</code>.</p>
+<p>Field panels from <code><a href="zplot.html">zplot()</a></code>.</p>
 </td></tr>
 <tr><td><code id="assume_same_crs">assume_same_crs</code></td>
 <td>
@@ -58,6 +58,14 @@ either field lacks a declaration. For R arrays use the <code>crs</code> attribut
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Inspect the coordinates with <code><a href="zinspect.html">zinspect()</a></code>. Use <code><a href="zregrid.html">zregrid()</a></code> to change cell
+centres or footprints and <code><a href="zoverlap.html">zoverlap()</a></code> for polygon intersections. Compare
+aligned fields with <code><a href="zisolines.html">zisolines()</a></code> or <code><a href="zterrain.html">zterrain()</a></code>.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>a &lt;- zplot(volcano)
@@ -65,7 +73,7 @@ b &lt;- zplot(volcano, x = "y", y = "x")
 aligned &lt;- zalign(a, b, assume_same_crs = TRUE)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zribbon()</h1><p class="lead">Draw a response or ensemble interval</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zribbon()</h1><p class="lead">Draw a response or ensemble interval</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -14,7 +14,7 @@ points remain visible. Explicit axis limits take precedence.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zribbon(
   x,
@@ -30,7 +30,7 @@ points remain visible. Explicit axis limits take precedence.
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="x">x</code>, <code id="y">y</code></td>
@@ -61,7 +61,16 @@ drawn as a vertical bar from <code>lower</code> to <code>upper</code> with a poi
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Use <code><a href="zinterval.html">zinterval()</a></code> for separate intervals, <code><a href="zensemble.html">zensemble()</a></code> to calculate bounds
+across series and <code><a href="zfit.html">zfit()</a></code> for a fitted response. Compare <code><a href="zestimates.html">zestimates()</a></code> for
+group summaries and <code><a href="zreference.html">zreference()</a></code> for a threshold. Use <code><a href="zstack.html">zstack()</a></code> for
+cumulative areas.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>zribbon(1:4, 2:5, 1:4, 3:6)</code></pre>
 <figure><a href="../img/reference/zribbon-1.png"><img src="../img/reference/zribbon-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zribbon."></a></figure>

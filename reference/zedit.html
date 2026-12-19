@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zedit()</h1><p class="lead">Edit a specific panel, spatial layer or mark</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zedit()</h1><p class="lead">Edit a specific panel, spatial layer or mark</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -12,13 +12,13 @@
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zedit(plot, ..., panel, layer = NULL, mark = NULL)
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
@@ -28,15 +28,15 @@
 <tr><td><code id="...">...</code></td>
 <td>
 <p>Named replacements for existing settings. For a mark use the
-argument names of <code>zmark()</code>, such as <code>size_mm</code>, <code>width_mm</code>, <code>linetype</code> and
-<code>offset_mm</code>, and for a layer those of <code>zlayer()</code>. The line and arrow
-options of <code>zmark()</code> (<code>head</code>, <code>arrow_at</code>, <code>shorten_mm</code>, <code>decoration</code>,
+argument names of <code><a href="zmark.html">zmark()</a></code>, such as <code>size_mm</code>, <code>width_mm</code>, <code>linetype</code> and
+<code>offset_mm</code>, and for a layer those of <code><a href="zlayer.html">zlayer()</a></code>. The line and arrow
+options of <code><a href="zmark.html">zmark()</a></code> (<code>head</code>, <code>arrow_at</code>, <code>shorten_mm</code>, <code>decoration</code>,
 <code>amplitude_mm</code>, <code>pitch_mm</code> and <code>bend</code>) can be added to an existing mark;
 <code>path</code> and <code>control</code> need a new mark. New positions of a mark
 are in data units, namely angle and radius on a polar panel. An edited
-mark passes the checks of <code>zmark()</code>. For continuous fields
-use the same <code>cmap</code> as <code>zplot()</code> or its alias <code>palette</code>. Supply <code>contours</code>
-and optional contour settings as in <code>zplot()</code> to redraw the levels. New
+mark passes the checks of <code><a href="zmark.html">zmark()</a></code>. For continuous fields
+use the same <code>cmap</code> as <code><a href="zplot.html">zplot()</a></code> or its alias <code>palette</code>. Supply <code>contours</code>
+and optional contour settings as in <code><a href="zplot.html">zplot()</a></code> to redraw the levels. New
 levels keep the colour, widths, label size and automatic labels of the
 earlier lines. Omit <code>contours</code> to change the appearance of existing levels.
 When setting new levels, supply their index contours and labels.
@@ -47,8 +47,8 @@ expression. The title of the measured quantity shows the declared units.</p>
 <td>
 <p>Panel number or path. Without <code>panel</code>, a single panel is
 edited directly, and a figure is edited in all of its main panels or in
-the views stored by <code>ztarget()</code>. <code>panel</code> applies to this call alone and
-stores no selection, whereas <code>ztarget()</code> stores the selection for later edits.</p>
+the views stored by <code><a href="ztarget.html">ztarget()</a></code>. <code>panel</code> applies to this call alone and
+stores no selection, whereas <code><a href="ztarget.html">ztarget()</a></code> stores the selection for later edits.</p>
 </td></tr>
 <tr><td><code id="layer">layer</code>, <code id="mark">mark</code></td>
 <td>
@@ -63,7 +63,16 @@ stores no selection, whereas <code>ztarget()</code> stores the selection for lat
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Choose panels with <code><a href="ztarget.html">ztarget()</a></code> and check their identities with <code><a href="zdescribe.html">zdescribe()</a></code>.
+Add marks with <code><a href="zmark.html">zmark()</a></code> or spatial data with <code><a href="zlayer.html">zlayer()</a></code>. Use <code><a href="zaxes.html">zaxes()</a></code> for
+axis ranges, <code><a href="zgroups.html">zgroups()</a></code> for group symbols and <code><a href="zstyle.html">zstyle()</a></code> for the whole
+design. For objects saved with earlier versions see <code><a href="zupgrade.html">zupgrade()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>zedit(zplot(volcano), title = "Elevation")</code></pre>
 <figure><a href="../img/reference/zedit-1.png"><img src="../img/reference/zedit-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zedit."></a></figure>

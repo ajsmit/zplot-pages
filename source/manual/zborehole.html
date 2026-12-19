@@ -54,8 +54,8 @@ bearings clockwise from north and angles from vertical down in degrees.</p>
 <tr><td><code id="section">section</code></td>
 <td>
 <p>Two-column matrix, table of x and y positions in metres,
-<code>zslice()</code> on a projected grid in metres or a
-<code>zprofile()</code> panel. With a profile, use the same horizontal grid, north
+<code><a href="zslice.html">zslice()</a></code> on a projected grid in metres or a
+<code><a href="zprofile.html">zprofile()</a></code> panel. With a profile, use the same horizontal grid, north
 reference and elevation datum for the collar and survey measurements.</p>
 </td></tr>
 <tr><td><code id="corridor">corridor</code></td>
@@ -83,12 +83,20 @@ the balanced tangential method.
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Draw surveyed intervals with <code><a href="zsection.html">zsection()</a></code> and map collar positions with
+<code><a href="zsymbol.html">zsymbol()</a></code>. Compare <code><a href="zprofile.html">zprofile()</a></code> for surface heights and <code><a href="zslice.html">zslice()</a></code> for a
+section sampled from a volume.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>s &lt;- zborehole(c(1, 1, 100), 0:4, 0, 0, rbind(c(0, 0), c(0, 5)))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

@@ -25,7 +25,7 @@ date_peak and date_end and a daily table with t, temp, seas and thresh.
 For heatwave3, select one location and convert date offsets to dates
 using the source calendar. Keep all source columns, including event_no.
 Daily data may also be a named list of temp, seas and thresh time series
-panels selected from NetCDF or Zarr with <code>zplot()</code>. Use Gregorian dates.
+panels selected from NetCDF or Zarr with <code><a href="zplot.html">zplot()</a></code>. Use Gregorian dates.
 </p>
 
 
@@ -58,7 +58,7 @@ panels selected from NetCDF or Zarr with <code>zplot()</code>. Use Gregorian dat
 <td>
 <p>Optional named list describing the detection with any of
 <code>climatology</code>, <code>threshold</code>, <code>minimum_duration</code>, <code>gap_rule</code> and <code>detection</code>.
-<code>zdescribe()</code> reports each missing entry as unknown.</p>
+<code><a href="zdescribe.html">zdescribe()</a></code> reports each missing entry as unknown.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
@@ -73,6 +73,14 @@ panels selected from NetCDF or Zarr with <code>zplot()</code>. Use Gregorian dat
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Use <code><a href="zdaily.html">zdaily()</a></code> when the daily record contains the event information. Plot
+threshold crossings with <code><a href="zflame.html">zflame()</a></code>, rank events with <code><a href="zlolli.html">zlolli()</a></code> or combine
+the map and records with <code><a href="zevent_view.html">zevent_view()</a></code>.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>t &lt;- as.Date("2000-02-27") + 0:4
@@ -82,7 +90,7 @@ e &lt;- data.frame(site = "A", depth = 5, event_no = 1, lon = 2, lat = 2,
 events &lt;- zevents(e, d, cold = TRUE)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

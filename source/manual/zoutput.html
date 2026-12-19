@@ -21,7 +21,7 @@ function processMathHTML() {
 <h3>Description</h3>
 
 <p>Use <code>options(zplot.output = zoutput(colour = "monochrome"))</code> to apply
-settings to subsequent drawings or pass <code>output</code> to <code>zsave()</code> or <code>zproof()</code>.
+settings to subsequent drawings or pass <code>output</code> to <code><a href="zsave.html">zsave()</a></code> or <code><a href="zproof.html">zproof()</a></code>.
 Omitted settings follow the destination. Each export uses a drawing copy.
 The original colours and measurements remain available for later exports.
 </p>
@@ -54,7 +54,7 @@ Check continuous scales and explicit colours separately.</p>
 <tr><td><code id="strokes">strokes</code></td>
 <td>
 <p><code>"light"</code>, <code>"standard"</code> or <code>"heavy"</code>. Slides and posters
-default to heavy. Explicit widths in <code>zstrokes()</code> take precedence.</p>
+default to heavy. Explicit widths in <code><a href="zstrokes.html">zstrokes()</a></code> take precedence.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
@@ -69,6 +69,14 @@ default to heavy. Explicit widths in <code>zstrokes()</code> take precedence.</p
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Choose the page with <code><a href="zformat.html">zformat()</a></code>, the drawing style with <code><a href="zstyle.html">zstyle()</a></code> and line
+weights with <code><a href="zstrokes.html">zstrokes()</a></code>. Use <code><a href="zproof.html">zproof()</a></code> to examine the result before
+calling <code><a href="zsave.html">zsave()</a></code>.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>p &lt;- zplot(1:5)
@@ -76,7 +84,7 @@ zsave(p, tempfile(fileext = ".pdf"), format = zformat("A4"),
       output = zoutput(typography = "compact", colour = "monochrome"))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

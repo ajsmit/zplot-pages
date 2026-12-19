@@ -29,7 +29,7 @@ Since version 2.1.0.9021, new field sequences retain the first frame's interpola
 Since 2.1.0.9022, line and scatter frames may change sample coordinates. Set both visible ranges
 with <code>zaxes()</code>. Keep axis units, transformations, group order and colours
 consistent. Moving grids and separate colour scales apply to fields.
-For a landscape or a <code>zplate()</code> of landscapes and sections, the first
+For a landscape or a <code><a href="zplate.html">zplate()</a></code> of landscapes and sections, the first
 frame fixes the camera, image bounds, lighting and colour scales. Use
 explicit breaks and limits. A section route can follow a feature at
 fixed length. A plate retains its title and displays the frame label
@@ -122,6 +122,14 @@ file path invisibly for zanimate.
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Use <code><a href="zplot.html">zplot()</a></code> for a single selection and <code><a href="zfigure.html">zfigure()</a></code> for simultaneous
+comparisons. Keep colours consistent with <code><a href="zscale.html">zscale()</a></code>, check the output size
+with <code><a href="zproof.html">zproof()</a></code> and export a single figure with <code><a href="zsave.html">zsave()</a></code>.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>m &lt;- zmovie(function(i) zplot(volcano + i), c("Before", "After"))
@@ -132,7 +140,7 @@ if (requireNamespace("ragg", quietly = TRUE) &amp;&amp;
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

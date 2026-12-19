@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>znames()</h1><p class="lead">Place names near their mapped positions</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>znames()</h1><p class="lead">Place names near their mapped positions</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -14,7 +14,7 @@ labels. Check fixed placements on the final figure.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>znames(
   plot,
@@ -35,7 +35,7 @@ labels. Check fixed placements on the final figure.
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
@@ -50,14 +50,14 @@ Supply point features or polygons. Each polygon label starts inside
 the largest part in the projected map plane. With GEOS 3.9 or later,
 zplot tries the centre of the largest inscribed circle first. With
 older libraries zplot uses a point on the surface. A long name can extend
-beyond a boundary. On a map made with <code>zmap()</code> or <code>zbasemap()</code>, split
+beyond a boundary. On a map made with <code><a href="zmap.html">zmap()</a></code> or <code><a href="zbasemap.html">zbasemap()</a></code>, split
 polygons at the projection cut before labelling. For automatic placement
 the label stays centred on the polygon unless you set <code>leader = TRUE</code>.
 Use <code>offset_mm</code> to refine the final position.</p>
 </td></tr>
 <tr><td><code id="labels">labels</code></td>
 <td>
-<p>For sf features, the name column. Otherwise place names or <code>ztex()</code> expressions. Automatic placement avoids other names,
+<p>For sf features, the name column. Otherwise place names or <code><a href="ztex.html">ztex()</a></code> expressions. Automatic placement avoids other names,
 sites, contour lines and labels, coastline and graticule. It reserves
 space for wind barbs, geological symbols, vector keys, insets, scale
 bars and north arrows. Inspect fixed labels and custom overlays visually.</p>
@@ -119,7 +119,15 @@ coordinates or spatial objects with a recorded reference.</p>
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Use <code><a href="zlayer.html">zlayer()</a></code> for the features and <code><a href="zsymbol.html">zsymbol()</a></code> for point symbols. Compare
+<code><a href="zcoast_labels.html">zcoast_labels()</a></code> for successive coastal sections and <code><a href="zsoundings.html">zsoundings()</a></code> for
+depth labels. Use <code><a href="zenlarge.html">zenlarge()</a></code> to examine crowded areas.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
     p &lt;- zbasemap(coast = FALSE)

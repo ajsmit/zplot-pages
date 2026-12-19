@@ -20,7 +20,7 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>A regular grid of panels uses the spacing of <code>zfigure()</code>. Each nested
+<p>A regular grid of panels uses the spacing of <code><a href="zfigure.html">zfigure()</a></code>. Each nested
 figure retains its headings and keys. Explicit cell sizes and empty
 positions reserve space even when a fixed scale limits the plotting area.
 </p>
@@ -69,7 +69,16 @@ one for each column. Use <code>""</code> for a row or column without a heading.<
 
 <h3>Value</h3>
 
-<p>A mosaic for printing or <code>zsave()</code>.
+<p>A mosaic for printing or <code><a href="zsave.html">zsave()</a></code>.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>Use <code><a href="zfigure.html">zfigure()</a></code> to arrange panels, <code><a href="zlayout.html">zlayout()</a></code> for cells spanning several
+rows or columns and <code><a href="zinset.html">zinset()</a></code> for a small view inside a panel. Direct edits
+with <code><a href="ztarget.html">ztarget()</a></code> and check the result with <code><a href="zproof.html">zproof()</a></code>. For custom graphics
+see <code><a href="zcompose.html">zcompose()</a></code> and <code><a href="zdraw.html">zdraw()</a></code>.
 </p>
 
 
@@ -78,7 +87,7 @@ one for each column. Use <code>""</code> for a row or column without a heading.<
 <pre><code class='language-R'>fig &lt;- zmosaic(zplot(1:4), zplot(4:1))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

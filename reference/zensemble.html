@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zensemble()</h1><p class="lead">Plot a weighted ensemble interval over time</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zensemble()</h1><p class="lead">Plot a weighted ensemble interval over time</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -14,13 +14,13 @@ Each of the three values is the value of the first member, in increasing
 order, at which the cumulative fraction of weight reaches the probability.
 No value is interpolated, so the estimate is <code>stats::quantile()</code> type 1 for
 equal weights and the median of four equally weighted members is the second
-lowest member. The percentile bars of <code>zestimates()</code> use the same
-definition. The box of <code>zdistribution()</code> and the bars of <code>zhalfeye()</code> use
+lowest member. The percentile bars of <code><a href="zestimates.html">zestimates()</a></code> use the same
+definition. The box of <code><a href="zdistribution.html">zdistribution()</a></code> and the bars of <code><a href="zhalfeye.html">zhalfeye()</a></code> use
 interpolated quantiles (type 7).
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zensemble(
   x,
@@ -33,7 +33,7 @@ interpolated quantiles (type 7).
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="x">x</code></td>
@@ -58,7 +58,7 @@ interpolated quantiles (type 7).
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Arguments for <code>zribbon()</code>.</p>
+<p>Arguments for <code><a href="zribbon.html">zribbon()</a></code>.</p>
 </td></tr>
 </table>
 
@@ -70,7 +70,16 @@ the columns <code>lower</code>, <code>median</code> and <code>upper</code>, in t
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Use <code><a href="zribbon.html">zribbon()</a></code> for precomputed bounds and <code><a href="zinterval.html">zinterval()</a></code> for intervals at
+individual positions. Compare <code><a href="zestimates.html">zestimates()</a></code> for group means, <code><a href="zspread.html">zspread()</a></code> for
+volumes and <code><a href="zfraction.html">zfraction()</a></code> for agreement. Compare <code><a href="zstack.html">zstack()</a></code> for a display of
+cumulative contributions.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>zensemble(1:4, matrix(1:12, 4))</code></pre>
 <figure><a href="../img/reference/zensemble-1.png"><img src="../img/reference/zensemble-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zensemble."></a></figure>

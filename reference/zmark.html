@@ -4,20 +4,20 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zmark()</h1><p class="lead">Add observations, intervals, paths or text to a panel</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zmark()</h1><p class="lead">Add observations, intervals, paths or text to a panel</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
 <p>Positions on a projected map use source longitude and latitude. Supply
 marks in original data units before or after transforming series axes.
-A missing coordinate splits a line. After <code>zconvert()</code>, supply the
+A missing coordinate splits a line. After <code><a href="zconvert.html">zconvert()</a></code>, supply the
 positions of later marks on the measurement axis in the new units. A
 position in the original units is drawn where that number falls on the
 converted axis, which can be outside the panel, and no message is given.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zmark(
   plot,
@@ -50,7 +50,7 @@ converted axis, which can be outside the panel, and no message is given.
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
@@ -62,9 +62,9 @@ to each selected panel.</p>
 <td>
 <p>Coordinates. For points or text, omit both arguments to inherit the
 paired coordinates from the line or scatter panel passed to <code>zmark()</code>.
-After <code>zfigure()</code>, each selected panel supplies its own pairs. Supply coordinates to
+After <code><a href="zfigure.html">zfigure()</a></code>, each selected panel supplies its own pairs. Supply coordinates to
 mark a subset. On a field, both arguments can be omitted once a single
-set of point positions has been drawn. On a field with one <code>zroute()</code> or
+set of point positions has been drawn. On a field with one <code><a href="zroute.html">zroute()</a></code> or
 one <code>zline(type = "transect")</code> and no point marks, the vertices supply
 the positions. Lines can follow that path or a single series in observation order.
 Segments, arrows and rectangles can start at the inherited positions when
@@ -86,7 +86,7 @@ Use <code>type = "line"</code> to trace a section on the parent map.</p>
 </td></tr>
 <tr><td><code id="text">text</code></td>
 <td>
-<p>Labels for text marks, including expressions from <code>ztex()</code>.
+<p>Labels for text marks, including expressions from <code><a href="ztex.html">ztex()</a></code>.
 On a line, a string or expression follows the longest visible path from left to
 right or from bottom to top for a vertical line. A string can have one
 colour and face per character, including spaces. Use one colour and face
@@ -106,12 +106,12 @@ and to the left of the path in mm. <code>size</code> defaults to 9 pt, and
 <td>
 <p>Text size in points, by default 8, or 9 for a line label.
 <code>size</code> is the text size of every mark, including the label of a line. In
-<code>zline()</code> the same setting for a path name is <code>label_size</code>.</p>
+<code><a href="zline.html">zline()</a></code> the same setting for a path name is <code>label_size</code>.</p>
 </td></tr>
 <tr><td><code id="width_mm">width_mm</code></td>
 <td>
 <p>Stroke width in mm. By default lines, segments and arrows
-take the line width of <code>zstrokes()</code>, which is 0.4 mm in the standard
+take the line width of <code><a href="zstrokes.html">zstrokes()</a></code>, which is 0.4 mm in the standard
 profile, and other marks take 0.3 mm. Both defaults scale with the stroke
 profile. A supplied width is drawn as given.</p>
 </td></tr>
@@ -173,14 +173,14 @@ Earlier scripts that give <code>size</code> for symbols still run with a warning
 </td></tr>
 <tr><td><code id="pattern">pattern</code></td>
 <td>
-<p>A <code>ztexture()</code> specification, pattern name or one per
+<p>A <code><a href="ztexture.html">ztexture()</a></code> specification, pattern name or one per
 point or rectangle. Use one pattern for a polygon. A patterned shape
 defaults to a white fill. Use closed point symbols 0 to 2, 5, 6 or
 15 to 25. The default patterned symbol size is 6 mm.</p>
 </td></tr>
 <tr><td><code id="below_layers">below_layers</code></td>
 <td>
-<p>Draw the mark beneath spatial layers added with <code>zlayer()</code>.
+<p>Draw the mark beneath spatial layers added with <code><a href="zlayer.html">zlayer()</a></code>.
 Marks are always drawn above the data of the panel.</p>
 </td></tr>
 </table>
@@ -195,28 +195,28 @@ selected panel.
 
 <h3>Point marks in a pipe</h3>
 
-<p>With zplot 2.1.0.9029 or later, pipe a line or scatter panel from <code>zplot()</code>
+<p>With zplot 2.1.0.9029 or later, pipe a line or scatter panel from <code><a href="zplot.html">zplot()</a></code>
 into <code>zmark()</code> and omit <code>x</code> and <code>y</code> to mark every paired position. This also works with the site
-scores from <code>zordination()</code>, the temperature and salinity pairs from <code>zts()</code>,
-and the frequencies and spectral densities from <code>zspectrum()</code>. For a step
-line from <code>zstairs()</code>, the pairs are the vertices of the steps. For a density
-line from <code>zdistribution()</code>, the pairs are positions on the estimated curve.
-<code>zinterval()</code>, <code>zribbon()</code> and <code>zestimates()</code> supply the central estimates.
-<code>zfit()</code> supplies the observations used for the fit.
+scores from <code><a href="zordination.html">zordination()</a></code>, the temperature and salinity pairs from <code><a href="zts.html">zts()</a></code>,
+and the frequencies and spectral densities from <code><a href="zspectrum.html">zspectrum()</a></code>. For a step
+line from <code><a href="zstairs.html">zstairs()</a></code>, the pairs are the vertices of the steps. For a density
+line from <code><a href="zdistribution.html">zdistribution()</a></code>, the pairs are positions on the estimated curve.
+<code><a href="zinterval.html">zinterval()</a></code>, <code><a href="zribbon.html">zribbon()</a></code> and <code><a href="zestimates.html">zestimates()</a></code> supply the central estimates.
+<code><a href="zfit.html">zfit()</a></code> supplies the observations used for the fit.
 </p>
-<p>Pipe a figure from <code>zfigure()</code>, <code>zmosaic()</code>, <code>zlayout()</code>, <code>zplate()</code> or
-<code>zguide()</code> into <code>zmark()</code> to apply the same point settings to each main
-panel. The same rule applies to the scatter panels from <code>zdiagnostics()</code>
-and the main scatter panel from <code>zjoint()</code>. Use <code>ztarget()</code> to select
+<p>Pipe a figure from <code><a href="zfigure.html">zfigure()</a></code>, <code><a href="zmosaic.html">zmosaic()</a></code>, <code><a href="zlayout.html">zlayout()</a></code>, <code><a href="zplate.html">zplate()</a></code> or
+<code><a href="zguide.html">zguide()</a></code> into <code>zmark()</code> to apply the same point settings to each main
+panel. The same rule applies to the scatter panels from <code><a href="zdiagnostics.html">zdiagnostics()</a></code>
+and the main scatter panel from <code><a href="zjoint.html">zjoint()</a></code>. Use <code><a href="ztarget.html">ztarget()</a></code> to select
 particular panels, including a scatter panel in a mixed layout such as
-<code>zpairs()</code>. A faceted series from <code>zplot()</code> or <code>zfacet()</code> also supplies
-coordinates for each populated panel. After <code>zinset()</code>, the host panel
+<code><a href="zpairs.html">zpairs()</a></code>. A faceted series from <code><a href="zplot.html">zplot()</a></code> or <code><a href="zfacet.html">zfacet()</a></code> also supplies
+coordinates for each populated panel. After <code><a href="zinset.html">zinset()</a></code>, the host panel
 supplies the point coordinates. Every selected panel must have paired positions. On a gridded
 field, supply coordinates for the first set of points.
 </p>
 <p>Any intervening function that returns an eligible panel or figure can
-precede <code>zmark()</code>, including <code>zaxes()</code>, <code>zgroups()</code>, <code>zstyle()</code>, <code>zedit()</code>,
-<code>zlink()</code> and <code>zconvert()</code>. After <code>zpeaks()</code>, the points mark the retained
+precede <code>zmark()</code>, including <code><a href="zaxes.html">zaxes()</a></code>, <code><a href="zgroups.html">zgroups()</a></code>, <code><a href="zstyle.html">zstyle()</a></code>, <code><a href="zedit.html">zedit()</a></code>,
+<code><a href="zlink.html">zlink()</a></code> and <code><a href="zconvert.html">zconvert()</a></code>. After <code><a href="zpeaks.html">zpeaks()</a></code>, the points mark the retained
 line vertices. Marks use the coordinates in the returned panel, including
 converted measurement units. To vary the point settings between panels,
 pipe each panel into <code>zmark()</code> before combining the panels.
@@ -231,7 +231,7 @@ pipe each panel into <code>zmark()</code> before combining the panels.
 <dl>
 <dt><code>path</code></dt><dd><p>Use &quot;geodesic&quot; to sample WGS84 segments or arrows across the date line.</p>
 </dd>
-<dt><code>head</code></dt><dd><p>Override the <code>zstrokes()</code> arrowhead for this mark. Choose
+<dt><code>head</code></dt><dd><p>Override the <code><a href="zstrokes.html">zstrokes()</a></code> arrowhead for this mark. Choose
 <code>"stealth"</code>, <code>"triangle"</code>, <code>"open"</code> or <code>"curved"</code>.</p>
 </dd>
 <dt><code>arrow_at</code></dt><dd><p>Fractions strictly between zero and one for direction
@@ -266,7 +266,16 @@ successive peaks in mm. Waves default to a pitch of 5 mm and coils to
 
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Use <code><a href="zedit.html">zedit()</a></code> to revise a mark and <code><a href="ztarget.html">ztarget()</a></code> to restrict the edit to
+particular panels. For lines and functions see <code><a href="zreference.html">zreference()</a></code> and <code><a href="zcurve.html">zcurve()</a></code>.
+For geographic features, symbols and names see <code><a href="zlayer.html">zlayer()</a></code>, <code><a href="zsymbol.html">zsymbol()</a></code> and
+<code><a href="znames.html">znames()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>zplot(cars, "speed", "dist", type = "scatter") |&gt;
     zmark(pattern = "hatch", size_mm = 6, colour = "navy")</code></pre>

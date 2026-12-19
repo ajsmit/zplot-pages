@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zbreaks()</h1><p class="lead">Place separate ranges of a continuous series side by side</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zbreaks()</h1><p class="lead">Place separate ranges of a continuous series side by side</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -12,13 +12,13 @@
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zbreaks(plot, ranges, widths = NULL, ...)
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
@@ -46,7 +46,15 @@
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Use <code><a href="zaxes.html">zaxes()</a></code> to show one range, <code><a href="zpeaks.html">zpeaks()</a></code> to preserve extremes in long
+records and <code><a href="zreference.html">zreference()</a></code> to mark a threshold. Use <code><a href="zfigure.html">zfigure()</a></code> and <code><a href="zlink.html">zlink()</a></code>
+for comparisons across panels. Use <code><a href="zstairs.html">zstairs()</a></code> for a step series.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>zbreaks(zplot(1:20), list(c(1, 5), c(15, 20)))</code></pre>
 <figure><a href="../img/reference/zbreaks-1.png"><img src="../img/reference/zbreaks-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zbreaks."></a></figure>

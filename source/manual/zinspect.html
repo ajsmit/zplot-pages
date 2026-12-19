@@ -59,11 +59,11 @@ a layer name for a terra raster.</p>
 <tr><td><code id="coords">coords</code></td>
 <td>
 <p>Named coordinate list in array order for R arrays. Use
-<code>zcoord()</code> for bounds, standard names, calendars and vertical direction.</p>
+<code><a href="zcoord.html">zcoord()</a></code> for bounds, standard names, calendars and vertical direction.</p>
 </td></tr>
 <tr><td><code id="at">at</code>, <code id="index">index</code></td>
 <td>
-<p>Coordinate or index selections as in <code>zplot()</code>. Omit
+<p>Coordinate or index selections as in <code><a href="zplot.html">zplot()</a></code>. Omit
 selections to inspect the full shape of a multidimensional source.</p>
 </td></tr>
 <tr><td><code id="sample">sample</code></td>
@@ -112,12 +112,21 @@ storage chunks and additional inputs to delayed calculations.
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Describe array dimensions with <code><a href="zcoord.html">zcoord()</a></code> and choose a coordinate within a
+tolerance with <code><a href="znear.html">znear()</a></code>. Apply the selection in <code><a href="zplot.html">zplot()</a></code> or <code><a href="zslab.html">zslab()</a></code> and
+check the resulting views with <code><a href="zdescribe.html">zdescribe()</a></code>. Adjust the sampling resolution
+with <code><a href="zplot_sampling.html">zplot_sampling()</a></code>.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>zinspect(volcano, at = list(x = c(8, 30)), sample = c(y = 20))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

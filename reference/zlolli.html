@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zlolli()</h1><p class="lead">Plot signed event statistics as lollipops</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zlolli()</h1><p class="lead">Plot signed event statistics as lollipops</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -12,7 +12,7 @@
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zlolli(
   data,
@@ -27,12 +27,12 @@
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="data">data</code></td>
 <td>
-<p>Output of <code>zevents()</code>.</p>
+<p>Output of <code><a href="zevents.html">zevents()</a></code>.</p>
 </td></tr>
 <tr><td><code id="metric">metric</code></td>
 <td>
@@ -67,7 +67,15 @@
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Supply thermal events with <code><a href="zevents.html">zevents()</a></code> or <code><a href="zdaily.html">zdaily()</a></code>. Use <code><a href="zflame.html">zflame()</a></code> for the
+daily series, <code><a href="zevent_view.html">zevent_view()</a></code> for the map and timeline or <code><a href="zeventplot.html">zeventplot()</a></code> for
+a sequence of observations.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>t &lt;- as.Date("2000-02-27") + 0:4
 d &lt;- data.frame(site = "A", depth = 5, t = t, temp = c(3, 2, 1, 2, 3), seas = 4, thresh = 3)

@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zcluster()</h1><p class="lead">Cluster rows and columns of a measurement matrix</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zcluster()</h1><p class="lead">Cluster rows and columns of a measurement matrix</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -14,7 +14,7 @@ and apply the same order to both axes.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zcluster(
   x,
@@ -28,7 +28,7 @@ and apply the same order to both axes.
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="x">x</code></td>
@@ -49,13 +49,13 @@ and apply the same order to both axes.
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Options for <code>zplot()</code>.</p>
+<p>Options for <code><a href="zplot.html">zplot()</a></code>.</p>
 </td></tr>
 <tr><td><code id="margins">margins</code></td>
 <td>
 <p>Draw the trees beside the matrix. Each leaf is level with the
 centre of its row or column. The margins have no height scale, so draw the
-tree with <code>ztree()</code> when the merge heights need an axis.</p>
+tree with <code><a href="ztree.html">ztree()</a></code> when the merge heights need an axis.</p>
 </td></tr>
 </table>
 
@@ -67,7 +67,16 @@ tree with <code>ztree()</code> when the merge heights need an axis.</p>
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Use <code><a href="zabundance.html">zabundance()</a></code> to retain the original row and column order, <code><a href="ztree.html">ztree()</a></code> for
+a dendrogram and <code><a href="zordination.html">zordination()</a></code> to examine distances among samples. Compare
+<code><a href="zpairs.html">zpairs()</a></code> for relationships among variables. For pairwise correlations see
+<code><a href="zcorrelation.html">zcorrelation()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>zcluster(as.matrix(mtcars[1:6,1:5]))</code></pre>
 <figure><a href="../img/reference/zcluster-1.png"><img src="../img/reference/zcluster-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zcluster."></a></figure>

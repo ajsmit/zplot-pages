@@ -374,8 +374,9 @@ for path in Path('source/manual').glob('*.html'):
     worked=Path('source/worked')/path.name
     if worked.exists(): content=re.sub(r'(<h3>Examples</h3>).*?</pre>',lambda m:m[1]+'\n\n'+worked.read_text(),content,flags=re.S)
     usage=html.unescape(re.sub('<.*?>','',body.split('<h3>Usage</h3>')[1].split('</pre>')[0]))
-    for name in re.findall(r'^(z\w+)\(',usage,re.M):
-        if name in exports: aliases[name]=(title,content)
+    names = [fn for fn in re.findall(r'^(z\w+)\(',usage,re.M) if fn in exports]
+    for name in names:
+        aliases[name] = (title, content, names)
 assert set(aliases)==set(exports),set(exports)-set(aliases)
 ref=intro('Reference   /   '+package['version'],'R functions','Check the arguments and defaults for each zplot function. Worked examples show the R code alongside the resulting figures and printed values. The package guide explains how the functions work together, with longer examples.')
 ref+='<p>See <a href="zformat.html">page and slide sizes</a>, <a href="zproof.html">figure proofs</a>, <a href="zstyles.html">drawing styles</a>, <a href="zoutput.html">output settings</a>, <a href="ztex.html">LaTeX maths</a>, <a href="ztexture.html">patterned fills</a> and <a href="../gallery/marker-joins.html">symbol joins</a>.</p>'
@@ -384,7 +385,19 @@ for path in Path("reference").glob("z*.html"):
     if path.stem not in exports:
         path.unlink()
 for name in exports:
-    title,content=aliases[name]
+    title,content,names=aliases[name]
+    content = content.replace(f'<a href="{name}.html">{name}()</a>', f'{name}()')
+    # Preserve the explanations and function links in the R help.
+    siblings = ' · '.join(f'<a href="{fn}.html"><code>{fn}()</code></a>' for fn in names if fn != name)
+    shared = f'<p>Documented together with {siblings}</p>' if siblings else ''
+    content = content.replace('<h3>See Also</h3>', '<h3 id="see-also">See also</h3>' + shared)
+    jumps = []
+    for heading in ('Usage', 'Arguments', 'See also', 'Examples'):
+        anchor = heading.lower().replace(' ', '-')
+        content = content.replace(f'<h3>{heading}</h3>', f'<h3 id="{anchor}">{heading}</h3>', 1)
+        if f'id="{anchor}"' in content:
+            jumps.append(f'<a href="#{anchor}">{heading}</a>')
+    shortcuts = '<div class="row fine">' + ''.join(jumps) + '</div>'
     related=''
     for e in entries:
         key=e['key']
@@ -433,7 +446,7 @@ for name in exports:
     if name == 'zplot':
         related += f'<li><a href="../tutorials/t03.html#comparisons">Compare station records and profiles in Lesson 3 ({package["version"]})</a></li>'
     if related: related='<h3>Worked examples</h3><ul>'+related+'</ul>'
-    page(f'reference/{name}.html',name+'()',f'<article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>{name}()</h1><p class="lead">{title}</p>{content}{related}</article>','Reference')
+    page(f'reference/{name}.html',name+'()',f'<article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>{name}()</h1><p class="lead">{title}</p>{shortcuts}{content}{related}</article>','Reference')
     ref+=f'<a class="refrow" data-search="{esc((name+" "+title).lower())}" href="{name}.html"><code>{name}()</code><span>{title}</span></a>'
 page('reference/index.html','Reference',ref,'Reference')
 # The sample is usable with the default settings even without JavaScript.

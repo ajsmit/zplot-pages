@@ -83,11 +83,11 @@ whose colour is <code>NA</code> is not drawn and has no entry in the key, and
 </td></tr>
 <tr><td><code id="labels">labels</code></td>
 <td>
-<p>Display names or <code>ztex()</code> expressions in colour order.</p>
+<p>Display names or <code><a href="ztex.html">ztex()</a></code> expressions in colour order.</p>
 </td></tr>
 <tr><td><code id="pattern">pattern</code></td>
 <td>
-<p>A <code>ztexture()</code> specification or name, or one per colour.
+<p>A <code><a href="ztexture.html">ztexture()</a></code> specification or name, or one per colour.
 Use closed symbols and set markers to TRUE for lines.</p>
 </td></tr>
 <tr><td><code id="size_mm">size_mm</code></td>
@@ -103,7 +103,7 @@ retain their symbols. The line follows all finite observations.</p>
 </td></tr>
 <tr><td><code id="marker_gap_mm">marker_gap_mm</code></td>
 <td>
-<p>Override <code>zstrokes()</code> for this panel. Zero joins
+<p>Override <code><a href="zstrokes.html">zstrokes()</a></code> for this panel. Zero joins
 the line to the centre of the outline stroke. A positive gap leaves
 extra space in mm along the path. Use <code>"through"</code> to connect centres.
 Outline joins apply to symbols 0 to 2, 5, 6 and 15 to 25. A line
@@ -135,6 +135,14 @@ An earlier name supplied together with its replacement stops.</p>
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Use <code><a href="zguide.html">zguide()</a></code> for a shared group legend and <code><a href="zplot_appearance.html">zplot_appearance()</a></code> for colours
+on a new plot. For coded fields see <code><a href="zclasses.html">zclasses()</a></code>, for patterned fills see
+<code><a href="ztexture.html">ztexture()</a></code> and for monochrome proofs see <code><a href="zoutput.html">zoutput()</a></code> and <code><a href="zproof.html">zproof()</a></code>.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>p &lt;- zplot(1:4, group = rep(c("A", "B"), each = 2))
@@ -144,7 +152,7 @@ zgroups(p, markers = TRUE,
         symbols = c(21, 23), size_mm = 4, fill = NA, marker_gap_mm = 0)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

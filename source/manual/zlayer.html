@@ -22,13 +22,13 @@ function processMathHTML() {
 
 <p>Add stations, survey tracks or filled polygons over a map. The map may be a
 field or a set of stations in longitude and latitude, a projected grid with a
-<code>crs</code>, or a survey grid described with <code>zdeclare()</code>. Coordinates are
+<code>crs</code>, or a survey grid described with <code><a href="zdeclare.html">zdeclare()</a></code>. Coordinates are
 transformed to the reference system of the map. A local survey grid has no
 relation to Earth coordinates, so its layers must use the survey coordinates.
 A vertical section has no second horizontal axis and accepts no spatial
 layers. Layers appear in call order above the field and its
 contours. A polygon can cover missing-data hatching over land while
-leaving water visible through holes. Use <code>coast = FALSE</code> in <code>zmap()</code>
+leaving water visible through holes. Use <code>coast = FALSE</code> in <code><a href="zmap.html">zmap()</a></code>
 when supplying a coastline of your choice. Points use the location of
 their centre for inclusion. Lines follow the shorter longitude interval
 between consecutive vertices. Split pole-enclosing polygons in advance.
@@ -74,7 +74,7 @@ between consecutive vertices. Split pole-enclosing polygons in advance.
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
 <td>
-<p>A map from <code>zplot()</code> or <code>zmap()</code>.</p>
+<p>A map from <code><a href="zplot.html">zplot()</a></code> or <code><a href="zmap.html">zmap()</a></code>.</p>
 </td></tr>
 <tr><td><code id="data">data</code></td>
 <td>
@@ -170,7 +170,7 @@ the pattern ink. Give a label for a matching swatch.</p>
 <td>
 <p>Optional positive simplification tolerance on paper
 for a projected coastline in metres. Use an sf line or polygon layer
-with disjoint polygons. For shared contacts use <code>zgeneralise()</code>.</p>
+with disjoint polygons. For shared contacts use <code><a href="zgeneralise.html">zgeneralise()</a></code>.</p>
 </td></tr>
 <tr><td><code id="id">id</code></td>
 <td>
@@ -193,6 +193,15 @@ with disjoint polygons. For shared contacts use <code>zgeneralise()</code>.</p>
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Load features with <code><a href="zmap_data.html">zmap_data()</a></code> or <code><a href="zosm.html">zosm()</a></code>. Add symbols with <code><a href="zsymbol.html">zsymbol()</a></code>
+and labels with <code><a href="znames.html">znames()</a></code>. Compare <code><a href="zmark.html">zmark()</a></code> for individual annotations and
+<code><a href="zedit.html">zedit()</a></code> for changing a layer already drawn. For geographic circles see
+<code><a href="zcircle.html">zcircle()</a></code>. Use <code><a href="zterminals.html">zterminals()</a></code> for the ends of a connected line.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
@@ -203,7 +212,7 @@ with disjoint polygons. For shared contacts use <code>zgeneralise()</code>.</p>
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

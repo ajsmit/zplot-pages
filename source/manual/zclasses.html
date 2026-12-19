@@ -22,7 +22,7 @@ function processMathHTML() {
 
 <p>Match numeric values to a fixed key in the supplied order. The same key
 can include classes absent from a regional view. Missing cells retain the
-missing colour from <code>zplot()</code>. Class codes remain available to mask functions.
+missing colour from <code><a href="zplot.html">zplot()</a></code>. Class codes remain available to mask functions.
 To edit an existing key, omit <code>colours</code> and name the settings to change.
 Colours, labels and groups follow their codes if you reorder <code>values</code>.
 </p>
@@ -46,7 +46,7 @@ Colours, labels and groups follow their codes if you reorder <code>values</code>
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
 <td>
-<p>A field from <code>zplot()</code> or <code>zmap()</code> with native cells.</p>
+<p>A field from <code><a href="zplot.html">zplot()</a></code> or <code><a href="zmap.html">zmap()</a></code> with native cells.</p>
 </td></tr>
 <tr><td><code id="colours">colours</code></td>
 <td>
@@ -58,7 +58,7 @@ Colours, labels and groups follow their codes if you reorder <code>values</code>
 </td></tr>
 <tr><td><code id="labels">labels</code></td>
 <td>
-<p>Class names or <code>ztex()</code> expressions in key order.</p>
+<p>Class names or <code><a href="ztex.html">ztex()</a></code> expressions in key order.</p>
 </td></tr>
 <tr><td><code id="groups">groups</code></td>
 <td>
@@ -78,6 +78,14 @@ column in the key. Narrow figures wrap columns onto additional rows.</p>
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Use <code><a href="zbands.html">zbands()</a></code> for numerical intervals, <code><a href="zscale.html">zscale()</a></code> for a continuous palette
+and <code><a href="zmissing.html">zmissing()</a></code> to mark gaps. For categories of observations see
+<code><a href="zgroups.html">zgroups()</a></code>. Retrieve the cell polygons with <code><a href="zcells.html">zcells()</a></code>.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>cover &lt;- matrix(c(0, 2, 0, 4, NA, 2), 2)
@@ -86,7 +94,7 @@ zplot(cover, label = "Land cover") |&gt;
              values = c(0, 2, 4))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

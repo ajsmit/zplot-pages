@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zskewt()</h1><p class="lead">Draw temperature and dew point on skewed log pressure axes</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zskewt()</h1><p class="lead">Draw temperature and dew point on skewed log pressure axes</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -12,7 +12,7 @@
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zskewt(
   pressure,
@@ -28,7 +28,7 @@
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="pressure">pressure</code></td>
@@ -68,7 +68,15 @@
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Compare <code><a href="zbarbs.html">zbarbs()</a></code> for individual wind observations and <code><a href="zrose.html">zrose()</a></code> for a
+distribution of directions. Use <code><a href="zts.html">zts()</a></code> for a temperature and salinity
+diagram or <code><a href="zplot.html">zplot()</a></code> for a single vertical profile.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>zskewt(c(1000, 850, 700), c(20, 10, 0), c(16, 5, -4), guides = TRUE)</code></pre>
 <figure><a href="../img/reference/zskewt-1.png"><img src="../img/reference/zskewt-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zskewt."></a></figure>

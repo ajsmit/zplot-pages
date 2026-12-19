@@ -20,7 +20,7 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>Use in the named <code>coords</code> list of <code>zplot()</code>. NetCDF files and local Zarr
+<p>Use in the named <code>coords</code> list of <code><a href="zplot.html">zplot()</a></code>. NetCDF files and local Zarr
 stores can supply the same information through CF coordinate attributes.
 </p>
 
@@ -85,13 +85,21 @@ CFtime. Supported names include <code style="white-space: pre;">&#8288;360_day&#
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Use <code><a href="zinspect.html">zinspect()</a></code> to check axis order and <code><a href="znear.html">znear()</a></code> to select a nearby
+coordinate. Pass the coordinates to <code><a href="zplot.html">zplot()</a></code> or <code><a href="zslab.html">zslab()</a></code>. Use <code><a href="zmesh.html">zmesh()</a></code>
+when cell corners vary in two dimensions.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>level &lt;- zcoord(c(5, 20, 60), "m", "depth", bounds = c(0, 10, 30, 90))
 zplot(matrix(1:12, 3), coords = list(level = level, lon = 10:13))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

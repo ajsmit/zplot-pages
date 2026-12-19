@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zcyclic()</h1><p class="lead">Resolve a duplicate longitude endpoint</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zcyclic()</h1><p class="lead">Resolve a duplicate longitude endpoint</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -12,13 +12,13 @@
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zcyclic(plot, ...)
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
@@ -38,7 +38,15 @@
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Check longitude coordinates with <code><a href="zinspect.html">zinspect()</a></code> or supply a grid with
+<code><a href="zcoord.html">zcoord()</a></code>. Use <code><a href="zmap.html">zmap()</a></code> to project the field, <code><a href="zinterrupt.html">zinterrupt()</a></code> for interrupted
+projections and <code><a href="zmesh.html">zmesh()</a></code> for irregular cells.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>p &lt;- zplot(matrix(c(1:6, 1:2), 2), coords = list(lat = 1:2, lon = (0:3)*120))
 zcyclic(p)</code></pre>

@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zbarbs()</h1><p class="lead">Draw currents, winds and meteorological wind barbs</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zbarbs()</h1><p class="lead">Draw currents, winds and meteorological wind barbs</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -18,7 +18,7 @@ winds). The two functions therefore draw opposite directions for the same
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zvectors(
   plot,
@@ -65,7 +65,7 @@ zbarbs(
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
@@ -192,7 +192,7 @@ Elsewhere the side is northern unless <code>hemisphere = "south"</code>.
 
 <h3>Units</h3>
 
-<p>Component fields made with <code>zplot()</code> that record units set the speed units
+<p>Component fields made with <code><a href="zplot.html">zplot()</a></code> that record units set the speed units
 when <code>units</code> is omitted. A stated <code>units</code> that disagrees with the recorded
 units stops with a message, since neither function converts the
 components. Numbers without recorded units are taken as metres per second
@@ -202,7 +202,15 @@ counted.
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3><p>Documented together with <a href="zvectors.html"><code>zvectors()</code></a></p>
+
+<p>Compare <code><a href="zstream.html">zstream()</a></code> for continuous paths, <code><a href="zrose.html">zrose()</a></code> for a directional
+distribution and <code><a href="zskewt.html">zskewt()</a></code> for winds on a sounding. Use <code><a href="zmap.html">zmap()</a></code> for the
+projection and <code><a href="zstrokes.html">zstrokes()</a></code> for arrow shapes.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>u &lt;- matrix(2, 5, 5)
 v &lt;- matrix(0, 5, 5)

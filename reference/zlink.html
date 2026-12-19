@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zlink()</h1><p class="lead">Link the ranges of like quantities</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zlink()</h1><p class="lead">Link the ranges of like quantities</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -16,13 +16,13 @@ Use matching axis titles and scales. Maps have separate spatial limits.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zlink(figure, axis = c("x", "y"), panels = seq_along(figure$panels), ...)
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="figure">figure</code></td>
@@ -36,7 +36,7 @@ Later targeted edits are independent. Repeat <code>zlink()</code> to match again
 </td></tr>
 <tr><td><code id="panels">panels</code></td>
 <td>
-<p>Panel numbers of a <code>zfigure()</code>, or the paths, identifiers or
+<p>Panel numbers of a <code><a href="zfigure.html">zfigure()</a></code>, or the paths, identifiers or
 tags of the views. By default every main view is linked.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
@@ -52,7 +52,15 @@ tags of the views. By default every main view is linked.</p>
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Combine the views with <code><a href="zfigure.html">zfigure()</a></code> or <code><a href="zmosaic.html">zmosaic()</a></code>. Choose panels with
+<code><a href="ztarget.html">ztarget()</a></code> and limits with <code><a href="zaxes.html">zaxes()</a></code>. Use <code><a href="zexplore.html">zexplore()</a></code> to inspect the series
+at a selected cell.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>fig &lt;- zlink(zfigure(zplot(1:3), zplot(1:6)))
 

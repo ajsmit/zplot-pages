@@ -23,7 +23,7 @@ function processMathHTML() {
 <p>Choose the sheet or slide before setting the figure size. A figure spans
 one column by default. The available width excludes the outer margins,
 and a figure spanning several columns includes the intervening gutters.
-Use <code>zproof()</code> to see the result in context and <code>zsave()</code> to export the
+Use <code><a href="zproof.html">zproof()</a></code> to see the result in context and <code><a href="zsave.html">zsave()</a></code> to export the
 figure alone. Set <code>options(zplot.format = zformat("A4"))</code> for a project.
 </p>
 
@@ -132,6 +132,14 @@ are in mm. For automatic height, <code>height_mm</code> gives the upper limit.
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Use <code><a href="zoutput.html">zoutput()</a></code> for type and strokes at the destination size, <code><a href="zproof.html">zproof()</a></code> to
+preview the result and <code><a href="zsave.html">zsave()</a></code> to export. For scripts that use an earlier
+page setting see <code><a href="zpage.html">zpage()</a></code>.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>zformat("A4", columns = 2, span = 1)
@@ -141,7 +149,7 @@ zformat("A0", orientation = "portrait", columns = 3)
 zformat(width = 89, height = 65, units = "mm")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zdistribution()</h1><p class="lead">Plot weighted distributions</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zdistribution()</h1><p class="lead">Plot weighted distributions</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -13,7 +13,7 @@ share bin boundaries and use step outlines to keep counts visible.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zdistribution(
   x,
@@ -32,7 +32,7 @@ share bin boundaries and use step outlines to keep counts visible.
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="x">x</code></td>
@@ -77,7 +77,7 @@ Empty groups are omitted. A single distinct value has zero spread.</p>
 </td></tr>
 <tr><td><code id="pattern">pattern</code></td>
 <td>
-<p>A <code>ztexture()</code> specification or name for bars, boxes,
+<p>A <code><a href="ztexture.html">ztexture()</a></code> specification or name for bars, boxes,
 violins or a histogram. Supply one per group in factor order, or a
 single texture for all groups. Histograms also accept one per bin.</p>
 </td></tr>
@@ -136,7 +136,15 @@ in <code>summary</code> for every type other than the histogram.
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Compare <code><a href="zempirical.html">zempirical()</a></code> for cumulative probabilities, <code><a href="zhalfeye.html">zhalfeye()</a></code> for central
+intervals and <code><a href="zestimates.html">zestimates()</a></code> for group means. Use <code><a href="zjoint.html">zjoint()</a></code> to compare two
+distributions and <code><a href="zgroups.html">zgroups()</a></code> for group colours.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>zdistribution(iris$Sepal.Width, "violin", iris$Species, trim = TRUE)</code></pre>
 <figure><a href="../img/reference/zdistribution-1.png"><img src="../img/reference/zdistribution-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zdistribution."></a></figure>

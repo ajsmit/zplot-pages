@@ -20,14 +20,14 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>An edit of a figure, such as <code>zaxes()</code> or <code>zmark()</code>, changes every main view.
+<p>An edit of a figure, such as <code><a href="zaxes.html">zaxes()</a></code> or <code><a href="zmark.html">zmark()</a></code>, changes every main view.
 Insets, locators and marginal histograms stay unchanged, although the
-histograms of <code>zjoint()</code> are recalculated when the axes of the scatter plot
+histograms of <code><a href="zjoint.html">zjoint()</a></code> are recalculated when the axes of the scatter plot
 change. A recalculated histogram keeps its title, its colours and the marks
 added before recalculation. Use <code>ztarget()</code> to direct later edits to named views instead. The
 choice stays with the figure until you replace or clear the target, whereas
-<code style="white-space: pre;">&#8288;panel =&#8288;</code> in <code>zedit()</code> applies to one call and stores no selection.
-<code>zstyle()</code> is the exception: a style belongs to the page and reaches every
+<code style="white-space: pre;">&#8288;panel =&#8288;</code> in <code><a href="zedit.html">zedit()</a></code> applies to one call and stores no selection.
+<code><a href="zstyle.html">zstyle()</a></code> is the exception: a style belongs to the page and reaches every
 view unless its <code>panel</code> is given.
 </p>
 
@@ -48,7 +48,7 @@ view unless its <code>panel</code> is given.
 <tr><td><code id="views">views</code></td>
 <td>
 <p>Paths, identifiers or tags of the views, as listed by
-<code>zdescribe()</code>. The path of a group selects all of its main views. Use
+<code><a href="zdescribe.html">zdescribe()</a></code>. The path of a group selects all of its main views. Use
 <code>NULL</code> to return to all main views.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
@@ -61,7 +61,15 @@ view unless its <code>panel</code> is given.
 <h3>Value</h3>
 
 <p>The figure with the stored choice. A single panel becomes a
-<code>zfigure()</code> with one panel.
+<code><a href="zfigure.html">zfigure()</a></code> with one panel.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>Choose views in <code><a href="zfigure.html">zfigure()</a></code>, <code><a href="zmosaic.html">zmosaic()</a></code> or <code><a href="zlayout.html">zlayout()</a></code>. Direct changes to
+those views with <code><a href="zedit.html">zedit()</a></code>, <code><a href="zaxes.html">zaxes()</a></code> and <code><a href="zmark.html">zmark()</a></code>. Use <code><a href="zdescribe.html">zdescribe()</a></code> to
+check the view paths.
 </p>
 
 
@@ -74,7 +82,7 @@ fig &lt;- zreference(fig, 5)
 fig &lt;- ztarget(fig, NULL)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

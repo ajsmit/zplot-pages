@@ -6,7 +6,7 @@
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
 <main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zcurve()</h1><p class="lead">Add a reference line or sampled function to Cartesian axes
 Sample in display space across the visible range. Functions and reference
-values use the original data units, even after zooming or transforming axes.</p>
+values use the original data units, even after zooming or transforming axes.</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -16,7 +16,7 @@ values use the original data units, even after zooming or transforming axes.
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zcurve(plot, fun, n = 301, ...)
 
@@ -24,7 +24,7 @@ zreference(plot, intercept = 0, slope = 0, vertical = NULL, ...)
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
@@ -41,9 +41,9 @@ zreference(plot, intercept = 0, slope = 0, vertical = NULL, ...)
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Line options for <code>zmark()</code>. For several reference lines, give one
+<p>Line options for <code><a href="zmark.html">zmark()</a></code>. For several reference lines, give one
 value for all lines or one value per line. A reference line is solid in
-the default ink of <code>zmark()</code>. <code>reference</code> in <code>zplot()</code> draws the same
+the default ink of <code><a href="zmark.html">zmark()</a></code>. <code>reference</code> in <code><a href="zplot.html">zplot()</a></code> draws the same
 horizontal line dashed in <code>"#566B7C"</code>, which is
 <code>zreference(p, value, colour = "#566B7C", linetype = 2)</code>.</p>
 </td></tr>
@@ -64,7 +64,16 @@ horizontal line dashed in <code>"#566B7C"</code>, which is
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3><p>Documented together with <a href="zreference.html"><code>zreference()</code></a></p>
+
+<p>Draw a series with <code><a href="zplot.html">zplot()</a></code>, add points or text with <code><a href="zmark.html">zmark()</a></code> and adjust
+the visible range with <code><a href="zaxes.html">zaxes()</a></code>. Use <code><a href="zfit.html">zfit()</a></code> for a curve estimated from
+observations and <code><a href="zribbon.html">zribbon()</a></code> for an interval around a curve. Use
+<code><a href="zdiagnostics.html">zdiagnostics()</a></code> to check a fitted model.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>p &lt;- zcurve(zplot(1:10), sqrt)
 zreference(p, slope = 1)</code></pre>

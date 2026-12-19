@@ -22,7 +22,7 @@ function processMathHTML() {
 
 <p>Select one time or ensemble member before loading the field. The
 coordinates, axis metadata, reference system and selection accompany
-the values into <code>zslice()</code>, <code>zplot3d::zvolume()</code>, <code>zplot3d::zmedium()</code> and <code>zspread()</code>. For Zarr,
+the values into <code><a href="zslice.html">zslice()</a></code>, <code>zplot3d::zvolume()</code>, <code>zplot3d::zmedium()</code> and <code><a href="zspread.html">zspread()</a></code>. For Zarr,
 use decoded numeric arrays. Convert packed storage first.
 </p>
 
@@ -62,7 +62,7 @@ interval on spatial axes and one index for each other dimension.</p>
 </td></tr>
 <tr><td><code id="coords">coords</code></td>
 <td>
-<p>Coordinates for an R array, as for <code>zplot()</code>.</p>
+<p>Coordinates for an R array, as for <code><a href="zplot.html">zplot()</a></code>.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
@@ -79,13 +79,21 @@ attributes. Select windows with <code>index</code> to retain the coordinates.
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Check dimension names with <code><a href="zinspect.html">zinspect()</a></code> and coordinates with <code><a href="zcoord.html">zcoord()</a></code>. Use
+<code><a href="zslice.html">zslice()</a></code> for a section, <code><a href="zspread.html">zspread()</a></code> for several volumes and <code><a href="zplot.html">zplot()</a></code> for a
+single plane.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>a &lt;- array(1:120, c(3, 4, 5, 2), dimnames = list(x = NULL, y = NULL, z = NULL, time = NULL))
 dim(zslab(a, index = list(time = 2)))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

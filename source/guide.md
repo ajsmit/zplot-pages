@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "49163426f77107563c212fc5fa1cd8a738d7ba38", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "fb724549f38b73267a7c8b415c7531f09a6016b8", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest",

@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zaxes()</h1><p class="lead">Zoom or transform axes on series and unprojected sections</p>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zaxes()</h1><p class="lead">Zoom or transform axes on series and unprojected sections</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
@@ -12,7 +12,7 @@
 </p>
 
 
-<h3>Usage</h3>
+<h3 id="usage">Usage</h3>
 
 <pre><code class='language-R'>zaxes(
   plot,
@@ -37,7 +37,7 @@
 </code></pre>
 
 
-<h3>Arguments</h3>
+<h3 id="arguments">Arguments</h3>
 
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
@@ -82,7 +82,7 @@ the axis. Name the positions to supply custom labels.</p>
 </td></tr>
 <tr><td><code id="xlabels">xlabels</code>, <code id="ylabels">ylabels</code></td>
 <td>
-<p>Strings or expressions from <code>ztex()</code> or
+<p>Strings or expressions from <code><a href="ztex.html">ztex()</a></code> or
 grDevices::plotmath, one per explicit tick position.</p>
 </td></tr>
 <tr><td><code id="xlab">xlab</code>, <code id="ylab">ylab</code></td>
@@ -110,7 +110,15 @@ in the original panel. Invalid logarithms interrupt paths.
 </p>
 
 
-<h3>Examples</h3>
+<h3 id="see-also">See also</h3>
+
+<p>Use <code><a href="zbreaks.html">zbreaks()</a></code> for disjoint ranges and <code><a href="zlink.html">zlink()</a></code> for comparable axes in
+different panels. Place a line with <code><a href="zreference.html">zreference()</a></code> or format axis titles with
+<code><a href="zlabel.html">zlabel()</a></code>. For a map frame see <code><a href="zframe.html">zframe()</a></code>.
+</p>
+
+
+<h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>zaxes(zplot(1:100), yscale = "log10")</code></pre>
 <figure><a href="../img/reference/zaxes-1.png"><img src="../img/reference/zaxes-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zaxes."></a></figure>

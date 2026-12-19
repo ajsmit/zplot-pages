@@ -20,7 +20,7 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>Add points, tracks and polygons with <code>zlayer()</code>. PDF and SVG exports
+<p>Add points, tracks and polygons with <code><a href="zlayer.html">zlayer()</a></code>. PDF and SVG exports
 retain vector paths at any page size.
 </p>
 
@@ -45,7 +45,7 @@ retain vector paths at any page size.
 <table role = "presentation">
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Map options passed to <code>zmap()</code>, including projection, extent,
+<p>Map options passed to <code><a href="zmap.html">zmap()</a></code>, including projection, extent,
 central longitude, graticule and coastline.</p>
 </td></tr>
 <tr><td><code id="title">title</code></td>
@@ -54,7 +54,7 @@ central longitude, graticule and coastline.</p>
 </td></tr>
 <tr><td><code id="strokes">strokes</code></td>
 <td>
-<p>A weight name or a specification from <code>zstrokes()</code>. New panels
+<p>A weight name or a specification from <code><a href="zstrokes.html">zstrokes()</a></code>. New panels
 use the zplot.strokes option by default.</p>
 </td></tr>
 <tr><td><code id="family">family</code></td>
@@ -66,8 +66,8 @@ an installed font name. Set <code>options(zplot.family = "serif")</code> in your
 <tr><td><code id="bounds">bounds</code></td>
 <td>
 <p>Optional projected map limits in metres, ordered west, east,
-south, north. Supply a metric CRS and add features with <code>zlayer()</code> or
-<code>znetwork()</code>. This form has no automatic coastline or graticule.</p>
+south, north. Supply a metric CRS and add features with <code><a href="zlayer.html">zlayer()</a></code> or
+<code><a href="znetwork.html">znetwork()</a></code>. This form has no automatic coastline or graticule.</p>
 </td></tr>
 <tr><td><code id="crs">crs</code></td>
 <td>
@@ -79,7 +79,7 @@ south, north. Supply a metric CRS and add features with <code>zlayer()</code> or
 </td></tr>
 <tr><td><code id="style">style</code></td>
 <td>
-<p>Drawing style from <code>zstyles()</code>. New panels use the option
+<p>Drawing style from <code><a href="zstyles.html">zstyles()</a></code>. New panels use the option
 <code>zplot.style</code>, which defaults to <code>"Navy"</code>.</p>
 </td></tr>
 </table>
@@ -91,6 +91,14 @@ south, north. Supply a metric CRS and add features with <code>zlayer()</code> or
 </p>
 
 
+<h3>See Also</h3>
+
+<p>For a projected field use <code><a href="zmap.html">zmap()</a></code>. Add outlines with <code><a href="zearth.html">zearth()</a></code>, local data
+with <code><a href="zlayer.html">zlayer()</a></code> and names with <code><a href="znames.html">znames()</a></code>. See <code><a href="zcartography.html">zcartography()</a></code> and
+<code><a href="zframe.html">zframe()</a></code> for scale and borders.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
@@ -99,7 +107,7 @@ south, north. Supply a metric CRS and add features with <code>zlayer()</code> or
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

@@ -20,7 +20,7 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p><code>zpage()</code> is superseded by <code>zformat()</code> and gives a warning. <code>zformat()</code> with
+<p><code>zpage()</code> is superseded by <code><a href="zformat.html">zformat()</a></code> and gives a warning. <code>zformat()</code> with
 the same arguments returns the same specification for A4, Letter and A3
 paper. For a slide or a poster <code>zformat()</code> chooses columns, margins and
 gaps by medium, so state the values that an earlier <code>zpage()</code> call relied on.
@@ -90,7 +90,14 @@ tick labels on matching Cartesian axes. Use FALSE for independent panels.</p>
 
 <h3>Value</h3>
 
-<p>A <code>zformat()</code> specification with the previous page defaults.
+<p>A <code><a href="zformat.html">zformat()</a></code> specification with the previous page defaults.
+</p>
+
+
+<h3>See Also</h3>
+
+<p>Choose a page size and placement with <code><a href="zformat.html">zformat()</a></code>. Set output properties with
+<code><a href="zoutput.html">zoutput()</a></code>, preview with <code><a href="zproof.html">zproof()</a></code> and write the file with <code><a href="zsave.html">zsave()</a></code>.
 </p>
 
 
@@ -102,7 +109,7 @@ old &lt;- suppressWarnings(zpage("Letter", span = 2))
 identical(old, zformat("Letter", span = 2))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

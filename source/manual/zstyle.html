@@ -20,10 +20,10 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>Choose a design from <code>zstyles()</code> to replace the panel axes, grid and
+<p>Choose a design from <code><a href="zstyles.html">zstyles()</a></code> to replace the panel axes, grid and
 automatic series colours. Explicit series colours and fonts take precedence.
-Choose the placement with <code>zformat()</code> and reproduction settings with
-<code>zoutput()</code> when saving a figure.
+Choose the placement with <code><a href="zformat.html">zformat()</a></code> and reproduction settings with
+<code><a href="zoutput.html">zoutput()</a></code> when saving a figure.
 </p>
 
 
@@ -50,7 +50,7 @@ Choose the placement with <code>zformat()</code> and reproduction settings with
 </td></tr>
 <tr><td><code id="style">style</code></td>
 <td>
-<p>A name from <code>zstyles()</code>. Omit to keep the current design.</p>
+<p>A name from <code><a href="zstyles.html">zstyles()</a></code>. Omit to keep the current design.</p>
 </td></tr>
 <tr><td><code id="family">family</code>, <code id="font">font</code></td>
 <td>
@@ -60,11 +60,11 @@ Choose the placement with <code>zformat()</code> and reproduction settings with
 <td>
 <p>Optional panel index for local style, typography and stroke settings.
 Without <code>panel</code>, a style belongs to the page and reaches every view of a
-figure, including the views outside a selection stored by <code>ztarget()</code>.</p>
+figure, including the views outside a selection stored by <code><a href="ztarget.html">ztarget()</a></code>.</p>
 </td></tr>
 <tr><td><code id="strokes">strokes</code></td>
 <td>
-<p>A weight name or a specification from <code>zstrokes()</code>.</p>
+<p>A weight name or a specification from <code><a href="zstrokes.html">zstrokes()</a></code>.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
@@ -79,6 +79,14 @@ figure, including the views outside a selection stored by <code>ztarget()</code>
 </p>
 
 
+<h3>See Also</h3>
+
+<p>Browse designs with <code><a href="zstyles.html">zstyles()</a></code>. Refine line weights with <code><a href="zstrokes.html">zstrokes()</a></code> and
+group colours with <code><a href="zgroups.html">zgroups()</a></code>. Compare <code><a href="zplot_appearance.html">zplot_appearance()</a></code> for a new panel
+and <code><a href="zoutput.html">zoutput()</a></code> for a particular destination.
+</p>
+
+
 <h3>Examples</h3>
 
 <pre><code class='language-R'>p &lt;- zplot(1:5, style = "Navy")
@@ -87,7 +95,7 @@ zsave(p, tempfile(fileext = ".pdf"), format = zformat("A4"),
       output = zoutput(typography = "compact", colour = "monochrome"))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 ]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9032 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>
