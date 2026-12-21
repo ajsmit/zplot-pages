@@ -21,7 +21,7 @@
 <h3 id="step-1">1. Define one daily map</h3><p>Use an R function for the repeated instructions. The contour marks 20 °C and the dots identify cells at or above 24 °C.</p>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>daily_map <span class="ot">&lt;-</span> <span class="cf">function</span>(day) {</span>
 <span>  <span class="fu">zplot</span>(v, <span class="at">at =</span> <span class="fu">c</span>(area, <span class="fu">list</span>(<span class="at">time =</span> day)), <span class="at">cmap =</span> <span class="st">&quot;thermal&quot;</span>, <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">16</span>, <span class="dv">28</span>),</span>
-<span>        <span class="at">contours =</span> <span class="dv">20</span>, <span class="at">label =</span> <span class="st">&quot;Sea surface temperature (°C)&quot;</span>) <span class="sc">|&gt;</span></span>
+<span>        <span class="at">contours =</span> <span class="dv">20</span>) <span class="sc">|&gt;</span> <span class="fu">zlabels</span>(<span class="at">label =</span> <span class="st">&quot;Sea surface temperature (°C)&quot;</span>) <span class="sc">|&gt;</span></span>
 <span>    <span class="fu">zlabels</span>(<span class="at">title =</span> <span class="fu">format</span>(day, <span class="st">&quot;%d %B&quot;</span>)) <span class="sc">|&gt;</span></span>
 <span>    <span class="fu">zstipple</span>(<span class="cf">function</span>(z) z <span class="sc">&gt;=</span> <span class="dv">24</span>, <span class="st">&quot;At least 24 °C&quot;</span>, <span class="at">spacing_mm =</span> <span class="dv">2</span>)</span>
 <span>}</span>
@@ -67,6 +67,6 @@
 <figure><a href="../img/lesson15-proof.png"><img src="../img/lesson15-proof.png" alt="Monochrome proof of the two November maps on an A4 page."></a><figcaption>Figure 2: Monochrome proof of the two November maps on an A4 page.</figcaption></figure><p>The contour and stippling distinguish two temperature thresholds even when colours are unavailable. Open <code>proof.pdf</code> alongside <code>front.pdf</code> and compare the visibility of the two thresholds at the same magnification.</p>
 <a class="button" href="../code/t15.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/10-mapping_style.html">Tangled Bank · mapping style</a></p>
 <div class="row"><a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zlabels.html"><code>zlabels()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zstipple.html"><code>zstipple()</code></a></div><div class="pager"><a href="t14.html">← Slices and surfaces in three dimensions</a><span></span></div></article></div></main>
-<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9034 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

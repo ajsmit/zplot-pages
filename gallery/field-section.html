@@ -19,7 +19,7 @@
 <p>The outcrop measurements and the measurements down the holes represent different observations. The section uses only the latter for the red traces. Try changing <code>corridor</code> from 10 to 5 m in the script. Check the <code>inside</code> column for B2 and compare the new section with the original drawing.</p>
 <p>For a measured example, use the <a href="machiasport.html">Machiasport acoustic televiewer log</a>. There the elevations come from published vertical depths.</p>
 <div class="tools"><a class="button" href="../code/field-section.R" download>Download R script ↓</a><a class="button" href="../img/field-section.png" download>PNG ↓</a></div>
-<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0.9033</span></span>
+<details id="code"><summary>Show R code</summary><div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="co"># zplot version 2.1.0.9034</span></span>
 <span><span class="co"># Simulated outcrop measurements and boreholes in a local survey grid.</span></span>
 <span><span class="fu">library</span>(zplot)</span>
 <span>line <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">90</span>), <span class="fu">c</span>(<span class="dv">400</span>, <span class="dv">90</span>))</span>
@@ -40,11 +40,15 @@
 <span>height <span class="ot">&lt;-</span> <span class="fu">outer</span>(y, x, terrain)</span>
 <span>base_map <span class="ot">&lt;-</span> <span class="fu">zplot</span>(height,</span>
 <span>  <span class="at">coords =</span> <span class="fu">list</span>(<span class="at">y =</span> y, <span class="at">x =</span> x), <span class="at">aspect =</span> <span class="st">&quot;equal&quot;</span>,</span>
-<span>  <span class="at">title =</span> <span class="st">&quot;Outcrops and boreholes   /   Simulated survey&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;East (m)&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;North (m)&quot;</span>,</span>
 <span>  <span class="at">cmap =</span> <span class="fu">colorRampPalette</span>(<span class="fu">c</span>(<span class="st">&quot;#C5DDD4&quot;</span>, <span class="st">&quot;#F6F4DD&quot;</span>, <span class="st">&quot;#E6CFA4&quot;</span>))(<span class="dv">100</span>),</span>
-<span>  <span class="at">contours =</span> <span class="fu">seq</span>(<span class="dv">50</span>, <span class="dv">95</span>, <span class="dv">5</span>), <span class="at">contour_colour =</span> <span class="st">&quot;#91795780&quot;</span>, <span class="at">contour_width_mm =</span> <span class="fl">0.04233</span>,</span>
-<span>  <span class="at">label =</span> <span class="st">&quot;Elevation (m)&quot;</span></span>
+<span>  <span class="at">contours =</span> <span class="fu">seq</span>(<span class="dv">50</span>, <span class="dv">95</span>, <span class="dv">5</span>), <span class="at">contour_colour =</span> <span class="st">&quot;#91795780&quot;</span>, <span class="at">contour_width_mm =</span> <span class="fl">0.04233</span></span>
 <span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zlabels</span>(</span>
+<span>    <span class="at">title =</span> <span class="st">&quot;Outcrops and boreholes   /   Simulated survey&quot;</span>,</span>
+<span>    <span class="at">xlab =</span> <span class="st">&quot;East (m)&quot;</span>,</span>
+<span>    <span class="at">ylab =</span> <span class="st">&quot;North (m)&quot;</span>,</span>
+<span>    <span class="at">label =</span> <span class="st">&quot;Elevation (m)&quot;</span></span>
+<span>  ) <span class="sc">|&gt;</span></span>
 <span>  <span class="fu">zdeclare</span>(<span class="at">local =</span> <span class="fu">list</span>(<span class="at">origin =</span> <span class="st">&quot;Survey peg&quot;</span>, <span class="at">bearing =</span> <span class="dv">0</span>, <span class="at">units =</span> <span class="st">&quot;m&quot;</span>))</span>
 <span>map <span class="ot">&lt;-</span> base_map <span class="sc">|&gt;</span></span>
 <span>  <span class="fu">zmark</span>(<span class="dv">0</span>, <span class="dv">90</span>, <span class="st">&quot;segments&quot;</span>, <span class="dv">400</span>, <span class="dv">90</span>, <span class="at">linetype =</span> <span class="dv">2</span>, <span class="at">colour =</span> <span class="st">&quot;#294C59&quot;</span>) <span class="sc">|&gt;</span></span>
@@ -77,7 +81,7 @@
 <span><span class="fu">zsave</span>(fig, <span class="st">&quot;field-section.png&quot;</span>, <span class="dv">210</span>, <span class="dv">265</span>, <span class="at">dpi =</span> <span class="dv">175</span>)</span></code></pre></div>
 </details>
 <p class="fine">The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
-<div class="row"><a href="../reference/zaxes.html"><code>zaxes()</code></a> &nbsp; <a href="../reference/zborehole.html"><code>zborehole()</code></a> &nbsp; <a href="../reference/zdeclare.html"><code>zdeclare()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zmark.html"><code>zmark()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zsection.html"><code>zsection()</code></a> &nbsp; <a href="../reference/zsymbol.html"><code>zsymbol()</code></a></div><div class="pager"><a href="tybee.html">← Soundings across Tybee Roads</a><a href="machiasport.html">Fractures beneath Machiasport →</a></div></div></main>
-<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<div class="row"><a href="../reference/zaxes.html"><code>zaxes()</code></a> &nbsp; <a href="../reference/zborehole.html"><code>zborehole()</code></a> &nbsp; <a href="../reference/zdeclare.html"><code>zdeclare()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zlabels.html"><code>zlabels()</code></a> &nbsp; <a href="../reference/zmark.html"><code>zmark()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zsection.html"><code>zsection()</code></a> &nbsp; <a href="../reference/zsymbol.html"><code>zsymbol()</code></a></div><div class="pager"><a href="tybee.html">← Soundings across Tybee Roads</a><a href="machiasport.html">Fractures beneath Machiasport →</a></div></div></main>
+<footer><span>zplot 2.1.0.9034 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

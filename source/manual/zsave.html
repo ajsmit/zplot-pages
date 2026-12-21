@@ -182,7 +182,8 @@ Every result is returned invisibly.
 format. With <code>layout_report = "check"</code> no file and no folder is created.
 </p>
 <p>PNG, TIFF and SVG files have the requested size, and two saves of one
-figure give identical files. A PDF page from R has whole points of 1/72
+figure give identical files when every drawing function in the figure
+gives the same result on each call. A PDF page from R has whole points of 1/72
 inch, so <code>zsave()</code> draws a PDF on the nearest whole point in each
 direction. The page can differ from <code>width_mm</code> and <code>height_mm</code> by up to
 0.18 mm. The first time in a session that the difference exceeds 0.1 mm, a
@@ -211,7 +212,7 @@ grid see <code><a href="zwrite_gis.html">zwrite_gis()</a></code>. Select a frame
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>p &lt;- zplot(volcano, units = "m") |&gt; zlabels(title = "Elevation")
+<pre><code class='language-R'>p &lt;- zplot(volcano) |&gt; zdeclare(units = "m") |&gt; zlabels(title = "Elevation")
 paper &lt;- tempfile(fileext = ".pdf")
 slide &lt;- tempfile(fileext = ".pdf")
 zsave(p, paper, format = zformat("A4"))
@@ -220,7 +221,7 @@ zsave(p, slide, format = zformat("slide"), output = grey)
 file.exists(paper, slide)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9034 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

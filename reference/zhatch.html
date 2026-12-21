@@ -154,7 +154,7 @@ individual paths.
 
 <h3 id="examples">Examples</h3>
 
-<pre><code class='language-R'>p &lt;- zplot(volcano, cmap = "forest", label = "Elevation (m)")
+<pre><code class='language-R'>p &lt;- zplot(volcano, cmap = "forest") |&gt; zlabels(label = "Elevation (m)")
 p &lt;- zstipple(p, function(z) z &gt;= 160, "At least 160 m")
 zhatch(p, function(z) z &lt; 110, "Below 110 m", colour = "white", pattern = "cross")</code></pre>
 <figure><a href="../img/reference/zstipple-1.png"><img src="../img/reference/zstipple-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zstipple."></a></figure>
@@ -171,6 +171,6 @@ zhatch(p, function(z) z &lt; 110, "Below 110 m", colour = "white", pattern = "cr
 
 
 <h3>Worked examples</h3><ul><li><a href="../tutorials/t10.html#step-3">Lesson 10 · Identify poor coverage</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9034 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

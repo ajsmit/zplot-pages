@@ -57,7 +57,8 @@ drawn with <code>zline(type = "transect")</code> on the field.</p>
 <tr><td><code id="spacing">spacing</code></td>
 <td>
 <p>Optional maximum step in planar coordinate units. Each
-leg retains both endpoints. Use <code><a href="zprofile.html">zprofile()</a></code> to link a metric route to a map.</p>
+leg retains both endpoints. Without <code>spacing</code> the table holds the supplied
+vertices alone, whereas <code><a href="zprofile.html">zprofile()</a></code> samples at the grid interval by default. Use <code><a href="zprofile.html">zprofile()</a></code> to link a metric route to a map.</p>
 </td></tr>
 <tr><td><code id="coords">coords</code>, <code id="variable">variable</code>, <code id="at">at</code>, <code id="index">index</code></td>
 <td>
@@ -75,7 +76,7 @@ depth coordinate units. Missing bottom depths mask the entire column.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
 </td></tr>
 </table>
 
@@ -100,7 +101,7 @@ explore a field interactively or <code><a href="zaction.html">zaction()</a></cod
 
 <h3 id="examples">Examples</h3>
 
-<pre><code class='language-R'>hill &lt;- zplot(volcano, units = "m")
+<pre><code class='language-R'>hill &lt;- zplot(volcano) |&gt; zdeclare(units = "m")
 x &lt;- c(10, 30, 50)
 y &lt;- c(20, 60, 40)
 hill |&gt; zmark(x, y, type = "line")</code></pre>
@@ -117,6 +118,6 @@ volcano[cbind(y, x)]</code></pre>
 
 
 <h3>Worked examples</h3><ul><li><a href="../tutorials/t09.html#ridge">Lesson 9 · How well does the interpolated ridge follow a transect?</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9034 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

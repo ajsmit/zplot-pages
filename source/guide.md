@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9033", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9034", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest") |>
@@ -121,18 +121,127 @@ Every example in the zplot documentation prepares its data with base R and then 
 d <- read.csv("transect.csv")
 d_sorted <- d[order(d$km), ]
 
-# Draw the figure (zplot)
-zplot(d_sorted, x = "km", y = "signal", type = "line") |>
-  zlabels(xlab = "Distance (km)", ylab = "Fluorescence (relative units)")
+# Describe the observations and draw the figure (zplot)
+survey <- zdeclare(d_sorted, dataset = "N01", title = "Northern survey",
+                   long_name = c(km = "Distance", signal = "Fluorescence"),
+                   units = c(km = "km", signal = "relative units"))
+summary(survey)
+zplot(survey, x = "km", y = "signal", type = "line") |>
+  zlabels(title = "Northern transect")
 ```
 
-In base R a column is written as `d$km`. In zplot a column is named in quotes, as in `x = "km"`, and a bare name such as `x = km` stops with a message. Keep the data step out of the zplot call, so the table that is drawn has a name you can inspect first.
+In base R a column is written as `d$km`. In zplot a column is named in quotes, as in `x = "km"`, and a bare name such as `x = km` stops with a message unless an R object called `km` holds the name of a column. Keep the data step out of the zplot call, so the table that is drawn has a name you can inspect first.
 
 The pipe `|>` belongs to base R (version 4.1 or later) and needs no package. zplot uses the pipe to pass a stored figure to a later edit, as in `fig |> zmark(...)`. You may prepare data with other packages in your own scripts, since zplot accepts any data frame. The documentation uses base R throughout so that each example runs with zplot alone.
 
+### Keep the units with the observations
+
+Use a stable identifier for the survey. The variable name selects a measurement and `long_name` describes the measurement on the page. The heading of a figure can change without altering any of the source information. `print()` previews the values and `summary()` reports missing values and numeric ranges. If you use dplyr, `dplyr::summarise(survey)` gives the same summary. Select a column in a calculation with the conventions of the package doing the calculation.
+
+#### Temperature change and rate of change
+
+Suppose a sensor recorded water temperature on four dates. The sampling interval changed during the survey. A difference of 6 K over three days represents a mean rate of 2 K per day over that interval. A temperature difference of 1 K is a difference of 1 °C. Only an absolute temperature requires the offset of 273.15.
+
+```r
+# Prepare the measurements in base R.
+day <- as.Date("2025-01-01") + c(0, 1, 4, 6)
+observed <- c(20, 21, 27, 26)
+
+# Describe the record once in zplot.
+water <- zdeclare(observed, dataset = "example_station", variable = "temp",
+                  long_name = "Water temperature", units = "degC",
+                  coords = list(time = day))
+summary(water)
+change <- diff(water)
+
+# Use elapsed days for the denominator, including the gap.
+elapsed <- zdeclare(as.numeric(diff(day), units = "days"), units = "d")
+if (requireNamespace("units", quietly = TRUE)) {
+    rate <- change / elapsed
+    rate <- zdeclare(rate, long_name = "Temperature change per unit time")
+    stopifnot(all.equal(as.numeric(rate), c(1, 2, -0.5)))
+    p <- zplot(rate, type = "scatter") |> zlabels(title = "Mean rate over each interval")
+    print(p)
+    record <- zdescribe(p)$views[[1]]$provenance
+    print(record$intervals)
+    print(record$metadata$history)
+}
+```
+
+Each rate is plotted at the later observation. The difference between two measurement dates represents the intervening interval. A missing temperature leaves both adjacent differences missing. An absent date lengthens the interval. The end measurements alone cannot establish the daily changes within a gap. With R 4.3 or later you can use `diff(water) / diff(day)` directly. Both forms check the elapsed times against the date intervals recorded by `diff(water)` when the units package is installed.
+
+#### Anomalies calculated outside zplot
+
+The unit alone cannot distinguish a temperature from a temperature anomaly. State `difference = TRUE` when importing a change relative to a baseline. Keep the reference period and the method used to estimate the baseline with the record.
+
+```r
+# These example departures refer to a station mean of 288 K.
+survey <- data.frame(temp = c(287, 288, 290), anomaly = c(-1, 0, 2))
+survey <- zdeclare(survey, units = c(temp = "K", anomaly = "K"),
+                   difference = c(anomaly = TRUE))
+if (requireNamespace("units", quietly = TRUE)) {
+    celsius <- zconvert(survey, c(temp = "degC", anomaly = "degC"))
+    stopifnot(isTRUE(all.equal(as.numeric(celsius$temp), c(13.85, 14.85, 16.85))),
+              identical(as.numeric(celsius$anomaly), c(-1, 0, 2)))
+    summary(celsius)
+}
+```
+
+The conversion changes the absolute temperatures. A departure of 2 K above the station mean remains 2 °C above the mean. Use separate measurement axes and colour keys for the two quantities. A shared time axis is appropriate when the dates agree.
+
+#### A trend over thirty years
+
+A fitted trend answers a different question. In the following simulation the temperature increases by 0.2 K per decade. The calculation uses elapsed days and defines a decade as ten mean Gregorian years of 365.2425 days. The series includes leap days.
+
+```r
+# Simulate and fit the trend in base R.
+day <- seq(as.Date("1991-01-01"), as.Date("2020-12-31"), by = "day")
+decades <- as.numeric(day - day[1]) / 3652.425
+temperature <- 14 + 0.2 * decades
+fit <- lm(temperature ~ decades)
+slope <- unname(coef(fit)["decades"])
+stopifnot(isTRUE(all.equal(slope, 0.2)))
+
+# Describe the fitted quantity separately from the daily observations.
+trend <- zdeclare(slope, dataset = "simulated_1991_2020",
+                  long_name = "Linear temperature trend", units = "K per decade")
+summary(trend)
+```
+
+Converting a daily rate to a longer time unit rescales each interval. Estimating a trend uses the series across the study period. For an observed record, document how the analysis treats seasonality, gaps, serial correlation and uncertainty. Keep the fitted model and the calculation script with the figure. zplot cannot reconstruct an external statistical analysis from a vector of coefficients.
+
+#### Transport through a section
+
+A velocity normal to a section can be positive or negative. Multiplying by the corresponding cell area gives the signed volume transport through each cell. Multiplying again by the density gives mass transport. In this illustration, both measurements refer to the same time and the same two cells. The area is in square kilometres and velocity is in metres per second.
+
+```r
+if (requireNamespace("units", quietly = TRUE)) {
+    cell <- list(cell = 1:2)
+    speed <- zdeclare(c(0.4, -0.2), units = "m/s", coords = cell)
+    area <- zdeclare(c(1.5, 0.5), units = "km^2", coords = cell)
+    density <- zdeclare(c(1024, 1025), units = "kg/m^3", coords = cell)
+
+    volume <- zconvert(speed * area, "m^3/s")
+    mass <- zdeclare(volume * density, long_name = "Mass transport")
+    stopifnot(isTRUE(all.equal(as.numeric(volume), c(600000, -100000))),
+              isTRUE(all.equal(as.numeric(mass), c(614400000, -102500000))))
+    summary(mass)
+}
+```
+
+Check which direction counts as positive and whether the area describes the submerged part of each cell. Unit arithmetic cannot establish either fact. Reversing the recorded cell coordinates on the density vector would stop the multiplication.
+
+#### When the unit is uncertain
+
+An explicit request such as `zconvert(water, "m")` stops because a temperature cannot be converted to a length. For an arithmetic result whose unit cannot be established, zplot warns and omits the old quantity and unit. The affected axis uses `x` or `y`, and an unresolved field uses `Value`. Check the calculation before describing the result with `zdeclare()`. A neutral label permits exploration. Resolve the uncertainty before publication.
+
+A numeric correction such as `water[1] <- 20.2` uses the existing unit. If the replacement has declared units, convert to the unit of the series before assignment. Retain the original observations and the correction script. Base R operations such as `as.numeric()` can discard metadata. Once the attributes disappear, zplot cannot distinguish the result from unlabelled input.
+
+Use `zconvert()` for recognised conversions. For a custom conversion, keep the formula and check known values against an independent reference. A mathematical expression, a station name or a free-text caption can contain statements that zplot cannot verify. A source record preserves the information available to zplot. It cannot establish the correctness of the original metadata or of calculations in other software.
+
 ## Add data, edit and compare
 
-`zplot()` produces a complete plot. Print or save the result straight away. The data determine the default geometry, axes and guides. Supply scientific units when the source lacks that information.
+`zplot()` produces a complete plot. Print or save the result straight away. The data determine the default geometry, axes and guides. Two free array dimensions give a field. One free dimension or one vector gives a line, and two vectors or two columns give a scatter plot, or a line against dates. Supply scientific units when the source lacks that information.
 
 ```r
 p <- zplot(cars, "speed", "dist")
@@ -333,7 +442,7 @@ When you combine panels with `zfigure(..., share = "auto")`, zplot checks colour
 A fixed map scale can leave space above and below a row of maps. At a given width, `height = "auto"` first tests the normal height. Where a shorter page could preserve the plotting area, zplot measures a second proof on the same device. The report includes rejected options. A numeric height fixes the page size.
 
 ```r
-maps <- zplot(volcano, aspect = "equal", units = "m", label = "Elevation")
+maps <- zplot(volcano, aspect = "equal") |> zdeclare(units = "m") |> zlabels(label = "Elevation")
 pair <- zfigure(maps, maps, nrow = 1, share = "auto")
 proof <- zsave(pair, "elevation.pdf", width_mm = 85, height_mm = "auto",
                layout_report = "check")
@@ -373,8 +482,7 @@ contour_lines <- list(
   index_contours = 140
 )
 
-zplot(volcano, scales = elevation, appearance = contour_lines) |>
-  zlabels(label = "Elevation (m)")
+zplot(volcano, scales = elevation, appearance = contour_lines) |> zlabels(label = "Elevation (m)")
 ```
 
 Supply a named list for each group. The help for `zplot()` describes each setting.
@@ -383,7 +491,7 @@ Supply a named list for each group. The help for `zplot()` describes each settin
 | --- | --- | --- |
 | Fonts, line weights, gridlines and contours | `appearance = list(...)` | `style`, `family`, `strokes`, `grid`, `contours`, `contour_labels` |
 | Colours for measured values and symbol sizes | `scales = list(...)` | `cmap`, `limits`, `colour_by`, `size_by` |
-| Titles, labels and reference lines | `annotations = list(...)` | `title`, `xlab`, `ylab`, `label`, `reference` |
+| Selection names and reference lines | `annotations = list(...)` | `titles`, `reference` |
 | Panel arrangement and shared axes | `layout = list(...)` | `mode`, `ncol`, `share`, `locator`, `aspect` |
 | Grid resolution and selection tolerance | `sampling = list(...)` | `sample`, `summary`, `interpolate`, `tolerance` |
 
@@ -507,14 +615,13 @@ The [acoustic telemetry script](gallery/connections.html) uses `decoration = "wa
 Use `zlabel()` to keep words and unit symbols upright while setting subscripts and powers. In the [oxygen example](gallery/math-labels.html), both panels show the same simulated daily cycle. The arrow marks the minimum, and the expression at the lower right gives the daily range.
 
 ```r
-zplot(1:5, c(8, 7, 6, 5, 4),
-      xlab = zlabel("Time", "h"),
-      ylab = zlabel("Dissolved O_2", "mg L^-1"))
+zplot(1:5, c(8, 7, 6, 5, 4)) |>
+  zlabels(xlab = zlabel("Time", "h"), ylab = zlabel("Dissolved O_2", "mg L^-1"))
 ```
 
 ![The same simulated oxygen concentration over a day with serif and sans serif labels](img/math-labels.png)
 
-For a Greek letter or a fraction, use an R mathematical expression, e.g. `zlabel(expression(Delta*T), "degC")`. Axis titles and colour scale labels use the dimensions of the expression on the output device. The units in a label affect only the displayed text. Use `units` in `zplot()` for the measurement metadata.
+For a Greek letter or a fraction, use an R mathematical expression, e.g. `zlabel(expression(Delta*T), "degC")`. Axis titles and colour scale labels use the dimensions of the expression on the output device. The units in a label affect only the displayed text. Use `zdeclare()` for the measurement metadata.
 
 ## LaTeX maths, patterned fills and symbol outlines
 
@@ -579,10 +686,10 @@ day <- 1:30
 warming <- function(i, j, k) 28 - abs(lat[i]) / 3 + lon[j] / 10 + sin(k / 5)
 sst <- array(0, c(11, 11, 30), list(lat = lat, lon = lon, day = day))
 sst[] <- warming(slice.index(sst, 1), slice.index(sst, 2), slice.index(sst, 3))
-map <- zplot(sst, at = list(day = 10), units = "degC", label = "Temperature (°C)",
-             title = "Day 10")
-record <- zplot(sst, at = list(lat = -30, lon = 15), xlab = "Day",
-                ylab = "Temperature (°C)", title = "30°S, 15°E")
+map <- zplot(sst, at = list(day = 10)) |> zdeclare(units = "degC") |>
+  zlabels(label = "Temperature (°C)", title = "Day 10")
+record <- zplot(sst, at = list(lat = -30, lon = 15)) |>
+  zlabels(xlab = "Day", ylab = "Temperature (°C)", title = "30°S, 15°E")
 fig <- zfigure(map, record, ncol = 2)
 zdescribe(fig)
 ```
@@ -607,8 +714,7 @@ Isolines join places with equal values of a continuous quantity. Habitat classes
 Use `reduce` to combine days, depths or ensemble members. Here the first ten days become one mean map. The result records how many days contributed to each cell.
 
 ```r
-early <- zplot(sst, at = list(day = c(1, 10)), reduce = list(day = "mean")) |>
-  zdeclare(units = "degC") |>
+early <- zplot(sst, at = list(day = c(1, 10)), reduce = list(day = "mean")) |> zdeclare(units = "degC") |>
   zlabels(label = "Mean temperature (°C)", title = "Days 1 to 10")
 ```
 
@@ -630,8 +736,8 @@ page <- ztags(ztarget(page, NULL))
 Two maps can share a colour bar only when the quantity and the units agree. Convert one of the fields first. zplot changes the units in the title and records the conversion in the description of the panel.
 
 ```r
-kelvin <- zplot(sst[, , 20] + 273.15, coords = list(lat = lat, lon = lon)) |>
-  zdeclare(units = "K") |> zlabels(label = "Temperature (K)", title = "Day 20")
+kelvin <- zplot(sst[, , 20] + 273.15, coords = list(lat = lat, lon = lon)) |> zdeclare(units = "K") |>
+  zlabels(label = "Temperature (K)", title = "Day 20")
 day20 <- zconvert(kelvin, "degC", function(k) k - 273.15)
 both <- zfigure(map, day20, ncol = 2, share = TRUE)
 ```
@@ -697,8 +803,8 @@ To make an animation, we write a function that returns one frame. The function c
 ```r
 file <- rzarr::zarr_example_netcdf("profiles")
 month <- function(i) {
-    zplot(file, variable = "temperature", index = list(depth = 1, time = i),
-          cmap = "thermal") |> zlabels(label = "Temperature (K)")
+    zplot(file, variable = "temperature", index = list(depth = 1, time = i), cmap = "thermal") |>
+      zlabels(label = "Temperature (K)")
 }
 dates <- vapply(1:12, function(i) as.character(month(i)$selection$time), character(1))
 movie <- zmovie(month, dates, title = "NOAA GODAS")
@@ -916,10 +1022,10 @@ library(rzarr)
 store <- zarr_example(example = "ostia")
 sst <- zarr_lazy(store, "sea_surface_temperature")
 
-day <- zplot(sst, at = list(time = "2019-11-15"),
-             title = "15 November", cmap = "thermal", contours = 20, contour_labels = TRUE)
-section <- zplot(sst, x = "time", y = "lat", index = list(lon = 30),
-                 title = "Along 11.475°E", cmap = "thermal", contours = 20, contour_labels = TRUE)
+day <- zplot(sst, at = list(time = "2019-11-15"), cmap = "thermal", contours = 20, contour_labels = TRUE) |>
+  zlabels(title = "15 November")
+section <- zplot(sst, x = "time", y = "lat", index = list(lon = 30), cmap = "thermal", contours = 20, contour_labels = TRUE) |>
+  zlabels(title = "Along 11.475°E")
 fig <- zfigure(day, section, ncol = 2, share = TRUE,
                title = "Angola–Benguela front")
 fig
@@ -1042,7 +1148,7 @@ sites <- data.frame(
   lat = c(-16.025, -17.025, -18.025)
 )
 period <- list(time = as.Date(c("2019-11-01", "2019-11-30")))
-temperature <- list(ylab = "SST (°C)", reference = 20)
+temperature <- list(reference = 20)
 zplot(sst, locations = sites, at = period, annotations = temperature,
       layout = list(ncol = 1, share = "both"))
 zplot(sst, locations = sites, at = period, annotations = temperature,
@@ -1116,7 +1222,7 @@ values <- outer(lat, lon,
                 function(lat, lon) cos(lat * pi/180) * sin(lon * pi/180))
 world <- zmap(values,
               coords = list(lat = lat, lon = lon),
-              projection = "robinson", cmap = "anomaly", label = "Example field")
+              projection = "robinson", cmap = "anomaly") |> zlabels(label = "Example field")
 zsave(world, "world.png", width_mm = 180, height_mm = 110, dpi = 300)
 ```
 
@@ -1365,7 +1471,8 @@ Sometimes we do want to change the data. `zsmooth()` replaces each value with a 
 
 ```r
 library(zplot)
-field <- zplot(volcano, cmap = "forest", contours = seq(100, 190, 10),
+field <- zplot(volcano,
+               cmap = "forest", contours = seq(100, 190, 10),
                index_contours = c(120, 150, 180)) |> zdeclare(units = "m") |>
   zlabels(label = "Elevation (m)")
 filtered <- zsmooth(field, width = 1.2, method = "gaussian")
@@ -1401,8 +1508,8 @@ x <- seq(11, 24, length.out = 30)
 y <- seq(-38, -28, length.out = 24)
 east <- outer(y, x, function(y, x) -cos(x / 2) * sin(y))
 north <- outer(y, x, function(y, x) sin(x / 2) * cos(y))
-speed <- zplot(sqrt(east^2 + north^2), coords = list(lat = y, lon = x),
-               cmap = "tide") |> zlabels(label = "Simulated speed (m/s)")
+speed <- zplot(sqrt(east^2 + north^2), coords = list(lat = y, lon = x), cmap = "tide") |>
+  zlabels(label = "Simulated speed (m/s)")
 zmap(speed, projection = "mercator", coast = FALSE) |>
     zvectors(east, north, reference = 1, length_mm = 5) |>
     zearth(scale = 10, layers = c("land", "coast"), cache = "CACHE") |>
@@ -1598,6 +1705,8 @@ The Since column names a release. Changes dated 2.2.0 are already present in the
 | `zbins(x, y)` | `zreduce(x, y, hex = TRUE)` | 2.2.0 | Removed | Rectangles use observed ranges or explicit edges. |
 | `zphase(u, v)` | `zpolar(east = u, north = v)` | 2.2.0 | Removed | Name both components to obtain compass bearings. |
 | `znorm(p, method)` | `zscale(p, method = method)` | 2.2.0 | Removed | Name the transformation and any parameter. |
+| `zplot(data, title = )` | `zlabels(p, title = )` | 2.2.0 | Removed | Set titles, subtitles, captions, source credits, axis and key wording after plotting. |
+| `zplot(data, units = )` | `zplot(zdeclare(data, units = ))` | 2.2.0 | Removed | Supply missing units on the observations. Use zconvert() to change values to another unit. |
 | `zedit(p, title = )` | `zlabels(p, title = )` | 2.2.0 | Removed | Use zaxes() for ticks, zscale() for colours and zisolines() for contours. |
 | `zabundance(counts, effort)` | `zplot(rates)` | 2.2.0 | Removed | Prepare rates outside zplot. Retain missing cells and observed zeros. |
 | `zstairs(edges, y)` | `zplot(edges, y, type = "step")` | 2.2.0 | Removed | Give one more edge than interval values. |
@@ -1607,7 +1716,7 @@ The Since column names a release. Changes dated 2.2.0 are already present in the
 | `zhalfeye(x)` | `zdistribution(x, "halfeye")` | 2.2.0 | Removed | Supply one unweighted sample. |
 | `zplot_appearance(...)` | `appearance = list(...)` | 2.2.0 | Removed | Supply the settings directly or reuse a named list. |
 | `zplot_scales(...)` | `scales = list(...)` | 2.2.0 | Removed | Supply the settings directly or reuse a named list. |
-| `zplot_annotations(...)` | `annotations = list(...)` | 2.2.0 | Removed | Supply the settings directly or reuse a named list. |
+| `zplot_annotations(...)` | `zlabels(...)` | 2.2.0 | Removed | Supply the wording after plotting. |
 | `zplot_layout(...)` | `layout = list(...)` | 2.2.0 | Removed | Supply the settings directly or reuse a named list. |
 | `zplot_sampling(...)` | `sampling = list(...)` | 2.2.0 | Removed | Supply the settings directly or reuse a named list. |
 

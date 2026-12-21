@@ -57,13 +57,15 @@
 <span>    <span class="at">target =</span> map_side,</span>
 <span>    <span class="at">cmap =</span> <span class="fu">rev</span>(<span class="fu">hcl.colors</span>(<span class="dv">256</span>, <span class="st">&quot;YlGnBu&quot;</span>)),</span>
 <span>    <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">80</span>, <span class="dv">140</span>),</span>
-<span>    <span class="at">units =</span> <span class="st">&quot;m&quot;</span>,</span>
-<span>    <span class="at">aspect =</span> <span class="st">&quot;equal&quot;</span>,</span>
-<span>    <span class="at">label =</span> <span class="st">&quot;Hydraulic head (m)&quot;</span>,</span>
-<span>    <span class="at">xlab =</span> <span class="st">&quot;Easting (m)&quot;</span>,</span>
-<span>    <span class="at">ylab =</span> <span class="st">&quot;Northing (m)&quot;</span>,</span>
-<span>    <span class="at">title =</span> title</span>
+<span>    <span class="at">aspect =</span> <span class="st">&quot;equal&quot;</span></span>
 <span>  ) <span class="sc">|&gt;</span></span>
+<span>    <span class="fu">zdeclare</span>(<span class="at">units =</span> <span class="st">&quot;m&quot;</span>) <span class="sc">|&gt;</span></span>
+<span>    <span class="fu">zlabels</span>(</span>
+<span>      <span class="at">label =</span> <span class="st">&quot;Hydraulic head (m)&quot;</span>,</span>
+<span>      <span class="at">xlab =</span> <span class="st">&quot;Easting (m)&quot;</span>,</span>
+<span>      <span class="at">ylab =</span> <span class="st">&quot;Northing (m)&quot;</span>,</span>
+<span>      <span class="at">title =</span> title</span>
+<span>    ) <span class="sc">|&gt;</span></span>
 <span>    <span class="co"># The wells</span></span>
 <span>    <span class="fu">zmark</span>(wells<span class="sc">$</span>x, wells<span class="sc">$</span>y, <span class="at">fill =</span> <span class="st">&quot;white&quot;</span>, <span class="at">size_mm =</span> <span class="fl">1.3</span>, <span class="at">width_mm =</span> <span class="fl">0.15</span>) <span class="sc">|&gt;</span></span>
 <span>    <span class="co"># The fault</span></span>
@@ -105,11 +107,13 @@
 <span><span class="co"># Draw the ground, and fill the area below with a light colour</span></span>
 <span>section <span class="ot">&lt;-</span> <span class="fu">zplot</span>(</span>
 <span>  x, <span class="fu">ground</span>(x),</span>
-<span>  <span class="at">colour =</span> <span class="st">&quot;#493D31&quot;</span>,</span>
-<span>  <span class="at">xlab =</span> <span class="st">&quot;Distance from A (m)&quot;</span>,</span>
-<span>  <span class="at">ylab =</span> <span class="st">&quot;Elevation (m)&quot;</span>,</span>
-<span>  <span class="at">title =</span> <span class="st">&quot;c    Section A to B&quot;</span></span>
+<span>  <span class="at">colour =</span> <span class="st">&quot;#493D31&quot;</span></span>
 <span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zlabels</span>(</span>
+<span>    <span class="at">xlab =</span> <span class="st">&quot;Distance from A (m)&quot;</span>,</span>
+<span>    <span class="at">ylab =</span> <span class="st">&quot;Elevation (m)&quot;</span>,</span>
+<span>    <span class="at">title =</span> <span class="st">&quot;c    Section A to B&quot;</span></span>
+<span>  ) <span class="sc">|&gt;</span></span>
 <span>  <span class="fu">zaxes</span>(<span class="at">x =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">400</span>), <span class="at">y =</span> <span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">190</span>), <span class="at">fixed =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
 <span>  <span class="fu">zmark</span>(</span>
 <span>    <span class="fu">c</span>(x, <span class="fu">rev</span>(x)), <span class="fu">c</span>(<span class="fu">ground</span>(x), <span class="fu">rep</span>(<span class="dv">30</span>, <span class="fu">length</span>(x))), <span class="st">&quot;polygon&quot;</span>,</span>
@@ -195,7 +199,7 @@
 <span><span class="fu">zsave</span>(fig, <span class="st">&quot;geology.png&quot;</span>, <span class="at">width =</span> <span class="dv">180</span>, <span class="at">height =</span> <span class="dv">181</span>, <span class="at">dpi =</span> <span class="dv">190</span>)</span></code></pre></div>
 </details>
 <p class="fine">Requires zplot 2.1.0.9033 or later. See the <a href="../design.html#installation">installation instructions</a>. The script saves the figure in your working directory. See <a href="../design.html#installation">installation and optional packages</a>.</p>
-<div class="row"><a href="../reference/zaxes.html"><code>zaxes()</code></a> &nbsp; <a href="../reference/zborehole.html"><code>zborehole()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zgrid.html"><code>zgrid()</code></a> &nbsp; <a href="../reference/zlayout.html"><code>zlayout()</code></a> &nbsp; <a href="../reference/zline.html"><code>zline()</code></a> &nbsp; <a href="../reference/zmark.html"><code>zmark()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zsection.html"><code>zsection()</code></a></div><div class="pager"><a href="terrain.html">← Terrain</a><a href="swath.html">Swath →</a></div></div></main>
-<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<div class="row"><a href="../reference/zaxes.html"><code>zaxes()</code></a> &nbsp; <a href="../reference/zborehole.html"><code>zborehole()</code></a> &nbsp; <a href="../reference/zdeclare.html"><code>zdeclare()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zgrid.html"><code>zgrid()</code></a> &nbsp; <a href="../reference/zlabels.html"><code>zlabels()</code></a> &nbsp; <a href="../reference/zlayout.html"><code>zlayout()</code></a> &nbsp; <a href="../reference/zline.html"><code>zline()</code></a> &nbsp; <a href="../reference/zmark.html"><code>zmark()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a> &nbsp; <a href="../reference/zsection.html"><code>zsection()</code></a></div><div class="pager"><a href="terrain.html">← Terrain</a><a href="swath.html">Swath →</a></div></div></main>
+<footer><span>zplot 2.1.0.9034 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

@@ -137,7 +137,7 @@ together with its replacement stops.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
 </td></tr>
 </table>
 
@@ -176,17 +176,17 @@ isobaths and <code><a href="zalign.html">zalign()</a></code> to check fields on 
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>hill &lt;- zplot(volcano, label = "Elevation", units = "m")
+<pre><code class='language-R'>hill &lt;- zplot(volcano) |&gt; zdeclare(units = "m") |&gt; zlabels(label = "Elevation")
 lines &lt;- hill |&gt; zisolines(levels = c(120, 140, 160))
 lines
 lines |&gt; zisolines(colour = "navy", width_mm = 0.3)
 lines |&gt; zisolines(levels = NULL)
 # Overlay a second quantity with its own units and legend.
-rain &lt;- zplot(outer(1:87, 1:61, "+"), label = "Simulated rain", units = "mm")
+rain &lt;- zplot(outer(1:87, 1:61, "+")) |&gt; zdeclare(units = "mm") |&gt; zlabels(label = "Simulated rain")
 rain |&gt; zisolines(hill, levels = c(120, 140, 160))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9034 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

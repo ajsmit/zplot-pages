@@ -22,7 +22,10 @@ function processMathHTML() {
 
 <p>A plot made by <code><a href="zplot.html">zplot()</a></code> already has axes and the applicable guides.
 Change only the text you supply. An empty string or <code>NULL</code> clears a label.
-A measurement title retains the declared units. Use <code><a href="zconvert.html">zconvert()</a></code> to
+A measurement title retains the units supplied by the source or
+<code><a href="zdeclare.html">zdeclare()</a></code>. A trailing unit in brackets must match the recorded
+unit. Supply the description alone to let zplot append the unit.
+Use <code><a href="zconvert.html">zconvert()</a></code> to
 convert values. The printed source note leaves the recorded origin,
 coordinates and processing history unchanged.
 </p>
@@ -80,8 +83,8 @@ to the right. Include the provider, product and version where known.</p>
 <tr><td><code id="panel">panel</code></td>
 <td>
 <p>Optional view number or path for this call. Use <code><a href="ztarget.html">ztarget()</a></code>
-to retain a selection across several operations. On a <code><a href="zfigure.html">zfigure()</a></code> without
-a selection, headings and notes refer to the figure and axis and colour
+to retain a selection across several operations. On a <code><a href="zfigure.html">zfigure()</a></code> or
+<code><a href="zlayout.html">zlayout()</a></code> without a selection, headings and notes refer to the figure and axis and colour
 titles apply to its main panels.</p>
 </td></tr>
 </table>
@@ -103,7 +106,7 @@ coordinates. <code><a href="zdescribe.html">zdescribe()</a></code> reports the s
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>p &lt;- zplot(volcano, units = "m")
+<pre><code class='language-R'>p &lt;- zplot(volcano) |&gt; zdeclare(units = "m")
 p
 hill &lt;- p |&gt; zlabels(title = "Elevation", subtitle = "Maunga Whau",
     xlab = "Column", ylab = "Row", label = "Height",
@@ -116,7 +119,7 @@ pair |&gt; zlabels(title = "Two views of the same measurements")
 pair |&gt; ztarget("1") |&gt; zlabels(title = "Original field")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9034 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

@@ -21,8 +21,8 @@
 
 <h2>Compare the two symbols</h2><p>Use the same velocity components for the two conventions. First check the direction at one position with a known answer.</p>
 <h3 id="step-1">1. Plot the speed</h3><p>The central cell has zero speed. Five units to the east, the velocity has a northward component of five knots.</p>
-<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>p <span class="ot">&lt;-</span> <span class="fu">zplot</span>(speed, <span class="at">coords =</span> <span class="fu">list</span>(<span class="at">y =</span> x, <span class="at">x =</span> x), <span class="at">label =</span> <span class="st">&quot;Speed&quot;</span>,</span>
-<span>           <span class="at">units =</span> <span class="st">&quot;kn&quot;</span>, <span class="at">cmap =</span> <span class="st">&quot;tide&quot;</span>)</span>
+<div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>p <span class="ot">&lt;-</span> <span class="fu">zplot</span>(speed, <span class="at">coords =</span> <span class="fu">list</span>(<span class="at">y =</span> x, <span class="at">x =</span> x), <span class="at">cmap =</span> <span class="st">&quot;tide&quot;</span>) <span class="sc">|&gt;</span> <span class="fu">zdeclare</span>(<span class="at">units =</span> <span class="st">&quot;kn&quot;</span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zlabels</span>(<span class="at">label =</span> <span class="st">&quot;Speed&quot;</span>)</span>
 <span><span class="fu">print</span>(p)</span></code></pre></div>
 <h3 id="step-2">2. Add arrows</h3><p>The reference length corresponds to five knots. The spacing controls the separation of the arrows on the printed page.</p>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>a <span class="ot">&lt;-</span> <span class="fu">zvectors</span>(p, u, v, <span class="at">units =</span> <span class="st">&quot;kn&quot;</span>, <span class="at">reference =</span> <span class="dv">5</span>, <span class="at">length_mm =</span> <span class="dv">3</span>, <span class="at">key =</span> <span class="cn">FALSE</span>,</span>
@@ -52,7 +52,7 @@
 </details></div>
 <h3>Related examples in the core reference</h3><p>Draw the velocity components</p><div class="row"><a href="../reference/zvectors.html"><code>zvectors()</code></a></div>
 <a class="button" href="../code/t11.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/09-mapping.html">Tangled Bank · mapping</a></p>
-<div class="row"><a href="../reference/zbarbs.html"><code>zbarbs()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zlabels.html"><code>zlabels()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="t10.html">← Agreement among ensemble members</a><a href="t12.html">Where does the water column cool most rapidly? →</a></div></article></div></main>
-<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<div class="row"><a href="../reference/zbarbs.html"><code>zbarbs()</code></a> &nbsp; <a href="../reference/zdeclare.html"><code>zdeclare()</code></a> &nbsp; <a href="../reference/zfigure.html"><code>zfigure()</code></a> &nbsp; <a href="../reference/zlabels.html"><code>zlabels()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="t10.html">← Agreement among ensemble members</a><a href="t12.html">Where does the water column cool most rapidly? →</a></div></article></div></main>
+<footer><span>zplot 2.1.0.9034 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

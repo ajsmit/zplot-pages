@@ -73,7 +73,7 @@ use explicit breaks to colour the open intervals. Use NULL to reset either end.<
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
 </td></tr>
 <tr><td><code id="cmap">cmap</code></td>
 <td>
@@ -113,7 +113,7 @@ codes. Check values beyond the limits with <code><a href="zdescribe.html">zdescr
 
 <h3 id="examples">Examples</h3>
 
-<pre><code class='language-R'>hill &lt;- zplot(volcano, units = "m")
+<pre><code class='language-R'>hill &lt;- zplot(volcano) |&gt; zdeclare(units = "m")
 hill</code></pre>
 <figure><a href="../img/reference/zscale-1.png"><img src="../img/reference/zscale-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zscale."></a></figure>
 <pre><code class='language-R'># Compare a narrower colour range with the original elevations.
@@ -123,12 +123,12 @@ limited |&gt; zscale(under = "navy", over = "orange")</code></pre>
 <pre><code class='language-R'>range(volcano)</code></pre>
 <pre class='output'><code>[1]  94 195</code></pre>
 <pre><code class='language-R'># Use a midpoint for departures from a reference elevation.
-departure &lt;- zplot(volcano - 140, units = "m")
+departure &lt;- zplot(volcano - 140) |&gt; zdeclare(units = "m")
 departure |&gt; zscale(midpoint = 0)</code></pre>
 <figure><a href="../img/reference/zscale-3.png"><img src="../img/reference/zscale-3.png" loading="lazy" alt="Figure 3 drawn by the example code for zscale."></a></figure>
 
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e099.html">Lightness and contour position</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9034 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

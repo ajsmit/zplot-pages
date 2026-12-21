@@ -61,7 +61,7 @@ frame with observations in rows for correlations.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
 </td></tr>
 <tr><td><code id="fit">fit</code></td>
 <td>
@@ -77,6 +77,8 @@ frame with observations in rows for correlations.</p>
 determines the frequency scale.
 The correlation matrix uses finite pairs
 separately for each coefficient. Constant columns have undefined correlation.
+The first variable lies at the bottom and at the left of the panel, so the
+diagonal rises to the right.
 </p>
 
 
@@ -103,11 +105,11 @@ zcorrelation(iris[1:4])
 # Prepare the coefficients in base R
 coefficients &lt;- stats::cor(iris[1:4])
 # Draw the supplied coefficients with zplot
-zplot(coefficients, limits = c(-1, 1), cmap = "anomaly", label = "Pearson r")
+zplot(coefficients, limits = c(-1, 1), cmap = "anomaly") |&gt; zlabels(label = "Pearson r")
 zdiagnostics(stats::lm(dist ~ speed, data=cars))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9034 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

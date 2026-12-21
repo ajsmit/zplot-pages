@@ -74,7 +74,10 @@ zbarbs(
 </td></tr>
 <tr><td><code id="u">u</code>, <code id="v">v</code></td>
 <td>
-<p>East and north components as vectors, matrices or field panels.</p>
+<p>East and north components as vectors, matrices or field panels.
+Matrices with named dimensions, such as lon and lat, take their layout
+from the names and their coordinates from numeric row and column names.
+Other matrices have y in rows and x in columns, in the order of <code>x</code> and <code>y</code>.</p>
 </td></tr>
 <tr><td><code id="x">x</code>, <code id="y">y</code></td>
 <td>
@@ -146,7 +149,7 @@ are converted to geographic east and north before projection.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
 </td></tr>
 <tr><td><code id="hemisphere">hemisphere</code></td>
 <td>
@@ -222,6 +225,6 @@ zvectors(p, u, v, units = "m/s")</code></pre>
 
 
 <h3>Worked examples</h3><ul><li><a href="../tutorials/t11.html#step-2">Lesson 11 · Add arrows</a></li><li><a href="../examples/e057.html">Rotating currents</a></li><li><a href="../strokes.html">Try arrowheads, direction marks and stroke weights</a></li><li><a href="../gallery/arrow-shapes.html">Compare four arrowhead shapes</a></li><li><a href="../gallery/stroke-profiles.html">Compare stroke weights on a series and a map</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9034 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

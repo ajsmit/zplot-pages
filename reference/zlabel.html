@@ -10,8 +10,11 @@
 
 <p>Use the result as an axis title, colour scale label, heading or text mark.
 Ordinary text and unit symbols use the panel font. In a string, <code style="white-space: pre;">&#8288;_2&#8288;</code> is a
-subscript and <code style="white-space: pre;">&#8288;^-1&#8288;</code> is a superscript. Use grDevices::plotmath expressions
-for Greek letters, fractions or italic variables. zplot measures the full
+subscript and <code style="white-space: pre;">&#8288;^-1&#8288;</code> is a superscript. The string form takes whole numbers
+with an optional sign before the digits. For an ionic charge, a letter or
+a fraction use a grDevices::plotmath expression, such as
+<code>expression(NO[3]^"-")</code> or <code>expression(Ca^"2+")</code>, as also for Greek letters
+and italic variables. zplot measures the full
 expression on the output device. Font availability can vary by device.
 </p>
 
@@ -34,11 +37,11 @@ expression on the output device. Font availability can vary by device.
 <p>Optional unit string or expression in parentheses.
 Separate unit symbols with spaces. Use <code>"degC"</code> for degrees Celsius.
 This argument sets the displayed label. Supply measurement metadata
-separately with the <code>units</code> argument of <code><a href="zplot.html">zplot()</a></code>.</p>
+separately with <code><a href="zdeclare.html">zdeclare()</a></code>.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
 </td></tr>
 </table>
 
@@ -71,6 +74,6 @@ zlabel(expression(Delta*T), "degC")</code></pre>
 
 
 <h3>Worked examples</h3><ul><li><a href="../tutorials/t13.html#units">Lesson 13 · How do we label the anomaly?</a></li><li><a href="../gallery/latex-maths.html">Write LaTeX maths in a tidal graph</a></li><li><a href="../gallery/math-labels.html">Set scientific labels and units</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9034 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

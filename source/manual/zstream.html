@@ -55,7 +55,9 @@ streamline. Distances are measured on the page after projection or zoom.
 </td></tr>
 <tr><td><code id="u">u</code>, <code id="v">v</code></td>
 <td>
-<p>Component matrices at increasing x and y centres.</p>
+<p>Component matrices at increasing x and y centres. Matrices with
+named dimensions, such as lon and lat, take their layout from the names
+and their coordinates from numeric row and column names.</p>
 </td></tr>
 <tr><td><code id="x">x</code>, <code id="y">y</code></td>
 <td>
@@ -99,7 +101,7 @@ sphere, and the paths are stored in geographic longitude and latitude.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
 </td></tr>
 </table>
 
@@ -126,7 +128,7 @@ p &lt;- zplot(u)
 zstream(p, u, v)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9034 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

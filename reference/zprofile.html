@@ -66,6 +66,9 @@ Use NULL inside the list for all features in one layer.</p>
 <tr><td><code id="positive">positive</code></td>
 <td>
 <p>Increasing values point up for elevation and down for depth.
+When omitted, the direction recorded with the field applies, as stated in
+<code><a href="zdeclare.html">zdeclare()</a></code> or inherited from a relief or depth tint, and <code>"up"</code> applies
+to a field without a recorded direction.
 The profile always shows elevation relative to the stated datum.</p>
 </td></tr>
 <tr><td><code id="datum">datum</code></td>
@@ -95,7 +98,7 @@ open circles distinguish patterned lines. Avoid routes along boundaries.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
 </td></tr>
 </table>
 
@@ -124,7 +127,7 @@ a volume or <code><a href="zsection.html">zsection()</a></code> for borehole sur
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
     xy &lt;- list(northing=1:87 * 10, easting=1:61 * 10)
-    p &lt;- zplot(volcano, coords=xy, x="easting", units="m") |&gt;
+    p &lt;- zplot(volcano, coords=xy, x="easting") |&gt; zdeclare(units = "m") |&gt;
         zdeclare(crs=32734)
     section &lt;- zprofile(p, c(40,550), c(100,710), exaggeration=3)
     zsheet(p, "Volcano", profile=section)
@@ -133,6 +136,6 @@ a volume or <code><a href="zsection.html">zsection()</a></code> for borehole sur
 
 
 <h3>Worked examples</h3><ul><li><a href="../tutorials/t09.html#terrain">Lesson 9 · When is a transect a terrain profile?</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9034 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

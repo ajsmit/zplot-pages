@@ -24,7 +24,9 @@ function processMathHTML() {
 Print the result directly or save with <code><a href="zsave.html">zsave()</a></code>. Axes, symbols and
 applicable guides have defaults. Pipe the panel into <code><a href="zmark.html">zmark()</a></code> to
 style observations or add marks and <code><a href="zaxes.html">zaxes()</a></code> to change the axes.
-Set a title or axis label with <code><a href="zlabels.html">zlabels()</a></code>.
+Use <code><a href="zdeclare.html">zdeclare()</a></code> to supply a variable description, coordinates or units
+once on the input. Set figure wording after plotting with <code><a href="zlabels.html">zlabels()</a></code>.
+The dataset title remains in the provenance when the heading changes.
 Draw a matrix, raster or two-dimensional slice directly. The displayed
 cells retain the source measurements. For a projected view use <code><a href="zmap.html">zmap()</a></code>.
 To estimate values between scattered stations, use <code><a href="zgrid.html">zgrid()</a></code>.
@@ -120,9 +122,11 @@ section on categories.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Individual settings such as <code>cmap</code>, <code>title</code>, <code>contours</code> or
+<p>Individual settings such as <code>cmap</code>, <code>limits</code>, <code>contours</code> or
 <code>ncol</code>. You can combine these with the groups below. Specify each
-setting once. Each group accepts a named list.</p>
+setting once. Each group accepts a named list.
+An unknown setting stops with a message that suggests the nearest name when one is close.
+An abbreviated name or choice works with a warning.</p>
 </td></tr>
 <tr><td><code id="panels_at">panels_at</code>, <code id="panels_index">panels_index</code></td>
 <td>
@@ -142,12 +146,12 @@ An optional <code>site</code> column gives the default titles.</p>
 </td></tr>
 <tr><td><code id="scales">scales</code></td>
 <td>
-<p>Colour palette and limits, measurement units and symbol
+<p>Colour palette, limits and symbol
 sizes.</p>
 </td></tr>
 <tr><td><code id="annotations">annotations</code></td>
 <td>
-<p>Titles, axis labels and reference lines.</p>
+<p>Selection names and reference lines.</p>
 </td></tr>
 <tr><td><code id="layout">layout</code></td>
 <td>
@@ -335,10 +339,11 @@ The dimension may hold numbers, dates or names.
 <p>Factor levels give the order of the series, the key and the panels.
 Without a factor, the order follows the sorted labels, and the
 coordinates of an array dimension are sorted as numbers or dates.
-Automatic colours follow the same order. Keep the same levels across
+Automatic colours follow the factor levels or the sorted labels. Keep the same levels across
 subsets to reserve colours for absent groups. Set
 <code>group_order = "appearance"</code> to follow the order of first appearance,
-which is the stored order for an array dimension. Supply <code>colour</code> with
+which is the stored order for an array dimension. Each group then keeps
+the automatic colour of its sorted label. Supply <code>colour</code> with
 one colour per category, or named by category. Give missing categories a
 name before plotting panels.
 </p>
@@ -417,7 +422,7 @@ array, <code>share = "auto"</code> gives separate axes with collected keys.
 </li>
 <li> <p><code>titles</code> gives individual headings for array selections, or the name
 of a column in <code>locations</code>. Overlaid series need distinct headings for
-the key. Use <code>title</code>, <code>subtitle</code> and <code>caption</code> for the figure.
+the key. Use <code><a href="zlabels.html">zlabels()</a></code> for the figure heading and caption.
 </p>
 </li>
 <li> <p><code>locator = TRUE</code> maps the selected centres of array series in the
@@ -429,8 +434,7 @@ projected WGS84 <code><a href="zbasemap.html">zbasemap()</a></code>.
 </p>
 </li></ul>
 
-<p>Panels by <code>group</code> from a table or vectors accept <code>ncol</code>, <code>share</code>, <code>inner</code>,
-<code>title</code>, <code>subtitle</code> and <code>caption</code>.
+<p>Panels by <code>group</code> from a table or vectors accept <code>ncol</code>, <code>share</code> and <code>inner</code>.
 </p>
 
 
@@ -562,14 +566,6 @@ default the pale grey <code>"#E4E9EC"</code>.</p>
 or TRUE for eight bands. See <code><a href="zbands.html">zbands()</a></code> for colours and interval widths.
 By default the colour scale is continuous.</p>
 </dd>
-<dt><code>units</code></dt><dd><p>Declare missing measurement units, e.g. <code>"K"</code> or <code>"1"</code> for
-dimensionless values. Convert measurements before changing units. The
-units belong to the field, to the measurement axis of a line or scatter
-series (y, or x for a vertical profile), or to <code>colour_by</code>. The title of
-that quantity shows the declared units, also when <code>label</code>, <code>xlab</code> or
-<code>ylab</code> gives the title. A title that names the unit or ends with a unit
-in brackets stays as written.</p>
-</dd>
 <dt><code>colour_by</code></dt><dd><p>Optional numeric column or measurement vector for scatter colours.</p>
 </dd>
 <dt><code>scale</code></dt><dd><p>Field defining the scatter scale in place of <code>cmap</code>, <code>limits</code> and <code>missing</code>.</p>
@@ -592,8 +588,6 @@ order of first appearance (<code>"appearance"</code>).</p>
 
 
 <dl>
-<dt><code>title</code>, <code>xlab</code>, <code>ylab</code>, <code>label</code></dt><dd><p>Plot or figure title, axis titles and colour bar title.</p>
-</dd>
 <dt><code>reference</code></dt><dd><p>Finite reference values on the measurement axis. Lines
 run horizontally on time series and vertically on depth profiles. Each
 line is dashed in the colour <code>"#566B7C"</code>, a preset that marks a
@@ -604,8 +598,6 @@ horizontal line as <code>reference = value</code>.</p>
 </dd>
 <dt><code>titles</code></dt><dd><p>One heading per selection or a column in <code>locations</code>. Use
 distinct headings for the legend when overlaying series.</p>
-</dd>
-<dt><code>subtitle</code>, <code>caption</code>, <code>source</code></dt><dd><p>Subheading, caption and right-aligned data credit. See <code><a href="zlabels.html">zlabels()</a></code>.</p>
 </dd>
 </dl>
 
@@ -748,20 +740,20 @@ zplot(trees, "age", "circumference", group = c("half", "Tree"),
       layout = "panels", type = "line", ncol = 1)
 
 # One rate per interval, with the gap from hour 2 to hour 4 left blank.
-zplot(c(0, 2, 4, 7), c(3, NA, 5), type = "step", xlab = "Hour")
+zplot(c(0, 2, 4, 7), c(3, NA, 5), type = "step") |&gt; zlabels(xlab = "Hour")
 
 # Plot prepared values. Use text coordinates for numeric station identifiers.
 rates &lt;- matrix(c(0, 3, 2, 2, NA, NA), 2)
-zplot(rates, coords = list(sensor = c("A", "B"), station = c("30", "20", "10")),
-      label = "Rate per hour") |&gt; zmissing(label = "No survey")
+zplot(rates, coords = list(sensor = c("A", "B"), station = c("30", "20", "10"))) |&gt;
+  zlabels(label = "Rate per hour") |&gt; zmissing(label = "No survey")
 
 zplot(CO2, "conc", "uptake", layout = list(rows = "Type", columns = "Treatment"))
 
 # A matrix is a field
-zplot(volcano, label = "Elevation (m)", contours = c(120, 150, 180),
-      contour_labels = TRUE)
+zplot(volcano, contours = c(120, 150, 180),
+      contour_labels = TRUE) |&gt; zlabels(label = "Elevation (m)")
 elevation &lt;- list(cmap = "forest", limits = c(90, 200))
-zplot(volcano, scales = elevation, label = "Elevation (m)")
+zplot(volcano, scales = elevation) |&gt; zlabels(label = "Elevation (m)")
 
 # An array with coordinates
 a &lt;- array(1:72, c(3, 4, 6))
@@ -791,7 +783,7 @@ zplot(a, coords = axes, locations = sites)
 zplot(a, coords = axes, locations = sites, layout = "overlay")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9034 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

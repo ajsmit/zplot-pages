@@ -116,13 +116,13 @@ within regions.
 x &lt;- c(1, 2, 1)
 y &lt;- c(1, 1, 2)
 temperature &lt;- c(10, 12, 14)
-zgrid(x, y, temperature, 1:2, 1:2, method = "idw", units = "degC")</code></pre>
+zgrid(x, y, temperature, 1:2, 1:2, method = "idw") |&gt; zdeclare(units = "degC")</code></pre>
 <figure><a href="../img/reference/zgrid-1.png"><img src="../img/reference/zgrid-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zgrid."></a></figure>
-<pre><code class='language-R'>zgrid(x, y, temperature, 1:2, 1:2, radius = 0.5, units = "degC")</code></pre>
+<pre><code class='language-R'>zgrid(x, y, temperature, 1:2, 1:2, radius = 0.5) |&gt; zdeclare(units = "degC")</code></pre>
 <figure><a href="../img/reference/zgrid-2.png"><img src="../img/reference/zgrid-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zgrid."></a></figure>
 
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e011.html">Nearest station domains</a></li><li><a href="../examples/e012.html">Distance weighting</a></li><li><a href="../examples/e013.html">A finite search radius</a></li><li><a href="../examples/e014.html">Inside the sampling boundary</a></li><li><a href="../examples/e015.html">Residuals at withheld stations</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9034 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

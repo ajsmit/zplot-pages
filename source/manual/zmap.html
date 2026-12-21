@@ -54,7 +54,7 @@ angle the horizon surrounds the full disc, including any unsampled latitudes.
 <table role = "presentation">
 <tr><td><code id="data">data</code></td>
 <td>
-<p>A field panel, a figure of fields or data accepted by <code><a href="zplot.html">zplot()</a></code>.</p>
+<p>A field panel, a figure or layout of fields, or data accepted by <code><a href="zplot.html">zplot()</a></code>.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
@@ -117,6 +117,15 @@ on its right. Shared keys, class keys and contour bands appear below.</p>
 </table>
 
 
+<h3>Details</h3>
+
+<p>A second call on a map changes the stated settings and keeps the others. A
+change of <code>projection</code> drops the central longitude, the standard parallels
+and the projected crop of the earlier projection. Limits set with <code><a href="zaxes.html">zaxes()</a></code>
+before the projection become the <code>extent</code>.
+</p>
+
+
 <h3>Value</h3>
 
 <p>A projected panel, or a figure when projecting several panels.
@@ -137,11 +146,11 @@ longitude lobes. Add data with <code><a href="zlayer.html">zlayer()</a></code>, 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
   coords &lt;- list(lat = -89:89, lon = -179:179)
   z &lt;- outer(coords$lat, coords$lon, function(a, b) cos(a*pi/180)*sin(b*pi/180))
-  zmap(z, coords = coords, coast = FALSE, label = "Example field")
+  zmap(z, coords = coords, coast = FALSE) |&gt; zlabels(label = "Example field")
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9034 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

@@ -1,5 +1,5 @@
 <pre><code class='language-R'>cover &lt;- matrix(c(0, 2, 0, 4, NA, 2), 2)
-zplot(cover, label = "Land cover") |&gt;
+zplot(cover) |&gt; zlabels(label = "Land cover") |&gt;
     zclasses(c(Water = "#709FBE", Grass = "#DFCE88", Forest = "#347862"),
              values = c(0, 2, 4))</code></pre>
 <figure><a href="../img/reference/zclasses-1.png"><img src="../img/reference/zclasses-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zclasses."></a></figure>

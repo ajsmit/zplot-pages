@@ -20,8 +20,10 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>Use horizontal and vertical distances in metres. Slope and downslope
-aspect are in degrees. Relief is the cosine of the illumination angle
+<p>Use horizontal and vertical distances in metres. Slope and aspect are in
+degrees. Aspect is the bearing of the downslope direction, clockwise from
+grid north (90 for a slope that falls towards the east), and flat cells
+have no aspect. Relief is the cosine of the illumination angle
 truncated at zero. Cut and fill volumes use full valid cell footprints.
 </p>
 
@@ -67,7 +69,7 @@ equally after clipping each negative illumination to zero.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
 </td></tr>
 </table>
 
@@ -103,13 +105,13 @@ see <code><a href="zsmooth.html">zsmooth()</a></code>.
 
 <pre><code class='language-R'># Use the 10 m spacing of the elevation grid.
 xy &lt;- list(y = 10 * seq_len(nrow(volcano)), x = 10 * seq_len(ncol(volcano)))
-hill &lt;- zplot(volcano, coords = xy, units = "m")
+hill &lt;- zplot(volcano, coords = xy) |&gt; zdeclare(units = "m")
 hill
 slope &lt;- zterrain(hill, "slope")
 slope
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9034 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

@@ -1,6 +1,6 @@
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
     xy &lt;- list(northing=1:87 * 10, easting=1:61 * 10)
-    p &lt;- zplot(volcano, coords=xy, x="easting", units="m") |&gt;
+    p &lt;- zplot(volcano, coords=xy, x="easting") |&gt; zdeclare(units = "m") |&gt;
         zdeclare(crs=32734)
     section &lt;- zprofile(p, c(40,550), c(100,710), exaggeration=3)
     zsheet(p, "Volcano", profile=section)

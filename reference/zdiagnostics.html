@@ -49,7 +49,7 @@ frame with observations in rows for correlations.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
 </td></tr>
 <tr><td><code id="fit">fit</code></td>
 <td>
@@ -65,6 +65,8 @@ frame with observations in rows for correlations.</p>
 determines the frequency scale.
 The correlation matrix uses finite pairs
 separately for each coefficient. Constant columns have undefined correlation.
+The first variable lies at the bottom and at the left of the panel, so the
+diagonal rises to the right.
 </p>
 
 
@@ -93,13 +95,13 @@ observations see <code><a href="zpolar.html">zpolar()</a></code> and <code><a hr
 <pre><code class='language-R'># Prepare the coefficients in base R
 coefficients &lt;- stats::cor(iris[1:4])
 # Draw the supplied coefficients with zplot
-zplot(coefficients, limits = c(-1, 1), cmap = "anomaly", label = "Pearson r")</code></pre>
+zplot(coefficients, limits = c(-1, 1), cmap = "anomaly") |&gt; zlabels(label = "Pearson r")</code></pre>
 <figure><a href="../img/reference/zspectrum-3.png"><img src="../img/reference/zspectrum-3.png" loading="lazy" alt="Figure 3 drawn by the example code for zspectrum."></a></figure>
 <pre><code class='language-R'>zdiagnostics(stats::lm(dist ~ speed, data=cars))</code></pre>
 <figure><a href="../img/reference/zspectrum-4.png"><img src="../img/reference/zspectrum-4.png" loading="lazy" alt="Figure 4 drawn by the example code for zspectrum."></a></figure>
 
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e035.html">Diagnostics for an additive regression</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9034 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

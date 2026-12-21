@@ -1,5 +1,5 @@
 <pre><code class='language-R'>page &lt;- zplate(
-  Map = zplot(volcano, cmap = "forest", label = "Elevation (m)"),
+  Map = zplot(volcano, cmap = "forest") |&gt; zlabels(label = "Elevation (m)"),
   title = "Elevation", subtitle = "Maungawhau"
 )
 

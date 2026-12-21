@@ -94,7 +94,7 @@ Name the values for custom labels. Every boundary retains a tick.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
 </td></tr>
 </table>
 
@@ -129,13 +129,14 @@ retrieve contour paths with <code><a href="zcells.html">zcells()</a></code>.
 <h3>Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("isoband", quietly = TRUE)) {
-  hill &lt;- zplot(volcano, cmap = "forest", label = "Elevation (m)",
-                contours = c(120, 150, 180), contour_labels = TRUE)
+  hill &lt;- zplot(volcano, cmap = "forest",
+                contours = c(120, 150, 180), contour_labels = TRUE) |&gt;
+    zlabels(label = "Elevation (m)")
   zbands(hill, breaks = seq(100, 180, 10))
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9034 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

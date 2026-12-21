@@ -85,7 +85,7 @@ use explicit breaks to colour the open intervals. Use NULL to reset either end.<
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
 </td></tr>
 <tr><td><code id="cmap">cmap</code></td>
 <td>
@@ -125,18 +125,18 @@ codes. Check values beyond the limits with <code><a href="zdescribe.html">zdescr
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>hill &lt;- zplot(volcano, units = "m")
+<pre><code class='language-R'>hill &lt;- zplot(volcano) |&gt; zdeclare(units = "m")
 hill
 # Compare a narrower colour range with the original elevations.
 limited &lt;- zscale(hill, limits = c(110, 170), cmap = "forest")
 limited |&gt; zscale(under = "navy", over = "orange")
 range(volcano)
 # Use a midpoint for departures from a reference elevation.
-departure &lt;- zplot(volcano - 140, units = "m")
+departure &lt;- zplot(volcano - 140) |&gt; zdeclare(units = "m")
 departure |&gt; zscale(midpoint = 0)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9034 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

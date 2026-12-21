@@ -1,4 +1,4 @@
-<pre><code class='language-R'>hill &lt;- zplot(volcano, units = "m")
+<pre><code class='language-R'>hill &lt;- zplot(volcano) |&gt; zdeclare(units = "m")
 broad &lt;- zsmooth(hill, width = 2, units = "cells")
 zfigure(hill, broad, ncol = 2, share = TRUE)</code></pre>
 <figure><a href="../img/reference/zsmooth-1.png"><img src="../img/reference/zsmooth-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zsmooth."></a></figure>

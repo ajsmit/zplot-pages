@@ -34,7 +34,8 @@ stores can supply the same information through CF coordinate attributes.
   positive = NULL,
   bounds = NULL,
   calendar = NULL,
-  ...
+  ...,
+  long_name = NULL
 )
 </code></pre>
 
@@ -74,7 +75,12 @@ CFtime. Supported names include <code style="white-space: pre;">&#8288;360_day&#
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
+</td></tr>
+<tr><td><code id="long_name">long_name</code></td>
+<td>
+<p>Optional axis description, e.g. <code>"Distance offshore"</code>.
+Keep the coordinate identifier for selection in <code><a href="zdeclare.html">zdeclare()</a></code> and <code><a href="zplot.html">zplot()</a></code>.</p>
 </td></tr>
 </table>
 
@@ -104,7 +110,7 @@ zplot(a, coords = axes, at = list(level = 20))
 a[2, ]
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9034 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

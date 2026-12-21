@@ -1,6 +1,7 @@
 <pre><code class='language-R'>if (requireNamespace("isoband", quietly = TRUE)) {
-  hill &lt;- zplot(volcano, cmap = "forest", label = "Elevation (m)",
-                contours = c(120, 150, 180), contour_labels = TRUE)
+  hill &lt;- zplot(volcano, cmap = "forest",
+                contours = c(120, 150, 180), contour_labels = TRUE) |&gt;
+    zlabels(label = "Elevation (m)")
   zbands(hill, breaks = seq(100, 180, 10))
 }</code></pre>
 <figure><a href="../img/reference/zbands-1.png"><img src="../img/reference/zbands-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zbands."></a></figure>

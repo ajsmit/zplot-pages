@@ -57,7 +57,7 @@ This option requires sf and png.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
 </td></tr>
 </table>
 
@@ -78,7 +78,7 @@ inspect the results with <code><a href="zviews.html">zviews()</a></code>. Use <c
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>field &lt;- zplot(volcano, units = "m")
+<pre><code class='language-R'>field &lt;- zplot(volcano) |&gt; zdeclare(units = "m")
 session &lt;- zexplore(field, source = "Maunga Whau")
 # Open the prepared session from an interactive R console.
 if (interactive() &amp;&amp; requireNamespace("shiny", quietly = TRUE)) {
@@ -86,7 +86,7 @@ if (interactive() &amp;&amp; requireNamespace("shiny", quietly = TRUE)) {
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9034 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

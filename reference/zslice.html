@@ -51,7 +51,9 @@ coordinates before interpreting a steeply curved section.
 projected SpatRaster with one band per height or contact. For a line
 of measured profiles supply a height by station matrix, one column
 per path vertex, with heights in z. Leave x and y unset. Sampling is
-vertical, and interpolation follows projected distance between casts.</p>
+vertical, and interpolation follows projected distance between casts.
+An array with named dimensions, such as lon, lat and depth, takes its
+layout from the names.</p>
 </td></tr>
 <tr><td><code id="path">path</code></td>
 <td>
@@ -105,7 +107,8 @@ Inspect counts with <code><a href="zdescribe.html">zdescribe()</a></code> or <co
 <tr><td><code id="scale">scale</code></td>
 <td>
 <p>Input units per display unit. Use 1000 to show metres as km,
-or c(1000, 1) for distance in km and height in metres.</p>
+or c(1000, 1) for distance in km and height in metres. A <code><a href="zslab.html">zslab()</a></code> with
+recorded axis units also needs <code>unit</code> for a scale other than 1.</p>
 </td></tr>
 <tr><td><code id="unit">unit</code></td>
 <td>
@@ -128,7 +131,7 @@ lines use the axis ink and leave gaps in missing data.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
 </td></tr>
 </table>
 
@@ -162,6 +165,6 @@ zreference(s, 3) |&gt; zmark(2, 4)</code></pre>
 
 
 </article></main>
-<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9034 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

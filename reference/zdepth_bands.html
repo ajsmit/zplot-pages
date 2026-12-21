@@ -82,7 +82,7 @@ warning.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
 </td></tr>
 </table>
 
@@ -105,7 +105,7 @@ or inspect a depth profile with <code><a href="zprofile.html">zprofile()</a></co
 <h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("isoband", quietly=TRUE)) {
-    p &lt;- zplot(matrix(1:25,5), coords=list(lat=1:5,lon=1:5), units="m")
+    p &lt;- zplot(matrix(1:25,5), coords=list(lat=1:5,lon=1:5)) |&gt; zdeclare(units = "m")
     # Values increase from shallow to deep water.
     depths &lt;- c(5, 10, 20)
     zdepth_bands(p, depths, "Mean sea level", positive = "down")
@@ -114,6 +114,6 @@ or inspect a depth profile with <code><a href="zprofile.html">zprofile()</a></co
 
 
 </article></main>
-<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9034 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

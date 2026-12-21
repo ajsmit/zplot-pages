@@ -1,4 +1,4 @@
-<pre><code class='language-R'>p &lt;- zplot(volcano, units = "m")
+<pre><code class='language-R'>p &lt;- zplot(volcano) |&gt; zdeclare(units = "m")
 p</code></pre>
 <figure><a href="../img/reference/zlabels-1.png"><img src="../img/reference/zlabels-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zlabels."></a></figure>
 <pre><code class='language-R'>hill &lt;- p |&gt; zlabels(title = "Elevation", subtitle = "Maunga Whau",

@@ -1,6 +1,6 @@
 <p>Adapted from the package help for a reproducible example.</p>
 <pre><code class='language-R'># Draw the initial field (zplot)
-field &lt;- zplot(volcano, units = "m")
+field &lt;- zplot(volcano) |&gt; zdeclare(units = "m")
 field</code></pre>
 <figure><a href="../img/reference/zstudio-1.png"><img src="../img/reference/zstudio-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zstudio."></a></figure>
 <pre><code class='language-R'>session &lt;- zexplore(field, source = "Maunga Whau")

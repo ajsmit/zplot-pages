@@ -1,4 +1,4 @@
-<pre><code class='language-R'>hill &lt;- zplot(volcano, label = "Elevation", units = "m")
+<pre><code class='language-R'>hill &lt;- zplot(volcano) |&gt; zdeclare(units = "m") |&gt; zlabels(label = "Elevation")
 lines &lt;- hill |&gt; zisolines(levels = c(120, 140, 160))
 lines</code></pre>
 <figure><a href="../img/reference/zisolines-1.png"><img src="../img/reference/zisolines-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zisolines."></a></figure>
@@ -7,6 +7,6 @@ lines</code></pre>
 <pre><code class='language-R'>lines |&gt; zisolines(levels = NULL)</code></pre>
 <figure><a href="../img/reference/zisolines-3.png"><img src="../img/reference/zisolines-3.png" loading="lazy" alt="Figure 3 drawn by the example code for zisolines."></a></figure>
 <pre><code class='language-R'># Overlay a second quantity with its own units and legend.
-rain &lt;- zplot(outer(1:87, 1:61, "+"), label = "Simulated rain", units = "mm")
+rain &lt;- zplot(outer(1:87, 1:61, "+")) |&gt; zdeclare(units = "mm") |&gt; zlabels(label = "Simulated rain")
 rain |&gt; zisolines(hill, levels = c(120, 140, 160))</code></pre>
 <figure><a href="../img/reference/zisolines-4.png"><img src="../img/reference/zisolines-4.png" loading="lazy" alt="Figure 4 drawn by the example code for zisolines."></a></figure>

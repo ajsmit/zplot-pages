@@ -72,7 +72,7 @@ half-widths along x and y differ.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
 </td></tr>
 </table>
 
@@ -93,14 +93,14 @@ inspect the processing record with <code><a href="zdescribe.html">zdescribe()</a
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>hill &lt;- zplot(volcano, units = "m")
+<pre><code class='language-R'>hill &lt;- zplot(volcano) |&gt; zdeclare(units = "m")
 broad &lt;- zsmooth(hill, width = 2, units = "cells")
 zfigure(hill, broad, ncol = 2, share = TRUE)
 # Compare the processing records for the two fields.
 zdescribe(broad)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9034 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

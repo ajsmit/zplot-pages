@@ -21,24 +21,24 @@ zplot(trees, "age", "circumference", group = c("half", "Tree"),
 <figure><a href="../img/reference/zplot-7.png"><img src="../img/reference/zplot-7.png" loading="lazy" alt="Figure 7 drawn by the example code for zplot."></a></figure>
 <pre><code class='language-R'>
 # One rate per interval, with the gap from hour 2 to hour 4 left blank.
-zplot(c(0, 2, 4, 7), c(3, NA, 5), type = "step", xlab = "Hour")</code></pre>
+zplot(c(0, 2, 4, 7), c(3, NA, 5), type = "step") |&gt; zlabels(xlab = "Hour")</code></pre>
 <figure><a href="../img/reference/zplot-8.png"><img src="../img/reference/zplot-8.png" loading="lazy" alt="Figure 8 drawn by the example code for zplot."></a></figure>
 <pre><code class='language-R'>
 # Plot prepared values. Use text coordinates for numeric station identifiers.
 rates &lt;- matrix(c(0, 3, 2, 2, NA, NA), 2)
-zplot(rates, coords = list(sensor = c("A", "B"), station = c("30", "20", "10")),
-      label = "Rate per hour") |&gt; zmissing(label = "No survey")</code></pre>
+zplot(rates, coords = list(sensor = c("A", "B"), station = c("30", "20", "10"))) |&gt;
+  zlabels(label = "Rate per hour") |&gt; zmissing(label = "No survey")</code></pre>
 <figure><a href="../img/reference/zplot-9.png"><img src="../img/reference/zplot-9.png" loading="lazy" alt="Figure 9 drawn by the example code for zplot."></a></figure>
 <pre><code class='language-R'>
 zplot(CO2, "conc", "uptake", layout = list(rows = "Type", columns = "Treatment"))</code></pre>
 <figure><a href="../img/reference/zplot-10.png"><img src="../img/reference/zplot-10.png" loading="lazy" alt="Figure 10 drawn by the example code for zplot."></a></figure>
 <pre><code class='language-R'>
 # A matrix is a field
-zplot(volcano, label = "Elevation (m)", contours = c(120, 150, 180),
-      contour_labels = TRUE)</code></pre>
+zplot(volcano, contours = c(120, 150, 180),
+      contour_labels = TRUE) |&gt; zlabels(label = "Elevation (m)")</code></pre>
 <figure><a href="../img/reference/zplot-11.png"><img src="../img/reference/zplot-11.png" loading="lazy" alt="Figure 11 drawn by the example code for zplot."></a></figure>
 <pre><code class='language-R'>elevation &lt;- list(cmap = "forest", limits = c(90, 200))
-zplot(volcano, scales = elevation, label = "Elevation (m)")</code></pre>
+zplot(volcano, scales = elevation) |&gt; zlabels(label = "Elevation (m)")</code></pre>
 <figure><a href="../img/reference/zplot-12.png"><img src="../img/reference/zplot-12.png" loading="lazy" alt="Figure 12 drawn by the example code for zplot."></a></figure>
 <pre><code class='language-R'>
 # An array with coordinates

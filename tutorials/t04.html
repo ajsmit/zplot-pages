@@ -26,7 +26,7 @@
 <h2>Mark the instrument failure</h2><p>A zero contributes to a mean. A missing count contributes no value. The survey boundary lets you distinguish an instrument failure from a location that nobody sampled.</p>
 <h3 id="step-1">1. Inspect the counts</h3><p>Look inside the rectangle of zeroes. Compare the colour of a zero with the pale grey used for every missing measurement.</p>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span>p <span class="ot">&lt;-</span> <span class="fu">zplot</span>(a, <span class="at">coords =</span> <span class="fu">list</span>(<span class="at">y =</span> y, <span class="at">x =</span> x), <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">18</span>),</span>
-<span>           <span class="at">label =</span> <span class="st">&quot;Count&quot;</span>, <span class="at">missing =</span> <span class="st">&quot;#E2EAED&quot;</span>)</span>
+<span>           <span class="at">missing =</span> <span class="st">&quot;#E2EAED&quot;</span>) <span class="sc">|&gt;</span> <span class="fu">zlabels</span>(<span class="at">label =</span> <span class="st">&quot;Count&quot;</span>)</span>
 <span><span class="fu">print</span>(p)</span></code></pre></div>
 <h3 id="step-2">2. Restrict the hatching</h3><p>Both matrices came from the same grid. Check the dimensions before matching by position. Only missing cells inside the boundary receive hatching.</p>
 <div class="sourceCode"><pre class="sourceCode r"><code class="sourceCode r"><span><span class="fu">stopifnot</span>(<span class="fu">identical</span>(<span class="fu">dim</span>(inside), <span class="fu">dim</span>(a)))</span>
@@ -54,7 +54,7 @@
 <span>ye <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.5</span>, <span class="fu">nrow</span>(a) <span class="sc">+</span> <span class="fl">0.5</span>)</span>
 <span>east <span class="ot">&lt;-</span> <span class="fu">outer</span>(ye, xe, <span class="cf">function</span>(y, x) x)</span>
 <span>north <span class="ot">&lt;-</span> <span class="fu">outer</span>(ye, xe, <span class="cf">function</span>(y, x) y)</span>
-<span>survey <span class="ot">&lt;-</span> <span class="fu">zmesh</span>(a, <span class="at">x =</span> east, <span class="at">y =</span> north, <span class="at">label =</span> <span class="st">&quot;Count&quot;</span>)</span>
+<span>survey <span class="ot">&lt;-</span> <span class="fu">zmesh</span>(a, <span class="at">x =</span> east, <span class="at">y =</span> north) <span class="sc">|&gt;</span> <span class="fu">zlabels</span>(<span class="at">label =</span> <span class="st">&quot;Count&quot;</span>)</span>
 <span>survey <span class="ot">&lt;-</span> <span class="fu">zdeclare</span>(survey, <span class="at">local =</span> <span class="fu">list</span>(</span>
 <span>  <span class="at">origin =</span> <span class="st">&quot;Survey peg&quot;</span>, <span class="at">bearing =</span> <span class="dv">0</span>, <span class="at">units =</span> <span class="st">&quot;m&quot;</span></span>
 <span>))</span>
@@ -62,7 +62,7 @@
 <span><span class="fu">print</span>(survey)</span></code></pre></div>
 <figure><a href="../img/lesson04-corners.png"><img src="../img/lesson04-corners.png" alt="Counts on a local survey grid with explicit cell corners."></a><figcaption>Figure 2: Counts on a local survey grid with explicit cell corners.</figcaption></figure><p>Compare <code>dim(east)</code> with <code>dim(a)</code>. Both dimensions increase by one. The declared origin and bearing describe the survey grid.</p>
 <a class="button" href="../code/t04.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/14-tidier.html">Tangled Bank · tidier</a></p>
-<div class="row"><a href="../reference/zdescribe.html"><code>zdescribe()</code></a> &nbsp; <a href="../reference/zmissing.html"><code>zmissing()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="t03.html">← Maps and time series from one array</a><a href="t05.html">Colour scales for comparing fields →</a></div></article></div></main>
-<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<div class="row"><a href="../reference/zdescribe.html"><code>zdescribe()</code></a> &nbsp; <a href="../reference/zlabels.html"><code>zlabels()</code></a> &nbsp; <a href="../reference/zmissing.html"><code>zmissing()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="t03.html">← Maps and time series from one array</a><a href="t05.html">Colour scales for comparing fields →</a></div></article></div></main>
+<footer><span>zplot 2.1.0.9034 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

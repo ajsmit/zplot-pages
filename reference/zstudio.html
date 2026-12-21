@@ -45,7 +45,7 @@ This option requires sf and png.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
 </td></tr>
 </table>
 
@@ -68,7 +68,7 @@ inspect the results with <code><a href="zviews.html">zviews()</a></code>. Use <c
 
 <p>Adapted from the package help for a reproducible example.</p>
 <pre><code class='language-R'># Draw the initial field (zplot)
-field &lt;- zplot(volcano, units = "m")
+field &lt;- zplot(volcano) |&gt; zdeclare(units = "m")
 field</code></pre>
 <figure><a href="../img/reference/zstudio-1.png"><img src="../img/reference/zstudio-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zstudio."></a></figure>
 <pre><code class='language-R'>session &lt;- zexplore(field, source = "Maunga Whau")
@@ -81,6 +81,6 @@ if (interactive()) print(app)</code></pre>
 
 
 </article></main>
-<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9034 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

@@ -44,7 +44,7 @@ enlargement or <code>"main"</code> for a separate result.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
 </td></tr>
 </table>
 
@@ -66,7 +66,7 @@ see <code><a href="zsheet.html">zsheet()</a></code>.
 
 <h3 id="examples">Examples</h3>
 
-<pre><code class='language-R'>hill &lt;- zplot(volcano, units = "m")
+<pre><code class='language-R'>hill &lt;- zplot(volcano) |&gt; zdeclare(units = "m")
 row &lt;- 40
 section &lt;- zplot(volcano[row, ], type = "line")
 route &lt;- zmark(hill, c(1, ncol(volcano)), c(row, row), "line")
@@ -75,6 +75,6 @@ zinset(route, section)</code></pre>
 
 
 <h3>Worked examples</h3><ul><li><a href="../tutorials/t14.html#locator">Lesson 14 · Where is the central section?</a></li><li><a href="../gallery/aligned.html">Align two global maps with a depth section</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9034 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

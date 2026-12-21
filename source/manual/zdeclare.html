@@ -1,4 +1,4 @@
-<!DOCTYPE html><html><head><title>R: Declare facts that the data cannot supply</title>
+<!DOCTYPE html><html><head><title>R: Describe observations or supply missing facts about a view</title>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.15.3/dist/katex.min.css">
@@ -16,16 +16,16 @@ function processMathHTML() {
 
 <table style="width: 100%;"><tr><td>zdeclare {zplot}</td><td style="text-align: right;">R Documentation</td></tr></table>
 
-<h2>Declare facts that the data cannot supply</h2>
+<h2>Describe observations or supply missing facts about a view</h2>
 
 <h3>Description</h3>
 
-<p>Coordinates and names often leave the meaning of a figure open. Use
-<code>zdeclare()</code> to state whether a view is a map or a plot, to supply a
-coordinate reference system, to describe a local survey grid, or to record
-how a supplied interval was calculated. A declaration takes priority over
-inference. A declaration that contradicts stored metadata is rejected, and
-the stored value must then be corrected at the source.
+<p>Use <code>zdeclare()</code> before <code><a href="zplot.html">zplot()</a></code> to describe a data frame, vector,
+matrix or array. The returned object inherits the original R class.
+A data frame keeps its column names. A named array keeps its storage
+order. The description of a variable determines the axis or colour key
+title according to which dimensions vary. <code><a href="zlabels.html">zlabels()</a></code> changes the
+wording on a figure and leaves the declaration unchanged.
 </p>
 
 
@@ -42,7 +42,13 @@ the stored value must then be corrected at the source.
   units = NULL,
   positive = NULL,
   datum = NULL,
-  ...
+  ...,
+  title = NULL,
+  long_name = NULL,
+  variable = NULL,
+  coords = NULL,
+  dataset = NULL,
+  difference = NULL
 )
 </code></pre>
 
@@ -52,7 +58,8 @@ the stored value must then be corrected at the source.
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
 <td>
-<p>Panel or scene. <code>role</code> and <code>id</code> also accept figures and layouts.</p>
+<p>A data frame, vector, matrix, array, panel or scene.
+<code>role</code> and <code>id</code> also accept figures and layouts.</p>
 </td></tr>
 <tr><td><code id="kind">kind</code></td>
 <td>
@@ -86,24 +93,106 @@ two stops with a message, in either order.</p>
 <code>list(interval = "credible", level = 0.95)</code>. Entries fill gaps marked
 <code>"unknown"</code> by a recipe and cannot replace a recorded value.</p>
 </td></tr>
-<tr><td><code id="units">units</code>, <code id="positive">positive</code>, <code id="datum">datum</code></td>
+<tr><td><code id="units">units</code></td>
 <td>
-<p>Units of a field, or of the measurement axis
-of a line or scatter series, when absent. The title of the colour bar or
-of the measurement axis then shows the units, unless the title already
-ends with a unit in brackets. Vertical direction (<code>"up"</code> or <code>"down"</code>) and
-name of the vertical reference of a field.</p>
+<p>Measurement unit, e.g. <code>"m"</code> or <code>"degC"</code>. For a data frame,
+name the entries by column. On a panel the unit applies to the field
+or to the measurement axis of a series. Use <code><a href="zconvert.html">zconvert()</a></code> to change units.</p>
+</td></tr>
+<tr><td><code id="positive">positive</code>, <code id="datum">datum</code></td>
+<td>
+<p>Vertical direction (<code>"up"</code> or <code>"down"</code>) and name of
+the vertical reference of a field panel.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
+</td></tr>
+<tr><td><code id="title">title</code></td>
+<td>
+<p>Descriptive dataset title. Use <code><a href="zlabels.html">zlabels()</a></code> for a figure title.</p>
+</td></tr>
+<tr><td><code id="long_name">long_name</code></td>
+<td>
+<p>Measurement description without units. For a data frame,
+supply a character vector named by the columns to describe.</p>
+</td></tr>
+<tr><td><code id="variable">variable</code></td>
+<td>
+<p>Identifier for the measurement in a vector or array.
+In a data frame the column names already identify the variables.</p>
+</td></tr>
+<tr><td><code id="coords">coords</code></td>
+<td>
+<p>Named coordinates in storage order as in <code><a href="zplot.html">zplot()</a></code>. A vector
+takes one coordinate. Use <code><a href="zcoord.html">zcoord()</a></code> for units, bounds or direction.</p>
+</td></tr>
+<tr><td><code id="dataset">dataset</code></td>
+<td>
+<p>Stable identifier for the dataset, such as a survey code.</p>
+</td></tr>
+<tr><td><code id="difference">difference</code></td>
+<td>
+<p>Set to <code>TRUE</code> for a change or anomaly calculated elsewhere.
+A temperature change has no zero-point offset during conversion. Absolute
+temperatures use the offset by default. For a data frame, name the logical
+values by column, e.g. <code>c(anomaly = TRUE)</code>. <code>base::diff()</code> records a change
+automatically. Keep the reference period or baseline with the analysis.</p>
 </td></tr>
 </table>
 
 
+<h3>Details</h3>
+
+<p>Use <code>print(x, n = 4)</code> to preview four observations in storage order.
+<code>summary(x)</code> gives a row per variable, including counts and the
+minimum, mean and maximum of the non-missing numeric values.
+With dplyr installed, <code>dplyr::summarise(x)</code> returns the same table.
+Expressions use the data-frame columns, or <code>value</code> for a vector or array.
+Use <code><a href="zinspect.html">zinspect()</a></code> to check the coordinate ranges of an array selection.
+</p>
+<p>Subset rows and columns with <code>[</code>. A rectangular array subset retains the
+coordinates of the remaining dimensions. A linear index into a matrix
+gives a vector without grid coordinates. Use <code>at</code> or <code>index</code> in <code><a href="zplot.html">zplot()</a></code>
+to keep a record of the positions in the original array.
+</p>
+
+
 <h3>Value</h3>
 
-<p>The object with the declared facts. <code><a href="zdescribe.html">zdescribe()</a></code> reports each fact.
+<p>An R object of class <code>zdata</code> or a view with the declared facts.
+For a plotted view, inspect <code>provenance</code> in <code><a href="zdescribe.html">zdescribe()</a></code>.
+</p>
+
+
+<h3>Calculations</h3>
+
+<p><code>base::diff()</code> records differences. A change of one degree Celsius is 1 K.
+Divide by elapsed time for a rate. For dates and clock times the first
+difference records the interval endpoints. A recognised time divisor
+must agree with the recorded duration. The result is located at the
+later observation for a series in increasing time order. Inspect the dates
+with <code>zdescribe(p)$views[[1]]$provenance$intervals</code> for a plotted series <code>p</code>.
+</p>
+<p>Products and quotients of recognised
+units use the optional units package. A calculation with uncertain units
+warns and omits the old description and unit. Describe the new quantity
+only after checking the calculation. Arbitrary R functions can strip
+attributes or copy obsolete metadata. Check the result with <code>summary()</code>.
+A bare numeric correction to an element uses the current unit. A replacement
+with declared units must agree with the series. Use <code><a href="zconvert.html">zconvert()</a></code> before
+assignment if the units differ. Retain the R script for manual corrections.
+</p>
+
+
+<h3>Declarations on a view</h3>
+
+<p>Coordinates and names often leave the meaning of a figure open. Use
+<code>zdeclare()</code> to state whether a view is a map or a plot, to supply a
+coordinate reference system, to describe a local survey grid, or to record
+how a supplied interval was calculated. A declaration takes priority over
+inference. A declaration that contradicts stored metadata is rejected, and
+the stored value must then be corrected at the source.
 </p>
 
 
@@ -111,13 +200,31 @@ name of the vertical reference of a field.</p>
 
 <p>Check the source with <code><a href="zinspect.html">zinspect()</a></code> and the plotted axes with <code><a href="zdescribe.html">zdescribe()</a></code>.
 Use <code><a href="zcoord.html">zcoord()</a></code> for array coordinates, <code><a href="zconvert.html">zconvert()</a></code> to change measurement
-units and <code><a href="zlabel.html">zlabel()</a></code> for the printed label.
+units and <code><a href="zlabels.html">zlabels()</a></code> for the printed labels.
 </p>
 
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>quadrat &lt;- zplot(matrix(1:12, 3), coords = list(y = 1:3, x = 1:4))
+<pre><code class='language-R'># Prepare the measurements in base R.
+north &lt;- data.frame(km = 0:3, signal = c(2, 4, NA, 7))
+
+# Describe both variables once, then draw the transect.
+north &lt;- zdeclare(north, dataset = "N01", title = "Northern survey",
+    long_name = c(km = "Distance", signal = "Fluorescence"),
+    units = c(km = "km", signal = "relative units"))
+print(north)
+summary(north)
+zplot(north, "km", "signal", type = "line") |&gt; zlabels(title = "Transect A")
+
+# The same array supplies a section and a depth profile.
+temp &lt;- zdeclare(matrix(12:23, 3), variable = "temp",
+    long_name = "Water temperature", units = "degC",
+    coords = list(depth = zcoord(c(5, 20, 60), "m"), lon = 14:17))
+zplot(temp)
+zplot(temp, at = list(lon = 15))
+zinspect(temp, index = list(lon = 2))
+quadrat &lt;- zplot(matrix(1:12, 3), coords = list(y = 1:3, x = 1:4))
 zdescribe(quadrat)$body
 quadrat &lt;- zdeclare(quadrat, local = list(origin = "South-west peg",
                                           bearing = 12, units = "m"))
@@ -127,7 +234,7 @@ bounds &lt;- zdeclare(bounds, convention = list(interval = "credible", level = 0
 zdescribe(bounds)$views[[1]]$convention$level
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9034 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

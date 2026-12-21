@@ -60,7 +60,9 @@ Choose the placement with <code><a href="zformat.html">zformat()</a></code> and 
 <td>
 <p>Optional panel index for local style, typography and stroke settings.
 Without <code>panel</code>, a style belongs to the page and reaches every view of a
-figure, including the views outside a selection stored by <code><a href="ztarget.html">ztarget()</a></code>.</p>
+figure, including the views outside a selection stored by <code><a href="ztarget.html">ztarget()</a></code>.
+A three-dimensional scene takes <code>font</code> and <code>family</code>, and keeps its own
+colours and line weights.</p>
 </td></tr>
 <tr><td><code id="strokes">strokes</code></td>
 <td>
@@ -68,7 +70,7 @@ figure, including the views outside a selection stored by <code><a href="ztarget
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
 </td></tr>
 </table>
 
@@ -95,7 +97,7 @@ zsave(p, tempfile(fileext = ".pdf"), format = zformat("A4"),
       output = zoutput(typography = "compact", colour = "monochrome"))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9034 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

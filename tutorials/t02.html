@@ -62,16 +62,18 @@
 <span></span>
 <span><span class="co"># Draw the figure (zplot)</span></span>
 <span>a <span class="ot">&lt;-</span> <span class="fu">zplot</span>(</span>
-<span>  north, <span class="at">x =</span> <span class="st">&quot;km&quot;</span>, <span class="at">y =</span> <span class="st">&quot;signal&quot;</span>, <span class="at">type =</span> <span class="st">&quot;line&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;blue&quot;</span>,</span>
-<span>  <span class="at">title =</span> <span class="st">&quot;Northern transect&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;Distance (km)&quot;</span>,</span>
-<span>  <span class="at">ylab =</span> <span class="st">&quot;Fluorescence (relative units)&quot;</span></span>
-<span>)</span>
+<span>  north, <span class="at">x =</span> <span class="st">&quot;km&quot;</span>, <span class="at">y =</span> <span class="st">&quot;signal&quot;</span>, <span class="at">type =</span> <span class="st">&quot;line&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;blue&quot;</span></span>
+<span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zlabels</span>(<span class="at">title =</span> <span class="st">&quot;Northern transect&quot;</span>,</span>
+<span>          <span class="at">xlab =</span> <span class="st">&quot;Distance (km)&quot;</span>,</span>
+<span>          <span class="at">ylab =</span> <span class="st">&quot;Fluorescence (relative units)&quot;</span>)</span>
 <span></span>
 <span>b <span class="ot">&lt;-</span> <span class="fu">zplot</span>(</span>
-<span>  south, <span class="at">x =</span> <span class="st">&quot;distance_km&quot;</span>, <span class="at">y =</span> <span class="st">&quot;fluorescence&quot;</span>, <span class="at">type =</span> <span class="st">&quot;line&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;blue&quot;</span>,</span>
-<span>  <span class="at">title =</span> <span class="st">&quot;Southern transect&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;Distance (km)&quot;</span>,</span>
-<span>  <span class="at">ylab =</span> <span class="st">&quot;Fluorescence (relative units)&quot;</span></span>
-<span>)</span>
+<span>  south, <span class="at">x =</span> <span class="st">&quot;distance_km&quot;</span>, <span class="at">y =</span> <span class="st">&quot;fluorescence&quot;</span>, <span class="at">type =</span> <span class="st">&quot;line&quot;</span>, <span class="at">colour =</span> <span class="st">&quot;blue&quot;</span></span>
+<span>) <span class="sc">|&gt;</span></span>
+<span>  <span class="fu">zlabels</span>(<span class="at">title =</span> <span class="st">&quot;Southern transect&quot;</span>,</span>
+<span>          <span class="at">xlab =</span> <span class="st">&quot;Distance (km)&quot;</span>,</span>
+<span>          <span class="at">ylab =</span> <span class="st">&quot;Fluorescence (relative units)&quot;</span>)</span>
 <span></span>
 <span><span class="co"># Mark the observations in each panel (zplot 2.1.0.9029 or later)</span></span>
 <span>transects <span class="ot">&lt;-</span> <span class="fu">zfigure</span>(a, b, <span class="at">ncol =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
@@ -88,6 +90,6 @@
 <figure><a href="../img/lesson02-panel-colours.png"><img src="../img/lesson02-panel-colours.png" alt="Simulated fluorescence along two transects. Hatched circles mark the northern samples in navy and the southern samples in dark orange. All circles are 6 mm across."></a><figcaption>Figure 3: Simulated fluorescence along two transects. Hatched circles mark the northern samples in navy and the southern samples in dark orange. All circles are 6 mm across.</figcaption></figure><p>Compare the marks at 4 km. Changing the colour leaves the number of samples and their positions unchanged.</p>
 <a class="button" href="../code/t02.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/06-graphics.html">Tangled Bank · graphics</a></p>
 <div class="row"><a href="../reference/zlabels.html"><code>zlabels()</code></a> &nbsp; <a href="../reference/zplot.html"><code>zplot()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><a href="t01.html">← Which way is north in a matrix?</a><a href="t03.html">Maps and time series from one array →</a></div></article></div></main>
-<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9034 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

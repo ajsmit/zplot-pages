@@ -11,7 +11,8 @@
 <p>Match numeric values to a fixed key in the supplied order. The same key
 can include classes absent from a regional view. Missing cells retain the
 missing colour from <code><a href="zplot.html">zplot()</a></code>. Class codes remain available to mask functions.
-To edit an existing key, omit <code>colours</code> and name the settings to change.
+To edit an existing key, name the settings to change. New <code>colours</code> for the
+same codes keep the labels and groups.
 Colours, labels and groups follow their codes if you reorder <code>values</code>.
 </p>
 
@@ -55,7 +56,7 @@ column in the key. Narrow figures wrap columns onto additional rows.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
 </td></tr>
 </table>
 
@@ -77,13 +78,13 @@ and <code><a href="zmissing.html">zmissing()</a></code> to mark gaps. For catego
 <h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>cover &lt;- matrix(c(0, 2, 0, 4, NA, 2), 2)
-zplot(cover, label = "Land cover") |&gt;
+zplot(cover) |&gt; zlabels(label = "Land cover") |&gt;
     zclasses(c(Water = "#709FBE", Grass = "#DFCE88", Forest = "#347862"),
              values = c(0, 2, 4))</code></pre>
 <figure><a href="../img/reference/zclasses-1.png"><img src="../img/reference/zclasses-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zclasses."></a></figure>
 
 
 <h3>Worked examples</h3><ul><li><a href="../gallery/latex-maths.html">Write LaTeX maths in a tidal graph</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9034 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

@@ -35,13 +35,22 @@ zpairs(data, ...)
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
 </td></tr>
 <tr><td><code id="data">data</code></td>
 <td>
 <p>Numeric data frame or matrix.</p>
 </td></tr>
 </table>
+
+
+<h3>Details</h3>
+
+<p>Bar heights are counts. Each histogram has a count scale of its own, so
+compare the shapes of two margins and leave the heights out of the
+comparison. Bins are closed at the right, and the first bin is closed at
+both limits. <code>zdescribe()</code> lists the breaks of each margin.
+</p>
 
 
 <h3>Value</h3>
@@ -71,6 +80,6 @@ zpairs(measurements)</code></pre>
 
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e027.html">Joint spread within one species</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9034 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

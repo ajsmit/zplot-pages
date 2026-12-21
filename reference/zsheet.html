@@ -72,7 +72,8 @@ layers the key shows the continuous field scale before shading.</p>
 <tr><td><code id="box">box</code></td>
 <td>
 <p>Left, bottom, width and height of the inset map, in mm from the
-lower left corner of the main map. Allow a further 9 mm for the heading.
+lower left corner of the main map. The width is at least 25 mm, which the
+scale bar of the inset needs. Allow a further 9 mm for the heading.
 <code><a href="zinset.html">zinset()</a></code> takes its <code>box</code> as fractions of the host panel.</p>
 </td></tr>
 <tr><td><code id="inset_title">inset_title</code></td>
@@ -120,7 +121,7 @@ identifies the independent source. Both panels must share a projected CRS.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
 </td></tr>
 </table>
 
@@ -148,9 +149,9 @@ for local detail and <code><a href="zplate.html">zplate()</a></code> for a multi
         easting = 250000 + 100 * seq_len(ncol(volcano))
     )
     p &lt;- zplot(volcano,
-        coords = grid, x = "easting", units = "m",
+        coords = grid, x = "easting",
         contours = seq(100, 190, 10)
-    ) |&gt; zdeclare(crs = 32734)
+    ) |&gt; zdeclare(units = "m") |&gt; zdeclare(crs = 32734)
     sheet &lt;- zsheet(zrelief(p, shade = TRUE), "Elevation example")
     zsave(sheet, tempfile(fileext = ".pdf"), 210, 297)
 }
@@ -160,6 +161,6 @@ sheet</code></pre>
 
 
 </article></main>
-<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9034 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

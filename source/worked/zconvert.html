@@ -1,6 +1,17 @@
 <pre><code class='language-R'>temperature &lt;- matrix(280:291, nrow = 3)
-kelvin &lt;- zplot(temperature, label = "Temperature", units = "K")
-kelvin</code></pre>
+readings &lt;- zdeclare(temperature, units = "K", long_name = "Temperature")
+kelvin &lt;- zplot(readings)
+if (requireNamespace("units", quietly = TRUE)) {
+    zconvert(readings, "degC") |&gt; zplot()
+    zconvert(kelvin, "degC")
+    anomaly &lt;- zdeclare(c(-1, 0, 2), units = "K", difference = TRUE)
+    zconvert(anomaly, "degC")
+    d &lt;- zdeclare(data.frame(h = 1000:1003), units = c(h = "m"))
+    summary(zconvert(d, c(h = "km")))
+}</code></pre>
+<pre class='output'><code>  variable long_name units difference unresolved n missing min   mean   max
+1        h      &lt;NA&gt;    km      FALSE      FALSE 4       0   1 1.0015 1.003</code></pre>
+<pre><code class='language-R'>kelvin</code></pre>
 <figure><a href="../img/reference/zconvert-1.png"><img src="../img/reference/zconvert-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zconvert."></a></figure>
 <pre><code class='language-R'>celsius &lt;- zconvert(kelvin, "degC", function(k) k - 273.15)
 celsius</code></pre>

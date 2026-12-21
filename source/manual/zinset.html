@@ -56,7 +56,7 @@ enlargement or <code>"main"</code> for a separate result.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
 </td></tr>
 </table>
 
@@ -78,14 +78,14 @@ see <code><a href="zsheet.html">zsheet()</a></code>.
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>hill &lt;- zplot(volcano, units = "m")
+<pre><code class='language-R'>hill &lt;- zplot(volcano) |&gt; zdeclare(units = "m")
 row &lt;- 40
 section &lt;- zplot(volcano[row, ], type = "line")
 route &lt;- zmark(hill, c(1, ncol(volcano)), c(row, row), "line")
 zinset(route, section)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9034 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

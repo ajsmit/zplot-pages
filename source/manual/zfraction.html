@@ -61,14 +61,17 @@ and <code>"all"</code> divides by all weights.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
 </td></tr>
 </table>
 
 
 <h3>Value</h3>
 
-<p>Fractions with the remaining dimensions. Unknown groups give NA.
+<p>Fractions with the remaining dimensions. Unknown groups give NA. The
+attribute <code>calculation</code> records the threshold, operator, weights,
+denominator and support, and <code><a href="zplot.html">zplot()</a></code> keeps the record in the provenance
+of the panel.
 </p>
 
 
@@ -91,7 +94,7 @@ values[1, 1, 2] &lt;- NA
 zfraction(values, weights, 3, "&gt;", "valid", 0.5)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9034 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

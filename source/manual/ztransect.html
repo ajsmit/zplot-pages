@@ -69,7 +69,8 @@ drawn with <code>zline(type = "transect")</code> on the field.</p>
 <tr><td><code id="spacing">spacing</code></td>
 <td>
 <p>Optional maximum step in planar coordinate units. Each
-leg retains both endpoints. Use <code><a href="zprofile.html">zprofile()</a></code> to link a metric route to a map.</p>
+leg retains both endpoints. Without <code>spacing</code> the table holds the supplied
+vertices alone, whereas <code><a href="zprofile.html">zprofile()</a></code> samples at the grid interval by default. Use <code><a href="zprofile.html">zprofile()</a></code> to link a metric route to a map.</p>
 </td></tr>
 <tr><td><code id="coords">coords</code>, <code id="variable">variable</code>, <code id="at">at</code>, <code id="index">index</code></td>
 <td>
@@ -87,7 +88,7 @@ depth coordinate units. Missing bottom depths mask the entire column.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
 </td></tr>
 </table>
 
@@ -112,7 +113,7 @@ explore a field interactively or <code><a href="zaction.html">zaction()</a></cod
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>hill &lt;- zplot(volcano, units = "m")
+<pre><code class='language-R'>hill &lt;- zplot(volcano) |&gt; zdeclare(units = "m")
 x &lt;- c(10, 30, 50)
 y &lt;- c(20, 60, 40)
 hill |&gt; zmark(x, y, type = "line")
@@ -122,7 +123,7 @@ head(samples)
 volcano[cbind(y, x)]
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9034 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

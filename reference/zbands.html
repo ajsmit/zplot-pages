@@ -82,7 +82,7 @@ Name the values for custom labels. Every boundary retains a tick.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
 </td></tr>
 </table>
 
@@ -117,14 +117,15 @@ retrieve contour paths with <code><a href="zcells.html">zcells()</a></code>.
 <h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("isoband", quietly = TRUE)) {
-  hill &lt;- zplot(volcano, cmap = "forest", label = "Elevation (m)",
-                contours = c(120, 150, 180), contour_labels = TRUE)
+  hill &lt;- zplot(volcano, cmap = "forest",
+                contours = c(120, 150, 180), contour_labels = TRUE) |&gt;
+    zlabels(label = "Elevation (m)")
   zbands(hill, breaks = seq(100, 180, 10))
 }</code></pre>
 <figure><a href="../img/reference/zbands-1.png"><img src="../img/reference/zbands-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zbands."></a></figure>
 
 
 <h3>Worked examples</h3><ul><li><a href="../tutorials/t05.html#kelvin">Lesson 5 · Do the same intervals survive a change of units?</a></li><li><a href="../examples/e002.html">Hypsometric bands</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9034 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

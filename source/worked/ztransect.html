@@ -1,4 +1,4 @@
-<pre><code class='language-R'>hill &lt;- zplot(volcano, units = "m")
+<pre><code class='language-R'>hill &lt;- zplot(volcano) |&gt; zdeclare(units = "m")
 x &lt;- c(10, 30, 50)
 y &lt;- c(20, 60, 40)
 hill |&gt; zmark(x, y, type = "line")</code></pre>

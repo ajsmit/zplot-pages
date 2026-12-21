@@ -161,7 +161,8 @@ along-path and leftward displacements for line labels. Earlier scripts with
 <td>
 <p>Options for lines, segments and arrows, namely <code>path</code>, <code>head</code>,
 <code>arrow_at</code>, <code>shorten_mm</code>, <code>bend</code>, <code>control</code>, <code>decoration</code>, <code>amplitude_mm</code>
-and <code>pitch_mm</code>. The section below describes each option.</p>
+and <code>pitch_mm</code>. The section below describes each option. An abbreviated
+argument name stops in <code>zmark()</code>, where other functions warn and continue.</p>
 </td></tr>
 <tr><td><code id="colour_by">colour_by</code>, <code id="fill_by">fill_by</code></td>
 <td>
@@ -200,7 +201,8 @@ Marks are always drawn above the data of the panel.</p>
 <tr><td><code id="mark">mark</code></td>
 <td>
 <p>Optional number of an existing annotation in a saved plot.
-Only supplied properties change. Use <code><a href="zdescribe.html">zdescribe()</a></code> for mark order.
+Only supplied properties change. A number beyond the marks of the panel
+stops and states the valid range. Use <code><a href="zdescribe.html">zdescribe()</a></code> for mark order.
 If the original script is available, change the call that adds the mark.</p>
 </td></tr>
 </table>
@@ -330,7 +332,7 @@ zmark(zplot(volcano), c(10, 25, 40), c(15, 60, 70), "line",
 zmark(zplot(volcano), 10, 40, "segments", 50, 55, decoration = "wave")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9033 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9034 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

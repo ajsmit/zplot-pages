@@ -2,7 +2,7 @@
 x &lt;- c(1, 2, 1)
 y &lt;- c(1, 1, 2)
 temperature &lt;- c(10, 12, 14)
-zgrid(x, y, temperature, 1:2, 1:2, method = "idw", units = "degC")</code></pre>
+zgrid(x, y, temperature, 1:2, 1:2, method = "idw") |&gt; zdeclare(units = "degC")</code></pre>
 <figure><a href="../img/reference/zgrid-1.png"><img src="../img/reference/zgrid-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zgrid."></a></figure>
-<pre><code class='language-R'>zgrid(x, y, temperature, 1:2, 1:2, radius = 0.5, units = "degC")</code></pre>
+<pre><code class='language-R'>zgrid(x, y, temperature, 1:2, 1:2, radius = 0.5) |&gt; zdeclare(units = "degC")</code></pre>
 <figure><a href="../img/reference/zgrid-2.png"><img src="../img/reference/zgrid-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zgrid."></a></figure>

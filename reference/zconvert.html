@@ -4,21 +4,23 @@
 <link rel="stylesheet" href="../style.css"><script defer src="../site.js"></script></head>
 <body><header><nav aria-label="Main"><a class="logo" href="../index.html"><img src="../mark.svg" alt="">zplot</a>
 <div class="links"><a href="../tutorials/index.html">Tutorials</a><a href="../examples/index.html">Examples</a><a href="../atlas/index.html">Atlas</a><a href="../gallery/index.html">Gallery</a><a href="../reference/index.html" aria-current="page">Reference</a><a href="../design.html">Design</a></div></nav></header>
-<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zconvert()</h1><p class="lead">Convert the units of a panel</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
+<main><article class="paper reference"><a class="tag" href="index.html">← Reference</a><h1>zconvert()</h1><p class="lead">Convert the units of measurements or a panel</p><div class="row fine"><a href="#usage">Usage</a><a href="#arguments">Arguments</a><a href="#see-also">See also</a><a href="#examples">Examples</a></div>
 
 <h3>Description</h3>
 
-<p>Fields in different units cannot share a colour bar or an axis. <code>zconvert()</code>
-applies a stated conversion to the measurements, the colour limits and the
-contour levels, and records the change. <code><a href="zdescribe.html">zdescribe()</a></code> then lists the original
-units with the other processing steps. Measured colours and axis-aligned
-references follow the conversion. Add fitted curves after conversion.
+<p>With <code>convert = NULL</code>, the units package checks the source and target
+units and converts the values. Missing units, unknown symbols and
+incompatible dimensions stop the conversion. A temperature difference
+from <code>base::diff()</code> has no zero-point offset. For anomalies calculated
+elsewhere, specify <code>difference = TRUE</code> in <code><a href="zdeclare.html">zdeclare()</a></code> before conversion.
+A user-supplied function specifies
+the conversion explicitly. Check the formula independently.
 </p>
 
 
 <h3 id="usage">Usage</h3>
 
-<pre><code class='language-R'>zconvert(plot, units, convert, label = NULL, ...)
+<pre><code class='language-R'>zconvert(plot, units, convert = NULL, label = NULL, ...)
 </code></pre>
 
 
@@ -27,7 +29,7 @@ references follow the conversion. Add fitted curves after conversion.
 <table role = "presentation">
 <tr><td><code id="plot">plot</code></td>
 <td>
-<p>Field, line or scatter panel with measurements on one axis.</p>
+<p>Data from <code><a href="zdeclare.html">zdeclare()</a></code>, or a field, line or scatter panel.</p>
 </td></tr>
 <tr><td><code id="units">units</code></td>
 <td>
@@ -35,24 +37,35 @@ references follow the conversion. Add fitted curves after conversion.
 </td></tr>
 <tr><td><code id="convert">convert</code></td>
 <td>
-<p>Increasing function of the original values, such as
+<p>Optional increasing function of the original values, such as
 <code>function(k) k - 273.15</code>.</p>
 </td></tr>
 <tr><td><code id="label">label</code></td>
 <td>
 <p>Optional new title for the colour bar or measurement axis. By
 default the new units replace the original units in the current title.
-Supply <code>label</code> when <code>zconvert()</code> cannot find the units in the current title.</p>
+Supply <code>label</code> when <code>zconvert()</code> cannot find the units in the current title.
+A label without units gains the new units, as in <code><a href="zlabels.html">zlabels()</a></code>.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Not used. An unknown argument name stops with a message that suggests the nearest argument.</p>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
 </td></tr>
 </table>
 
 
 <h3>Details</h3>
 
+<p>Use <code><a href="zdeclare.html">zdeclare()</a></code> to record missing units before calculating or drawing.
+A data frame takes a named target unit for each column to convert.
+Other columns and the coordinates of an array remain unchanged.
+</p>
+<p>Fields in different units cannot share a colour bar or an axis. <code>zconvert()</code>
+applies a stated conversion to the measurements, the colour limits and the
+contour levels, and records the change. <code><a href="zdescribe.html">zdescribe()</a></code> then lists the original
+units with the other processing steps. Measured colours and axis-aligned
+references follow the conversion. Add fitted curves after conversion.
+</p>
 <p>Marks and reference lines already on the panel are converted with the
 measurements. A mark or reference line added after <code>zconvert()</code> is in the
 new units. A position given in the original units is drawn where that number
@@ -64,7 +77,7 @@ or in a title from <code><a href="zlabel.html">zlabel()</a></code>. A title that
 <code>zconvert()</code> stops when the title ends with other text in parentheses or
 brackets, when the panel records no units for such a title, or when the title
 is another expression, so the title never shows two units. Declare
-the units with <code>units</code> in <code><a href="zplot.html">zplot()</a></code> or <code><a href="zdeclare.html">zdeclare()</a></code>, or supply <code>label</code>. Polar panels from <code><a href="zpolar.html">zpolar()</a></code> are excluded.
+the units with <code><a href="zdeclare.html">zdeclare()</a></code>, or supply <code>label</code>. Polar panels from <code><a href="zpolar.html">zpolar()</a></code> are excluded.
 Convert the radius before calling <code><a href="zpolar.html">zpolar()</a></code>.
 </p>
 <p>A line or scatter panel converts after <code><a href="zaxes.html">zaxes()</a></code> with linear scales. The
@@ -76,7 +89,7 @@ Convert a field before adding classes, bands or a colour transformation such as 
 
 <h3>Value</h3>
 
-<p>A panel in the new units.
+<p>Data or a panel in the new units.
 </p>
 
 
@@ -91,8 +104,19 @@ with <code><a href="zlink.html">zlink()</a></code> or a common colour scale with
 <h3 id="examples">Examples</h3>
 
 <pre><code class='language-R'>temperature &lt;- matrix(280:291, nrow = 3)
-kelvin &lt;- zplot(temperature, label = "Temperature", units = "K")
-kelvin</code></pre>
+readings &lt;- zdeclare(temperature, units = "K", long_name = "Temperature")
+kelvin &lt;- zplot(readings)
+if (requireNamespace("units", quietly = TRUE)) {
+    zconvert(readings, "degC") |&gt; zplot()
+    zconvert(kelvin, "degC")
+    anomaly &lt;- zdeclare(c(-1, 0, 2), units = "K", difference = TRUE)
+    zconvert(anomaly, "degC")
+    d &lt;- zdeclare(data.frame(h = 1000:1003), units = c(h = "m"))
+    summary(zconvert(d, c(h = "km")))
+}</code></pre>
+<pre class='output'><code>  variable long_name units difference unresolved n missing min   mean   max
+1        h      &lt;NA&gt;    km      FALSE      FALSE 4       0   1 1.0015 1.003</code></pre>
+<pre><code class='language-R'>kelvin</code></pre>
 <figure><a href="../img/reference/zconvert-1.png"><img src="../img/reference/zconvert-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zconvert."></a></figure>
 <pre><code class='language-R'>celsius &lt;- zconvert(kelvin, "degC", function(k) k - 273.15)
 celsius</code></pre>
@@ -104,6 +128,6 @@ celsius</code></pre>
 
 
 <h3>Worked examples</h3><ul><li><a href="../tutorials/t05.html#kelvin">Lesson 5 · Do the same intervals survive a change of units?</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9033 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9034 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

@@ -1,3 +1,45 @@
+<pre><code class='language-R'># Prepare the measurements in base R.
+north &lt;- data.frame(km = 0:3, signal = c(2, 4, NA, 7))
+
+# Describe both variables once, then draw the transect.
+north &lt;- zdeclare(north, dataset = "N01", title = "Northern survey",
+    long_name = c(km = "Distance", signal = "Fluorescence"),
+    units = c(km = "km", signal = "relative units"))
+print(north)</code></pre>
+<pre class='output'><code>Northern survey
+N01  data.frame [4 x 2]
+  km  Distance (km)
+  signal  Fluorescence (relative units)
+  km signal
+1  0      2
+2  1      4
+3  2     NA
+4  3      7</code></pre>
+<pre><code class='language-R'>summary(north)</code></pre>
+<pre class='output'><code>  variable    long_name          units difference unresolved n missing min
+1       km     Distance             km      FALSE      FALSE 4       0   0
+2   signal Fluorescence relative units      FALSE      FALSE 4       1   2
+      mean max
+1 1.500000   3
+2 4.333333   7</code></pre>
+<pre><code class='language-R'>zplot(north, "km", "signal", type = "line") |&gt; zlabels(title = "Transect A")</code></pre>
+<figure><a href="../img/reference/zdeclare-1.png"><img src="../img/reference/zdeclare-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zdeclare."></a></figure>
+<pre><code class='language-R'>
+# The same array supplies a section and a depth profile.
+temp &lt;- zdeclare(matrix(12:23, 3), variable = "temp",
+    long_name = "Water temperature", units = "degC",
+    coords = list(depth = zcoord(c(5, 20, 60), "m"), lon = 14:17))
+zplot(temp)</code></pre>
+<figure><a href="../img/reference/zdeclare-2.png"><img src="../img/reference/zdeclare-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zdeclare."></a></figure>
+<pre><code class='language-R'>zplot(temp, at = list(lon = 15))</code></pre>
+<figure><a href="../img/reference/zdeclare-3.png"><img src="../img/reference/zdeclare-3.png" loading="lazy" alt="Figure 3 drawn by the example code for zdeclare."></a></figure>
+<pre><code class='language-R'>zinspect(temp, index = list(lon = 2))</code></pre>
+<pre class='output'><code>Water temperature
+R array temp (int32) degC
+Axis               Source   Selected   Retained   Coordinates and units
+depth                   3          3          3   5 to 60  m
+lon                     4          1          1   15
+Rectangular reads 1   Values requested 3   Estimated uncompressed bytes 12</code></pre>
 <pre><code class='language-R'>quadrat &lt;- zplot(matrix(1:12, 3), coords = list(y = 1:3, x = 1:4))
 zdescribe(quadrat)$body</code></pre>
 <pre class='output'><code>[1] "plot"</code></pre>

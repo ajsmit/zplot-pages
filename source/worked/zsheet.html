@@ -4,9 +4,9 @@
         easting = 250000 + 100 * seq_len(ncol(volcano))
     )
     p &lt;- zplot(volcano,
-        coords = grid, x = "easting", units = "m",
+        coords = grid, x = "easting",
         contours = seq(100, 190, 10)
-    ) |&gt; zdeclare(crs = 32734)
+    ) |&gt; zdeclare(units = "m") |&gt; zdeclare(crs = 32734)
     sheet &lt;- zsheet(zrelief(p, shade = TRUE), "Elevation example")
     zsave(sheet, tempfile(fileext = ".pdf"), 210, 297)
 }
