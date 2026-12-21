@@ -11,8 +11,8 @@ temperature <- function(shift) {
 }
 scale <- list(cmap = c("#26468C", "#18A88D", "#FFC657"), limits = c(0, 30))
 surface <- function(shift, month) {
-    zplot(temperature(shift), coords = list(lat = lat, lon = lon), title = month,
-          label = "Temperature (\u00b0C)", units = "degC", scales = scale)
+    zplot(temperature(shift), coords = list(lat = lat, lon = lon), scales = scale) |>
+      zdeclare(units = "degC") |> zlabels(title = month, label = "Temperature (\u00b0C)")
 }
 jan <- surface(-8, "January")
 jul <- surface(8, "July")
@@ -21,10 +21,12 @@ maps <- lapply(list(jan, jul), zmap, graticule = FALSE)
 # Use the July temperatures along the meridian as the surface of the section.
 water <- outer(depth, temperature(8)[, match(-9, lon)], function(z, t) 2 + (t - 2) * exp(-z/580))
 section <- zplot(water, coords = list(depth = depth, lat = lat), x = "lat", y = "depth",
-                 title = "July at 9\u00b0W", ylab = "Depth below the surface (m)",
-                 xlab = "Latitude along the meridian", label = "Temperature (\u00b0C)",
                  scales = scale, contours = c(5, 10, 15, 20), contour_colour = "white",
-                 contour_labels = TRUE)
+                 contour_labels = TRUE) |>
+  zlabels(title = "July at 9\u00b0W",
+          ylab = "Depth below the surface (m)",
+          xlab = "Latitude along the meridian",
+          label = "Temperature (\u00b0C)")
 
 # Mark the meridian in red on a small inset.
 locator <- zmark(zbasemap(graticule = FALSE), rep(-9, length(lat)), lat, "line", colour = "#CA382E")

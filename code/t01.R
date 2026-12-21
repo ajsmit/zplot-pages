@@ -19,7 +19,8 @@ y <- north[ij[1]]
 # Plot the elevations and mark the highest point
 # Draw the complete field
 axes <- list(y = north, x = east)
-hill <- zplot(z, coords = axes, units = "m", aspect = "equal", cmap = "forest")
+hill <- zplot(z, coords = axes, aspect = "equal", cmap = "forest") |>
+  zdeclare(units = "m")
 print(hill)
 
 # Name the quantities

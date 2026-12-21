@@ -7,6 +7,6 @@
 library(zplot)
 a <- na.omit(airquality[1:4])
 r <- cor(a)
-fig <- zcluster(1 - r, symmetric = TRUE, label = "1 minus Pearson correlation")
+fig <- zcluster(1 - r, symmetric = TRUE) |> zlabels(label = "1 minus Pearson correlation")
 
 zsave(fig, "e040.png", 124, 96, dpi = 225)

@@ -9,6 +9,8 @@ x <- iris$Petal.Length
 y <- iris$Petal.Width
 g <- iris$Species
 a <- sort(x[g == "versicolor"])
-fig <- zplot(qnorm(ppoints(a)), a, type = "scatter", xlab = "Standard normal quantile", ylab = "Length (cm)") |> zreference(mean(a), sd(a))
+fig <- zplot(qnorm(ppoints(a)), a, type = "scatter") |>
+  zlabels(xlab = "Standard normal quantile", ylab = "Length (cm)") |>
+  zreference(mean(a), sd(a))
 
 zsave(fig, "e029.png", 124, 96, dpi = 225)

@@ -12,12 +12,12 @@ colours <- c(upper = "#006963", lower = "#8D4025")
 record <- function(gap) {
   zplot(rep(hour, 2), c(surface, bottom),
     group = depth, type = "line",
-    xlab = "Hour of day", ylab = zlabel("Temperature", "degC"),
     strokes = zstrokes(
       line = .28, axis = .21, grid = .08,
       tick_direction = "in", marker_gap = gap
     )
   ) |>
+    zlabels(xlab = "Hour of day", ylab = zlabel("Temperature", "degC")) |>
     zgroups(colours,
       labels = c("2 m", "12 m"), markers = TRUE,
       marker_every = 12, symbols = c(21, 23), size_mm = 4.7,

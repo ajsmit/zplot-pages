@@ -4,9 +4,12 @@
 library(zplot)
 plant <- subset(datasets::CO2, Plant == "Qn1")
 fig <- zplot(plant, "conc", "uptake",
-  type = "scatter",
-  xlab = "CO₂ concentration (µL/L)",
-  ylab = "Uptake (µmol m⁻² s⁻¹)", title = "Carbon dioxide uptake"
+  type = "scatter"
 ) |>
+  zlabels(
+    xlab = "CO₂ concentration (µL/L)",
+    ylab = "Uptake (µmol m⁻² s⁻¹)",
+    title = "Carbon dioxide uptake"
+  ) |>
   zfit(method = "loess", span = 1, level = .95)
 zsave(fig, "plant-fit.png", 136, 95, dpi = 225)

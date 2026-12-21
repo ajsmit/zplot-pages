@@ -28,12 +28,14 @@ density <- curves(grid_width, width_cm, 0.15) %*%
 # Draw the density in bands
 a <- zplot(
   density,
-  coords = list(y = grid_width, x = grid_length),
-  title = "Bivariate density",
-  label = "Density (per square cm)",
-  xlab = "Petal length (cm)",
-  ylab = "Width (cm)"
+  coords = list(y = grid_width, x = grid_length)
 ) |>
+  zlabels(
+    title = "Bivariate density",
+    label = "Density (per square cm)",
+    xlab = "Petal length (cm)",
+    ylab = "Width (cm)"
+  ) |>
   zbands(breaks = c(0.03, 0.08, 0.16, 0.32, 0.64))
 
 # Add gridlines on top of the colours
@@ -48,21 +50,21 @@ bins <- hist(length_cm, breaks = seq(0, 7, by = 0.25), plot = FALSE)
 b <- zplot(
   bins$breaks, bins$counts,
   type = "step",
-  colour = "#718D9D",
-  title = "Frequency polygon",
-  xlab = "Petal length (cm)",
-  ylab = "Number of flowers"
+  colour = "#718D9D"
 ) |>
+  zlabels(
+    title = "Frequency polygon",
+    xlab = "Petal length (cm)",
+    ylab = "Number of flowers"
+  ) |>
   zmark(bins$mids, bins$counts, "line", colour = "#BD452A", width_mm = 0.45)
 
 # ---- c. Intervals for each species ----
 
 # Start with empty axes
 c <- zplot(
-  c(0, 4), c(0.5, 7.25),
-  title = "Central 50%, 75% and 87.5%",
-  ylab = "Petal length (cm)"
-)
+  c(0, 4), c(0.5, 7.25)
+) |> zlabels(title = "Central 50%, 75% and 87.5%", ylab = "Petal length (cm)")
 c$empty <- TRUE
 
 # Name the three positions on the x axis
@@ -98,11 +100,13 @@ position <- ave(bin, bin, FUN = seq_along)
 # Stack the dots
 d <- zplot(
   bin, position,
-  type = "scatter",
-  title = "Observations in 0.25 cm bins",
-  xlab = "Petal length (cm)",
-  ylab = "Position within bin"
-)
+  type = "scatter"
+) |>
+  zlabels(
+    title = "Observations in 0.25 cm bins",
+    xlab = "Petal length (cm)",
+    ylab = "Position within bin"
+  )
 
 # ---- Combine the panels ----
 

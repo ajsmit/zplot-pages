@@ -20,8 +20,8 @@ a[5:10, 7:13] <- 0
 # Inspect the counts
 p <- zplot(a,
   coords = list(y = y, x = x), limits = c(0, 18),
-  label = "Count", missing = "#E2EAED"
-)
+  missing = "#E2EAED"
+) |> zlabels(label = "Count")
 print(p)
 
 # Restrict the hatching
@@ -49,7 +49,7 @@ if (requireNamespace("sf", quietly = TRUE)) {
   ye <- seq(0.5, nrow(a) + 0.5)
   east <- outer(ye, xe, function(y, x) x)
   north <- outer(ye, xe, function(y, x) y)
-  survey <- zmesh(a, x = east, y = north, label = "Count")
+  survey <- zmesh(a, x = east, y = north) |> zlabels(label = "Count")
   survey <- zdeclare(survey, local = list(
     origin = "Survey peg", bearing = 0, units = "m"
   ))

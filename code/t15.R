@@ -15,8 +15,9 @@ area <- list(lon = c(10.5, 13.5), lat = c(-18.5, -15.5))
 daily_map <- function(day) {
   zplot(v,
     at = c(area, list(time = day)), cmap = "thermal", limits = c(16, 28),
-    contours = 20, label = "Sea surface temperature (°C)"
+    contours = 20
   ) |>
+    zlabels(label = "Sea surface temperature (°C)") |>
     zlabels(title = format(day, "%d %B")) |>
     zstipple(function(z) z >= 24, "At least 24 °C", spacing_mm = 2)
 }

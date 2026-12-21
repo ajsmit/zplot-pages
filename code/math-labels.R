@@ -6,9 +6,11 @@ oxygen <- 7.5 + 1.4 * sin(2*pi*(hours - 8)/24)
 minimum <- hours[which.min(oxygen)]
 daily_range <- diff(range(oxygen))
 record <- function(family, title) {
-    zplot(hours, oxygen, title = title, family = family, colour = "#007970",
-          xlab = zlabel("Time", "h"), ylab = zlabel("Dissolved O_2", "mg L^-1"),
+    zplot(hours, oxygen, family = family, colour = "#007970",
           strokes = zstrokes(tick_direction = "in")) |>
+      zlabels(title = title,
+              xlab = zlabel("Time", "h"),
+              ylab = zlabel("Dissolved O_2", "mg L^-1")) |>
         zaxes(x = c(0, 24), y = c(5, 10), xticks = seq(0, 24, 6)) |>
         zmark(6.2, 9, "text", size = 10,
               text = bquote(italic(t)["min"] == .(minimum)~"h")) |>

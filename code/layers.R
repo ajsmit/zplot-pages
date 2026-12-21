@@ -40,9 +40,9 @@ map <- zmap(
   coast = FALSE,
   graticule = FALSE,
   cmap = "Viridis",
-  limits = c(0, 1),
-  label = "Simulated index"
+  limits = c(0, 1)
 ) |>
+  zlabels(label = "Simulated index") |>
   # Cross-hatching on the missing cells
   zmissing(label = "Missing observation", spacing_mm = 1.65) |>
   # The land

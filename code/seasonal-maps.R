@@ -7,9 +7,9 @@ dates <- as.Date(c("2020-01-01", "2020-07-01"))
 fig <- zplot(
   file,
   variable = "temperature", at = list(depth = 5, time = as.list(dates)), titles = c("January", "July"),
-  nrow = 1, share = "auto", limits = c(284, 296), cmap = "thermal",
-  label = "Temperature at 5 m (K)"
+  nrow = 1, share = "auto", limits = c(284, 296), cmap = "thermal"
 ) |>
+  zlabels(label = "Temperature at 5 m (K)") |>
   zaxes(xticks = c(13, 15, 17), xlabels = paste0(c(13, 15, 17), "°E"))
 proof <- zsave(fig, "seasonal-maps.png",
   width = 105, height = "auto",

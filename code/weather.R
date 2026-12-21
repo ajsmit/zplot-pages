@@ -24,11 +24,8 @@ wind <- zplot(
   speed,
   coords = list(y = y, x = x),
   cmap = rev(hcl.colors(256, "BluYl")),
-  interpolate = "bilinear",
-  label = "Speed (m/s)",
-  xlab = "x (km)",
-  ylab = "y (km)"
-)
+  interpolate = "bilinear"
+) |> zlabels(label = "Speed (m/s)", xlab = "x (km)", ylab = "y (km)")
 
 # Add wind barbs
 barbs <- zbarbs(

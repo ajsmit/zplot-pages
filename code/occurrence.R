@@ -68,9 +68,9 @@ map <- zmap(
   coast = FALSE,
   graticule = FALSE,
   border = FALSE,
-  missing = "white",
-  label = "Köppen–Geiger climate classes and urban occurrence"
+  missing = "white"
 ) |>
+  zlabels(label = "Köppen–Geiger climate classes and urban occurrence") |>
   zclasses(c(classes, T7.4 = "#971F24"), groups = c(key_rows, "j"))
 
 # Add the titles

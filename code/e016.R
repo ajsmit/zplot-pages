@@ -10,6 +10,7 @@ y <- runif(85)
 z <- sin(5 * x) + cos(4 * y) + rnorm(85, 0, .12)
 gx <- seq(0, 1, length.out = 60)
 b <- seq(0, 1, .2)
-fig <- zfigure(zreduce(x, y, z, b, b, label = "Mean"), zreduce(x, y, z, b, b, "count", label = "Count"), ncol = 2)
+fig <- zfigure(zreduce(x, y, z, b, b) |> zlabels(label = "Mean"), zreduce(x, y, z, b, b, "count") |>
+  zlabels(label = "Count"), ncol = 2)
 
 zsave(fig, "e016.png", 124, 96, dpi = 225)

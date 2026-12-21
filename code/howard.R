@@ -10,12 +10,12 @@ if (!file.exists(file)) {
 stopifnot(digest::digest(file = file, algo = "sha256") == "ec9e2d1d0eee57906dde61f93942c7e63122ec6d01aabd905e0e648dbe11d80a")
 grid <- zmap_data(file, crs = 26919, units = "m", attribution = "USGS 3DEP, ME MidCoast 2021")
 map <- zplot(grid,
-  aspect = "equal", label = "Elevation above NAVD 88 (m)",
-  cmap = c("#4E877F", "#9BC7AC", "#D5DBAC", "#F0DFAC", "#BF875A", "#E7CBA6"),
+  aspect = "equal", cmap = c("#4E877F", "#9BC7AC", "#D5DBAC", "#F0DFAC", "#BF875A", "#E7CBA6"),
   limits = c(10, 85), contours = seq(15, 80, 5), index_contours = seq(20, 80, 10),
   contour_colour = "#44372197", contour_width_mm = 0.05027, index_width_mm = 0.10319,
   contour_labels = TRUE, contour_size = 8
 ) |>
+  zlabels(label = "Elevation above NAVD 88 (m)") |>
   zrelief(
     shade = "tint", strength = .75, curved = TRUE,
     halo = "#FFF5DB", repeat_mm = 100, label_colour = "#312F25"

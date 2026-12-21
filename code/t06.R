@@ -23,8 +23,9 @@ zinspect(f, variable = "temperature", index = list(lon = 2, time = 1))
 section <- function(month) {
   zplot(f,
     variable = "temperature", index = list(lon = 2, time = month),
-    label = "Potential temperature (K)", cmap = "tide"
+    cmap = "tide"
   ) |>
+    zlabels(label = "Potential temperature (K)") |>
     zisolines(levels = c(285, 288, 290), labels = TRUE)
 }
 jan <- section(1) |> zlabels(title = "January 2020")

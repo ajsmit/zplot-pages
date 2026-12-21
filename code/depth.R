@@ -15,10 +15,8 @@ draw_month <- function(month, title) {
     variable = "temperature",
     index = list(lon = 2, time = month),
     cmap = "tide",
-    contours = c(285, 288, 290),
-    label = "Potential temperature (K)",
-    title = title
-  )
+    contours = c(285, 288, 290)
+  ) |> zlabels(label = "Potential temperature (K)", title = title)
 }
 
 # Draw January and July

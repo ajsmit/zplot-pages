@@ -4,9 +4,8 @@ library(zplot)
 
 weights <- c("light", "standard", "heavy")
 series <- zplot(as.numeric(time(lynx)), as.numeric(lynx),
-  type = "line",
-  xlab = "Year", ylab = "Lynx pelts"
-)
+  type = "line"
+) |> zlabels(xlab = "Year", ylab = "Lynx pelts")
 map <- zbasemap(
   projection = "mercator", extent = c(12, 30, -37, -26),
   coast = FALSE, graticule = FALSE

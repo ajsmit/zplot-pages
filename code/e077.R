@@ -12,7 +12,8 @@ effort <- c(0, 2, 1, 2, 1, 2, 0, 1, 1, 1, 2, 1)
 rate <- sweep(unname(a), 2, replace(effort, effort == 0, NA_real_), "/")
 low <- a == 1 & is.finite(rate)
 # Draw the figure with zplot.
-fig <- zplot(rate, label = "Count per unit effort", xlab = "Station", ylab = "Species index") |>
+fig <- zplot(rate) |>
+  zlabels(label = "Count per unit effort", xlab = "Station", ylab = "Species index") |>
   zstipple(unname(low), "Count of one", by_position = TRUE)
 
 zsave(fig, "e077.png", 124, 96, dpi = 225)

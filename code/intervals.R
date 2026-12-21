@@ -22,9 +22,8 @@ a <- zinterval(
 # Steps of unequal width, with one missing value
 b <- zplot(
   type = "step", data = c(0, 1, 2, 3, 5, 7, 8),
-  y = c(2, 3, NA, 2, 1, 5),
-  title = "Irregular sampling"
-)
+  y = c(2, 3, NA, 2, 1, 5)
+) |> zlabels(title = "Irregular sampling")
 
 # Two groups added together (the total is unknown if one value is missing)
 groups <- cbind(

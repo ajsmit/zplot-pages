@@ -44,9 +44,9 @@ map <- zmap(
   interpolate = "bilinear",
   contours = c(16, 21, 26, 29),
   contour_labels = TRUE,
-  contour_colour = c("white", "#102E3D", "#102E3D", "white"),
-  label = "Sea surface temperature (°C)"
+  contour_colour = c("white", "#102E3D", "#102E3D", "white")
 ) |>
+  zlabels(label = "Sea surface temperature (°C)") |>
   zlayer(land, fill = "#FFF3D3", colour = "#36352E", width_mm = 0.15) |>
   # The frame changes colour every 2° and has a label every 10°
   zframe(interval = 2, label_interval = 10, width_mm = 1.65)

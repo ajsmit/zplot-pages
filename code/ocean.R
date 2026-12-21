@@ -17,9 +17,8 @@ map <- zplot(
   at = list(time = "2019-11-15"),
   cmap = "thermal",
   contours = 20, # The 20 °C contour marks the front
-  contour_labels = TRUE,
-  title = "a    15 November 2019"
-)
+  contour_labels = TRUE
+) |> zlabels(title = "a    15 November 2019")
 
 # The section: fix the longitude (the 30th column is at 11.475°E)
 section <- zplot(
@@ -27,10 +26,8 @@ section <- zplot(
   index = list(lon = 30),
   cmap = "thermal",
   contours = 20,
-  contour_labels = TRUE,
-  title = "b    Along 11.475°E",
-  xlab = "November 2019"
-)
+  contour_labels = TRUE
+) |> zlabels(title = "b    Along 11.475°E", xlab = "November 2019")
 
 # Place the panels side by side with one colour scale
 fig <- zfigure(

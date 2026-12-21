@@ -43,10 +43,9 @@ draw_map <- function(values, title, label, palette, sides = character()) {
     coast = FALSE,
     graticule = FALSE,
     key = "right",
-    cmap = palette,
-    label = label,
-    title = title
+    cmap = palette
   ) |>
+    zlabels(label = label, title = title) |>
     zearth(
       natural_earth,
       colours = c(land = "#F2EFDA", coast = "#283739", rivers = "#77ACC6"),

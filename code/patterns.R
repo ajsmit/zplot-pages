@@ -18,9 +18,8 @@ map <- zplot(
   cmap = "thermal",
   limits = c(16, 28),
   contours = 21,
-  contour_labels = TRUE,
-  title = "a    15 November 2019"
-)
+  contour_labels = TRUE
+) |> zlabels(title = "a    15 November 2019")
 
 # The section: fix the longitude (the 30th column is at 11.475°E)
 section <- zplot(
@@ -29,10 +28,8 @@ section <- zplot(
   cmap = "thermal",
   limits = c(16, 28),
   contours = 21,
-  contour_labels = TRUE,
-  title = "b    Along 11.475°E",
-  xlab = "November 2019"
-)
+  contour_labels = TRUE
+) |> zlabels(title = "b    Along 11.475°E", xlab = "November 2019")
 
 # A function that marks the warm and the cold cells
 add_patterns <- function(plot) {

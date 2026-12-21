@@ -13,8 +13,8 @@ a <- rzarr::zarr_lazy(store, "sea_surface_temperature")
 scale <- list(limits = c(16, 28), cmap = "thermal")
 p <- zplot(a,
   at = list(time = "2019-11-15"), scales = scale,
-  contours = 21, title = "15 November"
-)
+  contours = 21
+) |> zlabels(title = "15 November")
 print(p$x[30])
 
 # Keep the whole month

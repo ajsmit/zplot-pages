@@ -19,11 +19,15 @@ y <- 0:180
 height <- outer(y, x, terrain)
 base_map <- zplot(height,
   coords = list(y = y, x = x), aspect = "equal",
-  title = "Outcrops and boreholes   /   Simulated survey", xlab = "East (m)", ylab = "North (m)",
   cmap = colorRampPalette(c("#C5DDD4", "#F6F4DD", "#E6CFA4"))(100),
-  contours = seq(50, 95, 5), contour_colour = "#91795780", contour_width_mm = 0.04233,
-  label = "Elevation (m)"
+  contours = seq(50, 95, 5), contour_colour = "#91795780", contour_width_mm = 0.04233
 ) |>
+  zlabels(
+    title = "Outcrops and boreholes   /   Simulated survey",
+    xlab = "East (m)",
+    ylab = "North (m)",
+    label = "Elevation (m)"
+  ) |>
   zdeclare(local = list(origin = "Survey peg", bearing = 0, units = "m"))
 map <- base_map |>
   zmark(0, 90, "segments", 400, 90, linetype = 2, colour = "#294C59") |>

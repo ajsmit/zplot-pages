@@ -12,9 +12,9 @@ panel <- function(heading, family, direction, mirror) {
   )
   zplot(trees, "age", "circumference",
     type = "line", group = "id",
-    xlab = "Age (days)", ylab = "Trunk circumference (mm)", title = heading,
     appearance = list(family = family, strokes = strokes)
   ) |>
+    zlabels(xlab = "Age (days)", ylab = "Trunk circumference (mm)", title = heading) |>
     zgroups(colours, symbols = c(5, 0, 8), markers = TRUE) |>
     zaxes(
       x = c(0, 1650), y = c(0, 225), xticks = seq(0, 1500, 300),

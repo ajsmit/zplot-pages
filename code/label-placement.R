@@ -11,12 +11,13 @@ pressure <- 1016 - 44 * exp(-r2 / 16)
 levels <- seq(976, 1012, 4)
 p <- zplot(pressure,
   coords = list(lat = lat, lon = lon),
-  label = "Sea level pressure (hPa)", limits = c(972, 1016),
+  limits = c(972, 1016),
   cmap = c("#477DAB", "#9DCED7", "#D8EBD4", "#FFF0C8"),
   contours = levels, index_contours = levels[seq(1, length(levels), 2)],
   contour_colour = "#1D4868", contour_size = 9,
   contour_width_mm = 0.13229, index_width_mm = 0.29104
 ) |>
+  zlabels(label = "Sea level pressure (hPa)") |>
   zmap(projection = "lambert", coast = FALSE, graticule = FALSE) |>
   zrelief(curved = TRUE, halo = "white", repeat_mm = 110) |>
   zearth(scale = 10, layers = "coast", download = TRUE, colours = c(coast = "#233945")) |>

@@ -11,7 +11,8 @@ g <- iris$Species
 set.seed(32)
 b <- x + rnorm(length(x), .1, .18)
 d <- b - x
-fig <- zplot((b + x) / 2, d, type = "scatter", xlab = "Pair mean (cm)", ylab = "Difference (cm)")
+fig <- zplot((b + x) / 2, d, type = "scatter") |>
+  zlabels(xlab = "Pair mean (cm)", ylab = "Difference (cm)")
 for (v in c(-1.96, 0, 1.96)) fig <- zreference(fig, mean(d) + v * sd(d), linetype = 2)
 
 zsave(fig, "e028.png", 124, 96, dpi = 225)

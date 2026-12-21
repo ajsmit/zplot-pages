@@ -16,7 +16,8 @@ panel <- function(type, title) {
 }
 range_by_depth <- lapply(split(blade, depth), function(x) c(min(x), median(x), max(x)))
 points <- zplot(rep(1:3, 3), unlist(range_by_depth), group = rep(levels(depth), each = 3),
-               type = "scatter", title = "Range and median", ylab = "Blade length (cm)") |>
+               type = "scatter") |>
+  zlabels(title = "Range and median", ylab = "Blade length (cm)") |>
     zgroups(setNames(rep(ink, 3), levels(depth)), symbols = c(21, 22, 23),
             size_mm = 6, pattern = pattern) |>
     zaxes(x = c(.4, 3.6), y = c(0, 75), yticks = seq(0, 60, 20),

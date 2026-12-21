@@ -14,10 +14,9 @@ print(c(east = u[11, 16], north = v[11, 16]))
 
 # Compare the two symbols
 # Plot the speed
-p <- zplot(speed,
-  coords = list(y = x, x = x), label = "Speed",
-  units = "kn", cmap = "tide"
-)
+p <- zplot(speed, coords = list(y = x, x = x), cmap = "tide") |>
+  zdeclare(units = "kn") |>
+  zlabels(label = "Speed")
 print(p)
 
 # Add arrows

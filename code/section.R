@@ -23,11 +23,11 @@ map <- zplot(
   anomaly,
   coords = xyt,
   at = list(time = as.Date("2024-01-12")),
-  units = "K",
   cmap = "anomaly",
-  limits = c(-2, 2),
-  label = "Simulated anomaly (K)"
-)
+  limits = c(-2, 2)
+) |>
+  zdeclare(units = "K") |>
+  zlabels(label = "Simulated anomaly (K)")
 
 # Make four simulations by adding a constant to the map
 simulations <- outer(map$z, c(-0.75, -0.25, 0.25, 0.75), "+")
@@ -47,11 +47,11 @@ section <- zplot(
   anomaly,
   coords = xyt,
   at = list(lon = 18),
-  units = "K",
   cmap = "anomaly",
-  limits = c(-2, 2),
-  label = "Simulated anomaly (K)"
-)
+  limits = c(-2, 2)
+) |>
+  zdeclare(units = "K") |>
+  zlabels(label = "Simulated anomaly (K)")
 
 # Place the panels side by side with one colour scale
 fig <- zfigure(

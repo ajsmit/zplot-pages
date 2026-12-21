@@ -72,9 +72,9 @@ map <- zmap(
   coast = FALSE,
   graticule = FALSE,
   border = FALSE,
-  missing = "white",
-  label = "Köppen–Geiger climate classes"
+  missing = "white"
 ) |>
+  zlabels(label = "Köppen–Geiger climate classes") |>
   zclasses(classes, groups = key_rows) |>
   zlayer(
     places,

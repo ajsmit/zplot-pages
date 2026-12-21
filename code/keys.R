@@ -23,9 +23,9 @@ map <- zmap(
   coast = FALSE,
   graticule = FALSE,
   cmap = "Viridis",
-  limits = c(2, 70),
-  label = "Rainfall (mm)"
+  limits = c(2, 70)
 ) |>
+  zlabels(label = "Rainfall (mm)") |>
   zstipple(function(z) z > 60, "Above 60 mm", colour = "white") |>
   # Grey for values below the limits and red for values above the limits
   zscale(under = "#333333", over = "#B63F23") |>

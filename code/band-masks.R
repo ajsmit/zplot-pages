@@ -19,10 +19,8 @@ section <- zplot(
   bands = c(18:22, 24, 26), # The limits of the bands
   contours = c(19, 22),
   contour_labels = TRUE,
-  contour_colour = c("white", "#243646"),
-  title = "a    Along 11.475°E",
-  xlab = "November 2019"
-)
+  contour_colour = c("white", "#243646")
+) |> zlabels(title = "a    Along 11.475°E", xlab = "November 2019")
 
 # The map: fix the day
 map <- zplot(
@@ -32,9 +30,8 @@ map <- zplot(
   bands = c(18:22, 24, 26),
   contours = c(19, 22),
   contour_labels = TRUE,
-  contour_colour = c("white", "#243646"),
-  title = "b    15 November"
-)
+  contour_colour = c("white", "#243646")
+) |> zlabels(title = "b    15 November")
 
 # A function that marks the cold and the warm cells
 add_patterns <- function(plot) {

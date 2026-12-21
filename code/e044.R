@@ -8,6 +8,6 @@ library(zplot)
 edges <- c(0, 2, 5, 11, 12, 18, 24)
 rate <- c(.5, .9, .4, .1, .7, .2)
 print(sum(diff(edges) * rate))
-fig <- zplot(edges, rate, type = "step", xlab = "Hour", ylab = "Rate per hour")
+fig <- zplot(edges, rate, type = "step") |> zlabels(xlab = "Hour", ylab = "Rate per hour")
 
 zsave(fig, "e044.png", 124, 96, dpi = 225)

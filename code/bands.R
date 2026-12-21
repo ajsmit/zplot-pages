@@ -20,10 +20,8 @@ draw_day <- function(day, title) {
     contours = c(19, 21, 23, 25),
     index_contours = c(21, 25), # Only the index contours have labels
     contour_labels = TRUE,
-    contour_colour = c("white", "white", "#293D45", "white"),
-    label = "Sea surface temperature (°C)",
-    title = title
-  ) |>
+    contour_colour = c("white", "white", "#293D45", "white")
+  ) |> zlabels(label = "Sea surface temperature (°C)", title = title) |>
     # One band for each degree from 18 to 26 °C
     zbands(breaks = 18:26)
 }

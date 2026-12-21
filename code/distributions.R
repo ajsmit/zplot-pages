@@ -32,11 +32,13 @@ c <- zdistribution(
 d <- zreduce(
   iris$Petal.Length, iris$Petal.Width, iris$Sepal.Width,
   seq(0, 7, by = 0.5), seq(0, 2.6, by = 0.2), # The edges of the bins
-  missing = "white",
-  label = "Mean sepal width (cm)",
-  xlab = "Petal length (cm)",
-  ylab = "Petal width (cm)"
-)
+  missing = "white"
+) |>
+  zlabels(
+    label = "Mean sepal width (cm)",
+    xlab = "Petal length (cm)",
+    ylab = "Petal width (cm)"
+  )
 
 # Add gridlines on top of the colours
 d$grid <- TRUE

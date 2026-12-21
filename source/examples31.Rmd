@@ -1,17 +1,21 @@
 ## +v
 x <- 10*seq_len(ncol(volcano))
 y <- 10*seq_len(nrow(volcano))
-a <- zplot(volcano,coords=list(y=y,x=x),label="Elevation (m)",xlab="Column distance (m)",ylab="Row distance (m)")
+a <- zplot(volcano,coords=list(y=y,x=x)) |>
+  zlabels(label = "Elevation (m)",
+          xlab = "Column distance (m)",
+          ylab = "Row distance (m)")
 ## e001 | Fields | Contours on a measured grid | How steep is the slope of Maunga Whau? We place contours every 5 m and draw every fourth one as a heavier, labelled line, so that you can follow a level around the hill. Where the contours are close together, the slope is steep.
 @v
-fig <- zplot(volcano,coords=list(y=y,x=x),contours=seq(100,190,5),index_contours=seq(100,180,20),contour_labels=TRUE,label="Elevation (m)",cmap="forest")
+fig <- zplot(volcano,coords=list(y=y,x=x),contours=seq(100,190,5),index_contours=seq(100,180,20),contour_labels=TRUE,cmap="forest") |>
+  zlabels(label = "Elevation (m)")
 ## e002 | Fields | Hypsometric bands | Here we divide the elevations into bands of 10 m. Because we define the breaks ourselves, a colour always represents the same range of elevations, and you can compare this map with another one that uses the same breaks.
 @v
 fig <- zbands(a,breaks=seq(90,200,10))
 ## e003 | Fields | Local departure from a smooth surface | Which parts of the hill are higher than their surroundings? We calculate a Gaussian local mean and subtract it from the measured elevations. Positive residuals are higher than the local mean and negative residuals are lower.
 @v
 b <- zsmooth(a,width=3)
-fig <- zplot(a$z-b$z,cmap="anomaly",limits=c(-9,9),label="Residual (m)")
+fig <- zplot(a$z-b$z,cmap="anomaly",limits=c(-9,9)) |> zlabels(label = "Residual (m)")
 ## e004 | Fields | The highest tenth | We use dots to mark the highest 10% of the elevations, so the colours underneath remain visible. Look at the code and notice that cells equal to the threshold are included. How would the pattern change if we used > instead of >=?
 @v
 q <- quantile(a$z,.9)
@@ -66,16 +70,18 @@ keep <- seq(5,85,5)
 p <- zgrid(x[-keep],y[-keep],z[-keep],gx,gx,"idw")
 idx <- function(v) sapply(v,function(a) which.min(abs(gx-a)))
 pred <- p$z[cbind(idx(y[keep]),idx(x[keep]))]
-fig <- zplot(z[keep],pred,type="scatter",xlab="Observed",ylab="Predicted") |> zreference(slope=1,linetype=2)
+fig <- zplot(z[keep],pred,type="scatter") |>
+  zlabels(xlab = "Observed", ylab = "Predicted") |> zreference(slope=1,linetype=2)
 ## e016 | Sampling | Occupancy and sampling effort | A mean of one observation and a mean of eight look the same on a map, although they differ greatly in precision. We place the number of observations in each bin beside the means, so that the sampling effort is visible as well.
 @obs
 b <- seq(0,1,.2)
-fig <- zfigure(zreduce(x,y,z,b,b,label="Mean"),zreduce(x,y,z,b,b,"count",label="Count"),ncol=2)
+fig <- zfigure(zreduce(x,y,z,b,b) |> zlabels(label = "Mean"),zreduce(x,y,z,b,b,"count") |>
+  zlabels(label = "Count"),ncol=2)
 ## e017 | Sampling | Range within survey blocks | How variable are the measurements inside each survey block? We subtract the minimum from the maximum in every block. Be careful with blocks that have only one observation, because their range is always zero.
 @obs
 b <- seq(0,1,.25)
 f <- function(stat) zreduce(x,y,z,b,b,stat)$z
-fig <- zplot(f("max")-f("min"),label="Within-bin range")
+fig <- zplot(f("max")-f("min")) |> zlabels(label = "Within-bin range")
 ## e018 | Sampling | Concentration of samples | When many points overlap, we can count them in bins. Here we compare rectangles with hexagons for the same simulated observations. The number of observations is identical, so any difference in the pattern comes from the shape and position of the bins.
 @obs
 u <- x+y
@@ -90,7 +96,8 @@ fig <- zplot(x,y,type="scatter") |> zdense(alpha=.18,raster=TRUE) |> zreference(
 @obs
 i <- order(x)
 z[i[35:42]] <- NA
-fig <- zplot(x[i],z[i],type="line",xlab="Position",ylab="Simulated response") |> zmark(size_mm=1)
+fig <- zplot(x[i],z[i],type="line") |>
+  zlabels(xlab = "Position", ylab = "Simulated response") |> zmark(size_mm=1)
 ## +iris
 x <- iris$Petal.Length
 y <- iris$Petal.Width
@@ -124,12 +131,14 @@ fig <- zjoint(x[i],y[i],"Length (cm)","Width (cm)")
 set.seed(32)
 b <- x+rnorm(length(x),.1,.18)
 d <- b-x
-fig <- zplot((b+x)/2,d,type="scatter",xlab="Pair mean (cm)",ylab="Difference (cm)")
+fig <- zplot((b+x)/2,d,type="scatter") |>
+  zlabels(xlab = "Pair mean (cm)", ylab = "Difference (cm)")
 for (v in c(-1.96,0,1.96)) fig <- zreference(fig,mean(d)+v*sd(d),linetype=2)
 ## e029 | Distributions | A normal quantile comparison | Are the petal lengths of versicolor approximately normal? We sort the lengths and plot them against the quantiles of a normal distribution. If the data were normal, the points would follow the line closely. Look at the two ends, where departures are easiest to see.
 @iris
 a <- sort(x[g=="versicolor"])
-fig <- zplot(qnorm(ppoints(a)),a,type="scatter",xlab="Standard normal quantile",ylab="Length (cm)") |> zreference(mean(a),sd(a))
+fig <- zplot(qnorm(ppoints(a)),a,type="scatter") |>
+  zlabels(xlab = "Standard normal quantile", ylab = "Length (cm)") |> zreference(mean(a),sd(a))
 ## e030 | Distributions | Uncertainty in a median | How certain are we about a median? We draw 999 bootstrap samples from each species, calculate the median of each sample, and show the middle 95% of the results. An interval can be very narrow when many flowers have the same length.
 @iris
 set.seed(17)

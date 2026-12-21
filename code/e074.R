@@ -13,7 +13,8 @@ i <- order(colSums(ab), decreasing = TRUE)[1:3]
 j <- order(g)
 mat <- t(ab[j, i])
 colnames(mat) <- NULL
-fig <- zplot(unname(mat), label = "Score", xlab = "Site in management order", ylab = "Species index")
+fig <- zplot(unname(mat)) |>
+  zlabels(label = "Score", xlab = "Site in management order", ylab = "Species index")
 print(j)
 
 zsave(fig, "e074.png", 124, 96, dpi = 225)

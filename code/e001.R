@@ -6,7 +6,13 @@
 library(zplot)
 x <- 10 * seq_len(ncol(volcano))
 y <- 10 * seq_len(nrow(volcano))
-a <- zplot(volcano, coords = list(y = y, x = x), label = "Elevation (m)", xlab = "Column distance (m)", ylab = "Row distance (m)")
-fig <- zplot(volcano, coords = list(y = y, x = x), contours = seq(100, 190, 5), index_contours = seq(100, 180, 20), contour_labels = TRUE, label = "Elevation (m)", cmap = "forest")
+a <- zplot(volcano, coords = list(y = y, x = x)) |>
+  zlabels(
+    label = "Elevation (m)",
+    xlab = "Column distance (m)",
+    ylab = "Row distance (m)"
+  )
+fig <- zplot(volcano, coords = list(y = y, x = x), contours = seq(100, 190, 5), index_contours = seq(100, 180, 20), contour_labels = TRUE, cmap = "forest") |>
+  zlabels(label = "Elevation (m)")
 
 zsave(fig, "e001.png", 124, 96, dpi = 225)

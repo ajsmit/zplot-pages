@@ -22,9 +22,10 @@ a <- month(1)
 b <- month(7)
 stopifnot(identical(a$x, b$x), identical(a$y, b$y))
 p <- zmap(b$z - a$z, coords = list(lat = a$y, lon = a$x),
-  label = "July minus January (°C)", limits = c(-20, 20), cmap = "anomaly",
+  limits = c(-20, 20), cmap = "anomaly",
   projection = "robinson", central_longitude = 160, coast = FALSE,
   interpolate = "bilinear", graticule = FALSE, border = FALSE) |>
+  zlabels(label = "July minus January (°C)") |>
   zearth(scale = 50, layers = c("land","coast"), cache = cache, download = TRUE,
          colours = c(land = "#F4F0E8", coast = "#827C70"), key = FALSE)
 fig <- zfigure(p, title = "The seasonal contrast at sea", font = 12,
@@ -46,8 +47,9 @@ fig <- zfigure(p, title = "The margins of the Caribbean", font = 12,
 @cache
 @noaa
 a <- zplot(fetch("air"), variable="air", at=list(level=500), index=list(time=7),
-  label="Air temperature (°C)", limits=c(-52,-15), cmap="tide", interpolate="bilinear",
-  contours=seq(-50,-15,5), contour_labels=TRUE, contour_colour="white")
+  limits=c(-52,-15), cmap="tide", interpolate="bilinear",
+  contours=seq(-50,-15,5), contour_labels=TRUE, contour_colour="white") |>
+  zlabels(label = "Air temperature (°C)")
 p <- zmap(a,projection="south_polar",extent=c(-180,180,-90,-45),central_longitude=0,
           graticule=FALSE,border=FALSE)
 fig <- zfigure(p, title="Winter air over Antarctica", font=12,
@@ -91,8 +93,8 @@ months <- lapply(1:12, function(i) zplot(f,variable="sst",index=list(time=i)))
 a <- months[[1]]
 n <- Reduce("+",lapply(months,function(x) x$z >= 28))
 p <- zmap(n,coords=list(lat=a$y,lon=a$x),projection="mercator",extent=c(25,158,-26,30),
-  central_longitude=90,coast=FALSE,graticule=FALSE,cmap="Viridis",limits=c(0,12),
-  label="Months at or above 28 °C") |>
+  central_longitude=90,coast=FALSE,graticule=FALSE,cmap="Viridis",limits=c(0,12)) |>
+  zlabels(label = "Months at or above 28 °C") |>
   zearth(scale=50,layers=c("land","coast"),cache=cache,download=TRUE,key=FALSE) |>
   zframe(interval=5,label_interval=20,width_mm=1)
 fig <- zfigure(p,title="The reach of tropical surface water",font=12,
@@ -107,8 +109,9 @@ a <- at_level(700)
 b <- at_level(300)
 stopifnot(identical(a$x,b$x),identical(a$y,b$y))
 p <- zmap(a$z-b$z,coords=list(lat=a$y,lon=a$x),projection="equalearth",
-  cmap="thermal",label="Temperature difference (°C)",border=FALSE,
-  interpolate="bilinear",graticule=FALSE,contours=seq(25,55,5),contour_colour="white")
+  cmap="thermal",border=FALSE,
+  interpolate="bilinear",graticule=FALSE,contours=seq(25,55,5),contour_colour="white") |>
+  zlabels(label = "Temperature difference (°C)")
 fig <- zfigure(p,title="Between two pressure levels",font=12,
   subtitle="07    /    July air temperature at 700 hPa minus 300 hPa     ·     1991–2020",
   caption="NOAA NCEP/NCAR Reanalysis 1. Contours every 5 °C. The lower level can intersect high terrain. Bilinear display, 2.5° grid. Coastlines from maps. Equal Earth projection.")
@@ -153,8 +156,8 @@ gradient <- 100*abs(a$z[i+1,]-a$z[i-1,])/dy
 gradient[is.na(a$z[i,])] <- NA
 p <- zmap(gradient,coords=list(lat=a$y[i],lon=a$x),projection="lambert",
   extent=c(-75,45,-65,-26),central_longitude=-15,standard_parallels=c(-35,-55),
-  interpolate="bilinear",graticule=FALSE,cmap="Inferno",label="Temperature contrast (°C per 100 km)",
-  missing="#CDD6DF",coast=FALSE) |>
+  interpolate="bilinear",graticule=FALSE,cmap="Inferno",missing="#CDD6DF",coast=FALSE) |>
+  zlabels(label = "Temperature contrast (°C per 100 km)") |>
   zearth(scale=50,layers=c("land","coast"),cache=cache,download=TRUE,key=FALSE)
 fig <- zfigure(p,title="The thermal gradient across the Southern Ocean",font=12,
   subtitle="10    /    South Atlantic sector     ·     January     ·     1991–2020",

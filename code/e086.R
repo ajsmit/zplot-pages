@@ -8,6 +8,7 @@ store <- rzarr::zarr_example(example = "ostia")
 sst <- rzarr::zarr_lazy(store, "sea_surface_temperature")
 p <- zplot(sst, index = list(time = 1))
 q <- zplot(sst, index = list(time = 15))
-fig <- zplot(q$z - p$z, coords = list(lat = p$y, lon = p$x), cmap = "anomaly", limits = c(-5, 5), contours = 0, label = "Change (°C)")
+fig <- zplot(q$z - p$z, coords = list(lat = p$y, lon = p$x), cmap = "anomaly", limits = c(-5, 5), contours = 0) |>
+  zlabels(label = "Change (°C)")
 
 zsave(fig, "e086.png", 124, 96, dpi = 225)

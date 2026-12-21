@@ -50,13 +50,15 @@ draw_map <- function(well_side, map_side, title) {
     target = map_side,
     cmap = rev(hcl.colors(256, "YlGnBu")),
     limits = c(80, 140),
-    units = "m",
-    aspect = "equal",
-    label = "Hydraulic head (m)",
-    xlab = "Easting (m)",
-    ylab = "Northing (m)",
-    title = title
+    aspect = "equal"
   ) |>
+    zdeclare(units = "m") |>
+    zlabels(
+      label = "Hydraulic head (m)",
+      xlab = "Easting (m)",
+      ylab = "Northing (m)",
+      title = title
+    ) |>
     # The wells
     zmark(wells$x, wells$y, fill = "white", size_mm = 1.3, width_mm = 0.15) |>
     # The fault
@@ -98,11 +100,13 @@ ground <- function(x) 149 + 0.025 * x + 7 * cos(x / 53)
 # Draw the ground, and fill the area below with a light colour
 section <- zplot(
   x, ground(x),
-  colour = "#493D31",
-  xlab = "Distance from A (m)",
-  ylab = "Elevation (m)",
-  title = "c    Section A to B"
+  colour = "#493D31"
 ) |>
+  zlabels(
+    xlab = "Distance from A (m)",
+    ylab = "Elevation (m)",
+    title = "c    Section A to B"
+  ) |>
   zaxes(x = c(0, 400), y = c(30, 190), fixed = TRUE) |>
   zmark(
     c(x, rev(x)), c(ground(x), rep(30, length(x))), "polygon",

@@ -62,9 +62,8 @@ maps <- zplot(
   a,
   at = list(time = list(3, 6, 9)), coords = xy, ncol = 3,
   titles = c("Day 3", "Day 6", "Day 9"),
-  xlab = "East (km)", ylab = "North (km)",
-  label = "Signal", scales = signal_scale, aspect = "equal"
-)
+  scales = signal_scale, aspect = "equal"
+) |> zlabels(xlab = "East (km)", ylab = "North (km)", label = "Signal")
 zsave(maps, "lesson03-days.png", 178, 70, dpi = 215)
 
 # When does the patch pass the fixed station?
@@ -76,9 +75,8 @@ sections <- zplot(
   a,
   index = list(y = c(11, 15)), coords = xy, ncol = 2,
   titles = c("10 km north", "14 km north"),
-  xlab = "Day", ylab = "East (km)", label = "Signal",
   scales = signal_scale
-)
+) |> zlabels(xlab = "Day", ylab = "East (km)", label = "Signal")
 zsave(sections, "lesson03-sections.png", 155, 98, dpi = 215)
 
 # When does the patch reach each station?
@@ -86,9 +84,8 @@ row_series <- zplot(
   a,
   coords = xy, at = list(y = 10, x = list(8, 11, 14)),
   titles = c("8 km east", "11 km east", "14 km east"),
-  ncol = 1, share = "both", xlab = "Day", ylab = "Signal",
-  reference = 0.5
-)
+  ncol = 1, share = "both", reference = 0.5
+) |> zlabels(xlab = "Day", ylab = "Signal")
 zsave(row_series, "lesson03-row.png", 135, 140, dpi = 215)
 peaks <- vapply(row_series$panels, function(p) p$x[which.max(p$y)], numeric(1))
 stopifnot(all(peaks == c(3, 6, 9)))
@@ -97,8 +94,9 @@ stopifnot(all(peaks == c(3, 6, 9)))
 tracks <- zplot(
   a,
   coords = xy, at = list(x = c(10, 12), y = list(8, 10)), group = "x", nrow = 2,
-  titles = c("8 km north", "10 km north"), xlab = "Day", ylab = "Signal"
+  titles = c("8 km north", "10 km north")
 ) |>
+  zlabels(xlab = "Day", ylab = "Signal") |>
   zgroups(c("10" = "#166D99", "11" = "#C3542F", "12" = "#17816D"),
     labels = c("10 km east", "11 km east", "12 km east")
   )
@@ -116,8 +114,8 @@ paired <- zplot(
   a,
   coords = xy, locations = sites, titles = "station",
   at = list(time = c(2, 12)), appearance = station_lines,
-  ncol = 1, xlab = "Day", ylab = "Signal", reference = 0.5
-)
+  ncol = 1, reference = 0.5
+) |> zlabels(xlab = "Day", ylab = "Signal")
 zsave(paired, "lesson03-sites.png", 135, 140, dpi = 215)
 stopifnot(all(paired$panels[[2]]$y == a[15, 12, 2:12]))
 
@@ -126,9 +124,8 @@ together <- zplot(
   a,
   coords = xy, locations = sites, titles = "station",
   at = list(time = c(2, 12)), appearance = station_lines,
-  layout = "overlay", reference = 0.5,
-  xlab = "Day", ylab = "Signal"
-)
+  layout = "overlay", reference = 0.5
+) |> zlabels(xlab = "Day", ylab = "Signal")
 zsave(together, "lesson03-overlay.png", 138, 82, dpi = 215)
 
 # Does the choice of scale change the comparison?
@@ -136,9 +133,8 @@ by_station <- zplot(
   a,
   coords = xy, locations = sites, titles = "station",
   at = list(time = c(2, 12)), appearance = station_lines,
-  type = "scatter", share = "x", inner = TRUE, ncol = 1,
-  xlab = "Day", ylab = "Signal"
-)
+  type = "scatter", share = "x", inner = TRUE, ncol = 1
+) |> zlabels(xlab = "Day", ylab = "Signal")
 zsave(by_station, "lesson03-scales.png", 135, 158, dpi = 215)
 
 # What happens if a station stops recording?
@@ -150,8 +146,8 @@ gaps <- zplot(
   water,
   coords = axes, locations = sites, titles = "station",
   index = list(depth = 2), share = "none", appearance = station_lines,
-  ncol = 1, xlab = "Day", ylab = "Signal"
-)
+  ncol = 1
+) |> zlabels(xlab = "Day", ylab = "Signal")
 zsave(gaps, "lesson03-gaps.png", 135, 141, dpi = 215)
 stopifnot(identical(gaps$panels[[3]]$y, a[11, 15, ] / 2))
 
@@ -166,8 +162,8 @@ profiles <- zplot(
   at = list(station = list(1, 2)),
   coords = list(depth = zcoord(depth, units = "m"), station = 1:2),
   titles = c("Inshore", "Offshore"), share = "y",
-  xlab = "Temperature (°C)", reference = 16
-)
+  reference = 16
+) |> zlabels(xlab = "Temperature (°C)")
 zsave(profiles, "lesson03-profiles.png", 145, 105, dpi = 215)
 
 # Try the same comparison at the Angola–Benguela front
@@ -176,13 +172,13 @@ if (requireNamespace("rzarr", quietly = TRUE)) {
   sst <- rzarr::zarr_lazy(store, "sea_surface_temperature")
   november <- as.Date(c("2019-11-01", "2019-11-30"))
   latitudes <- c(-16.025, -17.025, -18.025)
-  temperature <- list(ylab = "SST (°C)", reference = 20)
+  temperature <- list(reference = 20)
   rows <- list(ncol = 1, share = "both")
   meridian <- zplot(
     sst,
     at = list(lat = as.list(latitudes), lon = 11.025, time = november),
     layout = rows, annotations = temperature
-  )
+  ) |> zlabels(ylab = "SST (°C)")
   zsave(meridian, "lesson03-meridian.png", 142, 147, dpi = 215)
 } else {
   message("For lesson03-meridian.png install rzarr.")
@@ -198,7 +194,7 @@ if (requireNamespace("rzarr", quietly = TRUE)) {
     sst,
     locations = coastal, titles = "site",
     at = list(time = november), layout = rows, annotations = temperature
-  )
+  ) |> zlabels(ylab = "SST (°C)")
   zsave(coast_series, "lesson03-coast.png", 142, 147, dpi = 215)
   print(coast_series$panels[[2]]$selection)
   stopifnot(
@@ -219,7 +215,7 @@ if (requireNamespace("rzarr", quietly = TRUE) && requireNamespace("sf", quietly 
     sampling = list(tolerance = 0.02),
     layout = list(mode = "overlay", locator = TRUE),
     annotations = temperature
-  )
+  ) |> zlabels(ylab = "SST (°C)")
   zsave(comparison, "lesson03-locator.png", 180, 105, dpi = 215)
   curves <- comparison$panels[[1]]
   stopifnot(identical(
@@ -239,8 +235,8 @@ if (requireNamespace("rzarr", quietly = TRUE) && requireNamespace("sf", quietly 
   regional <- zplot(
     sst,
     locations = coastal, locator = region, ncol = 2,
-    ylab = "SST (°C)", reference = c(18, 20)
-  )
+    reference = c(18, 20)
+  ) |> zlabels(ylab = "SST (°C)")
   zsave(regional, "lesson03-region.png", 175, 134, dpi = 215)
   stopifnot(identical(
     regional$panels[[2]]$x,

@@ -49,10 +49,8 @@ draw_map <- function(data, title) {
     data,
     cmap = "thermal",
     limits = c(16, 28),
-    contours = 20,
-    label = "Sea surface temperature (°C)",
-    title = title
-  )
+    contours = 20
+  ) |> zlabels(label = "Sea surface temperature (°C)", title = title)
 }
 
 # Draw the four maps with one colour scale

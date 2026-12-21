@@ -45,7 +45,7 @@ Let us draw `volcano` in both packages. With **zplot** we supply the matrix dire
 
 ```r
 h <- datasets::volcano
-zplot::zplot(h, aspect = "equal", label = "Elevation (m)")
+zplot::zplot(h, aspect = "equal") |> zlabels(label = "Elevation (m)")
 
 cells <- expand.grid(row = seq_len(nrow(h)), column = seq_len(ncol(h)))
 cells$height <- as.vector(h)

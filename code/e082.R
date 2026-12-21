@@ -10,6 +10,6 @@ slice <- function(i, k = 1) zplot(file, variable = "temperature", index = list(t
 p <- slice(1, 1)
 q <- slice(1, 10)
 print(c(p$selection$depth, q$selection$depth))
-fig <- zplot(p$z - q$z, coords = list(lat = p$y, lon = p$x), label = "Difference (K)")
+fig <- zplot(p$z - q$z, coords = list(lat = p$y, lon = p$x)) |> zlabels(label = "Difference (K)")
 
 zsave(fig, "e082.png", 124, 96, dpi = 225)

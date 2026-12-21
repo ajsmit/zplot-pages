@@ -1,5 +1,5 @@
 # Draw the initial field (zplot)
-field <- zplot(volcano, units = "m")
+field <- zplot(volcano) |> zdeclare(units = "m")
 field
 session <- zexplore(field, source = "Maunga Whau")
 app <- zstudio(session)

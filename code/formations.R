@@ -7,10 +7,9 @@ north <- 6150000
 x <- seq(0,1200,5)
 y <- seq(0,920,5)
 floor_z <- outer(y,x,function(v,u) 1.2*(245-v) + 40*sin(u/180))
-map <- zplot(floor_z, coords = list(y = y+north,x = x+east), units = "m",
-             aspect = "equal", cmap = c("#E4F6F2","#AFDDE2","#82BACC","#4286AC"),
+map <- zplot(floor_z, coords = list(y = y+north,x = x+east), aspect = "equal", cmap = c("#E4F6F2","#AFDDE2","#82BACC","#4286AC"),
              limits = c(0,350), contours = seq(50,350,50), contour_width_mm = 0.05821,
-             contour_colour = "#32687D94") |>
+             contour_colour = "#32687D94") |> zdeclare(units = "m") |>
   zdeclare(crs = 32734)
 
 # Adjacent polygons use identical contact vertices.

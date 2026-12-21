@@ -8,6 +8,6 @@ d <- airquality
 t <- as.Date("1973-05-01") + seq_len(nrow(d)) - 1
 v <- d$Ozone
 w <- as.numeric(stats::filter(v, rep(1 / 7, 7)))
-fig <- zplot(t, w, ylab = "Seven-day ozone (ppb)", type = "line")
+fig <- zplot(t, w, type = "line") |> zlabels(ylab = "Seven-day ozone (ppb)")
 
 zsave(fig, "e041.png", 124, 96, dpi = 225)

@@ -36,10 +36,9 @@ survey <- zmesh(
   extent = extent,
   cmap = "anomaly",
   limits = c(-1.3, 1.3),
-  missing = "white",
-  label = "Simulated anomaly",
-  title = "a    Oblique survey grid"
+  missing = "white"
 ) |>
+  zlabels(label = "Simulated anomaly", title = "a    Oblique survey grid") |>
   zmissing(spacing_mm = 2.1, width_mm = 0.11) |>
   zearth(natural_earth) |>
   zcartography(
@@ -67,10 +66,9 @@ currents <- zmap(
   coast = FALSE,
   graticule = FALSE,
   cmap = "tide",
-  interpolate = "bilinear",
-  label = "Simulated speed (m/s)",
-  title = "b    Current speed and direction"
+  interpolate = "bilinear"
 ) |>
+  zlabels(label = "Simulated speed (m/s)", title = "b    Current speed and direction") |>
   zvectors(u, v, spacing_mm = 5.5, length_mm = 3.5, colour = "#FFFFFFE8") |>
   zearth(natural_earth) |>
   zframe(interval = 1, label_interval = 2, width_mm = 0.8)

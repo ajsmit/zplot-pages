@@ -106,7 +106,7 @@ library(zplot)
 pen <- zstrokes("light", line = "heavy", axis = .24,
                 cap = "round", join = "round")
 series <- zplot(as.numeric(time(lynx)), as.numeric(lynx), type = "line",
-                xlab = "Year", ylab = "Lynx pelts", strokes = pen)
+                strokes = pen) |> zlabels(xlab = "Year", ylab = "Lynx pelts")
 series
 ```
 
@@ -127,12 +127,12 @@ Use [zlabel()](reference/zlabel.html) for chemical formulae and units. In `"O_2"
 ```r
 library(zplot)
 
-zplot(1:5, c(8, 7, 6, 5, 4),
-      xlab = zlabel("Time", "h"),
-      ylab = zlabel("Dissolved O_2", "mg L^-1"))
+zplot(1:5, c(8, 7, 6, 5, 4)) |>
+  zlabels(xlab = zlabel("Time", "h"),
+          ylab = zlabel("Dissolved O_2", "mg L^-1"))
 ```
 
-For Greek letters, italic variables or fractions you can supply an R mathematical expression, e.g. `zlabel(expression(Delta*T), "degC")`. The labels are measured on the output device. Installed fonts can differ between computers. A label controls the displayed text only. Use `units` in `zplot()` to record the units of the measurements.
+For Greek letters, italic variables or fractions you can supply an R mathematical expression, e.g. `zlabel(expression(Delta*T), "degC")`. The labels are measured on the output device. Installed fonts can differ between computers. A label controls the displayed text only. Use `zdeclare()` to record the units of the measurements.
 
 ## LaTeX maths
 
@@ -147,10 +147,10 @@ Use [ztex()](reference/ztex.html) to mix ordinary text and maths. Enclose the ma
 ```r
 library(zplot)
 phase <- seq(0, 2*pi, length.out = 121)
-zplot(phase, sin(phase),
-      title = ztex(r"(Tidal elevation $\eta$)"),
-      xlab = ztex(r"(Phase $\theta$ (radians))"),
-      ylab = ztex(r"($\eta$ (m))")) |>
+zplot(phase, sin(phase)) |>
+    zlabels(title = ztex(r"(Tidal elevation $\eta$)"),
+            xlab = ztex(r"(Phase $\theta$ (radians))"),
+            ylab = ztex(r"($\eta$ (m))")) |>
     zaxes(xticks = (0:2)*pi,
           xlabels = ztex(c("0", r"($\pi$)", r"($2\pi$)"))) |>
     zmark(pi/2, .6, "text", size = 10,
@@ -196,8 +196,8 @@ For a dense record, choose how frequently to draw a symbol with [zgroups()](refe
 library(zplot)
 hour <- seq(0, 24, by = .25)
 temp <- 18 + 1.5 * cos(2*pi*(hour - 15)/24)
-zplot(hour, temp, group = rep("Surface", length(hour)),
-      xlab = "Hour of day", ylab = zlabel("Temperature", "degC")) |>
+zplot(hour, temp, group = rep("Surface", length(hour))) |>
+  zlabels(xlab = "Hour of day", ylab = zlabel("Temperature", "degC")) |>
     zgroups(c(Surface = "#006963"), markers = TRUE, marker_every = 12,
             symbols = 21, fill = NA, size_mm = 4.7, marker_gap_mm = 0)
 ```

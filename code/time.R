@@ -29,16 +29,18 @@ draw_section <- function(method, title) {
     coords = list(lat = as.numeric(section$y), time = days),
     time_step = 1, # We expect one measurement per day
     interpolate = method,
-    units = "degC",
     cmap = "thermal",
     limits = c(16, 28),
     missing = "#BAC6CD",
     contours = 20,
-    contour_labels = TRUE,
-    label = "Sea surface temperature (°C)",
-    xlab = "November 2019",
-    title = title
-  )
+    contour_labels = TRUE
+  ) |>
+    zdeclare(units = "degC") |>
+    zlabels(
+      label = "Sea surface temperature (°C)",
+      xlab = "November 2019",
+      title = title
+    )
 }
 
 # Draw the grid cells, and then a smooth display of the same values

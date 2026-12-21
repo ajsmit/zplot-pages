@@ -31,11 +31,13 @@ draw_month <- function(month, title) {
     index = list(time = month),
     cmap = "thermal",
     limits = c(-95, 30),
-    contours = c(-60, -40, -20, 0),
-    label = "Air temperature (°C)",
-    ylab = "Pressure (hPa)",
-    title = title
-  )
+    contours = c(-60, -40, -20, 0)
+  ) |>
+    zlabels(
+      label = "Air temperature (°C)",
+      ylab = "Pressure (hPa)",
+      title = title
+    )
 }
 
 # Draw January and July

@@ -25,14 +25,13 @@ draw_latitude <- function(latitude, title) {
   zplot(
     distance,
     coords = list(lat = lat, lon = lon),
-    units = "km",
     cmap = "tide",
     limits = c(0, 320),
     contours = 100,
-    contour_labels = TRUE,
-    label = "Distance from the centre (km)",
-    title = title
-  )
+    contour_labels = TRUE
+  ) |>
+    zdeclare(units = "km") |>
+    zlabels(label = "Distance from the centre (km)", title = title)
 }
 
 # Draw three latitudes side by side with one colour scale

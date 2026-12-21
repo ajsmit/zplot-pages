@@ -23,8 +23,8 @@ months <- lapply(1:12, function(i) zplot(f,variable="sst",index=list(time=i)))
 a <- months[[1]]
 n <- Reduce("+",lapply(months,function(x) x$z >= 28))
 p <- zmap(n,coords=list(lat=a$y,lon=a$x),projection="mercator",extent=c(25,158,-26,30),
-  central_longitude=90,coast=FALSE,graticule=FALSE,cmap="Viridis",limits=c(0,12),
-  label="Months at or above 28 °C") |>
+  central_longitude=90,coast=FALSE,graticule=FALSE,cmap="Viridis",limits=c(0,12)) |>
+  zlabels(label = "Months at or above 28 °C") |>
   zearth(scale=50,layers=c("land","coast"),cache=cache,download=TRUE,key=FALSE) |>
   zframe(interval=5,label_interval=20,width_mm=1)
 fig <- zfigure(p,title="The reach of tropical surface water",font=12,

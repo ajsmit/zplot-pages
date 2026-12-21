@@ -33,7 +33,7 @@ print(data.frame(station,pressure=pressure[i],depth=depth[i],degC=theta[i]))
 
 file <- rzarr::zarr_example_netcdf("profiles")
 source_map <- zplot(file,variable="temperature",index=list(time=1,depth=1),
-                    cmap="thermal",label="Potential temperature (K)")
+                    cmap="thermal") |> zlabels(label = "Potential temperature (K)")
 pick <- zaction(zexplore(source_map,data=file),"select",x=lon,y=lat)$inspection
 print(c(lon=pick$x,lat=pick$y,monthly_K=pick$value))
 convert <- function(p) zconvert(p,"degC",function(v) v-273.15)

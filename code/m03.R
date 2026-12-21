@@ -19,8 +19,9 @@ fetch <- function(field) {
   f
 }
 a <- zplot(fetch("air"), variable="air", at=list(level=500), index=list(time=7),
-  label="Air temperature (°C)", limits=c(-52,-15), cmap="tide", interpolate="bilinear",
-  contours=seq(-50,-15,5), contour_labels=TRUE, contour_colour="white")
+  limits=c(-52,-15), cmap="tide", interpolate="bilinear",
+  contours=seq(-50,-15,5), contour_labels=TRUE, contour_colour="white") |>
+  zlabels(label = "Air temperature (°C)")
 p <- zmap(a,projection="south_polar",extent=c(-180,180,-90,-45),central_longitude=0,
           graticule=FALSE,border=FALSE)
 fig <- zfigure(p, title="Winter air over Antarctica", font=12,

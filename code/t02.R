@@ -53,17 +53,23 @@ south <- data.frame(
 # Draw the figure (zplot)
 a <- zplot(
   north,
-  x = "km", y = "signal", type = "line", colour = "blue",
-  title = "Northern transect", xlab = "Distance (km)",
-  ylab = "Fluorescence (relative units)"
-)
+  x = "km", y = "signal", type = "line", colour = "blue"
+) |>
+  zlabels(
+    title = "Northern transect",
+    xlab = "Distance (km)",
+    ylab = "Fluorescence (relative units)"
+  )
 
 b <- zplot(
   south,
-  x = "distance_km", y = "fluorescence", type = "line", colour = "blue",
-  title = "Southern transect", xlab = "Distance (km)",
-  ylab = "Fluorescence (relative units)"
-)
+  x = "distance_km", y = "fluorescence", type = "line", colour = "blue"
+) |>
+  zlabels(
+    title = "Southern transect",
+    xlab = "Distance (km)",
+    ylab = "Fluorescence (relative units)"
+  )
 
 # Mark the observations in each panel (zplot 2.1.0.9029 or later)
 transects <- zfigure(a, b, ncol = 1) |>

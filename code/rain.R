@@ -24,9 +24,9 @@ draw_day <- function(day) {
     coast = FALSE,
     graticule = FALSE,
     cmap = "Viridis",
-    limits = c(0, 100),
-    label = "Rainfall (mm)"
+    limits = c(0, 100)
   ) |>
+    zlabels(label = "Rainfall (mm)") |>
     zstipple(function(z) z > 60, "Above 60 mm", colour = "white")
 }
 

@@ -24,8 +24,9 @@ a <- at_level(700)
 b <- at_level(300)
 stopifnot(identical(a$x,b$x),identical(a$y,b$y))
 p <- zmap(a$z-b$z,coords=list(lat=a$y,lon=a$x),projection="equalearth",
-  cmap="thermal",label="Temperature difference (°C)",border=FALSE,
-  interpolate="bilinear",graticule=FALSE,contours=seq(25,55,5),contour_colour="white")
+  cmap="thermal",border=FALSE,
+  interpolate="bilinear",graticule=FALSE,contours=seq(25,55,5),contour_colour="white") |>
+  zlabels(label = "Temperature difference (°C)")
 fig <- zfigure(p,title="Between two pressure levels",font=12,
   subtitle="07    /    July air temperature at 700 hPa minus 300 hPa     ·     1991–2020",
   caption="NOAA NCEP/NCAR Reanalysis 1. Contours every 5 °C. The lower level can intersect high terrain. Bilinear display, 2.5° grid. Coastlines from maps. Equal Earth projection.")

@@ -11,7 +11,8 @@ g <- dune.env$Management
 ab <- as.matrix(dune)
 i <- order(colSums(ab), decreasing = TRUE)[1:3]
 p <- 1 * (ab[, i] > 0)
-fig <- zplot(crossprod(p), label = "Shared sites", xlab = "Species index", ylab = "Species index")
+fig <- zplot(crossprod(p)) |>
+  zlabels(label = "Shared sites", xlab = "Species index", ylab = "Species index")
 print(colnames(p))
 
 zsave(fig, "e075.png", 124, 96, dpi = 225)

@@ -25,9 +25,10 @@ a <- month(1)
 b <- month(7)
 stopifnot(identical(a$x, b$x), identical(a$y, b$y))
 p <- zmap(b$z - a$z, coords = list(lat = a$y, lon = a$x),
-  label = "July minus January (°C)", limits = c(-20, 20), cmap = "anomaly",
+  limits = c(-20, 20), cmap = "anomaly",
   projection = "robinson", central_longitude = 160, coast = FALSE,
   interpolate = "bilinear", graticule = FALSE, border = FALSE) |>
+  zlabels(label = "July minus January (°C)") |>
   zearth(scale = 50, layers = c("land","coast"), cache = cache, download = TRUE,
          colours = c(land = "#F4F0E8", coast = "#827C70"), key = FALSE)
 fig <- zfigure(p, title = "The seasonal contrast at sea", font = 12,

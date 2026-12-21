@@ -16,11 +16,13 @@ flowers <- zplot(
   iris,
   x = "Sepal.Length",
   y = "Petal.Length",
-  group = "Species",
-  title = "a    Iris morphology",
-  xlab = "Sepal length (cm)",
-  ylab = "Petal length (cm)"
-)
+  group = "Species"
+) |>
+  zlabels(
+    title = "a    Iris morphology",
+    xlab = "Sepal length (cm)",
+    ylab = "Petal length (cm)"
+  )
 
 # A time series (the line is interrupted where measurements are missing)
 air <- zplot(
@@ -28,11 +30,8 @@ air <- zplot(
   x = "date",
   y = "Ozone",
   type = "line",
-  colour = "#116D76",
-  title = "b    New York, 1973",
-  xlab = "Sampling date",
-  ylab = "Ozone (ppb)"
-)
+  colour = "#116D76"
+) |> zlabels(title = "b    New York, 1973", xlab = "Sampling date", ylab = "Ozone (ppb)")
 
 # Place the panels side by side
 fig <- zfigure(

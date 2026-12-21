@@ -15,14 +15,12 @@ range(second)
 scale <- list(cmap = "thermal", limits = c(14, 20))
 
 # Use the same colour for the same temperature
-a <- zplot(v,
-  units = "degC", scales = scale, label = "Temperature",
-  title = "First survey"
-)
-b <- zplot(second,
-  units = "degC", scales = scale, label = "Temperature",
-  title = "Second survey"
-)
+a <- zplot(v, scales = scale) |>
+  zdeclare(units = "degC") |>
+  zlabels(label = "Temperature", title = "First survey")
+b <- zplot(second, scales = scale) |>
+  zdeclare(units = "degC") |>
+  zlabels(label = "Temperature", title = "Second survey")
 
 # Draw one colour scale
 fig <- zfigure(a, b, share = TRUE, ncol = 2, font = 9)

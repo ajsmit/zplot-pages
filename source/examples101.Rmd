@@ -2,7 +2,8 @@
 h <- volcano[,ncol(volcano):1]
 x <- 10*(seq_len(ncol(h))-1)
 y <- 10*(seq_len(nrow(h))-1)
-a <- zplot(h,coords=list(y=y,x=x),units="m",aspect="equal",xlab="Easting (m)",ylab="Northing (m)")
+a <- zplot(h,coords=list(y=y,x=x),aspect="equal") |> zdeclare(units = "m") |>
+  zlabels(xlab = "Easting (m)", ylab = "Northing (m)")
 ## e061 | Earth science | Steep slopes on Maunga Whau | To calculate a slope, we need horizontal distances and elevations in the same unit. Both are in metres here. We reverse the columns of volcano to place west on the left of the map, as in Lesson 1.
 @hill
 fig <- zterrain(a,"slope")
@@ -66,12 +67,14 @@ fig <- zternary(part[rowSums(part)>0,],normalise=TRUE)
 j <- order(g)
 mat <- t(ab[j,i])
 colnames(mat) <- NULL
-fig <- zplot(unname(mat), label="Score", xlab="Site in management order", ylab="Species index")
+fig <- zplot(unname(mat)) |>
+  zlabels(label = "Score", xlab = "Site in management order", ylab = "Species index")
 print(j)
 ## e075 | Ecology | Co-occurrence in a presence matrix | How often do two species occur at the same site? We change the scores to presence or absence, and then count the shared sites for every pair. The diagonal gives the number of sites for each species. Species that occur together do not necessarily interact.
 @eco
 p <- 1*(ab[,i]>0)
-fig <- zplot(crossprod(p),label="Shared sites",xlab="Species index",ylab="Species index")
+fig <- zplot(crossprod(p)) |>
+  zlabels(label = "Shared sites", xlab = "Species index", ylab = "Species index")
 print(colnames(p))
 ## e076 | Ecology | A similarity tree | A cluster analysis joins the most similar sites first and continues until all of them are connected. The result is a tree. Its branches describe similarity in species composition, and have nothing to do with evolutionary relationships.
 @eco
@@ -85,7 +88,8 @@ effort <- c(0,2,1,2,1,2,0,1,1,1,2,1)
 rate <- sweep(unname(a), 2, replace(effort, effort == 0, NA_real_), "/")
 low <- a == 1 & is.finite(rate)
 # Draw the figure with zplot.
-fig <- zplot(rate, label="Count per unit effort", xlab="Station", ylab="Species index") |>
+fig <- zplot(rate) |>
+  zlabels(label = "Count per unit effort", xlab = "Station", ylab = "Species index") |>
     zstipple(unname(low), "Count of one", by_position=TRUE)
 ## e078 | Ecology | Mixing two sediment sources | Suppose that the sediment in an estuary is a mixture from two sources. Each mixture consists of sand, silt and clay, and all the possible mixtures lie on a straight line between the sources. The code confirms that the three fractions add up to one.
 f <- seq(0,1,.1)
@@ -111,16 +115,18 @@ sst <- rzarr::zarr_lazy(store,"sea_surface_temperature")
 @sea
 a <- lapply(1:12,function(i) slice(i)$z)
 p <- slice(7)
-fig <- zplot(a[[7]]-Reduce("+",a)/12,coords=list(lat=p$y,lon=p$x),cmap="anomaly",limits=c(-5,5),label="July departure (K)")
+fig <- zplot(a[[7]]-Reduce("+",a)/12,coords=list(lat=p$y,lon=p$x),cmap="anomaly",limits=c(-5,5)) |>
+  zlabels(label = "July departure (K)")
 ## e082 | Ocean and air | Difference between depths | We subtract the temperature at 95 m from the temperature at 5 m. A positive difference means that the upper water is warmer. The code prints the two depths first, because we selected them by position and need to confirm that they are the ones we want.
 @sea
 p <- slice(1,1)
 q <- slice(1,10)
 print(c(p$selection$depth,q$selection$depth))
-fig <- zplot(p$z-q$z,coords=list(lat=p$y,lon=p$x),label="Difference (K)")
+fig <- zplot(p$z-q$z,coords=list(lat=p$y,lon=p$x)) |> zlabels(label = "Difference (K)")
 ## e083 | Ocean and air | A time–depth section | How does the temperature of the water column change during the year? We select one position in the ocean and keep depth and time. Follow the 290 K contour from month to month to see when the warm layer is at its deepest.
 @sea
-fig <- zplot(file,variable="temperature",index=list(lon=2,lat=3),contours=c(285,290),contour_labels=TRUE,cmap="thermal",label="Potential temperature (K)")
+fig <- zplot(file,variable="temperature",index=list(lon=2,lat=3),contours=c(285,290),contour_labels=TRUE,cmap="thermal") |>
+  zlabels(label = "Potential temperature (K)")
 ## e084 | Ocean and air | Two views of a coastal front | Did the Angola–Benguela front move during November 2019? We draw the first and last days with the same colour scale and the same 20 °C contour. Two dates show a change in position, but they cannot show what happened on the days between.
 @ostia
 fig <- zplot(sst,at=list(time=as.list(as.Date(c("2019-11-01","2019-11-30")))),ncol=2,contours=20,cmap="thermal",limits=c(16,28))
@@ -133,7 +139,8 @@ fig <- zmissing(p)
 @ostia
 p <- zplot(sst,index=list(time=1))
 q <- zplot(sst,index=list(time=15))
-fig <- zplot(q$z-p$z,coords=list(lat=p$y,lon=p$x),cmap="anomaly",limits=c(-5,5),contours=0,label="Change (°C)")
+fig <- zplot(q$z-p$z,coords=list(lat=p$y,lon=p$x),cmap="anomaly",limits=c(-5,5),contours=0) |>
+  zlabels(label = "Change (°C)")
 ## e087 | Ocean and air | Warm days per observed day | What fraction of the days was warmer than 20 °C? For each cell, we divide the number of warm days by the number of days with data. Cells with fewer than 20 days of data are excluded, since a fraction based on a few days is unreliable.
 @ostia
 cube <- simplify2array(lapply(1:30,function(i) zplot(sst,index=list(time=i))$z))
@@ -141,7 +148,8 @@ n <- apply(is.finite(cube),1:2,sum)
 p <- apply(cube>20,1:2,sum,na.rm=TRUE)/n
 p[n<20] <- NA
 a <- zplot(sst,index=list(time=1))
-fig <- zplot(p,coords=list(lat=a$y,lon=a$x),limits=c(0,1),label="Fraction above 20 °C")
+fig <- zplot(p,coords=list(lat=a$y,lon=a$x),limits=c(0,1)) |>
+  zlabels(label = "Fraction above 20 °C")
 ## e088 | Ocean and air | Simulated temperature and salinity | A temperature–salinity diagram helps oceanographers to recognise water masses. Each point in this simulated profile has a temperature, a salinity and a depth. Follow the points from the surface to 300 m and see how both properties change.
 depth <- seq(0,300,10)
 temp <- 9+11*exp(-depth/80)
@@ -157,7 +165,8 @@ j <- 0:20
 lon <- outer(i,j,function(i,j) 12+.3*j+.1*i)
 lat <- outer(i,j,function(i,j) -37+.3*i+.15*sin(j/4))
 centre <- function(x) (x[-1,-1]+x[-1,-ncol(x)]+x[-nrow(x),-1]+x[-nrow(x),-ncol(x)])/4
-fig <- zmesh(sin(centre(lon))+cos(centre(lat)),lon,lat,projection="mercator",coast=FALSE,label="Simulated signal")
+fig <- zmesh(sin(centre(lon))+cos(centre(lat)),lon,lat,projection="mercator",coast=FALSE) |>
+  zlabels(label = "Simulated signal")
 ## +body
 u <- seq(-2,2,length.out=29)
 r <- outer(u,u,function(y,x) (x-.4*y)^2+y^2)
@@ -194,9 +203,11 @@ fig <- zplot(d,"Sepal.Length","Petal.Length",group=c("site","Species"),layout="p
 ## e098 | Composition and space | Two measures of spread | Old Faithful has short and long eruptions. The large panel shows how the waiting time is related to the duration of the eruption, and the two small panels show the distribution of each variable. We use zlayout() to give the main relationship more space.
 x <- faithful$eruptions
 y <- faithful$waiting
-fig <- zlayout(c("AB","AC"),A=zplot(x,y,type="scatter",xlab="Duration",ylab="Wait"),B=zdistribution(x,"empirical",xlab="Duration (min)"),C=zdistribution(y,"empirical",xlab="Wait (min)"))
+fig <- zlayout(c("AB","AC"),A=zplot(x,y,type="scatter") |>
+  zlabels(xlab = "Duration", ylab = "Wait"),B=zdistribution(x,"empirical",xlab="Duration (min)"),C=zdistribution(y,"empirical",xlab="Wait (min)"))
 ## e099 | Composition and space | Lightness and contour position | Compare the contour labels over a colour scale and its greyscale equivalent. Check the labels on the darkest and lightest parts of both panels. To convert the entire figure, pass output = zoutput(colour = "monochrome") to zsave().
-p <- zplot(volcano,contours=seq(110,180,10),contour_labels=TRUE,label="Elevation (m)")
+p <- zplot(volcano,contours=seq(110,180,10),contour_labels=TRUE) |>
+  zlabels(label = "Elevation (m)")
 rgb <- col2rgb(p$palette) / 255
 shades <- grey(drop(c(.2126, .7152, .0722) %*% rgb))
 fig <- zlayout(p, zscale(p, cmap = shades), ncol = 2)

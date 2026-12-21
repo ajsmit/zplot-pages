@@ -15,10 +15,8 @@ truth <- outer(u, u, ridge)
 # Draw the survey grid
 levels <- c(-0.2, 0.2, 0.6)
 scale <- list(limits = c(-1, 1), cmap = "anomaly")
-p <- zplot(coarse,
-  coords = list(y = x, x = x), units = "1",
-  contours = levels, scales = scale
-)
+p <- zplot(coarse, coords = list(y = x, x = x), contours = levels, scales = scale) |>
+  zdeclare(units = "1")
 print(p)
 
 # Estimate the intermediate values
@@ -26,10 +24,8 @@ fine <- zregrid(p, x = u, y = u, method = "bilinear")
 zdescribe(fine)
 
 # Compare with direct calculation
-q <- zplot(truth,
-  coords = list(y = u, x = u), units = "1",
-  contours = levels, scales = scale
-)
+q <- zplot(truth, coords = list(y = u, x = u), contours = levels, scales = scale) |>
+  zdeclare(units = "1")
 fig <- zfigure(zlabels(fine, title = "Interpolated"),
   zlabels(q, title = "Calculated"),
   ncol = 2, share = TRUE, font = 9
@@ -57,8 +53,10 @@ estimated <- track(fine)
 calculated <- track(q)
 head(estimated)
 profiles <- zfigure(
-  zplot(estimated$distance, estimated$value, type = "line", title = "Interpolated"),
-  zplot(calculated$distance, calculated$value, type = "line", title = "Calculated"),
+  zplot(estimated$distance, estimated$value, type = "line") |>
+    zlabels(title = "Interpolated"),
+  zplot(calculated$distance, calculated$value, type = "line") |>
+    zlabels(title = "Calculated"),
   ncol = 1, share = "both"
 )
 profiles <- zlabels(profiles, xlab = "Distance along route", ylab = "Ridge height")
@@ -67,7 +65,8 @@ zsave(profiles, "lesson09-ridge.png", 154, 130, dpi = 215)
 # When is a transect a terrain profile?
 if (requireNamespace("sf", quietly = TRUE)) {
   site <- list(northing = 6200000 + 100 * u, easting = 300000 + 100 * u)
-  terrain <- zplot(100 * truth, coords = site, x = "easting", units = "m") |>
+  terrain <- zplot(100 * truth, coords = site, x = "easting") |>
+    zdeclare(units = "m") |>
     zdeclare(crs = 32734)
   section <- zprofile(terrain, c(299600, 300400), c(6200000, 6200000),
     spacing = 10, exaggeration = 2

@@ -21,10 +21,8 @@ keep <- n >= 9 & f >= 0.75
 # Draw the rule on the map
 # Locate the smallest sample
 table(n)
-p <- zplot(m,
-  cmap = "anomaly", limits = c(-1.5, 1.5),
-  label = "Mean simulated change"
-)
+p <- zplot(m, cmap = "anomaly", limits = c(-1.5, 1.5)) |>
+  zlabels(label = "Mean simulated change")
 print(p)
 
 # Show agreement

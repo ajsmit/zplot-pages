@@ -8,7 +8,7 @@ library(zplot)
 
 # A function that makes an empty sheet without axes
 empty_sheet <- function(title) {
-  sheet <- zplot(c(0, 100), c(0, 110), title = title, aspect = "equal")
+  sheet <- zplot(c(0, 100), c(0, 110), aspect = "equal") |> zlabels(title = title)
   sheet$empty <- TRUE
   sheet$blank <- TRUE
   sheet

@@ -6,14 +6,14 @@ If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal.
 remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9033", upgrade = "never")
 library(zplot)
 
-zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
-      label = "Elevation (m)")
+zplot(volcano, contours = c(120, 150, 180), cmap = "forest") |>
+  zlabels(label = "Elevation (m)")
 ```
 
 To revise the wording, keep the field and change only the labels you need.
 
 ```r
-hill <- zplot(volcano, units = "m")
+hill <- zplot(volcano) |> zdeclare(units = "m")
 hill |>
   zlabels(title = "Maunga Whau", subtitle = "Elevation above sea level",
           xlab = "Column", ylab = "Row", source = "Source: R datasets, volcano")
@@ -24,8 +24,8 @@ Use [zlabels()](reference/zlabels.html) for titles and the source credit. Use [z
 The columns of a matrix run along the *x* axis and the first row is at the bottom. To show real positions, supply a named list with the coordinates of the cell centres, in the same order as the dimensions of the array.
 
 ```r
-sites <- zplot(iris, "Sepal.Length", "Petal.Length", group = "Species",
-               xlab = "Sepal length (cm)", ylab = "Petal length (cm)")
+sites <- zplot(iris, "Sepal.Length", "Petal.Length", group = "Species") |>
+  zlabels(xlab = "Sepal length (cm)", ylab = "Petal length (cm)")
 sites
 ```
 
@@ -96,8 +96,8 @@ For an ocean model with depth varying along the section, derive height in metres
 
 ```r
 section <- zmesh(salinity, x = longitude, y = height,
-                 registration = "node", interpolate = "linear",
-                 xlab = "Longitude (°E)", ylab = "Height (m)")
+                 registration = "node", interpolate = "linear") |>
+  zlabels(xlab = "Longitude (°E)", ylab = "Height (m)")
 upper <- zaxes(section, y = c(-100, 0))
 ```
 
@@ -122,8 +122,8 @@ d <- read.csv("transect.csv")
 d_sorted <- d[order(d$km), ]
 
 # Draw the figure (zplot)
-zplot(d_sorted, x = "km", y = "signal", type = "line",
-      xlab = "Distance (km)", ylab = "Fluorescence (relative units)")
+zplot(d_sorted, x = "km", y = "signal", type = "line") |>
+  zlabels(xlab = "Distance (km)", ylab = "Fluorescence (relative units)")
 ```
 
 In base R a column is written as `d$km`. In zplot a column is named in quotes, as in `x = "km"`, and a bare name such as `x = km` stops with a message. Keep the data step out of the zplot call, so the table that is drawn has a name you can inspect first.
@@ -148,7 +148,7 @@ zfigure(p, styled, ncol = 2)
 `zplot()` draws a complete plot. Keep the instructions in your R script. If you want to move a station marker, change the coordinates in the call that added the marker and rerun the script. To compare two presentations of one field, assign the field once and start both versions from that object.
 
 ```r
-hill <- zplot(volcano, units = "m")
+hill <- zplot(volcano) |> zdeclare(units = "m")
 hill
 labelled <- hill |>
   zlabels(title = "Maunga Whau", subtitle = "Elevation on a 10 m grid",
@@ -168,7 +168,7 @@ For a single scatter series, `zmark()` changes the existing points. The second c
 ```r
 day <- as.Date("2026-01-01") + c(0:2, 8:10)
 temperature <- c(14, 15, 14, 12, 13, 13)
-p <- zplot(day, temperature, type = "line", time_step = 1, units = "degC")
+p <- zplot(day, temperature, type = "line", time_step = 1) |> zdeclare(units = "degC")
 p |> zlabels(ylab = "Temperature") |>
   zaxes(x = range(day)) |>
   zribbon(lower = temperature - 1, upper = temperature + 1)
@@ -243,8 +243,8 @@ Choose where the figure will appear. The **format** sets the dimensions of the p
 ```r
 old <- options(zplot.format = zformat("A4", columns = 2),
                zplot.style = "Navy")
-p <- zplot(1:5, c(17, 18, 19, 21, 20), type = "line",
-           xlab = "Day", ylab = "Temperature (°C)")
+p <- zplot(1:5, c(17, 18, 19, 21, 20), type = "line") |>
+  zlabels(xlab = "Day", ylab = "Temperature (°C)")
 zproof(p, caption = "Figure 1. Simulated daily temperature.")
 zsave(p, "temperature.pdf")
 zsave(p, "temperature-slide.png", format = zformat("slide"))
@@ -275,7 +275,7 @@ The two station records below share an axis title. Matching scales allow the upp
 temperature <- cbind(Bay = c(17, 18, 19, 21, 20), Cape = c(16, 17, 18, 19, 21))
 dimnames(temperature) <- list(day = 1:5, site = c("Bay", "Cape"))
 p <- zplot(temperature, at = list(site = list("Bay", "Cape")),
-           ncol = 1, ylab = "Temperature (°C)") |> zreference(20)
+           ncol = 1) |> zlabels(ylab = "Temperature (°C)") |> zreference(20)
 zsave(p, "stations.png", format = zformat("A4", span = 1), dpi = 300)
 ```
 
@@ -283,7 +283,7 @@ To compare arrangements at a given size, use `ncol = "auto"`. Check the selected
 
 ```r
 records <- zplot(temperature, at = list(site = list("Bay", "Cape")),
-                 ncol = "auto", ylab = "Temperature (°C)")
+                 ncol = "auto") |> zlabels(ylab = "Temperature (°C)")
 proof <- zsave(records, "records.png", width_mm = 176, height_mm = 85,
                layout_report = "check")
 proof$arrangements
@@ -306,7 +306,7 @@ temp <- array(c(17, 18, 20, 21, 20, 19, 16, 16, 17, 19, 21, 20,
               dim = lengths(coords))
 fig <- zplot(temp, coords = coords, group = "site",
              at = list(depth = list(5, 55)), ncol = "auto",
-             titles = c("5 m", "55 m"), ylab = "Temperature (°C)")
+             titles = c("5 m", "55 m")) |> zlabels(ylab = "Temperature (°C)")
 fig
 proof <- zsave(fig, "depths.pdf", 176, 91, layout_report = "check")
 proof$guides
@@ -373,8 +373,8 @@ contour_lines <- list(
   index_contours = 140
 )
 
-zplot(volcano, scales = elevation, appearance = contour_lines,
-      label = "Elevation (m)")
+zplot(volcano, scales = elevation, appearance = contour_lines) |>
+  zlabels(label = "Elevation (m)")
 ```
 
 Supply a named list for each group. The help for `zplot()` describes each setting.
@@ -527,7 +527,7 @@ The [tidal example](gallery/latex-maths.html) shows two simulated tides with a p
 ```r
 install.packages("latex2exp")  # Once, for LaTeX notation
 phase <- seq(0, 2*pi, length.out = 121)
-zplot(phase, sin(phase), title = ztex(r"(Elevation $\eta$ (m))")) |>
+zplot(phase, sin(phase)) |> zlabels(title = ztex(r"(Elevation $\eta$ (m))")) |>
     zaxes(xticks = (0:2)*pi, xlabels = ztex(c("0", r"($\pi$)", r"($2\pi$)"))) |>
     zmark(pi/2, .6, "text", text = ztex(r"($\theta = \frac{\pi}{2}$)"), size = 10)
 ```
@@ -559,8 +559,8 @@ A symbol at every observation can obscure a densely sampled curve. The [temperat
 ```r
 hour <- seq(0, 24, by = .25)
 temp <- 18 + 1.5 * cos(2*pi*(hour - 15)/24)
-zplot(hour, temp, type = "line", group = rep("Surface", length(hour)),
-      xlab = "Hour of day", ylab = zlabel("Temperature", "degC")) |>
+zplot(hour, temp, type = "line", group = rep("Surface", length(hour))) |>
+  zlabels(xlab = "Hour of day", ylab = zlabel("Temperature", "degC")) |>
     zgroups(c(Surface = "#006963"), markers = TRUE, marker_every = 12,
             symbols = 21, fill = NA, size_mm = 4.7, marker_gap_mm = 0)
 ```
@@ -595,8 +595,8 @@ Height contours over temperature are a familiar sight on weather charts. Give `z
 
 ```r
 height <- outer(lat, lon, function(a, b) 1450 + 3 * a + 25 * sin(b / 6))
-height <- zplot(height, coords = list(lat = lat, lon = lon), units = "m",
-                label = "Height")
+height <- zplot(height, coords = list(lat = lat, lon = lon)) |> zdeclare(units = "m") |>
+  zlabels(label = "Height")
 chart <- zisolines(map, height, levels = seq(1320, 1420, 20))
 ```
 
@@ -607,9 +607,9 @@ Isolines join places with equal values of a continuous quantity. Habitat classes
 Use `reduce` to combine days, depths or ensemble members. Here the first ten days become one mean map. The result records how many days contributed to each cell.
 
 ```r
-early <- zplot(sst, at = list(day = c(1, 10)), reduce = list(day = "mean"),
-               units = "degC", label = "Mean temperature (°C)",
-               title = "Days 1 to 10")
+early <- zplot(sst, at = list(day = c(1, 10)), reduce = list(day = "mean")) |>
+  zdeclare(units = "degC") |>
+  zlabels(label = "Mean temperature (°C)", title = "Days 1 to 10")
 ```
 
 Months differ in length. When the time axis has recorded bounds, `reduce = list(time = list("mean", weights = "bounds"))` weights each month by its number of days.
@@ -630,8 +630,8 @@ page <- ztags(ztarget(page, NULL))
 Two maps can share a colour bar only when the quantity and the units agree. Convert one of the fields first. zplot changes the units in the title and records the conversion in the description of the panel.
 
 ```r
-kelvin <- zplot(sst[, , 20] + 273.15, coords = list(lat = lat, lon = lon),
-                units = "K", label = "Temperature (K)", title = "Day 20")
+kelvin <- zplot(sst[, , 20] + 273.15, coords = list(lat = lat, lon = lon)) |>
+  zdeclare(units = "K") |> zlabels(label = "Temperature (K)", title = "Day 20")
 day20 <- zconvert(kelvin, "degC", function(k) k - 273.15)
 both <- zfigure(map, day20, ncol = 2, share = TRUE)
 ```
@@ -698,7 +698,7 @@ To make an animation, we write a function that returns one frame. The function c
 file <- rzarr::zarr_example_netcdf("profiles")
 month <- function(i) {
     zplot(file, variable = "temperature", index = list(depth = 1, time = i),
-          label = "Temperature (K)", cmap = "thermal")
+          cmap = "thermal") |> zlabels(label = "Temperature (K)")
 }
 dates <- vapply(1:12, function(i) as.character(month(i)$selection$time), character(1))
 movie <- zmovie(month, dates, title = "NOAA GODAS")
@@ -776,7 +776,7 @@ The [working example](gallery/explorer.html) uses simulated temperatures. Instal
 ```r
 library(zplot)
 cube <- array(1:240, c(4, 6, 10))
-field <- zplot(cube[, , 1], label = "Abundance")
+field <- zplot(cube[, , 1]) |> zlabels(label = "Abundance")
 s <- zexplore(field, series = cube, time = 2001:2010,
               source = "Simulated counts")
 s <- zaction(s, "vertex", x = 1, y = 2)
@@ -829,7 +829,7 @@ Land cover and climate maps use numbers as codes for categories. `zclasses()` gi
 
 ```r
 cover <- matrix(c(0, 2, 0, 4, NA, 2), 2)
-zplot(cover, label = "Land cover") |>
+zplot(cover) |> zlabels(label = "Land cover") |>
     zclasses(c(Water = "#709FBE", Grass = "#DFCE88", Forest = "#347862"),
              values = c(0, 2, 4))
 ```
@@ -846,8 +846,8 @@ The [ecosystem example](gallery/occurrence.html) adds a second raster, which map
 
 ```r
 zplot(volcano, contours = seq(100, 190, 5), index_contours = seq(100, 180, 20),
-      contour_colour = "#60361D", cmap = c("#D2E3CF", "#FFF8DC", "#F6C78B"),
-      label = "Elevation (m)", xlab = "Grid column", ylab = "Grid row")
+      contour_colour = "#60361D", cmap = c("#D2E3CF", "#FFF8DC", "#F6C78B")) |>
+  zlabels(label = "Elevation (m)", xlab = "Grid column", ylab = "Grid row")
 ```
 
 ![Approximate elevations at Mount Eden with labelled index contours every 20 m and intermediate contours every 5 m](img/contours.png)
@@ -879,8 +879,8 @@ Filled contours show ranges of values as areas of one colour. Add `bands` to dra
 
 ```r
 zplot(volcano, bands = seq(100, 180, 10), cmap = "forest",
-      contours = seq(100, 180, 10), index_contours = c(120, 150, 180),
-      label = "Elevation (m)")
+      contours = seq(100, 180, 10), index_contours = c(120, 150, 180)) |>
+  zlabels(label = "Elevation (m)")
 ```
 
 ![Two daily temperature maps with a shared interval key and labelled index contours](img/bands.png)
@@ -892,7 +892,7 @@ Set `cmap` and `contours` when you create a field or change both later with `hil
 With `zbands()` you can add bands to an existing field. Choose the number of bands, a fixed width, or your own breaks and colours. If you combine panels with `share = TRUE`, **zplot** calculates automatic breaks from all of them together, and keeps the classes that are empty.
 
 ```r
-hill <- zplot(volcano, label = "Elevation (m)", cmap = "forest")
+hill <- zplot(volcano, cmap = "forest") |> zlabels(label = "Elevation (m)")
 zbands(hill, binwidth = 10)
 zbands(hill, bins = 8, render = "raster")
 zbands(hill, breaks = c(120, 150, 180),
@@ -1013,8 +1013,8 @@ To add a station record to the three maps, pass the figure and the time series t
 
 ```r
 station <- zplot(sst, at = list(lon = znear(11.025, 0.001),
-                               lat = znear(-17.025, 0.001)),
-                 title = "Fixed station")
+                               lat = znear(-17.025, 0.001))) |>
+  zlabels(title = "Fixed station")
 zfigure(fig, station, ncol = 2, font = 9)
 ```
 
@@ -1030,7 +1030,7 @@ Fix the longitude and repeat the latitude to follow the temperature at several p
 
 ```r
 zplot(sst, at = list(lat = c(-16.025, -17.025, -18.025), lon = 11.025),
-        ncol = 1, ylab = "SST (°C)")
+        ncol = 1) |> zlabels(ylab = "SST (°C)")
 ```
 
 For stations on different meridians, give one longitude and latitude per row. The measurements stay in the OSTIA array. A common time interval applies to every row.
@@ -1060,7 +1060,7 @@ In this example we fix the month and the longitude, and keep latitude and depth.
 ```r
 nc <- rzarr::zarr_example_netcdf("profiles")
 zplot(nc, variable = "temperature", index = list(time = 1, lon = 2),
-      cmap = "tide", label = "Potential temperature (K)")
+      cmap = "tide") |> zlabels(label = "Potential temperature (K)")
 ```
 
 ![January and July GODAS potential temperature sections at 13.5 degrees east](img/depth.png)
@@ -1076,8 +1076,8 @@ These sections use the [NOAA monthly air temperature file](https://psl.noaa.gov/
 ```r
 zplot("air.mon.ltm.1991-2020.nc", variable = "air",
       at = list(lon = 330), index = list(time = 1),
-      cmap = "thermal", contours = c(-60, -40, -20, 0),
-      ylab = "Pressure (hPa)", label = "Air temperature (°C)")
+      cmap = "thermal", contours = c(-60, -40, -20, 0)) |>
+  zlabels(ylab = "Pressure (hPa)", label = "Air temperature (°C)")
 ```
 
 Pressure and depth increase downwards unless the file states otherwise in the `positive` attribute of the Climate and Forecast (CF) conventions. For local NetCDF files and Zarr stores, **zplot** uses the attributes and the cell boundaries in the file. An R array has no such information, so describe each of its axes with `zcoord()`.
@@ -1303,7 +1303,7 @@ On the [Hawaiʻi sheet](https://ajsmit.github.io/zplot-pages/gallery/hawaii-prof
 
 ```r
 xy <- list(northing = 1:87 * 10, easting = 1:61 * 10)
-terrain <- zplot(volcano, coords = xy, x = "easting", units = "m") |>
+terrain <- zplot(volcano, coords = xy, x = "easting") |> zdeclare(units = "m") |>
   zdeclare(crs = 32734)
 section <- zprofile(terrain, c(40, 300, 550), c(100, 400, 710),
                     spacing = 10, exaggeration = 3)
@@ -1365,9 +1365,9 @@ Sometimes we do want to change the data. `zsmooth()` replaces each value with a 
 
 ```r
 library(zplot)
-field <- zplot(volcano, label = "Elevation (m)", units = "m",
-               cmap = "forest", contours = seq(100, 190, 10),
-               index_contours = c(120, 150, 180))
+field <- zplot(volcano, cmap = "forest", contours = seq(100, 190, 10),
+               index_contours = c(120, 150, 180)) |> zdeclare(units = "m") |>
+  zlabels(label = "Elevation (m)")
 filtered <- zsmooth(field, width = 1.2, method = "gaussian")
 coarse <- zregrid(field, x = seq(2, 59, 3), y = seq(2, 86, 3),
                   method = "area", support = 0.8)
@@ -1402,7 +1402,7 @@ y <- seq(-38, -28, length.out = 24)
 east <- outer(y, x, function(y, x) -cos(x / 2) * sin(y))
 north <- outer(y, x, function(y, x) sin(x / 2) * cos(y))
 speed <- zplot(sqrt(east^2 + north^2), coords = list(lat = y, lon = x),
-               label = "Simulated speed (m/s)", cmap = "tide")
+               cmap = "tide") |> zlabels(label = "Simulated speed (m/s)")
 zmap(speed, projection = "mercator", coast = FALSE) |>
     zvectors(east, north, reference = 1, length_mm = 5) |>
     zearth(scale = 10, layers = c("land", "coast"), cache = "CACHE") |>

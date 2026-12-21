@@ -34,10 +34,10 @@ map <- zmap(
   coords = list(lat = lat, lon = lon),
   projection = "mercator",
   coast = FALSE,
-  units = "degC",
-  cmap = "thermal",
-  label = "Temperature (degC)"
+  cmap = "thermal"
 ) |>
+  zdeclare(units = "degC") |>
+  zlabels(label = "Temperature (degC)") |>
   zmissing() |>
   # 4326 is the code for longitude and latitude
   zlayer(stations, type = "lines", source_crs = 4326, colour = "#254B63") |>

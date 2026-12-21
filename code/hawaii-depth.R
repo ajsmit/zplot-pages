@@ -35,12 +35,13 @@ index <- seq(1000, 5000, 1000)
 sea <- c("#F2F6DC", "#AFE1CB", "#69C7BA", "#309CAF", "#287594", "#21496E", "#132847")
 map <- zplot(depth,
   aspect = "equal", cmap = sea, limits = c(0, 6000),
-  label = "Depth (m)", missing = "#F4ECD7", interpolate = "bilinear",
+  missing = "#F4ECD7", interpolate = "bilinear",
   contours = levels, index_contours = index, contour_size = 7.5,
   contour_colour = ifelse(levels %in% index, ifelse(levels < 3000, "#103D58CC", "#CCF3F6AB"), ifelse(levels < 3000, "#103D5877", "#CCF3F64D")),
   contour_width_mm = 0.05292, index_width_mm = 0.10319,
   contour_labels = function(v) ifelse(v %in% index, paste(v, "m"), "")
 ) |>
+  zlabels(label = "Depth (m)") |>
   zrelief(
     shade = "tint", positive = "down", exaggeration = 4, strength = .8,
     curved = TRUE, repeat_mm = 120, label_face = "bold",

@@ -26,8 +26,8 @@ gradient <- 100*abs(a$z[i+1,]-a$z[i-1,])/dy
 gradient[is.na(a$z[i,])] <- NA
 p <- zmap(gradient,coords=list(lat=a$y[i],lon=a$x),projection="lambert",
   extent=c(-75,45,-65,-26),central_longitude=-15,standard_parallels=c(-35,-55),
-  interpolate="bilinear",graticule=FALSE,cmap="Inferno",label="Temperature contrast (°C per 100 km)",
-  missing="#CDD6DF",coast=FALSE) |>
+  interpolate="bilinear",graticule=FALSE,cmap="Inferno",missing="#CDD6DF",coast=FALSE) |>
+  zlabels(label = "Temperature contrast (°C per 100 km)") |>
   zearth(scale=50,layers=c("land","coast"),cache=cache,download=TRUE,key=FALSE)
 fig <- zfigure(p,title="The thermal gradient across the Southern Ocean",font=12,
   subtitle="10    /    South Atlantic sector     ·     January     ·     1991–2020",

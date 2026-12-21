@@ -13,17 +13,17 @@ temperature[, 3]
 # Compare a section with one profile
 # Describe the vertical coordinate
 axes <- list(depth = zcoord(depth, "m", "depth"), lon = lon)
-section <- zplot(temperature,
-  coords = axes, units = "degC",
-  label = "Temperature", cmap = "thermal"
-)
+section <- zplot(temperature, coords = axes, cmap = "thermal") |>
+  zdeclare(units = "degC") |>
+  zlabels(label = "Temperature")
 print(section)
 
 # Select the third station
 profile <- zplot(temperature,
   coords = axes, at = list(lon = 16),
-  units = "degC", type = "line"
+  type = "line"
 ) |>
+  zdeclare(units = "degC") |>
   zlabels(title = "16°E", xlab = "Temperature", ylab = "Depth (m)") |>
   zmark(size_mm = 2)
 print(profile)

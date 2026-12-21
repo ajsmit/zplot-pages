@@ -11,7 +11,7 @@
       [
         "Draw the complete field",
         "Check the shape of the hill before adding contours. The first dimension varies along the rows. Its coordinates are northings.",
-        "axes <- list(y = north, x = east)\nhill <- zplot(z, coords = axes, units = \"m\", aspect = \"equal\", cmap = \"forest\")\nprint(hill)"
+        "axes <- list(y = north, x = east)\nhill <- zplot(z, coords = axes, aspect = \"equal\", cmap = \"forest\") |>\n  zdeclare(units = \"m\")\nprint(hill)"
       ],
       [
         "Name the quantities",
@@ -78,7 +78,7 @@
         "key": "panel-marks",
         "heading": "Mark observations from two data frames",
         "lead": "In the first figure both panels showed the same observations in different orders. Now suppose two transects were sampled at different distances from shore. The northern table uses `km` and `signal`, while the southern table uses `distance_km` and `fluorescence`. Name the columns once, when you make each line plot.\n\nYou can pipe the result of either `zplot()` or `zfigure()` into `zmark()`. With zplot 2.1.0.9029 or later, omit `x` and `y` to mark the observations already plotted in each line or scatter panel. Here we pipe the figure into `zmark()` because we want the same 6 mm hatched circles on both transects. Points are the default mark. The installation command at the start of the lesson installs the development version.",
-        "code": "# Prepare the data (base R)\nnorth <- data.frame(\n  km = c(0, 2, 4, 6, 8),\n  signal = c(3, 5, 8, 6, 4)\n)\nsouth <- data.frame(\n  distance_km = c(0, 3, 5, 8),\n  fluorescence = c(4, 8, 5, 3)\n)\n\n# Draw the figure (zplot)\na <- zplot(\n  north, x = \"km\", y = \"signal\", type = \"line\", colour = \"blue\",\n  title = \"Northern transect\", xlab = \"Distance (km)\",\n  ylab = \"Fluorescence (relative units)\"\n)\n\nb <- zplot(\n  south, x = \"distance_km\", y = \"fluorescence\", type = \"line\", colour = \"blue\",\n  title = \"Southern transect\", xlab = \"Distance (km)\",\n  ylab = \"Fluorescence (relative units)\"\n)\n\n# Mark the observations in each panel (zplot 2.1.0.9029 or later)\ntransects <- zfigure(a, b, ncol = 1) |>\n  zmark(pattern = \"hatch\", size_mm = 6)\nprint(transects)",
+        "code": "# Prepare the data (base R)\nnorth <- data.frame(\n  km = c(0, 2, 4, 6, 8),\n  signal = c(3, 5, 8, 6, 4)\n)\nsouth <- data.frame(\n  distance_km = c(0, 3, 5, 8),\n  fluorescence = c(4, 8, 5, 3)\n)\n\n# Draw the figure (zplot)\na <- zplot(\n  north, x = \"km\", y = \"signal\", type = \"line\", colour = \"blue\"\n) |>\n  zlabels(title = \"Northern transect\",\n          xlab = \"Distance (km)\",\n          ylab = \"Fluorescence (relative units)\")\n\nb <- zplot(\n  south, x = \"distance_km\", y = \"fluorescence\", type = \"line\", colour = \"blue\"\n) |>\n  zlabels(title = \"Southern transect\",\n          xlab = \"Distance (km)\",\n          ylab = \"Fluorescence (relative units)\")\n\n# Mark the observations in each panel (zplot 2.1.0.9029 or later)\ntransects <- zfigure(a, b, ncol = 1) |>\n  zmark(pattern = \"hatch\", size_mm = 6)\nprint(transects)",
         "caption": "Simulated fluorescence along the northern (top) and southern (bottom) transects. Hatched circles mark the sampling positions.",
         "after": "Look at 4 km. The northern panel has a circle because we sampled at 4 km. In the southern panel, the line connects samples at 3 and 5 km, so there is no circle at 4 km.",
         "width": 176,
@@ -144,7 +144,7 @@
         "key": "days",
         "heading": "Where was the patch on three different days?",
         "lead": "You already know how to draw the map for day six. What would you change to see the patch approach the station and then move away?\n\nIn the first map you used `at = list(time = 6)`. Give `time` a list of individual days. A pair of numbers in `c()` selects an interval. A pair in `list()` selects separate panels. Each time we fix a day, two dimensions remain, so we get a map. With a shared colour scale, the same shade represents the same signal in each panel.\n\nWe’ll use the same scale again in the next figure. Save the palette and limits together with `list()`. The result is a named list. You can still write `cmap = \"tide\", limits = c(0, 1)` directly in `zplot()` when you only need the scale once.",
-        "code": "signal_scale <- list(cmap = \"tide\", limits = c(0, 1))\nmaps <- zplot(\n  a, at = list(time = list(3, 6, 9)), coords = xy, ncol = 3,\n  titles = c(\"Day 3\", \"Day 6\", \"Day 9\"),\n  xlab = \"East (km)\", ylab = \"North (km)\",\n  label = \"Signal\", scales = signal_scale, aspect = \"equal\"\n)\nprint(maps)",
+        "code": "signal_scale <- list(cmap = \"tide\", limits = c(0, 1))\nmaps <- zplot(\n  a, at = list(time = list(3, 6, 9)), coords = xy, ncol = 3,\n  titles = c(\"Day 3\", \"Day 6\", \"Day 9\"),\n  scales = signal_scale, aspect = \"equal\"\n) |> zlabels(xlab = \"East (km)\", ylab = \"North (km)\", label = \"Signal\")\nprint(maps)",
         "caption": "Simulated signal on days 3, 6 and 9. Distances are in kilometres.",
         "after": "Find the centre of the patch in each map. The centre moves 3 km between successive maps, and its maximum stays constant. With `share = FALSE` each field can have a separate colour key. If you want the colours to span each field’s observed range, replace `scales = signal_scale` with `cmap = \"tide\"` as well.",
         "width": 178,
@@ -166,7 +166,7 @@
         "key": "sections",
         "heading": "Follow the patch along a transect",
         "lead": "Keep all 15 days and fix the northing instead. Now the horizontal axis shows time, the vertical axis shows distance east and colour shows the signal. Oceanographers and atmospheric scientists call a diagram of this kind a Hovmöller diagram.\n\nUse `index` with the row numbers you want. Row 11 is 10 km north because the first row represents 0 km. The command `zplot(a, coords = xy, at = list(y = list(10, 14)))` would select the same two rows by coordinate.",
-        "code": "sections <- zplot(\n  a, index = list(y =  c(11, 15)), coords = xy, ncol = 2,\n  titles = c(\"10 km north\", \"14 km north\"),\n  xlab = \"Day\", ylab = \"East (km)\", label = \"Signal\",\n  scales = signal_scale\n)\nprint(sections)",
+        "code": "sections <- zplot(\n  a, index = list(y =  c(11, 15)), coords = xy, ncol = 2,\n  titles = c(\"10 km north\", \"14 km north\"),\n  scales = signal_scale\n) |> zlabels(xlab = \"Day\", ylab = \"East (km)\", label = \"Signal\")\nprint(sections)",
         "caption": "Signal by day and distance east along two parallel transects.",
         "after": "The strongest signal occurs farther east on each successive day. Why is the band fainter along the second transect? Compare the northing of the second transect with the centre of the patch in the maps.",
         "width": 155,
@@ -177,7 +177,7 @@
         "key": "row",
         "heading": "When does the patch reach each station?",
         "lead": "Supply one northing and a list of eastings in `at`. Only time varies within each panel, so `zplot()` draws a line. Try to predict the days of the three maxima before running the code.",
-        "code": "row_series <- zplot(\n  a, coords = xy, at = list(y = 10, x = list(8, 11, 14)),\n  titles = c(\"8 km east\", \"11 km east\", \"14 km east\"),\n  ncol = 1, share = \"both\", xlab = \"Day\", ylab = \"Signal\",\n  reference = 0.5\n)\nprint(row_series)\npeaks <- vapply(row_series$panels, function(p) p$x[which.max(p$y)], numeric(1))\nstopifnot(all(peaks == c(3, 6, 9)))",
+        "code": "row_series <- zplot(\n  a, coords = xy, at = list(y = 10, x = list(8, 11, 14)),\n  titles = c(\"8 km east\", \"11 km east\", \"14 km east\"),\n  ncol = 1, share = \"both\", reference = 0.5\n) |> zlabels(xlab = \"Day\", ylab = \"Signal\")\nprint(row_series)\npeaks <- vapply(row_series$panels, function(p) p$x[which.max(p$y)], numeric(1))\nstopifnot(all(peaks == c(3, 6, 9)))",
         "caption": "Daily signal at three stations along the same row. The dashed line marks a signal of 0.5.",
         "after": "The peaks occur on days 3, 6 and 9. All three plotting areas have the same height, so you can compare the slopes directly. Follow a vertical gridline to compare the signal at the three stations on the same day.\n\nWith `share = \"both\"`, each axis title appears once. To repeat the tick labels and titles in every panel, set `inner = TRUE`. The line at 0.5 gives us another comparison. For how many days does the signal exceed that value at each station?",
         "width": 135,
@@ -188,7 +188,7 @@
         "key": "grouped",
         "heading": "Compare three tracks at two northings",
         "lead": "Does the patch reach the same easting on the same day at both northings? Keep the day axis free. Select a range along x and give each easting a colour. The two y coordinates determine the panels.",
-        "code": "tracks <- zplot(\n  a, coords = xy, at = list(x = c(10, 12), y = list(8, 10)), group = \"x\", nrow = 2,\n  titles = c(\"8 km north\", \"10 km north\"), xlab = \"Day\", ylab = \"Signal\"\n) |>\n  zgroups(c(\"10\" = \"#166D99\", \"11\" = \"#C3542F\", \"12\" = \"#17816D\"),\n          labels = c(\"10 km east\", \"11 km east\", \"12 km east\"))\nprint(tracks)\nstopifnot(all(tracks$panels[[1]]$y[tracks$panels[[1]]$group == \"11\"] == a[9, 12, ]))",
+        "code": "tracks <- zplot(\n  a, coords = xy, at = list(x = c(10, 12), y = list(8, 10)), group = \"x\", nrow = 2,\n  titles = c(\"8 km north\", \"10 km north\")\n) |> zlabels(xlab = \"Day\", ylab = \"Signal\") |>\n  zgroups(c(\"10\" = \"#166D99\", \"11\" = \"#C3542F\", \"12\" = \"#17816D\"),\n          labels = c(\"10 km east\", \"11 km east\", \"12 km east\"))\nprint(tracks)\nstopifnot(all(tracks$panels[[1]]$y[tracks$panels[[1]]$group == \"11\"] == a[9, 12, ]))",
         "caption": "Daily signal at three eastings, with one panel per northing and a shared legend.",
         "after": "The centre of the simulated patch follows the row at 10 km north. At 8 km north the signal is weaker, but the peak at a given easting occurs on the same day. Try `share = \"auto\"` and check how the vertical ranges affect the comparison.",
         "width": 150,
@@ -199,7 +199,7 @@
         "key": "sites",
         "heading": "What if the stations lie on different rows?",
         "lead": "A survey seldom follows a single row of grid cells. Give each station one row in a small table with the same coordinate names as the array. The table lists the stations. All the measurements stay in `a`.\n\nThe station at 11 km east now lies 4 km north of the centre of the patch. We’ll also shorten the time interval for all three stations.\n\nWhich colour will represent each station? We’ll keep the station colours together in `station_lines` so we can use the same colours when we draw the curves on common axes.",
-        "code": "sites <- data.frame(\n  station = c(\"West\", \"North\", \"East\"),\n  x = c(8, 11, 14), y = c(10, 14, 10)\n)\ncolours <- c(West = \"#126389\", North = \"#B94B29\", East = \"#157868\")\nstation_lines <- list(colour = colours)\npaired <- zplot(\n  a, coords = xy, locations = sites, titles = \"station\",\n  at = list(time = c(2, 12)), appearance = station_lines,\n  ncol = 1, xlab = \"Day\", ylab = \"Signal\", reference = 0.5\n)\nprint(paired)\nstopifnot(all(paired$panels[[2]]$y == a[15, 12, 2:12]))",
+        "code": "sites <- data.frame(\n  station = c(\"West\", \"North\", \"East\"),\n  x = c(8, 11, 14), y = c(10, 14, 10)\n)\ncolours <- c(West = \"#126389\", North = \"#B94B29\", East = \"#157868\")\nstation_lines <- list(colour = colours)\npaired <- zplot(\n  a, coords = xy, locations = sites, titles = \"station\",\n  at = list(time = c(2, 12)), appearance = station_lines,\n  ncol = 1, reference = 0.5\n) |> zlabels(xlab = \"Day\", ylab = \"Signal\")\nprint(paired)\nstopifnot(all(paired$panels[[2]]$y == a[15, 12, 2:12]))",
         "caption": "Signal at the western, northern and eastern stations from day 2 to day 12.",
         "after": "The northern station reaches its maximum on day 6, but its signal stays below 0.5. The last line checks every value in the middle panel against row 15 and column 12 of the array.",
         "width": 135,
@@ -210,7 +210,7 @@
         "key": "overlay",
         "heading": "Compare the three curves on one set of axes",
         "lead": "Use `layout = \"overlay\"` when you want to compare peak times or find the days on which two stations have similar values. The names in `colours` keep the colours associated with the stations if you change the order of the rows.",
-        "code": "together <- zplot(\n  a, coords = xy, locations = sites, titles = \"station\",\n  at = list(time = c(2, 12)), appearance = station_lines,\n  layout = \"overlay\", reference = 0.5,\n  xlab = \"Day\", ylab = \"Signal\"\n)\nprint(together)",
+        "code": "together <- zplot(\n  a, coords = xy, locations = sites, titles = \"station\",\n  at = list(time = c(2, 12)), appearance = station_lines,\n  layout = \"overlay\", reference = 0.5\n) |> zlabels(xlab = \"Day\", ylab = \"Signal\")\nprint(together)",
         "caption": "Three station records on common axes. The dashed line marks a signal of 0.5.",
         "after": "On day 6 the western and eastern stations are the same distance from the centre. Check the two signals in the array with `a[11, c(9, 15), 6]`. Why do the two curves cross on that day?",
         "width": 138,
@@ -221,7 +221,7 @@
         "key": "scales",
         "heading": "Does the choice of scale change the comparison?",
         "lead": "If the question is when each station reaches its maximum, you may prefer a separate vertical scale for each station. Here the points mark the individual days and `inner = TRUE` repeats the day labels.",
-        "code": "by_station <- zplot(\n  a, coords = xy, locations = sites, titles = \"station\",\n  at = list(time = c(2, 12)), appearance = station_lines,\n  type = \"scatter\", share = \"x\", inner = TRUE, ncol = 1,\n  xlab = \"Day\", ylab = \"Signal\"\n)\nprint(by_station)",
+        "code": "by_station <- zplot(\n  a, coords = xy, locations = sites, titles = \"station\",\n  at = list(time = c(2, 12)), appearance = station_lines,\n  type = \"scatter\", share = \"x\", inner = TRUE, ncol = 1\n) |> zlabels(xlab = \"Day\", ylab = \"Signal\")\nprint(by_station)",
         "caption": "Daily observations at the three stations with a common time range and separate vertical scales.",
         "after": "Look at the tick labels on the middle plot. The peak now fills the panel although the maximum is smaller. Use the same vertical scale when comparing magnitudes.\n\n| For separate series | Axes shared between panels |\n| --- | --- |\n| `share = \"both\"` or `TRUE` | Both axes (the default) |\n| `share = \"x\"` | Horizontal axis only |\n| `share = \"y\"` | Vertical axis only |\n| `share = \"none\"` or `FALSE` | Each panel uses its own ranges |\n\nAxis sharing affects the display. The dates we selected with `at` stay the same in all four cases.",
         "width": 135,
@@ -232,7 +232,7 @@
         "key": "gaps",
         "heading": "What happens if a station stops recording?",
         "lead": "Imagine that we sampled the patch at the surface and at a depth of 5 m. We’ll simulate the deeper signal at half the surface strength. At 5 m the western station missed two days and the northern station recorded no measurements.\n\nThe array now has four dimensions. Use `index` to choose the second depth and keep every day at every station. With `share = \"none\"`, check both axes before comparing stations.",
-        "code": "water <- array(c(a, a / 2), dim = c(dim(a), 2))\nwater[11, 9, 5:6, 2] <- NA\nwater[15, 12, , 2] <- NA\naxes <- c(xy, list(depth = zcoord(c(0, 5), units = \"m\")))\ngaps <- zplot(\n  water, coords = axes, locations = sites, titles = \"station\",\n  index = list(depth = 2), share = \"none\", appearance = station_lines,\n  ncol = 1, xlab = \"Day\", ylab = \"Signal\"\n)\nprint(gaps)\nstopifnot(identical(gaps$panels[[3]]$y, a[11, 15, ] / 2))",
+        "code": "water <- array(c(a, a / 2), dim = c(dim(a), 2))\nwater[11, 9, 5:6, 2] <- NA\nwater[15, 12, , 2] <- NA\naxes <- c(xy, list(depth = zcoord(c(0, 5), units = \"m\")))\ngaps <- zplot(\n  water, coords = axes, locations = sites, titles = \"station\",\n  index = list(depth = 2), share = \"none\", appearance = station_lines,\n  ncol = 1\n) |> zlabels(xlab = \"Day\", ylab = \"Signal\")\nprint(gaps)\nstopifnot(identical(gaps$panels[[3]]$y, a[11, 15, ] / 2))",
         "caption": "Simulated signal at 5 m depth. Observations are missing on days 5 and 6 at the western station and throughout the record at the northern station.",
         "after": "The gap in the western record shows when sampling stopped. The empty middle panel keeps the position of the northern station in the figure. Replace `index = list(depth = 2)` with `at = list(depth = 0)` to see the complete surface records.",
         "width": 135,
@@ -243,7 +243,7 @@
         "key": "profiles",
         "heading": "Compare profiles at the same depths",
         "lead": "Imagine lowering a temperature sensor at two stations. Now depth varies within a station and the horizontal axis shows temperature. We can use the same approach with a matrix. Here the two simulated profiles have identical sampling depths.",
-        "code": "depth <- c(0, 5, 10, 20, 35, 50, 75, 100)\ntemp <- cbind(\n  12 + 8 * exp(-depth / 18),\n  12 + 8 * exp(-depth / 45)\n)\nprofiles <- zplot(\n  temp, at = list(station = list(1, 2)),\n  coords = list(depth = zcoord(depth, units = \"m\"), station = 1:2),\n  titles = c(\"Inshore\", \"Offshore\"), share = \"y\",\n  xlab = \"Temperature (°C)\", reference = 16\n)\nprint(profiles)",
+        "code": "depth <- c(0, 5, 10, 20, 35, 50, 75, 100)\ntemp <- cbind(\n  12 + 8 * exp(-depth / 18),\n  12 + 8 * exp(-depth / 45)\n)\nprofiles <- zplot(\n  temp, at = list(station = list(1, 2)),\n  coords = list(depth = zcoord(depth, units = \"m\"), station = 1:2),\n  titles = c(\"Inshore\", \"Offshore\"), share = \"y\",\n  reference = 16\n) |> zlabels(xlab = \"Temperature (°C)\")\nprint(profiles)",
         "caption": "Simulated temperature profiles at two stations. The vertical dashed lines mark 16 °C.",
         "after": "The temperature decreases more slowly with depth at the offshore station. Where does the temperature fall below 16 °C at each station? Give a range between consecutive measurements. Depth and pressure increase downwards by default. The reference line now runs vertically because temperature is on the horizontal axis.",
         "width": 145,
@@ -254,7 +254,7 @@
         "key": "meridian",
         "heading": "Try the same comparison at the Angola–Benguela front",
         "lead": "The [two maps in Example 84](../examples/e084.html) show the front on the first and last days of November 2019. What happened between those dates? We can follow daily sea surface temperature (SST) at three latitudes along 11.025°E.\n\nThis example uses the OSTIA dataset supplied with **rzarr**. The array has dimensions `time`, `lat` and `lon`. In `at` the two dates specify the first and last days of an interval. We keep all 30 days at each latitude. To draw the two maps in Example 84, use `zplot(sst, at = list(time = as.list(november)), contours = 20, cmap = \"thermal\", limits = c(16, 28))` instead. A lazy field lets us select each record before loading its measurements.\n\nWe’ll mark 20 °C on each record. Save the label and the reference temperature in `temperature` so we can use both again when we change the stations. The [guide to reusable settings](../guide.html#reuse-plot-settings) lists the five groups. In an R editor with code completion, type `zplot_` to find the helpers.",
-        "code": "store <- rzarr::zarr_example(example = \"ostia\")\nsst <- rzarr::zarr_lazy(store, \"sea_surface_temperature\")\nnovember <- as.Date(c(\"2019-11-01\", \"2019-11-30\"))\nlatitudes <- c(-16.025, -17.025, -18.025)\ntemperature <- list(ylab = \"SST (°C)\", reference = 20)\nrows <- list(ncol = 1, share = \"both\")\nmeridian <- zplot(\n  sst, at = list(lat = as.list(latitudes), lon = 11.025, time = november),\n  layout = rows, annotations = temperature\n)\nprint(meridian)",
+        "code": "store <- rzarr::zarr_example(example = \"ostia\")\nsst <- rzarr::zarr_lazy(store, \"sea_surface_temperature\")\nnovember <- as.Date(c(\"2019-11-01\", \"2019-11-30\"))\nlatitudes <- c(-16.025, -17.025, -18.025)\ntemperature <- list(reference = 20)\nrows <- list(ncol = 1, share = \"both\")\nmeridian <- zplot(\n  sst, at = list(lat = as.list(latitudes), lon = 11.025, time = november),\n  layout = rows, annotations = temperature\n) |> zlabels(ylab = \"SST (°C)\")\nprint(meridian)",
         "caption": "Daily OSTIA sea surface temperature along 11.025°E in November 2019. The dashed lines mark 20 °C.",
         "after": "Compare the middle record with the northern and southern records. How many times did the SST cross 20 °C at the middle station? A crossing at a fixed point can reflect both movement of the front and changes in water temperature. The maps give the spatial information needed to investigate the distinction.",
         "width": 142,
@@ -267,7 +267,7 @@
         "key": "coast",
         "heading": "Move two stations closer to the coast",
         "lead": "Keep the northern station in place and change the other two longitudes. With `locations`, the first latitude goes with the first longitude, the second with the second, and so on. You get three records. Check the selected cell centres before interpreting the comparison.",
-        "code": "coastal <- data.frame(\n  site = c(\"Northern\", \"Central\", \"Southern\"),\n  lon = c(11.025, 11.525, 11.775), lat = latitudes\n)\ncoast_series <- zplot(\n  sst, locations = coastal, titles = \"site\",\n  at = list(time = november), layout = rows, annotations = temperature\n)\nprint(coast_series)\nprint(coast_series$panels[[2]]$selection)\nstopifnot(\n  identical(meridian$panels[[1]]$y, coast_series$panels[[1]]$y),\n  all(vapply(coast_series$panels, function(p) length(p$x), integer(1)) == 30)\n)",
+        "code": "coastal <- data.frame(\n  site = c(\"Northern\", \"Central\", \"Southern\"),\n  lon = c(11.025, 11.525, 11.775), lat = latitudes\n)\ncoast_series <- zplot(\n  sst, locations = coastal, titles = \"site\",\n  at = list(time = november), layout = rows, annotations = temperature\n) |> zlabels(ylab = \"SST (°C)\")\nprint(coast_series)\nprint(coast_series$panels[[2]]$selection)\nstopifnot(\n  identical(meridian$panels[[1]]$y, coast_series$panels[[1]]$y),\n  all(vapply(coast_series$panels, function(p) length(p$x), integer(1)) == 30)\n)",
         "caption": "Daily OSTIA temperatures at three selected grid cells off south-western Africa during November 2019.",
         "after": "The northern records agree because both selections refer to the same grid cell. Compare the middle records. How does the choice of longitude affect the dates when the temperature exceeds 20 °C?\n\nThe decimal coordinates of a grid cell may have been stored at single precision. `zplot()` allows for the rounding of geographic centres. To require exact numerical equality use `tolerance = 0`. For a nearby site, use a positive tolerance in degrees on each axis. The function reports ties. A tolerance in longitude represents a shorter distance at higher latitudes.",
         "width": 142,
@@ -280,7 +280,7 @@
         "key": "locator",
         "heading": "Which grid cells did we sample?",
         "lead": "What if a station lies between grid centres? Shift the central station by 0.01° east. A tolerance of 0.02° allows us to select the same cell. Compare the resulting curve with the original central record.\n\nThe locator uses the centres of the selected cells. It needs **sf** and **maps**. You can also pass a projected `zbasemap()` to `locator` to set the projection and extent yourself.\n\nThe temperature settings stay the same. Change `layout` to draw the three curves together and specify the tolerance in `sampling`. Keep `reference` in one place. If you supply the same setting twice, `zplot()` stops and identifies the duplicate.",
-        "code": "survey <- coastal\nsurvey$lon[2] <- survey$lon[2] + 0.01\ncomparison <- zplot(\n  sst, locations = survey, at = list(time = november),\n  sampling = list(tolerance = 0.02),\n  layout = list(mode = \"overlay\", locator = TRUE),\n  annotations = temperature\n)\nprint(comparison)\ncurves <- comparison$panels[[1]]\nstopifnot(identical(\n  curves$y[curves$group == \"Central\"],\n  coast_series$panels[[2]]$y\n))",
+        "code": "survey <- coastal\nsurvey$lon[2] <- survey$lon[2] + 0.01\ncomparison <- zplot(\n  sst, locations = survey, at = list(time = november),\n  sampling = list(tolerance = 0.02),\n  layout = list(mode = \"overlay\", locator = TRUE),\n  annotations = temperature\n) |> zlabels(ylab = \"SST (°C)\")\nprint(comparison)\ncurves <- comparison$panels[[1]]\nstopifnot(identical(\n  curves$y[curves$group == \"Central\"],\n  coast_series$panels[[2]]$y\n))",
         "caption": "Daily SST at the selected cells and their positions relative to the coastline. Colours link the curves to the map.",
         "after": "Try a tolerance of 0.005°. The central station is too far from its nearest cell and the selection fails. A wider tolerance changes which cells are eligible. The temperatures always come from the selected cell, with no interpolation between neighbours.\n\nThe same calls work with an R array and `coords`, or with a NetCDF file path and `variable`.",
         "width": 180,
@@ -295,7 +295,7 @@
         "key": "region",
         "heading": "Give the stations a wider geographical context",
         "lead": "You can choose the projection and limits of the locator. Here we use a Mercator map of the coast between 20°S and 14°S. We’ll plot each record separately and use the fourth panel for the map.\n\nThe station names come from the `site` column by default. We can also omit `at` because the OSTIA example covers November 2019.",
-        "code": "region <- zbasemap(\n  projection = \"mercator\", extent = c(8, 16, -20, -14),\n  title = \"Angola and Namibia\"\n)\nregional <- zplot(\n  sst, locations = coastal, locator = region, ncol = 2,\n  ylab = \"SST (°C)\", reference = c(18, 20)\n)\nprint(regional)\nstopifnot(identical(\n  regional$panels[[2]]$x,\n  coast_series$panels[[2]]$x\n))",
+        "code": "region <- zbasemap(\n  projection = \"mercator\", extent = c(8, 16, -20, -14),\n  title = \"Angola and Namibia\"\n)\nregional <- zplot(\n  sst, locations = coastal, locator = region, ncol = 2,\n  reference = c(18, 20)\n) |> zlabels(ylab = \"SST (°C)\")\nprint(regional)\nstopifnot(identical(\n  regional$panels[[2]]$x,\n  coast_series$panels[[2]]$x\n))",
         "caption": "November 2019 SST records with reference lines at 18 and 20 °C. The Mercator map shows the three stations.",
         "after": "Which station would you monitor to record the most crossings of 20 °C in November? Change the reference temperature to 18 °C and check whether you would choose the same station. In [Lesson 7](t07.html) we’ll compare a map with a section through the front.",
         "width": 175,
@@ -320,7 +320,7 @@
       [
         "Inspect the counts",
         "Look inside the rectangle of zeroes. Compare the colour of a zero with the pale grey used for every missing measurement.",
-        "p <- zplot(a, coords = list(y = y, x = x), limits = c(0, 18),\n           label = \"Count\", missing = \"#E2EAED\")\nprint(p)"
+        "p <- zplot(a, coords = list(y = y, x = x), limits = c(0, 18),\n           missing = \"#E2EAED\") |> zlabels(label = \"Count\")\nprint(p)"
       ],
       [
         "Restrict the hatching",
@@ -338,7 +338,7 @@
         "key": "corners",
         "heading": "What if the survey recorded cell corners?",
         "lead": "Suppose the first cell extends from 0.5 to 1.5 m along both axes. The last row of corners closes the last row of cells. Construct the corner matrices in base R.",
-        "code": "xe <- seq(0.5, ncol(a) + 0.5)\nye <- seq(0.5, nrow(a) + 0.5)\neast <- outer(ye, xe, function(y, x) x)\nnorth <- outer(ye, xe, function(y, x) y)\nsurvey <- zmesh(a, x = east, y = north, label = \"Count\")\nsurvey <- zdeclare(survey, local = list(\n  origin = \"Survey peg\", bearing = 0, units = \"m\"\n))\nzdescribe(survey)\nprint(survey)",
+        "code": "xe <- seq(0.5, ncol(a) + 0.5)\nye <- seq(0.5, nrow(a) + 0.5)\neast <- outer(ye, xe, function(y, x) x)\nnorth <- outer(ye, xe, function(y, x) y)\nsurvey <- zmesh(a, x = east, y = north) |> zlabels(label = \"Count\")\nsurvey <- zdeclare(survey, local = list(\n  origin = \"Survey peg\", bearing = 0, units = \"m\"\n))\nzdescribe(survey)\nprint(survey)",
         "caption": "Counts on a local survey grid with explicit cell corners.",
         "after": "Compare `dim(east)` with `dim(a)`. Both dimensions increase by one. The declared origin and bearing describe the survey grid.",
         "width": 154,
@@ -366,7 +366,7 @@
       [
         "Use the same colour for the same temperature",
         "A named R list lets you reuse the settings. Declare the units of the values on both fields so that zplot can check the comparison.",
-        "a <- zplot(v, units = \"degC\", scales = scale, label = \"Temperature\",\n           title = \"First survey\")\nb <- zplot(second, units = \"degC\", scales = scale, label = \"Temperature\",\n           title = \"Second survey\")"
+        "a <- zplot(v, scales = scale) |> zdeclare(units = \"degC\") |>\n  zlabels(label = \"Temperature\", title = \"First survey\")\nb <- zplot(second, scales = scale) |> zdeclare(units = \"degC\") |>\n  zlabels(label = \"Temperature\", title = \"Second survey\")"
       ],
       [
         "Draw one colour scale",
@@ -410,7 +410,7 @@
       [
         "Draw a section at one longitude",
         "Keep the variable and longitude together in an R function. The argument `month` is a position in the file. The contour levels are temperatures in kelvin.",
-        "section <- function(month) {\n  zplot(f, variable = \"temperature\", index = list(lon = 2, time = month),\n        label = \"Potential temperature (K)\", cmap = \"tide\") |>\n    zisolines(levels = c(285, 288, 290), labels = TRUE)\n}\njan <- section(1) |> zlabels(title = \"January 2020\")\nprint(jan)"
+        "section <- function(month) {\n  zplot(f, variable = \"temperature\", index = list(lon = 2, time = month),\n        cmap = \"tide\") |> zlabels(label = \"Potential temperature (K)\") |>\n    zisolines(levels = c(285, 288, 290), labels = TRUE)\n}\njan <- section(1) |> zlabels(title = \"January 2020\")\nprint(jan)"
       ],
       [
         "Compare months",
@@ -436,7 +436,7 @@
       [
         "Check the longitude on one date",
         "Select 15 November by date. Check the position of the thirtieth column before writing the heading for the next panel.",
-        "scale <- list(limits = c(16, 28), cmap = \"thermal\")\np <- zplot(a, at = list(time = \"2019-11-15\"), scales = scale,\n           contours = 21, title = \"15 November\")\nprint(p$x[30])"
+        "scale <- list(limits = c(16, 28), cmap = \"thermal\")\np <- zplot(a, at = list(time = \"2019-11-15\"), scales = scale,\n           contours = 21) |> zlabels(title = \"15 November\")\nprint(p$x[30])"
       ],
       [
         "Keep the whole month",
@@ -523,7 +523,7 @@
       [
         "Draw the survey grid",
         "Keep the contour levels and colour limits fixed throughout the comparison. The survey has nine positions along each axis.",
-        "levels <- c(-0.2, 0.2, 0.6)\nscale <- list(limits = c(-1, 1), cmap = \"anomaly\")\np <- zplot(coarse, coords = list(y = x, x = x), units = \"1\",\n           contours = levels, scales = scale)\nprint(p)"
+        "levels <- c(-0.2, 0.2, 0.6)\nscale <- list(limits = c(-1, 1), cmap = \"anomaly\")\np <- zplot(coarse, coords = list(y = x, x = x), contours = levels, scales = scale) |>\n  zdeclare(units = \"1\")\nprint(p)"
       ],
       [
         "Estimate the intermediate values",
@@ -533,7 +533,7 @@
       [
         "Compare with direct calculation",
         "The two panels now have matching cell centres. Look for differences near the crest of the ridge.",
-        "q <- zplot(truth, coords = list(y = u, x = u), units = \"1\",\n           contours = levels, scales = scale)\nfig <- zfigure(zlabels(fine, title = \"Interpolated\"),\n               zlabels(q, title = \"Calculated\"), ncol = 2, share = TRUE, font = 9)"
+        "q <- zplot(truth, coords = list(y = u, x = u), contours = levels, scales = scale) |>\n  zdeclare(units = \"1\")\nfig <- zfigure(zlabels(fine, title = \"Interpolated\"),\n               zlabels(q, title = \"Calculated\"), ncol = 2, share = TRUE, font = 9)"
       ]
     ],
     "The interpolated contours have corners, whereas the true contours are smooth curves. Both panels have the same number of cells, but the left panel was calculated from only 81 observations.\n\nSo, the appearance of a contour is a poor guide to its accuracy. To measure the error, we need to subtract one surface from the other, cell by cell.",
@@ -546,7 +546,7 @@
         "key": "ridge",
         "heading": "How well does the interpolated ridge follow a transect?",
         "lead": "Sample both surfaces from west to east at the same northing. Use the distance column in the returned tables to compare positions.",
-        "code": "track <- function(field) {\n  ztransect(field, x = c(-4, 4), y = c(0, 0), spacing = 0.125,\n            method = \"bilinear\")\n}\nestimated <- track(fine)\ncalculated <- track(q)\nhead(estimated)\nprofiles <- zfigure(\n  zplot(estimated$distance, estimated$value, type = \"line\", title = \"Interpolated\"),\n  zplot(calculated$distance, calculated$value, type = \"line\", title = \"Calculated\"),\n  ncol = 1, share = \"both\"\n)\nprofiles <- zlabels(profiles, xlab = \"Distance along route\", ylab = \"Ridge height\")\nprint(profiles)",
+        "code": "track <- function(field) {\n  ztransect(field, x = c(-4, 4), y = c(0, 0), spacing = 0.125,\n            method = \"bilinear\")\n}\nestimated <- track(fine)\ncalculated <- track(q)\nhead(estimated)\nprofiles <- zfigure(\n  zplot(estimated$distance, estimated$value, type = \"line\") |>\n    zlabels(title = \"Interpolated\"),\n  zplot(calculated$distance, calculated$value, type = \"line\") |>\n    zlabels(title = \"Calculated\"),\n  ncol = 1, share = \"both\"\n)\nprofiles <- zlabels(profiles, xlab = \"Distance along route\", ylab = \"Ridge height\")\nprint(profiles)",
         "caption": "Two west to east transects across the centre of the ridge.",
         "after": "Compare the values at the original survey positions with the values between positions. Interpolation can change the curvature between neighbouring samples.",
         "width": 154,
@@ -557,7 +557,7 @@
         "key": "terrain",
         "heading": "When is a transect a terrain profile?",
         "lead": "For a terrain profile we need a height and a horizontal distance in metres. For this exercise only, simulate a 100 m ridge on a projected grid in Universal Transverse Mercator (UTM) zone 34 south. The origin and heights are illustrative.",
-        "code": "site <- list(northing = 6200000 + 100 * u, easting = 300000 + 100 * u)\nterrain <- zplot(100 * truth, coords = site, x = \"easting\", units = \"m\") |>\n  zdeclare(crs = 32734)\nsection <- zprofile(terrain, c(299600, 300400), c(6200000, 6200000),\n                    spacing = 10, exaggeration = 2)\nhead(section$transect)\nprint(section)",
+        "code": "site <- list(northing = 6200000 + 100 * u, easting = 300000 + 100 * u)\nterrain <- zplot(100 * truth, coords = site, x = \"easting\") |> zdeclare(units = \"m\") |>\n  zdeclare(crs = 32734)\nsection <- zprofile(terrain, c(299600, 300400), c(6200000, 6200000),\n                    spacing = 10, exaggeration = 2)\nhead(section$transect)\nprint(section)",
         "caption": "Simulated elevation across an 800 m route at twice the vertical scale.",
         "after": "The route spans 0.8 km. Vertical exaggeration changes the printed slope. Check the stored heights against the simulated summit at 100 m.",
         "width": 154,
@@ -580,7 +580,7 @@
       [
         "Locate the smallest sample",
         "Ten runs are missing in one corner. Check how often each sample size occurs, then inspect the mean alone.",
-        "table(n)\np <- zplot(m, cmap = \"anomaly\", limits = c(-1.5, 1.5),\n           label = \"Mean simulated change\")\nprint(p)"
+        "table(n)\np <- zplot(m, cmap = \"anomaly\", limits = c(-1.5, 1.5)) |>\n  zlabels(label = \"Mean simulated change\")\nprint(p)"
       ],
       [
         "Show agreement",
@@ -624,7 +624,7 @@
       [
         "Plot the speed",
         "The central cell has zero speed. Five units to the east, the velocity has a northward component of five knots.",
-        "p <- zplot(speed, coords = list(y = x, x = x), label = \"Speed\",\n           units = \"kn\", cmap = \"tide\")\nprint(p)"
+        "p <- zplot(speed, coords = list(y = x, x = x), cmap = \"tide\") |> zdeclare(units = \"kn\") |>\n  zlabels(label = \"Speed\")\nprint(p)"
       ],
       [
         "Add arrows",
@@ -655,12 +655,12 @@
       [
         "Describe the vertical coordinate",
         "Specify metres and the depth direction once. The unequal distances between measurements should be visible in the profile.",
-        "axes <- list(depth = zcoord(depth, \"m\", \"depth\"), lon = lon)\nsection <- zplot(temperature, coords = axes, units = \"degC\",\n                 label = \"Temperature\", cmap = \"thermal\")\nprint(section)"
+        "axes <- list(depth = zcoord(depth, \"m\", \"depth\"), lon = lon)\nsection <- zplot(temperature, coords = axes, cmap = \"thermal\") |> zdeclare(units = \"degC\") |>\n  zlabels(label = \"Temperature\")\nprint(section)"
       ],
       [
         "Select the third station",
         "Select by longitude. Check that temperature varies horizontally and depth increases downwards.",
-        "profile <- zplot(temperature, coords = axes, at = list(lon = 16),\n                 units = \"degC\", type = \"line\") |>\n  zlabels(title = \"16°E\", xlab = \"Temperature\", ylab = \"Depth (m)\") |>\n  zmark(size_mm = 2)\nprint(profile)"
+        "profile <- zplot(temperature, coords = axes, at = list(lon = 16),\n                 type = \"line\") |> zdeclare(units = \"degC\") |>\n  zlabels(title = \"16°E\", xlab = \"Temperature\", ylab = \"Depth (m)\") |>\n  zmark(size_mm = 2)\nprint(profile)"
       ],
       [
         "Mark the station in the section",
@@ -766,7 +766,7 @@
         "key": "locator",
         "heading": "Where is the central section?",
         "lead": "The centre of the lens has the highest concentration. Mark the horizontal sample line on the central plane and show the concentration along that line in a small inset.",
-        "code": "across <- zplot(x, v[17, , 17], type = \"line\", xlab = \"x\", ylab = \"Concentration\")\nlocator <- centre |>\n  zmark(range(x), c(0, 0), \"line\", colour = \"white\") |>\n  zinset(across)\nprint(locator)",
+        "code": "across <- zplot(x, v[17, , 17], type = \"line\") |>\n  zlabels(xlab = \"x\", ylab = \"Concentration\")\nlocator <- centre |>\n  zmark(range(x), c(0, 0), \"line\", colour = \"white\") |>\n  zinset(across)\nprint(locator)",
         "caption": "Central plane of the simulated lens and a profile through its centre.",
         "after": "The peak in the inset and the highest concentration in the field refer to the same array position. Check `v[17, 17, 17]` against the maximum of the profile.",
         "width": 154,
@@ -787,7 +787,7 @@
       [
         "Define one daily map",
         "Use an R function for the repeated instructions. The contour marks 20 °C and the dots identify cells at or above 24 °C.",
-        "daily_map <- function(day) {\n  zplot(v, at = c(area, list(time = day)), cmap = \"thermal\", limits = c(16, 28),\n        contours = 20, label = \"Sea surface temperature (°C)\") |>\n    zlabels(title = format(day, \"%d %B\")) |>\n    zstipple(function(z) z >= 24, \"At least 24 °C\", spacing_mm = 2)\n}\na1 <- daily_map(dates[1])\na2 <- daily_map(dates[2])"
+        "daily_map <- function(day) {\n  zplot(v, at = c(area, list(time = day)), cmap = \"thermal\", limits = c(16, 28),\n        contours = 20) |> zlabels(label = \"Sea surface temperature (°C)\") |>\n    zlabels(title = format(day, \"%d %B\")) |>\n    zstipple(function(z) z >= 24, \"At least 24 °C\", spacing_mm = 2)\n}\na1 <- daily_map(dates[1])\na2 <- daily_map(dates[2])"
       ],
       [
         "Credit the data once",

@@ -12,11 +12,8 @@ relief <- zplot(
   cmap = c("#D2E3CF", "#FFF8DC", "#F6C78B"), # From low to high
   contours = seq(100, 190, by = 5),
   index_contours = seq(100, 180, by = 20), # Thicker lines every 20 m
-  contour_colour = "#60361D",
-  label = "Elevation (m)",
-  xlab = "Grid column",
-  ylab = "Grid row"
-)
+  contour_colour = "#60361D"
+) |> zlabels(label = "Elevation (m)", xlab = "Grid column", ylab = "Grid row")
 
 # Add the titles
 fig <- zfigure(

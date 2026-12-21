@@ -80,9 +80,8 @@ january <- zplot(
   missing = "#E4E9EC",
   contours = c(5, 15, 25),
   contour_labels = TRUE,
-  contour_colour = c("white", "#1A3B4C", "white"),
-  label = "Sea surface temperature (°C)"
-)
+  contour_colour = c("white", "#1A3B4C", "white")
+) |> zlabels(label = "Sea surface temperature (°C)")
 
 # Southern Africa. Draw the grid without automatic labels so we can choose
 # the position, colour and angle of the text beside each tick.

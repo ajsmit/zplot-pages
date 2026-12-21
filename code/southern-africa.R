@@ -65,9 +65,9 @@ map <- zmap(
   projection = "mercator",
   coast = FALSE,
   graticule = FALSE,
-  missing = "white",
-  label = "Köppen–Geiger climate classes"
+  missing = "white"
 ) |>
+  zlabels(label = "Köppen–Geiger climate classes") |>
   zclasses(classes[present], values = present, groups = key_rows[present]) |>
   zlayer(
     cities,

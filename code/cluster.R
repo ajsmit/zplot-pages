@@ -16,9 +16,8 @@ flowers <- scale(flowers)
 fig <- zcluster(
   flowers,
   cmap = "anomaly",
-  limits = c(-2.5, 2.5),
-  label = "Standard deviations from the mean"
-)
+  limits = c(-2.5, 2.5)
+) |> zlabels(label = "Standard deviations from the mean")
 
 # Save the figure (width and height in mm)
 zsave(fig, "cluster.png", width = 125, height = 108, dpi = 180)

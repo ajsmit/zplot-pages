@@ -15,7 +15,8 @@ b <- predict(fit,data.frame(x=u),interval="confidence")
 fig <- zribbon(u,b[,1],b[,2],b[,3],xlab="Temperature (°C)",ylab="Ozone (ppb)") |> zmark(x,y,"points",size_mm=1)
 ## e033 | Models | Residual dependence on wind | Temperature explains part of the variation in ozone. Is there anything left for wind to explain? We plot the residuals of the temperature model against wind speed. A pattern around the zero line suggests that wind belongs in the model.
 @fit
-fig <- zplot(d$Wind,resid(m),type="scatter",xlab="Wind (mph)",ylab="Residual ozone (ppb)") |> zreference()
+fig <- zplot(d$Wind,resid(m),type="scatter") |>
+  zlabels(xlab = "Wind (mph)", ylab = "Residual ozone (ppb)") |> zreference()
 ## e034 | Models | Comparing monthly fits | Does the relationship between temperature and ozone change through the season? We fit a separate line for each month. The number of observations is in the title of each panel, so check it before you compare the widths of the confidence bands.
 @fit
 panels <- lapply(split(seq_along(x),d$Month),function(i) zfit(x[i],y[i],title=paste(month.abb[d$Month[i[1]]],length(i))))
@@ -45,7 +46,7 @@ fig <- zpairs(a)
 ## e040 | Models | Grouping correlated variables | We group the air quality variables by their Pearson correlations. A value of one minus the correlation is small when two variables increase together. Only days with complete records are included, so every correlation is based on the same days.
 a <- na.omit(airquality[1:4])
 r <- cor(a)
-fig <- zcluster(1-r,symmetric=TRUE,label="1 minus Pearson correlation")
+fig <- zcluster(1-r,symmetric=TRUE) |> zlabels(label = "1 minus Pearson correlation")
 ## +series
 d <- airquality
 t <- as.Date("1973-05-01")+seq_len(nrow(d))-1
@@ -53,7 +54,7 @@ v <- d$Ozone
 ## e041 | Time series | Missing days in a rolling mean | A seven-day running mean shows the changes over weeks more clearly than the daily values do. But what should we do about missing days? Here we require all seven observations, and the line has a gap wherever a window is incomplete.
 @series
 w <- as.numeric(stats::filter(v,rep(1/7,7)))
-fig <- zplot(t,w,ylab="Seven-day ozone (ppb)",type="line")
+fig <- zplot(t,w,type="line") |> zlabels(ylab = "Seven-day ozone (ppb)")
 ## e042 | Time series | The seasonal distribution of peaks | On which days was ozone unusually high? We select the days above the 90th percentile and place them on one row per month. When several marks are close together, they may belong to a single episode lasting for days.
 @series
 i <- which(v>quantile(v,.9,na.rm=TRUE))
@@ -67,7 +68,7 @@ fig <- zstack(5:9,unclass(n),xlab="Month",ylab="Days")
 edges <- c(0,2,5,11,12,18,24)
 rate <- c(.5,.9,.4,.1,.7,.2)
 print(sum(diff(edges)*rate))
-fig <- zplot(edges,rate,type="step",xlab="Hour",ylab="Rate per hour")
+fig <- zplot(edges,rate,type="step") |> zlabels(xlab = "Hour", ylab = "Rate per hour")
 ## e045 | Time series | A harmonic signal with noise | Can we recover a hidden cycle from a noisy record? We simulate a year of daily data with cycles of 30 and 7 days and then calculate the spectrum. Look for peaks at 1/30 and 1/7 cycles per day. This method needs observations at regular intervals.
 set.seed(414)
 t <- 0:364
@@ -109,7 +110,7 @@ bearing <- (rnorm(400,355,32))%%360
 x <- seq(-3,3,length.out=35)
 u <- -outer(x,rep(1,length(x)))
 v <- -t(u)
-p <- zplot(sqrt(u^2+v^2),coords=list(y=x,x=x),label="Simulated speed")
+p <- zplot(sqrt(u^2+v^2),coords=list(y=x,x=x)) |> zlabels(label = "Simulated speed")
 ## e051 | Directions | Bearings across north | Bearings of 359° and 1° are only 2° apart, although the numbers are far from each other. In this wind rose the first sector is centred on north, so both bearings are counted together. The winds are simulated and come mostly from the north.
 @wind
 fig <- zrose(speed,bearing,breaks=c(0,2,4,8,Inf),sectors=12)

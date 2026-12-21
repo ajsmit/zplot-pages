@@ -23,7 +23,8 @@ latitude <- atan(sinh(pi * (1 - 2 * (2459 + 49/256) / 4096)))
 step <- 2 * pi * 6378137 * cos(latitude) / (256 * 4096)
 coords <- list(northing = seq_len(nrow(height)) * step,
                easting = seq_len(ncol(height)) * step)
-field <- zplot(height, coords = coords, x = "easting", units = "m", aspect = "equal")
+field <- zplot(height, coords = coords, x = "easting", aspect = "equal") |>
+  zdeclare(units = "m")
 smooth <- zsmooth(field, width = .85)
 
 # Interpolate the smoothed surface for drawing at a finer page resolution.
@@ -32,12 +33,12 @@ surface <- apply(t(apply(smooth$z, 1, refine)), 2, refine)
 xy <- lapply(coords, function(v) seq(min(v), max(v), length.out = 4*length(v)))
 levels <- seq(100, 1060, 20)
 index <- seq(100, 1000, 100)
-terrain <- zplot(surface, coords = xy, x = "easting", units = "m",
-                 family = "sans", contours = levels, index_contours = index,
+terrain <- zplot(surface, coords = xy, x = "easting", family = "sans", contours = levels, index_contours = index,
                  contour_colour = ifelse(levels %in% index, "#252525CC", "#333333A6"),
                  contour_width_mm = 0.07673, index_width_mm = 0.15081, contour_size = 6.3,
                  contour_labels = function(z) ifelse(z %in% index,
                      paste(format(z, big.mark = ",", trim = TRUE), "m"), "")) |>
+  zdeclare(units = "m") |>
     zrelief(curved = TRUE, repeat_mm = 125, halo = "white",
             label_colour = "#161616", label_face = "bold")
 

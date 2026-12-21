@@ -135,10 +135,9 @@ draw_map <- function(values, title, label, palette, limits = NULL, sides = chara
     key = "right",
     missing = "white",
     cmap = palette,
-    limits = limits,
-    label = label,
-    title = title
+    limits = limits
   ) |>
+    zlabels(label = label, title = title) |>
     zearth(
       natural_earth,
       colours = c(land = "#F2EFDA", coast = "#283739", rivers = "#77ACC6"),

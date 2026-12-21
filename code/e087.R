@@ -11,6 +11,7 @@ n <- apply(is.finite(cube), 1:2, sum)
 p <- apply(cube > 20, 1:2, sum, na.rm = TRUE) / n
 p[n < 20] <- NA
 a <- zplot(sst, index = list(time = 1))
-fig <- zplot(p, coords = list(lat = a$y, lon = a$x), limits = c(0, 1), label = "Fraction above 20 °C")
+fig <- zplot(p, coords = list(lat = a$y, lon = a$x), limits = c(0, 1)) |>
+  zlabels(label = "Fraction above 20 °C")
 
 zsave(fig, "e087.png", 124, 96, dpi = 225)

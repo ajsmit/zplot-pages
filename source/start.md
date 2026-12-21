@@ -6,14 +6,14 @@ If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal.
 remotes::install_github("ajsmit/zplot", ref = "@revision", upgrade = "never")
 library(zplot)
 
-zplot(volcano, contours = c(120, 150, 180), cmap = "forest",
-      label = "Elevation (m)")
+zplot(volcano, contours = c(120, 150, 180), cmap = "forest") |>
+  zlabels(label = "Elevation (m)")
 ```
 
 To revise the wording, keep the field and change only the labels you need.
 
 ```r
-hill <- zplot(volcano, units = "m")
+hill <- zplot(volcano) |> zdeclare(units = "m")
 hill |>
   zlabels(title = "Maunga Whau", subtitle = "Elevation above sea level",
           xlab = "Column", ylab = "Row", source = "Source: R datasets, volcano")
@@ -24,8 +24,8 @@ Use [zlabels()](reference/zlabels.html) for titles and the source credit. Use [z
 The columns of a matrix run along the *x* axis and the first row is at the bottom. To show real positions, supply a named list with the coordinates of the cell centres, in the same order as the dimensions of the array.
 
 ```r
-sites <- zplot(iris, "Sepal.Length", "Petal.Length", group = "Species",
-               xlab = "Sepal length (cm)", ylab = "Petal length (cm)")
+sites <- zplot(iris, "Sepal.Length", "Petal.Length", group = "Species") |>
+  zlabels(xlab = "Sepal length (cm)", ylab = "Petal length (cm)")
 sites
 ```
 

@@ -7,8 +7,8 @@ library(zplot)
 file <- rzarr::zarr_example_netcdf("profiles")
 field <- zplot(file,
   variable = "temperature", index = list(depth = 1, time = 1),
-  cmap = "thermal", label = "Temperature (K)", title = "January 2020 at 5 m"
-)
+  cmap = "thermal"
+) |> zlabels(label = "Temperature (K)", title = "January 2020 at 5 m")
 map <- zmap(field, projection = "mercator", coast = FALSE)
 session <- zexplore(map,
   data = file, source = "NetCDF",

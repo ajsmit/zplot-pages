@@ -18,7 +18,6 @@ height <- zplot(
   elevation,
   coords = list(northing = northing, easting = easting),
   x = "easting",
-  units = "m",
   aspect = "equal",
   interpolate = "cubic",
   cmap = c("#264E4A", "#619079", "#AFBF90", "#ECD6A3", "#BE835B", "#844B3C"),
@@ -27,12 +26,15 @@ height <- zplot(
   contour_colour = "#122D34B5",
   contour_size = 7,
   contour_width_mm = 0.11112,
-  index_width_mm = 0.23813,
-  label = "Elevation (m)",
-  xlab = "Easting (m)",
-  ylab = "Northing (m)",
-  title = "a    Elevation"
+  index_width_mm = 0.23813
 ) |>
+  zdeclare(units = "m") |>
+  zlabels(
+    label = "Elevation (m)",
+    xlab = "Easting (m)",
+    ylab = "Northing (m)",
+    title = "a    Elevation"
+  ) |>
   # Repeat the labels along the contours
   zrelief(repeat_mm = 52)
 

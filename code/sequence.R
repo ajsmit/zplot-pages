@@ -22,11 +22,13 @@ fig <- zplot(
   cmap = "thermal",
   limits = c(16, 28),
   contours = 20,
-  titles = c("a    1 November", "b    15 November", "c    30 November"),
-  title = "The Angola–Benguela front in November 2019",
-  subtitle = "Daily sea surface temperature",
-  caption = "UK Met Office OSTIA     /     White lines mark 20 °C     /     Grey indicates missing values"
-)
+  titles = c("a    1 November", "b    15 November", "c    30 November")
+) |>
+  zlabels(
+    title = "The Angola–Benguela front in November 2019",
+    subtitle = "Daily sea surface temperature",
+    caption = "UK Met Office OSTIA     /     White lines mark 20 °C     /     Grey indicates missing values"
+  )
 
 # Save the figure (width and height in mm)
 zsave(fig, "sequence.png", width = 210, height = 119, dpi = 180)

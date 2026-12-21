@@ -28,9 +28,8 @@ world <- zmap(
   index = list(time = 1),
   projection = "equalearth", # Areas are in the correct proportion
   cmap = "thermal",
-  limits = c(-2, 32),
-  label = "Sea surface temperature (°C)"
-)
+  limits = c(-2, 32)
+) |> zlabels(label = "Sea surface temperature (°C)")
 
 # Add the titles
 fig <- zfigure(
