@@ -16,7 +16,7 @@ A comparison also depends on what is held fixed. If identical temperatures are d
 
 ## Why do the tick and label sit there?
 
-In the Navy style, the bottom and left major ticks extend 1.15 mm beyond the frame on paper. Their labels start 1.3 mm from the frame. That leaves 0.15 mm between the tick endpoint and the measured text box. Choosing an explicit inward or outward direction gives a different construction. A physical dimension requires a reference point as well as a number.
+In the Navy style, the bottom and left major ticks extend 1.15 mm beyond the frame on paper. Their labels start 1.55 mm from the frame. That leaves 0.40 mm between the tick endpoint and the measured text box. Choosing an explicit inward or outward direction gives a different construction. A physical dimension requires a reference point as well as a number.
 
 The same distinction applies to a mosaic. A cell includes its axes and headings. Its data frame can start further to the right when the vertical axis has longer labels. The layout chapter of the zplot book measures both positions on a PDF device. Sections 22 to 30 of the package design policy give the reasons, exceptions and regression checks for these and related drawing decisions.
 
