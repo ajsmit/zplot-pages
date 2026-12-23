@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9035", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9036", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest") |>
@@ -1210,6 +1210,8 @@ A degree of longitude becomes shorter towards the poles. With the default, `aspe
 The [map](gallery/aspect.html) and [contour](gallery/contours.html) examples calculate distances on a sphere and use the elevation matrix that comes with R.
 
 Use `aspect = "equal"` if you want a degree to have the same length along both axes. For a large region or high latitudes, this simple adjustment is insufficient and you should choose a projection with `zmap()`. Profiles and time sections fill the available space.
+
+A survey grid in metres has no latitude to correct. For a plain matrix, or a field with axes such as *x* and *y* or easting and northing, one unit has the same length along both axes. The coordinates must be numeric and recorded in one unit. A table with easting and northing columns follows the same rule. For a matrix that describes no positions, such as species by site, `aspect = "fill"` uses the whole panel. A map with longitude and latitude refuses this setting.
 
 Long titles, axis labels and legends are divided over several lines when there is too little space. For mathematical notation use an R expression, *e.g.* `ylab = expression(Delta*T~(degree*C))`. Panels in the same row have the same space for titles and legends, so their axes are aligned.
 

@@ -631,13 +631,18 @@ across panels unless you turn the grid off.</p>
 <dt><code>locator</code></dt><dd><p>Use <code>TRUE</code> to append a station map (requires sf and maps)
 or supply a projected WGS84 <code><a href="zbasemap.html">zbasemap()</a></code>.</p>
 </dd>
-<dt><code>aspect</code></dt><dd><p><code>"auto"</code> (the default) or <code>"equal"</code>. With <code>"auto"</code>, a
+<dt><code>aspect</code></dt><dd><p><code>"auto"</code> (the default), <code>"equal"</code> or <code>"fill"</code>. With <code>"auto"</code>, a
 longitude-latitude map takes the width of a degree of longitude from its
-central latitude, and a field or series on other coordinates fills the
-available space. With <code>"equal"</code>, one unit has the same length on both
-axes. A longitude-latitude map then has equal lengths per degree, and a
-field on a Cartesian grid, such as distances in km, keeps square cells
-square. Projected maps always preserve equal lengths per projected unit.</p>
+central latitude. One unit has the same length on both axes of a plain
+matrix, of a field on a Cartesian grid with axes such as x and y or
+easting and northing, and of a table of easting and northing. The rule
+needs numeric coordinates in one unit. Other fields and series, such as
+time sections, fill the available space. With <code>"equal"</code>, one unit has the
+same length on both axes of any plot, and a longitude-latitude map has
+equal lengths per degree. <code>"fill"</code> stretches a matrix or a Cartesian grid
+over the available space, for example a table of species by site. A map
+with longitude and latitude refuses <code>"fill"</code>. Projected maps always
+preserve equal lengths per projected unit.</p>
 </dd>
 <dt><code>rows</code>, <code>columns</code></dt><dd><p>Two distinct column names of a data frame.
 Use <code>layout = list(rows = "site", columns = "season")</code> to draw one
@@ -786,7 +791,7 @@ zplot(a, coords = axes, locations = sites)
 zplot(a, coords = axes, locations = sites, layout = "overlay")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9035 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9036 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

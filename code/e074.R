@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9035
+# zplot version 2.1.0.9036
 # Species in management order
 # It is easier to compare management types when their sites are next to each
 # other. We sort the sites by management and draw the scores of three species.
@@ -13,7 +13,7 @@ i <- order(colSums(ab), decreasing = TRUE)[1:3]
 j <- order(g)
 mat <- t(ab[j, i])
 colnames(mat) <- NULL
-fig <- zplot(unname(mat)) |>
+fig <- zplot(unname(mat), aspect = "fill") |>
   zlabels(label = "Score", xlab = "Site in management order", ylab = "Species index")
 print(j)
 

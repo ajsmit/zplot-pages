@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9035
+# zplot version 2.1.0.9036
 # Uncertainty on both axes
 # Both variables in a scatter plot can have measurement errors. For ten records
 # we assume an error of 0.5 °C in temperature and 10% in ozone, and draw a bar

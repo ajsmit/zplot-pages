@@ -42,7 +42,7 @@
 <span><span class="fu">print</span>(fig)</span></code></pre></div>
 
 <figure><a href="../img/t01.png"><img src="../img/t01.png" alt="Elevation of Maunga Whau with contours every 10 m. The heavier, labelled contour marks 140 m. The white point marks the highest cell."></a><figcaption>Figure 1: Elevation of Maunga Whau with contours every 10 m. The heavier, labelled contour marks 140 m. The white point marks the highest cell.</figcaption></figure><p>The white point should be on the highest cell. Type <code>z[ij]</code> to see its elevation, and compare the value with the colours and contours on the map. This check is useful because shading alone makes it difficult to tell the highest cell from its neighbours.</p>
-<p>We set <code>aspect = "equal"</code> so that 100 m has the same length along both axes. Without this setting, the hill could appear wider or narrower than it is.</p>
+<p>We set <code>aspect = "equal"</code> so that 100 m has the same length along both axes. This is also the default for a grid with numeric <em>x</em> and <em>y</em> in one unit. With <code>aspect = "fill"</code>, the hill could appear wider or narrower than its true shape.</p>
 
 <div class="callout"><h3>Check your result</h3><p>Find the elevation in the north-west corner of the plotted matrix. Which entry in the original matrix has the same value?</p>
 
@@ -63,6 +63,6 @@
 <figure><a href="../img/lesson01-summit.png"><img src="../img/lesson01-summit.png" alt="Elevation within 100 m of the summit along each grid axis."></a><figcaption>Figure 2: Elevation within 100 m of the summit along each grid axis.</figcaption></figure><p>Compare the tick values with <code>x</code> and <code>y</code>. The zoom changes the visible area. The full field remains available in <code>hill</code>.</p>
 <a class="button" href="../code/t01.R" download>Download R script ↓</a><h3>Further reading</h3><p><a href="https://tangledbank.netlify.app/BCB744/intro_r/04-data-in-R.html">Tangled Bank · data in R</a></p>
 <div class="row"><a href="../reference/zdeclare.html"><code>zdeclare()</code></a> &nbsp; <a href="../reference/zmark.html"><code>zmark()</code></a> &nbsp; <a href="../reference/zsave.html"><code>zsave()</code></a></div><div class="pager"><span></span><a href="t02.html">The order of observations along a transect →</a></div></article></div></main>
-<footer><span>zplot 2.1.0.9035 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9036 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

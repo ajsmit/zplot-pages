@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9035
+# zplot version 2.1.0.9036
 # Slices and surfaces in three dimensions
 library(zplot)
 
@@ -53,5 +53,5 @@ across <- zplot(x, v[17, , 17], type = "line") |>
   zlabels(xlab = "x", ylab = "Concentration")
 locator <- centre |>
   zmark(range(x), c(0, 0), "line", colour = "white") |>
-  zinset(across)
+  zinset(across, box = c(.02, .02, .46, .46))
 zsave(locator, "lesson14-locator.png", 154, 101, dpi = 215)
