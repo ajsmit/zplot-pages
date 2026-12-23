@@ -74,7 +74,7 @@ The standard data line is 0.40 mm wide. Navy, Crimson and Graphite use a black l
 
 ## Installation
 
-The site documents **zplot 2.1.0.9034**. The [stable examples](https://github.com/ajsmit/zplot-pages/tree/v2.1.0) and [stable package](https://github.com/ajsmit/zplot/releases/tag/v2.1.0) share a version tag. With access to the private package repository, run the following commands in a fresh R session to install the version used for the Reference examples.
+The site documents **zplot 2.1.0.9035**. The [stable examples](https://github.com/ajsmit/zplot-pages/tree/v2.1.0) and [stable package](https://github.com/ajsmit/zplot/releases/tag/v2.1.0) share a version tag. With access to the private package repository, run the following commands in a fresh R session to install the version used for the Reference examples.
 
 ```r
 install.packages(c("remotes", "Rcpp"))
@@ -110,7 +110,7 @@ install.packages(c("ragg", "png", "ncdf4", "sf", "maps", "digest",
                    "geosphere", "isoband", "geometry", "vegan", "ape"))
 ```
 
-The [optional station comparisons in Lesson 3](tutorials/t03.html#comparisons) use **zplot** 2.1.0.9034. The ocean examples in Lesson 3 and the exercises in Lessons 6, 7 and 15 use the example datasets in [**rzarr**](https://ajsmit.github.io/rzarr-pages/). The tutorials and worked examples were tested on macOS with **rzarr** 3.1.2.9008. Some of the scripts in the gallery need additional packages, including **heatwaveR**, **terra**, **rnaturalearth** and **rnaturalearthhires**. The page of each figure lists the packages that the script loads.
+The [optional station comparisons in Lesson 3](tutorials/t03.html#comparisons) use **zplot** 2.1.0.9035. The ocean examples in Lesson 3 and the exercises in Lessons 6, 7 and 15 use the example datasets in [**rzarr**](https://ajsmit.github.io/rzarr-pages/). The tutorials and worked examples were tested on macOS with **rzarr** 3.1.2.9008. Some of the scripts in the gallery need additional packages, including **heatwaveR**, **terra**, **rnaturalearth** and **rnaturalearthhires**. The page of each figure lists the packages that the script loads.
 
 ## Sources
 

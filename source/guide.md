@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9034", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9035", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest") |>
@@ -1705,8 +1705,8 @@ The Since column names a release. Changes dated 2.2.0 are already present in the
 | `zbins(x, y)` | `zreduce(x, y, hex = TRUE)` | 2.2.0 | Removed | Rectangles use observed ranges or explicit edges. |
 | `zphase(u, v)` | `zpolar(east = u, north = v)` | 2.2.0 | Removed | Name both components to obtain compass bearings. |
 | `znorm(p, method)` | `zscale(p, method = method)` | 2.2.0 | Removed | Name the transformation and any parameter. |
-| `zplot(data, title = )` | `zlabels(p, title = )` | 2.2.0 | Removed | Set titles, subtitles, captions, source credits, axis and key wording after plotting. |
-| `zplot(data, units = )` | `zplot(zdeclare(data, units = ))` | 2.2.0 | Removed | Supply missing units on the observations. Use zconvert() to change values to another unit. |
+| `zplot(data, title = )` | `zlabels(p, title = )` | 2.2.0 | Works with a warning | Set titles, subtitles, captions, source credits, axis and key wording after plotting. |
+| `zplot(data, units = )` | `zplot(zdeclare(data, units = ))` | 2.2.0 | Works with a warning | Supply missing units on the observations. Use zconvert() to change values to another unit. |
 | `zedit(p, title = )` | `zlabels(p, title = )` | 2.2.0 | Removed | Use zaxes() for ticks, zscale() for colours and zisolines() for contours. |
 | `zabundance(counts, effort)` | `zplot(rates)` | 2.2.0 | Removed | Prepare rates outside zplot. Retain missing cells and observed zeros. |
 | `zstairs(edges, y)` | `zplot(edges, y, type = "step")` | 2.2.0 | Removed | Give one more edge than interval values. |
