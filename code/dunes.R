@@ -32,7 +32,7 @@ common <- dune[names(totals)[1:3]]
 c <- zternary(common, normalise = TRUE, title = "c    Relative abundance")
 
 # The same three species at the first nine sites
-d <- zplot(unname(t(common[1:9, ]))) |>
+d <- zplot(unname(t(common[1:9, ])), aspect = "fill") |>
   zlabels(
     label = "Score",
     xlab = "Site",

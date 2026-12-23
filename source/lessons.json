@@ -24,7 +24,7 @@
         "fig <- p |>\n  zisolines(levels = seq(100, 190, 10), labels = TRUE, index_contours = 140) |>\n  zmark(x, y, fill = \"white\", size_mm = 3)"
       ]
     ],
-    "The white point should be on the highest cell. Type `z[ij]` to see its elevation, and compare the value with the colours and contours on the map. This check is useful because shading alone makes it difficult to tell the highest cell from its neighbours.\n\nWe set `aspect = \"equal\"` so that 100 m has the same length along both axes. Without this setting, the hill could appear wider or narrower than it is.",
+    "The white point should be on the highest cell. Type `z[ij]` to see its elevation, and compare the value with the colours and contours on the map. This check is useful because shading alone makes it difficult to tell the highest cell from its neighbours.\n\nWe set `aspect = \"equal\"` so that 100 m has the same length along both axes. This is also the default for a grid with numeric *x* and *y* in one unit. With `aspect = \"fill\"`, the hill could appear wider or narrower than its true shape.",
     "Find the elevation in the north-west corner of the plotted matrix. Which entry in the original matrix has the same value?",
     "# North is the last row and west is the last column of the original\nstopifnot(p$z[nrow(h), 1] == h[nrow(h), ncol(h)])\nprint(h[nrow(h), ncol(h)])",
     "The elevation in the north-west corner is 94 m, and the same value is in row 87, column 61 of the original matrix. The highest cell is 195 m, in row 20 and column 31. Its column number is the same in both matrices, because column 31 is in the middle of the 61 columns.\n\nNow change the grid spacing and try a different corner. The elevation should stay the same while the distances change.\n\nAlways confirm the orientation of a grid with its source before you interpret the direction of a slope. In the next lesson, the order of the rows has a different meaning.",
@@ -766,7 +766,7 @@
         "key": "locator",
         "heading": "Where is the central section?",
         "lead": "The centre of the lens has the highest concentration. Mark the horizontal sample line on the central plane and show the concentration along that line in a small inset.",
-        "code": "across <- zplot(x, v[17, , 17], type = \"line\") |>\n  zlabels(xlab = \"x\", ylab = \"Concentration\")\nlocator <- centre |>\n  zmark(range(x), c(0, 0), \"line\", colour = \"white\") |>\n  zinset(across)\nprint(locator)",
+        "code": "across <- zplot(x, v[17, , 17], type = \"line\") |>\n  zlabels(xlab = \"x\", ylab = \"Concentration\")\nlocator <- centre |>\n  zmark(range(x), c(0, 0), \"line\", colour = \"white\") |>\n  zinset(across, box = c(.02, .02, .46, .46))\nprint(locator)",
         "caption": "Central plane of the simulated lens and a profile through its centre.",
         "after": "The peak in the inset and the highest concentration in the field refer to the same array position. Check `v[17, 17, 17]` against the maximum of the profile.",
         "width": 154,

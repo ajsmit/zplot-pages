@@ -67,7 +67,7 @@ fig <- zternary(part[rowSums(part)>0,],normalise=TRUE)
 j <- order(g)
 mat <- t(ab[j,i])
 colnames(mat) <- NULL
-fig <- zplot(unname(mat)) |>
+fig <- zplot(unname(mat), aspect = "fill") |>
   zlabels(label = "Score", xlab = "Site in management order", ylab = "Species index")
 print(j)
 ## e075 | Ecology | Co-occurrence in a presence matrix | How often do two species occur at the same site? We change the scores to presence or absence, and then count the shared sites for every pair. The diagonal gives the number of sites for each species. Species that occur together do not necessarily interact.
@@ -88,7 +88,7 @@ effort <- c(0,2,1,2,1,2,0,1,1,1,2,1)
 rate <- sweep(unname(a), 2, replace(effort, effort == 0, NA_real_), "/")
 low <- a == 1 & is.finite(rate)
 # Draw the figure with zplot.
-fig <- zplot(rate) |>
+fig <- zplot(rate, aspect = "fill") |>
   zlabels(label = "Count per unit effort", xlab = "Station", ylab = "Species index") |>
     zstipple(unname(low), "Count of one", by_position=TRUE)
 ## e078 | Ecology | Mixing two sediment sources | Suppose that the sediment in an estuary is a mixture from two sources. Each mixture consists of sand, silt and clay, and all the possible mixtures lie on a straight line between the sources. The code confirms that the three fractions add up to one.
