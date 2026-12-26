@@ -67,7 +67,8 @@ site has no bar.</p>
 </td></tr>
 <tr><td><code id="group">group</code></td>
 <td>
-<p>Group names, one per observation.</p>
+<p>Group names, one per observation. A level of a factor without
+observations keeps an empty place on the axis.</p>
 </td></tr>
 <tr><td><code id="method">method</code></td>
 <td>
@@ -79,11 +80,13 @@ site has no bar.</p>
 </td></tr>
 <tr><td><code id="site">site</code></td>
 <td>
-<p>Independent sampling units for the bootstrap.</p>
+<p>Independent sampling units, one identifier for each value of <code>x</code>.
+<code>method = "bootstrap"</code> needs <code>site</code>.</p>
 </td></tr>
 <tr><td><code id="level">level</code></td>
 <td>
-<p>Coverage for percentile and bootstrap intervals.</p>
+<p>Coverage for percentile and bootstrap intervals. With
+<code>method = "se"</code> a stated level gives a warning.</p>
 </td></tr>
 <tr><td><code id="reps">reps</code>, <code id="seed">seed</code></td>
 <td>
@@ -123,11 +126,21 @@ table(group)</code></pre>
 <pre class='output'><code>group
     setosa versicolor  virginica
         50         50         50</code></pre>
-<pre><code class='language-R'>zestimates(width, group)</code></pre>
+<pre><code class='language-R'># The bar spans the middle 95 percent of the flowers.
+zestimates(width, group) |&gt; zlabels(title = "Spread of the flowers")</code></pre>
 <figure><a href="../img/reference/zestimates-1.png"><img src="../img/reference/zestimates-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zestimates."></a></figure>
+<pre><code class='language-R'># A bar of one standard error describes the uncertainty of the mean.
+zestimates(width, group, method = "se") |&gt;
+  zlabels(title = "Standard error of the mean")</code></pre>
+<figure><a href="../img/reference/zestimates-2.png"><img src="../img/reference/zestimates-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zestimates."></a></figure>
+<pre><code class='language-R'># The bootstrap needs the units that were sampled independently. The ten plots
+# are invented for this example.
+plot_id &lt;- rep(1:10, 15)
+zestimates(width, group, method = "bootstrap", site = plot_id, reps = 200)</code></pre>
+<figure><a href="../img/reference/zestimates-3.png"><img src="../img/reference/zestimates-3.png" loading="lazy" alt="Figure 3 drawn by the example code for zestimates."></a></figure>
 
 
 </article></main>
-<footer><span>zplot 2.1.0.9036 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9037 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

@@ -5,3 +5,10 @@ zvectors(p, u, v, units = "m/s")</code></pre>
 <figure><a href="../img/reference/zvectors-1.png"><img src="../img/reference/zvectors-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zvectors."></a></figure>
 <pre><code class='language-R'>zbarbs(p, u, v, units = "m/s")</code></pre>
 <figure><a href="../img/reference/zvectors-2.png"><img src="../img/reference/zvectors-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zvectors."></a></figure>
+<pre><code class='language-R'>xy &lt;- list(lon = 10:14, lat = -30:-33)
+east &lt;- matrix(1, 5, 4, dimnames = list(lon = NULL, lat = NULL))
+east[4, 1] &lt;- 10  # 13 degrees east, 30 degrees south
+u &lt;- zdeclare(east, coords = xy, units = "km/h")
+v &lt;- zdeclare(0 * east, coords = xy, units = "km/h")
+zvectors(zplot(u), u, v, reference = 10, length_mm = 6)</code></pre>
+<figure><a href="../img/reference/zvectors-3.png"><img src="../img/reference/zvectors-3.png" loading="lazy" alt="Figure 3 drawn by the example code for zvectors."></a></figure>

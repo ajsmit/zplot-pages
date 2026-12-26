@@ -8,12 +8,9 @@
 
 <h3>Description</h3>
 
-<p>Survey positions and structural measurements must refer to the same north,
-horizontal coordinates and elevation datum. Inclined traces show apparent
-dip in the vertical plane along the nearest section leg. Positive angles
-descend with increasing distance. Vertical traces have an unsigned dip of
-90 degrees. A point indicates the observation. The short line shows local
-orientation only. Correlation between holes requires geological evidence.
+<p>Show the logged intervals and structural measurements of one or more
+boreholes along a line of section. For a section of the water column, such as
+temperature by depth and distance, use <code><a href="zplot.html">zplot()</a></code> or <code><a href="ztransect.html">ztransect()</a></code>.
 </p>
 
 
@@ -57,7 +54,8 @@ in each hole. Omit intervals to show only the survey and structural marks.</p>
 </td></tr>
 <tr><td><code id="colours">colours</code></td>
 <td>
-<p>Optional named colours for lithology codes.</p>
+<p>One colour for each lithology code, named by code. Lithology
+codes need <code>colours</code>. Numeric assays need none.</p>
 </td></tr>
 <tr><td><code id="exaggeration">exaggeration</code></td>
 <td>
@@ -76,7 +74,8 @@ in metres.</p>
 </td></tr>
 <tr><td><code id="units">units</code></td>
 <td>
-<p>Optional units for numeric assay values.</p>
+<p>Optional units for numeric assay values. Lithology codes have no
+units, and a stated value gives a warning.</p>
 </td></tr>
 <tr><td><code id="hole">hole</code></td>
 <td>
@@ -111,6 +110,17 @@ remain open. The section can be supplied as profile to <code><a href="zsheet.htm
 </table>
 
 
+<h3>Details</h3>
+
+<p>Survey positions and structural measurements must refer to the same north,
+horizontal coordinates and elevation datum. Inclined traces show apparent
+dip in the vertical plane along the nearest section leg. Positive angles
+descend with increasing distance. Vertical traces have an unsigned dip of
+90 degrees. A point indicates the observation. The short line shows local
+orientation only. Correlation between holes requires geological evidence.
+</p>
+
+
 <h3>Value</h3>
 
 <p>Section panel. The intervals and structures tables retain positions
@@ -139,6 +149,6 @@ zsection(s, c(0, 3), c(1, 4), c("sand", "clay"), c(sand="gold", clay="grey50"))<
 
 
 </article></main>
-<footer><span>zplot 2.1.0.9036 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9037 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

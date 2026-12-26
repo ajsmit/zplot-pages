@@ -45,7 +45,8 @@ the direction from which the wind blows.
 </td></tr>
 <tr><td><code id="radius">radius</code></td>
 <td>
-<p>Non-negative radial measurements or histogram weights.</p>
+<p>Non-negative radial measurements or histogram weights. A name and
+a unit from <code><a href="zdeclare.html">zdeclare()</a></code> appear in a note beneath the circle.</p>
 </td></tr>
 <tr><td><code id="type">type</code></td>
 <td>
@@ -54,7 +55,8 @@ the direction from which the wind blows.
 <tr><td><code id="lower">lower</code></td>
 <td>
 <p>Lower ends of radial intervals, between zero and <code>radius</code>: one
-number, or one number for each <code>angle</code>.</p>
+number, or one number for each <code>angle</code>. Applies to <code>type = "interval"</code>, and
+other types give a warning.</p>
 </td></tr>
 <tr><td><code id="period">period</code></td>
 <td>
@@ -66,7 +68,8 @@ number, or one number for each <code>angle</code>.</p>
 </td></tr>
 <tr><td><code id="breaks">breaks</code></td>
 <td>
-<p>Sector boundaries covering one turn.</p>
+<p>Sector boundaries covering one turn, for <code>type = "histogram"</code>.
+Other types give a warning.</p>
 </td></tr>
 <tr><td><code id="limit">limit</code></td>
 <td>
@@ -119,6 +122,6 @@ zpolar(c(0, 90, 180, 270), 1:4)</code></pre>
 
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e054.html">A daily activity cycle</a></li><li><a href="../examples/e055.html">A circular interval</a></li><li><a href="../examples/e056.html">East and north components</a></li><li><a href="../examples/e080.html">Seasonal flowering observations</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9036 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9037 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

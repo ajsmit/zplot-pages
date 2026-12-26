@@ -20,11 +20,9 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>Supply a projected field in metres and a route in grid coordinates.
-Each leg retains its endpoints. Distance follows the legs in order.
-Colour the surface by the polygons encountered along the route and
-mark intersections with mapped lines. The marks describe the surface
-only. Use <code><a href="zsection.html">zsection()</a></code> for measured intervals along a borehole.
+<p>Show the height of the ground or the seabed along a route on a map. For a
+depth profile of a measurement, such as temperature at one station, use
+<code><a href="zplot.html">zplot()</a></code>.
 </p>
 
 
@@ -115,6 +113,16 @@ open circles distinguish patterned lines. Avoid routes along boundaries.</p>
 </table>
 
 
+<h3>Details</h3>
+
+<p>Supply a projected field in metres and a route in grid coordinates.
+Each leg retains its endpoints. Distance follows the legs in order.
+Colour the surface by the polygons encountered along the route and
+mark intersections with mapped lines. The marks describe the surface
+only. Use <code><a href="zsection.html">zsection()</a></code> for measured intervals along a borehole.
+</p>
+
+
 <h3>Value</h3>
 
 <p>A plot for independent use or the profile argument of <code><a href="zsheet.html">zsheet()</a></code>.
@@ -142,11 +150,12 @@ a volume or <code><a href="zsection.html">zsection()</a></code> for borehole sur
     p &lt;- zplot(volcano, coords=xy, x="easting") |&gt; zdeclare(units = "m") |&gt;
         zdeclare(crs=32734)
     section &lt;- zprofile(p, c(40,550), c(100,710), exaggeration=3)
-    zsheet(p, "Volcano", profile=section)
+    section
+    # Print the profile beneath its map with zsheet(), on a page of A4 size.
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9036 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9037 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

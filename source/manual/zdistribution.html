@@ -78,17 +78,22 @@ known over successive intervals, use <code><a href="zplot.html">zplot()</a></cod
 </td></tr>
 <tr><td><code id="raw">raw</code></td>
 <td>
-<p>Include observations with deterministic horizontal offsets.</p>
+<p>Include observations with deterministic horizontal offsets. The
+setting applies to <code>"box"</code>, <code>"violin"</code> and <code>"bar"</code>, and the other types stop
+with a message.</p>
 </td></tr>
 <tr><td><code id="colour">colour</code>, <code id="title">title</code></td>
 <td>
 <p>Fill colour and panel title. Groups use the same automatic
 colours as scatter plots. Named colours follow the group labels. Patterned shapes use
-the group colour for outlines and ink on white.</p>
+the group colour for outlines and ink on white. <code><a href="zgroups.html">zgroups()</a></code> can recolour
+the groups of a <code>"histogram"</code>, <code>"density"</code> or <code>"empirical"</code> panel. For boxes,
+violins and bars, set <code>colour</code> here.</p>
 </td></tr>
 <tr><td><code id="trim">trim</code></td>
 <td>
 <p>Restrict violin or density support to the observed range of each group.
+Another type gives a warning.
 The default uses the pooled range. Each violin scales to its peak density.
 Empty groups are omitted. A single distinct value has zero spread.</p>
 </td></tr>
@@ -160,7 +165,7 @@ compare densities within a violin. No median or quartile is drawn.</p>
 density with unit area over the whole real line, cut at the support.</p>
 </dd>
 <dt><code>"histogram"</code></dt><dd><p>The height of a bar is the sum of the weights in the
-bin, which is the count for equal weights.</p>
+bin, which is the count when every weight is one.</p>
 </dd>
 <dt><code>"bar"</code></dt><dd><p>The height of a bar is the weighted mean, from a baseline
 of zero. No interval is drawn.</p>
@@ -199,7 +204,7 @@ zdistribution(lengths, "violin", group = species)
 zdistribution(lengths, "halfeye")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9036 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9037 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

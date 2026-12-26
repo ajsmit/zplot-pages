@@ -5,5 +5,15 @@ table(group)</code></pre>
 <pre class='output'><code>group
     setosa versicolor  virginica
         50         50         50</code></pre>
-<pre><code class='language-R'>zestimates(width, group)</code></pre>
+<pre><code class='language-R'># The bar spans the middle 95 percent of the flowers.
+zestimates(width, group) |&gt; zlabels(title = "Spread of the flowers")</code></pre>
 <figure><a href="../img/reference/zestimates-1.png"><img src="../img/reference/zestimates-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zestimates."></a></figure>
+<pre><code class='language-R'># A bar of one standard error describes the uncertainty of the mean.
+zestimates(width, group, method = "se") |&gt;
+  zlabels(title = "Standard error of the mean")</code></pre>
+<figure><a href="../img/reference/zestimates-2.png"><img src="../img/reference/zestimates-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zestimates."></a></figure>
+<pre><code class='language-R'># The bootstrap needs the units that were sampled independently. The ten plots
+# are invented for this example.
+plot_id &lt;- rep(1:10, 15)
+zestimates(width, group, method = "bootstrap", site = plot_id, reps = 200)</code></pre>
+<figure><a href="../img/reference/zestimates-3.png"><img src="../img/reference/zestimates-3.png" loading="lazy" alt="Figure 3 drawn by the example code for zestimates."></a></figure>

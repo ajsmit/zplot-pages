@@ -51,11 +51,13 @@ zanimate(
   movie,
   file,
   fps = 5,
-  width = 160,
-  height = 115,
+  width_mm = 160,
+  height_mm = 115,
   dpi = 150,
   plays = 0,
-  ...
+  ...,
+  width = NULL,
+  height = NULL
 )
 </code></pre>
 
@@ -104,13 +106,17 @@ or a function returning one frame.</p>
 <td>
 <p>Whole frames per second, 1 to 100.</p>
 </td></tr>
-<tr><td><code id="width">width</code>, <code id="height">height</code>, <code id="dpi">dpi</code></td>
+<tr><td><code id="width_mm">width_mm</code>, <code id="height_mm">height_mm</code>, <code id="dpi">dpi</code></td>
 <td>
 <p>Width and height in mm and resolution in dots per inch.</p>
 </td></tr>
 <tr><td><code id="plays">plays</code></td>
 <td>
 <p>Whole number of repetitions, zero for continuous looping.</p>
+</td></tr>
+<tr><td><code id="width">width</code>, <code id="height">height</code></td>
+<td>
+<p>Earlier names of <code>width_mm</code> and <code>height_mm</code>. Both still work with a warning.</p>
 </td></tr>
 </table>
 
@@ -140,7 +146,7 @@ if (requireNamespace("ragg", quietly = TRUE) &amp;&amp;
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9036 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9037 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

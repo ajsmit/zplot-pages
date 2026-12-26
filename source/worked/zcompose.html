@@ -1,6 +1,15 @@
-<pre><code class='language-R'>field &lt;- zplot(volcano)
-# Forward the requested resolution to the drawing function.
-draw_field &lt;- function(data, dpi) zdraw(data, dpi)
-page &lt;- zcompose(field, draw_field)
-print(page)</code></pre>
+<pre><code class='language-R'># Two panels and a sentence on one page.
+hill &lt;- zplot(volcano) |&gt; zdeclare(units = "m") |&gt; zlabels(label = "Elevation")
+row &lt;- zplot(volcano[40, ]) |&gt; zdeclare(units = "m") |&gt;
+  zlabels(xlab = "Column", ylab = "Elevation")
+draw_page &lt;- function(data, dpi) {
+  grid::pushViewport(grid::viewport(x = 0.3, y = 0.55, width = 0.58, height = 0.85))
+  zdraw(data$hill, dpi)   # dpi gives the raster the resolution of the saved file
+  grid::popViewport()
+  grid::pushViewport(grid::viewport(x = 0.8, y = 0.7, width = 0.38, height = 0.5))
+  zdraw(data$row, dpi)
+  grid::popViewport()
+  grid::grid.text("Row 40 of the grid", x = 0.8, y = 0.35)
+}
+zcompose(list(hill = hill, row = row), draw_page)</code></pre>
 <figure><a href="../img/reference/zcompose-1.png"><img src="../img/reference/zcompose-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zcompose."></a></figure>

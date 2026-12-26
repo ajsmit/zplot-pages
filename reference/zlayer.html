@@ -117,7 +117,8 @@ value. Use the same reference and diameter across panels for comparisons.</p>
 </td></tr>
 <tr><td><code id="alpha">alpha</code></td>
 <td>
-<p>Opacity from zero to one.</p>
+<p>Opacity from zero to one. A later call that changes the colour
+keeps the opacity, and a later <code>alpha</code> applies to the stated colour.</p>
 </td></tr>
 <tr><td><code id="visible">visible</code></td>
 <td>
@@ -169,7 +170,8 @@ the same geometry. Use <code><a href="znames.html">znames()</a></code> for text 
 </td></tr>
 <tr><td><code id="feature">feature</code></td>
 <td>
-<p>Column of distinct feature identifiers, one per track or feature.</p>
+<p>Column of distinct feature identifiers, one per track or feature.
+<code>scale</code> and <code>units</code> need <code>colour_by</code> or <code>fill_by</code> and otherwise give a warning.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
@@ -211,6 +213,6 @@ with <code><a href="znames.html">znames()</a></code>. Compare <code><a href="zma
 
 
 <h3>Worked examples</h3><ul><li><a href="../tutorials/t08.html#ports">Lesson 8 · Which end of the route is which?</a></li><li><a href="../atlas/m04.html">Earthquakes beneath the Fiji region</a></li><li><a href="../gallery/label-placement.html">Inspect label placement on a weather map of Iceland</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9036 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9037 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

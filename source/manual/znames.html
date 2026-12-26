@@ -42,6 +42,8 @@ labels. Check fixed placements on the final figure.
   colour = NULL,
   halo = "white",
   source_crs = NULL,
+  preferred_mm = NULL,
+  lettering = c("style", "as_supplied"),
   ...
 )
 </code></pre>
@@ -64,8 +66,8 @@ zplot tries the centre of the largest inscribed circle first. With
 older libraries zplot uses a point on the surface. A long name can extend
 beyond a boundary. On a map made with <code><a href="zmap.html">zmap()</a></code> or <code><a href="zbasemap.html">zbasemap()</a></code>, split
 polygons at the projection cut before labelling. For automatic placement
-the label stays centred on the polygon unless you set <code>leader = TRUE</code>.
-Use <code>offset_mm</code> to refine the final position.</p>
+the label starts at the polygon centre unless you supply preferred positions.
+Use <code>offset_mm</code> to fix the final position or <code>preferred_mm</code> to try other positions first.</p>
 </td></tr>
 <tr><td><code id="labels">labels</code></td>
 <td>
@@ -117,6 +119,21 @@ Name the rows of <code>offset_mm</code> by identifier to adjust selected labels.
 <p>Reference system of numeric positions. Omit for map
 coordinates or spatial objects with a recorded reference.</p>
 </td></tr>
+<tr><td><code id="preferred_mm">preferred_mm</code></td>
+<td>
+<p>Optional two-column numeric matrix of offsets from the
+feature to the label centre, in printed millimetres (right, up). Rows
+give the order of preference. Each position must pass the usual frame
+and collision checks. If all fail, automatic placement continues.
+For sf features with <code>id</code>, a named list of matrices gives separate
+preferences for selected identifiers. A fixed <code>offset_mm</code> takes precedence.</p>
+</td></tr>
+<tr><td><code id="lettering">lettering</code></td>
+<td>
+<p>Use <code>"style"</code> for the usual lettering or <code>"as_supplied"</code>
+to preserve spelling, case and spacing in relief names. Both retain
+the typeface and colour for the selected kind of feature.</p>
+</td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
 <p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
@@ -149,7 +166,7 @@ depth labels. Use <code><a href="zenlarge.html">zenlarge()</a></code> to examine
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9036 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9037 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

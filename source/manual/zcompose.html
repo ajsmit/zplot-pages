@@ -20,9 +20,9 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>The callback receives the supplied objects and output resolution. Use
-grid viewports for placement. zdraw draws within the current viewport
-without opening a device or starting another page.
+<p>Place several plots and other grid graphics on one page, at positions that
+you choose. For a regular grid of panels use <code><a href="zfigure.html">zfigure()</a></code>, and for spans or
+complete figures use <code><a href="zlayout.html">zlayout()</a></code>.
 </p>
 
 
@@ -75,6 +75,10 @@ the clipped panel after data and layers. Use native grid coordinates.</p>
 
 <h3>Details</h3>
 
+<p>The callback receives the supplied objects and output resolution. Use
+grid viewports for placement. zdraw draws within the current viewport
+without opening a device or starting another page.
+</p>
 <p>With <code>layout_report = TRUE</code>, <code><a href="zsave.html">zsave()</a></code> measures recorded grid shapes,
 lines, raster images and horizontal or vertical text. Nested, unrotated
 viewports use the same origin at the lower left of the composition.
@@ -103,14 +107,23 @@ see <code><a href="zcanvas.html">zcanvas()</a></code>, <code><a href="zpaths.htm
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>field &lt;- zplot(volcano)
-# Forward the requested resolution to the drawing function.
-draw_field &lt;- function(data, dpi) zdraw(data, dpi)
-page &lt;- zcompose(field, draw_field)
-print(page)
+<pre><code class='language-R'># Two panels and a sentence on one page.
+hill &lt;- zplot(volcano) |&gt; zdeclare(units = "m") |&gt; zlabels(label = "Elevation")
+row &lt;- zplot(volcano[40, ]) |&gt; zdeclare(units = "m") |&gt;
+  zlabels(xlab = "Column", ylab = "Elevation")
+draw_page &lt;- function(data, dpi) {
+  grid::pushViewport(grid::viewport(x = 0.3, y = 0.55, width = 0.58, height = 0.85))
+  zdraw(data$hill, dpi)   # dpi gives the raster the resolution of the saved file
+  grid::popViewport()
+  grid::pushViewport(grid::viewport(x = 0.8, y = 0.7, width = 0.38, height = 0.5))
+  zdraw(data$row, dpi)
+  grid::popViewport()
+  grid::grid.text("Row 40 of the grid", x = 0.8, y = 0.35)
+}
+zcompose(list(hill = hill, row = row), draw_page)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9036 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9037 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

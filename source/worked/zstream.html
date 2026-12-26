@@ -3,3 +3,7 @@ v &lt;- matrix(0, 5, 5)
 p &lt;- zplot(u)
 zstream(p, u, v)</code></pre>
 <figure><a href="../img/reference/zstream-1.png"><img src="../img/reference/zstream-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zstream."></a></figure>
+<pre><code class='language-R'># Numeric dimension labels give coordinates in storage order.
+dimnames(u) &lt;- dimnames(v) &lt;- list(lat = -30:-34, lon = 10:14)
+zstream(zplot(u), u, v, seeds = cbind(12, -32), colour = NULL, units = "m/s")</code></pre>
+<figure><a href="../img/reference/zstream-2.png"><img src="../img/reference/zstream-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zstream."></a></figure>

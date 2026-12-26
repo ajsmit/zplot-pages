@@ -81,7 +81,9 @@ that B supports another view, and <code>hosts = c(B = "A")</code> names that vie
 </td></tr>
 <tr><td><code id="rows">rows</code>, <code id="columns">columns</code>, <code id="tags">tags</code></td>
 <td>
-<p>Row headings, column headings and tags for views in order.</p>
+<p>Row headings, column headings and tags for views in order.
+Give one tag for each view, with <code>""</code> for a view without a tag. Fewer tags
+give a warning. <code><a href="ztarget.html">ztarget()</a></code> accepts the tags.</p>
 </td></tr>
 </table>
 
@@ -110,7 +112,7 @@ pair &lt;- zfigure(p, p, ncol = 2, share = TRUE, assume_same_units = TRUE)
 zlayout(c("A", "B"), A = pair, B = zplot(colMeans(volcano)), align = TRUE)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9036 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9037 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

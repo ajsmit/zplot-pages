@@ -28,7 +28,9 @@ coordinate.
   xlab = "",
   ylab = "",
   colour = "#155779",
-  ...
+  ...,
+  lower = NULL,
+  upper = NULL
 )
 
 zeventplot(x, title = NULL, xlab = "", colour = "#155779", ...)
@@ -53,7 +55,8 @@ Event trains take a named list of numeric positions as x.</p>
 <p>Lower and upper endpoints. Each axis expands
 to include complete intervals unless <code><a href="zaxes.html">zaxes()</a></code> set its range. Missing endpoints
 suppress the interval on the affected axis. Supply endpoints in the
-original units, including on a logarithmic axis.</p>
+original units, including on a logarithmic axis. Endpoints that record a
+unit must agree with the unit of the estimates.</p>
 </td></tr>
 <tr><td><code id="title">title</code>, <code id="xlab">xlab</code>, <code id="ylab">ylab</code></td>
 <td>
@@ -66,6 +69,10 @@ original units, including on a logarithmic axis.</p>
 <tr><td><code id="...">...</code></td>
 <td>
 <p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
+</td></tr>
+<tr><td><code id="lower">lower</code>, <code id="upper">upper</code></td>
+<td>
+<p>Other names of <code>ymin</code> and <code>ymax</code>, as in <code><a href="zribbon.html">zribbon()</a></code>.</p>
 </td></tr>
 <tr><td><code id="values">values</code></td>
 <td>
@@ -106,6 +113,6 @@ cumulative steps and <code><a href="zlolli.html">zlolli()</a></code> for ranked 
 
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e043.html">Monthly sample coverage</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9036 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9037 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

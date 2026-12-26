@@ -81,9 +81,8 @@ Other matrices have y in rows and x in columns, in the order of <code>x</code> a
 </td></tr>
 <tr><td><code id="x">x</code>, <code id="y">y</code></td>
 <td>
-<p>Station vectors or grid centres, defaulting to the panel axes.
-Components given as field panels use the axes recorded in the panels;
-omit <code>x</code> and <code>y</code> with field panels.</p>
+<p>Station positions or grid centres. For named matrices, supply any
+coordinates missing from the matrix. Field panels use their recorded axes.</p>
 </td></tr>
 <tr><td><code id="speed">speed</code>, <code id="bearing">bearing</code></td>
 <td>
@@ -113,7 +112,7 @@ bearing already refers to true north.</p>
 </td></tr>
 <tr><td><code id="reference">reference</code></td>
 <td>
-<p>Speed represented by length_mm.</p>
+<p>Speed represented by <code>length_mm</code>, in the component speed unit.</p>
 </td></tr>
 <tr><td><code id="length_mm">length_mm</code>, <code id="spacing_mm">spacing_mm</code></td>
 <td>
@@ -137,7 +136,9 @@ section on units for the default.</p>
 </td></tr>
 <tr><td><code id="key">key</code></td>
 <td>
-<p>Draw the reference arrow. <code>TRUE</code> or <code>FALSE</code>.</p>
+<p>Draw the reference arrow. <code>TRUE</code> or <code>FALSE</code>. With several layers of
+arrows, each key takes the colour of its layer and a free position.
+Use distinct arrow colours when layers use different speed scales.</p>
 </td></tr>
 <tr><td><code id="pole">pole</code></td>
 <td>
@@ -201,7 +202,27 @@ units stops with a message, since neither function converts the
 components. Numbers without recorded units are taken as metres per second
 in <code>zvectors()</code> and as knots in <code>zbarbs()</code> unless <code>units</code> says otherwise.
 <code>zbarbs()</code> converts metres per second to knots before the feathers are
-counted.
+counted. Vectors, matrices and speeds described with <code><a href="zdeclare.html">zdeclare()</a></code> follow the
+same rule as component fields. For example, components declared in km/h
+give an arrow key in km/h. Supplying <code>units = "m/s"</code> for those components
+raises an error. To change units, use <code><a href="zconvert.html">zconvert()</a></code> on both components
+before drawing and express <code>reference</code> in the new unit. Wind barbs
+require knots or m/s. Bearings recorded in radians stop.
+</p>
+
+
+<h3>Matrix order</h3>
+
+<p>For a matrix with named dimensions, supply numeric coordinates in the
+dimension names, record the coordinates with <code><a href="zdeclare.html">zdeclare()</a></code> or give <code>x</code>
+and <code>y</code> in the storage order of the corresponding axes. An unnamed
+matrix can use the panel axes when the panel preserves their source order.
+For a longitude-by-latitude matrix, <code>x</code> gives one longitude per row and
+<code>y</code> one latitude per column. If the first column is the northernmost,
+supply latitudes from north to south. Sorting the latitudes alone would
+assign velocities to the wrong locations. The panel coordinates describe
+the background field and may differ from the component grid.
+See <code>vignette("flow-coordinates", package = "zplot")</code> for a worked map.
 </p>
 
 
@@ -222,9 +243,16 @@ zvectors(p, u, v, units = "m/s")</code></pre>
 <figure><a href="../img/reference/zvectors-1.png"><img src="../img/reference/zvectors-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zvectors."></a></figure>
 <pre><code class='language-R'>zbarbs(p, u, v, units = "m/s")</code></pre>
 <figure><a href="../img/reference/zvectors-2.png"><img src="../img/reference/zvectors-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zvectors."></a></figure>
+<pre><code class='language-R'>xy &lt;- list(lon = 10:14, lat = -30:-33)
+east &lt;- matrix(1, 5, 4, dimnames = list(lon = NULL, lat = NULL))
+east[4, 1] &lt;- 10  # 13 degrees east, 30 degrees south
+u &lt;- zdeclare(east, coords = xy, units = "km/h")
+v &lt;- zdeclare(0 * east, coords = xy, units = "km/h")
+zvectors(zplot(u), u, v, reference = 10, length_mm = 6)</code></pre>
+<figure><a href="../img/reference/zvectors-3.png"><img src="../img/reference/zvectors-3.png" loading="lazy" alt="Figure 3 drawn by the example code for zvectors."></a></figure>
 
 
 <h3>Worked examples</h3><ul><li><a href="../tutorials/t11.html#step-3">Lesson 11 · Compare the wind convention</a></li><li><a href="../examples/e060.html">Reporting gusts and calm winds</a></li><li><a href="../gallery/label-placement.html">Inspect label placement on a weather map of Iceland</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9036 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9037 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

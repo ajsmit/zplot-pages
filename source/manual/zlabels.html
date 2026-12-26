@@ -24,7 +24,9 @@ function processMathHTML() {
 Change only the text you supply. An empty string or <code>NULL</code> clears a label.
 A measurement title retains the units supplied by the source or
 <code><a href="zdeclare.html">zdeclare()</a></code>. A trailing unit in brackets must match the recorded
-unit. Supply the description alone to let zplot append the unit.
+unit. The check covers text and expressions from <code><a href="zlabel.html">zlabel()</a></code>. In an
+expression that you write yourself, check the unit yourself.
+Supply the description alone to let zplot append the unit.
 Use <code><a href="zconvert.html">zconvert()</a></code> to
 convert values. The printed source note leaves the recorded origin,
 coordinates and processing history unchanged.
@@ -69,7 +71,8 @@ coordinates and processing history unchanged.
 </td></tr>
 <tr><td><code id="label">label</code></td>
 <td>
-<p>Title of the colour key for a measured field.</p>
+<p>Title of the colour key for a measured field. A panel without a
+colour key gives a warning.</p>
 </td></tr>
 <tr><td><code id="caption">caption</code></td>
 <td>
@@ -119,7 +122,7 @@ pair |&gt; zlabels(title = "Two views of the same measurements")
 pair |&gt; ztarget("1") |&gt; zlabels(title = "Original field")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9036 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9037 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

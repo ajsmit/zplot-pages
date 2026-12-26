@@ -27,7 +27,7 @@ For A3 portrait use <code>zsave(sheet, "map.pdf", 297, 420)</code>.
   caption = "",
   key = NULL,
   inset = NULL,
-  box = c(10, 10, 80, 60),
+  box_mm = c(10, 10, 80, 60),
   inset_title = "",
   accent = "#B4472C",
   family = "sans",
@@ -37,7 +37,8 @@ For A3 portrait use <code>zsave(sheet, "map.pdf", 297, 420)</code>.
   profile = NULL,
   profile_mm = NULL,
   independent = FALSE,
-  ...
+  ...,
+  box = NULL
 )
 </code></pre>
 
@@ -69,7 +70,7 @@ layers the key shows the continuous field scale before shading.</p>
 <td>
 <p>Optional second projected field panel.</p>
 </td></tr>
-<tr><td><code id="box">box</code></td>
+<tr><td><code id="box_mm">box_mm</code></td>
 <td>
 <p>Left, bottom, width and height of the inset map, in mm from the
 lower left corner of the main map. The width is at least 25 mm, which the
@@ -123,6 +124,10 @@ identifies the independent source. Both panels must share a projected CRS.</p>
 <td>
 <p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
 </td></tr>
+<tr><td><code id="box">box</code></td>
+<td>
+<p>Earlier name of <code>box_mm</code>, which still works with a warning.</p>
+</td></tr>
 </table>
 
 
@@ -161,6 +166,6 @@ sheet</code></pre>
 
 
 </article></main>
-<footer><span>zplot 2.1.0.9036 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9037 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

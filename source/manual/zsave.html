@@ -20,9 +20,8 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>PDF export uses Cairo when available and the built-in PDF device
-otherwise. Use standard PDF fonts and encodable text on systems without
-Cairo. Use <code><a href="zeditable.html">zeditable()</a></code> to retain native cell fills and hatching as paths.
+<p>Write a figure to a PDF, PNG, TIFF or SVG file at a stated size in millimetres.
+PNG and TIFF files need the ragg package and SVG files need svglite.
 </p>
 
 
@@ -105,7 +104,9 @@ for unmeasured components. See <code><a href="zcompose.html">zcompose()</a></cod
 of bounds for simple grid drawings. The <code>issues</code> table
 includes these components, measured conflicts and reductions in title
 size. The <code>category</code> column distinguishes layout problems, annotations,
-absent contours and unchecked components. In <code>panels</code>, a relative aspect
+absent contours and unchecked components. The <code>unnamed</code> table lists panels
+whose measurement has no name, such as a matrix drawn with the label
+&quot;Value&quot;. In <code>panels</code>, a relative aspect
 ratio of one means that the frame preserves the requested fixed scale.
 The <code>bands</code> table records interval limits, colours and width fractions.
 The <code>labels</code> table records path text, scene axes and slice labels.
@@ -167,6 +168,14 @@ For a <code><a href="zproof.html">zproof()</a></code> object the saved dimension
 </table>
 
 
+<h3>Details</h3>
+
+<p>PDF export uses Cairo when available and the built-in PDF device
+otherwise. Use standard PDF fonts and encodable text on systems without
+Cairo. Use <code><a href="zeditable.html">zeditable()</a></code> to retain native cell fills and hatching as paths.
+</p>
+
+
 <h3>Value</h3>
 
 <p>The output path by default. With <code>label_report = TRUE</code> the figure is
@@ -180,6 +189,8 @@ Every result is returned invisibly.
 
 <p>A missing folder in <code>file</code> is created, with its parent folders, for every
 format. With <code>layout_report = "check"</code> no file and no folder is created.
+An existing file is replaced. A write-protected file stops with a message, and
+a link keeps its place while the file at its target changes.
 </p>
 <p>PNG, TIFF and SVG files have the requested size, and two saves of one
 figure give identical files when every drawing function in the figure
@@ -221,7 +232,7 @@ zsave(p, slide, format = zformat("slide"), output = grey)
 file.exists(paper, slide)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9036 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9037 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

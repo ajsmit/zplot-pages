@@ -62,10 +62,14 @@ coordinates before interpreting a steeply curved section.
 <p>Numeric array in y, x, z order as in <code>zplot3d::zvolume()</code>, or a
 projected SpatRaster with one band per height or contact. For a line
 of measured profiles supply a height by station matrix, one column
-per path vertex, with heights in z. Leave x and y unset. Sampling is
+per path vertex, with heights in z. Named dimensions such as height and
+distance place the matrix in either storage order. Leave x and y unset. Sampling is
 vertical, and interpolation follows projected distance between casts.
-An array with named dimensions, such as lon, lat and depth, takes its
-layout from the names.</p>
+Names set the storage order of a plain array. If two dimensions name
+longitude and latitude, confirm the coordinates with <code><a href="zslab.html">zslab()</a></code> or
+record the coordinates with <code><a href="zdeclare.html">zdeclare()</a></code> before taking a section.
+A geographic section uses great-circle distance in kilometres and
+converts positive depths to negative heights.</p>
 </td></tr>
 <tr><td><code id="path">path</code></td>
 <td>
@@ -100,6 +104,8 @@ coordinates show index axes and cannot take physical unit labels.</p>
 <tr><td><code id="method">method</code></td>
 <td>
 <p>Trilinear interpolation, nearest sample, or ordered contacts.
+A position halfway between two samples takes the nearest sample at the
+smaller coordinate.
 For contacts, supply the top surface followed by lower interfaces in
 descending order, without a z axis. The first unit lies below the top,
 the last below the deepest interface. Horizontal interpolation is bilinear.
@@ -168,13 +174,24 @@ temperature and salinity observations see <code><a href="zts.html">zts()</a></co
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>a &lt;- array(seq_len(120), c(4, 6, 5))
-s &lt;- zslice(a, rbind(c(1, 1), c(3, 3), c(6, 4)), n = 51)
-zreference(s, 3) |&gt; zmark(2, 4)
-zfigure(s, zstyle(s, "Graphite"), ncol = 2)
+<pre><code class='language-R'># Simulated temperature on a grid in km. Temperature falls by 1 degree every
+# 20 m and rises by 1 degree per km eastwards.
+km &lt;- seq(0, 3, by = 0.5)
+depth &lt;- c(0, 50, 100, 200)
+temperature &lt;- array(NA_real_, c(7, 7, 4))
+for (i in 1:7) for (j in 1:7) for (k in 1:4)
+  temperature[i, j, k] &lt;- 20 + km[j] - depth[k] / 20
+# zslab() keeps the coordinates and converts depth to negative height.
+volume &lt;- zslab(temperature, axes = c("x", "y", "depth"),
+                coords = list(y = km, x = km, depth = zcoord(depth, "m")))
+path &lt;- rbind(c(1, 1), c(3, 3))   # x and y in km
+section &lt;- zslice(volume, path, n = 21) |&gt; zdeclare(units = "degC") |&gt;
+  zlabels(label = "Temperature")
+section
+zreference(section, -100)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9036 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9037 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

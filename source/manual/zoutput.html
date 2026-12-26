@@ -49,7 +49,9 @@ greys or <code>"accessible"</code> for an Okabe and Ito palette on automatic ser
 The last two options distinguish groups by point shape or line pattern.
 Explicit group symbols and dashes take precedence. A warning identifies
 repeated codes with less than 25 grey levels of separation out of 255.
-Check continuous scales and explicit colours separately.</p>
+<code>"monochrome"</code> gives a warning for a continuous palette whose lightness
+increases and decreases, since one grey then represents two values.
+Check explicit colours separately.</p>
 </td></tr>
 <tr><td><code id="strokes">strokes</code></td>
 <td>
@@ -87,7 +89,7 @@ zsave(p, file, format = page, output = grey)
 file.exists(file)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9036 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9037 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

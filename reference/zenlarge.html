@@ -20,15 +20,17 @@ Choose the region explicitly after checking the proposed bounds.
 
 <pre><code class='language-R'>zenlarge(
   plot,
-  width = 85,
-  height = 148,
+  width_mm = 85,
+  height_mm = 148,
   device = c("pdf", "png", "svg"),
   dpi = 300,
   x = NULL,
   y = NULL,
   approve = FALSE,
   format = project_format(),
-  ...
+  ...,
+  width = NULL,
+  height = NULL
 )
 </code></pre>
 
@@ -41,7 +43,7 @@ Choose the region explicitly after checking the proposed bounds.
 <p>One linear, equal-scale <code><a href="zordination.html">zordination()</a></code> panel with distinct
 site and variable names, one map or one <code><a href="zprofile.html">zprofile()</a></code> panel.</p>
 </td></tr>
-<tr><td><code id="width">width</code>, <code id="height">height</code></td>
+<tr><td><code id="width_mm">width_mm</code>, <code id="height_mm">height_mm</code></td>
 <td>
 <p>Width and total height of the pair in millimetres.</p>
 </td></tr>
@@ -68,6 +70,10 @@ Inspect the proposal at the intended size before choosing the limits.</p>
 <tr><td><code id="...">...</code></td>
 <td>
 <p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
+</td></tr>
+<tr><td><code id="width">width</code>, <code id="height">height</code></td>
+<td>
+<p>Earlier names of <code>width_mm</code> and <code>height_mm</code>. Both still work with a warning.</p>
 </td></tr>
 </table>
 
@@ -113,7 +119,7 @@ for a full figure preview.
 # Inspect the full view before choosing a region to enlarge.
 p</code></pre>
 <figure><a href="../img/reference/zenlarge-1.png"><img src="../img/reference/zenlarge-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zenlarge."></a></figure>
-<pre><code class='language-R'>proposals &lt;- zenlarge(p, width = 85)
+<pre><code class='language-R'>proposals &lt;- zenlarge(p, width_mm = 85)
 proposals$candidates</code></pre>
 <pre class='output'><code>       xmin     xmax      ymin     ymax recovered lost unresolved
 1 -772.4196 637.8427 -945.6467 785.0869         2    0          0
@@ -122,6 +128,6 @@ proposals$candidates</code></pre>
 
 
 </article></main>
-<footer><span>zplot 2.1.0.9036 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9037 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

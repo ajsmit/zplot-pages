@@ -55,13 +55,17 @@ streamline. Distances are measured on the page after projection or zoom.
 </td></tr>
 <tr><td><code id="u">u</code>, <code id="v">v</code></td>
 <td>
-<p>Component matrices at increasing x and y centres. Matrices with
+<p>Component matrices on one grid. Matrices with
 named dimensions, such as lon and lat, take their layout from the names
-and their coordinates from numeric row and column names.</p>
+and their coordinates from numeric row and column names. A unit from
+<code><a href="zdeclare.html">zdeclare()</a></code> sets <code>units</code>.</p>
 </td></tr>
 <tr><td><code id="x">x</code>, <code id="y">y</code></td>
 <td>
-<p>Grid centres.</p>
+<p>Grid centres. For named matrices, supply any coordinates missing
+from the matrix in their stored order, or record the coordinates with <code><a href="zdeclare.html">zdeclare()</a></code>.
+For example, a longitude-by-latitude matrix with the northernmost column
+first needs latitudes from north to south. See the matrix example in <code><a href="zvectors.html">zvectors()</a></code>.</p>
 </td></tr>
 <tr><td><code id="seeds">seeds</code></td>
 <td>
@@ -90,7 +94,9 @@ endpoint speed. The arrow uses the local speed at its tip.</p>
 </td></tr>
 <tr><td><code id="units">units</code></td>
 <td>
-<p>Speed units for the streamline key.</p>
+<p>Speed unit for the streamline key with <code>colour = NULL</code>. Omit
+to use the component unit. A conflicting unit raises an error. To change
+the values and their unit, convert both components with <code><a href="zconvert.html">zconvert()</a></code>.</p>
 </td></tr>
 <tr><td><code id="pole">pole</code></td>
 <td>
@@ -126,9 +132,12 @@ path and <code><a href="zmap.html">zmap()</a></code> for the map projection.
 v &lt;- matrix(0, 5, 5)
 p &lt;- zplot(u)
 zstream(p, u, v)
+# Numeric dimension labels give coordinates in storage order.
+dimnames(u) &lt;- dimnames(v) &lt;- list(lat = -30:-34, lon = 10:14)
+zstream(zplot(u), u, v, seeds = cbind(12, -32), colour = NULL, units = "m/s")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9036 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9037 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

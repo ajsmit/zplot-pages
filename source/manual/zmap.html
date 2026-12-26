@@ -24,6 +24,9 @@ function processMathHTML() {
 crops the display. Use <code>at</code> or <code>index</code> in <code><a href="zplot.html">zplot()</a></code> to limit the source read.
 Polar presets show the selected hemisphere poleward of 60 degrees by
 default on a global field. Supply an extent to change the latitude limit.
+A global field needs longitude cells that close at 360 degrees, e.g. centres
+from -179.5 to 179.5 in steps of one degree. Centres from -179 to 179 leave
+one degree without data, and the polar presets then need an <code>extent</code>.
 A regional extent must fit between the cuts of the projection.
 A global orthographic view uses the visible hemisphere. At an oblique
 angle the horizon surrounds the full disc, including any unsampled latitudes.
@@ -144,13 +147,21 @@ longitude lobes. Add data with <code><a href="zlayer.html">zlayer()</a></code>, 
 <h3>Examples</h3>
 
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
-  coords &lt;- list(lat = -89:89, lon = -179:179)
-  z &lt;- outer(coords$lat, coords$lon, function(a, b) cos(a*pi/180)*sin(b*pi/180))
-  zmap(z, coords = coords, coast = FALSE) |&gt; zlabels(label = "Example field")
+  # Simulated sea surface temperature. Coordinates are cell centres in degrees.
+  coords &lt;- list(lat = seq(-89, 89, by = 2), lon = seq(-179, 179, by = 2))
+  sst &lt;- outer(coords$lat, coords$lon, function(lat, lon)
+    28 * cos(lat * pi / 180) + 2 * sin(3 * lon * pi / 180))
+  sst &lt;- zdeclare(sst, long_name = "Sea surface temperature", units = "degC",
+                  coords = coords)
+  field &lt;- zplot(sst, cmap = "thermal")
+  print(zmap(field, coast = FALSE))
+  print(zmap(field, projection = "south_polar", coast = FALSE))
+  # Crop the display. The order is west, east, south, north.
+  zmap(field, projection = "mercator", coast = FALSE, extent = c(0, 60, -50, -10))
 }
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9036 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9037 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

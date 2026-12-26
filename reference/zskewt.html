@@ -26,6 +26,7 @@ sounding.
   guides = FALSE,
   u = NULL,
   v = NULL,
+  hemisphere = NULL,
   ...
 )
 </code></pre>
@@ -52,11 +53,18 @@ sounding.
 </td></tr>
 <tr><td><code id="guides">guides</code></td>
 <td>
-<p>Include dry and saturated adiabats and constant mixing ratios.</p>
+<p>Include dry and saturated adiabats and constant mixing ratios.
+Values that record another unit than hPa or degrees Celsius stop with a
+message.</p>
 </td></tr>
 <tr><td><code id="u">u</code>, <code id="v">v</code></td>
 <td>
 <p>Optional eastward and northward winds in metres per second.</p>
+</td></tr>
+<tr><td><code id="hemisphere">hemisphere</code></td>
+<td>
+<p><code>"north"</code> or <code>"south"</code>, the side of the feathers on the wind
+barbs, as in <code><a href="zbarbs.html">zbarbs()</a></code>. The default, <code>NULL</code>, draws the northern form.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
@@ -91,6 +99,6 @@ zskewt(pressure, temperature, dewpoint, guides = FALSE)</code></pre>
 
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e089.html">A skewed temperature sounding</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9036 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9037 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

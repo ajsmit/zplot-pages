@@ -196,6 +196,25 @@ the stored value must then be corrected at the source.
 </p>
 
 
+<h3>Which arguments apply</h3>
+
+
+<ul>
+<li><p> Before plotting, on data: <code>dataset</code>, <code>title</code>, <code>variable</code>, <code>long_name</code>,
+<code>difference</code> and <code>coords</code>. A finished plot refuses these six with a message.
+</p>
+</li>
+<li><p> After plotting, on a view: <code>kind</code>, <code>crs</code>, <code>local</code>, <code>role</code>, <code>id</code>, <code>positive</code>,
+<code>datum</code> and <code>convention</code>.
+</p>
+</li>
+<li><p> On data or on a view: <code>units</code>. To name the measurement on a finished plot,
+use <code><a href="zlabels.html">zlabels()</a></code>.
+</p>
+</li></ul>
+
+
+
 <h3>See Also</h3>
 
 <p>Check the source with <code><a href="zinspect.html">zinspect()</a></code> and the plotted axes with <code><a href="zdescribe.html">zdescribe()</a></code>.
@@ -234,7 +253,7 @@ bounds &lt;- zdeclare(bounds, convention = list(interval = "credible", level = 0
 zdescribe(bounds)$views[[1]]$convention$level
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9036 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9037 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

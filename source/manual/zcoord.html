@@ -58,7 +58,9 @@ stores can supply the same information through CF coordinate attributes.
 <tr><td><code id="positive">positive</code></td>
 <td>
 <p>Direction of increasing vertical coordinates, <code>"up"</code> or
-<code>"down"</code>. Pressure and depth increase downwards by default.</p>
+<code>"down"</code>. Pressure and depth increase downwards by default. Depths that are
+all zero or negative are heights relative to the surface, so zero lies at
+the top.</p>
 </td></tr>
 <tr><td><code id="bounds">bounds</code></td>
 <td>
@@ -70,7 +72,8 @@ supplied centres may have gaps. Other cells share edges.</p>
 </td></tr>
 <tr><td><code id="calendar">calendar</code></td>
 <td>
-<p>Calendar for numeric time offsets. Model calendars require
+<p>Calendar for numeric time offsets. The standard calendar uses
+the Julian calendar for dates before 15 October 1582, as CF requires. Model calendars require
 CFtime. Supported names include <code style="white-space: pre;">&#8288;360_day&#8288;</code>, <code>noleap</code> and <code>all_leap</code>.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
@@ -110,7 +113,7 @@ zplot(a, coords = axes, at = list(level = 20))
 a[2, ]
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9036 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9037 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

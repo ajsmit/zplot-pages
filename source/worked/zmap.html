@@ -1,6 +1,16 @@
 <pre><code class='language-R'>if (requireNamespace("sf", quietly = TRUE)) {
-  coords &lt;- list(lat = -89:89, lon = -179:179)
-  z &lt;- outer(coords$lat, coords$lon, function(a, b) cos(a*pi/180)*sin(b*pi/180))
-  zmap(z, coords = coords, coast = FALSE) |&gt; zlabels(label = "Example field")
+  # Simulated sea surface temperature. Coordinates are cell centres in degrees.
+  coords &lt;- list(lat = seq(-89, 89, by = 2), lon = seq(-179, 179, by = 2))
+  sst &lt;- outer(coords$lat, coords$lon, function(lat, lon)
+    28 * cos(lat * pi / 180) + 2 * sin(3 * lon * pi / 180))
+  sst &lt;- zdeclare(sst, long_name = "Sea surface temperature", units = "degC",
+                  coords = coords)
+  field &lt;- zplot(sst, cmap = "thermal")
+  print(zmap(field, coast = FALSE))
+  print(zmap(field, projection = "south_polar", coast = FALSE))
+  # Crop the display. The order is west, east, south, north.
+  zmap(field, projection = "mercator", coast = FALSE, extent = c(0, 60, -50, -10))
 }</code></pre>
 <figure><a href="../img/reference/zmap-1.png"><img src="../img/reference/zmap-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zmap."></a></figure>
+<figure><a href="../img/reference/zmap-2.png"><img src="../img/reference/zmap-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zmap."></a></figure>
+<figure><a href="../img/reference/zmap-3.png"><img src="../img/reference/zmap-3.png" loading="lazy" alt="Figure 3 drawn by the example code for zmap."></a></figure>

@@ -54,7 +54,10 @@ and a row in the layout report of <code><a href="zsave.html">zsave()</a></code>.
 <td>
 <p>Subdivisions along each component for counts. The bins are the
 small triangles of equal area between the subdivisions of all three
-components, so the counts do not depend on the order of the columns.</p>
+components. A composition on an edge between two triangles, or on a corner,
+counts in one of the adjoining triangles alone. An edge belongs to the upper
+triangle of each component, and a corner to the triangle below its first
+component above zero.</p>
 </td></tr>
 <tr><td><code id="colour">colour</code>, <code id="title">title</code></td>
 <td>
@@ -92,6 +95,6 @@ rowSums(sediment)</code></pre>
 
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e073.html">Three abundant species</a></li><li><a href="../examples/e078.html">Mixing two sediment sources</a></li><li><a href="../examples/e079.html">Density of ternary observations</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9036 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9037 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

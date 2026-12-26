@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9036", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9037", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest") |>
@@ -95,6 +95,7 @@ Use the calendar in the source file. In a `noleap` series, 1 March follows 28 Fe
 For an ocean model with depth varying along the section, derive height in metres from the model coordinates. Supply salinity, longitude and height as matching matrices. With height positive upwards, the upper 100 m extends from −100 to 0 m.
 
 ```r
+# Template. Supply three matching matrices.
 section <- zmesh(salinity, x = longitude, y = height,
                  registration = "node", interpolate = "linear") |>
   zlabels(xlab = "Longitude (°E)", ylab = "Height (m)")
@@ -117,8 +118,9 @@ For a movie, choose which coordinates or measurements vary and which display con
 Every example in the zplot documentation prepares its data with base R and then draws with zplot, in two separate blocks. The two blocks follow different conventions, so each opens with a comment that names the convention.
 
 ```r
-# Prepare the data (base R)
-d <- read.csv("transect.csv")
+# Prepare the data (base R). Simulated distances and fluorescence.
+set.seed(1)
+d <- data.frame(km = sample(0:20), signal = round(runif(21, 1, 4), 2))
 d_sorted <- d[order(d$km), ]
 
 # Describe the observations and draw the figure (zplot)
@@ -324,7 +326,7 @@ Use `zdeclare(positive = "down", datum = "MSL")` for positive depths below mean 
 On a geological map, one layer can represent all the rock units. Give each feature a stable identifier and use the unit names for the colour key.
 
 ```r
-# With a metric terrain map, mapped polygons and a named vector of colours
+# Template. Supply a metric terrain map, polygons in `regions`, colours named by unit and a route.
 map <- zlayer(map, regions, id = "rocks", feature = "code",
               fill_by = "unit", scale = colours)
 map <- zlayer(map, id = "rocks", width_mm = 0.2)
@@ -340,8 +342,8 @@ section$intersections
 | Facets, small multiples, subplots | Repeat one selection with a sequence in `at` or `index`, as in `at = list(time = dates)` for three or more dates or `at = list(time = list(day1, day2))`. Use `locations` for paired station coordinates. For a table, use `group` with `layout = "panels"`. |
 | Overlay, groups, series | Compare groups with `group` and identify the lines or symbols in a legend with `zgroups()`. |
 | Scatter plot, points, line graph | Supply two numeric vectors or two quoted column names. Use `type = "line"` for a path in observation order. |
-| Axis title, tick labels | In `zaxes()`, `xlab` describes the horizontal coordinate. `xticks` locates ticks and `xlabels` gives their text. |
-| Colour scale, colour bar, colorbar | A colour bar relates colour to a measured value. Set the quantity and units with `label` and the range with `limits`. |
+| Axis title, tick labels | In `zlabels()`, `xlab` describes the horizontal coordinate. In `zaxes()`, `xticks` locates ticks and `xlabels` gives their text. |
+| Colour scale, colour bar, colorbar | A colour bar relates colour to a measured value. Name the quantity with `zlabels(label = )`, state the units with `zdeclare(units = )` and set the range with `limits` in `zplot()`. |
 | Multi-panel figure, mosaic | Use `zfigure()` for a regular grid or `zlayout()` to retain nested arrangements. |
 | Save, export, print, label overlap | Use `zproof()` to see a figure on the page and `zsave()` with `format = zformat()` for export. Request `layout_report = "check"` to test the print size or `TRUE` to save the figure with a report. |
 
@@ -460,7 +462,7 @@ set.seed(16)
 scores <- cbind(Axis1 = c(rnorm(18, -.5, .06), .7, .9, .5, -.8),
                 Axis2 = c(rnorm(18, .1, .06), -.7, .4, .9, -.5))
 p <- zordination(scores, labels = sprintf("S%02d", 1:22))
-check <- zenlarge(p, width = 105, height = 178)
+check <- zenlarge(p, width_mm = 105, height_mm = 178)
 check$candidates
 ```
 
@@ -528,6 +530,7 @@ Choose the viewing conditions with `zformat()`. The destination sets the default
 Tick labels use 90% of the base size. To prepare a smaller greyscale version for a particular publication, use `zoutput()`. A later colour export uses the original colours.
 
 ```r
+p <- zplot(cars, "speed", "dist")
 print_copy <- zoutput(typography = "compact", colour = "monochrome")
 zsave(p, "print.pdf", format = zformat("A4"), output = print_copy)
 zsave(p, "colour.pdf", format = zformat("A4"))
@@ -864,7 +867,7 @@ different sources of variation.
 ```r
 zbasemap() |>
     zcircle(179, 65, radius = 850) |>
-    zroute(c(144, -122), c(36, 48), colour = "#BA4820", width = .6)
+    zroute(c(144, -122), c(36, 48), colour = "#BA4820", width_mm = .6)
 ```
 
 `zroute()` needs the **geosphere** package. It joins consecutive positions along the shortest path on the WGS84 ellipsoid. The circles in the [gallery](gallery/routes.html) all have the same radius on the ground, and their different shapes on the page show the effect of the projection.
@@ -906,6 +909,7 @@ For an example with ocean temperatures, install **rzarr**, **ncdf4**, **sf** and
 Two buttons save your work. **R and data** saves the arrays, the sources, the projection and your edits together with an R script. Extract the archive and run `Rscript --vanilla replay.R` in the new directory to draw the figure again. You can do this without an internet connection once **zplot** and the packages used by your map are installed. The archive contains the measurements, so make sure that you are allowed to share them with others. **Style** saves only your changes to the layers, contours and labels, and you can apply them to another map that has the same names and compatible units.
 
 ```r
+# Template. Run in the directory of the extracted archive.
 s <- readRDS("source.rds")  # Start from the original session in the archive.
 for (cmd in readRDS("style.rds")) {
     s <- do.call(zaction, c(list(s), cmd))
@@ -1039,6 +1043,7 @@ There are two ways to select data. Use `at` when you know the coordinate and `in
 ## Inspect a selection before plotting
 
 ```r
+sst <- rzarr::zarr_lazy(rzarr::zarr_example(example = "ostia"), "sea_surface_temperature")
 zinspect(sst)
 plan <- zinspect(sst, index = list(lon = 30))
 plan
@@ -1054,6 +1059,7 @@ The result also shows the codes for missing values, the packing of the data, and
 A day with no record is different from a day whose record has missing values. If the file includes time bounds, **zplot** leaves the unsampled intervals blank and interrupts lines and contours there. If it has no bounds but you know the sampling interval, set `time_step`. Its unit is days for dates and seconds for date-times. For numeric model time it is the unit of the original time axis. You may also use a duration, such as `as.difftime(6, units = "hours")`, with date-times. If the intervals differ in length, supply the bounds yourself. With neither bounds nor a time step, a cell extends halfway to the next observation, and the gap will not be visible.
 
 ```r
+sst <- rzarr::zarr_lazy(rzarr::zarr_example(example = "ostia"), "sea_surface_temperature")
 zplot(sst, index = list(lon = 30), time_step = 1,
       interpolate = "bilinear", cmap = "thermal",
       contours = 20, contour_labels = TRUE)
@@ -1070,6 +1076,7 @@ The default, `interpolate = "native"`, draws every cell in one colour. For a con
 Dots and lines can mark the cells that satisfy a condition, without hiding the colours beneath. In the [OSTIA example](gallery/patterns.html) we use dots for warm water and hatching for cold water. The condition is written as a function of the field, and you provide the text for the key.
 
 ```r
+sst <- rzarr::zarr_lazy(rzarr::zarr_example(example = "ostia"), "sea_surface_temperature")
 mark <- function(p) {
     warm <- zstipple(p, function(z) z >= 24, "24 °C or warmer",
                      spacing_mm = 1.8, diameter_mm = 0.42)
@@ -1091,6 +1098,7 @@ Use `pattern = "cross"` in `zhatch()` for lines in two directions. Be careful wi
 You can also mark the results of a statistical test. First do the test in R, and then supply a logical array with the result. State the test in the key. In the example below, `change` and `adjusted_p` must have the same coordinates and the same coordinate reference system (CRS).
 
 ```r
+# Template. Supply two matrices with coordinates `axes`.
 field <- zplot(change, coords = axes, cmap = "anomaly", limits = c(-2, 2))
 zstipple(field, adjusted_p < 0.05, "Adjusted p < 0.05",
          coords = axes, assume_same_crs = TRUE)
@@ -1103,6 +1111,7 @@ The patterns are drawn beneath the contours, in the order in which you add them 
 ## Compare dates, depths or ensemble members
 
 ```r
+sst <- rzarr::zarr_lazy(rzarr::zarr_example(example = "ostia"), "sea_surface_temperature")
 dates <- as.Date(c("2019-11-01", "2019-11-15", "2019-11-30"))
 fig <- zplot(sst, ncol = 3,
                at = list(time = dates, lon = c(10.5, 13.5), lat = c(-18.5, -15.5)),
@@ -1128,7 +1137,7 @@ To align the left and right edges of the map row with the station plot below, us
 
 Panels with different axes, such as a map and a section, can use the same colour key. When you combine separate fields with `zfigure(..., share = TRUE)`, **zplot** checks that their units agree. You must convert kelvin to degrees Celsius before combining them in one figure. If the units are missing, supply them with `units`, and use `units = "1"` for a variable without dimensions. Set `assume_same_units = TRUE` only after you have checked the units yourself.
 
-Before you subtract one field from another, make sure that their cells agree. `zalign(reference, field)` compares the centres, edges, calendars and CRS, and returns the second field with its axes in the same order as the first. R arrays have no CRS unless you add the `crs` attribute. If the CRS of either field is unknown, check the sources, and then confirm that they agree with `assume_same_crs = TRUE`. The function does not compare the dates, depths or other dimensions that you fixed, so check these coordinates separately.
+Before you subtract one field from another, make sure that their cells agree. `zalign(field, reference)` compares the centres, edges, calendars and CRS, and returns the first field with its axes in the order of the second. R arrays have no CRS unless you add the `crs` attribute. If the CRS of either field is unknown, check the sources, and then confirm that they agree with `assume_same_crs = TRUE`. The function does not compare the dates, depths or other dimensions that you fixed, so check these coordinates separately.
 
 ### Compare stations over the same dates
 
@@ -1180,6 +1189,7 @@ You need the **ncdf4** package to read a NetCDF file. Here we use **rzarr** only
 These sections use the [NOAA monthly air temperature file](https://psl.noaa.gov/thredds/dodsC/Datasets/ncep.reanalysis.derived/pressure/air.mon.ltm.1991-2020.nc.html). Its longitudes run from 0° to 357.5°, so 30°W is 330. The pressure is in millibars, which are the same as hectopascals. All the pressure levels in the file are shown. Over high mountains, some of these levels are below the surface of the land, so interpret the temperatures there with care.
 
 ```r
+# Download the file to the working directory first.
 zplot("air.mon.ltm.1991-2020.nc", variable = "air",
       at = list(lon = 330), index = list(time = 1),
       cmap = "thermal", contours = c(-60, -40, -20, 0)) |>
@@ -1278,9 +1288,11 @@ In the [worked example](gallery/projections.html), set `signed_example <- TRUE` 
 
 ### Which labels fit on the map?
 
-For polygons, pass the features directly to `znames()`, as in `map |> znames(districts, labels = "district", leader = TRUE)`. The label point lies inside the largest part of each district in the displayed projection. A leader connects a displaced name to its district. Without leaders, automatic placement keeps each name centred on its label point. Split polygons that cross the projection cut or supply a point for each label.
+For polygons, pass the features directly to `znames()`, as in `map |> znames(districts, labels = "district", leader = TRUE)`. The label point lies inside the largest part of each district in the displayed projection. A leader connects a displaced name to its district. By default, polygon names stay centred on their label points. Split polygons that cross the projection cut or supply a point for each label.
 
 When space is limited, use `priority` to choose which names appear first. Priorities apply across all `znames()` layers. An offset fixes the centre of a label in millimetres relative to the station. With `leader = TRUE`, zplot can search farther from the station and draw a line to the label.
+
+To try a label on the left before trying the right, use `preferred_mm = rbind(c(-12, 0), c(12, 0))`. The offsets place the label centre 12 mm from the feature. If both positions are occupied, zplot searches the usual positions. With an sf table and `id = "code"`, a list such as `preferred_mm = list(CT = rbind(c(-12, 4), c(12, 4)))` applies only to feature CT. Use `lettering = "as_supplied"` for relief names such as “Lion’s Head” when you want to keep the original case and spacing.
 
 ```r
 iceland <- zbasemap(projection = "lambert", extent = c(-26, -13, 63, 67))
@@ -1359,6 +1371,7 @@ The examples for the [Agulhas Bank](gallery/agulhas-bank.html), [Lake Victoria](
 In a survey map, we must distinguish a missing observation from a measured value of zero. `zmissing()` adds cross-hatching to the missing cells, and zeroes keep their colour. If some cells were never part of the survey, supply a logical `domain` to limit the hatching to the survey area. Then use `zlayer()` to add the land, the survey track or the stations. Every layer is drawn with its own CRS. An optional column called `site` provides names or numbers for the stations, and their placement takes account of the other points and labels in the same layer.
 
 ```r
+# Template. Supply a matrix, its coordinates and two sf objects.
 zmap(z, coords = list(lat = lat, lon = lon), projection = "mercator",
      coast = FALSE, graticule = FALSE) |>
     zmissing(label = "Missing observation") |>
@@ -1429,6 +1442,7 @@ How much space separates two mapped faults on paper? When you request a layout r
 Try the following calls after creating `section` and `art` in the [Hawaiʻi example](https://ajsmit.github.io/zplot-pages/gallery/hawaii-profile.html).
 
 ```r
+# Template. Supply `section` and `art` from the Hawaiʻi example.
 proof <- zsave(art, "check.pdf", 297, 420, layout_report = "check")
 subset(proof$profiles, crowded)
 zenlarge(section, 210, 180)$candidates
@@ -1445,6 +1459,7 @@ Use `clearance_mm` in `zprofile()` to change the default of 0.5 mm. The check co
 `zbasemap()` draws a map without any data, to which you can add lines and points. The [eddy example](gallery/eddies.html) shows tracks from the [AVISO+ META4.0 delayed-time atlas](https://doi.org/10.24400/527896/a01-2026.001). Each line connects the daily positions within one segment of an eddy network. The two maps together are 180 mm wide and fit on an A4 page. The tracks and coastlines remain sharp when you enlarge the PDF.
 
 ```r
+# Template. Supply two maps as `a` and `b`.
 pair <- zfigure(a, b, ncol = 2, font = 8)
 zsave(pair, "paths.pdf", width_mm = 180, height_mm = 73)
 ```
@@ -1506,6 +1521,7 @@ For a warped Cartesian grid, supply the original node matrices to `zmesh(z, x = 
 The other functions for maps have specific uses. `zrotate()` rotates a projected map but keeps the text horizontal, `zcoast_labels()` numbers sections of a coast, and `zhatch()` fills polygons with hatching and leaves any holes empty.
 
 ```r
+# Needs the two Natural Earth layers in "CACHE".
 x <- seq(11, 24, length.out = 30)
 y <- seq(-38, -28, length.out = 24)
 east <- outer(y, x, function(y, x) -cos(x / 2) * sin(y))
@@ -1517,6 +1533,8 @@ zmap(speed, projection = "mercator", coast = FALSE) |>
     zearth(scale = 10, layers = c("land", "coast"), cache = "CACHE") |>
     zframe(interval = 1, label_interval = 2)
 ```
+
+The current mapping lesson, `vignettes/flow-coordinates.Rmd` in the package source, shows how to locate a velocity on a grid with descending latitudes, interpret the reference arrow and convert both components from km/h to m/s.
 
 For a rotated grid, pass the geographic position of the rotated north pole as `pole = c(longitude, latitude)` to `zvectors()`, `zbarbs()` or `zstream()`. Use rotated coordinates and components along the grid axes. With `zstream(colour = NULL)`, colour varies with the local speed along each path.
 
@@ -1541,6 +1559,7 @@ Pass a **terra** raster or a **stars** object to `zplot()` or `zmap()` and selec
 In the [Howard Mountain workshop](https://ajsmit.github.io/zplot-pages/gallery/howard.html) we project two inclined boreholes onto the same line used to sample terrain. The terrain grid and both collar elevations refer to the North American Vertical Datum of 1988 (NAVD 88). A grid cell represents a finite area. Its elevation can differ from the survey measurement at the collar. Keep both elevations.
 
 ```r
+# Template. Supply the terrain map, route, boreholes and observations of the workshop script.
 terrain <- zprofile(map, route, spacing = 1, datum = "NAVD 88")
 section <- zsection(holes, structures = obs, surface = terrain, trace_m = 4)
 zsheet(map, "Fractures beneath Howard Mountain", profile = section, profile_mm = 116)
@@ -1553,6 +1572,7 @@ The workshop script creates `holes` with `zborehole(section = terrain)`. Both ax
 Use [depth bands](https://ajsmit.github.io/zplot-pages/gallery/isobaths.html) to distinguish intervals of scientific interest. Positive-down measurements and signed elevations require different treatment. For signed elevations, `positive = "up"` masks values above the reference and converts the rest to positive depths. Supply a water mask where inland depressions occur below that reference.
 
 ```r
+# Template. Supply a depth map in metres and land polygons.
 sea <- zdepth_bands(map, c(200, 500, 1000, 2000),
                     datum = "EGM2008", positive = "down")
 sea <- zlayer(sea, land, fill = "ivory", generalise_mm = 0.14)
@@ -1567,6 +1587,7 @@ The [simulated coast](https://ajsmit.github.io/zplot-pages/gallery/formations.ht
 On the [Tybee Roads map](https://ajsmit.github.io/zplot-pages/gallery/tybee.html), numbers give individual soundings in metres below mean low water. Colour represents depths interpolated between survey lines. Supply a map and the observations separately.
 
 ```r
+# Template. Supply a depth map and a table of soundings.
 survey <- zsoundings(map, d$x, d$y, d$depth, "Mean low water", id = d$id)
 plan <- zenlarge(survey, 210, 345)
 plan$candidates
@@ -1709,6 +1730,16 @@ The Since column names a release. Changes dated 2.2.0 are already present in the
 | `znorm(p, method)` | `zscale(p, method = method)` | 2.2.0 | Removed | Name the transformation and any parameter. |
 | `zplot(data, title = )` | `zlabels(p, title = )` | 2.2.0 | Works with a warning | Set titles, subtitles, captions, source credits, axis and key wording after plotting. |
 | `zplot(data, units = )` | `zplot(zdeclare(data, units = ))` | 2.2.0 | Works with a warning | Supply missing units on the observations. Use zconvert() to change values to another unit. |
+| `zsurface()` | `zplot3d::zsurface()` | 2.2.0 | Removed | The function moved to the companion package zplot3d. Load zplot3d before the script runs. |
+| `zvolume()` | `zplot3d::zvolume()` | 2.2.0 | Removed | The function moved to the companion package zplot3d. |
+| `zobjects()` | `zplot3d::zobjects()` | 2.2.0 | Removed | The function moved to the companion package zplot3d. |
+| `zcamera()` | `zplot3d::zcamera()` | 2.2.0 | Removed | The function moved to the companion package zplot3d. |
+| `zpick()` | `zplot3d::zpick()` | 2.2.0 | Removed | The function moved to the companion package zplot3d. |
+| `zalign(reference, field)` | `zalign(plot, reference)` | 2.2.0 | New result | The first field is now returned on the grid of the second. A message states the order once per session. |
+| `zalign(reference = , field = )` | `zalign(plot = , reference = )` | 2.2.0 | Works with a warning | The field to align has the name plot in every function. |
+| `zenlarge(width = , height = )` | `zenlarge(width_mm = , height_mm = )` | 2.2.0 | Works with a warning | Both names are in mm. |
+| `zanimate(width = , height = )` | `zanimate(width_mm = , height_mm = )` | 2.2.0 | Works with a warning | Both names are in mm. |
+| `zsheet(box = )` | `zsheet(box_mm = )` | 2.2.0 | Works with a warning | The values are in mm. The box of zinset() is in fractions of the panel. |
 | `zedit(p, title = )` | `zlabels(p, title = )` | 2.2.0 | Removed | Use zaxes() for ticks, zscale() for colours and zisolines() for contours. |
 | `zabundance(counts, effort)` | `zplot(rates)` | 2.2.0 | Removed | Prepare rates outside zplot. Retain missing cells and observed zeros. |
 | `zstairs(edges, y)` | `zplot(edges, y, type = "step")` | 2.2.0 | Removed | Give one more edge than interval values. |
@@ -1729,6 +1760,7 @@ The same table is installed with the package, with one runnable example per row.
 Use [the Hawaiʻi depth grid](https://ajsmit.github.io/zplot-pages/gallery/seabed.html) to compare the same map on two sheets. The colour key stays fixed when the smaller sheet omits intermediate isobaths. The light bearings affect the shading alone.
 
 ```r
+# Template. Supply a grid of depths in metres.
 map <- zplot(depth, aspect = "equal") |>
   zdepth_bands(c(250, 750, 1500, 2500, 3500, 4500, 5250),
                datum = "EGM2008", positive = "down",

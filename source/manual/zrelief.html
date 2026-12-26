@@ -59,7 +59,8 @@ Flat neighbourhoods and edges receive no ticks.
 </td></tr>
 <tr><td><code id="repeat_mm">repeat_mm</code></td>
 <td>
-<p>Approximate interval between contour labels on long paths.</p>
+<p>Approximate interval between contour labels on long paths.
+Without labelled contours a stated value gives a warning.</p>
 </td></tr>
 <tr><td><code id="relief">relief</code></td>
 <td>
@@ -67,11 +68,13 @@ Flat neighbourhoods and edges receive no ticks.
 </td></tr>
 <tr><td><code id="hachures">hachures</code></td>
 <td>
-<p>Direction of small slope ticks.</p>
+<p>Direction of small slope ticks. A second call replaces the
+ticks, and <code>"none"</code> removes the ticks.</p>
 </td></tr>
 <tr><td><code id="every">every</code></td>
 <td>
-<p>Draw one tick per specified number of contour vertices.</p>
+<p>Draw one tick per specified number of contour vertices. Needs
+<code>hachures = "down"</code> or <code>"up"</code>.</p>
 </td></tr>
 <tr><td><code id="curved">curved</code></td>
 <td>
@@ -160,7 +163,7 @@ p &lt;- zplot(volcano, contours = seq(100, 190, 5), index_contours = seq(100, 18
 zrelief(p, curved = TRUE, label_colour = "black", halo = "white")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9036 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9037 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

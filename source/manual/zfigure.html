@@ -99,6 +99,8 @@ in every figure. Set <code>share_axes = FALSE</code> in
 <p>Base size in points and font family for the graphics device.
 Choose <code>"serif"</code> or <code>"sans"</code> for the whole figure. By default the first
 input sets the font for shared text and panels retain their font choices.
+Without a stated size, shared text uses 10.5 points when the first panel
+has a named style and 10 points otherwise.
 Use <code><a href="zstyle.html">zstyle()</a></code> for individual panel overrides.</p>
 </td></tr>
 <tr><td><code id="assume_same_units">assume_same_units</code></td>
@@ -120,7 +122,8 @@ By default each panel retains its stroke settings.</p>
 <td>
 <p>Use <code>FALSE</code> for separate legends. Use <code>TRUE</code> for one group legend across all series, or give
 the positions of the series that share a legend. The first selected
-series shows the key. Choose only groups with the same meaning.
+series shows the key. A key that serves every panel of a figure with panel
+titles lies above those titles. Choose only groups with the same meaning.
 A difference in styles stops the call. After an edit, a series with
 different styles displays its own legend.</p>
 </td></tr>
@@ -192,7 +195,7 @@ q &lt;- zplot(signal, coords = axes, at = list(x = 2, y = 2))
 zfigure(maps, q, ncol = 2, font = 9)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9036 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9037 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

@@ -69,7 +69,10 @@ To revise a script, change the original mark and rerun the expression.
 <tr><td><code id="plot">plot</code></td>
 <td>
 <p>Panel, figure or layout. On a figure or layout, the mark applies
-to each selected panel.</p>
+to each selected panel.
+Automatic limits of a series extend to include added points, lines, segments,
+arrows, text and level or vertical reference lines. Limits stated in <code><a href="zaxes.html">zaxes()</a></code>
+and the limits of a field stay fixed.</p>
 </td></tr>
 <tr><td><code id="x">x</code>, <code id="y">y</code></td>
 <td>
@@ -99,7 +102,9 @@ Use <code>type = "line"</code> to trace a section on the parent map.</p>
 </td></tr>
 <tr><td><code id="text">text</code></td>
 <td>
-<p>Labels for text marks, including expressions from <code><a href="ztex.html">ztex()</a></code>.
+<p>Labels for text marks, including expressions from <code><a href="ztex.html">ztex()</a></code>. Supply
+one label for all positions or one for each position. A missing label
+(<code>NA</code>) is not drawn.
 On a line, a string or expression follows the longest visible path from left to
 right or from bottom to top for a vertical line. A string can have one
 colour and face per character, including spaces. Use one colour and face
@@ -161,7 +166,8 @@ along-path and leftward displacements for line labels. Earlier scripts with
 <td>
 <p>Options for lines, segments and arrows, namely <code>path</code>, <code>head</code>,
 <code>arrow_at</code>, <code>shorten_mm</code>, <code>bend</code>, <code>control</code>, <code>decoration</code>, <code>amplitude_mm</code>
-and <code>pitch_mm</code>. The section below describes each option. An abbreviated
+and <code>pitch_mm</code>. The section below describes each option. A setting that the
+mark cannot use, such as <code>pch</code> for a line, gives a warning. An abbreviated
 argument name stops in <code>zmark()</code>, where other functions warn and continue.</p>
 </td></tr>
 <tr><td><code id="colour_by">colour_by</code>, <code id="fill_by">fill_by</code></td>
@@ -332,7 +338,7 @@ zmark(zplot(volcano), c(10, 25, 40), c(15, 60, 70), "line",
 zmark(zplot(volcano), 10, 40, "segments", 50, 55, decoration = "wave")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9036 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9037 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

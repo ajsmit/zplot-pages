@@ -66,7 +66,10 @@ and a row in the layout report of <code><a href="zsave.html">zsave()</a></code>.
 <td>
 <p>Subdivisions along each component for counts. The bins are the
 small triangles of equal area between the subdivisions of all three
-components, so the counts do not depend on the order of the columns.</p>
+components. A composition on an edge between two triangles, or on a corner,
+counts in one of the adjoining triangles alone. An edge belongs to the upper
+triangle of each component, and a corner to the triangle below its first
+component above zero.</p>
 </td></tr>
 <tr><td><code id="colour">colour</code>, <code id="title">title</code></td>
 <td>
@@ -101,7 +104,7 @@ rowSums(sediment)
 zternary(sediment)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9036 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9037 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

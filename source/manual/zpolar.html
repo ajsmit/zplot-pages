@@ -57,7 +57,8 @@ the direction from which the wind blows.
 </td></tr>
 <tr><td><code id="radius">radius</code></td>
 <td>
-<p>Non-negative radial measurements or histogram weights.</p>
+<p>Non-negative radial measurements or histogram weights. A name and
+a unit from <code><a href="zdeclare.html">zdeclare()</a></code> appear in a note beneath the circle.</p>
 </td></tr>
 <tr><td><code id="type">type</code></td>
 <td>
@@ -66,7 +67,8 @@ the direction from which the wind blows.
 <tr><td><code id="lower">lower</code></td>
 <td>
 <p>Lower ends of radial intervals, between zero and <code>radius</code>: one
-number, or one number for each <code>angle</code>.</p>
+number, or one number for each <code>angle</code>. Applies to <code>type = "interval"</code>, and
+other types give a warning.</p>
 </td></tr>
 <tr><td><code id="period">period</code></td>
 <td>
@@ -78,7 +80,8 @@ number, or one number for each <code>angle</code>.</p>
 </td></tr>
 <tr><td><code id="breaks">breaks</code></td>
 <td>
-<p>Sector boundaries covering one turn.</p>
+<p>Sector boundaries covering one turn, for <code>type = "histogram"</code>.
+Other types give a warning.</p>
 </td></tr>
 <tr><td><code id="limit">limit</code></td>
 <td>
@@ -128,7 +131,7 @@ zpolar(east = east, north = north)
 zpolar(c(0, 90, 180, 270), 1:4)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9036 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9037 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

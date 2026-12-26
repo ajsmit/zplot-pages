@@ -1,6 +1,17 @@
-<pre><code class='language-R'>a &lt;- array(seq_len(120), c(4, 6, 5))
-s &lt;- zslice(a, rbind(c(1, 1), c(3, 3), c(6, 4)), n = 51)
-zreference(s, 3) |&gt; zmark(2, 4)</code></pre>
+<pre><code class='language-R'># Simulated temperature on a grid in km. Temperature falls by 1 degree every
+# 20 m and rises by 1 degree per km eastwards.
+km &lt;- seq(0, 3, by = 0.5)
+depth &lt;- c(0, 50, 100, 200)
+temperature &lt;- array(NA_real_, c(7, 7, 4))
+for (i in 1:7) for (j in 1:7) for (k in 1:4)
+  temperature[i, j, k] &lt;- 20 + km[j] - depth[k] / 20
+# zslab() keeps the coordinates and converts depth to negative height.
+volume &lt;- zslab(temperature, axes = c("x", "y", "depth"),
+                coords = list(y = km, x = km, depth = zcoord(depth, "m")))
+path &lt;- rbind(c(1, 1), c(3, 3))   # x and y in km
+section &lt;- zslice(volume, path, n = 21) |&gt; zdeclare(units = "degC") |&gt;
+  zlabels(label = "Temperature")
+section</code></pre>
 <figure><a href="../img/reference/zslice-1.png"><img src="../img/reference/zslice-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zslice."></a></figure>
-<pre><code class='language-R'>zfigure(s, zstyle(s, "Graphite"), ncol = 2)</code></pre>
+<pre><code class='language-R'>zreference(section, -100)</code></pre>
 <figure><a href="../img/reference/zslice-2.png"><img src="../img/reference/zslice-2.png" loading="lazy" alt="Figure 2 drawn by the example code for zslice."></a></figure>

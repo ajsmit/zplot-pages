@@ -94,7 +94,8 @@ a layer name for a terra raster.</p>
 <p>Named lists that select along the dimensions of an array,
 file, store or grid. Tables and vectors do not accept <code>at</code> or <code>index</code>.
 In <code>at</code>, one value selects one coordinate, a vector of two values gives
-the limits of an inclusive range, and <code><a href="znear.html">znear()</a></code> requests the nearest
+the limits of an inclusive range (dates without a clock time include both
+days completely), and <code><a href="znear.html">znear()</a></code> requests the nearest
 coordinate. A range that contains one coordinate selects that coordinate
 alone, so the dimension is no longer free. A <code>list()</code> of values, or a vector of three or more values,
 gives separate coordinates to compare. In <code>index</code>, one whole number
@@ -126,7 +127,9 @@ section on categories.</p>
 <code>ncol</code>. You can combine these with the groups below. Specify each
 setting once. Each group accepts a named list.
 An unknown setting stops with a message that suggests the nearest name when one is close.
-An abbreviated name or choice works with a warning.
+An abbreviated name or choice works with a warning. An abbreviation of
+several arguments stops, and for the arguments before the dots R itself
+raises the error.
 The earlier settings <code>title</code>, <code>subtitle</code>, <code>caption</code>, <code>source</code>, <code>xlab</code>, <code>ylab</code>,
 <code>label</code> and <code>units</code> also work with a warning. Use <code><a href="zlabels.html">zlabels()</a></code> for the text
 and <code><a href="zdeclare.html">zdeclare()</a></code> for the units.</p>
@@ -453,8 +456,8 @@ measurements use <code><a href="zdistribution.html">zdistribution()</a></code> w
 <li> <p><code>"line"</code> joins the observations of each series with straight segments,
 in the order given. Rows of a table are joined in row order within each
 group, so sort the rows by the horizontal coordinate for a line that
-runs from left to right. A series from an array follows the coordinate
-order of the free dimension. A missing value interrupts the line, and an
+runs from left to right. A series from an array follows the free dimension.
+Stored positions that neither increase nor decrease throughout are sorted first. A missing value interrupts the line, and an
 observation without a neighbour on either side is drawn as a point.
 </p>
 </li>
@@ -557,9 +560,11 @@ are present) and 0.40 mm for index contours.</p>
 <dl>
 <dt><code>cmap</code></dt><dd><p>A zplot palette (thermal, tide, anomaly or forest), HCL palette
 name, colour vector or palette function. The default is the HCL palette
-<code>"Viridis"</code>.</p>
+<code>"Viridis"</code>. The lightness of <code>"thermal"</code> increases with every step, so the
+order remains visible in greyscale.</p>
 </dd>
-<dt><code>limits</code></dt><dd><p>Increasing pair of colour limits. Values outside use end colours.
+<dt><code>limits</code></dt><dd><p>Increasing pair of colour limits. Limits and contour levels that
+record another unit than the field stop with a message. Values outside use end colours.
 By default the limits are the range of the finite measurements.</p>
 </dd>
 <dt><code>missing</code></dt><dd><p>Colour for missing cells or measurements on points, by
@@ -682,7 +687,8 @@ Limits, contours and conditions always use the selected measurements.
 Use native cells for categories, flags and significance tests.</p>
 </dd>
 <dt><code>time_step</code></dt><dd><p>Optional sampling interval for a time axis without
-recorded bounds. Use a positive duration from <code>as.difftime()</code>, or a number
+recorded bounds. A message names <code>time_step</code> when the longest interval of a field
+is more than twice the shortest. Use a positive duration from <code>as.difftime()</code>, or a number
 in days for dates, seconds for date-times and axis units for numeric time.
 Field intervals are centred on the observations. Longer gaps stay blank
 and interrupt lines. Missing field values use the <code>missing</code> colour.
@@ -709,7 +715,10 @@ can require additional memory. The retained panel must fit in memory.</p>
 form adds weights and a minimum fraction of valid weight, for example
 <code>list(time = list("mean", weights = "bounds", support = 0.8))</code>. Supply one
 weight per selected position, or <code>"bounds"</code> to weight by the recorded
-interval of each position. The default support is 0.5. A weighted mean
+interval of each position. For a mean over latitude, supply the weights
+<code>cos(lat * pi / 180)</code>, since bounds in degrees are no areas. The default
+support is 0.5, and 1 for <code>"sum"</code>, because the sum of a part of the positions
+is too small. A weighted mean
 divides by the weights of finite values. The source is read in blocks.
 Counts, coverage and the coordinates remain in <code>reduction</code>.</p>
 </dd>
@@ -791,7 +800,7 @@ zplot(a, coords = axes, locations = sites)
 zplot(a, coords = axes, locations = sites, layout = "overlay")
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9036 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9037 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

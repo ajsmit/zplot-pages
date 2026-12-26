@@ -29,21 +29,30 @@ Use unprojected fields. Different measurements may occupy the same grid.
 
 <h3>Usage</h3>
 
-<pre><code class='language-R'>zalign(reference, field, assume_same_crs = FALSE, ...)
+<pre><code class='language-R'>zalign(plot, reference, assume_same_crs = FALSE, field = NULL, ...)
 </code></pre>
 
 
 <h3>Arguments</h3>
 
 <table role = "presentation">
-<tr><td><code id="reference">reference</code>, <code id="field">field</code></td>
+<tr><td><code id="plot">plot</code></td>
 <td>
-<p>Field panels from <code><a href="zplot.html">zplot()</a></code>.</p>
+<p>The field panel from <code><a href="zplot.html">zplot()</a></code> to align.</p>
+</td></tr>
+<tr><td><code id="reference">reference</code></td>
+<td>
+<p>The field panel whose axes the result takes, as in <code><a href="zregrid.html">zregrid()</a></code>.</p>
 </td></tr>
 <tr><td><code id="assume_same_crs">assume_same_crs</code></td>
 <td>
 <p>Confirm a common coordinate reference system if
 either field lacks a declaration. For R arrays use the <code>crs</code> attribute.</p>
+</td></tr>
+<tr><td><code id="field">field</code></td>
+<td>
+<p>Earlier name of <code>plot</code>, from the form <code>zalign(reference, field)</code>.
+This form still works with a warning when <code>field</code> is named.</p>
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
@@ -54,7 +63,7 @@ either field lacks a declaration. For R arrays use the <code>crs</code> attribut
 
 <h3>Value</h3>
 
-<p>A copy of the second field with axes in the reference order.
+<p>A copy of <code>plot</code> with axes in the reference order.
 </p>
 
 
@@ -72,12 +81,12 @@ aligned fields with <code><a href="zisolines.html">zisolines()</a></code> or <co
 b &lt;- zplot(volcano, x = "y", y = "x")
 # The two views use the same source matrix with its axes exchanged.
 dim(b$z)
-aligned &lt;- zalign(a, b, assume_same_crs = TRUE)
+aligned &lt;- zalign(b, reference = a, assume_same_crs = TRUE)
 dim(aligned$z)
 identical(aligned$z, a$z)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9036 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9037 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

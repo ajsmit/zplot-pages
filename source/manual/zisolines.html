@@ -26,6 +26,10 @@ Use <code>levels = NULL</code> to remove the contours. Supply a separate <code>f
 for an independent set of lines with its own legend. The overlay options
 <code>linetype</code>, <code>key</code>, <code>label</code>, <code>units</code>, <code>source_crs</code> and <code>interpolate</code>
 require an explicit <code>field</code>. Use <code><a href="zlabels.html">zlabels()</a></code> to change the field title.
+The defaults in the usage, such as <code>colour = "#263843"</code> and <code>size = 7</code>, apply
+to a separate <code>field</code>. Without <code>field</code>, each setting that you omit keeps the
+contour style of the plotted field, which <code><a href="zplot.html">zplot()</a></code> draws in white with labels of
+8 points.
 </p>
 
 
@@ -73,7 +77,8 @@ of the displayed field. Each selected field supplies its values in a figure.</p>
 </td></tr>
 <tr><td><code id="levels">levels</code></td>
 <td>
-<p>Distinct levels in the units of <code>field</code>. Omit to use the contour levels of a field
+<p>Distinct levels in the units of <code>field</code>. Levels that record
+another unit stop with a message. Omit to use the contour levels of a field
 or the levels present in a table of paths.</p>
 </td></tr>
 <tr><td><code id="label">label</code></td>
@@ -186,7 +191,7 @@ rain &lt;- zplot(outer(1:87, 1:61, "+")) |&gt; zdeclare(units = "mm") |&gt; zlab
 rain |&gt; zisolines(hill, levels = c(120, 140, 160))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9036 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9037 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

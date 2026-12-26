@@ -108,7 +108,9 @@ the line to the centre of the outline stroke. A positive gap leaves
 extra space in mm along the path. Use <code>"through"</code> to connect centres.
 Outline joins apply to symbols 0 to 2, 5, 6 and 15 to 25. A line
 between overlapping clearances disappears. Dashes restart after
-each outline join.</p>
+each outline join.
+On a line panel, <code>symbols</code>, <code>size_mm</code> and <code>fill</code> need <code>markers = TRUE</code> and
+otherwise give a warning.</p>
 </td></tr>
 <tr><td><code id="fill">fill</code></td>
 <td>
@@ -145,14 +147,21 @@ on a new plot. For coded fields see <code><a href="zclasses.html">zclasses()</a>
 
 <h3>Examples</h3>
 
-<pre><code class='language-R'>p &lt;- zplot(1:4, group = rep(c("A", "B"), each = 2))
-p &lt;- zgroups(p, c(A = "navy", B = "gold"))
-p &lt;- zgroups(p, c(B = "darkorange3"))
-zgroups(p, markers = TRUE,
-        symbols = c(21, 23), size_mm = 4, fill = NA, marker_gap_mm = 0)
+<pre><code class='language-R'># Daily temperature at two sites (simulated), with one line for each site.
+d &lt;- data.frame(day = rep(1:6, 2), site = rep(c("Bay", "Cape"), each = 6),
+                temperature = c(17, 18, 20, 21, 20, 19, 16, 16, 17, 19, 21, 20))
+p &lt;- zplot(d, "day", "temperature", group = "site", type = "line")
+# Name every group in the first palette. Different symbols keep the sites
+# apart in greyscale.
+p &lt;- zgroups(p, c(Bay = "#006F85", Cape = "#B54924"), symbols = c(21, 23),
+             markers = TRUE)
+p
+# After a complete palette, a single name changes that group alone.
+zgroups(p, c(Bay = "black"))
+zgroups(p, size_mm = 4, fill = NA, marker_gap_mm = 0)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9036 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9037 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

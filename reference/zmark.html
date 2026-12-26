@@ -57,7 +57,10 @@ To revise a script, change the original mark and rerun the expression.
 <tr><td><code id="plot">plot</code></td>
 <td>
 <p>Panel, figure or layout. On a figure or layout, the mark applies
-to each selected panel.</p>
+to each selected panel.
+Automatic limits of a series extend to include added points, lines, segments,
+arrows, text and level or vertical reference lines. Limits stated in <code><a href="zaxes.html">zaxes()</a></code>
+and the limits of a field stay fixed.</p>
 </td></tr>
 <tr><td><code id="x">x</code>, <code id="y">y</code></td>
 <td>
@@ -87,7 +90,9 @@ Use <code>type = "line"</code> to trace a section on the parent map.</p>
 </td></tr>
 <tr><td><code id="text">text</code></td>
 <td>
-<p>Labels for text marks, including expressions from <code><a href="ztex.html">ztex()</a></code>.
+<p>Labels for text marks, including expressions from <code><a href="ztex.html">ztex()</a></code>. Supply
+one label for all positions or one for each position. A missing label
+(<code>NA</code>) is not drawn.
 On a line, a string or expression follows the longest visible path from left to
 right or from bottom to top for a vertical line. A string can have one
 colour and face per character, including spaces. Use one colour and face
@@ -149,7 +154,8 @@ along-path and leftward displacements for line labels. Earlier scripts with
 <td>
 <p>Options for lines, segments and arrows, namely <code>path</code>, <code>head</code>,
 <code>arrow_at</code>, <code>shorten_mm</code>, <code>bend</code>, <code>control</code>, <code>decoration</code>, <code>amplitude_mm</code>
-and <code>pitch_mm</code>. The section below describes each option. An abbreviated
+and <code>pitch_mm</code>. The section below describes each option. A setting that the
+mark cannot use, such as <code>pch</code> for a line, gives a warning. An abbreviated
 argument name stops in <code>zmark()</code>, where other functions warn and continue.</p>
 </td></tr>
 <tr><td><code id="colour_by">colour_by</code>, <code id="fill_by">fill_by</code></td>
@@ -329,6 +335,6 @@ zfigure(a, b) |&gt; zmark(pattern = "hatch", size_mm = 6)</code></pre>
 
 
 <h3>Worked examples</h3><ul><li><a href="../tutorials/t01.html#step-3">Lesson 1 · Locate the summit</a></li><li><a href="../tutorials/t01.html#summit">Lesson 1 · Which ticks bracket the summit?</a></li><li><a href="../tutorials/t02.html#step-3">Lesson 2 · Mark each observation</a></li><li><a href="../tutorials/t02.html#panel-marks">Lesson 2 · Mark observations from two data frames</a></li><li><a href="../tutorials/t03.html#step-3">Lesson 3 · Find the same observation twice</a></li><li><a href="../tutorials/t07.html#step-3">Lesson 7 · Locate the section on the map</a></li><li><a href="../tutorials/t07.html#project">Lesson 7 · How does a projected map locate the meridian?</a></li><li><a href="../tutorials/t12.html#step-2">Lesson 12 · Select the third station</a></li><li><a href="../tutorials/t14.html#locator">Lesson 14 · Where is the central section?</a></li><li><a href="../examples/e011.html">Nearest station domains</a></li><li><a href="../examples/e020.html">Survey tracks with gaps</a></li><li><a href="../examples/e032.html">A curved temperature response</a></li><li><a href="../tutorials/t02.html#panel-colours">Choose a point colour for each transect in Lesson 2</a></li><li><a href="../gallery/bezier-links.html">Join symbols with Bézier paths</a></li><li><a href="../gallery/latex-maths.html">Write LaTeX maths in a tidal graph</a></li><li><a href="../gallery/texture-fills.html">Compare patterned symbols, bars and boxes</a></li><li><a href="../gallery/math-labels.html">Set scientific labels and units</a></li><li><a href="../strokes.html">Try arrowheads, direction marks and stroke weights</a></li><li><a href="../gallery/arrow-shapes.html">Compare four arrowhead shapes</a></li><li><a href="../gallery/connections.html">Draw a fish track, an acoustic signal and a coiled lead</a></li><li><a href="../gallery/stroke-profiles.html">Compare stroke weights on a series and a map</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9036 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9037 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

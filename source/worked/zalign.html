@@ -3,7 +3,7 @@ b &lt;- zplot(volcano, x = "y", y = "x")
 # The two views use the same source matrix with its axes exchanged.
 dim(b$z)</code></pre>
 <pre class='output'><code>[1] 61 87</code></pre>
-<pre><code class='language-R'>aligned &lt;- zalign(a, b, assume_same_crs = TRUE)
+<pre><code class='language-R'>aligned &lt;- zalign(b, reference = a, assume_same_crs = TRUE)
 dim(aligned$z)</code></pre>
 <pre class='output'><code>[1] 87 61</code></pre>
 <pre><code class='language-R'>identical(aligned$z, a$z)</code></pre>

@@ -32,15 +32,17 @@ Choose the region explicitly after checking the proposed bounds.
 
 <pre><code class='language-R'>zenlarge(
   plot,
-  width = 85,
-  height = 148,
+  width_mm = 85,
+  height_mm = 148,
   device = c("pdf", "png", "svg"),
   dpi = 300,
   x = NULL,
   y = NULL,
   approve = FALSE,
   format = project_format(),
-  ...
+  ...,
+  width = NULL,
+  height = NULL
 )
 </code></pre>
 
@@ -53,7 +55,7 @@ Choose the region explicitly after checking the proposed bounds.
 <p>One linear, equal-scale <code><a href="zordination.html">zordination()</a></code> panel with distinct
 site and variable names, one map or one <code><a href="zprofile.html">zprofile()</a></code> panel.</p>
 </td></tr>
-<tr><td><code id="width">width</code>, <code id="height">height</code></td>
+<tr><td><code id="width_mm">width_mm</code>, <code id="height_mm">height_mm</code></td>
 <td>
 <p>Width and total height of the pair in millimetres.</p>
 </td></tr>
@@ -80,6 +82,10 @@ Inspect the proposal at the intended size before choosing the limits.</p>
 <tr><td><code id="...">...</code></td>
 <td>
 <p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
+</td></tr>
+<tr><td><code id="width">width</code>, <code id="height">height</code></td>
+<td>
+<p>Earlier names of <code>width_mm</code> and <code>height_mm</code>. Both still work with a warning.</p>
 </td></tr>
 </table>
 
@@ -124,11 +130,11 @@ for a full figure preview.
 <pre><code class='language-R'>p &lt;- zordination(cmdscale(eurodist), labels = labels(eurodist))
 # Inspect the full view before choosing a region to enlarge.
 p
-proposals &lt;- zenlarge(p, width = 85)
+proposals &lt;- zenlarge(p, width_mm = 85)
 proposals$candidates
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9036 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9037 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

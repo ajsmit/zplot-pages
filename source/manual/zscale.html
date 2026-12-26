@@ -20,8 +20,8 @@ function processMathHTML() {
 
 <h3>Description</h3>
 
-<p>Interpolation uses the original units. A signed logarithm maps a value
-to sign(x) times log(1 + abs(x)/parameter). Power preserves the sign.
+<p>Change the palette, the limits or the spacing of the colours on a field that
+you have already plotted. The measurements and their units stay the same.
 </p>
 
 
@@ -85,7 +85,8 @@ use explicit breaks to colour the open intervals. Use NULL to reset either end.<
 </td></tr>
 <tr><td><code id="...">...</code></td>
 <td>
-<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.</p>
+<p>Not used. An unknown argument name stops with a message that suggests the nearest argument when one is close.
+R rejects an abbreviation that matches several argument names before the function runs.</p>
 </td></tr>
 <tr><td><code id="cmap">cmap</code></td>
 <td>
@@ -107,6 +108,13 @@ Set the limits before applying <code><a href="zbands.html">zbands()</a></code> o
 <code>NULL</code> for one colour per face. Set raster interpolation in <code><a href="zplot.html">zplot()</a></code>.</p>
 </td></tr>
 </table>
+
+
+<h3>Details</h3>
+
+<p>Interpolation uses the original units. A signed logarithm maps a value
+to sign(x) times log(1 + abs(x)/parameter). Power preserves the sign.
+</p>
 
 
 <h3>Value</h3>
@@ -136,7 +144,7 @@ departure &lt;- zplot(volcano - 140) |&gt; zdeclare(units = "m")
 departure |&gt; zscale(midpoint = 0)
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9036 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9037 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

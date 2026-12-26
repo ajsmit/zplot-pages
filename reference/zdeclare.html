@@ -184,6 +184,25 @@ the stored value must then be corrected at the source.
 </p>
 
 
+<h3>Which arguments apply</h3>
+
+
+<ul>
+<li><p> Before plotting, on data: <code>dataset</code>, <code>title</code>, <code>variable</code>, <code>long_name</code>,
+<code>difference</code> and <code>coords</code>. A finished plot refuses these six with a message.
+</p>
+</li>
+<li><p> After plotting, on a view: <code>kind</code>, <code>crs</code>, <code>local</code>, <code>role</code>, <code>id</code>, <code>positive</code>,
+<code>datum</code> and <code>convention</code>.
+</p>
+</li>
+<li><p> On data or on a view: <code>units</code>. To name the measurement on a finished plot,
+use <code><a href="zlabels.html">zlabels()</a></code>.
+</p>
+</li></ul>
+
+
+
 <h3 id="see-also">See also</h3>
 
 <p>Check the source with <code><a href="zinspect.html">zinspect()</a></code> and the plotted axes with <code><a href="zdescribe.html">zdescribe()</a></code>.
@@ -250,6 +269,6 @@ zdescribe(bounds)$views[[1]]$convention$level</code></pre>
 
 
 <h3>Worked examples</h3><ul><li><a href="../tutorials/t01.html#step-1">Lesson 1 · Draw the complete field</a></li><li><a href="../tutorials/t04.html#corners">Lesson 4 · What if the survey recorded cell corners?</a></li><li><a href="../tutorials/t05.html#step-2">Lesson 5 · Use the same colour for the same temperature</a></li><li><a href="../tutorials/t09.html#step-1">Lesson 9 · Draw the survey grid</a></li><li><a href="../tutorials/t09.html#terrain">Lesson 9 · When is a transect a terrain profile?</a></li><li><a href="../tutorials/t11.html#step-1">Lesson 11 · Plot the speed</a></li><li><a href="../tutorials/t12.html#step-1">Lesson 12 · Describe the vertical coordinate</a></li><li><a href="../examples/e061.html">Steep slopes on Maunga Whau</a></li><li><a href="../examples/e062.html">Direction of descent</a></li><li><a href="../examples/e063.html">Changing the illumination</a></li><li><a href="../examples/e064.html">A simulated excavation</a></li><li><a href="../examples/e065.html">Visibility from a lookout</a></li><li><a href="../examples/e066.html">Index contours and hachures</a></li><li><a href="../examples/e067.html">A surface coloured by slope</a></li><li><a href="../examples/e068.html">Two views of one relief model</a></li><li><a href="../examples/e069.html">Strikes and dips</a></li><li><a href="../examples/e070.html">A fault crossing a survey</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9036 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9037 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>

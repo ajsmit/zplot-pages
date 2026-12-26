@@ -8,8 +8,9 @@
 
 <h3>Description</h3>
 
-<p><code>zcorrelation()</code> calculates Pearson correlations between columns of raw
-observations. For a prepared matrix of coefficients use <code><a href="zplot.html">zplot()</a></code> directly.
+<p>Use <code>zspectrum()</code> to find the periods at which a regular series varies most,
+<code>zcorrelation()</code> to compare every pair of variables in a table and
+<code>zdiagnostics()</code> to check the assumptions of a linear model.
 </p>
 
 
@@ -37,7 +38,8 @@ frame with observations in rows for correlations.</p>
 </td></tr>
 <tr><td><code id="unit">unit</code></td>
 <td>
-<p>Time unit for the frequency axis.</p>
+<p>Time unit for the frequency axis. For a series with a unit from
+<code><a href="zdeclare.html">zdeclare()</a></code>, the axis of spectral density shows the squared unit per cycle.</p>
 </td></tr>
 <tr><td><code id="detrend">detrend</code></td>
 <td>
@@ -60,13 +62,16 @@ frame with observations in rows for correlations.</p>
 
 <h3>Details</h3>
 
+<p><code>zcorrelation()</code> calculates Pearson correlations between columns of raw
+observations. For a prepared matrix of coefficients use <code><a href="zplot.html">zplot()</a></code> directly.
+</p>
 <p>The periodogram uses the positive frequencies and density convention of
 <code>stats::spec.pgram()</code> with no padding or taper. The sampling interval
 determines the frequency scale.
 The correlation matrix uses finite pairs
 separately for each coefficient. Constant columns have undefined correlation.
-The first variable lies at the bottom and at the left of the panel, so the
-diagonal rises to the right.
+The first variable lies at the top and at the left of the panel, as in a
+printed matrix, so the diagonal falls to the right.
 </p>
 
 
@@ -102,6 +107,6 @@ zplot(coefficients, limits = c(-1, 1), cmap = "anomaly") |&gt; zlabels(label = "
 
 
 <h3>Worked examples</h3><ul><li><a href="../examples/e045.html">A harmonic signal with noise</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9036 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9037 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>
