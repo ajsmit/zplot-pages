@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9037
+# zplot version 2.1.0.9038
 # Distance weighting
 # Inverse distance weighting gives nearby stations more influence than distant
 # ones, and the power controls how quickly the influence decreases. Compare a

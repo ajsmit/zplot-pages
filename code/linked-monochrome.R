@@ -1,4 +1,4 @@
-# zplot version 2.1.0.9037
+# zplot version 2.1.0.9038
 # A heatwave in shades of grey
 # The same event as in the previous figure, for a journal that prints in black and
 # white. Only the colour mode changes.

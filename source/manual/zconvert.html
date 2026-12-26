@@ -79,10 +79,13 @@ units with the other processing steps. Measured colours and axis-aligned
 references follow the conversion. Add fitted curves after conversion.
 </p>
 <p>Marks and reference lines already on the panel are converted with the
-measurements. A mark or reference line added after <code>zconvert()</code> is in the
-new units. A position given in the original units is drawn where that number
-falls on the converted axis, which can be outside the panel, and no message
-is given.
+measurements. Give the position of a later mark, reference line, interval,
+axis limit or tick in the new unit. zplot cannot tell whether a plain number
+such as 20 refers to 20 K or to 20 degrees Celsius, so a message states the
+unit of the axis. Convert a value in the original unit first. Record the unit
+of the position with <code><a href="zdeclare.html">zdeclare()</a></code> to omit the message, as in
+<code>zreference(kelvin, zdeclare(293.15, units = "K"))</code>. A declared unit that
+differs from the axis stops the call.
 </p>
 <p>A recorded unit in the title is replaced, in parentheses, in square brackets
 or in a title from <code><a href="zlabel.html">zlabel()</a></code>. A title that shows no unit gains the new unit.
@@ -133,7 +136,7 @@ zdescribe(kelvin)$views[[1]]$units
 zdescribe(celsius)$views[[1]]$units
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9037 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9038 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

@@ -3,7 +3,7 @@
 If you have a local copy of the repository, run `R CMD INSTALL .` in a terminal. You will need **Rcpp** and the tools for compiling R packages. If you have access to the private repository, you can also install **zplot** from GitHub.
 
 ```r
-remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9037", upgrade = "never")
+remotes::install_github("ajsmit/zplot", ref = "v2.1.0.9038", upgrade = "never")
 library(zplot)
 
 zplot(volcano, contours = c(120, 150, 180), cmap = "forest") |>
@@ -238,6 +238,8 @@ Check which direction counts as positive and whether the area describes the subm
 An explicit request such as `zconvert(water, "m")` stops because a temperature cannot be converted to a length. For an arithmetic result whose unit cannot be established, zplot warns and omits the old quantity and unit. The affected axis uses `x` or `y`, and an unresolved field uses `Value`. Check the calculation before describing the result with `zdeclare()`. A neutral label permits exploration. Resolve the uncertainty before publication.
 
 A numeric correction such as `water[1] <- 20.2` uses the existing unit. If the replacement has declared units, convert to the unit of the series before assignment. Retain the original observations and the correction script. Base R operations such as `as.numeric()` can discard metadata. Once the attributes disappear, zplot cannot distinguish the result from unlabelled input.
+
+After converting a panel, give later positions in the new unit. The call `zreference(kelvin, 20)` draws a line at 20 K, and a message states the unit of the axis. Convert the threshold first, or write `zreference(kelvin, zdeclare(293.15, units = "K"))` to record the unit and omit the message.
 
 Use `zconvert()` for recognised conversions. For a custom conversion, keep the formula and check known values against an independent reference. A mathematical expression, a station name or a free-text caption can contain statements that zplot cannot verify. A source record preserves the information available to zplot. It cannot establish the correctness of the original metadata or of calculations in other software.
 
@@ -1051,6 +1053,8 @@ plan$coords$time
 ```
 
 Before you draw a large dataset, find out how much data you are about to read. `zinspect()` reads the coordinates and the metadata, but not the measurements. For the [OSTIA section](gallery/time.html) it shows that the selection has 30 days and 80 latitudes at one longitude. These 2,400 values need 9,600 bytes before compression. The actual use of memory may be higher, because Zarr stores are read in chunks and delayed calculations may need additional values. If you use a preview, the estimate also includes the values that are read and then skipped.
+
+`zinspect()` accepts the same selections as `zplot()`. Two coordinates in `at` are the limits of a range. With `at = list(time = as.list(days))`, each day is a separate selection, and the estimate adds the reads of all panels. The printed result states which of the two applies.
 
 The result also shows the codes for missing values, the packing of the data, and the dimensions before and after the selection. If you already made a selection in **rzarr**, the original dimensions are those of the selection. Some files store measurements as unsigned integers to save space (the `_Unsigned` attribute is true). For these, supply the path and the name of the variable directly. **zplot** then removes the missing codes and converts the integers before it applies the scale and offset.
 

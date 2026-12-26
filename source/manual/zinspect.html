@@ -64,7 +64,11 @@ a layer name for a terra raster.</p>
 <tr><td><code id="at">at</code>, <code id="index">index</code></td>
 <td>
 <p>Coordinate or index selections as in <code><a href="zplot.html">zplot()</a></code>. Omit
-selections to inspect the full shape of a multidimensional source.</p>
+selections to inspect the full shape of a multidimensional source. Two
+coordinates in <code>at</code> are the limits of a range. A list, three or more
+coordinates in <code>at</code>, or two or more positions in <code>index</code> are separate
+selections, for which <code><a href="zplot.html">zplot()</a></code> draws one panel each. The printed result
+states whether a dimension has a range or separate selections.</p>
 </td></tr>
 <tr><td><code id="sample">sample</code></td>
 <td>
@@ -93,6 +97,8 @@ For up to two varying axes, <code>read_cells</code> counts values in the request
 rectangles, including skipped cells within preview blocks. <code>read_bytes</code>
 assumes uncompressed storage. Both estimates exclude coordinate reads,
 storage chunks and additional inputs to delayed calculations.
+For separate selections, the estimates add the reads of all panels,
+<code>separate</code> names the dimensions and <code>panels</code> gives the number of panels.
 </p>
 
 
@@ -114,9 +120,13 @@ zinspect(volcano, at = window, sample = preview)
 hill &lt;- zplot(volcano, at = window, sample = preview)
 hill
 zdescribe(hill)$views[[1]]$provenance$index$x
+# A list selects two separate days, and two plain numbers give a range.
+days &lt;- array(1:60, c(3, 4, 5), dimnames = list(lat = 1:3, lon = 1:4, day = 1:5))
+zinspect(days, at = list(day = list(2, 4)))
+zinspect(days, at = list(day = c(2, 4)), index = list(lat = 1))
 </code></pre>
 
-<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9037 <a href="00Index.html">Index</a>]</div></main>
+<hr><div style="text-align: center;">[Package <em>zplot</em> version 2.1.0.9038 <a href="00Index.html">Index</a>]</div></main>
 
 </div>
 </body></html>

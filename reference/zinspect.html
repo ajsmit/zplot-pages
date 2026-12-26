@@ -52,7 +52,11 @@ a layer name for a terra raster.</p>
 <tr><td><code id="at">at</code>, <code id="index">index</code></td>
 <td>
 <p>Coordinate or index selections as in <code><a href="zplot.html">zplot()</a></code>. Omit
-selections to inspect the full shape of a multidimensional source.</p>
+selections to inspect the full shape of a multidimensional source. Two
+coordinates in <code>at</code> are the limits of a range. A list, three or more
+coordinates in <code>at</code>, or two or more positions in <code>index</code> are separate
+selections, for which <code><a href="zplot.html">zplot()</a></code> draws one panel each. The printed result
+states whether a dimension has a range or separate selections.</p>
 </td></tr>
 <tr><td><code id="sample">sample</code></td>
 <td>
@@ -81,6 +85,8 @@ For up to two varying axes, <code>read_cells</code> counts values in the request
 rectangles, including skipped cells within preview blocks. <code>read_bytes</code>
 assumes uncompressed storage. Both estimates exclude coordinate reads,
 storage chunks and additional inputs to delayed calculations.
+For separate selections, the estimates add the reads of all panels,
+<code>separate</code> names the dimensions and <code>panels</code> gives the number of panels.
 </p>
 
 
@@ -100,6 +106,7 @@ zinspect(volcano, at = window)</code></pre>
 Axis               Source   Selected   Retained   Coordinates and units
 y                      87         87         87   1 to 87
 x                      61         23         23   8 to 30
+Range on x, with every coordinate between the two limits
 Rectangular reads 1   Values requested 2001   Estimated uncompressed bytes 16008</code></pre>
 <pre><code class='language-R'># Keep the same columns and reduce the number of rows.
 preview &lt;- c(y = 20)
@@ -108,15 +115,34 @@ zinspect(volcano, at = window, sample = preview)</code></pre>
 Axis               Source   Selected   Retained   Coordinates and units
 y                      87         87         20   2 to 85
 x                      61         23         23   8 to 30
+Range on x, with every coordinate between the two limits
 Rectangular reads 1   Values requested 1932   Estimated uncompressed bytes 15456</code></pre>
 <pre><code class='language-R'>hill &lt;- zplot(volcano, at = window, sample = preview)
 hill</code></pre>
 <figure><a href="../img/reference/zinspect-1.png"><img src="../img/reference/zinspect-1.png" loading="lazy" alt="Figure 1 drawn by the example code for zinspect."></a></figure>
 <pre><code class='language-R'>zdescribe(hill)$views[[1]]$provenance$index$x</code></pre>
 <pre class='output'><code> [1]  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30</code></pre>
+<pre><code class='language-R'># A list selects two separate days, and two plain numbers give a range.
+days &lt;- array(1:60, c(3, 4, 5), dimnames = list(lat = 1:3, lon = 1:4, day = 1:5))
+zinspect(days, at = list(day = list(2, 4)))</code></pre>
+<pre class='output'><code>R array Value (int32) units unspecified
+Axis               Source   Selected   Retained   Coordinates and units
+lat                     3          3          3   1 to 3
+lon                     4          4          4   1 to 4
+day                     5          2          2   2, 4
+Separate selections on day, which zplot() draws as 2 panels
+Rectangular reads 2   Values requested 24   Estimated uncompressed bytes 96</code></pre>
+<pre><code class='language-R'>zinspect(days, at = list(day = c(2, 4)), index = list(lat = 1))</code></pre>
+<pre class='output'><code>R array Value (int32) units unspecified
+Axis               Source   Selected   Retained   Coordinates and units
+lat                     3          1          1   1
+lon                     4          4          4   1 to 4
+day                     5          3          3   2 to 4
+Range on day, with every coordinate between the two limits
+Rectangular reads 1   Values requested 12   Estimated uncompressed bytes 48</code></pre>
 
 
 <h3>Worked examples</h3><ul><li><a href="../tutorials/t03.html#nearby">Lesson 3 · How close must a station be?</a></li><li><a href="../tutorials/t06.html#step-1">Lesson 6 · Check the selection</a></li></ul></article></main>
-<footer><span>zplot 2.1.0.9037 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
+<footer><span>zplot 2.1.0.9038 · Albertus J. Smit</span><div class="row"><a href="../guide.html">Package guide</a>
 <a href="../strokes.html">Stroke settings</a><a href="../design.html#installation">Installation</a><a href="../design.html#sources">Data and credits</a>
 <a href="https://github.com/ajsmit/zplot-pages">Website source</a></div></footer></body></html>
