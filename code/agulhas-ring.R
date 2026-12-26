@@ -93,6 +93,6 @@ zsave(plate,"agulhas-ring.png",420,297,dpi=135)
 # Set ZPLOT_RING_MOVIE=yes to render all 16 dates.
 if (Sys.getenv("ZPLOT_RING_MOVIE")=="yes") {
  movie <- zmovie(function(i) frame(i,2000),sprintf("Day %02d",4*(0:15)))
- zanimate(movie,"agulhas-ring.apng",fps=2,width=420,height=297,dpi=96)
+ zanimate(movie,"agulhas-ring.apng",fps=2,width_mm=420,height_mm=297,dpi=96)
 }
 ncdf4::nc_close(nc)

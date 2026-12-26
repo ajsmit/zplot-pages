@@ -14,6 +14,7 @@ LINKS=[
  ('[acoustic telemetry script](code/connections.R)','[acoustic telemetry script](gallery/connections.html)'),
  ('[Iceland example](code/label-placement.R)','[Iceland example](gallery/label-placement.html)'),
  ('[Cape coast example](code/boundaries.R)','[Cape coast example](gallery/boundaries.html)'),
+ ('The [current mapping lesson](vignettes/flow-coordinates.Rmd) shows','The current mapping lesson, `vignettes/flow-coordinates.Rmd` in the package source, shows'),
  ('[Cape Town script](code/cape-relief.R)','[Cape Town script](gallery/cape-relief.html)'),
  ('[R script for the orange trees](code/type-ticks.R)','[R script for the orange trees](gallery/type-ticks.html)'),
  ('[gallery script](code/strokes.R)','[gallery script](gallery/stroke-profiles.html)'),

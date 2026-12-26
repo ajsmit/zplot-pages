@@ -35,4 +35,4 @@ dates <- as.Date("2020-02-23") + 0:11
 movie <- zmovie(draw_day, dates, title = "Simulated rainfall")
 
 # Save the animation with three frames per second (width and height in mm)
-zanimate(movie, "rain.png", fps = 3, width = 110, height = 122, dpi = 135)
+zanimate(movie, "rain.png", fps = 3, width_mm = 110, height_mm = 122, dpi = 135)

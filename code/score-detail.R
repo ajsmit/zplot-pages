@@ -8,7 +8,7 @@ scores <- cbind(
   Axis2 = c(rnorm(18, .1, .06), -.7, .4, .9, -.5)
 )
 p <- zordination(scores, labels = sprintf("S%02d", 1:22), title = "Survey sites")
-proposal <- zenlarge(p, width = 105, height = 178, device = "png", dpi = 225)
+proposal <- zenlarge(p, width_mm = 105, height_mm = 178, device = "png", dpi = 225)
 print(proposal$candidates)
 
 # Inspect the proposed bounds. Here we select a region around the western sites.

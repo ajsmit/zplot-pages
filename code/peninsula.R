@@ -162,7 +162,7 @@ art <- zsheet(p, "Cape Town & Table Mountain",
     scale = 75000, ticks = 5000, subtitle = "S O U T H   A F R I C A     /     W E S T E R N   C A P E",
     key = c(road = "Main road", rail = "Railway", rail_stop = "Station",
             path = "Trail", summit = "Summit", cableway = "Cableway", pass = "Pass", hospital = "Hospital", museum = "Museum"),
-    inset = detail, box = c(9, 255, 85, 65), inset_title = "City Bowl    /    Company’s Garden",
+    inset = detail, box_mm = c(9, 255, 85, 65), inset_title = "City Bowl    /    Company’s Garden",
     caption = "WGS 84   /   UTM 34S (km)        •        Contours 20 m   /   Index 100 m        •        Relief   USGS via Mapzen        •        © OpenStreetMap contributors   /   ODbL        •        December 2026")
 
 # Export both the print and screen editions.
